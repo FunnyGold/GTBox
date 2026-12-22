@@ -1,0 +1,2399 @@
+{
+    "verifier":  "library-triage5-h18727",
+    "key":  "ntragent",
+    "title":  "全員寝取2-NTRエージェント Ver26.08.21",
+    "engine":  "mv",
+    "at":  "2026-12-22T16:25:19.2252144+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ntragent\\全員寝取2―NTRエージェント.exe",
+    "gameRoot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ntragent",
+    "dataDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\data\\ntragent-h18733-release18733",
+    "homeDir":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\home\\ntragent-h18733-release18733",
+    "observeAfterHostSec":  22,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72120726,
+                    "lastWriteTime":  "2026-12-22T15:50:42.0000000+08:00",
+                    "fileVersion":  "1.87.33.0",
+                    "productVersion":  "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+                    "sha256":  "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+                },
+    "runtimeProcess":  {
+                           "pid":  12324,
+                           "ppid":  11944,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  12324,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x690776",
+                 "hwndValue":  6883190,
+                 "pid":  12324,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;fcf8d54a-de35-48f3-bfd4-0ce21b901eb8]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "t8":  {
+                              "atSec":  8.3,
+                              "record":  {
+                                             "stage":  "t8",
+                                             "at":  "2026-12-22T16:25:37.9387403+08:00",
+                                             "elapsedSec":  9.44,
+                                             "host":  {
+                                                          "hwnd":  "0x2E0C24",
+                                                          "hwndValue":  3017764,
+                                                          "pid":  12324,
+                                                          "process":  "GTBox",
+                                                          "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+                                                          "cls":  "HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]",
+                                                          "visible":  true,
+                                                          "enabled":  true,
+                                                          "iconic":  false,
+                                                          "zoomed":  false,
+                                                          "isTopLevel":  true,
+                                                          "parent":  "0x0",
+                                                          "owner":  "0x690776",
+                                                          "style":  "0x160F0000",
+                                                          "exStyle":  "0x00040100",
+                                                          "rect":  [
+                                                                       320,
+                                                                       110,
+                                                                       1280,
+                                                                       860
+                                                                   ],
+                                                          "client":  [
+                                                                         0,
+                                                                         0,
+                                                                         1280,
+                                                                         860
+                                                                     ],
+                                                          "clientScreen":  [
+                                                                               320,
+                                                                               110,
+                                                                               1280,
+                                                                               860
+                                                                           ]
+                                                      },
+                                             "hostDescendants":  [
+                                                                     {
+                                                                         "hwndValue":  5374128,
+                                                                         "hwnd":  "0x5200B0",
+                                                                         "pid":  12324,
+                                                                         "tid":  324,
+                                                                         "cls":  "Static",
+                                                                         "title":  "",
+                                                                         "visible":  true,
+                                                                         "iconic":  false,
+                                                                         "zoomed":  false,
+                                                                         "enabled":  true,
+                                                                         "topLevel":  false,
+                                                                         "depth":  1,
+                                                                         "parent":  "0x2E0C24",
+                                                                         "owner":  "0x0",
+                                                                         "rootOwner":  "0x2E0C24",
+                                                                         "style":  "0x52000000",
+                                                                         "exStyle":  "0x00000020",
+                                                                         "rect":  [
+                                                                                      328,
+                                                                                      140,
+                                                                                      1264,
+                                                                                      822
+                                                                                  ],
+                                                                         "client":  [
+                                                                                        1264,
+                                                                                        822
+                                                                                    ],
+                                                                         "clientOrigin":  [
+                                                                                              328,
+                                                                                              140
+                                                                                          ],
+                                                                         "aspect":  1.5377128953771289,
+                                                                         "clientAspect":  1.5377128953771289
+                                                                     },
+                                                                     {
+                                                                         "hwndValue":  3999636,
+                                                                         "hwnd":  "0x3D0794",
+                                                                         "pid":  12324,
+                                                                         "tid":  324,
+                                                                         "cls":  "Chrome_WidgetWin_0",
+                                                                         "title":  "",
+                                                                         "visible":  true,
+                                                                         "iconic":  false,
+                                                                         "zoomed":  false,
+                                                                         "enabled":  true,
+                                                                         "topLevel":  false,
+                                                                         "depth":  2,
+                                                                         "parent":  "0x5200B0",
+                                                                         "owner":  "0x0",
+                                                                         "rootOwner":  "0x2E0C24",
+                                                                         "style":  "0x56010000",
+                                                                         "exStyle":  "0x00000000",
+                                                                         "rect":  [
+                                                                                      328,
+                                                                                      140,
+                                                                                      1264,
+                                                                                      822
+                                                                                  ],
+                                                                         "client":  [
+                                                                                        1264,
+                                                                                        822
+                                                                                    ],
+                                                                         "clientOrigin":  [
+                                                                                              328,
+                                                                                              140
+                                                                                          ],
+                                                                         "aspect":  1.5377128953771289,
+                                                                         "clientAspect":  1.5377128953771289
+                                                                     },
+                                                                     {
+                                                                         "hwndValue":  1313450,
+                                                                         "hwnd":  "0x140AAA",
+                                                                         "pid":  11164,
+                                                                         "tid":  7840,
+                                                                         "cls":  "Chrome_WidgetWin_1",
+                                                                         "title":  "全員寝取2",
+                                                                         "visible":  true,
+                                                                         "iconic":  false,
+                                                                         "zoomed":  false,
+                                                                         "enabled":  true,
+                                                                         "topLevel":  false,
+                                                                         "depth":  3,
+                                                                         "parent":  "0x3D0794",
+                                                                         "owner":  "0x0",
+                                                                         "rootOwner":  "0x2E0C24",
+                                                                         "style":  "0x56000000",
+                                                                         "exStyle":  "0x00200000",
+                                                                         "rect":  [
+                                                                                      328,
+                                                                                      140,
+                                                                                      1264,
+                                                                                      822
+                                                                                  ],
+                                                                         "client":  [
+                                                                                        1264,
+                                                                                        822
+                                                                                    ],
+                                                                         "clientOrigin":  [
+                                                                                              328,
+                                                                                              140
+                                                                                          ],
+                                                                         "aspect":  1.5377128953771289,
+                                                                         "clientAspect":  1.5377128953771289
+                                                                     },
+                                                                     {
+                                                                         "hwndValue":  3213674,
+                                                                         "hwnd":  "0x31096A",
+                                                                         "pid":  11164,
+                                                                         "tid":  7840,
+                                                                         "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                         "title":  "Chrome Legacy Window",
+                                                                         "visible":  true,
+                                                                         "iconic":  false,
+                                                                         "zoomed":  false,
+                                                                         "enabled":  true,
+                                                                         "topLevel":  false,
+                                                                         "depth":  4,
+                                                                         "parent":  "0x140AAA",
+                                                                         "owner":  "0x0",
+                                                                         "rootOwner":  "0x2E0C24",
+                                                                         "style":  "0x56300000",
+                                                                         "exStyle":  "0x00000020",
+                                                                         "rect":  [
+                                                                                      328,
+                                                                                      140,
+                                                                                      1264,
+                                                                                      822
+                                                                                  ],
+                                                                         "client":  [
+                                                                                        1264,
+                                                                                        822
+                                                                                    ],
+                                                                         "clientOrigin":  [
+                                                                                              328,
+                                                                                              140
+                                                                                          ],
+                                                                         "aspect":  1.5377128953771289,
+                                                                         "clientAspect":  1.5377128953771289
+                                                                     },
+                                                                     {
+                                                                         "hwndValue":  5442762,
+                                                                         "hwnd":  "0x530CCA",
+                                                                         "pid":  16956,
+                                                                         "tid":  6468,
+                                                                         "cls":  "Intermediate D3D Window",
+                                                                         "title":  "",
+                                                                         "visible":  true,
+                                                                         "iconic":  false,
+                                                                         "zoomed":  false,
+                                                                         "enabled":  false,
+                                                                         "topLevel":  false,
+                                                                         "depth":  4,
+                                                                         "parent":  "0x140AAA",
+                                                                         "owner":  "0x0",
+                                                                         "rootOwner":  "0x2E0C24",
+                                                                         "style":  "0x5C000000",
+                                                                         "exStyle":  "0x00280024",
+                                                                         "rect":  [
+                                                                                      328,
+                                                                                      140,
+                                                                                      1264,
+                                                                                      822
+                                                                                  ],
+                                                                         "client":  [
+                                                                                        1264,
+                                                                                        822
+                                                                                    ],
+                                                                         "clientOrigin":  [
+                                                                                              328,
+                                                                                              140
+                                                                                          ],
+                                                                         "aspect":  1.5377128953771289,
+                                                                         "clientAspect":  1.5377128953771289
+                                                                     }
+                                                                 ],
+                                             "liveGamePids":  [
+
+                                                              ],
+                                             "gameWindows":  [
+
+                                                             ],
+                                             "foreground":  "0x2E0C24",
+                                             "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ntragent-h18733-release18733\\03-t8.png",
+                                             "pixels":  {
+                                                            "width":  1280,
+                                                            "height":  860,
+                                                            "meanLuma":  65.18,
+                                                            "stdLuma":  85.01,
+                                                            "darkRatio":  0.4317,
+                                                            "nearWhiteRatio":  0.0234,
+                                                            "distinctColors":  1025,
+                                                            "aspect":  1.4884
+                                                        },
+                                             "ocr":  {
+                                                         "zh":  {
+                                                                    "lang":  "zh-Hans-CN",
+                                                                    "rc":  0,
+                                                                    "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                                                                    "boxes":  [
+                                                                                  {
+                                                                                      "x":  34,
+                                                                                      "y":  7,
+                                                                                      "w":  240,
+                                                                                      "h":  12,
+                                                                                      "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21"
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  905,
+                                                                                      "y":  593,
+                                                                                      "w":  130,
+                                                                                      "h":  31,
+                                                                                      "text":  "开 始 游 戏"
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  905,
+                                                                                      "y":  636,
+                                                                                      "w":  130,
+                                                                                      "h":  31,
+                                                                                      "text":  "继 续 游 戏"
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  905,
+                                                                                      "y":  679,
+                                                                                      "w":  64,
+                                                                                      "h":  31,
+                                                                                      "text":  "设 置"
+                                                                                  }
+                                                                              ]
+                                                                },
+                                                         "en":  {
+                                                                    "lang":  "en-US",
+                                                                    "rc":  0,
+                                                                    "text":  "ver26.08.21",
+                                                                    "boxes":  [
+                                                                                  {
+                                                                                      "x":  198,
+                                                                                      "y":  8,
+                                                                                      "w":  76,
+                                                                                      "h":  9,
+                                                                                      "text":  "ver26.08.21"
+                                                                                  }
+                                                                              ]
+                                                                }
+                                                     },
+                                             "procStats":  [
+                                                               {
+                                                                   "pid":  12324,
+                                                                   "name":  "GTBox",
+                                                                   "responding":  true,
+                                                                   "cpuSec":  7.25,
+                                                                   "workingSetMB":  279.1,
+                                                                   "privateMB":  151.8,
+                                                                   "threads":  30,
+                                                                   "handles":  723
+                                                               }
+                                                           ],
+                                             "foreignGtbox":  [
+
+                                                              ],
+                                             "foregroundAtStage":  {
+                                                                       "pid":  12324,
+                                                                       "process":  "GTBox",
+                                                                       "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+                                                                   },
+                                             "embeddedGame":  {
+                                                                  "hwnd":  "0x530CCA",
+                                                                  "pid":  16956,
+                                                                  "cls":  "Intermediate D3D Window",
+                                                                  "title":  "",
+                                                                  "rect":  [
+                                                                               328,
+                                                                               140,
+                                                                               1264,
+                                                                               822
+                                                                           ],
+                                                                  "client":  [
+                                                                                 1264,
+                                                                                 822
+                                                                             ],
+                                                                  "relLeft":  8,
+                                                                  "relTop":  30,
+                                                                  "relRight":  8,
+                                                                  "relBottom":  8,
+                                                                  "winAspect":  1.5377,
+                                                                  "clientAspect":  1.5377
+                                                              },
+                                             "gamePixels":  {
+                                                                "width":  1264,
+                                                                "height":  822,
+                                                                "meanLuma":  59.83,
+                                                                "stdLuma":  81.84,
+                                                                "darkRatio":  0.4577,
+                                                                "nearWhiteRatio":  0.0265,
+                                                                "distinctColors":  1105,
+                                                                "aspect":  1.5377
+                                                            },
+                                             "gameOcr":  {
+                                                             "boxes":  [
+                                                                           {
+                                                                               "x":  845,
+                                                                               "y":  659,
+                                                                               "w":  99,
+                                                                               "h":  47,
+                                                                               "text":  "继 续 游"
+                                                                           }
+                                                                       ],
+                                                             "rc":  0,
+                                                             "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=继 续 游\r\nBOX\t845\t659\t99\t47\t继 续 游\r\n",
+                                                             "text":  "继 续 游"
+                                                         }
+                                         }
+                          },
+                   "t16":  {
+                               "atSec":  16.5,
+                               "record":  {
+                                              "stage":  "t16",
+                                              "at":  "2026-12-22T16:25:45.9946485+08:00",
+                                              "elapsedSec":  17.5,
+                                              "host":  {
+                                                           "hwnd":  "0x2E0C24",
+                                                           "hwndValue":  3017764,
+                                                           "pid":  12324,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+                                                           "cls":  "HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x690776",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  5374128,
+                                                                          "hwnd":  "0x5200B0",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x2E0C24",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3999636,
+                                                                          "hwnd":  "0x3D0794",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x5200B0",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1313450,
+                                                                          "hwnd":  "0x140AAA",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "全員寝取2",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x3D0794",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3213674,
+                                                                          "hwnd":  "0x31096A",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  5442762,
+                                                                          "hwnd":  "0x530CCA",
+                                                                          "pid":  16956,
+                                                                          "tid":  6468,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x2E0C24",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ntragent-h18733-release18733\\03-t16.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  65.22,
+                                                             "stdLuma":  85.03,
+                                                             "darkRatio":  0.4317,
+                                                             "nearWhiteRatio":  0.0234,
+                                                             "distinctColors":  1025,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  34,
+                                                                                       "y":  7,
+                                                                                       "w":  240,
+                                                                                       "h":  12,
+                                                                                       "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  593,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "开 始 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  636,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "继 续 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  679,
+                                                                                       "w":  64,
+                                                                                       "h":  31,
+                                                                                       "text":  "设 置"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "ver26.08.21",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  198,
+                                                                                       "y":  8,
+                                                                                       "w":  76,
+                                                                                       "h":  9,
+                                                                                       "text":  "ver26.08.21"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "procStats":  [
+                                                                {
+                                                                    "pid":  12324,
+                                                                    "name":  "GTBox",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  7.25,
+                                                                    "workingSetMB":  274.9,
+                                                                    "privateMB":  148.2,
+                                                                    "threads":  30,
+                                                                    "handles":  723
+                                                                }
+                                                            ],
+                                              "foreignGtbox":  [
+
+                                                               ],
+                                              "foregroundAtStage":  {
+                                                                        "pid":  12324,
+                                                                        "process":  "GTBox",
+                                                                        "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+                                                                    },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x530CCA",
+                                                                   "pid":  16956,
+                                                                   "cls":  "Intermediate D3D Window",
+                                                                   "title":  "",
+                                                                   "rect":  [
+                                                                                328,
+                                                                                140,
+                                                                                1264,
+                                                                                822
+                                                                            ],
+                                                                   "client":  [
+                                                                                  1264,
+                                                                                  822
+                                                                              ],
+                                                                   "relLeft":  8,
+                                                                   "relTop":  30,
+                                                                   "relRight":  8,
+                                                                   "relBottom":  8,
+                                                                   "winAspect":  1.5377,
+                                                                   "clientAspect":  1.5377
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  1264,
+                                                                 "height":  822,
+                                                                 "meanLuma":  60.07,
+                                                                 "stdLuma":  81.93,
+                                                                 "darkRatio":  0.4577,
+                                                                 "nearWhiteRatio":  0.0266,
+                                                                 "distinctColors":  1107,
+                                                                 "aspect":  1.5377
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=\r\n",
+                                                              "text":  ""
+                                                          }
+                                          }
+                           },
+                   "t24":  {
+                               "atSec":  24.12,
+                               "record":  {
+                                              "stage":  "t24",
+                                              "at":  "2026-12-22T16:25:53.6276708+08:00",
+                                              "elapsedSec":  25.13,
+                                              "host":  {
+                                                           "hwnd":  "0x2E0C24",
+                                                           "hwndValue":  3017764,
+                                                           "pid":  12324,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+                                                           "cls":  "HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x690776",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  5374128,
+                                                                          "hwnd":  "0x5200B0",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x2E0C24",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3999636,
+                                                                          "hwnd":  "0x3D0794",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x5200B0",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1313450,
+                                                                          "hwnd":  "0x140AAA",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "全員寝取2",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x3D0794",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3213674,
+                                                                          "hwnd":  "0x31096A",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  5442762,
+                                                                          "hwnd":  "0x530CCA",
+                                                                          "pid":  16956,
+                                                                          "tid":  6468,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x2E0C24",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ntragent-h18733-release18733\\03-t24.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  64.93,
+                                                             "stdLuma":  84.97,
+                                                             "darkRatio":  0.4317,
+                                                             "nearWhiteRatio":  0.0234,
+                                                             "distinctColors":  1012,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  34,
+                                                                                       "y":  7,
+                                                                                       "w":  240,
+                                                                                       "h":  12,
+                                                                                       "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  593,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "开 始 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  636,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "继 续 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  679,
+                                                                                       "w":  64,
+                                                                                       "h":  31,
+                                                                                       "text":  "设 置"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "ver26.08.21",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  198,
+                                                                                       "y":  8,
+                                                                                       "w":  76,
+                                                                                       "h":  9,
+                                                                                       "text":  "ver26.08.21"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "procStats":  [
+                                                                {
+                                                                    "pid":  12324,
+                                                                    "name":  "GTBox",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  7.25,
+                                                                    "workingSetMB":  275.5,
+                                                                    "privateMB":  148.7,
+                                                                    "threads":  28,
+                                                                    "handles":  719
+                                                                }
+                                                            ],
+                                              "foreignGtbox":  [
+
+                                                               ],
+                                              "foregroundAtStage":  {
+                                                                        "pid":  12324,
+                                                                        "process":  "GTBox",
+                                                                        "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+                                                                    },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x530CCA",
+                                                                   "pid":  16956,
+                                                                   "cls":  "Intermediate D3D Window",
+                                                                   "title":  "",
+                                                                   "rect":  [
+                                                                                328,
+                                                                                140,
+                                                                                1264,
+                                                                                822
+                                                                            ],
+                                                                   "client":  [
+                                                                                  1264,
+                                                                                  822
+                                                                              ],
+                                                                   "relLeft":  8,
+                                                                   "relTop":  30,
+                                                                   "relRight":  8,
+                                                                   "relBottom":  8,
+                                                                   "winAspect":  1.5377,
+                                                                   "clientAspect":  1.5377
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  1264,
+                                                                 "height":  822,
+                                                                 "meanLuma":  59.72,
+                                                                 "stdLuma":  81.83,
+                                                                 "darkRatio":  0.4577,
+                                                                 "nearWhiteRatio":  0.0265,
+                                                                 "distinctColors":  1098,
+                                                                 "aspect":  1.5377
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=\r\n",
+                                                              "text":  ""
+                                                          }
+                                          }
+                           },
+                   "t32":  {
+                               "atSec":  32.34,
+                               "record":  {
+                                              "stage":  "t32",
+                                              "at":  "2026-12-22T16:26:01.8462117+08:00",
+                                              "elapsedSec":  33.35,
+                                              "host":  {
+                                                           "hwnd":  "0x2E0C24",
+                                                           "hwndValue":  3017764,
+                                                           "pid":  12324,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+                                                           "cls":  "HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x690776",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  5374128,
+                                                                          "hwnd":  "0x5200B0",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x2E0C24",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3999636,
+                                                                          "hwnd":  "0x3D0794",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x5200B0",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1313450,
+                                                                          "hwnd":  "0x140AAA",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "全員寝取2",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x3D0794",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3213674,
+                                                                          "hwnd":  "0x31096A",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  5442762,
+                                                                          "hwnd":  "0x530CCA",
+                                                                          "pid":  16956,
+                                                                          "tid":  6468,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x2E0C24",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ntragent-h18733-release18733\\03-t32.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  65.05,
+                                                             "stdLuma":  84.97,
+                                                             "darkRatio":  0.4317,
+                                                             "nearWhiteRatio":  0.0234,
+                                                             "distinctColors":  1023,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  34,
+                                                                                       "y":  7,
+                                                                                       "w":  240,
+                                                                                       "h":  12,
+                                                                                       "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  593,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "开 始 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  636,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "继 续 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  679,
+                                                                                       "w":  64,
+                                                                                       "h":  31,
+                                                                                       "text":  "设 置"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "ver26.08.21",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  198,
+                                                                                       "y":  8,
+                                                                                       "w":  76,
+                                                                                       "h":  9,
+                                                                                       "text":  "ver26.08.21"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "procStats":  [
+                                                                {
+                                                                    "pid":  12324,
+                                                                    "name":  "GTBox",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  7.25,
+                                                                    "workingSetMB":  275.3,
+                                                                    "privateMB":  148.4,
+                                                                    "threads":  22,
+                                                                    "handles":  703
+                                                                }
+                                                            ],
+                                              "foreignGtbox":  [
+
+                                                               ],
+                                              "foregroundAtStage":  {
+                                                                        "pid":  12324,
+                                                                        "process":  "GTBox",
+                                                                        "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+                                                                    },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x530CCA",
+                                                                   "pid":  16956,
+                                                                   "cls":  "Intermediate D3D Window",
+                                                                   "title":  "",
+                                                                   "rect":  [
+                                                                                328,
+                                                                                140,
+                                                                                1264,
+                                                                                822
+                                                                            ],
+                                                                   "client":  [
+                                                                                  1264,
+                                                                                  822
+                                                                              ],
+                                                                   "relLeft":  8,
+                                                                   "relTop":  30,
+                                                                   "relRight":  8,
+                                                                   "relBottom":  8,
+                                                                   "winAspect":  1.5377,
+                                                                   "clientAspect":  1.5377
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  1264,
+                                                                 "height":  822,
+                                                                 "meanLuma":  59.86,
+                                                                 "stdLuma":  81.85,
+                                                                 "darkRatio":  0.4577,
+                                                                 "nearWhiteRatio":  0.0265,
+                                                                 "distinctColors":  1104,
+                                                                 "aspect":  1.5377
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+                                                                            {
+                                                                                "x":  845,
+                                                                                "y":  659,
+                                                                                "w":  99,
+                                                                                "h":  47,
+                                                                                "text":  "继 续 游"
+                                                                            }
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=继 续 游\r\nBOX\t845\t659\t99\t47\t继 续 游\r\n",
+                                                              "text":  "继 续 游"
+                                                          }
+                                          }
+                           },
+                   "t40":  {
+                               "atSec":  40.56,
+                               "record":  {
+                                              "stage":  "t40",
+                                              "at":  "2026-12-22T16:26:10.0494336+08:00",
+                                              "elapsedSec":  41.56,
+                                              "host":  {
+                                                           "hwnd":  "0x2E0C24",
+                                                           "hwndValue":  3017764,
+                                                           "pid":  12324,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+                                                           "cls":  "HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x690776",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  5374128,
+                                                                          "hwnd":  "0x5200B0",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x2E0C24",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x52000000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3999636,
+                                                                          "hwnd":  "0x3D0794",
+                                                                          "pid":  12324,
+                                                                          "tid":  324,
+                                                                          "cls":  "Chrome_WidgetWin_0",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x5200B0",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56010000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  1313450,
+                                                                          "hwnd":  "0x140AAA",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_WidgetWin_1",
+                                                                          "title":  "全員寝取2",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  3,
+                                                                          "parent":  "0x3D0794",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00200000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  3213674,
+                                                                          "hwnd":  "0x31096A",
+                                                                          "pid":  11164,
+                                                                          "tid":  7840,
+                                                                          "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                          "title":  "Chrome Legacy Window",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x56300000",
+                                                                          "exStyle":  "0x00000020",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  5442762,
+                                                                          "hwnd":  "0x530CCA",
+                                                                          "pid":  16956,
+                                                                          "tid":  6468,
+                                                                          "cls":  "Intermediate D3D Window",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  false,
+                                                                          "topLevel":  false,
+                                                                          "depth":  4,
+                                                                          "parent":  "0x140AAA",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x2E0C24",
+                                                                          "style":  "0x5C000000",
+                                                                          "exStyle":  "0x00280024",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+
+                                                               ],
+                                              "gameWindows":  [
+
+                                                              ],
+                                              "foreground":  "0x2E0C24",
+                                              "screenshot":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ntragent-h18733-release18733\\03-t40.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  65.22,
+                                                             "stdLuma":  85.03,
+                                                             "darkRatio":  0.4317,
+                                                             "nearWhiteRatio":  0.0234,
+                                                             "distinctColors":  1025,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  34,
+                                                                                       "y":  7,
+                                                                                       "w":  240,
+                                                                                       "h":  12,
+                                                                                       "text":  "全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  593,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "开 始 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  636,
+                                                                                       "w":  130,
+                                                                                       "h":  31,
+                                                                                       "text":  "继 续 游 戏"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  905,
+                                                                                       "y":  679,
+                                                                                       "w":  64,
+                                                                                       "h":  31,
+                                                                                       "text":  "设 置"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "ver26.08.21",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  198,
+                                                                                       "y":  8,
+                                                                                       "w":  76,
+                                                                                       "h":  9,
+                                                                                       "text":  "ver26.08.21"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "procStats":  [
+                                                                {
+                                                                    "pid":  12324,
+                                                                    "name":  "GTBox",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  7.25,
+                                                                    "workingSetMB":  275.3,
+                                                                    "privateMB":  148.5,
+                                                                    "threads":  23,
+                                                                    "handles":  706
+                                                                }
+                                                            ],
+                                              "foreignGtbox":  [
+
+                                                               ],
+                                              "foregroundAtStage":  {
+                                                                        "pid":  12324,
+                                                                        "process":  "GTBox",
+                                                                        "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21"
+                                                                    },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x530CCA",
+                                                                   "pid":  16956,
+                                                                   "cls":  "Intermediate D3D Window",
+                                                                   "title":  "",
+                                                                   "rect":  [
+                                                                                328,
+                                                                                140,
+                                                                                1264,
+                                                                                822
+                                                                            ],
+                                                                   "client":  [
+                                                                                  1264,
+                                                                                  822
+                                                                              ],
+                                                                   "relLeft":  8,
+                                                                   "relTop":  30,
+                                                                   "relRight":  8,
+                                                                   "relBottom":  8,
+                                                                   "winAspect":  1.5377,
+                                                                   "clientAspect":  1.5377
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  1264,
+                                                                 "height":  822,
+                                                                 "meanLuma":  60.04,
+                                                                 "stdLuma":  81.92,
+                                                                 "darkRatio":  0.4577,
+                                                                 "nearWhiteRatio":  0.0266,
+                                                                 "distinctColors":  1111,
+                                                                 "aspect":  1.5377
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=\r\n",
+                                                              "text":  ""
+                                                          }
+                                          }
+                           }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.63,
+                                "window":  {
+                                               "hwnd":  "0x2E0C24",
+                                               "hwndValue":  3017764,
+                                               "pid":  12324,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+                                               "cls":  "HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x690776",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.63,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x310C04",
+                                                "hwndValue":  3214340,
+                                                "pid":  12324,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;f76de6d7-1149-4795-9079-ca233006cbe4]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x2E0C24",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.63,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  1.54,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  2.2,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  2.83,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  3.51,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.15,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  4.85,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  5.58,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.28,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  6.98,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  7.63,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  8.3,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  12.63,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.28,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  13.91,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  14.55,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.2,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  15.86,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  16.5,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.36,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  20.98,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  21.61,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.24,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  22.87,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  23.49,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  24.12,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  27.94,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  28.56,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.21,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  29.84,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  30.46,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  31.08,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  31.71,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  32.34,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  36.23,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  36.85,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  37.47,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  38.09,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  38.71,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  39.32,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  39.93,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  40.56,
+                                  "pids":  [
+
+                                           ]
+                              }
+                          ],
+    "embedded":  null,
+    "timeline":  [
+                     "16:25:20.856 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa | FileVersion=1.87.33.0 | SHA256=42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F",
+                     "16:25:22.641 实际启动进程 PID=12324 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F pathIsHInstall=True data=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\data\\ntragent-h18733-release18733 APPDATA=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\home\\ntragent-h18733-release18733\\AppData\\Roaming TEMP=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\home\\ntragent-h18733-release18733\\Temp",
+                     "16:25:24.201 主窗出现 t+1.5s：hwnd=0x690776 pid=12324(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;fcf8d54a-de35-48f3-bfd4-0ce21b901eb8]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "16:25:27.645 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "16:25:28.489 UIA 点击「注入运行」=True",
+                     "16:25:29.835 t+0.63s 覆盖层：hwnd=0x310C04 pid=12324(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;f76de6d7-1149-4795-9079-ca233006cbe4]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "16:25:29.844 t+0.63s GTBox 宿主顶层窗口：hwnd=0x2E0C24 pid=12324(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]\u0027 title=\u0027GTBox · 全員寝取2-NTRエージェント Ver26.08.21\u0027 parent=0x0",
+                     "16:25:29.846 宿主窗口出现 t+0.63s hwnd=0x2E0C24",
+                     "16:25:38.081   [t8] procStats=GTBox#12324:responding=True,cpu=7.25s,ws=279.1MB,priv=151.8MB,threads=30 fgStage=GTBox#12324 foreignGtbox=0",
+                     "16:25:40.094 [t8] t+11.59s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=65.18 stdLuma=85.01 darkRatio=0.4317 nearWhite=0.0234 colors=1025",
+                     "16:25:40.104 [t8] OCR-zh(len=58)=全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                     "16:25:40.109 [t8] OCR-en(len=11)=ver26.08.21",
+                     "16:25:40.965 [t8] 子窗 0x530CCA cls=Intermediate D3D Window title=\u0027\u0027 rect=328,140,1264,822 client=1264x822 winAspect=1.5377 relL/T/R/B=8/30/8/8 px meanLuma=59.83 stdLuma=81.84 dark=0.4577 white=0.0265 colors=1105",
+                     "16:25:40.967 [t8] 子窗OCR(len=5)=继 续 游",
+                     "16:25:40.975   [t8] hostdesc   SUB hwnd=0x5200B0 pid=12324 tid=324 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x2E0C24 owner=0x0 rootOwner=0x2E0C24 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:40.994   [t8] hostdesc     SUB hwnd=0x3D0794 pid=12324 tid=324 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5200B0 owner=0x0 rootOwner=0x2E0C24 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:40.996   [t8] hostdesc         SUB hwnd=0x31096A pid=11164 tid=7840 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x140AAA owner=0x0 rootOwner=0x2E0C24 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:46.034   [t16] procStats=GTBox#12324:responding=True,cpu=7.25s,ws=274.9MB,priv=148.2MB,threads=30 fgStage=GTBox#12324 foreignGtbox=0",
+                     "16:25:47.950 [t16] t+19.46s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=65.22 stdLuma=85.03 darkRatio=0.4317 nearWhite=0.0234 colors=1025",
+                     "16:25:47.952 [t16] OCR-zh(len=58)=全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                     "16:25:47.954 [t16] OCR-en(len=11)=ver26.08.21",
+                     "16:25:48.711 [t16] 子窗 0x530CCA cls=Intermediate D3D Window title=\u0027\u0027 rect=328,140,1264,822 client=1264x822 winAspect=1.5377 relL/T/R/B=8/30/8/8 px meanLuma=60.07 stdLuma=81.93 dark=0.4577 white=0.0266 colors=1107",
+                     "16:25:48.713 [t16] 子窗OCR(len=0)=",
+                     "16:25:48.716   [t16] hostdesc   SUB hwnd=0x5200B0 pid=12324 tid=324 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x2E0C24 owner=0x0 rootOwner=0x2E0C24 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:48.717   [t16] hostdesc     SUB hwnd=0x3D0794 pid=12324 tid=324 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5200B0 owner=0x0 rootOwner=0x2E0C24 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:48.719   [t16] hostdesc         SUB hwnd=0x31096A pid=11164 tid=7840 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x140AAA owner=0x0 rootOwner=0x2E0C24 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:53.663   [t24] procStats=GTBox#12324:responding=True,cpu=7.25s,ws=275.5MB,priv=148.7MB,threads=28 fgStage=GTBox#12324 foreignGtbox=0",
+                     "16:25:55.547 [t24] t+27.05s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=64.93 stdLuma=84.97 darkRatio=0.4317 nearWhite=0.0234 colors=1012",
+                     "16:25:55.549 [t24] OCR-zh(len=58)=全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                     "16:25:55.551 [t24] OCR-en(len=11)=ver26.08.21",
+                     "16:25:56.310 [t24] 子窗 0x530CCA cls=Intermediate D3D Window title=\u0027\u0027 rect=328,140,1264,822 client=1264x822 winAspect=1.5377 relL/T/R/B=8/30/8/8 px meanLuma=59.72 stdLuma=81.83 dark=0.4577 white=0.0265 colors=1098",
+                     "16:25:56.312 [t24] 子窗OCR(len=0)=",
+                     "16:25:56.315   [t24] hostdesc   SUB hwnd=0x5200B0 pid=12324 tid=324 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x2E0C24 owner=0x0 rootOwner=0x2E0C24 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:56.316   [t24] hostdesc     SUB hwnd=0x3D0794 pid=12324 tid=324 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5200B0 owner=0x0 rootOwner=0x2E0C24 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:25:56.317   [t24] hostdesc         SUB hwnd=0x31096A pid=11164 tid=7840 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x140AAA owner=0x0 rootOwner=0x2E0C24 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:26:01.886   [t32] procStats=GTBox#12324:responding=True,cpu=7.25s,ws=275.3MB,priv=148.4MB,threads=22 fgStage=GTBox#12324 foreignGtbox=0",
+                     "16:26:03.792 [t32] t+35.30s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=65.05 stdLuma=84.97 darkRatio=0.4317 nearWhite=0.0234 colors=1023",
+                     "16:26:03.794 [t32] OCR-zh(len=58)=全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                     "16:26:03.796 [t32] OCR-en(len=11)=ver26.08.21",
+                     "16:26:04.584 [t32] 子窗 0x530CCA cls=Intermediate D3D Window title=\u0027\u0027 rect=328,140,1264,822 client=1264x822 winAspect=1.5377 relL/T/R/B=8/30/8/8 px meanLuma=59.86 stdLuma=81.85 dark=0.4577 white=0.0265 colors=1104",
+                     "16:26:04.587 [t32] 子窗OCR(len=5)=继 续 游",
+                     "16:26:04.588   [t32] hostdesc   SUB hwnd=0x5200B0 pid=12324 tid=324 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x2E0C24 owner=0x0 rootOwner=0x2E0C24 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:26:04.590   [t32] hostdesc     SUB hwnd=0x3D0794 pid=12324 tid=324 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5200B0 owner=0x0 rootOwner=0x2E0C24 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:26:04.593   [t32] hostdesc         SUB hwnd=0x31096A pid=11164 tid=7840 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x140AAA owner=0x0 rootOwner=0x2E0C24 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:26:10.085   [t40] procStats=GTBox#12324:responding=True,cpu=7.25s,ws=275.3MB,priv=148.5MB,threads=23 fgStage=GTBox#12324 foreignGtbox=0",
+                     "16:26:11.978 [t40] t+43.48s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=65.22 stdLuma=85.03 darkRatio=0.4317 nearWhite=0.0234 colors=1025",
+                     "16:26:11.980 [t40] OCR-zh(len=58)=全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 继 续 游 戏 设 置",
+                     "16:26:11.981 [t40] OCR-en(len=11)=ver26.08.21",
+                     "16:26:12.764 [t40] 子窗 0x530CCA cls=Intermediate D3D Window title=\u0027\u0027 rect=328,140,1264,822 client=1264x822 winAspect=1.5377 relL/T/R/B=8/30/8/8 px meanLuma=60.04 stdLuma=81.92 dark=0.4577 white=0.0266 colors=1111",
+                     "16:26:12.767 [t40] 子窗OCR(len=0)=",
+                     "16:26:12.769   [t40] hostdesc   SUB hwnd=0x5200B0 pid=12324 tid=324 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x2E0C24 owner=0x0 rootOwner=0x2E0C24 style=0x52000000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:26:12.769   [t40] hostdesc     SUB hwnd=0x3D0794 pid=12324 tid=324 cls=\u0027Chrome_WidgetWin_0\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x5200B0 owner=0x0 rootOwner=0x2E0C24 style=0x56010000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:26:12.771   [t40] hostdesc         SUB hwnd=0x31096A pid=11164 tid=7840 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=4 parent=0x140AAA owner=0x0 rootOwner=0x2E0C24 style=0x56300000 ex=0x00000020 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "16:26:13.712 关闭测试：host-UIA-关闭 0x2E0C24 sent=True；隔离游戏进程=",
+                     "16:26:16.794 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=12324",
+                     "16:26:16.796 关闭观察毫秒：gameGoneMs=379 hostGoneMs=381 mainForegroundMs=381",
+                     "16:26:17.120 finally 清理本次验收 GTBox PID=12324"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x2E0C24",
+                  "hostHwnds":  [
+                                    3017764
+                                ],
+                  "gamePidsBeforeClose":  [
+
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x2E0C24",
+                  "sent":  true,
+                  "actionAt":  "2026-12-22T16:26:13.7128483+08:00",
+                  "observeMs":  1249,
+                  "gameGoneMs":  379,
+                  "hostGoneMs":  381,
+                  "mainForegroundMs":  381,
+                  "samples":  [
+                                  {
+                                      "ms":  381,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x690776"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x690776",
+                                          "pid":  12324,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "foregroundAfterIsOwnPid":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-22T16:26:15.3113574+08:00",
+                  "appAlive":  true,
+                  "appPid":  12324,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-22T16:26:16.7973414+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  12324
+                },
+    "error":  "",
+    "status":  "observed",
+    "waitedForFreeSec":  0,
+    "otherVisibleAppsBefore":  [
+                                   {
+                                       "ProcessId":  2004,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  2172,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  16540,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3316,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3640,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  5064,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   }
+                               ],
+    "host":  {
+                 "hwnd":  "0x2E0C24",
+                 "hwndValue":  3017764,
+                 "pid":  12324,
+                 "process":  "GTBox",
+                 "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+                 "cls":  "HwndWrapper[GTBox;;b1d8124e-0576-4b0b-a587-9a5f38e32285]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x690776",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  40.56,
+    "actions":  [
+
+                ],
+    "wait":  {
+                 "elapsedSec":  44.41,
+                 "hostAtSec":  0.63,
+                 "observedAtSec":  40.56,
+                 "observed":  true
+             },
+    "finalResidual":  [
+                          {
+                              "ProcessId":  12324,
+                              "ParentProcessId":  11944,
+                              "Name":  "GTBox.exe",
+                              "ExecutablePath":  null
+                          }
+                      ],
+    "finishedAt":  "2026-12-22T16:26:17.4464512+08:00"
+}

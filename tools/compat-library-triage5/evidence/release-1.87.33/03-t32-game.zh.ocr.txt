@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=继 续 游
+BOX	845	659	99	47	继 续 游

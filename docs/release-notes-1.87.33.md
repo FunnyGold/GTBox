@@ -56,3 +56,12 @@
 
 ## 8. 最终交付（待构建补齐）
 - 版本1.87.33；主代理已构建Debug（版本1.87.33+a33dc0e）并跑完整selftest **1476/1476 PASS**（round37-selftest-final/logs selftest-20261222-152422.log）；待Release/Setup/H安装/H selftest/UIA/最终H ntragent复测/commit/dist与体积补记。
+
+
+## 9. 最终交付记录（2026-12-22 18:08）
+- 代码提交 `3231a473`（1.87.33功能/P1修复/报告）+ 清理 `123a1a9be38a8931cd92780c0ad416984fb6f5fa`（清掉ntragent误纳入的Edge隔离profile缓存12MB，仅留脚本/轻量证据；ntragent工具365.8→38.7MB）；以 `123a1a9b` 干净树构建安装1.87.33；docs收尾提交后续补记。`tools\compat-library-triage5\run-host-test.ps1`同日更新为h18733隔离路径供最终H复核。
+- Debug 1.87.33+源码构建0错误；仓库根+全新隔离数据 selftest **1476/1476 PASS**（selftest-20261222-152422.log，round37-selftest-final）。
+- H 安装版（Setup来自干净123a1a9b）GUI/CLI **1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa**。**H selftest**：安装后首次运行**异常提前结束398/399失败1（仅6项目文件）**，日志随临时隔离目录清理未保留；**立即同exe新隔离数据重跑 1475/1475 PASS、exit0**（`gtbox-audit-20261218\h18733-selftest-rerun\logs\selftest-20261222-155641.log`）——首轮为未复现的瞬时失败，不宣称首轮通过；后续H UIA与ntragent真机均正常。H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round37-uia-smoke-H18733一次通过）。
+- **最终H1.87.33真实版 ntragent收窄shim复核通过**（主代理直跑；报告`docs\evidence\release-1.87.33-ntragent-verify-2026-12-22.md`，轻量文本证据`tools\compat-library-triage5\evidence\release-1.87.33\`=214,633B无图/缓存）：H PID12324无并发foreignGtbox=0/fgStage 5/5本H/RespondingTrue；t8/16/24/32/40子窗 **luma59.83/60.07/59.72/59.86/60.04、std81.83–81.93、colors1105/1107/1098/1104/1111**；OCR每帧见`全員寝取2…Ver26.08.21`及`开始游戏/继续游戏/设置`，全OCR查gameTitle/Hakabox/Uncaught/TypeError/Error **0命中**；关gameGone379/hostGone381/mainForeground381ms、oldHostWindowsAlive=[]、residualGameProcesses=[]（验收GTBox PID12324由脚本finally清理）。未点开始/正文/H翻译，菜单为游戏官方中文；MZ/MV回归见隔离Debug报告。
+- 产物：GTBox-1.87.33-Setup.exe **95,730,322B（91.3MB）**；zip **104,895,345B（100MB）**；保持排除docs/evidence瘦身。两处dist保留 **1.87.32/1.87.33**；dev/main+主仓库clean。**1.87.19–1.87.33均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机：H库Round10四样本在H1.87.32实际版；Electron隔离Debug真实进屋/见面对话；Chona/Lona候选回退未进版；M10b工具单测/真实项目只读重算；ntragent收窄在最终H1.87.33已复核。无活动GTBox/Game/注入器窗口。
