@@ -46,3 +46,11 @@
 
 ## 6. 最终交付（待构建补齐）
 - 版本1.87.32（仅版本/文档/实验工具，无主产品功能源码改动）；待Debug selftest/H安装/H selftest/UIA/commit/dist与体积补记。
+
+
+## 7. 最终交付记录（2026-12-22 10:55）
+- 代码提交 `61941cf434c300935e396bbd4f3f25ede6b1c064`（1.87.32，干净树构建；相对1.87.31主产品功能源码无改动，仅版本/文档/实验M10工具/验证证据）；docs收尾提交后续补记。
+- Debug 1.87.32+源码构建0错误；仓库根+全新隔离数据 selftest **1476/1476 PASS**（selftest-20261222-104400.log，round36-selftest-final）。
+- H 安装版（Setup来自干净61941cf）GUI/CLI **1.87.32+61941cf4…**；H selftest **1475/1475 PASS**（selftest-20261222-105119.log）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round36-uia-smoke-H18732一次通过）。
+- 产物：GTBox-1.87.32-Setup.exe **95,727,619B（91.3MB）**；zip **104,878,555B（100MB）**；保持排除docs/evidence瘦身（1.87.30 95.7MB/104.8MB、1.87.31 95.7MB/104.9MB同量级）。两处dist保留 **1.87.31/1.87.32**；dev/main+主仓库clean。**1.87.19–1.87.32均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机：H库Round9四样本在H1.87.31实际版无并发4/4通过；M10真实Mobhent4.7.2+四桶实验二进制未改；Lona候选已回退未进版P0未关；Electron无源码改动。最终H1.87.32只做H selftest/UIA冒烟+版本确认（主程序行为同1.87.31；ntragent/unholy等最终H1.87.31验证见前版及本版先生效）。清点无活动GTBox/Game/注入器窗口。
