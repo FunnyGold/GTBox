@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=Loading-
+BOX	1172	629	80	21	Loading-

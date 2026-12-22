@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Chona Loadinc
+BOX	34	8	41	9	Chona
+BOX	1164	744	79	23	Loadinc

@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 正 在 预 热 灯 笼
+BOX	19	9	10	12	0
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	791	399	18	18	0
+BOX	701	433	214	26	〖 测 试 〗 阳 光 牧 场
+BOX	758	505	84	13	正 在 预 热 灯 笼

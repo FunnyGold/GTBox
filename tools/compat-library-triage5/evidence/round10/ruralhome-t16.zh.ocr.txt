@@ -1,0 +1,18 @@
+ENGINE=zh-Hans-CN
+TEXT=The Rural_Homecoming VI vl ， 02 The Rural 0 Homecom R E W R 《 T E 杂 兵 七 夜 个 人 Copyright @ 2019 NTRMAN, AII Rights Reserved. 已 酐 丿 ： 父 二 0 0302j 0 Start Continue Scenarios Config Credits ouit 1
+BOX	34	8	177	11	The Rural_Homecoming VI
+BOX	35	113	26	9	vl ， 02
+BOX	169	356	320	57	The Rural
+BOX	512	422	9	10	0
+BOX	172	425	333	54	Homecom
+BOX	172	493	349	14	R E W R 《 T E 杂 兵 七 夜 个 人
+BOX	453	753	373	18	Copyright @ 2019 NTRMAN, AII Rights Reserved.
+BOX	1009	8	127	11	已 酐 丿 ： 父 二 0 0302j
+BOX	1196	100	8	16	0
+BOX	900	333	48	18	Start
+BOX	901	373	96	17	Continue
+BOX	901	412	99	18	Scenarios
+BOX	900	450	74	26	Config
+BOX	901	490	74	19	Credits
+BOX	900	530	47	18	ouit
+BOX	1244	346	7	14	1

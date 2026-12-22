@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Chona 已 酐 丿 ： 父 二 0 巧 0330 TR
+BOX	10	5	65	16	0 Chona
+BOX	1009	8	127	11	已 酐 丿 ： 父 二 0 巧 0330
+BOX	379	380	248	120	TR

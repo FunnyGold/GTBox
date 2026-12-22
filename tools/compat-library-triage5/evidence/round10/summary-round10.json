@@ -1,0 +1,2552 @@
+{
+  "hc3": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\hc3-h18732",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120326,
+      "lastWriteTime": "2026-12-22T10:47:58.0000000+08:00",
+      "fileVersion": "1.87.32.0",
+      "productVersion": "1.87.32+61941cf434c300935e396bbd4f3f25ede6b1c064",
+      "sha256": "FA7D415448675F3715072D72B23CF325C978C325C565554CFAB015941AF3954B"
+    },
+    "status": "observed",
+    "appPid": 5768,
+    "processes": [],
+    "embedded": null,
+    "stages": {
+      "t10": {
+        "atSec": 10.52,
+        "foregroundAtStage": {
+          "pid": 5768,
+          "process": "GTBox",
+          "title": "GTBox · Henteria Chronicles 3 v20 part 1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 5768,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.5,
+            "workingSetMB": 312.4,
+            "privateMB": 185.8,
+            "threads": 29,
+            "handles": 724
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 50.34,
+          "stdLuma": 68.81,
+          "darkRatio": 0.4792,
+          "nearWhiteRatio": 0.0067,
+          "distinctColors": 1257
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 43.52,
+          "stdLuma": 61.65,
+          "darkRatio": 0.5076,
+          "nearWhiteRatio": 0.0066,
+          "distinctColors": 1276
+        },
+        "hostOCR_zh_excerpt": "0 Henteria Chronicles 3 v20 part 1 门 O 匕",
+        "hostOCR_en_excerpt": "Henteria Chronicles 3 v20 part 1 mon c",
+        "childOCR_excerpt": ""
+      },
+      "t20": {
+        "atSec": 20.54,
+        "foregroundAtStage": {
+          "pid": 5768,
+          "process": "GTBox",
+          "title": "GTBox · Henteria Chronicles 3 v20 part 1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 5768,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.5,
+            "workingSetMB": 309.5,
+            "privateMB": 183.7,
+            "threads": 30,
+            "handles": 727
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 50.35,
+          "stdLuma": 68.8,
+          "darkRatio": 0.4792,
+          "nearWhiteRatio": 0.0065,
+          "distinctColors": 1259
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 43.56,
+          "stdLuma": 61.65,
+          "darkRatio": 0.5078,
+          "nearWhiteRatio": 0.0065,
+          "distinctColors": 1282
+        },
+        "hostOCR_zh_excerpt": "0 Henteria Chronicles 3 v20 part 1",
+        "hostOCR_en_excerpt": "Henteria Chronicles 3 v20 part 1 mon c",
+        "childOCR_excerpt": ""
+      },
+      "t30": {
+        "atSec": 30.09,
+        "foregroundAtStage": {
+          "pid": 11540,
+          "process": "explorer",
+          "title": ""
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 5768,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.58,
+            "workingSetMB": 311.7,
+            "privateMB": 185.1,
+            "threads": 22,
+            "handles": 707
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 50.41,
+          "stdLuma": 68.84,
+          "darkRatio": 0.4791,
+          "nearWhiteRatio": 0.0065,
+          "distinctColors": 1265
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 43.51,
+          "stdLuma": 61.61,
+          "darkRatio": 0.5076,
+          "nearWhiteRatio": 0.0063,
+          "distinctColors": 1292
+        },
+        "hostOCR_zh_excerpt": "0 Henteria Chronicles 3 v20 part 1 门 O 匕",
+        "hostOCR_en_excerpt": "Henteria Chronicles 3 v20 part 1 mon c",
+        "childOCR_excerpt": ""
+      },
+      "t45": {
+        "atSec": 45.45,
+        "foregroundAtStage": {
+          "pid": 5768,
+          "process": "GTBox",
+          "title": "GTBox · Henteria Chronicles 3 v20 part 1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 5768,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.58,
+            "workingSetMB": 309.8,
+            "privateMB": 183.1,
+            "threads": 21,
+            "handles": 704
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 50.34,
+          "stdLuma": 68.77,
+          "darkRatio": 0.4792,
+          "nearWhiteRatio": 0.0066,
+          "distinctColors": 1270
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 43.52,
+          "stdLuma": 61.6,
+          "darkRatio": 0.5078,
+          "nearWhiteRatio": 0.0064,
+          "distinctColors": 1268
+        },
+        "hostOCR_zh_excerpt": "0 Henteria Chronicles 3 v20 part 1 门 O 匕 t憑@河 C",
+        "hostOCR_en_excerpt": "Henteria Chronicles 3 v20 part 1 mon c",
+        "childOCR_excerpt": "GT"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 479,
+      "hostGoneMs": 481,
+      "mainForegroundMs": 481,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x7081A",
+        "pid": 5768,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T13:17:20.6485926+08:00",
+      "appAlive": true,
+      "appPid": 5768,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T13:17:22.1810543+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 5768
+    }
+  },
+  "ruralhome": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ruralhome-h18732",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120326,
+      "lastWriteTime": "2026-12-22T10:47:58.0000000+08:00",
+      "fileVersion": "1.87.32.0",
+      "productVersion": "1.87.32+61941cf434c300935e396bbd4f3f25ede6b1c064",
+      "sha256": "FA7D415448675F3715072D72B23CF325C978C325C565554CFAB015941AF3954B"
+    },
+    "status": "observed",
+    "appPid": 21052,
+    "processes": [
+      {
+        "pid": 19984,
+        "name": "UnityCrashHandler64.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ruralhome\\UnityCrashHandler64.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ruralhome\\UnityCrashHandler64.exe\" --attach 10628 2046285713408",
+        "firstSeenSec": 2.78,
+        "lastSeenSec": 32.12
+      },
+      {
+        "pid": 10628,
+        "name": "Rural Homecoming.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ruralhome\\Rural Homecoming.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ruralhome\\Rural Homecoming.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 2.78,
+        "lastSeenSec": 32.12
+      }
+    ],
+    "embedded": {
+      "atSec": 3.56,
+      "window": {
+        "hwndValue": 393808,
+        "hwnd": "0x60250",
+        "pid": 10628,
+        "tid": 22220,
+        "cls": "UnityWndClass",
+        "title": "Rural Homecoming",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x60802",
+        "owner": "0x0",
+        "rootOwner": "0xB0C1A",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.59,
+        "foregroundAtStage": {
+          "pid": 10628,
+          "process": "Rural Homecoming",
+          "title": "Rural Homecoming"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21052,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 9.23,
+            "workingSetMB": 261.3,
+            "privateMB": 139,
+            "threads": 22,
+            "handles": 601
+          },
+          {
+            "pid": 10628,
+            "name": "Rural Homecoming",
+            "responding": true,
+            "cpuSec": 0.84,
+            "workingSetMB": 111.4,
+            "privateMB": 206.7,
+            "threads": 82,
+            "handles": 736
+          },
+          {
+            "pid": 19984,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 44.58,
+          "stdLuma": 90.79,
+          "darkRatio": 0.785,
+          "nearWhiteRatio": 0.0093,
+          "distinctColors": 67
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "The Rural_Homecoming VI 已 酐 丿 ： 父 二 0 0302j WARNING This is a work Of fiction.All characters depicted in the story a re all above age 1 8 + ． Any resemblance tO actual persons ， living 0 r dead O r actual events is purely coincidental. This media contains material only for ADULTS a n d may include pic- tures and materials that S 0 m e viewers may find offensive. If you a re under the age of 1 8 if such material offen",
+        "hostOCR_en_excerpt": "The_Rural_Homecoming_v1 .O WARNING This is a work of fiction.All characters depicted in the story are all above age 18+. Any resemblance to actual persons, living or dead, or actual events is purely coincidental. This media contains material only for ADULTS and may include pic- tures and materials that some viewers may",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.4,
+        "foregroundAtStage": {
+          "pid": 21052,
+          "process": "GTBox",
+          "title": "GTBox · The_Rural_Homecoming_v1.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21052,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 9.23,
+            "workingSetMB": 261.3,
+            "privateMB": 138.9,
+            "threads": 22,
+            "handles": 601
+          },
+          {
+            "pid": 10628,
+            "name": "Rural Homecoming",
+            "responding": true,
+            "cpuSec": 2.39,
+            "workingSetMB": 163.1,
+            "privateMB": 249.6,
+            "threads": 90,
+            "handles": 847
+          },
+          {
+            "pid": 19984,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 70.94,
+          "stdLuma": 79.75,
+          "darkRatio": 0.1486,
+          "nearWhiteRatio": 0.0017,
+          "distinctColors": 369
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 38.94,
+          "stdLuma": 37.53,
+          "darkRatio": 0.2322,
+          "nearWhiteRatio": 0.0019,
+          "distinctColors": 425
+        },
+        "hostOCR_zh_excerpt": "The Rural_Homecoming VI vl ， 02 The Rural 0 Homecom R E W R 《 T E 杂 兵 七 夜 个 人 Copyright @ 2019 NTRMAN, AII Rights Reserved. 已 酐 丿 ： 父 二 0 0302j 0 Start Continue Scenarios Config Credits ouit 1",
+        "hostOCR_en_excerpt": "The_Rural_Homecoming_v1 .O The Rural Homecom Copyright 0 2019 NTRMAN, All Rights Reserved. Start Continue Scenarios Config Credits Ouit",
+        "childOCR_excerpt": "The Rural 0 Homecom R E W R 《 T 0 杂 兵 七 夜 个 人 丨 Start Continue Scenarios Config Credits ouit 1 Copyright 2019 NTRMAN Ail Rights Reserved."
+      },
+      "t24": {
+        "atSec": 24.6,
+        "foregroundAtStage": {
+          "pid": 21052,
+          "process": "GTBox",
+          "title": "GTBox · The_Rural_Homecoming_v1.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21052,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 9.23,
+            "workingSetMB": 261.3,
+            "privateMB": 138.9,
+            "threads": 20,
+            "handles": 601
+          },
+          {
+            "pid": 10628,
+            "name": "Rural Homecoming",
+            "responding": true,
+            "cpuSec": 4.59,
+            "workingSetMB": 201.8,
+            "privateMB": 283.8,
+            "threads": 91,
+            "handles": 877
+          },
+          {
+            "pid": 19984,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 71.35,
+          "stdLuma": 80.49,
+          "darkRatio": 0.1869,
+          "nearWhiteRatio": 0.0018,
+          "distinctColors": 411
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 38.97,
+          "stdLuma": 37.55,
+          "darkRatio": 0.232,
+          "nearWhiteRatio": 0.0019,
+          "distinctColors": 430
+        },
+        "hostOCR_zh_excerpt": "The Rural_Homecoming VI The Rural Homecom1' R E W R 《 T E 杂 兵 七 夜 个 人 0 已 酐 丿 ： 父 二 0 0302j 0 1 丨 Start Continue Scenarios Config Credits ouit Copyright @ 2019 NTRMAN, AII Rights Reserved.",
+        "hostOCR_en_excerpt": "The_Rural_Homecoming_v1 .O The Rural Homecomi Copyright 0 2019 NTRMAN, All Rights Reserved. Start Continue Scenarios Config Credits Ouit",
+        "childOCR_excerpt": "The Rural 0 Homecom R E W R 《 T E 杂 兵 七 夜 个 人 丨 Start Continue Scenarios Config 0 ℃ dits ouit 1 Copyright @ 2019 NTRMAN, AII Rights Reserved."
+      },
+      "t32": {
+        "atSec": 32.12,
+        "foregroundAtStage": {
+          "pid": 21052,
+          "process": "GTBox",
+          "title": "GTBox · The_Rural_Homecoming_v1.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21052,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 9.25,
+            "workingSetMB": 254.1,
+            "privateMB": 132,
+            "threads": 18,
+            "handles": 597
+          },
+          {
+            "pid": 10628,
+            "name": "Rural Homecoming",
+            "responding": true,
+            "cpuSec": 6.45,
+            "workingSetMB": 192.3,
+            "privateMB": 274.2,
+            "threads": 90,
+            "handles": 877
+          },
+          {
+            "pid": 19984,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 71.37,
+          "stdLuma": 80.48,
+          "darkRatio": 0.1869,
+          "nearWhiteRatio": 0.0018,
+          "distinctColors": 413
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 39.01,
+          "stdLuma": 37.58,
+          "darkRatio": 0.2319,
+          "nearWhiteRatio": 0.0019,
+          "distinctColors": 434
+        },
+        "hostOCR_zh_excerpt": "The Rural_Homecoming VI The Rural Homecom1' R E W R 《 T E 杂 兵 七 夜 个 人 已 酐 丿 ： 父 二 0 0302j 0 丨 Start Continue Scenarios Config Credits ouit 1 Copyright @ 2019 NTRMAN, AII Rights Reserved.",
+        "hostOCR_en_excerpt": "The_Rural_Homecoming_v1 .O The Rural Homecomi Copyright 0 2019 NTRMAN, All Rights Reserved. Start Continue Scenarios Config Credits Ouit",
+        "childOCR_excerpt": "The Rural 0 Homecom R E 》 W R 《 T E 杂 兵 七 夜 个 人 丨 Start Continue ScenariOS Config Credits ouit 1 Copyright @ 2019 NTRMAN, AII Right$ Reserved."
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 2192,
+      "hostGoneMs": 2192,
+      "mainForegroundMs": 2192,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x1803E8",
+        "pid": 21052,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T13:19:52.2544108+08:00",
+      "appAlive": true,
+      "appPid": 21052,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T13:19:53.7447249+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 21052
+    }
+  },
+  "chona_long": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\chona-h18732-long",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120326,
+      "lastWriteTime": "2026-12-22T10:47:58.0000000+08:00",
+      "fileVersion": "1.87.32.0",
+      "productVersion": "1.87.32+61941cf434c300935e396bbd4f3f25ede6b1c064",
+      "sha256": "FA7D415448675F3715072D72B23CF325C978C325C565554CFAB015941AF3954B"
+    },
+    "status": "observed",
+    "appPid": 11008,
+    "processes": [
+      {
+        "pid": 13812,
+        "name": "Chona.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\Chona.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\Chona.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.71,
+        "lastSeenSec": 85.45
+      },
+      {
+        "pid": 17384,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\UnityCrashHandler32.exe\" --attach 13812 16388096",
+        "firstSeenSec": 1.39,
+        "lastSeenSec": 85.45
+      }
+    ],
+    "embedded": {
+      "atSec": 2.04,
+      "window": {
+        "hwndValue": 589864,
+        "hwnd": "0x90028",
+        "pid": 13812,
+        "tid": 15832,
+        "cls": "UnityWndClass",
+        "title": "Chona",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x30B3E",
+        "owner": "0x0",
+        "rootOwner": "0x40ADC",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t10": {
+        "atSec": 10.27,
+        "foregroundAtStage": {
+          "pid": 13812,
+          "process": "Chona",
+          "title": "Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 11008,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.44,
+            "workingSetMB": 252.8,
+            "privateMB": 132.8,
+            "threads": 22,
+            "handles": 599
+          },
+          {
+            "pid": 13812,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 0.91,
+            "workingSetMB": 125.9,
+            "privateMB": 205.5,
+            "threads": 105,
+            "handles": 1039
+          },
+          {
+            "pid": 17384,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 43.47,
+          "stdLuma": 87.19,
+          "darkRatio": 0.7525,
+          "nearWhiteRatio": 0,
+          "distinctColors": 55
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0330 TR",
+        "hostOCR_en_excerpt": "Chona",
+        "childOCR_excerpt": ""
+      },
+      "t20": {
+        "atSec": 20.37,
+        "foregroundAtStage": {
+          "pid": 11008,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 11008,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.45,
+            "workingSetMB": 252.7,
+            "privateMB": 132.7,
+            "threads": 20,
+            "handles": 599
+          },
+          {
+            "pid": 13812,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.33,
+            "workingSetMB": 135.7,
+            "privateMB": 214.3,
+            "threads": 105,
+            "handles": 1087
+          },
+          {
+            "pid": 17384,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0330 Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t30": {
+        "atSec": 30.46,
+        "foregroundAtStage": {
+          "pid": 11008,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 11008,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.47,
+            "workingSetMB": 250,
+            "privateMB": 130.4,
+            "threads": 18,
+            "handles": 595
+          },
+          {
+            "pid": 13812,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.33,
+            "workingSetMB": 135.7,
+            "privateMB": 214.2,
+            "threads": 104,
+            "handles": 1084
+          },
+          {
+            "pid": 17384,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0330 Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t40": {
+        "atSec": 40.07,
+        "foregroundAtStage": {
+          "pid": 11008,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 11008,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.48,
+            "workingSetMB": 250.2,
+            "privateMB": 130.5,
+            "threads": 18,
+            "handles": 595
+          },
+          {
+            "pid": 13812,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.33,
+            "workingSetMB": 135.7,
+            "privateMB": 214.2,
+            "threads": 104,
+            "handles": 1084
+          },
+          {
+            "pid": 17384,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0330 Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t55": {
+        "atSec": 55.12,
+        "foregroundAtStage": {
+          "pid": 11008,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 11008,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.48,
+            "workingSetMB": 250.1,
+            "privateMB": 130.5,
+            "threads": 16,
+            "handles": 594
+          },
+          {
+            "pid": 13812,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.33,
+            "workingSetMB": 135.7,
+            "privateMB": 214.2,
+            "threads": 104,
+            "handles": 1084
+          },
+          {
+            "pid": 17384,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0330 Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t70": {
+        "atSec": 70.62,
+        "foregroundAtStage": {
+          "pid": 11008,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 11008,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.48,
+            "workingSetMB": 249.1,
+            "privateMB": 130.2,
+            "threads": 14,
+            "handles": 594
+          },
+          {
+            "pid": 13812,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.33,
+            "workingSetMB": 135.6,
+            "privateMB": 214,
+            "threads": 101,
+            "handles": 1083
+          },
+          {
+            "pid": 17384,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.4,
+            "privateMB": 1.7,
+            "threads": 3,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0330 Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t85": {
+        "atSec": 85.45,
+        "foregroundAtStage": {
+          "pid": 11008,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 11008,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.48,
+            "workingSetMB": 249.1,
+            "privateMB": 130.2,
+            "threads": 14,
+            "handles": 594
+          },
+          {
+            "pid": 13812,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.33,
+            "workingSetMB": 135.6,
+            "privateMB": 214,
+            "threads": 101,
+            "handles": 1083
+          },
+          {
+            "pid": 17384,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.4,
+            "privateMB": 1.7,
+            "threads": 3,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0330 Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1010,
+      "hostGoneMs": 1010,
+      "mainForegroundMs": 1010,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x40CE8",
+        "pid": 11008,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T13:36:30.6488937+08:00",
+      "appAlive": true,
+      "appPid": 11008,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T13:36:32.0937809+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 11008
+    }
+  },
+  "chona_short": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\chona-h18732",
+    "quality": "valid_short",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120326,
+      "lastWriteTime": "2026-12-22T10:47:58.0000000+08:00",
+      "fileVersion": "1.87.32.0",
+      "productVersion": "1.87.32+61941cf434c300935e396bbd4f3f25ede6b1c064",
+      "sha256": "FA7D415448675F3715072D72B23CF325C978C325C565554CFAB015941AF3954B"
+    },
+    "status": "observed",
+    "appPid": 9408,
+    "processes": [
+      {
+        "pid": 21936,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\UnityCrashHandler32.exe\" --attach 20156 16125952",
+        "firstSeenSec": 1.62,
+        "lastSeenSec": 24.48
+      },
+      {
+        "pid": 20156,
+        "name": "Chona.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\Chona.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\chona\\Chona.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.81,
+        "lastSeenSec": 24.48
+      }
+    ],
+    "embedded": {
+      "atSec": 2.37,
+      "window": {
+        "hwndValue": 854788,
+        "hwnd": "0xD0B04",
+        "pid": 20156,
+        "tid": 5452,
+        "cls": "UnityWndClass",
+        "title": "Chona",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x50802",
+        "owner": "0x0",
+        "rootOwner": "0xC0372",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          800,
+          600
+        ],
+        "client": [
+          800,
+          600
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.3333333333333333,
+        "clientAspect": 1.3333333333333333
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.43,
+        "foregroundAtStage": {
+          "pid": 20156,
+          "process": "Chona",
+          "title": "Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 9408,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.84,
+            "workingSetMB": 252.7,
+            "privateMB": 133.1,
+            "threads": 22,
+            "handles": 601
+          },
+          {
+            "pid": 20156,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.14,
+            "workingSetMB": 145.4,
+            "privateMB": 225.4,
+            "threads": 105,
+            "handles": 1037
+          },
+          {
+            "pid": 21936,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 42.94,
+          "stdLuma": 90.25,
+          "darkRatio": 0.7999,
+          "nearWhiteRatio": 0.0096,
+          "distinctColors": 44
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 1.61,
+          "stdLuma": 6.16,
+          "darkRatio": 0.9254,
+          "nearWhiteRatio": 0,
+          "distinctColors": 14
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0302j",
+        "hostOCR_en_excerpt": "Chona T C) C) LKIT",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.65,
+        "foregroundAtStage": {
+          "pid": 9408,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 9408,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.84,
+            "workingSetMB": 252.7,
+            "privateMB": 133.1,
+            "threads": 22,
+            "handles": 601
+          },
+          {
+            "pid": 20156,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.81,
+            "workingSetMB": 136,
+            "privateMB": 214.8,
+            "threads": 105,
+            "handles": 1083
+          },
+          {
+            "pid": 21936,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 42
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0302j Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t24": {
+        "atSec": 24.48,
+        "foregroundAtStage": {
+          "pid": 9408,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 9408,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.84,
+            "workingSetMB": 252.7,
+            "privateMB": 133,
+            "threads": 20,
+            "handles": 601
+          },
+          {
+            "pid": 20156,
+            "name": "Chona",
+            "responding": true,
+            "cpuSec": 1.81,
+            "workingSetMB": 136.1,
+            "privateMB": 214.8,
+            "threads": 105,
+            "handles": 1083
+          },
+          {
+            "pid": 21936,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.34,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 42
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 0 巧 0302j Loadirw",
+        "hostOCR_en_excerpt": "Chona Loadinc",
+        "childOCR_excerpt": "Loading-"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1059,
+      "hostGoneMs": 1059,
+      "mainForegroundMs": 1059,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x2107CA",
+        "pid": 9408,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T13:18:32.5451199+08:00",
+      "appAlive": true,
+      "appPid": 9408,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T13:18:34.0605897+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 9408
+    }
+  },
+  "seedwife_r1": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\seedwife-h18732",
+    "quality": "contaminated",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120326,
+      "lastWriteTime": "2026-12-22T10:47:58.0000000+08:00",
+      "fileVersion": "1.87.32.0",
+      "productVersion": "1.87.32+61941cf434c300935e396bbd4f3f25ede6b1c064",
+      "sha256": "FA7D415448675F3715072D72B23CF325C978C325C565554CFAB015941AF3954B"
+    },
+    "status": "observed",
+    "appPid": 18412,
+    "processes": [
+      {
+        "pid": 10696,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\UnityCrashHandler32.exe\" --attach 7184 3936256",
+        "firstSeenSec": 1.67,
+        "lastSeenSec": 32.05
+      },
+      {
+        "pid": 7184,
+        "name": "SeedMyWife.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\SeedMyWife.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\SeedMyWife.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 1.67,
+        "lastSeenSec": 32.05
+      }
+    ],
+    "embedded": {
+      "atSec": 3.5,
+      "window": {
+        "hwndValue": 3671856,
+        "hwnd": "0x380730",
+        "pid": 7184,
+        "tid": 5360,
+        "cls": "UnityWndClass",
+        "title": "SeedMyWife",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x40ACE",
+        "owner": "0x0",
+        "rootOwner": "0xA0AE2",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.43,
+        "foregroundAtStage": {
+          "pid": 3984,
+          "process": "Sunmeadow Ranch",
+          "title": "Sunmeadow Ranch"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21892,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18412,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.03,
+            "workingSetMB": 252.7,
+            "privateMB": 132.7,
+            "threads": 22,
+            "handles": 603
+          },
+          {
+            "pid": 7184,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 0.97,
+            "workingSetMB": 117.7,
+            "privateMB": 199.2,
+            "threads": 105,
+            "handles": 1002
+          },
+          {
+            "pid": 10696,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.13,
+          "stdLuma": 87.62,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 42
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 40 CE 〕",
+        "hostOCR_en_excerpt": "seed My Wife",
+        "childOCR_excerpt": "Loading• ．"
+      },
+      "t16": {
+        "atSec": 16.76,
+        "foregroundAtStage": {
+          "pid": 18412,
+          "process": "GTBox",
+          "title": "GTBox · Seed My Wife"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21892,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18412,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.05,
+            "workingSetMB": 252.7,
+            "privateMB": 132.7,
+            "threads": 22,
+            "handles": 603
+          },
+          {
+            "pid": 7184,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 1.09,
+            "workingSetMB": 122.7,
+            "privateMB": 203.3,
+            "threads": 105,
+            "handles": 1009
+          },
+          {
+            "pid": 10696,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.18,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8112,
+          "nearWhiteRatio": 0,
+          "distinctColors": 48
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 40 CE 〕 Loading.",
+        "hostOCR_en_excerpt": "seed My Wife Loading...",
+        "childOCR_excerpt": "Loading• ．"
+      },
+      "t24": {
+        "atSec": 24.62,
+        "foregroundAtStage": {
+          "pid": 3984,
+          "process": "Sunmeadow Ranch",
+          "title": "Sunmeadow Ranch"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21892,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18412,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.05,
+            "workingSetMB": 252.6,
+            "privateMB": 132.6,
+            "threads": 19,
+            "handles": 600
+          },
+          {
+            "pid": 7184,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 1.09,
+            "workingSetMB": 122.7,
+            "privateMB": 203.3,
+            "threads": 105,
+            "handles": 1009
+          },
+          {
+            "pid": 10696,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.18,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8112,
+          "nearWhiteRatio": 0,
+          "distinctColors": 48
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 40 CE 〕 Loading.",
+        "hostOCR_en_excerpt": "seed My Wife Loading...",
+        "childOCR_excerpt": "Loading• ．"
+      },
+      "t32": {
+        "atSec": 32.05,
+        "foregroundAtStage": {
+          "pid": 18412,
+          "process": "GTBox",
+          "title": "GTBox · Seed My Wife"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21892,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18412,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.05,
+            "workingSetMB": 249.9,
+            "privateMB": 130.1,
+            "threads": 18,
+            "handles": 597
+          },
+          {
+            "pid": 7184,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 1.09,
+            "workingSetMB": 122.6,
+            "privateMB": 203.2,
+            "threads": 104,
+            "handles": 1006
+          },
+          {
+            "pid": 10696,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.18,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8112,
+          "nearWhiteRatio": 0,
+          "distinctColors": 48
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 40 CE 〕 Loading.",
+        "hostOCR_en_excerpt": "seed My Wife Loading...",
+        "childOCR_excerpt": "Loading• ．"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1484,
+      "hostGoneMs": 1484,
+      "mainForegroundMs": 1484,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x50C04",
+        "pid": 18412,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T13:45:52.6560944+08:00",
+      "appAlive": true,
+      "appPid": 18412,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T13:45:54.1915252+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 18412
+    }
+  },
+  "seedwife_r2": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\seedwife-h18732-r2",
+    "quality": "contaminated",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120326,
+      "lastWriteTime": "2026-12-22T10:47:58.0000000+08:00",
+      "fileVersion": "1.87.32.0",
+      "productVersion": "1.87.32+61941cf434c300935e396bbd4f3f25ede6b1c064",
+      "sha256": "FA7D415448675F3715072D72B23CF325C978C325C565554CFAB015941AF3954B"
+    },
+    "status": "observed",
+    "appPid": 18728,
+    "processes": [
+      {
+        "pid": 18528,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\UnityCrashHandler32.exe\" --attach 5540 6688768",
+        "firstSeenSec": 1.51,
+        "lastSeenSec": 32.67
+      },
+      {
+        "pid": 5540,
+        "name": "SeedMyWife.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\SeedMyWife.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\SeedMyWife.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 1.51,
+        "lastSeenSec": 32.67
+      }
+    ],
+    "embedded": {
+      "atSec": 2.27,
+      "window": {
+        "hwndValue": 1051590,
+        "hwnd": "0x100BC6",
+        "pid": 5540,
+        "tid": 11708,
+        "cls": "UnityWndClass",
+        "title": "SeedMyWife",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x80AA8",
+        "owner": "0x0",
+        "rootOwner": "0x50C12",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.22,
+        "foregroundAtStage": {
+          "pid": 11932,
+          "process": "Sunmeadow Ranch",
+          "title": "Sunmeadow Ranch"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21792,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18728,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.08,
+            "workingSetMB": 253,
+            "privateMB": 133.4,
+            "threads": 21,
+            "handles": 593
+          },
+          {
+            "pid": 5540,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 1.39,
+            "workingSetMB": 122.7,
+            "privateMB": 203.2,
+            "threads": 105,
+            "handles": 1008
+          },
+          {
+            "pid": 18528,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.17,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8112,
+          "nearWhiteRatio": 0,
+          "distinctColors": 41
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 0 0 蜀 Loading.",
+        "hostOCR_en_excerpt": "seed My Wife Loading...",
+        "childOCR_excerpt": "Loading• ．"
+      },
+      "t16": {
+        "atSec": 16.21,
+        "foregroundAtStage": {
+          "pid": 11932,
+          "process": "Sunmeadow Ranch",
+          "title": "Sunmeadow Ranch"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21792,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18728,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.08,
+            "workingSetMB": 253,
+            "privateMB": 133.4,
+            "threads": 21,
+            "handles": 593
+          },
+          {
+            "pid": 5540,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 1.41,
+            "workingSetMB": 122.7,
+            "privateMB": 203.2,
+            "threads": 105,
+            "handles": 1008
+          },
+          {
+            "pid": 18528,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.18,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8112,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 0 0 蜀 Loading.",
+        "hostOCR_en_excerpt": "seed My Wife Loading...",
+        "childOCR_excerpt": "Loading• ．"
+      },
+      "t24": {
+        "atSec": 24.69,
+        "foregroundAtStage": {
+          "pid": 11932,
+          "process": "Sunmeadow Ranch",
+          "title": "Sunmeadow Ranch"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21792,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18728,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.08,
+            "workingSetMB": 253,
+            "privateMB": 133.3,
+            "threads": 19,
+            "handles": 590
+          },
+          {
+            "pid": 5540,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 1.41,
+            "workingSetMB": 122.7,
+            "privateMB": 203.2,
+            "threads": 105,
+            "handles": 1008
+          },
+          {
+            "pid": 18528,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.18,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8112,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 0 0 蜀 Loading.",
+        "hostOCR_en_excerpt": "seed My Wife Loading...",
+        "childOCR_excerpt": "Loading• ．"
+      },
+      "t32": {
+        "atSec": 32.67,
+        "foregroundAtStage": {
+          "pid": 18728,
+          "process": "GTBox",
+          "title": "GTBox · Seed My Wife"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 21792,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-electron\\app-r10\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 18728,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.08,
+            "workingSetMB": 250.8,
+            "privateMB": 131.4,
+            "threads": 18,
+            "handles": 589
+          },
+          {
+            "pid": 5540,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 1.41,
+            "workingSetMB": 122.7,
+            "privateMB": 203.1,
+            "threads": 104,
+            "handles": 1005
+          },
+          {
+            "pid": 18528,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.18,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8112,
+          "nearWhiteRatio": 0,
+          "distinctColors": 43
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.31,
+          "stdLuma": 5.93,
+          "darkRatio": 0.9959,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife 已 酐 丿 ： 父 二 0 0 蜀 Loading.",
+        "hostOCR_en_excerpt": "seed My Wife Loading...",
+        "childOCR_excerpt": "Loading• ．"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1230,
+      "hostGoneMs": 1230,
+      "mainForegroundMs": 1230,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x100AAC",
+        "pid": 18728,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T13:49:26.4492051+08:00",
+      "appAlive": true,
+      "appPid": 18728,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T13:49:28.0369958+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 18728
+    }
+  },
+  "seedwife_r3": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\seedwife-h18732-r3",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120326,
+      "lastWriteTime": "2026-12-22T10:47:58.0000000+08:00",
+      "fileVersion": "1.87.32.0",
+      "productVersion": "1.87.32+61941cf434c300935e396bbd4f3f25ede6b1c064",
+      "sha256": "FA7D415448675F3715072D72B23CF325C978C325C565554CFAB015941AF3954B"
+    },
+    "status": "observed",
+    "appPid": 21132,
+    "processes": [
+      {
+        "pid": 12708,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\UnityCrashHandler32.exe\" --attach 8956 1642496",
+        "firstSeenSec": 1.32,
+        "lastSeenSec": 45.43
+      },
+      {
+        "pid": 8956,
+        "name": "SeedMyWife.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\SeedMyWife.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seedwife\\SeedMyWife.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.68,
+        "lastSeenSec": 45.43
+      }
+    ],
+    "embedded": {
+      "atSec": 1.96,
+      "window": {
+        "hwndValue": 920402,
+        "hwnd": "0xE0B52",
+        "pid": 8956,
+        "tid": 14748,
+        "cls": "UnityWndClass",
+        "title": "SeedMyWife",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0xD0C28",
+        "owner": "0x0",
+        "rootOwner": "0x130B90",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t10": {
+        "atSec": 10.33,
+        "foregroundAtStage": {
+          "pid": 8956,
+          "process": "SeedMyWife",
+          "title": "SeedMyWife"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21132,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.28,
+            "workingSetMB": 253.4,
+            "privateMB": 133.5,
+            "threads": 22,
+            "handles": 600
+          },
+          {
+            "pid": 8956,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 2.81,
+            "workingSetMB": 214,
+            "privateMB": 285.6,
+            "threads": 110,
+            "handles": 1174
+          },
+          {
+            "pid": 12708,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 47.11,
+          "stdLuma": 84.97,
+          "darkRatio": 0.4554,
+          "nearWhiteRatio": 0,
+          "distinctColors": 85
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 8.72,
+          "stdLuma": 10.84,
+          "darkRatio": 0.5627,
+          "nearWhiteRatio": 0,
+          "distinctColors": 59
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS 已 酐 丿 ： 父 二 0 誕 〕 QUIT",
+        "hostOCR_en_excerpt": "seed My Wife language: Erglish START Seed EXTRA CONFIG CREDITS OXDOC28) NTE QUIT",
+        "childOCR_excerpt": "language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS QUIT"
+      },
+      "t20": {
+        "atSec": 20,
+        "foregroundAtStage": {
+          "pid": 21132,
+          "process": "GTBox",
+          "title": "GTBox · Seed My Wife"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21132,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.28,
+            "workingSetMB": 253.4,
+            "privateMB": 133.4,
+            "threads": 20,
+            "handles": 600
+          },
+          {
+            "pid": 8956,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 2.92,
+            "workingSetMB": 213.9,
+            "privateMB": 284.6,
+            "threads": 108,
+            "handles": 1150
+          },
+          {
+            "pid": 12708,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 47.11,
+          "stdLuma": 84.97,
+          "darkRatio": 0.4554,
+          "nearWhiteRatio": 0,
+          "distinctColors": 85
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 8.72,
+          "stdLuma": 10.84,
+          "darkRatio": 0.5627,
+          "nearWhiteRatio": 0,
+          "distinctColors": 59
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS 已 酐 丿 ： 父 二 0 誕 〕 QUIT",
+        "hostOCR_en_excerpt": "seed My Wife language: Erglish START Seed EXTRA CONFIG CREDITS OXDOC28) NTE QUIT",
+        "childOCR_excerpt": "language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS QUIT"
+      },
+      "t30": {
+        "atSec": 30.03,
+        "foregroundAtStage": {
+          "pid": 21132,
+          "process": "GTBox",
+          "title": "GTBox · Seed My Wife"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21132,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.3,
+            "workingSetMB": 253.3,
+            "privateMB": 133.2,
+            "threads": 17,
+            "handles": 593
+          },
+          {
+            "pid": 8956,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 2.92,
+            "workingSetMB": 213.9,
+            "privateMB": 284.6,
+            "threads": 107,
+            "handles": 1147
+          },
+          {
+            "pid": 12708,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.4,
+            "privateMB": 1.7,
+            "threads": 3,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 47.11,
+          "stdLuma": 84.97,
+          "darkRatio": 0.4554,
+          "nearWhiteRatio": 0,
+          "distinctColors": 85
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 8.72,
+          "stdLuma": 10.84,
+          "darkRatio": 0.5627,
+          "nearWhiteRatio": 0,
+          "distinctColors": 59
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS 已 酐 丿 ： 父 二 0 誕 〕 QUIT",
+        "hostOCR_en_excerpt": "seed My Wife language: Erglish START Seed EXTRA CONFIG CREDITS OXDOC28) NTE QUIT",
+        "childOCR_excerpt": "language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS QUIT"
+      },
+      "t45": {
+        "atSec": 45.43,
+        "foregroundAtStage": {
+          "pid": 21132,
+          "process": "GTBox",
+          "title": "GTBox · Seed My Wife"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21132,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.3,
+            "workingSetMB": 251.3,
+            "privateMB": 131.8,
+            "threads": 19,
+            "handles": 599
+          },
+          {
+            "pid": 8956,
+            "name": "SeedMyWife",
+            "responding": true,
+            "cpuSec": 2.92,
+            "workingSetMB": 213.8,
+            "privateMB": 282.4,
+            "threads": 105,
+            "handles": 1135
+          },
+          {
+            "pid": 12708,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.4,
+            "privateMB": 1.7,
+            "threads": 3,
+            "handles": 148
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 47.11,
+          "stdLuma": 84.97,
+          "darkRatio": 0.4554,
+          "nearWhiteRatio": 0,
+          "distinctColors": 85
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 8.72,
+          "stdLuma": 10.84,
+          "darkRatio": 0.5627,
+          "nearWhiteRatio": 0,
+          "distinctColors": 59
+        },
+        "hostOCR_zh_excerpt": "0 Seed My Wife language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS 已 酐 丿 ： 父 二 0 誕 〕 QUIT",
+        "hostOCR_en_excerpt": "seed My Wife language: Erglish START Seed EXTRA CONFIG CREDITS OXDOC28) NTE QUIT",
+        "childOCR_excerpt": "language. E@ish STA RT Seed EXTR A C 0 N 同 G C R E DITS QUIT"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1134,
+      "hostGoneMs": 1134,
+      "mainForegroundMs": 1134,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0xC0B24",
+        "pid": 21132,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T13:57:28.9184493+08:00",
+      "appAlive": true,
+      "appPid": 21132,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T13:57:30.3524097+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 21132
+    }
+  }
+}

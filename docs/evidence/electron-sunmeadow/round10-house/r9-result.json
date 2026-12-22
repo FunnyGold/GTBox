@@ -1,0 +1,712 @@
+{
+  "tag": "round10-house",
+  "startedAt": "2026-12-22T05:26:57.406Z",
+  "tx": 10,
+  "tz": 12.35,
+  "logs": [],
+  "steps": [
+    {
+      "i": 1,
+      "wp": 0,
+      "wpName": "south-of-lamppost",
+      "at": "2026-12-22T05:27:12.200Z",
+      "key": "D",
+      "ms": 420,
+      "from": [
+        10.031,
+        13.289
+      ],
+      "to": [
+        11.417,
+        13.289
+      ],
+      "distBefore": 1.907,
+      "movedBy": 1.386
+    },
+    {
+      "i": 2,
+      "wp": 0,
+      "wpName": "south-of-lamppost",
+      "at": "2026-12-22T05:27:12.617Z",
+      "key": "S",
+      "ms": 182,
+      "from": [
+        11.417,
+        13.289
+      ],
+      "to": [
+        11.417,
+        13.928
+      ],
+      "distBefore": 0.808,
+      "movedBy": 0.64
+    },
+    {
+      "i": 3,
+      "wp": 0,
+      "wpName": "south-of-lamppost",
+      "at": "2026-12-22T05:27:12.928Z",
+      "key": "D",
+      "ms": 110,
+      "from": [
+        11.417,
+        13.928
+      ],
+      "to": [
+        11.843,
+        13.928
+      ],
+      "distBefore": 0.39,
+      "movedBy": 0.427
+    },
+    {
+      "i": 5,
+      "wp": 1,
+      "wpName": "stairs-foot",
+      "at": "2026-12-22T05:27:13.557Z",
+      "key": "D",
+      "ms": 420,
+      "from": [
+        11.843,
+        13.928
+      ],
+      "to": [
+        13.009,
+        13.928
+      ],
+      "distBefore": 2.168,
+      "movedBy": 1.166
+    },
+    {
+      "i": 6,
+      "wp": 1,
+      "wpName": "stairs-foot",
+      "at": "2026-12-22T05:27:14.008Z",
+      "key": "D",
+      "ms": 229,
+      "from": [
+        13.009,
+        13.928
+      ],
+      "to": [
+        13.808,
+        13.928
+      ],
+      "distBefore": 1.015,
+      "movedBy": 0.799
+    },
+    {
+      "i": 7,
+      "wp": 1,
+      "wpName": "stairs-foot",
+      "at": "2026-12-22T05:27:14.327Z",
+      "key": "S",
+      "ms": 110,
+      "from": [
+        13.808,
+        13.928
+      ],
+      "to": [
+        13.808,
+        14.355
+      ],
+      "distBefore": 0.293,
+      "movedBy": 0.427
+    },
+    {
+      "i": 8,
+      "wp": 1,
+      "wpName": "stairs-foot",
+      "at": "2026-12-22T05:27:14.678Z",
+      "key": "W",
+      "ms": 110,
+      "from": [
+        13.808,
+        14.355
+      ],
+      "to": [
+        13.808,
+        13.929
+      ],
+      "distBefore": 0.28,
+      "movedBy": 0.426
+    },
+    {
+      "i": 9,
+      "wp": 1,
+      "wpName": "stairs-foot",
+      "at": "2026-12-22T05:27:15.016Z",
+      "key": "S",
+      "ms": 110,
+      "from": [
+        13.808,
+        13.929
+      ],
+      "to": [
+        13.808,
+        14.356
+      ],
+      "distBefore": 0.292,
+      "movedBy": 0.427
+    },
+    {
+      "i": 10,
+      "wp": 1,
+      "wpName": "stairs-foot",
+      "at": "2026-12-22T05:27:15.323Z",
+      "key": "W",
+      "ms": 110,
+      "from": [
+        13.808,
+        14.356
+      ],
+      "to": [
+        13.808,
+        13.876
+      ],
+      "distBefore": 0.281,
+      "movedBy": 0.48
+    },
+    {
+      "i": 11,
+      "wp": 1,
+      "wpName": "stairs-foot",
+      "at": "2026-12-22T05:27:15.615Z",
+      "key": "S",
+      "ms": 110,
+      "from": [
+        13.808,
+        13.876
+      ],
+      "to": [
+        13.808,
+        14.302
+      ],
+      "distBefore": 0.335,
+      "movedBy": 0.426
+    },
+    {
+      "i": 13,
+      "wp": 2,
+      "wpName": "terrace-top",
+      "at": "2026-12-22T05:27:16.224Z",
+      "key": "W",
+      "ms": 420,
+      "from": [
+        13.808,
+        14.302
+      ],
+      "to": [
+        13.808,
+        12.916
+      ],
+      "distBefore": 2.908,
+      "movedBy": 1.386
+    },
+    {
+      "i": 14,
+      "wp": 2,
+      "wpName": "terrace-top",
+      "at": "2026-12-22T05:27:16.744Z",
+      "key": "W",
+      "ms": 344,
+      "from": [
+        13.808,
+        12.916
+      ],
+      "to": [
+        13.808,
+        11.796
+      ],
+      "distBefore": 1.528,
+      "movedBy": 1.12
+    },
+    {
+      "i": 15,
+      "wp": 2,
+      "wpName": "terrace-top",
+      "at": "2026-12-22T05:27:17.056Z",
+      "key": "W",
+      "ms": 110,
+      "from": [
+        13.808,
+        11.796
+      ],
+      "to": [
+        13.808,
+        11.423
+      ],
+      "distBefore": 0.44,
+      "movedBy": 0.373
+    },
+    {
+      "i": 17,
+      "wp": 3,
+      "wpName": "house-door-front",
+      "at": "2026-12-22T05:27:17.689Z",
+      "key": "A",
+      "ms": 420,
+      "from": [
+        13.808,
+        11.423
+      ],
+      "to": [
+        12.423,
+        11.423
+      ],
+      "distBefore": 4,
+      "movedBy": 1.386
+    },
+    {
+      "i": 18,
+      "wp": 3,
+      "wpName": "house-door-front",
+      "at": "2026-12-22T05:27:18.292Z",
+      "key": "A",
+      "ms": 420,
+      "from": [
+        12.423,
+        11.423
+      ],
+      "to": [
+        11.089,
+        11.423
+      ],
+      "distBefore": 2.714,
+      "movedBy": 1.333
+    },
+    {
+      "i": 19,
+      "wp": 3,
+      "wpName": "house-door-front",
+      "at": "2026-12-22T05:27:18.873Z",
+      "key": "W",
+      "ms": 369,
+      "from": [
+        11.089,
+        11.423
+      ],
+      "to": [
+        11.089,
+        10.197
+      ],
+      "distBefore": 1.638,
+      "movedBy": 1.226
+    },
+    {
+      "i": 20,
+      "wp": 3,
+      "wpName": "house-door-front",
+      "at": "2026-12-22T05:27:19.298Z",
+      "key": "A",
+      "ms": 232,
+      "from": [
+        11.089,
+        10.197
+      ],
+      "to": [
+        10.396,
+        10.197
+      ],
+      "distBefore": 1.089,
+      "movedBy": 0.693
+    },
+    {
+      "i": 21,
+      "wp": 3,
+      "wpName": "house-door-front",
+      "at": "2026-12-22T05:27:19.652Z",
+      "key": "A",
+      "ms": 110,
+      "from": [
+        10.396,
+        10.197
+      ],
+      "to": [
+        9.97,
+        10.197
+      ],
+      "distBefore": 0.396,
+      "movedBy": 0.427
+    }
+  ],
+  "states": [],
+  "snapshots": [],
+  "shots": [
+    {
+      "name": "r9-title",
+      "at": "2026-12-22T05:26:58.640Z",
+      "png": "r9-title.png",
+      "textZh": "（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ GT 测 试 〗 在 p•tr•on 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。 〖 釘 测 试 〕 赞 助 开 发 者 （ 测 试 〕 继 续 游 戏 www.patrean.com/c/ChunchunmaruDev"
+    },
+    {
+      "name": "r9-choice",
+      "at": "2026-12-22T05:27:03.105Z",
+      "png": "r9-choice.png",
+      "textZh": "SUNMEADOW. RANCH 、 、 〖 釘 测 试 ] 画 面 设 〖 釘 测 试 ] 开 发 者 工 具"
+    },
+    {
+      "name": "r9-hud-start",
+      "at": "2026-12-22T05:27:07.278Z",
+      "png": "r9-hud-start.png",
+      "textZh": "测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ Stamina 《 〖 釘 测 试 〗 一 阳 光 牧 场 0 FeedStOBagOt10 Water 0 2 上 bag ． & j 戗 WRSO ShlR ap 〕 Space F Enter 旋 转 镜 头 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0"
+    },
+    {
+      "name": "r10-after-enter",
+      "at": "2026-12-22T05:27:22.064Z",
+      "png": "r10-after-enter.png",
+      "textZh": "测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ St 引 《 FeedStOBagO/10 Water 0 2 上 bag ． & j 戗 ． e C1äre. WRSO ShlR ap 〕 Space F Enter 昼 旋 转 镜 头 0 苤 缩 放 （ 或 滚 轮 ） N Tab 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0 袁 000 一 飞 过 一 ， 到 4 44 ． 4 ． 还 44 Space 进 入"
+    },
+    {
+      "name": "r10-no-dialog",
+      "at": "2026-12-22T05:27:32.612Z",
+      "png": "r10-no-dialog.png",
+      "textZh": "测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ St 引 《 FeedStOBagO/10 Water 0 2 上 bag ． & j 戗 ． e C1äre. WRSO ShlR ap 〕 Space F Enter 昼 旋 转 头 苤 缩 放 （ 或 滚 轮 ） 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0 《 即 《 嵝 4 44 唧 44 ' 、 3 处 ； 00 嵝 崆 嵝 凵 · Space 进 入"
+    }
+  ],
+  "clicks": [
+    {
+      "at": "2026-12-22T05:26:59.948Z",
+      "x": 792,
+      "y": 602,
+      "label": "continue-title"
+    }
+  ],
+  "keyGroups": [
+    {
+      "at": "2026-12-22T05:27:04.116Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T05:27:09.304Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:27:09.867Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:27:10.448Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:27:10.980Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:27:11.567Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:27:12.228Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 182
+    },
+    {
+      "at": "2026-12-22T05:27:12.623Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:12.956Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:27:13.577Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 229
+    },
+    {
+      "at": "2026-12-22T05:27:14.011Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:14.331Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:14.703Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:15.021Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:15.326Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:15.625Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:27:16.226Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 344
+    },
+    {
+      "at": "2026-12-22T05:27:16.747Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:17.068Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:27:17.692Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:27:18.296Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 369
+    },
+    {
+      "at": "2026-12-22T05:27:18.875Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 232
+    },
+    {
+      "at": "2026-12-22T05:27:19.325Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 110
+    },
+    {
+      "at": "2026-12-22T05:27:20.188Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 180
+    }
+  ],
+  "sessions": [],
+  "errors": [
+    "dialog not opened"
+  ],
+  "target": {
+    "url": "app://game/game.html?campaign=sunmeadow-ranch",
+    "title": "Sunmeadow Ranch",
+    "id": "E6F3E986C2452B4F89D67CBA4C4A6FC7"
+  },
+  "choiceReady": true,
+  "choiceBody": "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:21:04\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+  "choiceCandidates": "[{\"tag\":\"DIV\",\"cls\":\"lu-title__part lu-title__part--menu\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:21:04\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[0,0,1584,861]},{\"tag\":\"DIV\",\"cls\":\"g grp\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:21:04\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[232,170,1120,600]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__dest is-menu\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:21:04\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[662,508,260,160]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__dest-label\",\"t\":\"继续游戏\",\"rect\":[740,519,104,28]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__menu-item\",\"t\":\"新的旅程\",\"rect\":[682,574,220,44]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__menu-label\",\"t\":\"新的旅程\",\"rect\":[740,585,104,28]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"选择\",\"rect\":[752,623,28,20]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"开始\",\"rect\":[862,623,28,20]}]",
+  "worldReady": true,
+  "introDialogSeen": false,
+  "hudStart": {
+    "ready": true,
+    "x": 10.084,
+    "z": 12.329,
+    "flags": [
+      "intro"
+    ],
+    "day": 1,
+    "hour": 8,
+    "mode": "play",
+    "busy": false,
+    "region": "Sunmeadow Ranch"
+  },
+  "calib": [
+    {
+      "name": "W",
+      "dx": -1.5987211554602254e-14,
+      "dz": -0.9596800000000041
+    },
+    {
+      "name": "S",
+      "dx": 1.5987211554602254e-14,
+      "dz": 0.9596800000000041
+    },
+    {
+      "name": "A",
+      "dx": -1.0128000000000004,
+      "dz": 0
+    },
+    {
+      "name": "D",
+      "dx": 0.959679999999981,
+      "dz": 0
+    }
+  ],
+  "route": {
+    "routeDone": true,
+    "pos": [
+      9.97,
+      10.197
+    ],
+    "dialogDetected": false,
+    "waypoints": [
+      {
+        "x": 11.8,
+        "z": 14,
+        "name": "south-of-lamppost"
+      },
+      {
+        "x": 14,
+        "z": 14.15,
+        "name": "stairs-foot"
+      },
+      {
+        "x": 14,
+        "z": 11.4,
+        "name": "terrace-top"
+      },
+      {
+        "x": 10,
+        "z": 10.2,
+        "name": "house-door-front"
+      }
+    ]
+  },
+  "arrival": {
+    "pos": [
+      9.97,
+      10.197
+    ],
+    "routeDone": true,
+    "flags": [
+      "intro"
+    ],
+    "dialogDetected": false
+  },
+  "doorTarget": null,
+  "enteredHouse": false,
+  "insideState": {
+    "p": [
+      9.969759999999846,
+      9.557160000000012
+    ],
+    "npcs": [],
+    "region": "Sunmeadow Ranch",
+    "wife": null,
+    "helper": {
+      "mode": "idle",
+      "here": false
+    }
+  },
+  "finishedAt": "2026-12-22T05:27:33.978Z",
+  "lastState": {
+    "ready": true,
+    "x": 9.969759999999846,
+    "z": 9.557160000000012,
+    "flags": [
+      "intro"
+    ],
+    "day": 1,
+    "hour": 8,
+    "mode": "play",
+    "busy": false,
+    "region": "Sunmeadow Ranch"
+  },
+  "lastDom": {
+    "luRoot": "lu-root lu-root--story",
+    "dlgClass": "lu-dialog lu-stage",
+    "text": "",
+    "textHtml": "<div class=\"lu-dialog__text\" aria-live=\"polite\"></div>",
+    "textRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "textOn": 0,
+    "textAll": 0,
+    "askText": "",
+    "askHtml": "<div class=\"lu-dialog__ask-text\" aria-live=\"polite\"></div>",
+    "askRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "askOn": 0,
+    "askAll": 0,
+    "speaker": "",
+    "speakerHtml": "<div class=\"lu-dialog__speaker\"></div>",
+    "speakerRect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "title": "",
+    "titleHtml": "<div class=\"lu-dialog__title\"></div>",
+    "nameClass": "g lu-dialog__name is-empty",
+    "nameHtml": "<div class=\"g lu-dialog__name is-empty\"><div class=\"lu-dialog__art\"></div><div class=\"lu-dialog__speaker\"></div><div class=\"lu-dialog__title\"></div></div>",
+    "choices": [],
+    "choicesClass": "g lu-dialog__choices",
+    "choicesRect": [
+      0,
+      153,
+      0,
+      0
+    ],
+    "overlay": [],
+    "body": "Space\n进入\n【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nN\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 6/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Go inside the house and meet Claire.\n1\n2\n3\n4\n5",
+    "stats": {
+      "installed": true,
+      "enabled": true,
+      "enginePatchRequested": false,
+      "scriptVersion": "p0-3",
+      "hits": 28,
+      "sentenceHits": 0,
+      "subHits": 0,
+      "attrHits": 0,
+      "enNodes": 180,
+      "enHits": 24,
+      "uiHits": 9,
+      "looked": 2235,
+      "misses": 2145,
+      "nodes": 1026,
+      "enginePatched": false,
+      "windowBasePatched": false,
+      "bitmapPatched": false,
+      "messageWrapped": false,
+      "messageHits": 0,
+      "engineHits": 0,
+      "typewriterHits": 0,
+      "typewriterOverlay": false,
+      "cheatInstalled": false,
+      "cheatPanelOpened": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=Your House 〔 测 试 ] 阳 光 牧 场 Ethan?! ls that really you? Why didn•t you t 《 me you were coming home?
+BOX	682	126	222	30	Your House
+BOX	741	168	118	13	〔 测 试 ] 阳 光 牧 场
+BOX	165	761	729	19	Ethan?! ls that really you? Why didn•t you t 《 me you were coming home?

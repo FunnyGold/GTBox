@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=Ethan?! ls that really you? Why didn•t you tell me you were coming home?
+BOX	248	201	1458	39	Ethan?! ls that really you? Why didn•t you tell me you were coming home?

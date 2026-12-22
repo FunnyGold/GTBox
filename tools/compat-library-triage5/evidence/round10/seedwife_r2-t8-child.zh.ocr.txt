@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=Loading• ．
+BOX	1170	641	81	21	Loading• ．

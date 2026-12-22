@@ -1,0 +1,42 @@
+2026-12-22T05:26:57.546Z target app://game/game.html?campaign=sunmeadow-ranch Sunmeadow Ranch
+2026-12-22T05:26:57.610Z connected
+2026-12-22T05:26:57.615Z title body: 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】春春丸开发 · v0.38.2版 【GT测试】阳光牧场标题 【GT测试】感谢游玩 【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。 【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。 【GT测试】赞助开发者 【GT测试】继续游戏 www.patreon.com/c/Chunch
+2026-12-22T05:26:59.617Z SHOT r9-title ocr=（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ GT 测 试 〗 在 p•tr•on 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。
+2026-12-22T05:26:59.758Z continue buttons [{"t":"【GT测试】继续游戏","x":792,"y":602.25,"w":260.75,"h":52}]
+2026-12-22T05:26:59.948Z CLICK {"at":"2026-12-22T05:26:59.948Z","x":792,"y":602,"label":"continue-title"}
+2026-12-22T05:27:00.689Z choiceReady true body: 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 Sunmeadow Ranch · 0:21:04 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T05:27:04.077Z SHOT r9-choice ocr=SUNMEADOW. RANCH 、 、 〖 釘 测 试 ] 画 面 设 〖 釘 测 试 ] 开 发 者 工 具
+2026-12-22T05:27:04.115Z choiceCandidates [{"tag":"DIV","cls":"lu-title__part lu-title__part--menu","t":"继续游戏\nSunmeadow Ranch · 0:21:04\n新的旅程\n选择\nSpace\n开始","rect":[0,0,1584,861]},{"tag":"DIV","cls":"g grp","t":"继续游戏\nSunmeadow Ranch · 0:21:04\n新的旅程\n选择\nSpace\n开始","rect":[232,170,1120,600]},{"tag":"DIV","cls":"g lu-title__dest is-menu","t":"继续游戏\nSunmeadow Ranch · 0:21:04\n新的旅程\n选择\nSpace\n开始","rect":[662,508,260,160]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__dest-label","t":"继续游戏","rect":[740,519,104,28]},{"tag":"DIV","cls":"g lu-title__menu-item","t":"新的旅程","rect":[682,574,220,44]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__menu-label","t":"新的旅程","rect":[740,585,104,28]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"选择","rect":[752,623,28,20]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"开始","rect":[862,623,28,20]}]
+2026-12-22T05:27:05.816Z worldReady true introDialogSeen false elapsed 0.7s
+2026-12-22T05:27:05.819Z HUD state {"ready":true,"x":10.084,"z":12.329,"flags":["intro"],"day":1,"hour":8,"mode":"play","busy":false,"region":"Sunmeadow Ranch"}
+2026-12-22T05:27:08.581Z SHOT r9-hud-start ocr=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ Stamina 《 〖 釘 测 试 〗 一 阳 光 牧 场 0 FeedStOBagOt10 Water 0 2 上 bag ． & j 戗 WRSO ShlR ap 〕 Space F Enter 旋 转 镜 头 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0
+2026-12-22T05:27:09.835Z calib W dx=-0.000 dz=0.000 pos=10.08,12.33
+2026-12-22T05:27:10.444Z calib S dx=0.000 dz=0.960 pos=10.08,13.29
+2026-12-22T05:27:10.977Z calib A dx=-1.013 dz=0.000 pos=9.07,13.29
+2026-12-22T05:27:11.558Z calib D dx=0.960 dz=0.000 pos=10.03,13.29
+2026-12-22T05:27:11.559Z calibFinal W:-0.00,-0.96(opposite-S) S:0.00,0.96 A:-1.01,0.00 D:0.96,0.00
+2026-12-22T05:27:11.562Z route → 0 south-of-lamppost 11.8 14 from 10.03 13.29
+2026-12-22T05:27:12.929Z walk 3 wp0:south-of-lamppost D 110ms pos 11.84 13.93 dist 0.08 moved 0.43
+2026-12-22T05:27:12.953Z waypoint reached 0 south-of-lamppost pos 11.84 13.93
+2026-12-22T05:27:12.953Z route → 1 stairs-foot 14 14.15 from 11.84 13.93
+2026-12-22T05:27:14.008Z walk 6 wp1:stairs-foot D 229ms pos 13.81 13.93 dist 0.29 moved 0.80
+2026-12-22T05:27:15.016Z walk 9 wp1:stairs-foot S 110ms pos 13.81 14.36 dist 0.28 moved 0.43
+2026-12-22T05:27:15.620Z waypoint reached 1 stairs-foot pos 13.81 14.30
+2026-12-22T05:27:15.621Z route → 2 terrace-top 14 11.4 from 13.81 14.30
+2026-12-22T05:27:17.057Z walk 15 wp2:terrace-top W 110ms pos 13.81 11.42 dist 0.19 moved 0.37
+2026-12-22T05:27:17.064Z waypoint reached 2 terrace-top pos 13.81 11.42
+2026-12-22T05:27:17.065Z route → 3 house-door-front 10 10.2 from 13.81 11.42
+2026-12-22T05:27:18.292Z walk 18 wp3:house-door-front A 420ms pos 11.09 11.42 dist 1.64 moved 1.33
+2026-12-22T05:27:19.652Z walk 21 wp3:house-door-front A 110ms pos 9.97 10.20 dist 0.03 moved 0.43
+2026-12-22T05:27:19.656Z waypoint reached 3 house-door-front pos 9.97 10.20
+2026-12-22T05:27:19.659Z route end {"routeDone":true,"pos":[9.97,10.197],"dialogDetected":false,"waypoints":[{"x":11.8,"z":14,"name":"south-of-lamppost"},{"x":14,"z":14.15,"name":"stairs-foot"},{"x":14,"z":11.4,"name":"terrace-top"},{"x":10,"z":10.2,"name":"house-door-front"}]}
+2026-12-22T05:27:19.662Z arrival {"pos":[9.97,10.197],"routeDone":true,"flags":["intro"],"dialogDetected":false}
+2026-12-22T05:27:20.682Z door target after face north: null
+2026-12-22T05:27:20.686Z target is not exit before key Enter: null
+2026-12-22T05:27:20.688Z target is not exit before key Space: null
+2026-12-22T05:27:20.690Z target is not exit before key KeyF: null
+2026-12-22T05:27:23.416Z SHOT r10-after-enter ocr=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ St 引 《 FeedStOBagO/10 Water 0 2 上 bag ． & j 戗 ． e C1äre. WRSO ShlR ap 〕 Space F Enter 昼 旋 转 镜 头 0 苤 缩 放 （ 或 滚 轮 ） N Tab 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0 袁 000 一 飞 过 一 ， 到 4 44 ． 4 ． 还 44 Space 进 入
+2026-12-22T05:27:31.386Z inside state {"p":[9.969759999999846,9.557160000000012],"npcs":[],"region":"Sunmeadow Ranch","wife":null,"helper":{"mode":"idle","here":false}}
+2026-12-22T05:27:31.387Z NO DIALOG (house door/inside Claire)
+2026-12-22T05:27:33.977Z SHOT r10-no-dialog ocr=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ St 引 《 FeedStOBagO/10 Water 0 2 上 bag ． & j 戗 ． e C1äre. WRSO ShlR ap 〕 Space F Enter 昼 旋 转 头 苤 缩 放 （ 或 滚 轮 ） 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0 《 即 《 嵝 4 44 唧 44 ' 、 3 处 ； 00 嵝 崆 嵝 凵 · Space 进 入
+2026-12-22T05:27:33.996Z done flags ["intro"] errors 1

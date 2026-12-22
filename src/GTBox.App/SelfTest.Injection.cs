@@ -30,12 +30,13 @@ public static partial class SelfTest
         Check("注入脚本：MV/MZ CDP 版同样 hook Bitmap",
             mvmz.Contains("Bitmap") && mvmz.Contains("drawText") && mvmz.Contains("__gtboxStats"), "");
 
-        // MV WebView2 启动竞态：只同步两参 GET 的启动 DB（含 System/MapInfos），保留地图与显式 async 请求。
+        // MV WebView2 启动竞态：仅 DataManager.loadDataFile 首次启动 DB 的两参 GET 强制同步；保留地图、显式 async、插件后续同 URL 异步。
         var mvBoot = MvMzInjector.WebViewMvBootSyncShim;
-        Check("MV 启动数据同步垫片：仅对启动 DB 的两参 GET 强制同步",
+        Check("MV 启动数据同步垫片：仅 DataManager.loadDataFile 首次启动 DB 的两参 GET 同步",
             mvBoot.Contains("args.length < 3") && mvBoot.Contains("args[2] = false") &&
             mvBoot.Contains("XMLHttpRequest.prototype.open") && mvBoot.Contains("System|MapInfos") &&
-            !mvBoot.Contains("\\/maps\\/"), "");
+            mvBoot.Contains("new Error()).stack") && mvBoot.Contains("DataManager\\.loadDataFile") &&
+            mvBoot.Contains("syncedOnce") && mvBoot.Contains("__gtboxMvBootSyncInstalled") && !mvBoot.Contains("\\/maps\\/"), "");
 
         Check("注入脚本：两套脚本都带统计出口",
             withEngine.Contains("__gtboxStats") && mvmz.Contains("__gtboxStats"), "");

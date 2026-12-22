@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=SUNNfEADC)\'V R A.NO%I （ 釘 测 试 ] 画 面 设 置 （ 釘 测 试 ] 开 发 者 工 具
+BOX	306	270	966	97	SUNNfEADC)\'V R A.NO%I
+BOX	1399	735	151	16	（ 釘 测 试 ] 画 面 设 置
+BOX	1381	777	168	16	（ 釘 测 试 ] 开 发 者 工 具

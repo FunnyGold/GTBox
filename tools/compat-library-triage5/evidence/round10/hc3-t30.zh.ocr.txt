@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Henteria Chronicles 3 v20 part 1 门 O 匕
+BOX	10	5	235	16	0 Henteria Chronicles 3 v20 part 1
+BOX	739	129	52	15	门 O 匕

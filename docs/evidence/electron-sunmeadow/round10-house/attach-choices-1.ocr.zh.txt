@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=Stay here. With you. 0 《 don•t know yet.. 。 0 ． “ what dO now?
+BOX	736	605	230	19	Stay here. With you. 0
+BOX	737	646	167	18	《 don•t know yet..
+BOX	166	761	278	15	。 0 ． “ what dO now?

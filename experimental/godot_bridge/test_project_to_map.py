@@ -61,7 +61,8 @@ class ProjectToMapTests(unittest.TestCase):
         self.assertEqual(stats["original_with_square_brackets"], 1)
         self.assertEqual(stats["excluded_segments"], 1)
         skip = stats["skipped_reason_counts"]
-        self.assertEqual(skip["empty_translation"], 3)
+        self.assertEqual(skip["excluded"], 1)       # flagged entries are excluded before emptiness checks
+        self.assertEqual(skip["empty_translation"], 2)
         self.assertEqual(skip["empty_original"], 1)
         self.assertEqual(skip["same_as_original"], 2)
         self.assertEqual(skip["normalization_not_wire_exact"], 3)
@@ -72,6 +73,39 @@ class ProjectToMapTests(unittest.TestCase):
         self.assertEqual(skip["to_edge_ascii_whitespace"], 1)   # leading space; trailing tab is control_char_or_newline
         self.assertEqual(skip["control_char_or_newline"], 1)
         self.assertEqual(skip["conflicting_translation_key"], 2)
+
+    def test_excluded_and_failed_skipped_even_with_nonempty_stale_translations(self):
+        self.write_project([
+            seg("Keep", "保留正常"),
+            seg("Keep", "禁用旧译文", Excluded=True),       # must NOT make Keep conflicting
+            seg("Disabled", "禁用译文", Excluded=True),     # stale nonempty translation must not enter map
+            seg("Keep2", "正常二"),
+            seg("Keep2", "失败旧译文", Failed=True),        # must NOT make Keep2 conflicting
+            seg("Broken", "失败旧译文", Failed=True),
+            seg("Normal3", "正常三"),
+            seg("ExcludedEmpty", "", Excluded=True),
+            seg("ExcludedSpaces", "   ", Excluded=True),
+            seg("FailedEmpty", "", Failed=True),
+            seg("FailedSpaces", " \t ", Failed=True),
+            seg("BothFlags", "旧译文", Excluded=True, Failed=True),
+        ])
+        text, stats = p2m.generate(self.project)
+        self.assertEqual(text, "Keep=>保留正常\nKeep2=>正常二\nNormal3=>正常三\n")
+        for forbidden in ("禁用旧译文", "禁用译文", "失败旧译文", "ExcludedEmpty=>", "ExcludedSpaces=>", "FailedEmpty=>", "FailedSpaces=>", "BothFlags=>"):
+            self.assertNotIn(forbidden, text)
+        self.assertEqual(stats["semantic_valid_segments"], 3)
+        self.assertEqual(stats["eligible_unique_keys"], 3)
+        self.assertEqual(stats["map_entries"], 3)
+        self.assertEqual(stats["excluded_segments"], 5)   # Keep(excluded) Disabled ExcludedEmpty ExcludedSpaces BothFlags
+        self.assertEqual(stats["failed_segments"], 5)     # Keep2(failed) Broken FailedEmpty FailedSpaces BothFlags
+        self.assertEqual(stats["conflicting_translation_keys"], 0)
+        self.assertEqual(stats["conflicting_translation_segments"], 0)
+        skip = stats["skipped_reason_counts"]
+        # BothFlags is counted in both flag totals above but takes excluded priority in skip reasons.
+        self.assertEqual(skip["excluded"], 5)
+        self.assertEqual(skip["failed"], 4)
+        self.assertNotIn("empty_translation", skip)
+        self.assertNotIn("conflicting_translation_key", skip)
 
     def test_capture_ranked_selection_only_observed_keys(self):
         self.write_project([seg("A", "甲A"), seg("B", "乙B"), seg("C", "丙C"), seg("D", "丁D")])

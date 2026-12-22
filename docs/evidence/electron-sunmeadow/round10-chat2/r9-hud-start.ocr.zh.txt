@@ -1,0 +1,22 @@
+ENGINE=zh-Hans-CN
+TEXT=． 平 Your House 〔 釘 灧 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag 0 / 甩 0 2 bag ． j ymrself• 引 e rs ， 旧 ma• WRSO ShlR ap 〕 Space F Enter 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 正 午 。 Your House
+BOX	30	34	148	26	． 平 Your House
+BOX	75	57	118	13	〔 釘 灧 试 〕 阳 光 牧 场
+BOX	34	106	138	16	@ St 引 《 旧
+BOX	32	126	111	12	Feed StO Bag 0 / 甩
+BOX	76	146	92	12	0 2 bag ． j
+BOX	117	168	202	12	ymrself• 引 e rs ， 旧 ma•
+BOX	70	413	40	10	WRSO
+BOX	40	439	70	12	ShlR ap 〕
+BOX	70	465	40	12	Space
+BOX	50	491	60	10	F Enter
+BOX	128	543	89	14	缩 放 （ 或 滚 轮 ）
+BOX	64	569	46	10	N Tab
+BOX	130	595	26	13	日 志
+BOX	128	647	70	14	存 档 / 读 档
+BOX	130	673	26	13	日 历
+BOX	98	723	86	18	0 拍 照 模 式
+BOX	128	751	28	14	音 乐
+BOX	65	813	82	13	隐 藏 操 作 说 明
+BOX	1470	47	28	14	正 午
+BOX	660	126	245	30	。 Your House

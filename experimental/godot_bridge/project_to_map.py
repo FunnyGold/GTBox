@@ -4,7 +4,8 @@ Usage:
   python project_to_map.py --project <id>.project.json --out <file.map> [--capture <baseline capture.jsonl>] [--report stats.json]
 
 Rules mirror GTBox.Core.Runtime.RuntimeDictionary for keys (NFKC + whitespace collapse + trim,
-skip whitespace-only / trimmed-identical entries), plus fail-closed validation for the bridge's
+skip whitespace-only / trimmed-identical entries), exclude Excluded/Failed entries before any
+grouping even if stale Translated is non-empty, plus fail-closed validation for the bridge's
 strict UTF-8 line map: max 8 entries, from < 128 bytes, to < 256 bytes, no line breaks/control
 characters, no "=>" ambiguity, no leading "#", no lossy ASCII edge whitespace in target, and
 only keys that are already byte-identical to the normalized GTBox key. The native bridge compares
@@ -90,14 +91,24 @@ def generate(project_path: str | os.PathLike, capture_path: str | os.PathLike | 
         if not isinstance(seg, dict):
             skip["non_object_segment"] += 1
             continue
-        if seg.get("Excluded") is True:
+        is_excluded = seg.get("Excluded") is True
+        is_failed = seg.get("Failed") is True
+        if is_excluded:
             marked_excluded += 1
-        if seg.get("Failed") is True:
+        if is_failed:
             marked_failed += 1
         original = seg.get("Original")
         translated = seg.get("Translated")
         if not isinstance(original, str) or not isinstance(translated, str):
             skip["non_string_field"] += 1
+            continue
+        # Excluded/Failed entries are disabled even when a stale Translated is still present;
+        # keep them out of groups so they neither enter the map nor conflict-delete a live key.
+        if is_excluded:
+            skip["excluded"] += 1
+            continue
+        if is_failed:
+            skip["failed"] += 1
             continue
         if not original.strip():
             skip["empty_original"] += 1

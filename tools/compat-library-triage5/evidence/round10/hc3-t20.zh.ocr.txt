@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Henteria Chronicles 3 v20 part 1
+BOX	10	5	235	16	0 Henteria Chronicles 3 v20 part 1

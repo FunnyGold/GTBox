@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=Thank you, Claire. From
+BOX	69	761	225	18	Thank you, Claire. From

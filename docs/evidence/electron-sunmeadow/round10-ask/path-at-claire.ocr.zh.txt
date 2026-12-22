@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=SUNMEADO\lVt RANCH 〔 釘 灧 试 〕 回 到 农 场 ， 回 到 她 的 身 边 新 继 续 游 戏 VOLr• 卜 ． e 。 0 ： 33 ： ． 新 的 旅 程 Space 〖 测 试 ] 画 面 设 置 〖 测 试 ] 开 发 者 工 具 T 试 ] 春 存 丸 开 发 ． patreon.com/ctChunchunmaruDev 日 不 詒 中 文
+BOX	312	262	960	76	SUNMEADO\lVt RANCH
+BOX	681	408	216	14	〔 釘 灧 试 〕 回 到 农 场 ， 回 到 她 的 身 边
+BOX	672	524	18	14	新
+BOX	740	518	104	25	继 续 游 戏
+BOX	728	560	114	10	VOLr• 卜 ． e 。 0 ： 33 ：
+BOX	738	584	106	25	． 新 的 旅 程
+BOX	806	626	40	12	Space
+BOX	1398	735	152	16	〖 测 试 ] 画 面 设 置
+BOX	1380	777	169	16	〖 测 试 ] 开 发 者 工 具
+BOX	594	819	355	14	T 试 ] 春 存 丸 开 发 ． patreon.com/ctChunchunmaruDev
+BOX	1417	820	39	12	日 不 詒
+BOX	1519	820	26	12	中 文

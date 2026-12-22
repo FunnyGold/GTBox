@@ -1,0 +1,15 @@
+ENGINE=zh-Hans-CN
+TEXT=The Rural 0 Homecom R E 》 W R 《 T E 杂 兵 七 夜 个 人 丨 Start Continue ScenariOS Config Credits ouit 1 Copyright @ 2019 NTRMAN, AII Right$ Reserved.
+BOX	161	271	320	57	The Rural
+BOX	504	337	9	10	0
+BOX	164	340	333	54	Homecom
+BOX	164	408	349	15	R E 》 W R 《 T E 杂 兵 七 夜 个 人
+BOX	733	288	14	32	丨
+BOX	892	248	48	18	Start
+BOX	893	288	96	17	Continue
+BOX	893	327	99	20	ScenariOS
+BOX	893	365	73	26	Config
+BOX	893	405	74	19	Credits
+BOX	892	445	47	18	ouit
+BOX	1235	261	9	22	1
+BOX	445	668	373	18	Copyright @ 2019 NTRMAN, AII Right$ Reserved.

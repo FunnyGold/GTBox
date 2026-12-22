@@ -1,0 +1,12 @@
+14:31:35.888 启动 E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\bin-debug\GTBox.exe PID=21936 data=E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\runs\narrow-prod2\data
+14:31:38.232 主窗 t+2.35s hwnd=2492778 title='GTBox — 游戏翻译工作台'
+14:31:40.911 按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+14:31:41.086 UIA 点击「注入运行」=True
+14:31:41.942 宿主窗出现 t+0.85s hwnd=5048182 title='GTBox · 全員寝取2-NTRエージェント Ver26.08.21' rect=320,110,1280,860
+14:31:44.735 t+3.6s OCR: 0 全 員 寝 取 2 ． NTR 工 一 丿 工 冫 卜 Ver26 。 0 21
+14:31:47.462 t+6.4s OCR: 0 全 員 寝 取 2 ． NTR 工 一 丿 工 冫 卜 Ver26 。 0 21
+14:31:50.236 t+9.1s OCR: 0 全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 Y 凹 0 G @ 凹 @
+14:31:53.039 t+12.0s OCR: 全 員 寝 又 2 ． NTR 工 一 工 冫 卜 Ver26 。 0 21 开 始 游 戏 续 游 戏 设 置
+14:31:53.555 关闭宿主 method=UIA-关闭 gone=True after=293ms
+14:31:53.562 关闭后本游戏残留进程：0
+14:31:55.165 清理后 appAlive=False 残留可见窗=0 GTBox余量=0

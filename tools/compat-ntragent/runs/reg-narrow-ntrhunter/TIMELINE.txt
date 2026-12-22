@@ -1,0 +1,13 @@
+14:38:28.116 启动 E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\bin-debug\GTBox.exe PID=12172 data=E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\runs\reg-narrow-ntrhunter\data
+14:38:30.516 主窗 t+2.4s hwnd=2690088 title='GTBox — 游戏翻译工作台'
+14:38:33.236 按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+14:38:33.420 UIA 点击「注入运行」=True
+14:38:35.071 宿主窗出现 t+1.65s hwnd=5113868 title='GTBox · ntrhunter' rect=320,110,1280,860
+14:38:37.970 t+4.5s OCR: 0 ntrhunter
+14:38:40.674 t+7.3s OCR: 0 ntrhunter
+14:38:43.351 t+9.9s OCR: 0 ntrhunter NTR STUDIOS
+14:38:46.061 t+12.6s OCR: 0 ntrhunter Sa e NTR
+14:38:48.730 t+15.3s OCR: 0 ntrhunter
+14:38:49.276 关闭宿主 method=UIA-关闭 gone=True after=297ms
+14:38:49.285 关闭后本游戏残留进程：0
+14:38:50.858 清理后 appAlive=False 残留可见窗=0 GTBox余量=0

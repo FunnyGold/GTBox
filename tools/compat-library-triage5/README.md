@@ -15,6 +15,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\compat-library-tri
 
 已知限制（task-114）：`phereon` H1.87.27 嵌入近黑静止为 P0 候选；`mother` 首轮被并发 H 覆盖污染作废；`lustvoyage` H 未执行（仅裸启）。
 
+Round10（task-143，H1.87.32 `h18732`）：新增样本 `hc3/chona/ruralhome/seedwife`；4轮有效结论：hc3(MV内置宿主 t10~45干净，仅标题OCR luma43.5/约1280色，关闭481ms)、ruralhome(Unity+Naninovel t8~32，英文菜单luma38.9~39.0/425~434色，关闭2192ms)、seedwife(Unity Mono r3暗色菜单luma8.72/59色 OCR START/Seed/EXTRA/CONFIG/CREDITS/QUIT，关闭1134ms；r1/r2受Sunmeadow污染作废)、**chona(Unity Mono)确认P0：H嵌入卡Loading≥90s(luma0.28/15色,CPU/WS冻结)而裸启同参数约20s到标题屏luma113/728色 OCR Click Anywhere to Start**；chona关闭1010ms/ownPid/残留0；四轮均ownPid/残留0。轻量证据 `evidence\round10\`（244KB文本）；详见 `docs\evidence\library-coverage-triage10-2026-12-22.md`；`coverage.md` 已测64/部分8/未测8。
+
 Round9（task-139，H1.87.31）：新增样本 `sana/sakura/seasons/adelaideinn` 四轮无并发有效；Sana(MV内置宿主 t8~24干净)到英文主菜单 luma67.3/627色、关闭345~346ms；Sakura(MZ内置宿主 t8~32干净)到标题画面 luma108/约1930色 OCR仅标题、关闭370/372ms；Seasons(Unity Mono)慢加载约30–45s到英文菜单 luma25.7/428色、关闭866ms；Adelaide_Inn(Unity Mono+Naninovel)到英文菜单 luma77.6~80.6/约500色、关闭1538ms；4/4 ownPid/残留0，无P0。详见 `docs\evidence\library-coverage-triage9-2026-12-22.md`；轻量证据 `tools\compat-library-triage5\evidence\round9\`（116KB文本）；`coverage.md` 已测60/部分8/未测12。
 
 Round8b（task-136，H1.87.30）：tenants 延长至t145→t25已到菜单(luma38.5/422色)+裸启同参数t≈20到同菜单→慢加载，P0撤回；adelaide r3 无并发干净轮到中文菜单(luma115.8~116.7/约1570色)，关闭980ms，r1/r2污染作废；unholy 对已存截图逐行亮度分析确认顶56+底55纯黑边、实际画布1264×711=1.7778与原生16:9一致→P1撤回。详见 `docs\evidence\library-coverage-triage8b-2026-12-22.md`；`coverage.md` 更新为已测56/部分8/未测16。

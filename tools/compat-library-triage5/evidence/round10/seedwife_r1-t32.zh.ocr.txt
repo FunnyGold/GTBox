@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Seed My Wife 已 酐 丿 ： 父 二 40 CE 〕 Loading.
+BOX	10	5	112	16	0 Seed My Wife
+BOX	1008	8	129	11	已 酐 丿 ： 父 二 40 CE 〕
+BOX	1165	751	74	22	Loading.

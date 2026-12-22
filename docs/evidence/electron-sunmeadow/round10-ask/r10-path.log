@@ -1,0 +1,30 @@
+2026-12-22T05:59:19.406Z attached state {"ready":true,"x":11.002,"z":8.246,"y":0.5,"flags":["intro","met-claire","helped:1"],"region":"","busy":false,"npcs":[{"id":"claire","name":"Claire","x":6.59774971512801,"z":3.8203506306223787}],"target":{"kind":"","npc":null,"it":null,"label":null}} dialog= false
+2026-12-22T05:59:19.418Z grid 89 53
+2026-12-22T05:59:19.419Z Claire present at 6.59774971512801 3.8203506306223787
+2026-12-22T05:59:19.422Z start cell [44,33] pos 11 8.25 goal cell [28,14] pos 7 3.5 gd 0.5142273993281116
+2026-12-22T05:59:19.434Z path cells 38
+2026-12-22T05:59:19.435Z waypoints [[11,8.5],[10.75,8.5],[9,8.25],[8.75,5.5],[8.75,5.25],[8.5,5.25],[8,5],[7.75,4.75],[7.75,4.5],[7.5,4.5],[7.25,4.25],[7,3.5]]
+2026-12-22T05:59:19.643Z stuck at waypoint 0 pos 11.00 8.25
+2026-12-22T05:59:19.644Z waypoint 0 reached region pos 11.00 8.25
+2026-12-22T05:59:19.843Z stuck at waypoint 1 pos 11.00 8.25
+2026-12-22T05:59:20.225Z stuck at waypoint 2 pos 11.00 8.25
+2026-12-22T05:59:20.585Z stuck at waypoint 3 pos 11.00 8.25
+2026-12-22T05:59:20.586Z waypoint 3 reached region pos 11.00 8.25
+2026-12-22T05:59:20.967Z stuck at waypoint 4 pos 11.00 8.25
+2026-12-22T05:59:21.358Z stuck at waypoint 5 pos 11.00 8.25
+2026-12-22T05:59:21.724Z stuck at waypoint 6 pos 11.00 8.25
+2026-12-22T05:59:21.725Z waypoint 6 reached region pos 11.00 8.25
+2026-12-22T05:59:22.098Z stuck at waypoint 7 pos 11.00 8.25
+2026-12-22T05:59:22.468Z stuck at waypoint 8 pos 11.00 8.25
+2026-12-22T05:59:22.840Z stuck at waypoint 9 pos 11.00 8.25
+2026-12-22T05:59:22.841Z waypoint 9 reached region pos 11.00 8.25
+2026-12-22T05:59:23.204Z stuck at waypoint 10 pos 11.00 8.25
+2026-12-22T05:59:23.590Z stuck at waypoint 11 pos 11.00 8.25
+2026-12-22T05:59:23.593Z walk done pos 11.00 8.25 distClaire 6.24 target {"kind":"","npc":null,"it":null,"label":null}
+2026-12-22T05:59:25.942Z SHOT path-at-claire SUNMEADO\lVt RANCH 〔 釘 灧 试 〕 回 到 农 场 ， 回 到 她 的 身 边 新 继 续 游 戏 VOLr• 卜 ． e 。 0 ： 33 ： ． 新 的 旅 程 Space 〖 测 试 ] 画 面 设 置 〖 测 试 ] 开 发 者 工 具 T 试 ] 春 存 丸 开 发 ． patreon.com/ctChunchunmaruDev 日 不 詒 中 文
+2026-12-22T05:59:26.472Z after face 11.00 8.25 distClaire 6.24 target {"kind":"","npc":null,"it":null,"label":null}
+2026-12-22T05:59:33.362Z dialog open= false
+2026-12-22T05:59:33.379Z done snapshots 0 shots 1 clicks 0 errors 0
+2026-12-22T06:02:50.575Z attached state {"ready":true,"x":22.5,"z":35.2,"y":1,"flags":[],"region":"Sunmeadow Ranch","busy":true,"npcs":[],"target":{"kind":"","npc":null,"it":null,"label":null}} dialog= true
+2026-12-22T06:02:50.611Z grid 89 53
+2026-12-22T06:02:50.612Z FATAL Error: no present Claire

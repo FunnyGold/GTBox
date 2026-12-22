@@ -1,0 +1,12 @@
+ENGINE=zh-Hans-CN
+TEXT=The Rural_Homecoming VI 已 酐 丿 ： 父 二 0 0302j WARNING This is a work Of fiction.All characters depicted in the story a re all above age 1 8 + ． Any resemblance tO actual persons ， living 0 r dead O r actual events is purely coincidental. This media contains material only for ADULTS a n d may include pic- tures and materials that S 0 m e viewers may find offensive. If you a re under the age of 1 8 if such material offends you 0 r if it is illegal tO View such in your community please exit the game.
+BOX	34	8	177	11	The Rural_Homecoming VI
+BOX	1009	8	127	11	已 酐 丿 ： 父 二 0 0302j
+BOX	552	299	144	20	WARNING
+BOX	257	365	765	22	This is a work Of fiction.All characters depicted in the story a re all
+BOX	251	393	770	22	above age 1 8 + ． Any resemblance tO actual persons ， living 0 r dead
+BOX	416	420	447	22	O r actual events is purely coincidental.
+BOX	248	476	785	22	This media contains material only for ADULTS a n d may include pic-
+BOX	245	504	790	22	tures and materials that S 0 m e viewers may find offensive. If you a re
+BOX	253	532	776	22	under the age of 1 8 if such material offends you 0 r if it is illegal tO
+BOX	293	560	693	22	View such in your community please exit the game.

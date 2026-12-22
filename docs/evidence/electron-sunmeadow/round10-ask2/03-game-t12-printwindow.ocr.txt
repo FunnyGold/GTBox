@@ -1,0 +1,6 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch u o. 38.2 kfi Sunmeadow Ranch www.patreon.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	864	234	81	13	u o. 38.2 kfi
+BOX	641	369	143	12	Sunmeadow Ranch
+BOX	683	677	234	13	www.patreon.com/c/ChunchunmaruDev

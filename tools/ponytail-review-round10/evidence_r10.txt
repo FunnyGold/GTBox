@@ -1,0 +1,137 @@
+﻿## HEAD=a33dc0e date=2026-12-22T13:54:03.2786476+08:00
+
+## Node real HEAD injection script (inlineOwned/typewriter)
+script returned: ok
+T1 inline overwrite fix:  "现在开始支持 Patreon" (expect 现在开始支持 Patreon)
+T2 anchor translated:     "点击这里继续"  anchor= "这里" (expect 点击这里继续 / anchor 这里)
+T3 bySentences newline:   "Line one.\nLine two." (expect 第一行。\n第二行。)
+T4 typewriter overlay:    hits=1 overlay=true hostId=__gtbox_type_overlay boxText="你好，旅行者。欢迎来到小镇！" display=block
+T1 after disable:         "Play now Patreon" (expect original Play now Patreon)
+T2 after disable:         "Click here to continue" (expect original Click here to continue)
+T4 overlay after disable: overlay=false display=none
+T1 after re-enable:       "现在开始支持 Patreon" T4 overlay=true hits=1
+T5 app changed owned before-node to "Next label" (dict has Next label->下一标签), host2 now: "Next label这里继续" nodeValue= "Next label"
+T5 after disable restore: host2= "Click here to continue" beforeNode= "Click " (app update clobbered?)
+T6 unknown text: overlay= false display= none hits= 1
+T6 back to known: overlay= true text= "你好，旅行者。欢迎来到小镇！" hits= 2
+T7 after dispose: typeHost children= 0 window.__gtbox= undefined
+
+## Node boot sync shim
+MV boot 2-arg GET data/System.json                     ["GET","data/System.json",false] => sync=true
+2-arg GET ./data/Actors.json?t=1                       ["GET","./data/Actors.json?t=1",false] => sync=true
+2-arg GET /data/MapInfos.json                          ["GET","/data/MapInfos.json",false] => sync=true
+2-arg GET data/Test_scene.json                         ["GET","data/Test_scene.json",false] => sync=true
+2-arg GET data/System.json#frag                        ["GET","data/System.json#frag"] => sync=false
+3-arg explicit async true                              ["GET","data/System.json",true] => sync=false
+3-arg explicit undefined                               ["GET","data/System.json","<undefined>"] => sync=false
+2-arg POST data/System.json                            ["POST","data/System.json"] => sync=false
+2-arg GET full URL                                     ["GET","http://127.0.0.1:8080/data/System.json"] => sync=false
+2-arg GET ../data/System.json                          ["GET","../data/System.json"] => sync=false
+2-arg GET data/custom.json (not boot list)             ["GET","data/custom.json"] => sync=false
+2-arg GET data/Actors.json (later plugin request)      ["GET","data/Actors.json",false] => sync=true
+2-arg GET data/System.json (later plugin request)      ["GET","data/System.json",false] => sync=true
+iframe (top!==window) skip:                            ["GET","data/System.json"] => sync=false
+double-installed shim 2-arg data/System.json:          ["GET","data/System.json",false] => sync=true
+  [page override saw args] ["GET","data/System.json"]
+page overrides open after shim:                        ["GET","data/System.json",false] => sync=true
+
+## Edge Chromium sync XHR setters
+sync responseType=json threw InvalidAccessError; sync timeout=1000 threw InvalidAccessError; async responseType/timeout OK; 2-arg default responseType/timeout OK (see bin/browser_xhr_test.html)
+
+## apiharness renpy
+
+=== RenPy combos after 1.87.29 (HEAD a33dc0e) ===
+uiOnly: Say=0 String=1 Runtime=0 len=1694 FontGroup=True wrapFontDef=True stringTypesDef=True typesBeforeUse=True init999Blocks=1 hasPy2Compat=True hasStrOnly=False
+runtimeOnly: Say=0 String=0 Runtime=1 len=2953 FontGroup=True wrapFontDef=True stringTypesDef=True typesBeforeUse=True init999Blocks=2 hasPy2Compat=True hasStrOnly=False
+sayOnly: Say=1 String=0 Runtime=0 len=2123 FontGroup=True wrapFontDef=True stringTypesDef=True typesBeforeUse=True init999Blocks=2 hasPy2Compat=True hasStrOnly=False
+sayPlusUi: Say=1 String=1 Runtime=0 len=2183 FontGroup=True wrapFontDef=True stringTypesDef=True typesBeforeUse=True init999Blocks=2 hasPy2Compat=True hasStrOnly=False
+sayPlusRuntime: Say=1 String=0 Runtime=1 len=3442 FontGroup=True wrapFontDef=True stringTypesDef=True typesBeforeUse=True init999Blocks=3 hasPy2Compat=True hasStrOnly=False
+
+## apiharness xunity
+
+=== UnityXUnity escape roundtrip after 1.87.29 (HEAD a33dc0e) ===
+exported count=9
+  LINE: Double backslash end \\\\=译文 \\\= 和 \\\\
+  LINE: Ends with backslash \\=译文尾反斜杠\\
+  LINE: Has \\\= inside=译文\n第二行
+  LINE: Literal \\n sequence=Plain译
+  LINE: Normal <sprite\=5> key=译文
+  LINE: 孤立回车
+  LINE: Plain=译文尾空格 
+  LINE: Real newline\nkey=译文\=
+  LINE: Trailing space =译文\\\\\=
+  LINE: Triple \\\\\\\= inside=译文\n第三行
+file contains raw CR (0x0D) bytes (excluding CRLF): 1
+imported: matched=0 entries=9 added=9
+  recovered original=[Double backslash end \\\\] translated=[译文 \\= 和 \\\\]
+  recovered original=[Ends with backslash \\] translated=[译文尾反斜杠\\]
+  recovered original=[Has \\= inside] translated=[译文\n第二行]
+  recovered original=[Literal \\n sequence] translated=[Plain译]
+  recovered original=[Normal <sprite=5> key] translated=[译文]
+  recovered original=[Plain] translated=[译文尾空格 ]
+  recovered original=[Real newline\nkey] translated=[译文=]
+  recovered original=[Trailing space ] translated=[译文\\\\=]
+  recovered original=[Triple \\\\\\= inside] translated=[译文\n第三行]
+  MISMATCH #3: key=[Triple \\\\\\= inside] expected=[译文\r\n第三行] actual=[译文\n第三行]
+  MISMATCH #4: key=[Normal <sprite=5> key] expected=[译文\r孤立回车] actual=[译文]
+roundtrip mismatches=2/9
+auto purge removed=4 expected=4 remainingLines=0
+
+## apiharness xunityserver
+
+=== XUnityBackendServer bounded history after 1.87.30 ===
+Hits=600 Misses=600 queuedHits=512 queuedMisses=512
+drainedHits=512 drainedMiss=512 (both should be 512 if bounded)
+
+## apiharness unity
+
+=== UnityAdapter.Extract noise filter after 1.87.30 ===
+  [KEPT] Press X to continue.
+  [KEPT] Press Z to interact with objects.
+  [KEPT] Visit example.com for more information.
+  [KEPT] Attack Enemy
+  [KEPT] Visit the old cabin tonight.
+  [KEPT] Plan B failed, but we keep moving.
+  [KEPT] Do you know what e.g. means?
+  [KEPT] Take the A train downtown.
+  [KEPT] She graded it a C yesterday.
+  [DROPPED] Press X
+  [DROPPED] Plan B
+  [DROPPED] Key Z
+  [DROPPED] Save/Load
+  [DROPPED] BGM/SFX
+  [DROPPED] OK/Cancel
+  [DROPPED] Yes/No
+  [DROPPED] Play/Stop
+  [DROPPED] Chapter 1
+  [DROPPED] Stage B
+  [KEPT] Grade A
+  [DROPPED] Sample B file
+  [KEPT] Chapter One
+  [DROPPED] Base Layer.switch view
+  [KEPT] Base Layer.switch view is active
+  [DROPPED] Font Material
+  [DROPPED] Main Camera
+  [DROPPED] Text title
+  [KEPT] wet floor
+  [KEPT] Orc pair
+
+## apiharness electron
+
+=== ElectronAdapter.ExtractTemplateUiTexts after 1.87.29 (HEAD a33dc0e) ===
+A html attr fold: Welcome
+B commented assignment before real: A GAME v0.0.0
+C block comment stale assignment: Build v1.2.3
+D multiline assignment: 
+E amp-lt double decode: Use <b> to make bold
+F normal folding: Build v0.38.2
+G string containing assignment before real: Build v0.38.2
+
+## project_to_map edges
+map_text: 'Visible=>可见\nSkipMe=>不应写入\nFailedOne=>旧译文\nDisabled=>禁用译文\n'
+excluded_segments: 2 failed_segments: 1 semantic_valid: 4 eligible: 4
+LEAK_EXCLUDED: True LEAK_FAILED: True LEAK_DISABLED: True
+excluded-vs-visible conflict map_text: '' conflicts: 1
+weird types map: 'A=>B\n' skipped: {'non_object_segment': 2}
+
+## unit tests: test_project_to_map 4/4 OK; test_controller 10/10 OK (python -B)

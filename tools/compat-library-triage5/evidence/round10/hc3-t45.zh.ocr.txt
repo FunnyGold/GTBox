@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Henteria Chronicles 3 v20 part 1 门 O 匕 t憑@河 C
+BOX	10	5	235	16	0 Henteria Chronicles 3 v20 part 1
+BOX	739	129	52	15	门 O 匕
+BOX	533	234	213	39	t憑@河 C

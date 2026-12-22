@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=SUNMEADO\'V .RANCH （ 釘 测 试 ] 画 面 设 置 〖 测 试 ] 开 发 者 工 具
+BOX	279	270	993	74	SUNMEADO\'V .RANCH
+BOX	1399	735	151	16	（ 釘 测 试 ] 画 面 设 置
+BOX	1380	777	169	16	〖 测 试 ] 开 发 者 工 具

@@ -1,0 +1,19 @@
+2026-12-22T05:46:02.340Z target app://game/game.html?campaign=sunmeadow-ranch Sunmeadow Ranch
+2026-12-22T05:46:02.378Z connected
+2026-12-22T05:46:02.381Z title body: Your House 【GT测试】阳光牧场 09:36 清晨 【GT测试】春春丸开发 · v0.38.2版 【GT测试】阳光牧场标题 【GT测试】感谢游玩 【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。 【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。 【GT测试】赞助开发者 【GT测试】继续游戏 www.patreon.com/c/Chunchun
+2026-12-22T05:46:03.806Z SHOT r9-title ocr=（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ GT 测 试 〗 在 p•tr•on 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。
+2026-12-22T05:46:03.822Z continue buttons [{"t":"【GT测试】继续游戏","x":792,"y":602.25,"w":260.75,"h":52}]
+2026-12-22T05:46:03.965Z CLICK {"at":"2026-12-22T05:46:03.964Z","x":792,"y":602,"label":"continue-title"}
+2026-12-22T05:46:04.674Z choiceReady true body: Your House 【GT测试】阳光牧场 09:36 清晨 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 Your House · 0:26:56 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T05:46:07.397Z SHOT r9-choice ocr=SUNNfEADC)\'V R A.NO%I （ 釘 测 试 ] 画 面 设 置 （ 釘 测 试 ] 开 发 者 工 具
+2026-12-22T05:46:07.410Z choiceCandidates [{"tag":"DIV","cls":"lu-title__part lu-title__part--menu","t":"继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始","rect":[0,0,1584,861]},{"tag":"DIV","cls":"g grp","t":"继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始","rect":[232,170,1120,600]},{"tag":"DIV","cls":"g lu-title__dest is-menu","t":"继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始","rect":[662,508,260,160]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__dest-label","t":"继续游戏","rect":[740,519,104,28]},{"tag":"DIV","cls":"g lu-title__menu-item","t":"新的旅程","rect":[682,574,220,44]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__menu-label","t":"新的旅程","rect":[740,585,104,28]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"选择","rect":[752,623,28,20]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"开始","rect":[862,623,28,20]}]
+2026-12-22T05:46:08.708Z wait world 0 stateReady=true bodyLen=172
+2026-12-22T05:46:09.349Z worldReady true introDialogSeen false elapsed 1.3s
+2026-12-22T05:46:09.367Z HUD state {"ready":true,"x":11,"z":10.7,"flags":["intro","met-claire"],"day":1,"hour":9.639606666666289,"mode":"play","busy":false,"region":"Your House"}
+2026-12-22T05:46:11.823Z SHOT r9-hud-start ocr=． 平 Your House 〔 釘 灧 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag O/IO 0 2 bag ． ymrself• 引 e rs ， 旧 ma• WRSO ShlR ap 〕 Space F Enter 昼 旋 转 头 苤 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 清 晨 Your House
+2026-12-22T05:46:13.075Z calib W dx=0.000 dz=-1.013 pos=11.00,9.69
+2026-12-22T05:46:13.618Z calib S dx=0.000 dz=1.013 pos=11.00,10.70
+2026-12-22T05:46:14.150Z calib A dx=-0.960 dz=0.000 pos=10.04,10.70
+2026-12-22T05:46:14.700Z calib D dx=1.013 dz=0.000 pos=11.05,10.70
+2026-12-22T05:46:14.702Z calibFinal W:0.00,-1.01 S:0.00,1.01 A:-0.96,0.00 D:1.01,0.00
+2026-12-22T05:46:14.703Z FATAL Cannot access 'pos' before initialization

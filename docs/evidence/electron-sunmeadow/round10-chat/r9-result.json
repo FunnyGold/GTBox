@@ -1,0 +1,122 @@
+{
+  "tag": "round10-chat",
+  "startedAt": "2026-12-22T05:46:02.234Z",
+  "tx": 10,
+  "tz": 12.35,
+  "logs": [],
+  "steps": [],
+  "states": [],
+  "snapshots": [],
+  "shots": [
+    {
+      "name": "r9-title",
+      "at": "2026-12-22T05:46:02.992Z",
+      "png": "r9-title.png",
+      "textZh": "（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ GT 测 试 〗 在 p•tr•on 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。 〖 釘 测 试 〕 赞 助 开 发 者 （ 测 试 〕 继 续 游 戏 www.patrean.com/c/ChunchunmaruDev"
+    },
+    {
+      "name": "r9-choice",
+      "at": "2026-12-22T05:46:06.628Z",
+      "png": "r9-choice.png",
+      "textZh": "SUNNfEADC)\\'V R A.NO%I （ 釘 测 试 ] 画 面 设 置 （ 釘 测 试 ] 开 发 者 工 具"
+    },
+    {
+      "name": "r9-hud-start",
+      "at": "2026-12-22T05:46:10.745Z",
+      "png": "r9-hud-start.png",
+      "textZh": "． 平 Your House 〔 釘 灧 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag O/IO 0 2 bag ． ymrself• 引 e rs ， 旧 ma• WRSO ShlR ap 〕 Space F Enter 昼 旋 转 头 苤 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 清 晨 Your House"
+    }
+  ],
+  "clicks": [
+    {
+      "at": "2026-12-22T05:46:03.964Z",
+      "x": 792,
+      "y": 602,
+      "label": "continue-title"
+    }
+  ],
+  "keyGroups": [
+    {
+      "at": "2026-12-22T05:46:07.410Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T05:46:12.530Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:46:13.076Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:46:13.621Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:46:14.153Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 300
+    }
+  ],
+  "sessions": [],
+  "errors": [
+    "ReferenceError: Cannot access 'pos' before initialization\n    at file:///E:/Downloads/DeepSeek/GTBox/tools/compat-electron-sunmeadow/r10_agent.mjs:197:21"
+  ],
+  "target": {
+    "url": "app://game/game.html?campaign=sunmeadow-ranch",
+    "title": "Sunmeadow Ranch",
+    "id": "A490B8910918B67B06CE998EB8E7BAB4"
+  },
+  "choiceReady": true,
+  "choiceBody": "Your House\n【GT测试】阳光牧场\n09:36\n清晨\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+  "choiceCandidates": "[{\"tag\":\"DIV\",\"cls\":\"lu-title__part lu-title__part--menu\",\"t\":\"继续游戏\\nYour House · 0:26:56\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[0,0,1584,861]},{\"tag\":\"DIV\",\"cls\":\"g grp\",\"t\":\"继续游戏\\nYour House · 0:26:56\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[232,170,1120,600]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__dest is-menu\",\"t\":\"继续游戏\\nYour House · 0:26:56\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[662,508,260,160]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__dest-label\",\"t\":\"继续游戏\",\"rect\":[740,519,104,28]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__menu-item\",\"t\":\"新的旅程\",\"rect\":[682,574,220,44]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__menu-label\",\"t\":\"新的旅程\",\"rect\":[740,585,104,28]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"选择\",\"rect\":[752,623,28,20]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"开始\",\"rect\":[862,623,28,20]}]",
+  "worldReady": true,
+  "introDialogSeen": false,
+  "hudStart": {
+    "ready": true,
+    "x": 11,
+    "z": 10.7,
+    "flags": [
+      "intro",
+      "met-claire"
+    ],
+    "day": 1,
+    "hour": 9.639606666666289,
+    "mode": "play",
+    "busy": false,
+    "region": "Your House"
+  },
+  "calib": [
+    {
+      "name": "W",
+      "dx": 0,
+      "dz": -1.0127999999999986
+    },
+    {
+      "name": "S",
+      "dx": 0,
+      "dz": 1.0134399999999886
+    },
+    {
+      "name": "A",
+      "dx": -0.9599999999999973,
+      "dz": 0
+    },
+    {
+      "name": "D",
+      "dx": 1.0134399999999868,
+      "dz": 0
+    }
+  ],
+  "lastState": null,
+  "finishedAt": "2026-12-22T05:46:14.704Z"
+}

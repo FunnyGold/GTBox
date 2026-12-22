@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Chona 已 酐 丿 ： 父 二 0 巧 0330 Loadirw
+BOX	10	5	65	16	0 Chona
+BOX	1009	8	127	11	已 酐 丿 ： 父 二 0 巧 0330
+BOX	1164	744	79	23	Loadirw

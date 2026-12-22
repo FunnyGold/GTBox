@@ -1,0 +1,1919 @@
+{
+  "tag": "round10-claire-attach",
+  "startedAt": "2026-12-22T05:42:36.633Z",
+  "snapshots": [
+    {
+      "at": "2026-12-22T05:42:38.880Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "So... what will you do now?",
+      "textOn": 22,
+      "textAll": 22,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            598,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            638,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-on is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】那么……你现在打算怎么办？",
+          "display": "block",
+          "rect": [
+            180,
+            753,
+            784,
+            38
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 53,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 201,
+        "enHits": 41,
+        "uiHits": 12,
+        "looked": 3030,
+        "misses": 2865,
+        "nodes": 1067,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 6,
+        "typewriterOverlay": true,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "So... what will you do now?\n【测试】克莱尔\n【GT测试】你的妻子\nF\n【GT测试】留在这里。和你在一起。\n【GT测试】我还不知道……"
+    },
+    {
+      "at": "2026-12-22T05:42:45.458Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Really? ...Then let's run Sunmeadow together. No more distance between us.",
+      "textOn": 25,
+      "textAll": 64,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "block",
+          "rect": [
+            164,
+            757,
+            800,
+            38
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 58,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 207,
+        "enHits": 45,
+        "uiHits": 12,
+        "looked": 3106,
+        "misses": 2929,
+        "nodes": 1113,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": true,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Really? ...Then let's run Sunmeadow together. No more distance between us.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:42:48.885Z",
+      "speaker": "【测试】伊森",
+      "title": "",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 52); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"88\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 88); height: calc(var(--px) * 58);\"></canvas><canvas width=\"88\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 88); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas></div><div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-fam",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】伊森</div>",
+      "text": "Thank you, Claire. From today on, I'm home for good.",
+      "textOn": 16,
+      "textAll": 43,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 60,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 209,
+        "enHits": 47,
+        "uiHits": 12,
+        "looked": 3157,
+        "misses": 2972,
+        "nodes": 1089,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Thank you, Claire. From today on, I'm home for good.\n【测试】伊森"
+    },
+    {
+      "at": "2026-12-22T05:42:52.714Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Alright, farmer! Our two hens, Pip and Daisy, live in the open coop to the west.",
+      "textOn": 15,
+      "textAll": 65,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 64,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 215,
+        "enHits": 51,
+        "uiHits": 12,
+        "looked": 3234,
+        "misses": 3037,
+        "nodes": 1119,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Alright, farmer! Our two hens, Pip and Daisy, live in the open coop to the west.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:42:56.115Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "The pasture to the east is empty, I'm afraid. I had to sell our cow and our sheep last winter to keep the farm going...",
+      "textOn": 37,
+      "textAll": 95,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 68,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 221,
+        "enHits": 55,
+        "uiHits": 12,
+        "looked": 3337,
+        "misses": 3132,
+        "nodes": 1158,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "The pasture to the east is empty, I'm afraid. I had to sell our cow and our sheep last winter to keep the farm going...\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:42:59.529Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Fill the feeders every day and give the animals a pat. Happy, well-fed animals give the best eggs, milk and wool.",
+      "textOn": 44,
+      "textAll": 93,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 72,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 227,
+        "enHits": 59,
+        "uiHits": 12,
+        "looked": 3438,
+        "misses": 3225,
+        "nodes": 1152,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Fill the feeders every day and give the animals a pat. Happy, well-fed animals give the best eggs, milk and wool.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:03.001Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "The fields by the lane are yours — but I couldn't keep up with them alone. They're all weeds now, I'm sorry.",
+      "textOn": 38,
+      "textAll": 87,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 76,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 233,
+        "enHits": 63,
+        "uiHits": 12,
+        "looked": 3533,
+        "misses": 3312,
+        "nodes": 1147,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "The fields by the lane are yours — but I couldn't keep up with them alone. They're all weeds now, I'm sorry.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:06.428Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Once you have tools, cut the weeds with the sickle, till the ground with the hoe, then sow. Tom sells seeds in the village. Water every day from the well by the fields until they ripen.",
+      "textOn": 39,
+      "textAll": 150,
+      "ask": "",
+      "askRect": [
+        20,
+        693,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 80,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 239,
+        "enHits": 67,
+        "uiHits": 12,
+        "looked": 3691,
+        "misses": 3462,
+        "nodes": 1224,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Once you have tools, cut the weeds with the sickle, till the ground with the hoe, then sow. Tom sells seeds in the village. Water every day from the well by the fields until they ripen.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:09.854Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Bram the blacksmith in the village forges better tools — and an axe, if you want wood from the forest.",
+      "textOn": 47,
+      "textAll": 83,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 84,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 245,
+        "enHits": 71,
+        "uiHits": 12,
+        "looked": 3782,
+        "misses": 3545,
+        "nodes": 1141,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Bram the blacksmith in the village forges better tools — and an axe, if you want wood from the forest.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:13.261Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Leave goods in the stash by the house: the courier picks them up at five and pays us. Or sell them yourself to Harold in the village — the road south.",
+      "textOn": 37,
+      "textAll": 120,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 88,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 251,
+        "enHits": 75,
+        "uiHits": 12,
+        "looked": 3910,
+        "misses": 3665,
+        "nodes": 1189,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Leave goods in the stash by the house: the courier picks them up at five and pays us. Or sell them yourself to Harold in the village — the road south.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:16.678Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "This is our kitchen. Bring home eggs and milk, buy a few staples from Rosa, and we can cook all sorts of things!",
+      "textOn": 35,
+      "textAll": 90,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 92,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 257,
+        "enHits": 79,
+        "uiHits": 12,
+        "looked": 4008,
+        "misses": 3755,
+        "nodes": 1151,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "This is our kitchen. Bring home eggs and milk, buy a few staples from Rosa, and we can cook all sorts of things!\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:20.073Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Press I to check your bag. The storage shelf is right there by the door.",
+      "textOn": 35,
+      "textAll": 58,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 96,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 263,
+        "enHits": 83,
+        "uiHits": 12,
+        "looked": 4074,
+        "misses": 3813,
+        "nodes": 1111,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Press I to check your bag. The storage shelf is right there by the door.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:21.786Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "I'll be up early cooking breakfast. And when it gets late, I'm off to bed — don't stay out too long!",
+      "textOn": 36,
+      "textAll": 80,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 100,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 269,
+        "enHits": 87,
+        "uiHits": 12,
+        "looked": 4162,
+        "misses": 3893,
+        "nodes": 1139,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "I'll be up early cooking breakfast. And when it gets late, I'm off to bed — don't stay out too long!\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:25.213Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Welcome home, Ethan.",
+      "textOn": 18,
+      "textAll": 18,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 104,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 275,
+        "enHits": 91,
+        "uiHits": 12,
+        "looked": 4188,
+        "misses": 3911,
+        "nodes": 1059,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Welcome home, Ethan.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:26.933Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "But before any of that — go and say hello! The whole village should know my husband is home.",
+      "textOn": 21,
+      "textAll": 74,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 108,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 281,
+        "enHits": 95,
+        "uiHits": 12,
+        "looked": 4274,
+        "misses": 3985,
+        "nodes": 1131,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "But before any of that — go and say hello! The whole village should know my husband is home.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:30.335Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Every shopkeeper in Willowbrook, Mayor Walter, and Dr. Hale at the hospital in Riverside Town — take the east road past the smithy. Then make a few more friends of your own.",
+      "textOn": 41,
+      "textAll": 142,
+      "ask": "",
+      "askRect": [
+        20,
+        693,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 112,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 287,
+        "enHits": 99,
+        "uiHits": 12,
+        "looked": 4424,
+        "misses": 4127,
+        "nodes": 1212,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Every shopkeeper in Willowbrook, Mayor Walter, and Dr. Hale at the hospital in Riverside Town — take the east road past the smithy. Then make a few more friends of your own.\n【测试】克莱尔\n【GT测试】你的妻子"
+    },
+    {
+      "at": "2026-12-22T05:43:33.750Z",
+      "speaker": "【测试】克莱尔",
+      "title": "【GT测试】你的妻子",
+      "nameClass": "g lu-dialog__name",
+      "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+      "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+      "text": "Come and tell me all about it when you're done. I'll have something for you.",
+      "textOn": 38,
+      "textAll": 62,
+      "ask": "",
+      "askRect": [
+        20,
+        705,
+        992,
+        0
+      ],
+      "askOn": 0,
+      "askAll": 0,
+      "choices": [
+        {
+          "text": "【GT测试】留在这里。和你在一起。",
+          "label": "【GT测试】留在这里。和你在一起。",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            602,
+            353,
+            32
+          ]
+        },
+        {
+          "text": "【GT测试】我还不知道……",
+          "label": "【GT测试】我还不知道……",
+          "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+          "rect": [
+            736,
+            642,
+            265,
+            32
+          ]
+        }
+      ],
+      "choicesClass": "g lu-dialog__choices is-armed",
+      "overlay": [
+        {
+          "id": "",
+          "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+          "display": "none",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 116,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 293,
+        "enHits": 103,
+        "uiHits": 12,
+        "looked": 4494,
+        "misses": 4189,
+        "nodes": 1115,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "typewriterHits": 7,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "state": {
+        "ready": true,
+        "x": 11,
+        "z": 10.7,
+        "y": 0.5,
+        "flags": [
+          "intro"
+        ],
+        "region": "Your House",
+        "busy": true,
+        "npcs": [
+          {
+            "id": "claire",
+            "name": "Claire",
+            "x": 6.715727992212998,
+            "z": 4.321327736679993
+          }
+        ]
+      },
+      "body": "Come and tell me all about it when you're done. I'll have something for you.\n【测试】克莱尔\n【GT测试】你的妻子"
+    }
+  ],
+  "shots": [
+    {
+      "name": "attach-before",
+      "png": "attach-before.png",
+      "textZh": "〖 测 试 〗 留 在 这 里 。 在 一 起 。 〖 测 试 〗 我 还 不 知 道 “ ． 〖 GT 测 试 〗 那 么 “ ． “ 你 现 J 算 怎 么 办 ？"
+    },
+    {
+      "name": "attach-speaker-1",
+      "png": "attach-speaker-1.png",
+      "textZh": "一 ． 一 ． 0 孬 花 阝 二 二 〖 GT 测 试 〗 那 么 “ ． “ 你 现 J 算 怎 么 办 ？ 〖 测 试 〗 留 在 这 里 。 在 一 起 。 〖 测 试 〗 我 还 不 知 道 “ ．"
+    },
+    {
+      "name": "attach-choices-1",
+      "png": "attach-choices-1.png",
+      "textZh": "〖 测 试 〗 留 在 这 里 。 在 一 起 。 〖 测 试 〗 我 还 不 知 道 “ ． 〖 GT 测 试 〗 那 么 “ ． “ 你 现 J 算 怎 么 办 ？"
+    },
+    {
+      "name": "attach-speaker-2",
+      "png": "attach-speaker-2.png",
+      "textZh": "Thank you, Claire. From"
+    }
+  ],
+  "clicks": [
+    {
+      "at": "2026-12-22T05:42:44.338Z",
+      "x": 912.5,
+      "y": 614,
+      "label": "choice:【GT测试】留在这里。和你在一起。"
+    },
+    {
+      "action": "choice",
+      "label": "【GT测试】留在这里。和你在一起。",
+      "speaker": "【测试】克莱尔",
+      "ask": ""
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-22T05:43:36.661Z",
+  "lastState": {
+    "ready": true,
+    "x": 11,
+    "z": 10.7,
+    "y": 0.5,
+    "flags": [
+      "intro",
+      "met-claire"
+    ],
+    "region": "Your House",
+    "busy": false,
+    "npcs": [
+      {
+        "id": "claire",
+        "name": "Claire",
+        "x": 5.65450943684747,
+        "z": 5.71118494354298
+      }
+    ]
+  },
+  "lastDom": {
+    "luRoot": "lu-root lu-root--story",
+    "dlgClass": "lu-dialog lu-stage",
+    "text": "",
+    "textOn": 0,
+    "textAll": 0,
+    "ask": "",
+    "askRect": [
+      20,
+      713,
+      992,
+      0
+    ],
+    "askOn": 0,
+    "askAll": 0,
+    "askHtml": "<div class=\"lu-dialog__ask-text\" aria-live=\"polite\"></div>",
+    "speaker": "【测试】克莱尔",
+    "speakerHtml": "<div class=\"lu-dialog__speaker g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Name&quot;, &quot;Lu G Name&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 700; font-size: calc(var(--px) * 13); line-height: calc(var(--px) * 14); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); color: rgb(232, 207, 138); left: round(nearest, calc(var(--px) * 16), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 5.5), var(--lu-dpx, 1px));\">【测试】克莱尔</div>",
+    "title": "【GT测试】你的妻子",
+    "nameClass": "g lu-dialog__name",
+    "nameHtml": "<div class=\"g lu-dialog__name\" style=\"left: calc(var(--px) * 30); top: calc(var(--px) * -11); width: calc(var(--px) * 89); height: calc(var(--px) * 22);\"><div class=\"lu-dialog__art\"><canvas width=\"125\" height=\"58\" class=\"px g frame\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"125\" height=\"58\" class=\"px g orn\" style=\"left: calc(var(--px) * -18); top: calc(var(--px) * -18); width: calc(var(--px) * 125); height: calc(var(--px) * 58);\"></canvas><canvas width=\"7\" height=\"7\" class=\"px g lu-dialog__gem\" style=\"left: calc(var(--px) * 6); top: calc(var(--px) * 8); width: calc(var(--px) * 7); height: calc(var(--px) * 7);\"></canvas><canvas width=\"1\" height=\"16\" class=\"px g\" style=\"left: calc(var(-",
+    "choices": [
+      {
+        "text": "【GT测试】留在这里。和你在一起。",
+        "label": "【GT测试】留在这里。和你在一起。",
+        "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+        "rect": [
+          736,
+          610,
+          353,
+          32
+        ]
+      },
+      {
+        "text": "【GT测试】我还不知道……",
+        "label": "【GT测试】我还不知道……",
+        "labelHtml": "<div class=\"lu-choice__label g tx fx-soft cjk\" style=\"font-family: &quot;Lu J Body&quot;, &quot;Lu G Body&quot;, &quot;Noto Sans SC&quot;, sans-serif; font-weight: 500; font-size: calc(var(--px) * 11); line-height: calc(var(--px) * 16); text-shadow: 0 calc(var(--px) * 1) 0 var(--g-ink0); left: round(nearest, calc(var(--px) * 18), var(--lu-dpx, 1px)); top: round(nearest, calc(var(--px) * 2.5), var(",
+        "rect": [
+          736,
+          650,
+          265,
+          32
+        ]
+      }
+    ],
+    "choicesClass": "g lu-dialog__choices is-armed",
+    "overlay": [
+      {
+        "id": "",
+        "text": "【GT测试】真的吗？……那我们就一起经营阳光牧场吧。我们之间再也不分开。",
+        "display": "none",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "body": "Your House\n【GT测试】阳光牧场\n08:02\n清晨\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nNew quest: Hello, Neighbours\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 6/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Introduce yourself: shopkeepers, the m…\n1\n2\n3\n4\n5",
+    "stats": {
+      "installed": true,
+      "enabled": true,
+      "enginePatchRequested": false,
+      "scriptVersion": "p0-3",
+      "hits": 116,
+      "sentenceHits": 0,
+      "subHits": 0,
+      "attrHits": 0,
+      "enNodes": 302,
+      "enHits": 103,
+      "uiHits": 12,
+      "looked": 4507,
+      "misses": 4202,
+      "nodes": 1043,
+      "enginePatched": false,
+      "windowBasePatched": false,
+      "bitmapPatched": false,
+      "messageWrapped": false,
+      "messageHits": 0,
+      "engineHits": 0,
+      "typewriterHits": 7,
+      "typewriterOverlay": false,
+      "cheatInstalled": false,
+      "cheatPanelOpened": false
+    }
+  }
+}

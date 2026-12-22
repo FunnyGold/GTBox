@@ -1,0 +1,13 @@
+14:37:40.639 启动 E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\bin-debug\GTBox.exe PID=5600 data=E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\runs\reg-narrow-nursery\data
+14:37:43.069 主窗 t+2.43s hwnd=3605362 title='GTBox — 游戏翻译工作台'
+14:37:45.834 按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+14:37:46.009 UIA 点击「注入运行」=True
+14:37:46.903 宿主窗出现 t+0.89s hwnd=2689884 title='GTBox · mv-nursery' rect=320,110,1280,860
+14:37:49.728 t+3.7s OCR: 0
+14:37:52.622 t+6.6s OCR: 0 mv-nursery N ow Loading••
+14:37:55.658 t+9.6s OCR: ¯KNurscny 了 昆 St 。 新 游 戏 继 续 游 戏 回 想 乇 一 ： 《 艹 的 000 《 ： 神
+14:37:58.615 t+12.6s OCR: ¯KNurscny 了 昆 St 。 新 游 戏 继 续 游 戏 回 想 乇 一 ： 《 艹 的 000 《 ： 神
+14:38:01.555 t+15.5s OCR: ¯KNurscny 了 昆 St 。 新 游 戏 继 续 游 戏 ． 丫 回 想 乇 一 ： 《 艹 的 000 《 ： 神
+14:38:02.066 关闭宿主 method=UIA-关闭 gone=True after=295ms
+14:38:02.075 关闭后本游戏残留进程：0
+14:38:03.738 清理后 appAlive=False 残留可见窗=0 GTBox余量=0

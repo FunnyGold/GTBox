@@ -1,0 +1,24 @@
+2026-12-22T05:40:43.521Z target app://game/game.html?campaign=sunmeadow-ranch Sunmeadow Ranch
+2026-12-22T05:40:43.560Z connected
+2026-12-22T05:40:43.565Z title body: Your House 【GT测试】阳光牧场 08:00 清晨 【GT测试】春春丸开发 · v0.38.2版 【GT测试】阳光牧场标题 【GT测试】感谢游玩 【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。 【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。 【GT测试】赞助开发者 【GT测试】继续游戏 www.patreon.com/c/Chunchun
+2026-12-22T05:40:45.089Z SHOT r9-title ocr=（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ GT 测 试 〗 在 p•tr•on 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。
+2026-12-22T05:40:45.094Z continue buttons [{"t":"【GT测试】继续游戏","x":792,"y":602.25,"w":260.75,"h":52}]
+2026-12-22T05:40:45.260Z CLICK {"at":"2026-12-22T05:40:45.260Z","x":792,"y":602,"label":"continue-title"}
+2026-12-22T05:40:45.936Z choiceReady true body: Your House 【GT测试】阳光牧场 08:00 清晨 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 Your House · 0:26:55 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T05:40:48.656Z SHOT r9-choice ocr=SUNMEADO\'V .RANCH （ 釘 测 试 ] 画 面 设 置 〖 测 试 ] 开 发 者 工 具
+2026-12-22T05:40:48.669Z choiceCandidates [{"tag":"DIV","cls":"lu-title__part lu-title__part--menu","t":"继续游戏\nYour House · 0:26:55\n新的旅程\n选择\nSpace\n开始","rect":[0,0,1584,861]},{"tag":"DIV","cls":"g grp","t":"继续游戏\nYour House · 0:26:55\n新的旅程\n选择\nSpace\n开始","rect":[232,170,1120,600]},{"tag":"DIV","cls":"g lu-title__dest is-menu","t":"继续游戏\nYour House · 0:26:55\n新的旅程\n选择\nSpace\n开始","rect":[662,508,260,160]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__dest-label","t":"继续游戏","rect":[740,519,104,28]},{"tag":"DIV","cls":"g lu-title__menu-item","t":"新的旅程","rect":[682,574,220,44]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__menu-label","t":"新的旅程","rect":[740,585,104,28]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"选择","rect":[752,623,28,20]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"开始","rect":[862,623,28,20]}]
+2026-12-22T05:40:49.993Z worldReady false introDialogSeen true elapsed 0.8s
+2026-12-22T05:40:49.995Z intro dialog auto-playing; advancing without choice clicks
+2026-12-22T05:40:50.013Z [intro] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Ethan?! Is that really you? Why didn't you tell me you were coming home?" textOn=4/59 ask="" askRect=20,713,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】伊森？！真的是你吗？你怎么没告诉我你要回来了？"]
+2026-12-22T05:40:52.137Z SHOT intro-speaker-1 ocr=〖 GT 测 试 〗 伊 森 ？ ！ 真 的 是 你 吗 ？ 你 怎 么 没 告 诉 我 你 要 回 来 了 ？
+2026-12-22T05:40:53.188Z [intro] SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="I... lost my job, Claire. The company let half of us go." textOn=11/45 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】我……丢了工作，克莱尔。公司裁掉了我们一半的人。"]
+2026-12-22T05:40:55.239Z SHOT intro-speaker-2 ocr=House 〔 釘 灧 试 〕 阳 光 牧 场 〖 GT 测 试 〗 我 “ “ “ 丢 了 工 作 ， 克 莱 尔 。 公 司 裁 掉 了 我 们 一 半 的 人 。
+2026-12-22T05:40:56.296Z [intro] SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="I'm sorry. I couldn't bring myself to tell you over the phone." textOn=35/51 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】对不起。我实在没法在电话里告诉你。"]
+2026-12-22T05:40:58.034Z [intro] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Oh, Ethan..." textOn=11/11 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】哦，伊森……"]
+2026-12-22T05:40:59.766Z [intro] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="You don't have to be ashamed. I waited five years for you to come home. If this is how it " textOn=34/96 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】你不必觉得羞愧。我等了你五年，等你回家。如果是以这样的方式回来，我不会抱怨。"]
+2026-12-22T05:41:03.237Z [intro] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="So... what will you do now?" textOn=11/22 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=["box:block:【GT测试】那么……你现在打算怎么办？"]
+2026-12-22T05:41:03.705Z [intro] SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="So... what will you do now?" textOn=22/22 ask="" askRect=20,705,992,0 askOn=0/0 choices=[【GT测试】留在这里。和你在一起。 | 【GT测试】我还不知道……] choicesCls=g lu-dialog__choices is-on overlay=["box:block:【GT测试】那么……你现在打算怎么办？"]
+2026-12-22T05:41:06.360Z SHOT intro-choices-1 ocr=釘 试 〗 留 在 这 里 。 团 在 一 釘 测 我 还 不 知 道 “ 〗 那 么 “ ． ． 你 现 了 算 怎 么 办 ？
+2026-12-22T05:41:06.361Z [intro] choices captured, no click budget; stopping loop
+2026-12-22T05:41:06.363Z [intro] END presses=6 clicks=0 askSeen=false speakers=["【测试】克莱尔","【测试】伊森"] choices=["【GT测试】留在这里。和你在一起。|【GT测试】我还不知道……"]
+2026-12-22T05:41:19.619Z FATAL world not ready

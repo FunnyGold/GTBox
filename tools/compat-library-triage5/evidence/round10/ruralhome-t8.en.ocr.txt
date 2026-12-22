@@ -1,0 +1,11 @@
+ENGINE=en-US
+TEXT=The_Rural_Homecoming_v1 .O WARNING This is a work of fiction.All characters depicted in the story are all above age 18+. Any resemblance to actual persons, living or dead, or actual events is purely coincidental. This media contains material only for ADULTS and may include pic- tures and materials that some viewers may find offensive. If you are under the age of 18, if such material offends you or if it is illegal to view such material in your community please exit the game.
+BOX	34	8	191	11	The_Rural_Homecoming_v1 .O
+BOX	552	299	144	20	WARNING
+BOX	257	365	765	22	This is a work of fiction.All characters depicted in the story are all
+BOX	251	393	777	22	above age 18+. Any resemblance to actual persons, living or dead,
+BOX	416	420	447	22	or actual events is purely coincidental.
+BOX	248	476	785	22	This media contains material only for ADULTS and may include pic-
+BOX	245	504	790	22	tures and materials that some viewers may find offensive. If you are
+BOX	253	532	776	22	under the age of 18, if such material offends you or if it is illegal to
+BOX	293	560	693	22	view such material in your community please exit the game.

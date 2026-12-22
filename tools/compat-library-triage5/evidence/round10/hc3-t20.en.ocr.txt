@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Henteria Chronicles 3 v20 part 1 mon c
+BOX	35	8	210	11	Henteria Chronicles 3 v20 part 1
+BOX	533	234	213	39	mon c

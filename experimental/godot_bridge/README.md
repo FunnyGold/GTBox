@@ -22,15 +22,15 @@
   - **M8强杀/异常边界**：仅强杀controller Python进程时，injector与目标继续、DLL仍加载、无报告；可手动写`state_dir/stop.control`让存活injector安全卸载（实测恢复成功）。仅强杀injector时，目标与已加载DLL残留、无报告，控制器`health`显示`state=failed,target_alive=true`；无法自动远程卸载，需由宿主终止/重启该目标。产品化需父进程死亡检测/JobObject或把停止权交给可信服务。
   - **M8热重载校验**：监视的`--map-file`变为坏格式/空或纯注释/缺失时，injector计数`map_reload_errors`并保留上一有效映射表继续运行；文件恢复为有效非空后自动重新加载。启动时仍允许空映射文件表示不翻译（只热重载强制非空），无新Provider/网络。
 
-## M10 真实GTBox项目 → Godot map（实验工具与最小接线设计）
+## M10 真实GTBox项目 → Godot map（实验工具与最小接线设计；含 M10b P1修复）
 
-> 本轮重新加载并遵循`ponytail`：只新增一个标准库Python工具+自检，不改DLL/injector/controller/主产品；没有把完整项目JSON或外部游戏二进制复制进仓库。
+> M10已重新加载并遵循`ponytail`：只新增一个标准库Python工具+自检，不改DLL/injector/controller/主产品；没有把完整项目JSON或外部游戏二进制复制进仓库。**M10b P1修复**（再次加载遵循`ponytail`，仅改工具/测试）：`Excluded=True`或`Failed=True`的条目即使`Translated`非空（旧译文残留）也在语义筛选处直接跳过并分别计`skipped_reason_counts.excluded/failed`，不再进入分组合键、不会让禁用旧译文进map，也不会和同键正常译文冲突而误删正常译文。同时置两flag时两flag总计数都+1、skip原因按`excluded`优先；`excluded_segments/failed_segments`仍是各flag总数。
 
 - **[project_to_map.py](E:/Downloads/DeepSeek/GTBox/experimental/godot_bridge/project_to_map.py)**：读取真实`*.project.json`（只读，schema来自`src/GTBox.Core/Models.cs`：`Segments[].Original/Translated/Excluded/Failed/File/Locator`），输出UTF-8无BOM、LF、`原文=>译文`每行一条的map；可选`--capture baseline.jsonl`按真实基线`text_captured`原文频次排序，只输出项目中真实观察到的键（最多8条）。默认无capture时按项目顺序取前8条，仅作确定性fallback；实测对Mobhent盲选前8条applied=0，不推荐产品直接使用。
   - CLI：`python project_to_map.py --project <id>.project.json --out <file.map> [--capture <baseline capture.jsonl>] [--report <stats.json>]`；成功0、输入/IO错误2；报告只含统计/选中条目，不含完整项目。输出先写`.tmp`再`os.replace`原子发布，避免运行中热重载读到半文件。
-  - **规范化**：键采用与`GTBox.Core.Runtime.RuntimeDictionary.Normalize`一致的NFKC+Unicode空白折叠为单空格+trim；跳过原文/译文空白或去边后相等；相同规范化键同译文去重保留首次并计duplicate；同键不同译文**整键排除**（fail-closed，真实样本0冲突，自检覆盖）。译文本身保留原字符（不NFKC改写）。
+  - **规范化与有效条目筛选**：键采用与`GTBox.Core.Runtime.RuntimeDictionary.Normalize`一致的NFKC+Unicode空白折叠为单空格+trim；先跳过`Excluded=True`/`Failed=True`（无论旧译文是否非空），再跳过原文/译文空白或去边后相等；相同规范化键同译文去重保留首次并计duplicate；同键不同译文**整键排除**（fail-closed，真实样本0冲突，自检覆盖）。译文本身保留原字符（不NFKC改写）。
   - **原生wire约束（与GTBox规范化差异边界）**：只输出规范化键与原始`Original`逐字节相同的条目（真实样本180条规范化后才命中的条目被跳过，因为native桥目前精确比较raw `Label::set_text`，不规范化输入，不虚报命中）。再拒绝UTF-8原文>127B/译文>255B（真实from_too_long476条、无to_too_long）、控制字符/换行、原文或译文含`=>`、原文以`#`开头、译文首尾ASCII空格/tab（injector trim会改义，真实543条）。富文本`[b]…`原样保留不解析/不剥离（真实项目78条含方括号原文只作为普通Label文本）。无法在不改文字前提下转义换行，故跳过并计数，不使用`\n`替换冒充原文。
-  - **容量**：当前共享内存表固定8条（`GTBOX_MAP_MAX=8`），即使通过wire过滤仍有6890个唯一可用键，整项目无法直接装载；默认前8只示例。`--capture`模式只选实际观察到的项目键，未观察到不凑数；>8个命中按捕获频次取前8并报告omitted。自检：`python -m unittest -v test_project_to_map`（4 tests：规范化/换行/控制字符/长度/`=>`/`#`/边缘空白/重复/冲突/富文本/8上限、capture排序、CLI无BOM原子写与错误返回）。
+  - **容量**：当前共享内存表固定8条（`GTBOX_MAP_MAX=8`），即使通过wire过滤仍有6890个唯一可用键，整项目无法直接装载；默认前8只示例。`--capture`模式只选实际观察到的项目键，未观察到不凑数；>8个命中按捕获频次取前8并报告omitted。自检：`python -m unittest -v test_project_to_map`（**5 tests**：原规范化/换行/控制字符/长度/`=>`/`#`/边缘空白/重复/冲突/富文本/8上限、capture排序、CLI无BOM原子写/错误返回 + M10b `Excluded/Failed`非空旧译文排除、同键正常译文不被误冲突删除、空/空白译文计数；M10b全套15 tests OK含controller10）。
 - **真实M10验证（Mobhent4.7.2，真实GTBox项目`7449be18…project.json`，测试译文带`【中】汉化测试文本：`前缀）**：8849项目条目→8693语义有效→wire候选6890唯一键→observed-ranked map **1条** `SYSTEM=>【中】汉化测试文本：SYSTEM`（45B UTF-8无BOM LF，SHA-256 `1A8648…075BC`）。真实controller运行：126捕获/103非空/22唯一→**applied1/1**（SYSTEM）、drop0/bad0/clean；真实UI点击Continue/tap/Skip后PrintWindow+RapidOCR：基线底栏`SYSTEM`0.85→映射同位置`【中】汉化测试.`0.85（4×裁剪读`【中】汉化测试`0.81，长译文被Label宽度截断）。默认first8真实运行58捕获/39非空/applied0，证明不能盲装整项目前8。
 - **最小产品接线建议（本轮不写产品代码）**：
   1. 默认关闭的显式实验开关；仅`EngineId=godot`且`verify_bucket`识别四精确桶之一（Justan需相邻pck原样副本）时尝试，不支持的哈希/版本直接回退普通GTBox/不启动native桥，不改exe/pck。
@@ -63,6 +63,6 @@
 - `out/`：M3 编译产物（可复现重建；不属于主产品发布物）。
 
 边界：只针对用户本机的单机离线样本副本；不改 exe/pck；不联网；不涉及保护进程。报告见
-`docs/evidence/godot-native-bridge-m10-2026-12-22.md`（M10真实项目→map验证）；历史 M3–M9 报告在 `docs/evidence/godot-native-bridge-*.md`。辅助脚本/证据在 `tools/compat-godot-native/`。
+`docs/evidence/godot-native-bridge-m10b-2026-12-22.md`（M10b P1修复/重算，权威更正）；`docs/evidence/godot-native-bridge-m10-2026-12-22.md`（M10初版真实项目→map验证，其中Excluded/Failed旧语义以M10b为准）；历史 M3–M9 报告在 `docs/evidence/godot-native-bridge-*.md`。辅助脚本/证据在 `tools/compat-godot-native/`（修复后报告/生成map/单测在`evidence/m10b`）。
 
 已知限制（详见 M3 报告）：仍只验证该 4.6.0 x64 样本的 `Label::set_text` 路径；映射是启动前硬编码假翻译，不是真实 Provider；自建 String 的 pinned 分配/释放只做了每轮1次命中，未做高频/多标签压力；卸载采用全进程挂起，无 FPS/长稳数据；未实现 127.0.0.1 回环网络（用的是仅本地内存共享环），未接入主产品。

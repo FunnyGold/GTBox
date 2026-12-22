@@ -1,0 +1,12 @@
+14:38:06.263 启动 E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\bin-debug\GTBox.exe PID=8600 data=E:\Downloads\DeepSeek\GTBox\tools\compat-ntragent\runs\reg-narrow-mogitate\data
+14:38:08.598 主窗 t+2.34s hwnd=2230798 title='GTBox — 游戏翻译工作台'
+14:38:11.343 按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+14:38:11.524 UIA 点击「注入运行」=True
+14:38:12.860 宿主窗出现 t+1.33s hwnd=5246154 title='GTBox · mz-mogitate' rect=320,110,1280,860
+14:38:15.667 t+4.1s OCR: 0 mz•mogitate
+14:38:18.551 t+7.0s OCR: 0 mz•mogitate
+14:38:21.266 t+9.7s OCR: 0 mz•mogitate 只 夕 丿 才 StudioTsu nequze 、 丿 丿 工 尹 亡
+14:38:24.926 t+13.4s OCR: 
+14:38:25.347 关闭宿主 method=UIA-关闭 gone=True after=185ms
+14:38:25.388 关闭后本游戏残留进程：0
+14:38:26.974 清理后 appAlive=False 残留可见窗=0 GTBox余量=0

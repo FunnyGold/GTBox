@@ -1,0 +1,22 @@
+2026-12-22T05:31:29.618Z attached {"ready":true,"x":9.969759999999846,"z":9.557160000000012,"y":2,"flags":["intro"],"region":"Sunmeadow Ranch","busy":false,"npcs":[]} luRoot= lu-root lu-root--story dlg= lu-dialog lu-stage body= Space 进入 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 操作 WASD 移动 Shift (tap) 奔跑 Space 交谈／查看 F Enter 选择回答 Q E 旋转镜头 Z X 缩放（或滚轮） N Tab 世界地图 B 日志 I 背包 O 存档 / 读档 C 日历 K 狩猎图鉴 P 拍照模
+2026-12-22T05:31:31.959Z SHOT attach-before 测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ St 引 《 FeedStOBagO/10 Water 0 2 上 bag ． & j 戗 ． e C1äre. WRSO ShlR ap 〕 Space F Enter 旋 转 镜 头 苤 缩 放 （ 或 滚 轮 ） N Tab 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0 嵝 4 嵝 4 4 44 也 44 Space 进 入
+2026-12-22T05:31:31.960Z press Space
+2026-12-22T05:31:35.692Z after enter press state {"ready":true,"x":11,"z":10.7,"y":0.5,"flags":["intro"],"region":"Your House","busy":true,"npcs":[{"id":"claire","name":"Claire","x":7.150573708233403,"z":4.086079931952859}]} dlgOpen= false
+2026-12-22T05:31:38.525Z SHOT attach-after-enter ． 平 Your House 〔 釘 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag 0 / 甩 0 2 bag ． insi& ． e C1äre. WRSO 移 动 ShlR ap 〕 Space F Enter 昼 旋 转 镜 头 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明
+2026-12-22T05:31:38.546Z SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Ethan?! Is that really you? Why didn't you tell me you were coming home?" textOn=54/59 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=[]
+2026-12-22T05:31:40.929Z SHOT attach-speaker-1 Your House 〔 测 试 ] 阳 光 牧 场 Ethan?! ls that really you? Why didn•t you t 《 me you were coming home?
+2026-12-22T05:31:42.691Z SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="I... lost my job, Claire. The company let half of us go." textOn=10/45 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=[]
+2026-12-22T05:31:44.911Z SHOT attach-speaker-2 IOSt my jOb,
+2026-12-22T05:31:46.620Z SNAP speaker="【测试】伊森" nameCls=g lu-dialog__name text="I'm sorry. I couldn't bring myself to tell you over the phone." textOn=36/51 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=[]
+2026-12-22T05:31:48.312Z SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Oh, Ethan..." textOn=11/11 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=[]
+2026-12-22T05:31:50.036Z SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="You don't have to be ashamed. I waited five years for you to come home. If this is how it " textOn=35/96 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=[]
+2026-12-22T05:31:53.434Z SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="So... what will you do now?" textOn=10/22 ask="" askRect=20,705,992,0 askOn=0/0 choices=[] choicesCls=g lu-dialog__choices overlay=[]
+2026-12-22T05:31:55.130Z SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="So... what will you do now?" textOn=22/22 ask="" askRect=20,705,992,0 askOn=0/0 choices=[Stay here. With you. | I don't know yet...] choicesCls=g lu-dialog__choices is-on is-armed overlay=[]
+2026-12-22T05:31:57.977Z SHOT attach-choices-1 Stay here. With you. 0 《 don•t know yet.. 。 0 ． “ what dO now?
+2026-12-22T05:31:58.833Z CLICK choice:Stay here. With you. 836.5 614
+2026-12-22T05:31:59.949Z SNAP speaker="【测试】克莱尔" nameCls=g lu-dialog__name text="Really? ...Then let's run Sunmeadow together. No more distance between us." textOn=23/64 ask="" askRect=20,705,992,0 askOn=0/0 choices=[Stay here. With you. | I don't know yet...] choicesCls=g lu-dialog__choices is-armed overlay=[]
+2026-12-22T05:32:00.787Z CLICK choice:Stay here. With you. 836.5 618
+2026-12-22T05:32:02.747Z CLICK choice:Stay here. With you. 836.5 618
+2026-12-22T05:32:04.737Z CLICK choice:Stay here. With you. 836.5 618
+2026-12-22T05:32:05.843Z choices captured; no budget
+2026-12-22T05:32:05.852Z done snapshots 8 shots 5 clicks 8 errors 0

@@ -1,0 +1,1684 @@
+{
+  "tag": "round10-chat2",
+  "startedAt": "2026-12-22T05:49:42.874Z",
+  "tx": 10,
+  "tz": 12.35,
+  "logs": [],
+  "steps": [
+    {
+      "i": 201,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        9.31
+      ],
+      "dist": 7.04,
+      "movedBy": 1.387
+    },
+    {
+      "i": 202,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 1.067
+    },
+    {
+      "i": 203,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 204,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 205,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.8
+    },
+    {
+      "i": 206,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 207,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 208,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.747
+    },
+    {
+      "i": 209,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 210,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 211,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0.693
+    },
+    {
+      "i": 212,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0
+    },
+    {
+      "i": 213,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0
+    },
+    {
+      "i": 214,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0
+    },
+    {
+      "i": 215,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0
+    },
+    {
+      "i": 216,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0
+    },
+    {
+      "i": 217,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0
+    },
+    {
+      "i": 218,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.053
+    },
+    {
+      "i": 219,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 220,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0.694
+    },
+    {
+      "i": 221,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11.05,
+        8.25
+      ],
+      "dist": 6.28,
+      "movedBy": 0
+    },
+    {
+      "i": 222,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.052
+    },
+    {
+      "i": 223,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 224,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 225,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.694
+    },
+    {
+      "i": 226,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 227,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 228,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.746
+    },
+    {
+      "i": 229,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 230,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 231,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 232,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 233,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 234,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.64
+    },
+    {
+      "i": 235,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 236,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 237,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 238,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 239,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 240,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.747
+    },
+    {
+      "i": 241,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 242,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 243,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 244,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 245,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 246,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 247,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 248,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 249,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 250,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 251,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 252,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 253,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 254,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 255,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.747
+    },
+    {
+      "i": 256,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 257,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 258,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 259,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 260,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 261,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 262,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 263,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 264,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    },
+    {
+      "i": 265,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 266,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 267,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.801
+    },
+    {
+      "i": 268,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 269,
+      "inside": true,
+      "key": "W",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0
+    },
+    {
+      "i": 270,
+      "inside": true,
+      "key": "A",
+      "ms": 420,
+      "pos": [
+        11,
+        8.25
+      ],
+      "dist": 6.24,
+      "movedBy": 0.693
+    }
+  ],
+  "states": [],
+  "snapshots": [],
+  "shots": [
+    {
+      "name": "r9-title",
+      "at": "2026-12-22T05:49:43.746Z",
+      "png": "r9-title.png",
+      "textZh": "（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ GT 测 试 〗 在 p•tr•on 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。 〖 釘 测 试 〕 赞 助 开 发 者 （ 测 试 〕 继 续 游 戏 www.patrean.com/c/ChunchunmaruDev"
+    },
+    {
+      "name": "r9-choice",
+      "at": "2026-12-22T05:49:47.629Z",
+      "png": "r9-choice.png",
+      "textZh": ""
+    },
+    {
+      "name": "r9-hud-start",
+      "at": "2026-12-22T05:49:51.822Z",
+      "png": "r9-hud-start.png",
+      "textZh": "． 平 Your House 〔 釘 灧 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag 0 / 甩 0 2 bag ． j ymrself• 引 e rs ， 旧 ma• WRSO ShlR ap 〕 Space F Enter 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 正 午 。 Your House"
+    },
+    {
+      "name": "r10-no-dialog",
+      "at": "2026-12-22T05:51:05.040Z",
+      "png": "r10-no-dialog.png",
+      "textZh": "． 平 Your House 〔 釘 灧 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag 0 / 甩 ' t “ 0 / ] 2 上 b ． & j ymrself• 引 e ， 旧 ma• WRSO ShlR ap 〕 Space F Enter 缩 放 （ 或 滚 轮 ） N Tab 日 志 一 0 了 一 0 日 历 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 正 午 了 00 ． 一 一 0 硼"
+    }
+  ],
+  "clicks": [
+    {
+      "at": "2026-12-22T05:49:44.858Z",
+      "x": 792,
+      "y": 602,
+      "label": "continue-title"
+    }
+  ],
+  "keyGroups": [
+    {
+      "at": "2026-12-22T05:49:48.445Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T05:49:53.676Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:49:54.239Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:49:54.791Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:49:55.340Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T05:49:57.032Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:49:57.642Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:49:58.291Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:49:58.926Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:49:59.548Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:49:59.992Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:00.611Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:01.231Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:01.845Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:02.261Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:02.903Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:03.534Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:04.147Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:04.564Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:05.183Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:05.807Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:06.425Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:06.859Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:07.485Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:08.101Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:08.532Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:09.171Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:09.779Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:10.204Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:10.816Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:11.451Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:11.871Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:12.480Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:13.108Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:13.728Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:14.142Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:14.772Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:15.389Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:15.812Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:16.438Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:17.067Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:17.692Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:18.107Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:18.747Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:19.377Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:19.990Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:20.400Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:21.024Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:21.641Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:22.262Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:22.671Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:23.285Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:23.905Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:24.524Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:24.936Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:25.553Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:26.161Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:26.775Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:27.190Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:27.819Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:28.442Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:29.055Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:29.466Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:30.084Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:30.704Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:31.316Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:31.725Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:32.354Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:32.970Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:33.586Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:33.994Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:34.613Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:35.235Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:35.851Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:36.273Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:36.906Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:37.534Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:38.153Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:38.581Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:39.206Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:39.833Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:40.450Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:40.877Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:41.490Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:42.113Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:42.732Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:43.153Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:43.762Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:44.401Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:45.016Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:45.427Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:46.050Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:46.674Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:47.280Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:47.700Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:48.323Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:48.948Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:49.568Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T05:50:49.986Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 420
+    },
+    {
+      "at": "2026-12-22T05:50:50.609Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 200
+    },
+    {
+      "at": "2026-12-22T05:50:51.128Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T05:50:58.221Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    }
+  ],
+  "sessions": [],
+  "errors": [
+    "dialog not opened"
+  ],
+  "target": {
+    "url": "app://game/game.html?campaign=sunmeadow-ranch",
+    "title": "Sunmeadow Ranch",
+    "id": "2EDD0E86DD65B884151176AA80CABD20"
+  },
+  "choiceReady": true,
+  "choiceBody": "Your House\n【GT测试】阳光牧场\n12:20\n正午\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+  "choiceCandidates": "[{\"tag\":\"DIV\",\"cls\":\"lu-title__part lu-title__part--menu\",\"t\":\"继续游戏\\nYour House · 0:26:56\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[0,0,1584,861]},{\"tag\":\"DIV\",\"cls\":\"g grp\",\"t\":\"继续游戏\\nYour House · 0:26:56\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[232,170,1120,600]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__dest is-menu\",\"t\":\"继续游戏\\nYour House · 0:26:56\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[662,508,260,160]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__dest-label\",\"t\":\"继续游戏\",\"rect\":[740,519,104,28]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__menu-item\",\"t\":\"新的旅程\",\"rect\":[682,574,220,44]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__menu-label\",\"t\":\"新的旅程\",\"rect\":[740,585,104,28]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"选择\",\"rect\":[752,623,28,20]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"开始\",\"rect\":[862,623,28,20]}]",
+  "worldReady": true,
+  "introDialogSeen": false,
+  "hudStart": {
+    "ready": true,
+    "x": 11,
+    "z": 10.7,
+    "flags": [
+      "intro",
+      "met-claire",
+      "helped:1"
+    ],
+    "day": 1,
+    "hour": 12.368477777777628,
+    "mode": "play",
+    "busy": false,
+    "region": "Your House"
+  },
+  "calib": [
+    {
+      "name": "W",
+      "dx": 0,
+      "dz": -1.0137599999999836
+    },
+    {
+      "name": "S",
+      "dx": 0,
+      "dz": 1.0134400000000099
+    },
+    {
+      "name": "A",
+      "dx": -1.0134400000000117,
+      "dz": 0
+    },
+    {
+      "name": "D",
+      "dx": 1.0137600000000084,
+      "dz": 0
+    }
+  ],
+  "route": {
+    "routeDone": false,
+    "pos": [
+      11,
+      10.7
+    ],
+    "dialogDetected": false,
+    "waypoints": []
+  },
+  "arrival": {
+    "pos": [
+      11,
+      10.7
+    ],
+    "routeDone": false,
+    "flags": [
+      "intro",
+      "met-claire",
+      "helped:1"
+    ],
+    "dialogDetected": false
+  },
+  "insideState": {
+    "p": [
+      11.000319999999997,
+      10.699680000000026
+    ],
+    "npcs": [
+      {
+        "id": "claire",
+        "name": "Claire",
+        "x": 6.597013861604286,
+        "z": 3.819814000433145,
+        "ip": [
+          6.597013861604286,
+          3.819814000433145
+        ],
+        "tr": 1.6,
+        "vis": true
+      }
+    ],
+    "region": "Your House",
+    "wife": "claire",
+    "helper": null
+  },
+  "insideTarget": null,
+  "finishedAt": "2026-12-22T05:51:05.997Z",
+  "lastState": {
+    "ready": true,
+    "x": 11.001919999999895,
+    "z": 8.245600000000042,
+    "flags": [
+      "intro",
+      "met-claire",
+      "helped:1"
+    ],
+    "day": 1,
+    "hour": 14.04810222222254,
+    "mode": "play",
+    "busy": false,
+    "region": "Your House"
+  },
+  "lastDom": {
+    "luRoot": "lu-root lu-root--story",
+    "dlgClass": "lu-dialog lu-stage",
+    "text": "",
+    "textHtml": "<div class=\"lu-dialog__text\" aria-live=\"polite\"></div>",
+    "textRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "textOn": 0,
+    "textAll": 0,
+    "askText": "",
+    "askHtml": "<div class=\"lu-dialog__ask-text\" aria-live=\"polite\"></div>",
+    "askRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "askOn": 0,
+    "askAll": 0,
+    "speaker": "",
+    "speakerHtml": "<div class=\"lu-dialog__speaker\"></div>",
+    "speakerRect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "title": "",
+    "titleHtml": "<div class=\"lu-dialog__title\"></div>",
+    "nameClass": "g lu-dialog__name is-empty",
+    "nameHtml": "<div class=\"g lu-dialog__name is-empty\"><div class=\"lu-dialog__art\"></div><div class=\"lu-dialog__speaker\"></div><div class=\"lu-dialog__title\"></div></div>",
+    "choices": [],
+    "choicesClass": "g lu-dialog__choices",
+    "choicesRect": [
+      0,
+      153,
+      0,
+      0
+    ],
+    "overlay": [],
+    "body": "Your House\n【GT测试】阳光牧场\n14:02\n午后\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 5/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Introduce yourself: shopkeepers, the ma…\n1\n2\n3\n4\n5",
+    "stats": {
+      "installed": true,
+      "enabled": true,
+      "enginePatchRequested": false,
+      "scriptVersion": "p0-3",
+      "hits": 25,
+      "sentenceHits": 0,
+      "subHits": 0,
+      "attrHits": 0,
+      "enNodes": 177,
+      "enHits": 20,
+      "uiHits": 11,
+      "looked": 2660,
+      "misses": 2544,
+      "nodes": 1025,
+      "enginePatched": false,
+      "windowBasePatched": false,
+      "bitmapPatched": false,
+      "messageWrapped": false,
+      "messageHits": 0,
+      "engineHits": 0,
+      "typewriterHits": 0,
+      "typewriterOverlay": false,
+      "cheatInstalled": false,
+      "cheatPanelOpened": false
+    }
+  }
+}

@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sunmeadow Ranch
+BOX	19	9	120	11	0 Sunmeadow Ranch

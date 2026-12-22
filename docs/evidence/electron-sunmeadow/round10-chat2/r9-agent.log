@@ -1,0 +1,27 @@
+2026-12-22T05:49:43.011Z target app://game/game.html?campaign=sunmeadow-ranch Sunmeadow Ranch
+2026-12-22T05:49:43.068Z connected
+2026-12-22T05:49:43.073Z title body: Your House 【GT测试】阳光牧场 12:20 正午 【GT测试】春春丸开发 · v0.38.2版 【GT测试】阳光牧场标题 【GT测试】感谢游玩 【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。 【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。 【GT测试】赞助开发者 【GT测试】继续游戏 www.patreon.com/c/Chunchun
+2026-12-22T05:49:44.668Z SHOT r9-title ocr=（ 6 T 测 试 ] 春 春 丸 开 发 。 0 ． 3 ． 2 版 〖 测 试 〗 阳 光 牧 场 标 题 试 〗 感 谢 游 玩 〖 研 测 试 〕 Sunm•adow Ranch 由 独 立 开 发 者 制 作 。 每 一 次 更 新 、 每 一 个 场 景 、 每 一 项 新 功 能 ， 都 是 我 在 业 余 时 间 完 成 的 。 （ GT 测 试 〗 在 p•tr•on 关 注 开 发 进 展 ， 第 一 时 间 看 到 最 新 更 新 ， 并 帮 助 改 善 制 作 这 款 游 戏 的 硬 件 。
+2026-12-22T05:49:44.717Z continue buttons [{"t":"【GT测试】继续游戏","x":792,"y":602.25,"w":260.75,"h":52}]
+2026-12-22T05:49:44.858Z CLICK {"at":"2026-12-22T05:49:44.858Z","x":792,"y":602,"label":"continue-title"}
+2026-12-22T05:49:45.563Z choiceReady true body: Your House 【GT测试】阳光牧场 12:20 正午 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 Your House · 0:26:56 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T05:49:48.430Z SHOT r9-choice ocr=
+2026-12-22T05:49:48.444Z choiceCandidates [{"tag":"DIV","cls":"lu-title__part lu-title__part--menu","t":"继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始","rect":[0,0,1584,861]},{"tag":"DIV","cls":"g grp","t":"继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始","rect":[232,170,1120,600]},{"tag":"DIV","cls":"g lu-title__dest is-menu","t":"继续游戏\nYour House · 0:26:56\n新的旅程\n选择\nSpace\n开始","rect":[662,508,260,160]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__dest-label","t":"继续游戏","rect":[740,519,104,28]},{"tag":"DIV","cls":"g lu-title__menu-item","t":"新的旅程","rect":[682,574,220,44]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__menu-label","t":"新的旅程","rect":[740,585,104,28]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"选择","rect":[752,623,28,20]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"开始","rect":[862,623,28,20]}]
+2026-12-22T05:49:49.759Z wait world 0 stateReady=true bodyLen=172
+2026-12-22T05:49:50.408Z worldReady true introDialogSeen false elapsed 1.4s
+2026-12-22T05:49:50.411Z HUD state {"ready":true,"x":11,"z":10.7,"flags":["intro","met-claire","helped:1"],"day":1,"hour":12.368477777777628,"mode":"play","busy":false,"region":"Your House"}
+2026-12-22T05:49:52.968Z SHOT r9-hud-start ocr=． 平 Your House 〔 釘 灧 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag 0 / 甩 0 2 bag ． j ymrself• 引 e rs ， 旧 ma• WRSO ShlR ap 〕 Space F Enter 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 正 午 。 Your House
+2026-12-22T05:49:54.237Z calib W dx=0.000 dz=-1.014 pos=11.00,9.69
+2026-12-22T05:49:54.789Z calib S dx=0.000 dz=1.013 pos=11.00,10.70
+2026-12-22T05:49:55.337Z calib A dx=-1.013 dz=0.000 pos=9.99,10.70
+2026-12-22T05:49:55.896Z calib D dx=1.014 dz=0.000 pos=11.00,10.70
+2026-12-22T05:49:55.897Z calibFinal W:0.00,-1.01 S:0.00,1.01 A:-1.01,0.00 D:1.01,0.00
+2026-12-22T05:49:55.901Z HUD already inside region Your House - skip farm route
+2026-12-22T05:49:55.903Z route end {"routeDone":false,"pos":[11,10.7],"dialogDetected":false,"waypoints":[]}
+2026-12-22T05:49:55.906Z arrival {"pos":[11,10.7],"routeDone":false,"flags":["intro","met-claire","helped:1"],"dialogDetected":false}
+2026-12-22T05:49:57.024Z inside state {"p":[11.000319999999997,10.699680000000026],"npcs":[{"id":"claire","name":"Claire","x":6.597013861604286,"z":3.819814000433145,"ip":[6.597013861604286,3.819814000433145],"tr":1.6,"vis":true}],"region":"Your House","wife":"claire","helper":null}
+2026-12-22T05:49:57.025Z walk to inside NPC claire 6.597013861604286 3.819814000433145
+2026-12-22T05:50:51.128Z inside NPC target after face: null
+2026-12-22T05:51:03.727Z NO DIALOG (house door/inside Claire)
+2026-12-22T05:51:05.996Z SHOT r10-no-dialog ocr=． 平 Your House 〔 釘 灧 试 〕 阳 光 牧 场 @ St 引 《 旧 Feed StO Bag 0 / 甩 ' t “ 0 / ] 2 上 b ． & j ymrself• 引 e ， 旧 ma• WRSO ShlR ap 〕 Space F Enter 缩 放 （ 或 滚 轮 ） N Tab 日 志 一 0 了 一 0 日 历 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 正 午 了 00 ． 一 一 0 硼
+2026-12-22T05:51:06.005Z done flags ["intro","met-claire","helped:1"] errors 1

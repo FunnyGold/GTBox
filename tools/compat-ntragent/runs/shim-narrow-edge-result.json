@@ -1,0 +1,22 @@
+{
+ "pass": 16,
+ "fail": 0,
+ "results": [
+  "PASS a1 realEdge DataManager.loadDataFile栈 两参GET System 首次被同步 :: [\"GET\",\"data/System.json\",false]",
+  "PASS a2 realEdge 同步XHR设responseType=json抛InvalidAccessError :: InvalidAccessError",
+  "PASS a3 realEdge 同步send返回即完成 loaded System :: ready=4 status=200 title=全員寝取2",
+  "PASS b1 非loadDataFile栈 两参GET 同URL 保持异步 :: [\"GET\",\"data/System.json\"]",
+  "PASS b2 非loadDataFile栈 responseType=json/timeout=1000 不抛且正常加载 :: err=null evt=load before4=true",
+  "PASS a4 realEdge DataManager栈 Actors 首次同步（responseType受限且send返回即完成） :: args=[\"GET\",\"data/Actors.json\",false] syncSendMs=305 threw=true title=Actors.json",
+  "PASS c1 同URL第二次DataManager调用保持异步(两参未被改) :: [\"GET\",\"data/Actors.json\"]",
+  "PASS c2 第二次同URL responseType=json/timeout=1000 不抛且异步加载 :: err=null evt=load before4=true returnMs=0",
+  "PASS d1 DataManager栈 显式async=true 不碰且responseType/timeout正常异步 :: [\"GET\",\"data/Tilesets.json\",true] err=null evt=load",
+  "PASS d2 DataManager栈 三参undefined 原样不碰（与Edge原生行为一致） :: [\"GET\",\"data/CommonEvents.json\",\"<undefined>\"] err=InvalidAccessError: Failed to set the 'responseType' property on 'XMLHttpRequest': The response type cannot be changed for synchronous requests made from a document. nativeCtlErr=InvalidAccessError evt=load",
+  "PASS d3 DataManager栈 POST 不碰且responseType/timeout正常 :: [\"POST\",\"data/System.json\"] err=null",
+  "PASS d4 DataManager栈 地图Map001.json 不碰且异步 :: [\"GET\",\"data/Map001.json\"] err=null evt=load",
+  "PASS d5 非启动DB白名单 custom.json 不碰 :: [\"GET\",\"data/custom.json\"]",
+  "PASS d6 完整URL 不碰 :: [\"GET\",\"http://127.0.0.1:56647/data/System.json\"]",
+  "PASS d7 ../data 不碰 :: [\"GET\",\"../data/System.json\"]",
+  "PASS e1 iframe(top!==window) 不安装不同步 :: {\"__frameTest\":true,\"args\":[\"GET\",\"data/System.json\"]}"
+ ]
+}

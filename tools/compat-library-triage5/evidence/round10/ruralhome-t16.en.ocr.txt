@@ -1,0 +1,12 @@
+ENGINE=en-US
+TEXT=The_Rural_Homecoming_v1 .O The Rural Homecom Copyright 0 2019 NTRMAN, All Rights Reserved. Start Continue Scenarios Config Credits Ouit
+BOX	34	8	191	11	The_Rural_Homecoming_v1 .O
+BOX	169	356	320	57	The Rural
+BOX	172	425	333	54	Homecom
+BOX	453	753	373	18	Copyright 0 2019 NTRMAN, All Rights Reserved.
+BOX	900	333	48	18	Start
+BOX	901	373	96	17	Continue
+BOX	901	412	99	18	Scenarios
+BOX	900	450	74	26	Config
+BOX	901	490	74	19	Credits
+BOX	900	530	47	18	Ouit

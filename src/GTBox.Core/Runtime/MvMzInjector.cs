@@ -129,19 +129,32 @@ public static class MvMzInjector
     /// NW.js 从本地文件读取数据通常在回调前完成，而 WebView2 走本地 HTTP 的并发 XHR 可能晚于该定时器
     /// （System.json 是 loadDatabase 的第 13 个请求），抛错后被 SceneManager.onError 调 stop() 永久停主循环→黑屏。
     /// 只把 MV 启动数据库（DataManager 两参 open('GET', 'data/X.json')）的 XHR 改成同步，让 loadDatabase 返回时
-    /// $dataSystem 等已就绪；地图（loadMapData）与插件带显式 async 参数的请求不碰。
+    /// $dataSystem 等已就绪；地图（loadMapData）、插件带显式 async 参数或非 loadDataFile 调用栈的请求不碰，
+    /// 且每个 URL 只同步首次启动加载，避免插件后续两参读取被误同步后设 responseType/timeout 抛 InvalidAccessError。
+    /// shortcut: 依赖 Chromium V8 的 Error.stack 精确帧名 DataManager.loadDataFile；若游戏覆盖 Error.stackTraceLimit/prepareStackTrace 则不同步（退回安全异步），届时改用显式一次性启动标记。
     /// </summary>
     public const string WebViewMvBootSyncShim = """
 (function () {
     "use strict";
     if (window.top !== window) return;
+    if (window.__gtboxMvBootSyncInstalled) return;
+    window.__gtboxMvBootSyncInstalled = true;
     var boot = /^\.?\/?data\/(?:Actors|Classes|Skills|Items|Weapons|Armors|Enemies|Troops|States|Animations|Tilesets|CommonEvents|System|MapInfos|Test_[^\/]+)\.json$/i;
+    var syncedOnce = Object.create(null);
     var origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function (method, url) {
         var args = Array.prototype.slice.call(arguments);
         try {
             var u = String(url || '').split('?')[0].replace(/^\.\//, '');
-            if (args.length < 3 && String(method).toUpperCase() === 'GET' && boot.test(u)) args[2] = false;
+            var key = u.toLowerCase();
+            if (args.length < 3 && String(method).toUpperCase() === 'GET' && boot.test(u) && !syncedOnce[key]) {
+                var stack = "";
+                try { stack = String((new Error()).stack || ""); } catch (e) { }
+                if (/(?:^|\n)\s*at\s+(?:async\s+)?DataManager\.loadDataFile\s*\(/.test(stack)) {
+                    syncedOnce[key] = true;
+                    args[2] = false;
+                }
+            }
         } catch (e) { }
         return origOpen.apply(this, args);
     };
