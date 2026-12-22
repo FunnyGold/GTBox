@@ -40,3 +40,11 @@
 
 ## 5. 最终交付（待构建补齐）
 - 版本1.87.35；产品源码改动仅`GodotRunCopy.cs`+新增`SelfTest.GodotRunCopyGuard.cs`/SelfTest.cs调用（+6断言），实验Godot M12改动不属主产品功能；待主代理集成Rebuild Debug/selftest、Release/Setup/H安装/H selftest/UIA/commit/dist与最终交付记录。
+
+
+## 6. 最终交付记录（2026-12-22 21:20）
+- 代码提交 `e5eb5dd1227ef0e2cee9e24c1fd9250d7985bd23`（1.87.35，干净树构建；docs收尾提交后续补记）。产品源码改动仅`GodotRunCopy.cs`+新增`SelfTest.GodotRunCopyGuard.cs`/SelfTest.cs调用；experimental M12不属主产品功能；Electron无产品改动。
+- Debug 1.87.35+源码构建0错误；首跑372/373因`glossary.json`被占用IOException提前中止（保留log round39-selftest-debug），换全新隔离目录重跑 **1490/1490 PASS**（round39-selftest-final/logs selftest-20261222-205341.log）。
+- H 安装版（Setup来自干净e5eb5dd1）GUI/CLI **1.87.35+e5eb5dd1227ef0e2cee9e24c1fd9250d7985bd23**；H selftest首跑 **398/399失败1**：`System.IO.IOException: The process cannot access the file '...\h18735-selftest\glossary.json' because it is being used by another process`（`TestGlossaryTools` ReadAllBytes；日志`gtbox-audit-20261218\h18735-selftest\logs\selftest-20261222-210934.log`保留）；新版**新隔离数据目录立即重跑 1489/1489 PASS exit0**（`h18735-selftest-rerun\logs\selftest-20261222-211636.log`）。与本轮Debug及1.87.33 H首次同类的自测文件锁瞬时失败，不宣称首次通过；建议后续为selftest读写加短暂重试（本轮未改，非运行时兼容代码）。H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round39-uia-smoke-H18735一次通过）。
+- 产物：GTBox-1.87.35-Setup.exe **95,761,905B（91.3MB）**；zip **104,944,473B（100MB）**；保持排除docs/evidence瘦身。两处dist保留 **1.87.34/1.87.35**；dev/main+主仓库clean。**1.87.19–1.87.35均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机：GodotRunCopy guard四真实Godot桶（Mobhent/BDCC/Byte/GoingFlat）隔离run-copy启动到标题自然exit0；Godot M12真实Mobhent/Justan多标签+热重载（实验DLL/injector重编，仅experimental）；Electron隔离Debug真实Claire菜单/Chat（无产品改动）；H库Round12 H1.87.34实际版（RH2通过；Arrival H与裸启均暗待定；#7/#19未测）。最终H1.87.35只做H selftest重跑/UIA冒烟+版本确认；未重跑游戏真机。无活动GTBox/Game/注入器窗口。
