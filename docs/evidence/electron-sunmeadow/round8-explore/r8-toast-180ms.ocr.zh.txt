@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch SUNMEAD()\I\T RANCH [ 测 试 ] 回 到 农 场 ， 回 到 她 的 身 边 继 续 游 戏 R c 贮 2S 新 的 旅 程 Space （ 釘 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	960	64	SUNMEAD()\I\T RANCH
+BOX	689	439	216	14	[ 测 试 ] 回 到 农 场 ， 回 到 她 的 身 边
+BOX	748	549	104	25	继 续 游 戏
+BOX	794	591	93	14	R c 贮 2S
+BOX	749	615	102	25	新 的 旅 程
+BOX	814	657	40	12	Space
+BOX	1407	766	132	16	（ 釘 测 试 ] 画 面 设
+BOX	1389	808	168	16	（ 釘 测 试 ] 开 发 者 工 具

@@ -1,0 +1,492 @@
+[
+    {
+        "hwnd":  "0x67032A",
+        "hwndValue":  6751018,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "GTBox 覆盖层",
+        "cls":  "HwndWrapper[GTBox;;14db86cf-809f-4abf-9444-db9fd00ea024]",
+        "visible":  true,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x700B8E",
+        "style":  "0x16080000",
+        "exStyle":  "0x00080000",
+        "rect":  [
+                     1514,
+                     194,
+                     64,
+                     44
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       64,
+                       44
+                   ],
+        "clientScreen":  [
+                             1514,
+                             194,
+                             64,
+                             44
+                         ]
+    },
+    {
+        "hwnd":  "0x700B8E",
+        "hwndValue":  7342990,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "GTBox · 全員寝取2-NTRエージェント Ver26.08.21",
+        "cls":  "HwndWrapper[GTBox;;e828024b-2c3c-48b0-8a29-a637dce5c43c]",
+        "visible":  true,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x481000",
+        "style":  "0x160F0000",
+        "exStyle":  "0x00040100",
+        "rect":  [
+                     320,
+                     110,
+                     1280,
+                     860
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       1280,
+                       860
+                   ],
+        "clientScreen":  [
+                             320,
+                             110,
+                             1280,
+                             860
+                         ]
+    },
+    {
+        "hwnd":  "0x481000",
+        "hwndValue":  4722688,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "GTBox — 游戏翻译工作台",
+        "cls":  "HwndWrapper[GTBox;;8e7e3d32-388c-433e-a9a8-66273a0d5eaa]",
+        "visible":  true,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x160F0000",
+        "exStyle":  "0x00040100",
+        "rect":  [
+                     320,
+                     110,
+                     1280,
+                     860
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       1280,
+                       860
+                   ],
+        "clientScreen":  [
+                             320,
+                             110,
+                             1280,
+                             860
+                         ]
+    },
+    {
+        "hwnd":  "0x360FAC",
+        "hwndValue":  3542956,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "Hidden Window",
+        "cls":  "HwndWrapper[GTBox;;51c0a1c0-124c-4f90-a344-fb8fff36c326]",
+        "visible":  false,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x04CF0000",
+        "exStyle":  "0x00000100",
+        "rect":  [
+                     260,
+                     260,
+                     1440,
+                     789
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       1424,
+                       750
+                   ],
+        "clientScreen":  [
+                             268,
+                             291,
+                             1424,
+                             750
+                         ]
+    },
+    {
+        "hwnd":  "0x1880604",
+        "hwndValue":  25691652,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "GroupyListen40732",
+        "cls":  "Static",
+        "visible":  false,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x84000001",
+        "exStyle":  "0x080000A0",
+        "rect":  [
+                     -16000,
+                     -16000,
+                     0,
+                     0
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       0,
+                       0
+                   ],
+        "clientScreen":  [
+                             -16000,
+                             -16000,
+                             0,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0x620592",
+        "hwndValue":  6423954,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;b721ccb5-c729-431d-a321-e11a0552bb22]",
+        "visible":  false,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x04C00000",
+        "exStyle":  "0x00000100",
+        "rect":  [
+                     0,
+                     0,
+                     136,
+                     39
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       120,
+                       0
+                   ],
+        "clientScreen":  [
+                             8,
+                             31,
+                             120,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0xB80E22",
+        "hwndValue":  12062242,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "",
+        "cls":  "HwndWrapper[GTBox;;1f3a64a5-8fa8-4ff6-b8fa-4d57500e0abb]",
+        "visible":  false,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x04C00000",
+        "exStyle":  "0x00000100",
+        "rect":  [
+                     0,
+                     0,
+                     136,
+                     39
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       120,
+                       0
+                   ],
+        "clientScreen":  [
+                             8,
+                             31,
+                             120,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0x131152",
+        "hwndValue":  1249618,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "SystemResourceNotifyWindow",
+        "cls":  "HwndWrapper[GTBox;;4a78d6b9-0ca7-4659-a459-c6977645ac37]",
+        "visible":  false,
+        "enabled":  false,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x8C000000",
+        "exStyle":  "0x00000000",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       0,
+                       0
+                   ],
+        "clientScreen":  [
+                             0,
+                             0,
+                             0,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0x630E54",
+        "hwndValue":  6491732,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "MediaContextNotificationWindow",
+        "cls":  "HwndWrapper[GTBox;;62c29f85-1861-4d46-abed-3acdff8e6ab9]",
+        "visible":  false,
+        "enabled":  true,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x84000000",
+        "exStyle":  "0x00000000",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       0,
+                       0
+                   ],
+        "clientScreen":  [
+                             0,
+                             0,
+                             0,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0xC90CEE",
+        "hwndValue":  13176046,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame",
+        "visible":  false,
+        "enabled":  false,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0xF70EF0",
+        "owner":  "0xF70EF0",
+        "style":  "0x8C000000",
+        "exStyle":  "0x08080088",
+        "rect":  [
+                     200,
+                     200,
+                     200,
+                     200
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       200,
+                       200
+                   ],
+        "clientScreen":  [
+                             200,
+                             200,
+                             200,
+                             200
+                         ]
+    },
+    {
+        "hwnd":  "0xB10F0E",
+        "hwndValue":  11603726,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "MSCTFIME UI",
+        "cls":  "MSCTFIME UI",
+        "visible":  false,
+        "enabled":  false,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x2810F2",
+        "owner":  "0x2810F2",
+        "style":  "0x8C000000",
+        "exStyle":  "0x00000000",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       0,
+                       0
+                   ],
+        "clientScreen":  [
+                             0,
+                             0,
+                             0,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0x2810F2",
+        "hwndValue":  2625778,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "Default IME",
+        "cls":  "IME",
+        "visible":  false,
+        "enabled":  false,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x700B8E",
+        "owner":  "0x700B8E",
+        "style":  "0x8C000000",
+        "exStyle":  "0x00000000",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       0,
+                       0
+                   ],
+        "clientScreen":  [
+                             0,
+                             0,
+                             0,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0xF70EF0",
+        "hwndValue":  16191216,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "CiceroUIWndFrame",
+        "cls":  "CiceroUIWndFrame",
+        "visible":  false,
+        "enabled":  false,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x0",
+        "owner":  "0x0",
+        "style":  "0x8C000000",
+        "exStyle":  "0x00000080",
+        "rect":  [
+                     0,
+                     427,
+                     0,
+                     0
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       0,
+                       0
+                   ],
+        "clientScreen":  [
+                             0,
+                             427,
+                             0,
+                             0
+                         ]
+    },
+    {
+        "hwnd":  "0x2120A9E",
+        "hwndValue":  34736798,
+        "pid":  40732,
+        "process":  "GTBox",
+        "title":  "Default IME",
+        "cls":  "IME",
+        "visible":  false,
+        "enabled":  false,
+        "iconic":  false,
+        "zoomed":  false,
+        "isTopLevel":  true,
+        "parent":  "0x1880604",
+        "owner":  "0x1880604",
+        "style":  "0x8C000000",
+        "exStyle":  "0x00000000",
+        "rect":  [
+                     0,
+                     0,
+                     0,
+                     0
+                 ],
+        "client":  [
+                       0,
+                       0,
+                       0,
+                       0
+                   ],
+        "clientScreen":  [
+                             0,
+                             0,
+                             0,
+                             0
+                         ]
+    }
+]

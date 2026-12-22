@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.30" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.31" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>

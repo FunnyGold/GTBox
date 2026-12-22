@@ -166,8 +166,8 @@ static void write_maps_table(const std::vector<std::pair<std::string, std::strin
 static void consumer_drain_once() {
     GtRingHeader* h = g_ring;
     if (!h) return;
-    static const char* hook_names[9] = {"RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text", "Label::set_text",
-                                        "RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text"};
+    static const char* hook_names[10] = {"RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text", "Label::set_text",
+                                        "RichTextLabel::add_text", "RichTextLabel::append_text", "RichTextLabel::set_text", "Label::set_text", "Label::set_text"};
     for (;;) {
         LONG64 pos = gtbox_atomic_load64(&h->head);
         GtSlot* s = &gtbox_slots(h)[pos % GTBOX_RING_SLOTS];
@@ -183,7 +183,7 @@ static void consumer_drain_once() {
         if (lag > g_consumer.max_lag_ms) g_consumer.max_lag_ms = lag;
         if (!g_consumer.first_tick) g_consumer.first_tick = now;
         g_consumer.last_tick = now;
-        if (c.length >= GTBOX_SLOT_TEXT_MAX || (c.type != GTBOX_EV_CAPTURED && c.type != GTBOX_EV_APPLIED) || c.flags >= 9) {
+        if (c.length >= GTBOX_SLOT_TEXT_MAX || (c.type != GTBOX_EV_CAPTURED && c.type != GTBOX_EV_APPLIED) || c.flags >= 10) {
             ++g_consumer.bad;
         } else {
             if (c.type == GTBOX_EV_CAPTURED) ++g_consumer.captured; else ++g_consumer.applied;

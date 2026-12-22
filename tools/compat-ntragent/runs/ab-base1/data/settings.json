@@ -1,0 +1,29 @@
+{
+  "Version": 1,
+  "SourceLang": "ja",
+  "TargetLang": "zh-CN",
+  "ProviderId": "echo",
+  "Concurrency": 1,
+  "BatchOverride": 1,
+  "TimeoutSeconds": 10,
+  "AutoCoverOnLaunch": false,
+  "UpdateFeedUrl": "",
+  "UpdateAutoCheck": false,
+  "AutoBackupBeforePatch": false,
+  "AllowIl2CppAutoInstall": false,
+  "SettingsSchema": 1,
+  "LastGameId": "6aa1e9f08ad68fd0b2e1f904ef10482e",
+  "LastHostGameId": "6aa1e9f08ad68fd0b2e1f904ef10482e",
+  "Providers": [
+    {
+      "Id": "echo",
+      "Enabled": true,
+      "BaseUrl": "",
+      "MaxCharsPerRequest": 5000,
+      "RequestsPerSecond": 100
+    }
+  ],
+  "WindowWidth": 1320,
+  "WindowHeight": 840,
+  "InstallRuntimePlugin": false
+}

@@ -1,0 +1,467 @@
+﻿{
+    "startedAt":  "2026-12-22T07:37:34.6358687+08:00",
+    "samples":  [
+                    {
+                        "label":  "intro-01",
+                        "at":  "07:37:49.697",
+                        "data":  {
+                                     "luRoot":  "lu-root lu-root--story lu-root--title",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "text":  "",
+                                     "textSpans":  0,
+                                     "textOn":  0,
+                                     "askText":  "",
+                                     "askRect":  [
+                                                     0,
+                                                     149,
+                                                     0,
+                                                     0
+                                                 ],
+                                     "askSpans":  0,
+                                     "askOn":  0,
+                                     "speaker":  "",
+                                     "speakerHtml":  "\u003cdiv class=\"lu-dialog__speaker\"\u003e\u003c/div\u003e",
+                                     "title":  "",
+                                     "titleHtml":  "\u003cdiv class=\"lu-dialog__title\"\u003e\u003c/div\u003e",
+                                     "nameClass":  "g lu-dialog__name is-empty",
+                                     "choices":  [
+
+                                                 ],
+                                     "toasts":  [
+
+                                                ],
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "body":  "【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:05:29\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  26,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  156,
+                                                   "enHits":  22,
+                                                   "uiHits":  10,
+                                                   "looked":  2378,
+                                                   "misses":  2274,
+                                                   "nodes":  994,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "post-dialog-180ms",
+                        "at":  "07:37:50.394",
+                        "data":  {
+                                     "luRoot":  "lu-root lu-root--story lu-root--title",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "text":  "",
+                                     "textSpans":  0,
+                                     "textOn":  0,
+                                     "askText":  "",
+                                     "askRect":  [
+                                                     0,
+                                                     149,
+                                                     0,
+                                                     0
+                                                 ],
+                                     "askSpans":  0,
+                                     "askOn":  0,
+                                     "speaker":  "",
+                                     "speakerHtml":  "\u003cdiv class=\"lu-dialog__speaker\"\u003e\u003c/div\u003e",
+                                     "title":  "",
+                                     "titleHtml":  "\u003cdiv class=\"lu-dialog__title\"\u003e\u003c/div\u003e",
+                                     "nameClass":  "g lu-dialog__name is-empty",
+                                     "choices":  [
+
+                                                 ],
+                                     "toasts":  [
+
+                                                ],
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "body":  "【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:05:29\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  26,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  156,
+                                                   "enHits":  22,
+                                                   "uiHits":  10,
+                                                   "looked":  2378,
+                                                   "misses":  2274,
+                                                   "nodes":  994,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "post-dialog-800ms",
+                        "at":  "07:37:53.424",
+                        "data":  {
+                                     "luRoot":  "lu-root lu-root--story lu-root--title",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "text":  "",
+                                     "textSpans":  0,
+                                     "textOn":  0,
+                                     "askText":  "",
+                                     "askRect":  [
+                                                     0,
+                                                     149,
+                                                     0,
+                                                     0
+                                                 ],
+                                     "askSpans":  0,
+                                     "askOn":  0,
+                                     "speaker":  "",
+                                     "speakerHtml":  "\u003cdiv class=\"lu-dialog__speaker\"\u003e\u003c/div\u003e",
+                                     "title":  "",
+                                     "titleHtml":  "\u003cdiv class=\"lu-dialog__title\"\u003e\u003c/div\u003e",
+                                     "nameClass":  "g lu-dialog__name is-empty",
+                                     "choices":  [
+
+                                                 ],
+                                     "toasts":  [
+
+                                                ],
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "body":  "【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:05:29\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  26,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  156,
+                                                   "enHits":  22,
+                                                   "uiHits":  10,
+                                                   "looked":  2378,
+                                                   "misses":  2274,
+                                                   "nodes":  994,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "post-dialog-1700ms",
+                        "at":  "07:37:54.726",
+                        "data":  {
+                                     "luRoot":  "lu-root lu-root--story lu-root--title",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "text":  "",
+                                     "textSpans":  0,
+                                     "textOn":  0,
+                                     "askText":  "",
+                                     "askRect":  [
+                                                     0,
+                                                     149,
+                                                     0,
+                                                     0
+                                                 ],
+                                     "askSpans":  0,
+                                     "askOn":  0,
+                                     "speaker":  "",
+                                     "speakerHtml":  "\u003cdiv class=\"lu-dialog__speaker\"\u003e\u003c/div\u003e",
+                                     "title":  "",
+                                     "titleHtml":  "\u003cdiv class=\"lu-dialog__title\"\u003e\u003c/div\u003e",
+                                     "nameClass":  "g lu-dialog__name is-empty",
+                                     "choices":  [
+
+                                                 ],
+                                     "toasts":  [
+
+                                                ],
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "body":  "【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:05:29\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  26,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  156,
+                                                   "enHits":  22,
+                                                   "uiHits":  10,
+                                                   "looked":  2378,
+                                                   "misses":  2274,
+                                                   "nodes":  994,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "try-space",
+                        "at":  "07:37:59.237",
+                        "data":  {
+                                     "luRoot":  "lu-root lu-root--story",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "text":  "",
+                                     "textSpans":  0,
+                                     "textOn":  0,
+                                     "askText":  "",
+                                     "askRect":  [
+                                                     0,
+                                                     149,
+                                                     0,
+                                                     0
+                                                 ],
+                                     "askSpans":  0,
+                                     "askOn":  0,
+                                     "speaker":  "",
+                                     "speakerHtml":  "\u003cdiv class=\"lu-dialog__speaker\"\u003e\u003c/div\u003e",
+                                     "title":  "",
+                                     "titleHtml":  "\u003cdiv class=\"lu-dialog__title\"\u003e\u003c/div\u003e",
+                                     "nameClass":  "g lu-dialog__name is-empty",
+                                     "choices":  [
+
+                                                 ],
+                                     "toasts":  [
+
+                                                ],
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nN\n【GT测试】阳光牧场\n【GT测试】你的农场\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 6/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Go inside the house and meet Claire.\n1\n2\n3\n4\n5",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  28,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  169,
+                                                   "enHits":  24,
+                                                   "uiHits":  10,
+                                                   "looked":  2397,
+                                                   "misses":  2287,
+                                                   "nodes":  1022,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "try-w1200-space",
+                        "at":  "07:38:03.220",
+                        "data":  {
+                                     "luRoot":  "lu-root lu-root--story",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "text":  "",
+                                     "textSpans":  0,
+                                     "textOn":  0,
+                                     "askText":  "",
+                                     "askRect":  [
+                                                     0,
+                                                     149,
+                                                     0,
+                                                     0
+                                                 ],
+                                     "askSpans":  0,
+                                     "askOn":  0,
+                                     "speaker":  "",
+                                     "speakerHtml":  "\u003cdiv class=\"lu-dialog__speaker\"\u003e\u003c/div\u003e",
+                                     "title":  "",
+                                     "titleHtml":  "\u003cdiv class=\"lu-dialog__title\"\u003e\u003c/div\u003e",
+                                     "nameClass":  "g lu-dialog__name is-empty",
+                                     "choices":  [
+
+                                                 ],
+                                     "toasts":  [
+
+                                                ],
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nN\n【GT测试】阳光牧场\n【GT测试】你的农场\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 6/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Go inside the house and meet Claire.\n1\n2\n3\n4\n5",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  28,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  169,
+                                                   "enHits":  24,
+                                                   "uiHits":  10,
+                                                   "looked":  2397,
+                                                   "misses":  2287,
+                                                   "nodes":  1022,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    },
+                    {
+                        "label":  "try-w2400-space",
+                        "at":  "07:38:07.280",
+                        "data":  {
+                                     "luRoot":  "lu-root lu-root--story",
+                                     "dlgClass":  "lu-dialog lu-stage",
+                                     "text":  "",
+                                     "textSpans":  0,
+                                     "textOn":  0,
+                                     "askText":  "",
+                                     "askRect":  [
+                                                     0,
+                                                     149,
+                                                     0,
+                                                     0
+                                                 ],
+                                     "askSpans":  0,
+                                     "askOn":  0,
+                                     "speaker":  "",
+                                     "speakerHtml":  "\u003cdiv class=\"lu-dialog__speaker\"\u003e\u003c/div\u003e",
+                                     "title":  "",
+                                     "titleHtml":  "\u003cdiv class=\"lu-dialog__title\"\u003e\u003c/div\u003e",
+                                     "nameClass":  "g lu-dialog__name is-empty",
+                                     "choices":  [
+
+                                                 ],
+                                     "toasts":  [
+
+                                                ],
+                                     "overlayText":  null,
+                                     "overlayDisplay":  null,
+                                     "body":  "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nN\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 6/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Go inside the house and meet Claire.\n1\n2\n3\n4\n5",
+                                     "stats":  {
+                                                   "installed":  true,
+                                                   "enabled":  true,
+                                                   "enginePatchRequested":  false,
+                                                   "scriptVersion":  "p0-3",
+                                                   "hits":  28,
+                                                   "sentenceHits":  0,
+                                                   "subHits":  0,
+                                                   "attrHits":  0,
+                                                   "enNodes":  169,
+                                                   "enHits":  24,
+                                                   "uiHits":  10,
+                                                   "looked":  2397,
+                                                   "misses":  2287,
+                                                   "nodes":  1022,
+                                                   "enginePatched":  false,
+                                                   "windowBasePatched":  false,
+                                                   "bitmapPatched":  false,
+                                                   "messageWrapped":  false,
+                                                   "messageHits":  0,
+                                                   "engineHits":  0,
+                                                   "typewriterHits":  0,
+                                                   "typewriterOverlay":  false,
+                                                   "cheatInstalled":  false,
+                                                   "cheatPanelOpened":  false
+                                               }
+                                 }
+                    }
+                ],
+    "notes":  [
+                  "choice-ready=False",
+                  "dialogClosed=True atPress=1"
+              ],
+    "errors":  [
+
+               ],
+    "toastShots":  [
+                       {
+                           "at":  "180ms",
+                           "info":  {
+                                        "stats":  {
+                                                      "width":  1600,
+                                                      "height":  900,
+                                                      "meanLuma":  47.94,
+                                                      "stdLuma":  33.58,
+                                                      "darkRatio":  0.0266,
+                                                      "nearWhiteRatio":  0,
+                                                      "distinctColors":  698,
+                                                      "aspect":  1.7778
+                                                  },
+                                        "ocrZh":  "TEXT=Sunmeadow Ranch SUNMEAD()\\I\\T RANCH [ 测 试 ] 回 到 农 场 ， 回 到 她 的 身 边 继 续 游 戏 R c 贮 2S 新 的 旅 程 Space （ 釘 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具"
+                                    }
+                       },
+                       {
+                           "at":  "1700ms",
+                           "info":  {
+                                        "stats":  {
+                                                      "width":  1600,
+                                                      "height":  900,
+                                                      "meanLuma":  48.22,
+                                                      "stdLuma":  33.73,
+                                                      "darkRatio":  0.0231,
+                                                      "nearWhiteRatio":  0,
+                                                      "distinctColors":  704,
+                                                      "aspect":  1.7778
+                                                  },
+                                        "ocrZh":  "TEXT=Sunmeadow Ranch SUNMEADOW RANCH [ 试 ] 回 到 农 疡 ， 回 到 她 的 身 边 继 续 游 戏 新 的 旅 程 开 始 \u0027 Space [ 测 试 ] 春 春 丸 开 发 。 patreon.com/ctChunchunmaruDev （ 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具 日 不 詒 中 文"
+                                    }
+                       }
+                   ],
+    "finishedAt":  "2026-12-22T07:38:08.9713416+08:00"
+}

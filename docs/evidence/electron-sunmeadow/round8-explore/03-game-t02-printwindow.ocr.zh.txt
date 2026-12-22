@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 0 〖 GT 测 试 〗 阳 光 牧 场 〔 GT 测 试 ] 载 入 中
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	791	405	18	18	0
+BOX	717	441	176	20	〖 GT 测 试 〗 阳 光 牧 场
+BOX	757	505	92	12	〔 GT 测 试 ] 载 入 中

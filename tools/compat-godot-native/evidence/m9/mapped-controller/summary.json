@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "capture_file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m9\\mapped-controller\\capture.jsonl",
+  "total_events": 100,
+  "text_applied_events": 7,
+  "bad_or_other_events": 0,
+  "readable_true": 100,
+  "readable_false": 0,
+  "nonempty_events": 47,
+  "empty_string_events": 53,
+  "unique_nonempty_texts": 35,
+  "by_hook": {
+    "Label::set_text": 100
+  },
+  "by_thread": {
+    "10968": 100
+  },
+  "unique_texts": [
+    {
+      "text": "???",
+      "count": 11,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 118121406,
+      "this": "0x1D4AF73A4D0"
+    },
+    {
+      "text": "Gallery",
+      "count": 2,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF364D70"
+    },
+    {
+      "text": "Options",
+      "count": 2,
+      "length": 7,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF4EEF90"
+    },
+    {
+      "text": "Start",
+      "count": 1,
+      "length": 5,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF342BB0"
+    },
+    {
+      "text": "Load",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF363AD0"
+    },
+    {
+      "text": "Exit",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF4F0230"
+    },
+    {
+      "text": "Full screen:",
+      "count": 1,
+      "length": 12,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF4FDA50"
+    },
+    {
+      "text": "SFX:",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF502EE0"
+    },
+    {
+      "text": "Music:",
+      "count": 1,
+      "length": 6,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF504170"
+    },
+    {
+      "text": "Controls:",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF412200"
+    },
+    {
+      "text": "Changelog",
+      "count": 1,
+      "length": 9,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF4164F0"
+    },
+    {
+      "text": "Report bugs:",
+      "count": 1,
+      "length": 12,
+      "first_call_index": null,
+      "first_tick_ms": 118121078,
+      "this": "0x1D4AF413EB0"
+    },
+    {
+      "text": "Unlock all:",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 118121093,
+      "this": "0x1D4AF40FBC0"
+    },
+    {
+      "text": "0.08",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF410EE0"
+    },
+    {
+      "text": "- Initial release",
+      "count": 1,
+      "length": 17,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF411870"
+    },
+    {
+      "text": "0.1",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF416E80"
+    },
+    {
+      "text": "-Added gallery to the main menu.",
+      "count": 1,
+      "length": 32,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF414840"
+    },
+    {
+      "text": "-Adjusted head positioning on the arousal bar.",
+      "count": 1,
+      "length": 46,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF413520"
+    },
+    {
+      "text": "-Fixed fullscreen aspect ratio scaling.",
+      "count": 1,
+      "length": 39,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF415B60"
+    },
+    {
+      "text": "-Updated Violet’s character sprite.",
+      "count": 1,
+      "length": 37,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF4151D0"
+    },
+    {
+      "text": "-Fixed minor bugs.",
+      "count": 1,
+      "length": 18,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF410550"
+    },
+    {
+      "text": "0.15",
+      "count": 1,
+      "length": 4,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73E7C0"
+    },
+    {
+      "text": "-Main story expanded with a new NTR scene featuring Violet.",
+      "count": 1,
+      "length": 59,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF737E90"
+    },
+    {
+      "text": "-New NPC story content, including a scene with Vivian.",
+      "count": 1,
+      "length": 54,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73C180"
+    },
+    {
+      "text": "-Chapter One story changes.",
+      "count": 1,
+      "length": 27,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73CB10"
+    },
+    {
+      "text": "-New area: The Town.",
+      "count": 1,
+      "length": 20,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73D4A0"
+    },
+    {
+      "text": "-New quest.",
+      "count": 1,
+      "length": 11,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73DE30"
+    },
+    {
+      "text": "-QoL improvements",
+      "count": 1,
+      "length": 17,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73F150"
+    },
+    {
+      "text": "0.2",
+      "count": 1,
+      "length": 3,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF738820"
+    },
+    {
+      "text": "-4 new scenes (Violet, Helen ×2, Mika) with 7 animations",
+      "count": 1,
+      "length": 57,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73FAE0"
+    },
+    {
+      "text": "-Building in the VR world (player home + Helen’s bakery)",
+      "count": 1,
+      "length": 58,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF7391B0"
+    },
+    {
+      "text": "-NPC home invitations (Helen only for now)",
+      "count": 1,
+      "length": 42,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF739B40"
+    },
+    {
+      "text": "-Background NPC dialogues",
+      "count": 1,
+      "length": 25,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF73AE60"
+    },
+    {
+      "text": "-Mouse controls",
+      "count": 1,
+      "length": 15,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF740470"
+    },
+    {
+      "text": "-Bug fixes and improvements",
+      "count": 1,
+      "length": 27,
+      "first_call_index": null,
+      "first_tick_ms": 118121390,
+      "this": "0x1D4AF740E00"
+    }
+  ],
+  "applied_events": [
+    {
+      "seq": 2,
+      "pid": 14772,
+      "tid": 10968,
+      "tick_ms": 118121078,
+      "hook": "Label::set_text",
+      "this": "0x1D4AF342BB0",
+      "map_index": 0,
+      "length": 17,
+      "text": "[GTBOX-M9] 开始"
+    },
+    {
+      "seq": 5,
+      "pid": 14772,
+      "tid": 10968,
+      "tick_ms": 118121078,
+      "hook": "Label::set_text",
+      "this": "0x1D4AF363AD0",
+      "map_index": 1,
+      "length": 17,
+      "text": "[GTBOX-M9] 读取"
+    },
+    {
+      "seq": 8,
+      "pid": 14772,
+      "tid": 10968,
+      "tick_ms": 118121078,
+      "hook": "Label::set_text",
+      "this": "0x1D4AF364D70",
+      "map_index": 2,
+      "length": 17,
+      "text": "[GTBOX-M9] 画廊"
+    },
+    {
+      "seq": 11,
+      "pid": 14772,
+      "tid": 10968,
+      "tick_ms": 118121078,
+      "hook": "Label::set_text",
+      "this": "0x1D4AF4EEF90",
+      "map_index": 3,
+      "length": 17,
+      "text": "[GTBOX-M9] 设置"
+    },
+    {
+      "seq": 14,
+      "pid": 14772,
+      "tid": 10968,
+      "tick_ms": 118121078,
+      "hook": "Label::set_text",
+      "this": "0x1D4AF4F0230",
+      "map_index": 4,
+      "length": 17,
+      "text": "[GTBOX-M9] 退出"
+    },
+    {
+      "seq": 23,
+      "pid": 14772,
+      "tid": 10968,
+      "tick_ms": 118121078,
+      "hook": "Label::set_text",
+      "this": "0x1D4AF4FD0D0",
+      "map_index": 3,
+      "length": 17,
+      "text": "[GTBOX-M9] 设置"
+    },
+    {
+      "seq": 40,
+      "pid": 14772,
+      "tid": 10968,
+      "tick_ms": 118121093,
+      "hook": "Label::set_text",
+      "this": "0x1D4AF412B90",
+      "map_index": 2,
+      "length": 17,
+      "text": "[GTBOX-M9] 画廊"
+    }
+  ]
+}

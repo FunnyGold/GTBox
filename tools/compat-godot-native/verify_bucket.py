@@ -41,6 +41,15 @@ BUCKETS = [
             ("Label::set_text", 0x1621F90, 17, "4154555756534883ec40488db968090000"),
         ],
     },
+    {
+        "id": "godot_4_7_0_justan_x64", "sample": "JustanNPC_0.2.exe (Godot 4.7.stable.official)", "sha256": "5AD34BCFC729B27FCC24302E759C040C1823D347925D154379B0C63E8670D723",
+        "file_size": 109387776, "image_size": 110964736,
+        "hooks": [
+            # JustanNPC独立定位（非4.7.2偏移）：Label::_bind_methods RVA0x18880a0; lea成员指针0x1888457 ->0x188d1c0; "set_text" at0x18884aa。
+            # 入口前14B push r15,r14,rdi,rsi,rbx; sub rsp,40; mov rbx,rcx；text成员偏移 this+0x860，现代CowData布局。
+            ("Label::set_text", 0x188D1C0, 14, "415741565756534883ec404889cb"),
+        ],
+    },
 ]
 
 

@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 测 试 〗 阳 光 牧 场 佑 T 试 ] 你 的 农 场 0 8 ： 0 0 ： 弋 《 试 〗 阳 光 宓 场 标 题
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	124	58	180	25	测 试 〗 阳 光 牧 场
+BOX	83	88	118	13	佑 T 试 ] 你 的 农 场
+BOX	1479	58	56	15	0 8 ： 0 0
+BOX	559	262	467	68	： 弋 《 试 〗 阳 光 宓 场 标 题

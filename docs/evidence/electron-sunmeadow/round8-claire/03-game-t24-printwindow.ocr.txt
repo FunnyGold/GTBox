@@ -1,0 +1,11 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch Yon • Spring i Stamina sag water 0/12 1: bag • B: journale Sunny Go inside the house and rneet Claire. _Sunmea@wRanch • L'OS:02•• (GTi!Nl • patreon.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	40	119	86	12	Yon • Spring i
+BOX	128	137	51	10	Stamina
+BOX	100	157	23	12	sag
+BOX	40	177	184	12	water 0/12 1: bag • B: journale
+BOX	296	119	38	12	Sunny
+BOX	58	199	234	10	Go inside the house and rneet Claire.
+BOX	705	589	190	15	_Sunmea@wRanch • L'OS:02••
+BOX	589	850	367	14	(GTi!Nl • patreon.com/c/ChunchunmaruDev

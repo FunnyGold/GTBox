@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch 08:00
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	1479	58	56	15	08:00

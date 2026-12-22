@@ -1,0 +1,14 @@
+{
+    "at":  "2026-12-22T07:43:46.0181119+08:00",
+    "port":  62205,
+    "httpVersion":  null,
+    "jsonListRaw":  null,
+    "jsonVersionRaw":  null,
+    "evaluateRaw":  null,
+    "statsRaw":  null,
+    "errors":  [
+                   "json/version: 操作超时。",
+                   "json/list: 无法连接到远程服务器"
+               ],
+    "atSec":  123.79
+}

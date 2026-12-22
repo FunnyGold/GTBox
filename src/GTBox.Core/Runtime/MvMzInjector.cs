@@ -124,6 +124,30 @@ public static class MvMzInjector
 })();
 """;
 
+    /// <summary>
+    /// 部分 MV 插件（如 Hakubox_Translate）在 ConfigManager.load→applyData 的回调里直接读 $dataSystem.gameTitle；
+    /// NW.js 从本地文件读取数据通常在回调前完成，而 WebView2 走本地 HTTP 的并发 XHR 可能晚于该定时器
+    /// （System.json 是 loadDatabase 的第 13 个请求），抛错后被 SceneManager.onError 调 stop() 永久停主循环→黑屏。
+    /// 只把 MV 启动数据库（DataManager 两参 open('GET', 'data/X.json')）的 XHR 改成同步，让 loadDatabase 返回时
+    /// $dataSystem 等已就绪；地图（loadMapData）与插件带显式 async 参数的请求不碰。
+    /// </summary>
+    public const string WebViewMvBootSyncShim = """
+(function () {
+    "use strict";
+    if (window.top !== window) return;
+    var boot = /^\.?\/?data\/(?:Actors|Classes|Skills|Items|Weapons|Armors|Enemies|Troops|States|Animations|Tilesets|CommonEvents|System|MapInfos|Test_[^\/]+)\.json$/i;
+    var origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url) {
+        var args = Array.prototype.slice.call(arguments);
+        try {
+            var u = String(url || '').split('?')[0].replace(/^\.\//, '');
+            if (args.length < 3 && String(method).toUpperCase() === 'GET' && boot.test(u)) args[2] = false;
+        } catch (e) { }
+        return origOpen.apply(this, args);
+    };
+})();
+""";
+
     /// <summary>读注入状态（CDP evaluate 用的表达式）。带 try/catch，出错时返回可读原因。</summary>
     public const string StatsExpression =
         "(() => { try { return window.__gtboxStats ? window.__gtboxStats() : '(no stats)'; } catch (e) { return 'STATS_ERR: ' + e.message; } })()";

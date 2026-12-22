@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 正 在 种 植 森 林
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	758	505	84	13	正 在 种 植 森 林

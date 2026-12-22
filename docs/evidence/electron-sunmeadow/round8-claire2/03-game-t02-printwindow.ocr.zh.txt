@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 0 测 试 〗 阳 光 牧 场 正 在 载 入 战 役
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	791	399	18	18	0
+BOX	734	434	181	25	测 试 〗 阳 光 牧 场
+BOX	758	505	84	13	正 在 载 入 战 役

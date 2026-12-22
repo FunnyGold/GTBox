@@ -183,6 +183,24 @@ class ControllerTests(unittest.TestCase):
             self.assertIs(h["target_alive"], False)
             ctl._close_logs()
 
+    def test_justan_bucket_uses_early_running_injection(self):
+        class JustanPopen(FakePopen):
+            def __init__(self, cmd, **kwargs):
+                super().__init__(cmd, **kwargs)
+                self.receipt.write_text(
+                    json.dumps({"event": "hooks_installed", "bucket": "godot_4_7_0_justan_x64", "pid": 4321}) + "\n",
+                    encoding="utf-8")
+        verify = mock.Mock(returncode=0, stdout="bucket=godot_4_7_0_justan_x64 known_bucket=True\n", stderr="")
+        with mock.patch.object(controller.subprocess, "run", return_value=verify), \
+             mock.patch.object(controller.subprocess, "Popen", JustanPopen), \
+             mock.patch.object(controller, "_pid_alive", return_value=True):
+            ctl = controller.GodotBridgeController(self.game, self.map, self.state)
+            self.assertEqual(ctl.start()["bucket"], "godot_4_7_0_justan_x64")
+            cmd = FakePopen.launched[0]
+            self.assertIn("--early-inject", cmd)
+            self.assertNotIn("--suspended-inject", cmd)
+            self.assertEqual(ctl.stop(timeout_s=2)["module_unloaded"], True)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=0
+BOX	822	281	41	36	0

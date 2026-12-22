@@ -1,0 +1,15 @@
+﻿{
+    "startedAt":  "2026-12-22T08:09:03.9085452+08:00",
+    "steps":  [
+
+              ],
+    "samples":  [
+
+                ],
+    "shots":  [
+
+              ],
+    "errors":  [
+                   "System.Management.Automation.RuntimeException: world not loaded"
+               ]
+}

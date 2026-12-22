@@ -69,7 +69,7 @@ static const unsigned char kFlatLabelPrologue[] = { 0x41,0x54,0x55,0x57,0x56,0x5
 static const unsigned char kFlatRTAddPrologue[] = { 0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x55,0x57,0x56,0x53,0x48,0x81,0xEC,0x88,0x00,0x00,0x00 };
 static const unsigned char kFlatRTAppendPrologue[] = { 0x41,0x57,0x41,0x56,0x41,0x55,0x41,0x54,0x55,0x57,0x56,0x53,0x48,0x81,0xEC,0xF8,0x02,0x00,0x00 };
 static const unsigned char kFlatRTSetPrologue[] = { 0x57,0x56,0x53,0x48,0x83,0xEC,0x20,0x48,0x89,0xD6,0x48,0x8B,0x12,0x48,0x89,0xCB,0x48,0x85,0xD2 };
-static const int kHookCount = 9;
+static const int kHookCount = 10;
 static HookSlot g_hooks[kHookCount] = {
     { "RichTextLabel::add_text", "add_text", 0x17c1070, kAddPrologue, sizeof(kAddPrologue), {}, nullptr, 0, 0 },
     { "RichTextLabel::append_text", "append_text", 0x17d88d0, kAppendPrologue, sizeof(kAppendPrologue), {}, nullptr, 0, 0 },
@@ -80,6 +80,8 @@ static HookSlot g_hooks[kHookCount] = {
     { "RichTextLabel::append_text (4.4.1)", "append_text", 0x16c53d0, kFlatRTAppendPrologue, sizeof(kFlatRTAppendPrologue), {}, nullptr, 0, 0 },
     { "RichTextLabel::set_text (4.4.1)", "set_text", 0x16cd600, kFlatRTSetPrologue, sizeof(kFlatRTSetPrologue), {}, nullptr, 0, 0 },
     { "Label::set_text (4.4.1)", "label_set_text", 0x1621f90, kFlatLabelPrologue, sizeof(kFlatLabelPrologue), {}, nullptr, 0, 0 },
+    // JustanNPC Godot 4.7.stable.official：成员指针经0x1888457 lea写入[rsi+0x48]，独立入口字节核验，不沿用Mobhent RVA。
+    { "Label::set_text (Godot 4.7.0 JustanNPC)", "label_set_text", 0x188d1c0, kLabel472Prologue, sizeof(kLabel472Prologue), {}, nullptr, 0, 0 },
 };
 
 // 已知目标：Godot 4.6.0 x64 release 模板（pone.exe 104,437,248 B，PE ImageBase 0x140000000）。
@@ -87,6 +89,7 @@ static HookSlot g_hooks[kHookCount] = {
 static const DWORD kGodot460ImageSize = 105877504u;
 static const DWORD kMobhent472ImageSize = 0x69B8000u; // 110,854,144 B，Godot 4.7.2.stable.official
 static const DWORD kGoingFlat441ImageSize = 0x5E5A000u; // 98,934,784 B，Godot 4.4.1.stable.official
+static const DWORD kJustan470ImageSize = 0x69D3000u; // 110,964,736 B，Godot 4.7.stable.official (JustanNPC 0.2)
 
 static void json_escape(const wchar_t* in, wchar_t* out, size_t cap) {
     size_t j = 0;
@@ -399,6 +402,7 @@ static void HookFlatRTAddText(void* self, const void* str);
 static void HookFlatRTAppendText(void* self, const void* str);
 static void HookFlatRTSetText(void* self, const void* str);
 static void HookFlatLabelSetText(void* self, const void* str);
+static void HookJustanLabelSetText(void* self, const void* str);
 
 static bool install_one(HookSlot& h, BYTE* module_base, void* detour) {
     BYTE* target = module_base + h.rva;
@@ -538,7 +542,7 @@ static void emit_hook_stats() {
         L"\"qpc_total\":%lld,\"qpc_max\":%lld,\"qpc_samples\":%lld,\"restore_threads_suspended\":%ld,\"restore_quiesce_attempts\":%ld,"
         L"\"hooks_installed\":%ld,\"add_text_calls\":%ld,"
         L"\"append_text_calls\":%ld,\"set_text_calls\":%ld,\"label_set_text_calls\":%ld,\"mobhent_label_set_text_calls\":%ld,"
-        L"\"flat_rt_add_calls\":%ld,\"flat_rt_append_calls\":%ld,\"flat_rt_set_calls\":%ld,\"flat_label_set_text_calls\":%ld,"
+        L"\"flat_rt_add_calls\":%ld,\"flat_rt_append_calls\":%ld,\"flat_rt_set_calls\":%ld,\"flat_label_set_text_calls\":%ld,\"justan_label_set_text_calls\":%ld,"
         L"\"pinned_allocations\":%ld,\"pinned_reuses\":%ld,\"pinned_release_decremented\":%ld,\"pinned_release_zero_freed\":%ld,\"pinned_release_left_to_engine\":%ld,\"hook_guard\":%ld",
         g_string_abi, produced_captured, g_shm ? 1 : 0, produced_applied, dropped, qtotal, qmax, qsamples,
         InterlockedCompareExchange(&g_restore_threads, 0, 0), InterlockedCompareExchange(&g_restore_attempts, 0, 0),
@@ -548,6 +552,7 @@ static void emit_hook_stats() {
         InterlockedCompareExchange(&g_hooks[4].calls, 0, 0),
         InterlockedCompareExchange(&g_hooks[5].calls, 0, 0), InterlockedCompareExchange(&g_hooks[6].calls, 0, 0),
         InterlockedCompareExchange(&g_hooks[7].calls, 0, 0), InterlockedCompareExchange(&g_hooks[8].calls, 0, 0),
+        InterlockedCompareExchange(&g_hooks[9].calls, 0, 0),
         InterlockedCompareExchange(&g_pinned_allocations, 0, 0), InterlockedCompareExchange(&g_pinned_reuses, 0, 0),
         InterlockedCompareExchange(&g_pinned_release_decremented, 0, 0), InterlockedCompareExchange(&g_pinned_release_zero_freed, 0, 0),
         InterlockedCompareExchange(&g_pinned_release_left_to_engine, 0, 0),
@@ -580,6 +585,7 @@ static void install_known_text_hooks() {
     if (_wcsicmp(exe_name, L"pone.exe") == 0 && image_size == kGodot460ImageSize) bucket = 0;
     else if (_wcsicmp(exe_name, L"Mobhent.exe") == 0 && image_size == kMobhent472ImageSize) bucket = 1;
     else if (_wcsicmp(exe_name, L"GoingFlat.exe") == 0 && image_size == kGoingFlat441ImageSize) bucket = 2;
+    else if (_wcsicmp(exe_name, L"JustanNPC_0.2.exe") == 0 && image_size == kJustan470ImageSize) bucket = 3;
     else {
         wchar_t extra[256]{};
         swprintf(extra, 256, L"\"reason\":\"unregistered_executable_or_image_size\",\"image_size\":%lu", (unsigned long)image_size);
@@ -622,6 +628,21 @@ static void install_known_text_hooks() {
         }
         InterlockedExchange(&g_hook_active, 1);
         emit_event(L"hooks_installed", L"\"bucket\":\"godot_4_7_2_mobhent_x64\",\"label_set_rva\":\"0x18911d0\",\"image_size\":110854144");
+        return;
+    }
+    if (bucket == 3) {
+        // bucket 3: Godot 4.7.stable.official / JustanNPC_0.2.exe，仅Label::set_text（独立绑定锚点/入口字节）。
+        BOOL ok9 = install_one(g_hooks[9], base, (void*)&HookJustanLabelSetText);
+        if (!ok9) {
+            InterlockedExchange(&g_hook_active, 1);
+            uninstall_all_hooks();
+            wchar_t extra[160]{};
+            swprintf(extra, 160, L"\"reason\":\"entry_bytes_mismatch\",\"justan_label_set\":%d", ok9);
+            emit_event(L"hooks_skipped", extra);
+            return;
+        }
+        InterlockedExchange(&g_hook_active, 1);
+        emit_event(L"hooks_installed", L"\"bucket\":\"godot_4_7_0_justan_x64\",\"label_set_rva\":\"0x188d1c0\",\"image_size\":110964736");
         return;
     }
     // bucket 2: Godot 4.4.1.stable.official / GoingFlat.exe：Label::set_text + RichTextLabel 三入口（均为直接绑定helper核验）。
@@ -705,6 +726,13 @@ __attribute__((noinline)) static void HookFlatLabelSetText(void* self, const voi
     ULONG_PTR custom = 0;
     const void* orig = capture_prepare(g_hooks[8], self, str, &custom);
     ((void(*)(void*, const void*))g_hooks[8].trampoline)(self, custom ? (const void*)&custom : orig);
+    InterlockedDecrement(&g_in_hook);
+}
+__attribute__((noinline)) static void HookJustanLabelSetText(void* self, const void* str) {
+    InterlockedIncrement(&g_in_hook);
+    ULONG_PTR custom = 0;
+    const void* orig = capture_prepare(g_hooks[9], self, str, &custom);
+    ((void(*)(void*, const void*))g_hooks[9].trampoline)(self, custom ? (const void*)&custom : orig);
     InterlockedDecrement(&g_in_hook);
 }
 

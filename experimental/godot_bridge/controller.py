@@ -122,9 +122,12 @@ class GodotBridgeController:
         if self.proc is not None:
             raise BridgeError("controller already started")
         self.bucket = self._verify_bucket()
+        # JustanNPC starts loader work on its primary thread before reaching CreateRemoteThread's LoadLibraryW;
+        # suspended injection times out with the remote thread STILL_ACTIVE, so this bucket uses running early injection.
+        inject_flag = "--early-inject" if self.bucket == "godot_4_7_0_justan_x64" else "--suspended-inject"
         cmd = [str(INJECTOR), "--exe", str(self.game_exe), "--dll", str(DLL),
                "--receipt", str(self.receipt), "--capture", str(self.capture), "--report", str(self.report),
-               "--observe-ms", str(self.observe_ms), "--suspended-inject", "--graceful-unload",
+               "--observe-ms", str(self.observe_ms), inject_flag, "--graceful-unload",
                "--control-file", str(self.control)]
         if self.map_file is not None:
             cmd += ["--map-file", str(self.map_file)]

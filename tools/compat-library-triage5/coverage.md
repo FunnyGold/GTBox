@@ -2,19 +2,16 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **52** / 部分 **8** / 未测 **20**（合计 80）。
+- 统计：已测 **56** / 部分 **8** / 未测 **16**（合计 80）。
 
-## 未测（20）
+## 未测（16）
 
 | # | 引擎 | 标题 | 说明 |
 |---|---|---|---|
 | 2 | mv | [RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3 | MV 亨特里亚编年史3 v20 part1（0.955GB；仅目录盘点，未见运行证据） |
 | 3 | mz | [RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0 | MZ 樱子被夺走的故事 Ver2.0（1.618GB；game-compat-triage 明列未测） |
-| 4 | mz | [RPG.AI汉化] 不洁圣女 アンホーリーメイデン - Unholy maiden v1.08 | MZ 不洁圣女 Unholy maiden（2.227GB；game-compat-triage 明列未测） |
-| 5 | mv | [RPG.官中] 全員寝取2-NTRエージェント Ver26.08.21 | MV 全員寝取2-NTRエージェント（1.634GB；game-compat-triage 明列未测） |
 | 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除 |
 | 12 | unity | Adelaide_Inn_v1.0 | Unity Adelaide_Inn_v1.0（带 ReiPatcher/AutoTranslator 目录；未见运行证据） |
-| 13 | unity | Adelaide_Remake_v1.01 | Unity Adelaide_Remake_v1.01（带 ReiPatcher/AutoTranslator 目录；未见运行证据） |
 | 14 | unity | Arrival of the Goddess v1.05 | Unity Arrival of the Goddess v1.05（3.281GB；未见运行证据） |
 | 16 | unity | CampWithMomExtend | Unity Mono CampWithMomExtend（0.578GB；未见运行证据） |
 | 17 | unity | Chona | Unity Mono Chona（0.810GB；未见运行证据） |
@@ -23,7 +20,6 @@
 | 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（0.359GB；未见运行证据） |
 | 33 | unity | Seasons of Loss | Unity Mono Seasons of Loss（2.872GB；未见运行证据） |
 | 34 | unity | Seed My Wife | Unity Mono Seed My Wife（0.505GB；未见运行证据） |
-| 37 | unity | Tenants_of_the_Dead_v1.08 | Unity Mono Tenants_of_the_Dead_v1.08（2.434GB；未见运行证据） |
 | 39 | unity | The_Queen_v1.1 | Unity Mono The_Queen_v1.1（0.403GB；未见运行证据） |
 | 40 | unity | The_Rural_Homecoming_v1.0 | Unity Mono The_Rural_Homecoming_v1.0（0.418GB；未见运行证据） |
 | 43 | mv | 無知っ娘マオと堕落の街 | MV 無知っ娘マオと堕落の街（1.494GB；game-compat-triage 明列未测） |
@@ -42,15 +38,18 @@
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（52）
+## 已测（56）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
 | 1 | kirikiri | [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ | Kirikiri 对魔忍风雪：game-compat-triage + kiri-aspect-fix（裸启/嵌入/比例修复/关闭） |
+| 4 | mz | [RPG.AI汉化] 不洁圣女 アンホーリーメイデン - Unholy maiden v1.08 | MZ 不洁圣女 Unholy maiden v1.08：round8 H1.87.30无并发内置WebView2宿主到主菜单（t8~28，OCR New game/Continue/Load/Options），关闭490ms回原/ownPid/残留0；round8b像素行列分析确认容器1264×822仅为上下黑边(顶56+底55行纯黑)，实际画布1264×711=1.7778与原生1280×720一致，**P1撤回**；裸启未跑/未点New game/翻译未验 |
+| 5 | mv | [RPG.官中] 全員寝取2-NTRエージェント Ver26.08.21 | MV 全員寝取2-NTRエージェント：round8确认P0——H1.87.30内置WebView2宿主不启动Game.exe，子窗1264×822近黑luma1.07/20色，OCR稳定报 Error Uncaught TypeError: Cannot read properties of null (reading 'gameTitle')；同副本裸启NW.js正常到主菜单(816×624,luma74/约1215色,OCR 全員寝取2/开始游戏/继续游戏/设置) |
 | 8 | kirikiri | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | Kirikiri 被侵犯的勇者IV：game-compat-triage（裸启/旧版 P0）+ launcher-embed-fix |
 | 9 | mv | A Nursery Tale Story | MV A Nursery Tale Story：game-compat-triage（裸启/H 内置宿主/关闭） |
 | 10 | unity | A Small Village_v0.7 | Unity A Small Village：other-engines-compat / unity-compat（真实注入与提取） |
 | 11 | unity | Above The Immortality Realm | Unity IL2CPP Above The Immortality Realm：本轮 library5 裸启+H 注入通过（仅到标题页） |
+| 13 | unity | Adelaide_Remake_v1.01 | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Adelaide_Remake_v1.01：round8b r3无并发干净轮通过——嵌入UnityWndClass 1264×711，t8~16过渡→t24~40稳定菜单luma115.8~116.7/1568~1571色，OCR v1.01（中文）/开始/回忆/赞助/仅限成人/Copyright@2021 NTRMAN；foreign0/own fg、Responding=True CPU0.67→5.97s、关闭980ms回原/ownPid/残留0；round8 r1/r2污染作废；菜单中文归因预装补丁或内置未验，未点菜单/翻译未验 |
 | 15 | twine | Ashfall RPG v0.6.4 | Twine Ashfall：game-compat-triage（WebFile 宿主/OCR/关闭通过） |
 | 20 | unity | GALs_Naughty_Room_v1.1.0 | Unity IL2CPP GALs_Naughty_Room：new-games-unity-rpg + new-unity-xunity（嵌入/标题语言页/关闭） |
 | 21 | godot | Going Flat | Godot Going Flat：godot-i18n-goingflat* / godot-safe-copy-visual（i18n 汉化画面验证） |
@@ -62,6 +61,7 @@
 | 32 | vxace | sayoko | VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过） |
 | 35 | renpy | seeds-of-chaos-0.4.16-pc | RenPy seeds-of-chaos：game-compat-triage（裸启/嵌入/关闭通过；正文未验） |
 | 36 | electron | Sunmeadow Ranch-win32-x64 | Electron Sunmeadow Ranch：electron-sunmeadow*（真机启动/翻译注入/DOM/关闭） |
+| 37 | unity | Tenants_of_the_Dead_v1.08 | Unity Mono Tenants_of_the_Dead_v1.08：round8b H1.87.30无并发长采样t12~145：t12仍近黑(luma0.26/10色)→t25已菜单(luma38.54/422色)→t40~145稳定~38.1~38.8/427~437色，OCR Language/NTR TENANTS OF THE DEAD/Start/Extras/Config/Credits；foreign0/own fg、Responding=True、关闭927ms回原/ownPid/残留0；裸启同参数t6~12暗→t18~54同菜单(~38.8~39.2/394~407色)。→慢加载非黑屏，P0候选撤回/通过（仅到主菜单） |
 | 38 | unity | The Lust Voyage v1.04 | Unity Mono The Lust Voyage：round6 H1.87.28 无并发clean r2 pass（嵌入1264×711，t24~36英文菜单OCR，关闭975ms回主窗、残留0）；首轮t24/36有外来GTBox污染作废；裸启通过 |
 | 41 | renpy | TheHeroine-0.1.6.5-pc | RenPy TheHeroine：renpy-brokensky-theheroine（旧中文游戏回归） |
 | 46 | godot | agent_feminine_0.5.0 | Godot 4.4.1 agent_feminine：new-games-godot / safe-copy-visual（已有真机/静态覆盖） |

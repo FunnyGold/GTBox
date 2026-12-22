@@ -669,6 +669,17 @@ public partial class RuntimeHostWindow : Window
                 }
                 catch (Exception ex) { Log("MZ 自适应缩放垫片挂接失败（继续运行）：" + ex.Message); }
             }
+            if (_plan.Mode == RuntimeHostMode.StaticHttp &&
+                string.Equals(_game.EngineId, "mv", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    await web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(MvMzInjector.WebViewMvBootSyncShim);
+                    if (!ReferenceEquals(_web, web)) return;
+                    Log("MV 启动数据同步垫片已挂接：避免插件定时回调早于 $dataSystem");
+                }
+                catch (Exception ex) { Log("MV 启动数据同步垫片挂接失败（继续运行）：" + ex.Message); }
+            }
             web.Visibility = Visibility.Visible;
             Log("WebView2 " + env.BrowserVersionString);
 

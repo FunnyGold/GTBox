@@ -1,0 +1,224 @@
+=== Label binding
+--- around ref
+01888457: lea      rax, [rip + 0x4d62] ; [0x188d1c0]
+0188845e: mov      qword ptr [rsi + 0x48], rax
+01888462: mov      qword ptr [rsi + 0x50], 0
+0188846a: call     0x142fb08f0
+0188846f: cmp      byte ptr [rip + 0x37b7b5a], 0 ; [0x503ffd0]
+01888476: mov      dword ptr [rsi + 0x34], 1
+0188847d: je       0x14188cd58
+01888483: mov      rdx, qword ptr [rip + 0x37b7b66] ; [0x503fff0]
+0188848a: add      rdx, 0x10
+0188848e: lea      rcx, [rsi + 0x18]
+01888492: call     0x14300c6a0
+01888497: xor      r8d, r8d
+0188849a: mov      rdx, rsi
+0188849d: mov      ecx, 1
+018884a2: mov      dword ptr [rsp + 0x28], 0
+018884aa: lea      r9, [rip + 0x3ab8671] ; [0x5340b22] b'set_text'
+018884b1: mov      qword ptr [rsp + 0x20], 0
+018884ba: call     0x142fa5e00
+--- around ref
+0188845e: mov      qword ptr [rsi + 0x48], rax
+01888462: mov      qword ptr [rsi + 0x50], 0
+0188846a: call     0x142fb08f0
+0188846f: cmp      byte ptr [rip + 0x37b7b5a], 0 ; [0x503ffd0]
+01888476: mov      dword ptr [rsi + 0x34], 1
+0188847d: je       0x14188cd58
+01888483: mov      rdx, qword ptr [rip + 0x37b7b66] ; [0x503fff0]
+0188848a: add      rdx, 0x10
+0188848e: lea      rcx, [rsi + 0x18]
+01888492: call     0x14300c6a0
+01888497: xor      r8d, r8d
+0188849a: mov      rdx, rsi
+0188849d: mov      ecx, 1
+018884a2: mov      dword ptr [rsp + 0x28], 0
+018884aa: lea      r9, [rip + 0x3ab8671] ; [0x5340b22] b'set_text'
+018884b1: mov      qword ptr [rsp + 0x20], 0
+018884ba: call     0x142fa5e00
+018884bf: movsxd   rax, dword ptr [rsp + 0x90]
+--- around ref
+01888462: mov      qword ptr [rsi + 0x50], 0
+0188846a: call     0x142fb08f0
+0188846f: cmp      byte ptr [rip + 0x37b7b5a], 0 ; [0x503ffd0]
+01888476: mov      dword ptr [rsi + 0x34], 1
+0188847d: je       0x14188cd58
+01888483: mov      rdx, qword ptr [rip + 0x37b7b66] ; [0x503fff0]
+0188848a: add      rdx, 0x10
+0188848e: lea      rcx, [rsi + 0x18]
+01888492: call     0x14300c6a0
+01888497: xor      r8d, r8d
+0188849a: mov      rdx, rsi
+0188849d: mov      ecx, 1
+018884a2: mov      dword ptr [rsp + 0x28], 0
+018884aa: lea      r9, [rip + 0x3ab8671] ; [0x5340b22] b'set_text'
+018884b1: mov      qword ptr [rsp + 0x20], 0
+018884ba: call     0x142fa5e00
+018884bf: movsxd   rax, dword ptr [rsp + 0x90]
+018884c7: cmp      byte ptr [rdi + rax], 0
+=== RichText binding head
+--- around ref
+0193cb18: call     0x142fb0740
+0193cb1d: xor      edx, edx
+0193cb1f: mov      rcx, r12
+0193cb22: call     0x142fb08f0
+0193cb27: cmp      byte ptr [rip + 0x36ec5d2], 0 ; [0x5029100]
+0193cb2e: mov      dword ptr [r12 + 0x34], 0
+0193cb37: je       0x141947d39
+0193cb3d: mov      rdx, qword ptr [rip + 0x36ec5dc] ; [0x5029120]
+0193cb44: lea      rcx, [r12 + 0x18]
+0193cb49: add      rdx, 0x10
+0193cb4d: call     0x14300c6a0
+0193cb52: mov      rdx, r12
+0193cb55: xor      r8d, r8d
+0193cb58: mov      ecx, 1
+0193cb5d: mov      dword ptr [rsp + 0x28], 0
+0193cb65: lea      r9, [rip + 0x3a0ffda] ; [0x534cb46] b'get_parsed_text'
+0193cb6c: lea      r12, [rip + 0x45a056d] ; [0x5edd0e0]
+0193cb73: mov      qword ptr [rsp + 0x20], 0
+--- around ref
+0193cb1d: xor      edx, edx
+0193cb1f: mov      rcx, r12
+0193cb22: call     0x142fb08f0
+0193cb27: cmp      byte ptr [rip + 0x36ec5d2], 0 ; [0x5029100]
+0193cb2e: mov      dword ptr [r12 + 0x34], 0
+0193cb37: je       0x141947d39
+0193cb3d: mov      rdx, qword ptr [rip + 0x36ec5dc] ; [0x5029120]
+0193cb44: lea      rcx, [r12 + 0x18]
+0193cb49: add      rdx, 0x10
+0193cb4d: call     0x14300c6a0
+0193cb52: mov      rdx, r12
+0193cb55: xor      r8d, r8d
+0193cb58: mov      ecx, 1
+0193cb5d: mov      dword ptr [rsp + 0x28], 0
+0193cb65: lea      r9, [rip + 0x3a0ffda] ; [0x534cb46] b'get_parsed_text'
+0193cb6c: lea      r12, [rip + 0x45a056d] ; [0x5edd0e0]
+0193cb73: mov      qword ptr [rsp + 0x20], 0
+0193cb7c: call     0x142fa5e00
+--- around ref
+0193cb1f: mov      rcx, r12
+0193cb22: call     0x142fb08f0
+0193cb27: cmp      byte ptr [rip + 0x36ec5d2], 0 ; [0x5029100]
+0193cb2e: mov      dword ptr [r12 + 0x34], 0
+0193cb37: je       0x141947d39
+0193cb3d: mov      rdx, qword ptr [rip + 0x36ec5dc] ; [0x5029120]
+0193cb44: lea      rcx, [r12 + 0x18]
+0193cb49: add      rdx, 0x10
+0193cb4d: call     0x14300c6a0
+0193cb52: mov      rdx, r12
+0193cb55: xor      r8d, r8d
+0193cb58: mov      ecx, 1
+0193cb5d: mov      dword ptr [rsp + 0x28], 0
+0193cb65: lea      r9, [rip + 0x3a0ffda] ; [0x534cb46] b'get_parsed_text'
+0193cb6c: lea      r12, [rip + 0x45a056d] ; [0x5edd0e0]
+0193cb73: mov      qword ptr [rsp + 0x20], 0
+0193cb7c: call     0x142fa5e00
+0193cb81: movsxd   rax, dword ptr [rsp + 0x240]
+--- around ref
+0193cb58: mov      ecx, 1
+0193cb5d: mov      dword ptr [rsp + 0x28], 0
+0193cb65: lea      r9, [rip + 0x3a0ffda] ; [0x534cb46] b'get_parsed_text'
+0193cb6c: lea      r12, [rip + 0x45a056d] ; [0x5edd0e0]
+0193cb73: mov      qword ptr [rsp + 0x20], 0
+0193cb7c: call     0x142fa5e00
+0193cb81: movsxd   rax, dword ptr [rsp + 0x240]
+0193cb89: lea      rdx, [rsp + 0x240]
+0193cb91: mov      qword ptr [rsp + 0x68], rdx
+0193cb96: cmp      byte ptr [r12 + rax], 0
+0193cb9b: jne      0x141947d46
+0193cba1: lea      r14, [rsp + 0x200]
+0193cba9: lea      rax, [rip + 0x28cd0] ; [0x1965880] b'>\x01H\x89\xd9E1\xc9E1\xc0L\x89\xfa\xe8\x1d\xbb\xfe\xffH\x89\xd9\xe8u\x06\xcf\xff\x90\x0f(\xb4$\xd0'
+0193cbb0: mov      qword ptr [rsp + 0x208], 0
+0193cbbc: mov      rdx, r14
+0193cbbf: lea      rcx, [rip + 0x3a0ff90] ; [0x534cb56] b'add_text'
+0193cbc6: mov      qword ptr [rsp + 0x200], rax
+0193cbce: call     0x14192df30
+--- around ref
+0193cb5d: mov      dword ptr [rsp + 0x28], 0
+0193cb65: lea      r9, [rip + 0x3a0ffda] ; [0x534cb46] b'get_parsed_text'
+0193cb6c: lea      r12, [rip + 0x45a056d] ; [0x5edd0e0]
+0193cb73: mov      qword ptr [rsp + 0x20], 0
+0193cb7c: call     0x142fa5e00
+0193cb81: movsxd   rax, dword ptr [rsp + 0x240]
+0193cb89: lea      rdx, [rsp + 0x240]
+0193cb91: mov      qword ptr [rsp + 0x68], rdx
+0193cb96: cmp      byte ptr [r12 + rax], 0
+0193cb9b: jne      0x141947d46
+0193cba1: lea      r14, [rsp + 0x200]
+0193cba9: lea      rax, [rip + 0x28cd0] ; [0x1965880] b'>\x01H\x89\xd9E1\xc9E1\xc0L\x89\xfa\xe8\x1d\xbb\xfe\xffH\x89\xd9\xe8u\x06\xcf\xff\x90\x0f(\xb4$\xd0'
+0193cbb0: mov      qword ptr [rsp + 0x208], 0
+0193cbbc: mov      rdx, r14
+0193cbbf: lea      rcx, [rip + 0x3a0ff90] ; [0x534cb56] b'add_text'
+0193cbc6: mov      qword ptr [rsp + 0x200], rax
+0193cbce: call     0x14192df30
+0193cbd3: lea      rax, [rip + 0x33896] ; [0x1970470] b'\x88\x02'
+--- around ref
+0193cb65: lea      r9, [rip + 0x3a0ffda] ; [0x534cb46] b'get_parsed_text'
+0193cb6c: lea      r12, [rip + 0x45a056d] ; [0x5edd0e0]
+0193cb73: mov      qword ptr [rsp + 0x20], 0
+0193cb7c: call     0x142fa5e00
+0193cb81: movsxd   rax, dword ptr [rsp + 0x240]
+0193cb89: lea      rdx, [rsp + 0x240]
+0193cb91: mov      qword ptr [rsp + 0x68], rdx
+0193cb96: cmp      byte ptr [r12 + rax], 0
+0193cb9b: jne      0x141947d46
+0193cba1: lea      r14, [rsp + 0x200]
+0193cba9: lea      rax, [rip + 0x28cd0] ; [0x1965880] b'>\x01H\x89\xd9E1\xc9E1\xc0L\x89\xfa\xe8\x1d\xbb\xfe\xffH\x89\xd9\xe8u\x06\xcf\xff\x90\x0f(\xb4$\xd0'
+0193cbb0: mov      qword ptr [rsp + 0x208], 0
+0193cbbc: mov      rdx, r14
+0193cbbf: lea      rcx, [rip + 0x3a0ff90] ; [0x534cb56] b'add_text'
+0193cbc6: mov      qword ptr [rsp + 0x200], rax
+0193cbce: call     0x14192df30
+0193cbd3: lea      rax, [rip + 0x33896] ; [0x1970470] b'\x88\x02'
+0193cbda: mov      rdx, r14
+--- around ref
+0193cb7c: call     0x142fa5e00
+0193cb81: movsxd   rax, dword ptr [rsp + 0x240]
+0193cb89: lea      rdx, [rsp + 0x240]
+0193cb91: mov      qword ptr [rsp + 0x68], rdx
+0193cb96: cmp      byte ptr [r12 + rax], 0
+0193cb9b: jne      0x141947d46
+0193cba1: lea      r14, [rsp + 0x200]
+0193cba9: lea      rax, [rip + 0x28cd0] ; [0x1965880] b'>\x01H\x89\xd9E1\xc9E1\xc0L\x89\xfa\xe8\x1d\xbb\xfe\xffH\x89\xd9\xe8u\x06\xcf\xff\x90\x0f(\xb4$\xd0'
+0193cbb0: mov      qword ptr [rsp + 0x208], 0
+0193cbbc: mov      rdx, r14
+0193cbbf: lea      rcx, [rip + 0x3a0ff90] ; [0x534cb56] b'add_text'
+0193cbc6: mov      qword ptr [rsp + 0x200], rax
+0193cbce: call     0x14192df30
+0193cbd3: lea      rax, [rip + 0x33896] ; [0x1970470] b'\x88\x02'
+0193cbda: mov      rdx, r14
+0193cbdd: lea      rcx, [rip + 0x3a0ff7b] ; [0x534cb5f] b'set_text'
+0193cbe4: mov      qword ptr [rsp + 0x200], rax
+--- around ref
+0193cb81: movsxd   rax, dword ptr [rsp + 0x240]
+0193cb89: lea      rdx, [rsp + 0x240]
+0193cb91: mov      qword ptr [rsp + 0x68], rdx
+0193cb96: cmp      byte ptr [r12 + rax], 0
+0193cb9b: jne      0x141947d46
+0193cba1: lea      r14, [rsp + 0x200]
+0193cba9: lea      rax, [rip + 0x28cd0] ; [0x1965880] b'>\x01H\x89\xd9E1\xc9E1\xc0L\x89\xfa\xe8\x1d\xbb\xfe\xffH\x89\xd9\xe8u\x06\xcf\xff\x90\x0f(\xb4$\xd0'
+0193cbb0: mov      qword ptr [rsp + 0x208], 0
+0193cbbc: mov      rdx, r14
+0193cbbf: lea      rcx, [rip + 0x3a0ff90] ; [0x534cb56] b'add_text'
+0193cbc6: mov      qword ptr [rsp + 0x200], rax
+0193cbce: call     0x14192df30
+0193cbd3: lea      rax, [rip + 0x33896] ; [0x1970470] b'\x88\x02'
+0193cbda: mov      rdx, r14
+0193cbdd: lea      rcx, [rip + 0x3a0ff7b] ; [0x534cb5f] b'set_text'
+0193cbe4: mov      qword ptr [rsp + 0x200], rax
+--- around ref
+0193cb89: lea      rdx, [rsp + 0x240]
+0193cb91: mov      qword ptr [rsp + 0x68], rdx
+0193cb96: cmp      byte ptr [r12 + rax], 0
+0193cb9b: jne      0x141947d46
+0193cba1: lea      r14, [rsp + 0x200]
+0193cba9: lea      rax, [rip + 0x28cd0] ; [0x1965880] b'>\x01H\x89\xd9E1\xc9E1\xc0L\x89\xfa\xe8\x1d\xbb\xfe\xffH\x89\xd9\xe8u\x06\xcf\xff\x90\x0f(\xb4$\xd0'
+0193cbb0: mov      qword ptr [rsp + 0x208], 0
+0193cbbc: mov      rdx, r14
+0193cbbf: lea      rcx, [rip + 0x3a0ff90] ; [0x534cb56] b'add_text'
+0193cbc6: mov      qword ptr [rsp + 0x200], rax
+0193cbce: call     0x14192df30
+0193cbd3: lea      rax, [rip + 0x33896] ; [0x1970470] b'\x88\x02'
+0193cbda: mov      rdx, r14
+0193cbdd: lea      rcx, [rip + 0x3a0ff7b] ; [0x534cb5f] b'set_text'
+0193cbe4: mov      qword ptr [rsp + 0x200], rax

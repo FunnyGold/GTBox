@@ -1,0 +1,12 @@
+﻿{
+    "startedAt":  "2026-12-22T07:52:23.0560133+08:00",
+    "steps":  [
+
+              ],
+    "samples":  [
+
+                ],
+    "errors":  [
+                   "System.Management.Automation.RuntimeException: no state"
+               ]
+}

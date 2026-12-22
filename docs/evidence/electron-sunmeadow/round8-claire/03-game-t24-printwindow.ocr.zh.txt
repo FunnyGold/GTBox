@@ -1,0 +1,15 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch Yon 。 Spring 1 Stamina Feed SIO Sag 二 不 2 uater 0 引 2 《 ： bag 。 & journal• Sunn9 GO inside the hOI 」 se 引 meet C1äre. SUNMEADOWr RANCH 0 继 续 游 戏 SunmeaagwRanch 。 ： 0 产 新 的 旅 程 ． T 测 试 ] 春 春 丸 开 发 。 patreon.com/c/ChunchunmaruDev 日 不 詒
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	40	119	86	12	Yon 。 Spring 1
+BOX	128	137	51	10	Stamina
+BOX	40	157	111	12	Feed SIO Sag 二 不 2
+BOX	40	177	184	12	uater 0 引 2 《 ： bag 。 & journal•
+BOX	296	119	38	12	Sunn9
+BOX	58	199	234	10	GO inside the hOI 」 se 引 meet C1äre.
+BOX	320	303	960	66	SUNMEADOWr RANCH
+BOX	707	548	145	26	0 继 续 游 戏
+BOX	712	589	183	14	SunmeaagwRanch 。 ： 0 产
+BOX	749	615	106	25	新 的 旅 程 ．
+BOX	602	850	354	14	T 测 试 ] 春 春 丸 开 发 。 patreon.com/c/ChunchunmaruDev
+BOX	1425	851	39	12	日 不 詒
