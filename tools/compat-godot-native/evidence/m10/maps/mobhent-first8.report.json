@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/project_to_map.py",
+  "project": {
+    "game_title": "Mobhent-0.2.4",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN"
+  },
+  "selection_mode": "project_order",
+  "project_segments": 8849,
+  "excluded_segments": 156,
+  "failed_segments": 0,
+  "semantic_valid_segments": 8693,
+  "normalization_changed_originals": 180,
+  "original_with_square_brackets": 78,
+  "duplicate_keys_same_translation": 364,
+  "duplicate_occurrences_same_translation": 646,
+  "conflicting_translation_keys": 0,
+  "conflicting_translation_segments": 0,
+  "eligible_unique_keys": 6890,
+  "map_entries": 8,
+  "omitted_due_to_8_entry_bridge_cap": 6882,
+  "skipped_reason_counts": {
+    "empty_translation": 156,
+    "from_too_long": 476,
+    "normalization_not_wire_exact": 180,
+    "to_edge_ascii_whitespace": 543
+  },
+  "capture": {
+    "file": null,
+    "distinct_nonempty_captured_texts": 0,
+    "captured_event_count": 0,
+    "matched_project_distinct_keys": 0,
+    "matched_project_captured_events_before_cap": 0,
+    "selected_keys_observed_events": 0,
+    "selected_unique_event_coverage": 0.0
+  },
+  "selected": [
+    {
+      "key": "PocketFun",
+      "translated": "【中】汉化测试文本：PocketFun",
+      "first_segment_index": 1,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "1"
+    },
+    {
+      "key": "48 MB",
+      "translated": "【中】汉化测试文本：48 MB",
+      "first_segment_index": 2,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "2"
+    },
+    {
+      "key": "A collection of small games to kill time.",
+      "translated": "【中】汉化测试文本：A collection of small games to kill time",
+      "first_segment_index": 3,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "3"
+    },
+    {
+      "key": "Сборник мини-игр, чтобы убить время.",
+      "translated": "【中】汉化测试文本：Сборник мини-игр, чтобы убить время.",
+      "first_segment_index": 4,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "4"
+    },
+    {
+      "key": "Eine Sammlung kleiner Spiele zum Zeitvertreib.",
+      "translated": "【中】汉化测试文本：Eine Sammlung kleiner Spiele zum Zeitver",
+      "first_segment_index": 5,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "5"
+    },
+    {
+      "key": "Downloaded it for Snake. There is no Snake. One star, the games are fine though.",
+      "translated": "【中】汉化测试文本：Downloaded it for Snake. There is no Sna",
+      "first_segment_index": 6,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "6"
+    },
+    {
+      "key": "Скачал ради змейки. Змейки нет. Одна звезда, хотя игры норм.",
+      "translated": "【中】汉化测试文本：Скачал ради змейки. Змейки нет. Одна зве",
+      "first_segment_index": 7,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "7"
+    },
+    {
+      "key": "Wegen Snake geladen. Es gibt kein Snake. Ein Stern, die Spiele sind aber okay.",
+      "translated": "【中】汉化测试文本：Wegen Snake geladen. Es gibt kein Snake.",
+      "first_segment_index": 8,
+      "occurrences_in_project": 1,
+      "file": "pck|data/appsmarkt.json",
+      "locator": "8"
+    }
+  ],
+  "wire_limits": {
+    "max_entries": 8,
+    "max_from_utf8_bytes": 127,
+    "max_to_utf8_bytes": 255
+  }
+}

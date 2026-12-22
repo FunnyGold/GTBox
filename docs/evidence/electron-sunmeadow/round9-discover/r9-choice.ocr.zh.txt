@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=SÜNMEADO\IV RANCH— 〖 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具
+BOX	312	261	1014	77	SÜNMEADO\IV RANCH—
+BOX	1398	735	133	16	〖 测 试 ] 画 面 设
+BOX	1381	777	168	16	（ 釘 测 试 ] 开 发 者 工 具

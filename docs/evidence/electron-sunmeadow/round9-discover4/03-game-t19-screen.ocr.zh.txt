@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 半 试 ] 阳 光 皱 @ Stamina FeedStOBagOt10 at 2 上 bag ． & j 戗
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	38	58	239	33	半 试 ] 阳 光 皱
+BOX	42	137	138	16	@ Stamina
+BOX	40	157	112	12	FeedStOBagOt10
+BOX	51	177	138	12	at 2 上 bag ． & j 戗

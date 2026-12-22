@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=0
+BOX	652	356	64	48	0

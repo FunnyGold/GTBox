@@ -1,0 +1,769 @@
+{
+  "tag": "round9-discover",
+  "startedAt": "2026-12-22T02:03:13.141Z",
+  "tx": 10,
+  "tz": 11.4,
+  "logs": [],
+  "steps": [
+    {
+      "i": 1,
+      "at": "2026-12-22T02:03:28.845Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        22.5,
+        27.525
+      ],
+      "to": [
+        22.5,
+        26.086
+      ],
+      "distBefore": 20.403,
+      "movedBy": 1.44
+    },
+    {
+      "i": 2,
+      "at": "2026-12-22T02:03:29.553Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        22.5,
+        26.086
+      ],
+      "to": [
+        22.5,
+        24.912
+      ],
+      "distBefore": 19.285,
+      "movedBy": 1.174
+    },
+    {
+      "i": 3,
+      "at": "2026-12-22T02:03:30.208Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        22.5,
+        24.912
+      ],
+      "to": [
+        22.5,
+        23.525
+      ],
+      "distBefore": 18.407,
+      "movedBy": 1.387
+    },
+    {
+      "i": 4,
+      "at": "2026-12-22T02:03:30.862Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        22.5,
+        23.525
+      ],
+      "to": [
+        21.113,
+        23.525
+      ],
+      "distBefore": 17.414,
+      "movedBy": 1.387
+    },
+    {
+      "i": 5,
+      "at": "2026-12-22T02:03:31.517Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        21.113,
+        23.525
+      ],
+      "to": [
+        21.113,
+        22.138
+      ],
+      "distBefore": 16.447,
+      "movedBy": 1.387
+    },
+    {
+      "i": 6,
+      "at": "2026-12-22T02:03:32.178Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        21.113,
+        22.138
+      ],
+      "to": [
+        20.309,
+        21.669
+      ],
+      "distBefore": 15.454,
+      "movedBy": 0.931
+    },
+    {
+      "i": 7,
+      "at": "2026-12-22T02:03:32.834Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        20.309,
+        21.669
+      ],
+      "to": [
+        18.817,
+        21.66
+      ],
+      "distBefore": 14.551,
+      "movedBy": 1.492
+    },
+    {
+      "i": 8,
+      "at": "2026-12-22T02:03:33.500Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        18.817,
+        21.66
+      ],
+      "to": [
+        18.817,
+        20.22
+      ],
+      "distBefore": 13.528,
+      "movedBy": 1.44
+    },
+    {
+      "i": 9,
+      "at": "2026-12-22T02:03:34.192Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        18.817,
+        20.22
+      ],
+      "to": [
+        17.43,
+        20.22
+      ],
+      "distBefore": 12.471,
+      "movedBy": 1.386
+    },
+    {
+      "i": 10,
+      "at": "2026-12-22T02:03:34.832Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        17.43,
+        20.22
+      ],
+      "to": [
+        17.43,
+        18.78
+      ],
+      "distBefore": 11.533,
+      "movedBy": 1.44
+    },
+    {
+      "i": 11,
+      "at": "2026-12-22T02:03:35.471Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        17.43,
+        18.78
+      ],
+      "to": [
+        16.043,
+        18.78
+      ],
+      "distBefore": 10.473,
+      "movedBy": 1.387
+    },
+    {
+      "i": 12,
+      "at": "2026-12-22T02:03:36.134Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        16.043,
+        18.78
+      ],
+      "to": [
+        16.043,
+        17.287
+      ],
+      "distBefore": 9.539,
+      "movedBy": 1.493
+    },
+    {
+      "i": 13,
+      "at": "2026-12-22T02:03:36.771Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        16.043,
+        17.287
+      ],
+      "to": [
+        14.657,
+        17.287
+      ],
+      "distBefore": 8.437,
+      "movedBy": 1.386
+    },
+    {
+      "i": 14,
+      "at": "2026-12-22T02:03:37.414Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        14.657,
+        17.287
+      ],
+      "to": [
+        14.657,
+        15.901
+      ],
+      "distBefore": 7.507,
+      "movedBy": 1.387
+    },
+    {
+      "i": 15,
+      "at": "2026-12-22T02:03:38.059Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        14.657,
+        15.901
+      ],
+      "to": [
+        13.217,
+        15.901
+      ],
+      "distBefore": 6.477,
+      "movedBy": 1.44
+    },
+    {
+      "i": 16,
+      "at": "2026-12-22T02:03:38.728Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        13.217,
+        15.901
+      ],
+      "to": [
+        13.217,
+        14.407
+      ],
+      "distBefore": 5.532,
+      "movedBy": 1.494
+    },
+    {
+      "i": 17,
+      "at": "2026-12-22T02:03:39.371Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        13.217,
+        14.407
+      ],
+      "to": [
+        12.117,
+        14.2
+      ],
+      "distBefore": 4.404,
+      "movedBy": 1.12
+    },
+    {
+      "i": 18,
+      "at": "2026-12-22T02:03:40.022Z",
+      "key": "W",
+      "ms": 430,
+      "from": [
+        12.117,
+        14.2
+      ],
+      "to": [
+        11.844,
+        12.969
+      ],
+      "distBefore": 3.51,
+      "movedBy": 1.26
+    },
+    {
+      "i": 19,
+      "at": "2026-12-22T02:03:40.693Z",
+      "key": "A",
+      "ms": 430,
+      "from": [
+        11.844,
+        12.969
+      ],
+      "to": [
+        10.351,
+        12.969
+      ],
+      "distBefore": 2.422,
+      "movedBy": 1.493
+    },
+    {
+      "i": 20,
+      "at": "2026-12-22T02:03:41.276Z",
+      "key": "W",
+      "ms": 362,
+      "from": [
+        10.351,
+        12.969
+      ],
+      "to": [
+        10.351,
+        12.329
+      ],
+      "distBefore": 1.608,
+      "movedBy": 0.64
+    },
+    {
+      "i": 21,
+      "at": "2026-12-22T02:03:41.711Z",
+      "key": "W",
+      "ms": 224,
+      "from": [
+        10.351,
+        12.329
+      ],
+      "to": [
+        10.351,
+        12.329
+      ],
+      "distBefore": 0.993,
+      "movedBy": 0
+    },
+    {
+      "i": 22,
+      "at": "2026-12-22T02:03:42.134Z",
+      "key": "W",
+      "ms": 224,
+      "from": [
+        10.351,
+        12.329
+      ],
+      "to": [
+        10.351,
+        12.329
+      ],
+      "distBefore": 0.993,
+      "movedBy": 0
+    },
+    {
+      "i": 23,
+      "at": "2026-12-22T02:03:43.074Z",
+      "key": "W",
+      "ms": 224,
+      "from": [
+        10.351,
+        12.329
+      ],
+      "to": [
+        11.258,
+        12.329
+      ],
+      "distBefore": 0.993,
+      "movedBy": 0.907
+    },
+    {
+      "i": 24,
+      "at": "2026-12-22T02:03:43.637Z",
+      "key": "A",
+      "ms": 352,
+      "from": [
+        11.258,
+        12.329
+      ],
+      "to": [
+        10.138,
+        12.329
+      ],
+      "distBefore": 1.564,
+      "movedBy": 1.12
+    }
+  ],
+  "states": [],
+  "snapshots": [],
+  "shots": [
+    {
+      "name": "r9-title",
+      "at": "2026-12-22T02:03:15.733Z",
+      "png": "r9-title.png",
+      "textZh": "0 〖 测 试 〗 阳 光 牧 场 准 备 就 绪"
+    },
+    {
+      "name": "r9-choice",
+      "at": "2026-12-22T02:03:20.006Z",
+      "png": "r9-choice.png",
+      "textZh": "SÜNMEADO\\IV RANCH— 〖 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具"
+    },
+    {
+      "name": "r9-hud-start",
+      "at": "2026-12-22T02:03:24.218Z",
+      "png": "r9-hud-start.png",
+      "textZh": "0 疒 伞 丶"
+    },
+    {
+      "name": "r9-no-dialog",
+      "at": "2026-12-22T02:03:55.796Z",
+      "png": "r9-no-dialog.png",
+      "textZh": "测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ Stamina FeedStOBagOt10 Water 0 2 上 bag ． & j 戗 WRSO ShlR ap 〕 Space F Enter 昼 旋 转 镜 头 0 苤 缩 放 （ 或 滚 轮 ） N Tab 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0 · · 地 以 肆 彐 4"
+    }
+  ],
+  "clicks": [
+    {
+      "at": "2026-12-22T02:03:17.186Z",
+      "x": 792,
+      "y": 602,
+      "label": "continue-title"
+    }
+  ],
+  "keyGroups": [
+    {
+      "at": "2026-12-22T02:03:20.898Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T02:03:25.971Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:03:26.510Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:03:27.056Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:03:27.636Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:03:28.168Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:28.881Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:29.555Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:30.211Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:30.864Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:31.522Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:32.181Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:32.837Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:33.503Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:34.195Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:34.838Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:35.476Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:36.137Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:36.773Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:37.420Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:38.063Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:38.731Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:39.372Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:40.026Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 430
+    },
+    {
+      "at": "2026-12-22T02:03:40.713Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 362
+    },
+    {
+      "at": "2026-12-22T02:03:41.279Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 224
+    },
+    {
+      "at": "2026-12-22T02:03:41.713Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 224
+    },
+    {
+      "at": "2026-12-22T02:03:42.137Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 260
+    },
+    {
+      "at": "2026-12-22T02:03:42.614Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 224
+    },
+    {
+      "at": "2026-12-22T02:03:43.076Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 352
+    },
+    {
+      "at": "2026-12-22T02:03:44.547Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T02:03:50.585Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    }
+  ],
+  "sessions": [],
+  "errors": [
+    "dialog not opened near Claire"
+  ],
+  "target": {
+    "url": "app://game/game.html?campaign=sunmeadow-ranch",
+    "title": "Sunmeadow Ranch",
+    "id": "17BA15B87C73B3B6F3C2A9528D5C1C7E"
+  },
+  "choiceReady": true,
+  "choiceBody": "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:11:49\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+  "choiceCandidates": "[{\"tag\":\"DIV\",\"cls\":\"lu-title__part lu-title__part--menu\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:11:49\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[0,0,1584,861]},{\"tag\":\"DIV\",\"cls\":\"g grp\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:11:49\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[232,170,1120,600]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__dest is-menu\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:11:49\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[662,508,260,160]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__dest-label\",\"t\":\"继续游戏\",\"rect\":[740,519,104,28]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__menu-item\",\"t\":\"新的旅程\",\"rect\":[682,574,220,44]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__menu-label\",\"t\":\"新的旅程\",\"rect\":[740,585,104,28]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"选择\",\"rect\":[752,623,28,20]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"开始\",\"rect\":[862,623,28,20]}]",
+  "worldReady": true,
+  "introDialogSeen": false,
+  "hudStart": {
+    "ready": true,
+    "x": 22.5,
+    "z": 27.525,
+    "flags": [
+      "intro"
+    ],
+    "day": 1,
+    "hour": 8,
+    "mode": "play",
+    "busy": false,
+    "region": "Sunmeadow Ranch"
+  },
+  "calib": [
+    {
+      "name": "W",
+      "dx": -9.876544027065393e-13,
+      "dz": -0.9593599999999824
+    },
+    {
+      "name": "S",
+      "dx": 2.1316282072803006e-14,
+      "dz": 0.9596799999999845
+    },
+    {
+      "name": "A",
+      "dx": -0.9599999999999795,
+      "dz": 0
+    },
+    {
+      "name": "D",
+      "dx": 0.9596799999999845,
+      "dz": 0
+    }
+  ],
+  "arrival": {
+    "pos": [
+      10.13808322100148,
+      12.32913010642046
+    ],
+    "dist": 0.9393347276551831,
+    "flags": [
+      "intro"
+    ],
+    "dialogDetected": false
+  },
+  "finishedAt": "2026-12-22T02:03:56.892Z",
+  "lastState": {
+    "ready": true,
+    "x": 10.13808322100148,
+    "z": 12.32913010642046,
+    "flags": [
+      "intro"
+    ],
+    "day": 1,
+    "hour": 8,
+    "mode": "play",
+    "busy": false,
+    "region": "Sunmeadow Ranch"
+  },
+  "lastDom": {
+    "luRoot": "lu-root lu-root--story",
+    "dlgClass": "lu-dialog lu-stage",
+    "text": "",
+    "textHtml": "<div class=\"lu-dialog__text\" aria-live=\"polite\"></div>",
+    "textRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "textOn": 0,
+    "textAll": 0,
+    "askText": "",
+    "askHtml": "<div class=\"lu-dialog__ask-text\" aria-live=\"polite\"></div>",
+    "askRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "askOn": 0,
+    "askAll": 0,
+    "speaker": "",
+    "speakerHtml": "<div class=\"lu-dialog__speaker\"></div>",
+    "speakerRect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "title": "",
+    "titleHtml": "<div class=\"lu-dialog__title\"></div>",
+    "nameClass": "g lu-dialog__name is-empty",
+    "nameHtml": "<div class=\"g lu-dialog__name is-empty\"><div class=\"lu-dialog__art\"></div><div class=\"lu-dialog__speaker\"></div><div class=\"lu-dialog__title\"></div></div>",
+    "choices": [],
+    "choicesClass": "g lu-dialog__choices",
+    "choicesRect": [
+      0,
+      153,
+      0,
+      0
+    ],
+    "overlay": [],
+    "body": "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nN\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 6/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Go inside the house and meet Claire.\n1\n2\n3\n4\n5",
+    "stats": {
+      "installed": true,
+      "enabled": true,
+      "enginePatchRequested": false,
+      "scriptVersion": "p0-3",
+      "hits": 28,
+      "sentenceHits": 0,
+      "subHits": 0,
+      "attrHits": 0,
+      "enNodes": 174,
+      "enHits": 23,
+      "uiHits": 11,
+      "looked": 2552,
+      "misses": 2439,
+      "nodes": 1027,
+      "enginePatched": false,
+      "windowBasePatched": false,
+      "bitmapPatched": false,
+      "messageWrapped": false,
+      "messageHits": 0,
+      "engineHits": 0,
+      "typewriterHits": 0,
+      "typewriterOverlay": false,
+      "cheatInstalled": false,
+      "cheatPanelOpened": false
+    }
+  }
+}

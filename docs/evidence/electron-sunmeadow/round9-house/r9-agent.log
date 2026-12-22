@@ -1,0 +1,99 @@
+2026-12-22T02:32:25.501Z target app://game/game.html?campaign=sunmeadow-ranch Sunmeadow Ranch
+2026-12-22T02:32:27.418Z connected
+2026-12-22T02:32:27.422Z title body: 【GT测试】阳光牧场 准备就绪 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】春春丸开发 · v0.38.2版 【GT测试】阳光牧场标题 【GT测试】感谢游玩 【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。 【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。 【GT测试】赞助开发者 【GT测试】继续游戏 www.patr
+2026-12-22T02:32:29.376Z SHOT r9-title ocr=0 〖 测 试 〗 阳 光 牧 场 准 备 就 绪
+2026-12-22T02:32:29.381Z continue buttons [{"t":"【GT测试】继续游戏","x":792,"y":602.25,"w":260.75,"h":52}]
+2026-12-22T02:32:29.557Z CLICK {"at":"2026-12-22T02:32:29.557Z","x":792,"y":602,"label":"continue-title"}
+2026-12-22T02:32:30.238Z choiceReady true body: 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 Sunmeadow Ranch · 0:21:04 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T02:32:33.071Z SHOT r9-choice ocr=SÜNMEADOW R•ANCH— 〖 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具
+2026-12-22T02:32:33.096Z choiceCandidates [{"tag":"DIV","cls":"lu-title__part lu-title__part--menu","t":"继续游戏\nSunmeadow Ranch · 0:21:04\n新的旅程\n选择\nSpace\n开始","rect":[0,0,1584,861]},{"tag":"DIV","cls":"g grp","t":"继续游戏\nSunmeadow Ranch · 0:21:04\n新的旅程\n选择\nSpace\n开始","rect":[232,170,1120,600]},{"tag":"DIV","cls":"g lu-title__dest is-menu","t":"继续游戏\nSunmeadow Ranch · 0:21:04\n新的旅程\n选择\nSpace\n开始","rect":[662,508,260,160]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__dest-label","t":"继续游戏","rect":[740,519,104,28]},{"tag":"DIV","cls":"g lu-title__menu-item","t":"新的旅程","rect":[682,574,220,44]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__menu-label","t":"新的旅程","rect":[740,585,104,28]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"选择","rect":[752,623,28,20]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"开始","rect":[862,623,28,20]}]
+2026-12-22T02:32:34.234Z wait world 0 stateReady=true bodyLen=262
+2026-12-22T02:32:34.842Z worldReady true introDialogSeen false elapsed 1.2s
+2026-12-22T02:32:34.845Z HUD state {"ready":true,"x":10.084,"z":12.329,"flags":["intro"],"day":1,"hour":8,"mode":"play","busy":false,"region":"Sunmeadow Ranch"}
+2026-12-22T02:32:37.137Z SHOT r9-hud-start ocr=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ Stamina FeedStOBagOt10 〖 测 试 〗 阳 光 牧 场 Water 0 2 上 bag ． & j 戗 旧 WRSO ShlR ap 〕 Space F Enter 昼 旋 转 镜 头 0 苤 缩 放 （ 或 滚 轮 ） N Tab 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0
+2026-12-22T02:32:38.381Z calib W dx=-0.000 dz=0.000 pos=10.08,12.33
+2026-12-22T02:32:38.931Z calib S dx=0.000 dz=0.852 pos=10.08,13.18
+2026-12-22T02:32:39.476Z calib A dx=-0.959 dz=0.000 pos=9.12,13.18
+2026-12-22T02:32:40.011Z calib D dx=1.013 dz=0.000 pos=10.14,13.18
+2026-12-22T02:32:40.012Z calibFinal W:0.00,-0.85(opposite-S) S:0.00,0.85 A:-0.96,0.00 D:1.01,0.00
+2026-12-22T02:32:41.938Z walk 3 W 430ms pos 10.14 12.30 dist 2.21 moved 0.00
+2026-12-22T02:32:42.576Z walk 4 W 430ms pos 10.14 12.30 dist 2.21 moved 0.00
+2026-12-22T02:32:42.577Z stuck; sidestep
+2026-12-22T02:32:44.342Z walk 6 W 430ms pos 11.04 12.30 dist 2.44 moved 0.00
+2026-12-22T02:32:44.987Z walk 7 W 430ms pos 11.04 12.30 dist 2.44 moved 0.00
+2026-12-22T02:32:44.988Z stuck; sidestep
+2026-12-22T02:32:46.736Z walk 9 W 430ms pos 11.95 12.30 dist 2.94 moved 0.00
+2026-12-22T02:32:47.367Z walk 10 W 430ms pos 11.95 12.30 dist 2.94 moved 0.00
+2026-12-22T02:32:47.368Z stuck; sidestep
+2026-12-22T02:32:49.123Z walk 12 A 430ms pos 11.31 12.30 dist 2.56 moved 1.33
+2026-12-22T02:32:49.768Z walk 13 W 430ms pos 11.31 12.30 dist 2.56 moved 0.00
+2026-12-22T02:32:50.428Z walk 14 W 430ms pos 11.31 12.30 dist 2.56 moved 0.00
+2026-12-22T02:32:50.429Z stuck; sidestep
+2026-12-22T02:32:51.563Z walk 15 W 430ms pos 12.22 12.30 dist 3.12 moved 0.91
+2026-12-22T02:32:52.854Z walk 17 W 430ms pos 10.78 12.30 dist 2.33 moved 0.00
+2026-12-22T02:32:53.483Z walk 18 W 430ms pos 10.78 12.30 dist 2.33 moved 0.00
+2026-12-22T02:32:53.484Z stuck; sidestep
+2026-12-22T02:32:55.238Z walk 20 W 430ms pos 11.58 12.30 dist 2.71 moved 0.00
+2026-12-22T02:32:55.873Z walk 21 W 430ms pos 11.58 12.30 dist 2.71 moved 0.00
+2026-12-22T02:32:55.874Z stuck; sidestep
+2026-12-22T02:32:58.289Z walk 24 W 430ms pos 11.10 12.30 dist 2.46 moved 0.00
+2026-12-22T02:32:58.932Z walk 25 W 430ms pos 11.10 12.30 dist 2.46 moved 0.00
+2026-12-22T02:32:58.933Z stuck; sidestep
+2026-12-22T02:33:00.698Z walk 27 W 430ms pos 11.90 12.30 dist 2.91 moved 0.00
+2026-12-22T02:33:01.338Z walk 28 W 430ms pos 11.90 12.30 dist 2.91 moved 0.00
+2026-12-22T02:33:01.339Z stuck; sidestep
+2026-12-22T02:33:03.090Z walk 30 A 430ms pos 11.31 12.30 dist 2.56 moved 1.39
+2026-12-22T02:33:03.734Z walk 31 W 430ms pos 11.31 12.30 dist 2.56 moved 0.00
+2026-12-22T02:33:04.389Z walk 32 W 430ms pos 11.31 12.30 dist 2.56 moved 0.00
+2026-12-22T02:33:04.390Z stuck; sidestep
+2026-12-22T02:33:05.487Z walk 33 W 430ms pos 12.11 12.30 dist 3.05 moved 0.80
+2026-12-22T02:33:06.779Z walk 35 W 430ms pos 10.73 12.30 dist 2.32 moved 0.00
+2026-12-22T02:33:07.426Z walk 36 W 430ms pos 10.73 12.30 dist 2.32 moved 0.00
+2026-12-22T02:33:07.427Z stuck; sidestep
+2026-12-22T02:33:09.182Z walk 38 W 430ms pos 11.53 12.30 dist 2.68 moved 0.00
+2026-12-22T02:33:09.833Z walk 39 W 430ms pos 11.53 12.30 dist 2.68 moved 0.00
+2026-12-22T02:33:09.833Z stuck; sidestep
+2026-12-22T02:33:12.223Z walk 42 W 430ms pos 10.99 12.30 dist 2.42 moved 0.00
+2026-12-22T02:33:12.867Z walk 43 W 430ms pos 10.99 12.30 dist 2.42 moved 0.00
+2026-12-22T02:33:12.868Z stuck; sidestep
+2026-12-22T02:33:14.613Z walk 45 W 430ms pos 11.85 12.30 dist 2.87 moved 0.00
+2026-12-22T02:33:15.257Z walk 46 W 430ms pos 11.85 12.30 dist 2.87 moved 0.00
+2026-12-22T02:33:15.258Z stuck; sidestep
+2026-12-22T02:33:17.001Z walk 48 A 430ms pos 11.26 12.30 dist 2.54 moved 1.39
+2026-12-22T02:33:17.645Z walk 49 W 430ms pos 11.26 12.30 dist 2.54 moved 0.00
+2026-12-22T02:33:18.288Z walk 50 W 430ms pos 11.26 12.30 dist 2.54 moved 0.00
+2026-12-22T02:33:18.289Z stuck; sidestep
+2026-12-22T02:33:19.393Z walk 51 W 430ms pos 12.01 12.30 dist 2.98 moved 0.75
+2026-12-22T02:33:20.670Z walk 53 W 430ms pos 10.57 12.30 dist 2.27 moved 0.00
+2026-12-22T02:33:21.299Z walk 54 W 430ms pos 10.57 12.30 dist 2.27 moved 0.00
+2026-12-22T02:33:21.300Z stuck; sidestep
+2026-12-22T02:33:23.054Z walk 56 W 430ms pos 11.47 12.30 dist 2.65 moved 0.00
+2026-12-22T02:33:23.692Z walk 57 W 430ms pos 11.47 12.30 dist 2.65 moved 0.00
+2026-12-22T02:33:23.694Z stuck; sidestep
+2026-12-22T02:33:26.136Z walk 60 W 430ms pos 11.10 12.30 dist 2.46 moved 0.00
+2026-12-22T02:33:26.766Z walk 61 W 430ms pos 11.10 12.30 dist 2.46 moved 0.00
+2026-12-22T02:33:26.767Z stuck; sidestep
+2026-12-22T02:33:28.528Z walk 63 W 430ms pos 11.90 12.30 dist 2.91 moved 0.00
+2026-12-22T02:33:29.157Z walk 64 W 430ms pos 11.90 12.30 dist 2.91 moved 0.00
+2026-12-22T02:33:29.158Z stuck; sidestep
+2026-12-22T02:33:30.913Z walk 66 A 430ms pos 11.31 12.30 dist 2.56 moved 1.39
+2026-12-22T02:33:31.559Z walk 67 W 430ms pos 11.31 12.30 dist 2.56 moved 0.00
+2026-12-22T02:33:32.219Z walk 68 W 430ms pos 11.31 12.30 dist 2.56 moved 0.00
+2026-12-22T02:33:32.220Z stuck; sidestep
+2026-12-22T02:33:33.329Z walk 69 W 430ms pos 12.17 12.30 dist 3.09 moved 0.85
+2026-12-22T02:33:34.604Z walk 71 W 430ms pos 10.78 12.30 dist 2.34 moved 0.00
+2026-12-22T02:33:35.252Z walk 72 W 430ms pos 10.78 12.30 dist 2.34 moved 0.00
+2026-12-22T02:33:35.253Z stuck; sidestep
+2026-12-22T02:33:37.006Z walk 74 W 430ms pos 11.58 12.30 dist 2.71 moved 0.00
+2026-12-22T02:33:37.637Z walk 75 W 430ms pos 11.58 12.30 dist 2.71 moved 0.00
+2026-12-22T02:33:37.638Z stuck; sidestep
+2026-12-22T02:33:40.055Z walk 78 W 430ms pos 10.94 12.30 dist 2.39 moved 0.00
+2026-12-22T02:33:40.701Z walk 79 W 430ms pos 10.94 12.30 dist 2.39 moved 0.00
+2026-12-22T02:33:40.701Z stuck; sidestep
+2026-12-22T02:33:41.796Z arrival {"pos":[11.794079999999942,12.301319999999992],"dist":2.8398121044885625,"flags":["intro"],"dialogDetected":false}
+2026-12-22T02:33:43.015Z farm door target after face W: null
+2026-12-22T02:34:00.738Z SHOT r9-after-enter ocr=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ St 引 《 旧 FeedStOBagOt10 《 t 2 上 bag ． & j i ． e C1äre. WRSO ShlR ap 〕 Space F Enter 旋 转 镜 头 苤 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0 《 0 思 《 0 0
+2026-12-22T02:34:05.904Z inside state {"p":[11.794079999999942,12.301319999999992],"npcs":[],"region":"Sunmeadow Ranch","wife":null}
+2026-12-22T02:34:05.905Z NO DIALOG (farm door/inside Claire)
+2026-12-22T02:34:08.330Z SHOT r9-no-dialog ocr=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ St 引 《 旧 FeedStOBagOt10 《 t / ] 2 上 bag ． & j i ． e C1äre. WRSO ShlR ap 〕 Space F Enter 旋 转 镜 头 苤 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0
+2026-12-22T02:34:08.342Z done flags ["intro"] errors 1

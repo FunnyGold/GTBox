@@ -1,0 +1,23 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 测 试 〗 阳 光 牧 场 〔 釘 灧 试 〕 你 的 农 场 @ St 引 》 旧 FeedStOBagOt10 Water 0 2 上 bag ． & j 戗 WRSO ShlR ap 〕 Space F Enter 旋 转 镜 头 缩 放 （ 或 滚 轮 ） N Tab 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明 0 8 ： 0 0
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	124	58	180	25	测 试 〗 阳 光 牧 场
+BOX	83	88	118	13	〔 釘 灧 试 〕 你 的 农 场
+BOX	42	137	138	16	@ St 引 》 旧
+BOX	40	157	112	12	FeedStOBagOt10
+BOX	40	177	149	12	Water 0 2 上 bag ． & j 戗
+BOX	78	444	40	10	WRSO
+BOX	48	470	70	12	ShlR ap 〕
+BOX	78	496	40	12	Space
+BOX	58	522	60	10	F Enter
+BOX	136	548	56	13	旋 转 镜 头
+BOX	136	574	89	14	缩 放 （ 或 滚 轮 ）
+BOX	72	600	46	10	N Tab
+BOX	138	626	26	13	日 志
+BOX	136	678	70	14	存 档 / 读 档
+BOX	138	704	26	13	日 历
+BOX	136	730	56	14	狩 猎 图 鉴
+BOX	106	754	86	18	0 拍 照 模 式
+BOX	136	782	28	14	音 乐
+BOX	73	844	82	13	隐 藏 操 作 说 明
+BOX	1479	58	56	15	0 8 ： 0 0

@@ -1,0 +1,13 @@
+ENGINE=zh-Hans-CN
+TEXT=vl ℃ ] 1 Scasons LOSS S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e Language: English Start Continue CaIIery Config Credits Quit Copyright 0 202 差 2025 NTRMAN
+BOX	20	22	35	10	vl ℃ ] 1
+BOX	165	140	460	60	Scasons LOSS
+BOX	341	210	281	12	S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e
+BOX	173	259	133	17	Language: English
+BOX	176	359	38	15	Start
+BOX	176	398	77	15	Continue
+BOX	175	436	62	23	CaIIery
+BOX	175	476	56	22	Config
+BOX	175	515	59	17	Credits
+BOX	175	556	39	20	Quit
+BOX	524	673	214	16	Copyright 0 202 差 2025 NTRMAN

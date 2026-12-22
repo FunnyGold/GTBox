@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=0 疒 伞 丶
+BOX	825	505	104	22	0 疒 伞 丶

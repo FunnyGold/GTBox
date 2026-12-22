@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sunmeadow Ranch 0 正 在 建 造 村 庄
+BOX	19	9	10	12	0
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	791	399	18	18	0
+BOX	758	505	84	13	正 在 建 造 村 庄

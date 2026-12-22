@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=6 卪 0 0 e ．
+BOX	15	299	223	24	6 卪 0 0 e ．

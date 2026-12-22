@@ -8,7 +8,7 @@
 - `verify_bucket.py`：只读校验样本哈希/PE头/入口原始字节；**M9四桶**：`godot_4_6_0_x64`（4入口）、`godot_4_7_2_mobhent_x64`（1入口）、`godot_4_4_1_goingflat_x64`（Label1+RichText3入口）、`godot_4_7_0_justan_x64`（JustanNPC_0.2.exe，Label `0x188d1c0` 搬14B），fail-closed；不运行目标。
 - `sample_window.py`：M3 前台连续截帧取证（隔离实验窗口）；配合本地离线 OCR 做回填前后画面比对。
 - `examples/`：映射文件示例 `m4-460-auto-zh.map`、`m4-472-clock-zh.map`、`m5-441-onboard-zh.map`、`m9-justan-menu-zh.map`（UTF-8 `原文=>译文`；`--map-file`运行中改文件会热重载）。
-- `evidence/`：原始证据副本：M2/M3/M4/M5/M6/M7/M8目录；**M9 `m9/`**：JustanNPC静态Label/RichText绑定笔记、suspended模式失败报告、raw early与最终controller真实捕获、基线/中文回填PrintWindow截图+OCR、10项单测、pone旧桶回归。
+- `evidence/`：原始证据副本：M2/M3/M4/M5/M6/M7/M8/M9目录；**M10 `m10/`**：真实GTBox项目统计/生成的observed-ranked与first8 map、Mobhent真实controller基线/映射/默认first8回执与捕获、PrintWindow截图+RapidOCR、14项自检输出（完整项目JSON仅在外部只读、未复制入仓库）。
 
 复现（需要已编译 `experimental/godot_bridge/out`；样本副本路径按实际替换）：
 

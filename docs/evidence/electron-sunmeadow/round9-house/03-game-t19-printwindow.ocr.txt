@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch SUNMEADO\IVO Sunmeadow Ranch • (GTZNI • patreon.com/c/ChunchunmaruDev RANCH
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	621	78	SUNMEADO\IVO
+BOX	714	591	128	10	Sunmeadow Ranch •
+BOX	589	850	367	14	(GTZNI • patreon.com/c/ChunchunmaruDev
+BOX	962	303	318	66	RANCH

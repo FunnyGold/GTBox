@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Adelaide 1 n n vl 刀 已 酐 丿 ： 父 二 E10 日 E ：
+BOX	10	5	141	16	0 Adelaide 1 n n vl 刀
+BOX	1010	8	127	11	已 酐 丿 ： 父 二 E10 日 E ：

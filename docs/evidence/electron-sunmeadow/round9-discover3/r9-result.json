@@ -1,0 +1,276 @@
+{
+  "tag": "round9-discover3",
+  "startedAt": "2026-12-22T02:12:37.328Z",
+  "tx": 10,
+  "tz": 12.35,
+  "logs": [],
+  "steps": [
+    {
+      "i": 1,
+      "at": "2026-12-22T02:12:53.144Z",
+      "key": "W",
+      "ms": 214,
+      "from": [
+        10.137,
+        13.394
+      ],
+      "to": [
+        10.137,
+        13.073
+      ],
+      "distBefore": 1.053,
+      "movedBy": 0.321
+    }
+  ],
+  "states": [],
+  "snapshots": [],
+  "shots": [
+    {
+      "name": "r9-title",
+      "at": "2026-12-22T02:12:38.950Z",
+      "png": "r9-title.png",
+      "textZh": "0 〖 测 试 〗 阳 光 牧 场 准 备 就 绪"
+    },
+    {
+      "name": "r9-choice",
+      "at": "2026-12-22T02:12:43.226Z",
+      "png": "r9-choice.png",
+      "textZh": "SUNMEADOW RANCH 〖 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具"
+    },
+    {
+      "name": "r9-hud-start",
+      "at": "2026-12-22T02:12:48.237Z",
+      "png": "r9-hud-start.png",
+      "textZh": "测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ Stamina FeedStOBagOt10 Water 0 2 上 bag ． & j 戗 旧 WRSO ShlR ap 〕 Space F Enter N Tab 0 0 8 ： 0 0 T 测 试 〗 阳 光 牧 场 T 测 试 ] 你 的 农 场 ． ． ． 《 00 丨 智 昼 旋 转 镜 头 0 苤 缩 放 （ 或 滚 轮 ） 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明"
+    },
+    {
+      "name": "r9-no-dialog",
+      "at": "2026-12-22T02:13:08.039Z",
+      "png": "r9-no-dialog.png",
+      "textZh": ""
+    }
+  ],
+  "clicks": [
+    {
+      "at": "2026-12-22T02:12:40.091Z",
+      "x": 792,
+      "y": 602,
+      "label": "continue-title"
+    }
+  ],
+  "keyGroups": [
+    {
+      "at": "2026-12-22T02:12:44.355Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T02:12:50.451Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:12:51.045Z",
+      "kind": "hold",
+      "code": "KeyS",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:12:51.618Z",
+      "kind": "hold",
+      "code": "KeyA",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:12:52.152Z",
+      "kind": "hold",
+      "code": "KeyD",
+      "ms": 300
+    },
+    {
+      "at": "2026-12-22T02:12:52.700Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 214
+    },
+    {
+      "at": "2026-12-22T02:12:54.063Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T02:12:54.728Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T02:12:55.317Z",
+      "kind": "hold",
+      "code": "KeyW",
+      "ms": 220
+    },
+    {
+      "at": "2026-12-22T02:12:55.917Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    },
+    {
+      "at": "2026-12-22T02:13:02.307Z",
+      "kind": "tap",
+      "code": "Space",
+      "ms": 85
+    }
+  ],
+  "sessions": [],
+  "errors": [
+    "dialog not opened near Claire"
+  ],
+  "target": {
+    "url": "app://game/game.html?campaign=sunmeadow-ranch",
+    "title": "Sunmeadow Ranch",
+    "id": "581DAEE7533BD66DBBC6BDC433E775F7"
+  },
+  "choiceReady": true,
+  "choiceBody": "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\nSunmeadow Ranch · 0:15:58\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+  "choiceCandidates": "[{\"tag\":\"DIV\",\"cls\":\"lu-title__part lu-title__part--menu\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:15:58\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[0,0,1584,861]},{\"tag\":\"DIV\",\"cls\":\"g grp\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:15:58\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[232,170,1120,600]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__dest is-menu\",\"t\":\"继续游戏\\nSunmeadow Ranch · 0:15:58\\n新的旅程\\n选择\\nSpace\\n开始\",\"rect\":[662,508,260,160]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__dest-label\",\"t\":\"继续游戏\",\"rect\":[740,519,104,28]},{\"tag\":\"DIV\",\"cls\":\"g lu-title__menu-item\",\"t\":\"新的旅程\",\"rect\":[682,574,220,44]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-soft cjk lu-title__menu-label\",\"t\":\"新的旅程\",\"rect\":[740,585,104,28]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"选择\",\"rect\":[752,623,28,20]},{\"tag\":\"DIV\",\"cls\":\"g tx fx-aa cjk\",\"t\":\"开始\",\"rect\":[862,623,28,20]}]",
+  "worldReady": true,
+  "introDialogSeen": false,
+  "hudStart": {
+    "ready": true,
+    "x": 10.138,
+    "z": 12.329,
+    "flags": [
+      "intro"
+    ],
+    "day": 1,
+    "hour": 8,
+    "mode": "play",
+    "busy": false,
+    "region": "Sunmeadow Ranch"
+  },
+  "calib": [
+    {
+      "name": "W",
+      "dx": 0,
+      "dz": -1.0649599999999975
+    },
+    {
+      "name": "S",
+      "dx": 0,
+      "dz": 1.0649599999999975
+    },
+    {
+      "name": "A",
+      "dx": -0.9596799999999952,
+      "dz": 0
+    },
+    {
+      "name": "D",
+      "dx": 0.958400000000001,
+      "dz": 0
+    }
+  ],
+  "arrival": {
+    "pos": [
+      10.136719999999954,
+      13.073319999999995
+    ],
+    "dist": 0.7361278291166429,
+    "flags": [
+      "intro"
+    ],
+    "dialogDetected": false
+  },
+  "targetAfterOrient": "{\"kind\":\"\",\"npc\":null,\"it\":null}",
+  "finishedAt": "2026-12-22T02:13:09.395Z",
+  "lastState": {
+    "ready": true,
+    "x": 10.136719999999954,
+    "z": 12.353959999999997,
+    "flags": [
+      "intro"
+    ],
+    "day": 1,
+    "hour": 8,
+    "mode": "play",
+    "busy": false,
+    "region": "Sunmeadow Ranch"
+  },
+  "lastDom": {
+    "luRoot": "lu-root lu-root--story",
+    "dlgClass": "lu-dialog lu-stage",
+    "text": "",
+    "textHtml": "<div class=\"lu-dialog__text\" aria-live=\"polite\"></div>",
+    "textRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "textOn": 0,
+    "textAll": 0,
+    "askText": "",
+    "askHtml": "<div class=\"lu-dialog__ask-text\" aria-live=\"polite\"></div>",
+    "askRect": [
+      0,
+      149,
+      0,
+      0
+    ],
+    "askOn": 0,
+    "askAll": 0,
+    "speaker": "",
+    "speakerHtml": "<div class=\"lu-dialog__speaker\"></div>",
+    "speakerRect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "title": "",
+    "titleHtml": "<div class=\"lu-dialog__title\"></div>",
+    "nameClass": "g lu-dialog__name is-empty",
+    "nameHtml": "<div class=\"g lu-dialog__name is-empty\"><div class=\"lu-dialog__art\"></div><div class=\"lu-dialog__speaker\"></div><div class=\"lu-dialog__title\"></div></div>",
+    "choices": [],
+    "choicesClass": "g lu-dialog__choices",
+    "choicesRect": [
+      0,
+      153,
+      0,
+      0
+    ],
+    "overlay": [],
+    "body": "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\n操作\nWASD\n移动\nShift (tap)\n奔跑\nSpace\n交谈／查看\nF\nEnter\n选择回答\nQ\nE\n旋转镜头\nZ\nX\n缩放（或滚轮）\nN\nTab\n世界地图\nB\n日志\nI\n背包\nO\n存档 / 读档\nC\n日历\nK\n狩猎图鉴\nP\n拍照模式\nM\n音乐\n调试面板\nH\n隐藏操作说明\nN\nMon · Spring 1\nSunny\n100 G\nStamina\n100%\nFeed 6/0 Bag 0/10\nWater 0/12 I: bag · B: journal\n▶ Go inside the house and meet Claire.\n1\n2\n3\n4\n5",
+    "stats": {
+      "installed": true,
+      "enabled": true,
+      "enginePatchRequested": false,
+      "scriptVersion": "p0-3",
+      "hits": 28,
+      "sentenceHits": 0,
+      "subHits": 0,
+      "attrHits": 0,
+      "enNodes": 169,
+      "enHits": 24,
+      "uiHits": 11,
+      "looked": 2542,
+      "misses": 2429,
+      "nodes": 1021,
+      "enginePatched": false,
+      "windowBasePatched": false,
+      "bitmapPatched": false,
+      "messageWrapped": false,
+      "messageHits": 0,
+      "engineHits": 0,
+      "typewriterHits": 0,
+      "typewriterOverlay": false,
+      "cheatInstalled": false,
+      "cheatPanelOpened": false
+    }
+  }
+}

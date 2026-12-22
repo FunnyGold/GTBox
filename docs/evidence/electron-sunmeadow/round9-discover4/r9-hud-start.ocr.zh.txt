@@ -1,0 +1,23 @@
+ENGINE=zh-Hans-CN
+TEXT=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ Stamina 〖 测 试 〗 阳 光 牧 场 FeedStOBagOt10 Water 0 2 上 bag ． & j 戗 WRSO ShlR ap 〕 Space F Enter 昼 旋 转 镜 头 0 苤 缩 放 （ 或 滚 轮 ） N Tab 0 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明
+BOX	116	27	180	25	测 试 〗 阳 光 牧 场
+BOX	75	57	118	13	〔 釘 试 〕 你 的 农 场
+BOX	34	106	138	16	@ Stamina
+BOX	631	125	310	35	〖 测 试 〗 阳 光 牧 场
+BOX	32	126	112	12	FeedStOBagOt10
+BOX	32	146	149	12	Water 0 2 上 bag ． & j 戗
+BOX	70	413	40	10	WRSO
+BOX	40	439	70	12	ShlR ap 〕
+BOX	70	465	40	12	Space
+BOX	50	491	60	10	F Enter
+BOX	98	515	86	18	昼 旋 转 镜 头
+BOX	72	541	145	18	0 苤 缩 放 （ 或 滚 轮 ）
+BOX	64	569	46	10	N Tab
+BOX	98	593	18	16	0
+BOX	130	595	26	13	日 志
+BOX	128	647	70	14	存 档 / 读 档
+BOX	130	673	26	13	日 历
+BOX	128	699	56	14	狩 猎 图 鉴
+BOX	98	723	86	18	0 拍 照 模 式
+BOX	128	751	28	14	音 乐
+BOX	65	813	82	13	隐 藏 操 作 说 明

@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=0 樱 子 慑 夺 走 的 故 爭 子 寝 取 扎 謹 Ver2.O
+BOX	10	5	254	16	0 樱 子 慑 夺 走 的 故 爭 子 寝 取 扎 謹 Ver2.O

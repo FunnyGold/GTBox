@@ -2,28 +2,24 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **56** / 部分 **8** / 未测 **16**（合计 80）。
+- 统计：已测 **60** / 部分 **8** / 未测 **12**（合计 80）。
 
-## 未测（16）
+## 未测（12）
 
 | # | 引擎 | 标题 | 说明 |
 |---|---|---|---|
 | 2 | mv | [RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3 | MV 亨特里亚编年史3 v20 part1（0.955GB；仅目录盘点，未见运行证据） |
-| 3 | mz | [RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0 | MZ 樱子被夺走的故事 Ver2.0（1.618GB；game-compat-triage 明列未测） |
 | 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除 |
-| 12 | unity | Adelaide_Inn_v1.0 | Unity Adelaide_Inn_v1.0（带 ReiPatcher/AutoTranslator 目录；未见运行证据） |
 | 14 | unity | Arrival of the Goddess v1.05 | Unity Arrival of the Goddess v1.05（3.281GB；未见运行证据） |
 | 16 | unity | CampWithMomExtend | Unity Mono CampWithMomExtend（0.578GB；未见运行证据） |
 | 17 | unity | Chona | Unity Mono Chona（0.810GB；未见运行证据） |
 | 18 | unity | ChristaAndTonyo | Unity Mono ChristaAndTonyo（0.342GB；未见运行证据） |
 | 19 | godot | Corrupting_your_Guild_Demo_0.3 | Godot Corrupting_your_Guild_Demo_0.3 14.435GB：>5GB 本轮排除，未见运行证据 |
 | 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（0.359GB；未见运行证据） |
-| 33 | unity | Seasons of Loss | Unity Mono Seasons of Loss（2.872GB；未见运行证据） |
 | 34 | unity | Seed My Wife | Unity Mono Seed My Wife（0.505GB；未见运行证据） |
 | 39 | unity | The_Queen_v1.1 | Unity Mono The_Queen_v1.1（0.403GB；未见运行证据） |
 | 40 | unity | The_Rural_Homecoming_v1.0 | Unity Mono The_Rural_Homecoming_v1.0（0.418GB；未见运行证据） |
 | 43 | mv | 無知っ娘マオと堕落の街 | MV 無知っ娘マオと堕落の街（1.494GB；game-compat-triage 明列未测） |
-| 73 | mv | My_Girlfriend_Advanced_to_the_Dancer_Class_and_She_Buffs_Everybody | MV My_Girlfriend_Advanced...（Sana v1.2，0.504GB；证据仅 library-paths 扫描，未见运行证据） |
 
 ## 部分（8）
 
@@ -38,17 +34,19 @@
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（56）
+## 已测（60）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
 | 1 | kirikiri | [Gal.官中] 对魔忍风雪-対魔忍ユキカゼ | Kirikiri 对魔忍风雪：game-compat-triage + kiri-aspect-fix（裸启/嵌入/比例修复/关闭） |
+| 3 | mz | [RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0 | MZ 樱子被夺走的故事 桜子寝取られ譚 Ver2.0：round9 H1.87.31无并发内置宿主轮r3 t8~32干净通过（foreign0/own H；子窗1264×822，luma108.12/108.19/108.30/108.16，colors1882/1922/1933/1928，OCR仅标题“樱子被夺走的故事…Ver2.0”，按钮文本OCR未识别；左右各94列暗带/内容约1076×822=1.309与原生813×621同比例，黑边非拉伸）；关闭370/372/372ms回原/ownPid/残留0；裸启未跑、未点菜单/翻译未验 |
 | 4 | mz | [RPG.AI汉化] 不洁圣女 アンホーリーメイデン - Unholy maiden v1.08 | MZ 不洁圣女 Unholy maiden v1.08：round8 H1.87.30无并发内置WebView2宿主到主菜单（t8~28，OCR New game/Continue/Load/Options），关闭490ms回原/ownPid/残留0；round8b像素行列分析确认容器1264×822仅为上下黑边(顶56+底55行纯黑)，实际画布1264×711=1.7778与原生1280×720一致，**P1撤回**；裸启未跑/未点New game/翻译未验 |
 | 5 | mv | [RPG.官中] 全員寝取2-NTRエージェント Ver26.08.21 | MV 全員寝取2-NTRエージェント：H1.87.30确认P0（内置WebView2宿主近黑luma1.07/20色，OCR Error Uncaught TypeError reading gameTitle；裸启NW.js正常主菜单）；**H1.87.31+81ec004最终版复核通过**——内置宿主t8~t40五帧稳定中文主菜单OCR 开始游戏/继续游戏/设置（子窗luma59.71~59.96/1097~1108色，无gameTitle/Hakabox错误、foreign0/own fg），关闭339ms回原/ownPid/残留0；裸启正常，未点菜单/翻译未验 |
 | 8 | kirikiri | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | Kirikiri 被侵犯的勇者IV：game-compat-triage（裸启/旧版 P0）+ launcher-embed-fix |
 | 9 | mv | A Nursery Tale Story | MV A Nursery Tale Story：game-compat-triage（裸启/H 内置宿主/关闭） |
 | 10 | unity | A Small Village_v0.7 | Unity A Small Village：other-engines-compat / unity-compat（真实注入与提取） |
 | 11 | unity | Above The Immortality Realm | Unity IL2CPP Above The Immortality Realm：本轮 library5 裸启+H 注入通过（仅到标题页） |
+| 12 | unity | Adelaide_Inn_v1.0 | Unity Mono+Naninovel Adelaide_Inn_v1.0（顶层无AutoTranslator/ReiPatcher）：round9 H1.87.31无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t8白亮启动luma245.68/33色→t16/24稳定菜单luma80.62/77.59、colors501/498，OCR THE INN/English/NEW GAME/CONTINUE/CG GALLERY/SETTINGS/CREDITS/EXIT/Copyright@2019 NTRMAN；foreign0/own fg、游戏Responding=True CPU1.41→6.16s；关闭1538ms回原/ownPid/残留0）；仅到菜单，未点/翻译未验 |
 | 13 | unity | Adelaide_Remake_v1.01 | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Adelaide_Remake_v1.01：round8b r3无并发干净轮通过——嵌入UnityWndClass 1264×711，t8~16过渡→t24~40稳定菜单luma115.8~116.7/1568~1571色，OCR v1.01（中文）/开始/回忆/赞助/仅限成人/Copyright@2021 NTRMAN；foreign0/own fg、Responding=True CPU0.67→5.97s、关闭980ms回原/ownPid/残留0；round8 r1/r2污染作废；菜单中文归因预装补丁或内置未验，未点菜单/翻译未验 |
 | 15 | twine | Ashfall RPG v0.6.4 | Twine Ashfall：game-compat-triage（WebFile 宿主/OCR/关闭通过） |
 | 20 | unity | GALs_Naughty_Room_v1.1.0 | Unity IL2CPP GALs_Naughty_Room：new-games-unity-rpg + new-unity-xunity（嵌入/标题语言页/关闭） |
@@ -59,6 +57,7 @@
 | 27 | godot | ponedec-pinkie | Godot ponedec-pinkie：godot-real-compat / godot-safe-copy-visual / native桥回归 |
 | 28 | unity | Portals Of Phereon | Unity Mono+BepInEx Portals Of Phereon：round6 H1.87.28 无并发长采样t10~110 pass（中文免责声明OCR/455色，关闭1473ms回主窗、残留0；H1.87.27近黑未复现）；禁Doorstop副本clean r2亦pass |
 | 32 | vxace | sayoko | VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过） |
+| 33 | unity | Seasons of Loss | Unity Mono Seasons of Loss v1.03：round9 H1.87.31无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t10/20/30加载暗屏luma0.25/12色、OCR仅Loading，t45/60到英文主菜单luma25.74/25.75、colors446/428，OCR Language English/Start/Continue/Gallery/Config/Credits/Quit/©2022-2025 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.95→5.91s WS118.6→323.4MB；关闭866ms回原/ownPid/残留0）；慢加载约30-45s确认到菜单，仅到菜单/未点/翻译未验 |
 | 35 | renpy | seeds-of-chaos-0.4.16-pc | RenPy seeds-of-chaos：game-compat-triage（裸启/嵌入/关闭通过；正文未验） |
 | 36 | electron | Sunmeadow Ranch-win32-x64 | Electron Sunmeadow Ranch：electron-sunmeadow*（真机启动/翻译注入/DOM/关闭） |
 | 37 | unity | Tenants_of_the_Dead_v1.08 | Unity Mono Tenants_of_the_Dead_v1.08：round8b H1.87.30无并发长采样t12~145：t12仍近黑(luma0.26/10色)→t25已菜单(luma38.54/422色)→t40~145稳定~38.1~38.8/427~437色，OCR Language/NTR TENANTS OF THE DEAD/Start/Extras/Config/Credits；foreign0/own fg、Responding=True、关闭927ms回原/ownPid/残留0；裸启同参数t6~12暗→t18~54同菜单(~38.8~39.2/394~407色)。→慢加载非黑屏，P0候选撤回/通过（仅到主菜单） |
@@ -91,6 +90,7 @@
 | 70 | mz | [RPG] The_MilkmaidV0.9.1.6 | MZ The Milkmaid：new-games-unity-rpg（既有真机覆盖） |
 | 71 | mz | [RPG] This goddess corrupted our horny world 0.3 | MZ This goddess corrupted...：new-games-unity-rpg（既有真机覆盖） |
 | 72 | mz | [VN] The Garden of Glass v1.02 | MZ The Garden of Glass：new-games-unity-rpg（既有真机覆盖；4.964GB 本次未重测） |
+| 73 | mv | My_Girlfriend_Advanced_to_the_Dancer_Class_and_She_Buffs_Everybody | MV Sana v1.2 / My Girlfriend Advanced to the Dancer Class（0.504GB）：round9 H1.87.31无并发内置宿主轮r3干净通过（t8/16/24子窗1264×822，实际画布816×624居中上下黑99行/左右黑224列与原生816×624同比例；luma67.34/67.21/67.44，colors626/621/627，OCR Sana v1.2… / New Game / Continue / Options；foreign0/own H、H Responding=True CPU6.88s；关闭345/346/346ms回原/ownPid/残留0）；r1/r2部分污染作废；仅到菜单/未点/翻译未验 |
 | 74 | mz | NTR_fates_Anamnesis_v0.5.5_v3 | MZ NTR_fates_Anamnesis：new-games-unity-rpg（既有真机覆盖） |
 | 75 | godot | Byte - Desktop Pet | Godot 4.7.1 Mono Byte - Desktop Pet：godot-run-copy-sidecar + new-games-godot（Mono 旁置修复/真机） |
 | 76 | godot | Mobhent-0.2.4-pc | Godot 4.7.2 Mobhent：godot-native-bridge-m4 + new-games-godot（真机/原生回填） |

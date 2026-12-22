@@ -1,0 +1,15 @@
+ENGINE=zh-Hans-CN
+TEXT=Seasons Of Loss vl ℃ ] 1 Scasons LOSS S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e Language: English Start Continue CaIIery Config Credits Quit Copyright 0 202 差 2025 NTRMAN 已 酐 丿 ： 父 二 0 1 SE 〕
+BOX	34	8	107	9	Seasons Of Loss
+BOX	28	107	35	10	vl ℃ ] 1
+BOX	173	225	460	60	Scasons LOSS
+BOX	349	295	281	12	S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e
+BOX	181	344	133	17	Language: English
+BOX	184	444	39	15	Start
+BOX	184	483	77	15	Continue
+BOX	183	521	61	23	CaIIery
+BOX	183	561	56	22	Config
+BOX	183	600	59	17	Credits
+BOX	183	641	39	20	Quit
+BOX	532	758	214	16	Copyright 0 202 差 2025 NTRMAN
+BOX	1004	8	133	11	已 酐 丿 ： 父 二 0 1 SE 〕

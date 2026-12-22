@@ -1,0 +1,9 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 。 SUNMEADOIIV* 、 RANCH 测 试 ] 回 到 农 疡 ， 回 到 的 身 边 产 矿 矿 0 继 续 游 戏 SunÆeadow Ranch 。 0 ： 21: 新 的 旅 程 T 测 试 ] 看 春 丸 开 发 。 patreon.com/c/ChunchunmaruDev
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	237	303	1043	66	。 SUNMEADOIIV* 、 RANCH
+BOX	709	435	196	19	测 试 ] 回 到 农 疡 ， 回 到 的 身 边
+BOX	485	546	367	35	产 矿 矿 0 继 续 游 戏
+BOX	714	584	157	17	SunÆeadow Ranch 。 0 ： 21:
+BOX	749	615	102	25	新 的 旅 程
+BOX	602	850	354	14	T 测 试 ] 看 春 丸 开 发 。 patreon.com/c/ChunchunmaruDev

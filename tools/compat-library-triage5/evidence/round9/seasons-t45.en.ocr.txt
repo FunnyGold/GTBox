@@ -1,0 +1,14 @@
+ENGINE=en-US
+TEXT=Seasons of Loss vl 031 Seasons fluoss Seasons c hang e, So d o p e ople Language: English Start Continue Gallery Config Credits Quit Copyright 0 2022-2025 NTRMAN
+BOX	34	8	107	9	Seasons of Loss
+BOX	28	107	35	10	vl 031
+BOX	173	225	460	60	Seasons fluoss
+BOX	349	295	281	12	Seasons c hang e, So d o p e ople
+BOX	181	344	133	17	Language: English
+BOX	184	444	39	15	Start
+BOX	184	483	77	15	Continue
+BOX	183	521	61	23	Gallery
+BOX	183	561	56	22	Config
+BOX	183	600	59	17	Credits
+BOX	183	641	39	20	Quit
+BOX	532	758	214	16	Copyright 0 2022-2025 NTRMAN

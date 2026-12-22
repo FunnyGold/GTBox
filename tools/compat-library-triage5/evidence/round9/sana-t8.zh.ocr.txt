@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sana vl 。 2 My GirIfriend Advanced tO the Dancer Class New Game Continue Options
+BOX	10	5	386	16	0 Sana vl 。 2 My GirIfriend Advanced tO the Dancer Class
+BOX	545	538	110	22	New Game
+BOX	545	574	110	21	Continue
+BOX	545	609	96	28	Options

@@ -1,0 +1,10 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch Mon • Spring @ G stamina Feed ono Water 0/12 1: bag • B: journal Go insi& '-use npet Clare WRSO 08:00
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	40	119	79	12	Mon • Spring
+BOX	42	137	138	16	@ G stamina
+BOX	40	157	112	12	Feed ono
+BOX	40	177	178	12	Water 0/12 1: bag • B: journal
+BOX	57	199	236	10	Go insi& '-use npet Clare
+BOX	78	444	40	10	WRSO
+BOX	1479	58	56	15	08:00

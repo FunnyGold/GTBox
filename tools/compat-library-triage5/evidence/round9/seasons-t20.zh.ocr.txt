@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Seasons Of Loss 已 酐 丿 ： 父 二 0 1 SE 〕 Loading..
+BOX	10	5	16	16	0
+BOX	34	8	107	9	Seasons Of Loss
+BOX	1004	8	133	11	已 酐 丿 ： 父 二 0 1 SE 〕
+BOX	1130	737	94	26	Loading..

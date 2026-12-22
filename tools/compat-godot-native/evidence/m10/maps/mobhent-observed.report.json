@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/project_to_map.py",
+  "project": {
+    "game_title": "Mobhent-0.2.4",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN"
+  },
+  "selection_mode": "observed_capture_ranked",
+  "project_segments": 8849,
+  "excluded_segments": 156,
+  "failed_segments": 0,
+  "semantic_valid_segments": 8693,
+  "normalization_changed_originals": 180,
+  "original_with_square_brackets": 78,
+  "duplicate_keys_same_translation": 364,
+  "duplicate_occurrences_same_translation": 646,
+  "conflicting_translation_keys": 0,
+  "conflicting_translation_segments": 0,
+  "eligible_unique_keys": 6890,
+  "map_entries": 1,
+  "omitted_due_to_8_entry_bridge_cap": 0,
+  "skipped_reason_counts": {
+    "empty_translation": 156,
+    "from_too_long": 476,
+    "normalization_not_wire_exact": 180,
+    "to_edge_ascii_whitespace": 543
+  },
+  "capture": {
+    "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m7\\mobhent-controller\\capture.jsonl",
+    "distinct_nonempty_captured_texts": 22,
+    "captured_event_count": 55,
+    "matched_project_distinct_keys": 1,
+    "matched_project_captured_events_before_cap": 1,
+    "selected_keys_observed_events": 1,
+    "selected_unique_event_coverage": 0.01818181818181818
+  },
+  "selected": [
+    {
+      "key": "SYSTEM",
+      "translated": "【中】汉化测试文本：SYSTEM",
+      "first_segment_index": 6300,
+      "occurrences_in_project": 1,
+      "file": "pck|data/hack_words.json",
+      "locator": "6300",
+      "observed_captured_count": 1
+    }
+  ],
+  "wire_limits": {
+    "max_entries": 8,
+    "max_from_utf8_bytes": 127,
+    "max_to_utf8_bytes": 255
+  }
+}

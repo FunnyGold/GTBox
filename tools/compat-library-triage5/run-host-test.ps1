@@ -52,6 +52,10 @@ $samples = @{
     'ntragent'   = @{ relExe = '全員寝取2―NTRエージェント.exe'; engine = 'mv'; engineName = 'RPG Maker MV'; title = '全員寝取2-NTRエージェント Ver26.08.21'; observe = 22.0 }
     'adelaide'   = @{ relExe = 'Adelaide Remake.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Adelaide_Remake_v1.01'; observe = 22.0 }
     'tenants'    = @{ relExe = 'TenantsOfTheDead.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Tenants_of_the_Dead_v1.08'; observe = 22.0 }
+    'sakura'     = @{ relExe = 'Game.exe'; engine = 'mz'; engineName = 'RPG Maker MZ'; title = '樱子被夺走的故事 桜子寝取られ譚 Ver2.0'; observe = 22.0 }
+    'sana'       = @{ relExe = 'Game.exe'; engine = 'mv'; engineName = 'RPG Maker MV'; title = 'Sana v1.2 / My Girlfriend Advanced to the Dancer Class'; observe = 22.0 }
+    'seasons'    = @{ relExe = 'SeasonsOfLoss.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Seasons of Loss'; observe = 22.0 }
+    'adelaideinn'= @{ relExe = 'Adelaide Inn.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Adelaide_Inn_v1.0'; observe = 22.0 }
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]

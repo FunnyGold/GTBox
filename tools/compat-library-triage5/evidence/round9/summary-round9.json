@@ -1,0 +1,1372 @@
+{
+  "sana": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\sana-h18731-r3",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120315,
+      "lastWriteTime": "2026-12-22T09:26:00.0000000+08:00",
+      "fileVersion": "1.87.31.0",
+      "productVersion": "1.87.31+81ec00411a95c81672171c60ffa27ecf028355ae",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0"
+    },
+    "status": "observed",
+    "appPid": 43936,
+    "runtimeHashesMatch": true,
+    "processes": [],
+    "embedded": null,
+    "stages": {
+      "t8": {
+        "atSec": 8.36,
+        "foregroundAtStage": {
+          "pid": 43936,
+          "process": "GTBox",
+          "title": "GTBox · Sana v1.2 / My Girlfriend Advanced to the Dancer Class"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 43936,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.88,
+            "workingSetMB": 285,
+            "privateMB": 158.6,
+            "threads": 32,
+            "handles": 735
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 71.96,
+          "stdLuma": 81.53,
+          "darkRatio": 0.4795,
+          "nearWhiteRatio": 0.0443,
+          "distinctColors": 599
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 67.34,
+          "stdLuma": 78.85,
+          "darkRatio": 0.5079,
+          "nearWhiteRatio": 0.0497,
+          "distinctColors": 626
+        },
+        "childGeometry": {
+          "hwnd": "0x420F6E",
+          "pid": 43936,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Sana vl 。 2 My GirIfriend Advanced tO the Dancer Class New Game Continue Options",
+        "hostOCR_en_excerpt": "Sana vl .2 / My Girlfriend Advanced to the Dancer Class New Game Continue Options",
+        "childOCR_excerpt": "New Game Continue 0ptions"
+      },
+      "t16": {
+        "atSec": 16.19,
+        "foregroundAtStage": {
+          "pid": 43936,
+          "process": "GTBox",
+          "title": "GTBox · Sana v1.2 / My Girlfriend Advanced to the Dancer Class"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 43936,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.88,
+            "workingSetMB": 283,
+            "privateMB": 156.9,
+            "threads": 32,
+            "handles": 735
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 71.92,
+          "stdLuma": 81.51,
+          "darkRatio": 0.4795,
+          "nearWhiteRatio": 0.0443,
+          "distinctColors": 596
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 67.21,
+          "stdLuma": 78.77,
+          "darkRatio": 0.5079,
+          "nearWhiteRatio": 0.0497,
+          "distinctColors": 621
+        },
+        "childGeometry": {
+          "hwnd": "0x420F6E",
+          "pid": 43936,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Sana vl 。 2 My GirIfriend Advanced tO the Dancer Class New Game Continue Options",
+        "hostOCR_en_excerpt": "Sana vl .2 / My Girlfriend Advanced to the Dancer Class New same Continue Options",
+        "childOCR_excerpt": "New Game Continue 0ptions"
+      },
+      "t24": {
+        "atSec": 24.53,
+        "foregroundAtStage": {
+          "pid": 43936,
+          "process": "GTBox",
+          "title": "GTBox · Sana v1.2 / My Girlfriend Advanced to the Dancer Class"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 43936,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.88,
+            "workingSetMB": 283,
+            "privateMB": 157.5,
+            "threads": 31,
+            "handles": 732
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 71.96,
+          "stdLuma": 81.53,
+          "darkRatio": 0.4795,
+          "nearWhiteRatio": 0.0443,
+          "distinctColors": 600
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 67.44,
+          "stdLuma": 78.93,
+          "darkRatio": 0.5079,
+          "nearWhiteRatio": 0.0498,
+          "distinctColors": 627
+        },
+        "childGeometry": {
+          "hwnd": "0x420F6E",
+          "pid": 43936,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Sana vl 。 2 My GirIfriend Advanced tO the Dancer Class New Game Continue Options",
+        "hostOCR_en_excerpt": "Sana vl .2 / My Girlfriend Advanced to the Dancer Class New Game Continue Options",
+        "childOCR_excerpt": "New6äme Continue 0ptions"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 345,
+      "hostGoneMs": 346,
+      "mainForegroundMs": 346,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x980BD2",
+        "pid": 43936,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T10:22:35.1440177+08:00",
+      "appAlive": true,
+      "appPid": 43936,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T10:22:36.5639876+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 43936
+    }
+  },
+  "sakura": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\sakura-h18731-r3",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120315,
+      "lastWriteTime": "2026-12-22T09:26:00.0000000+08:00",
+      "fileVersion": "1.87.31.0",
+      "productVersion": "1.87.31+81ec00411a95c81672171c60ffa27ecf028355ae",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0"
+    },
+    "status": "observed",
+    "appPid": 21468,
+    "runtimeHashesMatch": true,
+    "processes": [],
+    "embedded": null,
+    "stages": {
+      "t8": {
+        "atSec": 8.15,
+        "foregroundAtStage": {
+          "pid": 21468,
+          "process": "GTBox",
+          "title": "GTBox · 樱子被夺走的故事 桜子寝取られ譚 Ver2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21468,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.92,
+            "workingSetMB": 288.5,
+            "privateMB": 162,
+            "threads": 30,
+            "handles": 721
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 111.23,
+          "stdLuma": 83.13,
+          "darkRatio": 0.1438,
+          "nearWhiteRatio": 0.055,
+          "distinctColors": 1809
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 108.12,
+          "stdLuma": 82.16,
+          "darkRatio": 0.1564,
+          "nearWhiteRatio": 0.0567,
+          "distinctColors": 1882
+        },
+        "childGeometry": {
+          "hwnd": "0x2D103C",
+          "pid": 21468,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 樱 子 慑 夺 走 的 故 爭 子 寝 取 扎 謹 Ver2.O",
+        "hostOCR_en_excerpt": "ven.o",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.53,
+        "foregroundAtStage": {
+          "pid": 21468,
+          "process": "GTBox",
+          "title": "GTBox · 樱子被夺走的故事 桜子寝取られ譚 Ver2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21468,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.92,
+            "workingSetMB": 288.5,
+            "privateMB": 162,
+            "threads": 29,
+            "handles": 718
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 111.27,
+          "stdLuma": 82.99,
+          "darkRatio": 0.1438,
+          "nearWhiteRatio": 0.0537,
+          "distinctColors": 1836
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 108.19,
+          "stdLuma": 82.01,
+          "darkRatio": 0.1564,
+          "nearWhiteRatio": 0.0553,
+          "distinctColors": 1922
+        },
+        "childGeometry": {
+          "hwnd": "0x2D103C",
+          "pid": 21468,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 樱 子 慑 夺 走 的 故 爭 子 寝 取 扎 謹 Ver2.O",
+        "hostOCR_en_excerpt": "ven.o",
+        "childOCR_excerpt": "0"
+      },
+      "t24": {
+        "atSec": 24.32,
+        "foregroundAtStage": {
+          "pid": 21468,
+          "process": "GTBox",
+          "title": "GTBox · 樱子被夺走的故事 桜子寝取られ譚 Ver2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21468,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.94,
+            "workingSetMB": 285.2,
+            "privateMB": 159.5,
+            "threads": 27,
+            "handles": 712
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 111.21,
+          "stdLuma": 83.07,
+          "darkRatio": 0.1438,
+          "nearWhiteRatio": 0.0541,
+          "distinctColors": 1819
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 108.3,
+          "stdLuma": 82.1,
+          "darkRatio": 0.1564,
+          "nearWhiteRatio": 0.0556,
+          "distinctColors": 1933
+        },
+        "childGeometry": {
+          "hwnd": "0x2D103C",
+          "pid": 21468,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 樱 子 慑 夺 走 的 故 爭 子 寝 取 扎 謹 Ver2.O",
+        "hostOCR_en_excerpt": "ven.o",
+        "childOCR_excerpt": ""
+      },
+      "t32": {
+        "atSec": 32.32,
+        "foregroundAtStage": {
+          "pid": 21468,
+          "process": "GTBox",
+          "title": "GTBox · 樱子被夺走的故事 桜子寝取られ譚 Ver2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21468,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.94,
+            "workingSetMB": 285.1,
+            "privateMB": 159.3,
+            "threads": 22,
+            "handles": 703
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 111.28,
+          "stdLuma": 83.08,
+          "darkRatio": 0.1438,
+          "nearWhiteRatio": 0.0542,
+          "distinctColors": 1819
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 108.16,
+          "stdLuma": 82.1,
+          "darkRatio": 0.1564,
+          "nearWhiteRatio": 0.0564,
+          "distinctColors": 1928
+        },
+        "childGeometry": {
+          "hwnd": "0x2D103C",
+          "pid": 21468,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": ""
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 370,
+      "hostGoneMs": 372,
+      "mainForegroundMs": 372,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x410768",
+        "pid": 21468,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T10:23:51.9412245+08:00",
+      "appAlive": true,
+      "appPid": 21468,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T10:23:53.3236096+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 21468
+    }
+  },
+  "seasons": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\seasons-h18731",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120315,
+      "lastWriteTime": "2026-12-22T09:26:00.0000000+08:00",
+      "fileVersion": "1.87.31.0",
+      "productVersion": "1.87.31+81ec00411a95c81672171c60ffa27ecf028355ae",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0"
+    },
+    "status": "observed",
+    "appPid": 24900,
+    "runtimeHashesMatch": true,
+    "processes": [
+      {
+        "pid": 21156,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seasons\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seasons\\UnityCrashHandler32.exe\" --attach 5092 14553088",
+        "firstSeenSec": 1.75,
+        "lastSeenSec": 60.51
+      },
+      {
+        "pid": 5092,
+        "name": "SeasonsOfLoss.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seasons\\SeasonsOfLoss.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\seasons\\SeasonsOfLoss.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 1.18,
+        "lastSeenSec": 60.51
+      }
+    ],
+    "embedded": {
+      "atSec": 3.48,
+      "window": {
+        "hwndValue": 6688618,
+        "hwnd": "0x660F6A",
+        "pid": 5092,
+        "tid": 37432,
+        "cls": "UnityWndClass",
+        "title": "SeasonsOfLoss",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x410F6E",
+        "owner": "0x0",
+        "rootOwner": "0xB90F08",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t10": {
+        "atSec": 10.11,
+        "foregroundAtStage": {
+          "pid": 5092,
+          "process": "SeasonsOfLoss",
+          "title": "SeasonsOfLoss"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 24900,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.39,
+            "workingSetMB": 252.9,
+            "privateMB": 133.1,
+            "threads": 22,
+            "handles": 601
+          },
+          {
+            "pid": 5092,
+            "name": "SeasonsOfLoss",
+            "responding": true,
+            "cpuSec": 0.95,
+            "workingSetMB": 118.6,
+            "privateMB": 149.5,
+            "threads": 90,
+            "handles": 808
+          },
+          {
+            "pid": 21156,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.28,
+          "stdLuma": 87.75,
+          "darkRatio": 0.8108,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 44
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.25,
+          "stdLuma": 5.11,
+          "darkRatio": 0.9963,
+          "nearWhiteRatio": 0,
+          "distinctColors": 12
+        },
+        "childGeometry": {
+          "hwnd": "0x410F6E",
+          "pid": 24900,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Seasons Of Loss 已 酐 丿 ： 父 二 0 1 SE 〕 Loading..",
+        "hostOCR_en_excerpt": "Seasons of Loss Loading...",
+        "childOCR_excerpt": ""
+      },
+      "t20": {
+        "atSec": 20.22,
+        "foregroundAtStage": {
+          "pid": 24900,
+          "process": "GTBox",
+          "title": "GTBox · Seasons of Loss"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 24900,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.39,
+            "workingSetMB": 252.7,
+            "privateMB": 132.9,
+            "threads": 20,
+            "handles": 601
+          },
+          {
+            "pid": 5092,
+            "name": "SeasonsOfLoss",
+            "responding": true,
+            "cpuSec": 2.91,
+            "workingSetMB": 136,
+            "privateMB": 164.6,
+            "threads": 94,
+            "handles": 846
+          },
+          {
+            "pid": 21156,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.28,
+          "stdLuma": 87.75,
+          "darkRatio": 0.8108,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 44
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.25,
+          "stdLuma": 5.11,
+          "darkRatio": 0.9963,
+          "nearWhiteRatio": 0,
+          "distinctColors": 12
+        },
+        "childGeometry": {
+          "hwnd": "0x410F6E",
+          "pid": 24900,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Seasons Of Loss 已 酐 丿 ： 父 二 0 1 SE 〕 Loading..",
+        "hostOCR_en_excerpt": "Seasons of Loss Loading...",
+        "childOCR_excerpt": ""
+      },
+      "t30": {
+        "atSec": 30.47,
+        "foregroundAtStage": {
+          "pid": 24900,
+          "process": "GTBox",
+          "title": "GTBox · Seasons of Loss"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 24900,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.39,
+            "workingSetMB": 252.7,
+            "privateMB": 132.9,
+            "threads": 20,
+            "handles": 601
+          },
+          {
+            "pid": 5092,
+            "name": "SeasonsOfLoss",
+            "responding": true,
+            "cpuSec": 3.47,
+            "workingSetMB": 139.7,
+            "privateMB": 164.6,
+            "threads": 94,
+            "handles": 845
+          },
+          {
+            "pid": 21156,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 8.9,
+            "privateMB": 1.7,
+            "threads": 4,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.28,
+          "stdLuma": 87.75,
+          "darkRatio": 0.8108,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 44
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.25,
+          "stdLuma": 5.11,
+          "darkRatio": 0.9963,
+          "nearWhiteRatio": 0,
+          "distinctColors": 12
+        },
+        "childGeometry": {
+          "hwnd": "0x410F6E",
+          "pid": 24900,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Seasons Of Loss 已 酐 丿 ： 父 二 0 1 SE 〕 Loading..",
+        "hostOCR_en_excerpt": "Seasons of Loss Loading...",
+        "childOCR_excerpt": ""
+      },
+      "t45": {
+        "atSec": 45.42,
+        "foregroundAtStage": {
+          "pid": 24900,
+          "process": "GTBox",
+          "title": "GTBox · Seasons of Loss"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 24900,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.39,
+            "workingSetMB": 250.7,
+            "privateMB": 131.1,
+            "threads": 20,
+            "handles": 603
+          },
+          {
+            "pid": 5092,
+            "name": "SeasonsOfLoss",
+            "responding": true,
+            "cpuSec": 5.28,
+            "workingSetMB": 312.8,
+            "privateMB": 318.2,
+            "threads": 103,
+            "handles": 1186
+          },
+          {
+            "pid": 21156,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 8.9,
+            "privateMB": 1.7,
+            "threads": 4,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 61.3,
+          "stdLuma": 81.26,
+          "darkRatio": 0.1571,
+          "nearWhiteRatio": 0.003,
+          "distinctColors": 441
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 25.74,
+          "stdLuma": 25.03,
+          "darkRatio": 0.195,
+          "nearWhiteRatio": 0.0035,
+          "distinctColors": 446
+        },
+        "childGeometry": {
+          "hwnd": "0x410F6E",
+          "pid": 24900,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "Seasons Of Loss vl ℃ ] 1 Scasons LOSS S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e Language: English Start Continue CaIIery Config Credits Quit Copyright 0 202 差 2025 NTRMAN 已 酐 丿 ： 父 二 0 1 SE 〕",
+        "hostOCR_en_excerpt": "Seasons of Loss vl 031 Seasons fluoss Seasons c hang e, So d o p e ople Language: English Start Continue Gallery Config Credits Quit Copyright 0 2022-2025 NTRMAN",
+        "childOCR_excerpt": "vl ℃ ] 1 Scasons LOSS S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e Language: English Start Continue GaIIery Config Credits Quit Copyright 0 202 差 2025 NTRMAN"
+      },
+      "t60": {
+        "atSec": 60.51,
+        "foregroundAtStage": {
+          "pid": 24900,
+          "process": "GTBox",
+          "title": "GTBox · Seasons of Loss"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 24900,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.39,
+            "workingSetMB": 250.7,
+            "privateMB": 131,
+            "threads": 16,
+            "handles": 596
+          },
+          {
+            "pid": 5092,
+            "name": "SeasonsOfLoss",
+            "responding": true,
+            "cpuSec": 5.91,
+            "workingSetMB": 323.4,
+            "privateMB": 328.7,
+            "threads": 103,
+            "handles": 1179
+          },
+          {
+            "pid": 21156,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 8.9,
+            "privateMB": 1.6,
+            "threads": 3,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 61.23,
+          "stdLuma": 81.3,
+          "darkRatio": 0.1552,
+          "nearWhiteRatio": 0.003,
+          "distinctColors": 434
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 25.75,
+          "stdLuma": 24.81,
+          "darkRatio": 0.1947,
+          "nearWhiteRatio": 0.0035,
+          "distinctColors": 428
+        },
+        "childGeometry": {
+          "hwnd": "0x410F6E",
+          "pid": 24900,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "Seasons Of Loss vl ℃ ] 1 Scasons LOSS S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e Language: English Start Continue CaIIery Config Credits Quit Copyright 0 202 差 2025 NTRMAN 已 酐 丿 ： 父 二 0 1 SE 〕",
+        "hostOCR_en_excerpt": "Seasons of Loss vl 031 Seasons fluoss Seasons c hang e, So d o p e ople Language: English Start Continue Gallery Config Credits Quit Copyright 0 2022-2025 NTRMAN",
+        "childOCR_excerpt": "vl ℃ ] 1 Scasons LOSS S e a 、 o n 、 c h a n g e ， S o d 0 p 0 p 1 e Language: English Start Continue CaIIery Config Credits Quit Copyright 0 202 差 2025 NTRMAN"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 866,
+      "hostGoneMs": 866,
+      "mainForegroundMs": 866,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x91186",
+        "pid": 24900,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T10:21:22.0821514+08:00",
+      "appAlive": true,
+      "appPid": 24900,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T10:21:23.4894570+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 24900
+    }
+  },
+  "adelaideinn": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\adelaideinn-h18731",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120315,
+      "lastWriteTime": "2026-12-22T09:26:00.0000000+08:00",
+      "fileVersion": "1.87.31.0",
+      "productVersion": "1.87.31+81ec00411a95c81672171c60ffa27ecf028355ae",
+      "sha256": "D05B60941FFDA46EB4166D3D8D46A77E5144055C5F63E662C148F62FE83CD2D0"
+    },
+    "status": "observed",
+    "appPid": 22076,
+    "runtimeHashesMatch": true,
+    "processes": [
+      {
+        "pid": 32232,
+        "name": "UnityCrashHandler64.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\adelaideinn\\UnityCrashHandler64.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\adelaideinn\\UnityCrashHandler64.exe\" --attach 18140 2621057339392",
+        "firstSeenSec": 1.35,
+        "lastSeenSec": 24.59
+      },
+      {
+        "pid": 18140,
+        "name": "Adelaide Inn.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\adelaideinn\\Adelaide Inn.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\adelaideinn\\Adelaide Inn.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 1.35,
+        "lastSeenSec": 24.59
+      }
+    ],
+    "embedded": {
+      "atSec": 3.35,
+      "window": {
+        "hwndValue": 856388,
+        "hwnd": "0xD1144",
+        "pid": 18140,
+        "tid": 4316,
+        "cls": "UnityWndClass",
+        "title": "Adelaide Inn",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0xE100E",
+        "owner": "0x0",
+        "rootOwner": "0x6B0FE2",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.7,
+        "foregroundAtStage": {
+          "pid": 18140,
+          "process": "Adelaide Inn",
+          "title": "Adelaide Inn"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 22076,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.47,
+            "workingSetMB": 252.5,
+            "privateMB": 132.9,
+            "threads": 22,
+            "handles": 600
+          },
+          {
+            "pid": 18140,
+            "name": "Adelaide Inn",
+            "responding": true,
+            "cpuSec": 1.41,
+            "workingSetMB": 113.4,
+            "privateMB": 204.9,
+            "threads": 82,
+            "handles": 736
+          },
+          {
+            "pid": 32232,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 8.6,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 235.27,
+          "stdLuma": 54.59,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0.7465,
+          "distinctColors": 66
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 245.68,
+          "stdLuma": 32.19,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0.9169,
+          "distinctColors": 33
+        },
+        "childGeometry": {
+          "hwnd": "0xE100E",
+          "pid": 22076,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Adelaide 1 n n vl 刀 已 酐 丿 ： 父 二 E10 日 E ： TR 羸",
+        "hostOCR_en_excerpt": "NTRMAN",
+        "childOCR_excerpt": "TR"
+      },
+      "t16": {
+        "atSec": 16.55,
+        "foregroundAtStage": {
+          "pid": 22076,
+          "process": "GTBox",
+          "title": "GTBox · Adelaide_Inn_v1.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 22076,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.5,
+            "workingSetMB": 249.6,
+            "privateMB": 131.1,
+            "threads": 22,
+            "handles": 600
+          },
+          {
+            "pid": 18140,
+            "name": "Adelaide Inn",
+            "responding": true,
+            "cpuSec": 3.77,
+            "workingSetMB": 168,
+            "privateMB": 256,
+            "threads": 90,
+            "handles": 858
+          },
+          {
+            "pid": 32232,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 8.6,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.14,
+          "stdLuma": 87.62,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 38
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 80.62,
+          "stdLuma": 40.97,
+          "darkRatio": 0.001,
+          "nearWhiteRatio": 0.0064,
+          "distinctColors": 501
+        },
+        "childGeometry": {
+          "hwnd": "0xE100E",
+          "pid": 22076,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Adelaide 1 n n vl 刀 已 酐 丿 ： 父 二 E10 日 E ：",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": "vl ℃ 俨 a 闐 n & 溺 》 T H E 一 尸 干 一 卜 、 I N N NEW GAME CONTINUE CG GALLERY SETTINGS CREDITS EXIT Copyright 0 2019 NTRMAN, AII Ri gh 吓 Reserved. NTRX- 0 TD 仂 A 卩 TR 每 0"
+      },
+      "t24": {
+        "atSec": 24.59,
+        "foregroundAtStage": {
+          "pid": 22076,
+          "process": "GTBox",
+          "title": "GTBox · Adelaide_Inn_v1.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 22076,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.5,
+            "workingSetMB": 250,
+            "privateMB": 131.4,
+            "threads": 20,
+            "handles": 600
+          },
+          {
+            "pid": 18140,
+            "name": "Adelaide Inn",
+            "responding": true,
+            "cpuSec": 6.16,
+            "workingSetMB": 198.4,
+            "privateMB": 283.3,
+            "threads": 90,
+            "handles": 873
+          },
+          {
+            "pid": 32232,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 8.6,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 102.45,
+          "stdLuma": 68.92,
+          "darkRatio": 0.001,
+          "nearWhiteRatio": 0.0047,
+          "distinctColors": 458
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 77.59,
+          "stdLuma": 38.41,
+          "darkRatio": 0.001,
+          "nearWhiteRatio": 0.0064,
+          "distinctColors": 498
+        },
+        "childGeometry": {
+          "hwnd": "0xE100E",
+          "pid": 22076,
+          "cls": "Static",
+          "title": "",
+          "rect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "client": [
+            1264,
+            822
+          ]
+        },
+        "hostOCR_zh_excerpt": "0 Adelaide 1 n n vl 刀 vl ℃ 俨 a 闐 n & 溺 》 T H E 已 酐 丿 ： 父 二 E10 日 E ： I N N NEW GAME CONTINUE CG GALLERY SETTINGS CREDITS 0 TD 仂 A TR 0 EXIT Copyright @ 2019 NTRMAN, AII Ri gh 吓 Reserved.",
+        "hostOCR_en_excerpt": "VI .O ( Patrwn Buki) THE INN NEW GAME CONTINUE CG GALLERY SETTINGS CREDITS ORE TD A ATREON. EXIT Copyright 0 2019 NTRMAN, All Rights Reserved.",
+        "childOCR_excerpt": "vl ℃ 俨 a 闐 n & 溺 》 T H E 一 尸 干 一 卜 、 I N N NEW GAME CONTINUE CG GALLERY SETTINGS CREDITS EXIT Copyright 0 2019 NTRMAN, AII Ri gh 吓 Reserved. NTRX- 0 TD 仂 A 卩 TR 每 0"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1538,
+      "hostGoneMs": 1538,
+      "mainForegroundMs": 1538,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x3D1042",
+        "pid": 22076,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T10:17:58.6137644+08:00",
+      "appAlive": true,
+      "appPid": 22076,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T10:18:00.0629998+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 22076
+    }
+  }
+}

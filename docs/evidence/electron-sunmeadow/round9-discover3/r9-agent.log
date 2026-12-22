@@ -1,0 +1,31 @@
+2026-12-22T02:12:37.426Z target app://game/game.html?campaign=sunmeadow-ranch Sunmeadow Ranch
+2026-12-22T02:12:37.772Z connected
+2026-12-22T02:12:37.777Z title body: 【GT测试】阳光牧场 准备就绪 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】春春丸开发 · v0.38.2版 【GT测试】阳光牧场标题 【GT测试】感谢游玩 【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。 【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。 【GT测试】赞助开发者 【GT测试】继续游戏 www.patr
+2026-12-22T02:12:39.929Z SHOT r9-title ocr=0 〖 测 试 〗 阳 光 牧 场 准 备 就 绪
+2026-12-22T02:12:39.936Z continue buttons [{"t":"【GT测试】继续游戏","x":792,"y":602.25,"w":260.75,"h":52}]
+2026-12-22T02:12:40.091Z CLICK {"at":"2026-12-22T02:12:40.091Z","x":792,"y":602,"label":"continue-title"}
+2026-12-22T02:12:40.921Z choiceReady true body: 【GT测试】阳光牧场 【GT测试】你的农场 08:00 清晨 N 【GT测试】阳光牧场标题 【GT测试】回到农场，回到她的身边 继续游戏 Sunmeadow Ranch · 0:15:58 新的旅程 选择 Space 开始 【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev L 【GT测试】开发者工具 【GT测试】画面设置
+2026-12-22T02:12:44.306Z SHOT r9-choice ocr=SUNMEADOW RANCH 〖 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具
+2026-12-22T02:12:44.354Z choiceCandidates [{"tag":"DIV","cls":"lu-title__part lu-title__part--menu","t":"继续游戏\nSunmeadow Ranch · 0:15:58\n新的旅程\n选择\nSpace\n开始","rect":[0,0,1584,861]},{"tag":"DIV","cls":"g grp","t":"继续游戏\nSunmeadow Ranch · 0:15:58\n新的旅程\n选择\nSpace\n开始","rect":[232,170,1120,600]},{"tag":"DIV","cls":"g lu-title__dest is-menu","t":"继续游戏\nSunmeadow Ranch · 0:15:58\n新的旅程\n选择\nSpace\n开始","rect":[662,508,260,160]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__dest-label","t":"继续游戏","rect":[740,519,104,28]},{"tag":"DIV","cls":"g lu-title__menu-item","t":"新的旅程","rect":[682,574,220,44]},{"tag":"DIV","cls":"g tx fx-soft cjk lu-title__menu-label","t":"新的旅程","rect":[740,585,104,28]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"选择","rect":[752,623,28,20]},{"tag":"DIV","cls":"g tx fx-aa cjk","t":"开始","rect":[862,623,28,20]}]
+2026-12-22T02:12:45.859Z wait world 0 stateReady=true bodyLen=170
+2026-12-22T02:12:46.918Z worldReady true introDialogSeen false elapsed 1.8s
+2026-12-22T02:12:46.931Z HUD state {"ready":true,"x":10.138,"z":12.329,"flags":["intro"],"day":1,"hour":8,"mode":"play","busy":false,"region":"Sunmeadow Ranch"}
+2026-12-22T02:12:49.731Z SHOT r9-hud-start ocr=测 试 〗 阳 光 牧 场 〔 釘 试 〕 你 的 农 场 @ Stamina FeedStOBagOt10 Water 0 2 上 bag ． & j 戗 旧 WRSO ShlR ap 〕 Space F Enter N Tab 0 0 8 ： 0 0 T 测 试 〗 阳 光 牧 场 T 测 试 ] 你 的 农 场 ． ． ． 《 00 丨 智 昼 旋 转 镜 头 0 苤 缩 放 （ 或 滚 轮 ） 日 志 存 档 / 读 档 日 历 狩 猎 图 鉴 0 拍 照 模 式 音 乐 隐 藏 操 作 说 明
+2026-12-22T02:12:51.039Z calib W dx=-0.000 dz=0.000 pos=10.14,12.33
+2026-12-22T02:12:51.616Z calib S dx=0.000 dz=1.065 pos=10.14,13.39
+2026-12-22T02:12:52.148Z calib A dx=-0.960 dz=0.000 pos=9.18,13.39
+2026-12-22T02:12:52.694Z calib D dx=0.958 dz=0.000 pos=10.14,13.39
+2026-12-22T02:12:52.695Z calibFinal W:0.00,-1.06(opposite-S) S:0.00,1.06 A:-0.96,0.00 D:0.96,0.00
+2026-12-22T02:12:53.154Z arrived near Claire dist=0.74 pos 10.14 13.07
+2026-12-22T02:12:53.157Z arrival {"pos":[10.136719999999954,13.073319999999995],"dist":0.7361278291166429,"flags":["intro"],"dialogDetected":false}
+2026-12-22T02:12:54.062Z orient toward Claire: hold W 220ms (try 1)
+2026-12-22T02:12:54.726Z interact target after orient: {"kind":"","npc":null,"it":null}
+2026-12-22T02:12:54.727Z orient toward Claire: hold W 220ms (try 2)
+2026-12-22T02:12:55.316Z interact target after orient: {"kind":"","npc":null,"it":null}
+2026-12-22T02:12:55.317Z orient toward Claire: hold W 220ms (try 3)
+2026-12-22T02:12:55.915Z interact target after orient: {"kind":"","npc":null,"it":null}
+2026-12-22T02:12:55.916Z no dialog yet; real Space tap near Claire
+2026-12-22T02:13:00.934Z Space1 no dialog; wait auto-meet 1.2s then retry Space
+2026-12-22T02:13:06.662Z NO DIALOG near Claire
+2026-12-22T02:13:09.395Z SHOT r9-no-dialog ocr=
+2026-12-22T02:13:09.428Z done flags ["intro"] errors 1

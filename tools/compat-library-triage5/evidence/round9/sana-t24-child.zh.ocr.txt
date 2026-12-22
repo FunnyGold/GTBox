@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=New6äme Continue 0ptions
+BOX	537	508	110	22	New6äme
+BOX	537	544	110	21	Continue
+BOX	537	579	96	29	0ptions

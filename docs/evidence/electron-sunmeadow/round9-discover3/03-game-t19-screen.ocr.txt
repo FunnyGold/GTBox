@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=Feed 6/0 Bag ono UJater bag • jotrna ttæ 'use Shift. 08:00 (GT*Et1
+BOX	66	96	112	20	Feed 6/0 Bag ono
+BOX	64	116	179	24	UJater bag • jotrna
+BOX	141	144	65	15	ttæ 'use
+BOX	48	409	32	12	Shift.
+BOX	1508	115	57	19	08:00
+BOX	795	198	53	17	(GT*Et1

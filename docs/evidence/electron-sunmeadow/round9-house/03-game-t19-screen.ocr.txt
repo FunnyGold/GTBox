@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=Ranch sø•ingl Feed 610 Bag water B. onuon
+BOX	50	114	33	13	Ranch
+BOX	36	222	50	18	sø•ingl
+BOX	5	262	84	20	Feed 610 Bag
+BOX	8	274	128	28	water B.
+BOX	727	792	256	80	onuon

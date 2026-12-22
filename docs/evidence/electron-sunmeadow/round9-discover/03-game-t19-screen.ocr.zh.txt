@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch 0 〖 测 试 〗 阳 光 牧 场 T 灧 试 ] 你 的 农 场 @ Stamina FeedStOBagOt10 at 2 上 bag ． & j
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	0	58	304	29	0 〖 测 试 〗 阳 光 牧 场
+BOX	96	88	105	13	T 灧 试 ] 你 的 农 场
+BOX	42	137	138	16	@ Stamina
+BOX	40	157	112	12	FeedStOBagOt10
+BOX	51	177	125	12	at 2 上 bag ． & j

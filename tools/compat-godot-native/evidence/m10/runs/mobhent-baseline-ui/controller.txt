@@ -1,0 +1,4 @@
+state_dir: E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-native\evidence\m10-mobhent-baseline-ui
+starting: {"state": "running", "bucket": "godot_4_7_2_mobhent_x64", "pid": 23940, "hooks_installed": true, "skipped_reason": null, "injector_exit_code": null, "target_alive": true, "report_ready": false, "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m10-mobhent-baseline-ui"}
+report: E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-native\evidence\m10-mobhent-baseline-ui\injection.json
+result: {"target_pid": 23940, "module_base": "0x7FFE32A00000", "translation_maps_configured": [], "ring_produced_captured": 81, "ring_consumed_captured": 81, "ring_produced_applied": 0, "ring_consumed_applied": 0, "ring_dropped_full": 0, "map_reload_attempts": 0, "map_reload_success": 0, "alive_after_observe": true, "unload_worker_clean": true, "module_unloaded": true, "alive_after_unload": true}

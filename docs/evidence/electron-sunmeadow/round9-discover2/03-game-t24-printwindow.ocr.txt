@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=08:0 Sunmeadow Ranch @ G stamina Feed 6/0 Bag ono Water 0/12 bag • B: g as
+BOX	1446	2	44	19	08:0
+BOX	7	65	100	16	Sunmeadow Ranch
+BOX	20	188	138	25	@ G stamina
+BOX	19	209	112	19	Feed 6/0 Bag ono
+BOX	21	228	128	19	Water 0/12 bag • B:
+BOX	118	676	59	20	g as

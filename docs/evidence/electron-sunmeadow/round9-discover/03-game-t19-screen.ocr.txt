@@ -1,0 +1,9 @@
+ENGINE=en-US
+TEXT=Sun meadow Ranch Mon • Spring 1 @ G stamina Feed ono Water 0/12 1: bag • B: journal Go insi& tt-p I-use npet Clare 08:00
+BOX	38	11	101	9	Sun meadow Ranch
+BOX	40	119	86	12	Mon • Spring 1
+BOX	42	137	138	16	@ G stamina
+BOX	40	157	112	12	Feed ono
+BOX	40	177	178	12	Water 0/12 1: bag • B: journal
+BOX	57	199	236	10	Go insi& tt-p I-use npet Clare
+BOX	1479	58	56	15	08:00
