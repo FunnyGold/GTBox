@@ -1,0 +1,38 @@
+{
+  "LastPatchBackupId": null,
+  "GameId": "selftest-gloss-retrans",
+  "GameTitle": "Retrans",
+  "EngineId": "mv",
+  "SourceLang": "ja",
+  "TargetLang": "zh-CN",
+  "ProviderId": "echo",
+  "CreatedAt": 0,
+  "UpdatedAt": 1797964200039,
+  "Revision": 1,
+  "Segments": [
+    {
+      "Id": "r1",
+      "File": "Map001.json",
+      "Locator": "1",
+      "Original": "勇者が来た",
+      "Translated": "旧译文一",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r2",
+      "File": "Map001.json",
+      "Locator": "2",
+      "Original": "村人が来た",
+      "Translated": "旧译文二",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    }
+  ]
+}

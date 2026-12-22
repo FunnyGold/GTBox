@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=Project Hadal VO.2.S
+BOX	35	8	133	11	Project Hadal VO.2.S

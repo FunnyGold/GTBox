@@ -1,0 +1,499 @@
+{
+  "hadal_h18738": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\hadal-h18738",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72137127,
+      "lastWriteTime": "2026-12-23T01:20:52.0000000+08:00",
+      "fileVersion": "1.87.38.0",
+      "productVersion": "1.87.38+99a00ae940412151207b2a8826735cbb03235b59",
+      "sha256": "EE9AD519E9EF109DC78D7F9587BA5A536A5D34D9D9DAEF76D7D994C6D05FF4D3"
+    },
+    "status": "observed",
+    "appPid": 15660,
+    "processes": [
+      {
+        "pid": 18224,
+        "name": "Project Hadal V0.3141.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\hadal\\Project Hadal V0.3141.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\hadal\\Project Hadal V0.3141.exe\" --resolution 1264x711 --windowed",
+        "firstSeenSec": 1.41,
+        "lastSeenSec": 60.37
+      }
+    ],
+    "embedded": {
+      "atSec": 32.29,
+      "window": {
+        "hwndValue": 8654014,
+        "hwnd": "0x840CBE",
+        "pid": 18224,
+        "tid": 20044,
+        "cls": "Engine",
+        "title": "Project Hadal",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x110C48",
+        "owner": "0x0",
+        "rootOwner": "0x2503C4",
+        "style": "0x56000000",
+        "exStyle": "0x00040010",
+        "rect": [
+          328,
+          140,
+          800,
+          600
+        ],
+        "client": [
+          800,
+          600
+        ],
+        "clientOrigin": [
+          328,
+          140
+        ],
+        "aspect": 1.3333333333333333,
+        "clientAspect": 1.3333333333333333
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.1,
+        "foregroundAtStage": {
+          "pid": 3284,
+          "process": "dwm",
+          "title": ""
+        },
+        "foreignGtbox": [
+          {
+            "pid": 25636,
+            "path": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-corrupting-close\\build-debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 15660,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.16,
+            "workingSetMB": 251.8,
+            "privateMB": 132.8,
+            "threads": 22,
+            "handles": 597
+          },
+          {
+            "pid": 18224,
+            "name": "Project Hadal V0.3141",
+            "responding": false,
+            "cpuSec": 6.7,
+            "workingSetMB": 296.8,
+            "privateMB": 375.5,
+            "threads": 53,
+            "handles": 878
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.57,
+          "stdLuma": 29.66,
+          "darkRatio": 0.0001,
+          "distinctColors": 48
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Project HadaI VO 2 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+        "hostOCR_en_excerpt": "Project Hadal VO.2.S",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.51,
+        "foregroundAtStage": {
+          "pid": 3284,
+          "process": "dwm",
+          "title": ""
+        },
+        "foreignGtbox": [
+          {
+            "pid": 25636,
+            "path": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-corrupting-close\\build-debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 15660,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.56,
+            "workingSetMB": 252.8,
+            "privateMB": 133.2,
+            "threads": 22,
+            "handles": 599
+          },
+          {
+            "pid": 18224,
+            "name": "Project Hadal V0.3141",
+            "responding": false,
+            "cpuSec": 14.28,
+            "workingSetMB": 302.7,
+            "privateMB": 382.7,
+            "threads": 53,
+            "handles": 880
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.7,
+          "stdLuma": 29.43,
+          "darkRatio": 0.0001,
+          "distinctColors": 40
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Project HadaI VO 2",
+        "hostOCR_en_excerpt": "Project Hadal VO.2.S",
+        "childOCR_excerpt": ""
+      },
+      "t24": {
+        "atSec": 24.36,
+        "foregroundAtStage": {
+          "pid": 25636,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 25636,
+            "path": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-corrupting-close\\build-debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 15660,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.56,
+            "workingSetMB": 252.8,
+            "privateMB": 133.2,
+            "threads": 21,
+            "handles": 599
+          },
+          {
+            "pid": 18224,
+            "name": "Project Hadal V0.3141",
+            "responding": false,
+            "cpuSec": 21.83,
+            "workingSetMB": 415.9,
+            "privateMB": 1235.8,
+            "threads": 68,
+            "handles": 1115
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 235.22,
+          "stdLuma": 26.87,
+          "darkRatio": 0,
+          "distinctColors": 50
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Project HadaI VO 2 未 丿 汀 〕",
+        "hostOCR_en_excerpt": "Project Hadal VO.2.S",
+        "childOCR_excerpt": ""
+      },
+      "t32": {
+        "atSec": 32.29,
+        "foregroundAtStage": {
+          "pid": 18224,
+          "process": "Project Hadal V0.3141",
+          "title": "Project Hadal"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 15660,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.72,
+            "workingSetMB": 253,
+            "privateMB": 133.4,
+            "threads": 19,
+            "handles": 598
+          },
+          {
+            "pid": 18224,
+            "name": "Project Hadal V0.3141",
+            "responding": true,
+            "cpuSec": 22.38,
+            "workingSetMB": 437,
+            "privateMB": 2084.6,
+            "threads": 68,
+            "handles": 1130
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 149.92,
+          "stdLuma": 99.94,
+          "darkRatio": 0.11,
+          "distinctColors": 224
+        },
+        "childPixels": {
+          "width": 800,
+          "height": 600,
+          "meanLuma": 45.02,
+          "stdLuma": 38.73,
+          "darkRatio": 0.25,
+          "nearWhiteRatio": 0,
+          "distinctColors": 220
+        },
+        "hostOCR_zh_excerpt": "",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": ""
+      },
+      "t45": {
+        "atSec": 45.55,
+        "foregroundAtStage": {
+          "pid": 15660,
+          "process": "GTBox",
+          "title": "GTBox · Project Hadal V0.2.5"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 15660,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.73,
+            "workingSetMB": 253,
+            "privateMB": 133.4,
+            "threads": 20,
+            "handles": 601
+          },
+          {
+            "pid": 18224,
+            "name": "Project Hadal V0.3141",
+            "responding": true,
+            "cpuSec": 22.8,
+            "workingSetMB": 436.8,
+            "privateMB": 1992.1,
+            "threads": 68,
+            "handles": 1131
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 149.92,
+          "stdLuma": 99.94,
+          "darkRatio": 0.11,
+          "distinctColors": 224
+        },
+        "childPixels": {
+          "width": 800,
+          "height": 600,
+          "meanLuma": 45.02,
+          "stdLuma": 38.73,
+          "darkRatio": 0.25,
+          "nearWhiteRatio": 0,
+          "distinctColors": 220
+        },
+        "hostOCR_zh_excerpt": "",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": ""
+      },
+      "t60": {
+        "atSec": 60.37,
+        "foregroundAtStage": {
+          "pid": 15660,
+          "process": "GTBox",
+          "title": "GTBox · Project Hadal V0.2.5"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 15660,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.75,
+            "workingSetMB": 253,
+            "privateMB": 133.3,
+            "threads": 17,
+            "handles": 597
+          },
+          {
+            "pid": 18224,
+            "name": "Project Hadal V0.3141",
+            "responding": true,
+            "cpuSec": 23.73,
+            "workingSetMB": 436.9,
+            "privateMB": 1991.9,
+            "threads": 63,
+            "handles": 1113
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 149.92,
+          "stdLuma": 99.94,
+          "darkRatio": 0.11,
+          "distinctColors": 224
+        },
+        "childPixels": {
+          "width": 800,
+          "height": 600,
+          "meanLuma": 45.02,
+          "stdLuma": 38.73,
+          "darkRatio": 0.25,
+          "nearWhiteRatio": 0,
+          "distinctColors": 220
+        },
+        "hostOCR_zh_excerpt": "",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": ""
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1523,
+      "hostGoneMs": 1523,
+      "mainForegroundMs": 1523,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x220960",
+        "pid": 15660,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-23T01:55:18.3011683+08:00",
+      "appAlive": true,
+      "appPid": 15660,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-23T01:55:19.7360313+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 15660
+    }
+  },
+  "arrival_audit_existing_h18737": {
+    "source_existing_lightweight_dir": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-arrival\\evidence\\selfheal-h18737",
+    "source_report": "docs\\evidence\\arrival-h18737-verify-2026-12-22.md",
+    "00-executable.json": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72137125,
+      "lastWriteTime": "2026-12-22T23:19:32.0000000+08:00",
+      "fileVersion": "1.87.37.0",
+      "productVersion": "1.87.37+de5d8df9d04c492ebbfd5f3461ba61443e0ed7ef",
+      "sha256": "0A068852301C499D462FF984E9AB8DDC881ED50496704CAE31D08A94905A3711"
+    },
+    "close-summary.json": {
+      "status": "observed",
+      "clickedInjectRun": true,
+      "appPid": 28656,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "executable": {
+        "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "length": 72137125,
+        "lastWriteTime": "2026-12-22T23:19:32.0000000+08:00",
+        "fileVersion": "1.87.37.0",
+        "productVersion": "1.87.37+de5d8df9d04c492ebbfd5f3461ba61443e0ed7ef",
+        "sha256": "0A068852301C499D462FF984E9AB8DDC881ED50496704CAE31D08A94905A3711"
+      },
+      "gameGoneMs": 1512,
+      "hostGoneMs": 1512,
+      "mainForegroundMs": 1512,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "residualGameProcesses": [],
+      "finally": {
+        "at": "2026-12-22T23:42:36.9557379+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 28656
+      }
+    },
+    "baseline-profile-manifest.json": [
+      {
+        "Path": "NaninovelData\\Saves\\GlobalSave.nson",
+        "Length": 2103,
+        "LastWriteTime": "2024-08-15T10:40:03.8279826+08:00",
+        "SHA256": "852E5728131FFD49F4FB36E8FF639270962B42A4829633CBAEC697054D531B8B"
+      },
+      {
+        "Path": "NaninovelData\\Saves\\Settings.json",
+        "Length": 0,
+        "LastWriteTime": "2026-12-15T05:18:13.3827113+08:00",
+        "SHA256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+      },
+      {
+        "Path": "Player.log",
+        "Length": 5456,
+        "LastWriteTime": "2026-12-22T20:30:02.0864806+08:00",
+        "SHA256": "560C86CC418C16775FE104832B069B5C78D2132AA5210381BC74BB89057187FE"
+      },
+      {
+        "Path": "Player-prev.log",
+        "Length": 5456,
+        "LastWriteTime": "2026-12-22T20:28:38.0526659+08:00",
+        "SHA256": "BDF4A877BFBBECCBA0EB70D5335D5581527D4F9747AF4AD55C7A8918DA4134E2"
+      }
+    ],
+    "restore-verification.txt": "Player-prev.log: equal=True len=5456 mtime=2026-12-22T20:28:38.0526659+08:00 sha256=BDF4A877BFBBECCBA0EB70D5335D5581527D4F9747AF4AD55C7A8918DA4134E2\nPlayer.log: equal=True len=5456 mtime=2026-12-22T20:30:02.0864806+08:00 sha256=560C86CC418C16775FE104832B069B5C78D2132AA5210381BC74BB89057187FE\nNaninovelData\\Saves\\GlobalSave.nson: equal=True len=2103 mtime=2024-08-15T10:40:03.8279826+08:00 sha256=852E5728131FFD49F4FB36E8FF639270962B42A4829633CBAEC697054D531B8B\nNaninovelData\\Saves\\Settings.json: equal=True len=0 mtime=2026-12-15T05:18:13.3827113+08:00 sha256=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855\nFILES_ALL_IDENTICAL=True\nFILE_COUNT_BASELINE=4 AFTER=4\nSETTINGS_BYTES=0\nBAK_FILES_IN_REAL_LOCALLOW=0\nREGISTRY_IDENTICAL=True\nREMAINING_ARRIVAL_PROCS=0\nREMAINING_GTBOX_H=0\n",
+    "gtbox-final.log": "[23:41:48] INFO  [接管检查] 扫描 258 个进程，可读路径 242，同名 0，未命中 ArrivaloftheGoddess.exe\n[23:41:48] INFO  [Naninovel自愈] 检测到 0 字节设置：C:\\Users\\Administrator\\AppData\\LocalLow\\NTRMAN\\ArrivaloftheGoddess\\NaninovelData\\Saves\\Settings.json；已可逆备份为：C:\\Users\\Administrator\\AppData\\LocalLow\\NTRMAN\\ArrivaloftheGoddess\\NaninovelData\\Saves\\Settings.json.gtbox-empty-bak-20261222-234148-902；游戏将重建 Settings.json（未删除 GlobalSave 或其它文件）。\n[23:41:48] INFO  [启动器追踪] 启动前快照：可见进程 258 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[23:41:49] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=3772 parent=10956 路径=E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\arrival\\UnityCrashHandler64.exe → 计入本次启动归属（用于接管/清理）\n[23:41:50] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理\n",
+    "03-t16.en.ocr.txt": "ENGINE=en-US\nTEXT=Arrival of the Goddess vl.OS\nBOX\t34\t8\t186\t9\tArrival of the Goddess vl.OS\n",
+    "03-t24.en.ocr.txt": "ENGINE=en-US\nTEXT=Arrival of the Goddess vl.OS Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRL--T-- Copyright 02024-2025 NTRMAN\nBOX\t34\t8\t186\t9\tArrival of the Goddess vl.OS\nBOX\t37\t117\t63\t16\tLanguage:\nBOX\t27\t763\t64\t10\tBuild VI .05\nBOX\t161\t118\t40\t14\tEnglish\nBOX\t159\t364\t241\t66\tArrival\nBOX\t408\t415\t86\t9\tO F T HE\nBOX\t253\t416\t322\t83\tGoddesg\nBOX\t215\t542\t306\t17\tPress or Click anywhere to Start\nBOX\t1129\t100\t120\t31\tNTRL--T--\nBOX\t1068\t761\t187\t13\tCopyright 02024-2025 NTRMAN\n",
+    "03-t32.en.ocr.txt": "ENGINE=en-US\nTEXT=Arrival of the Goddess vl.OS Language: Build VI .05 English Arrival O F T HE Goddesg NTRL--T-- Copyright 02024-2025 NTRMAN\nBOX\t34\t8\t186\t9\tArrival of the Goddess vl.OS\nBOX\t37\t117\t63\t16\tLanguage:\nBOX\t27\t763\t64\t10\tBuild VI .05\nBOX\t161\t118\t40\t14\tEnglish\nBOX\t159\t364\t241\t66\tArrival\nBOX\t408\t415\t86\t9\tO F T HE\nBOX\t253\t416\t322\t83\tGoddesg\nBOX\t1129\t100\t119\t31\tNTRL--T--\nBOX\t1068\t761\t187\t13\tCopyright 02024-2025 NTRMAN\n",
+    "03-t38.en.ocr.txt": "ENGINE=en-US\nTEXT=Arrival of the Goddess vl.OS Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start Copyright 02024-2025 NIRMAN\nBOX\t34\t8\t186\t9\tArrival of the Goddess vl.OS\nBOX\t38\t117\t62\t16\tLanguage:\nBOX\t27\t763\t64\t10\tBuild VI .05\nBOX\t161\t118\t40\t14\tEnglish\nBOX\t159\t364\t241\t66\tArrival\nBOX\t408\t415\t86\t9\tO F T HE\nBOX\t253\t416\t322\t83\tGoddesg\nBOX\t215\t542\t306\t17\tPress or Click anywhere to Start\nBOX\t1068\t762\t187\t12\tCopyright 02024-2025 NIRMAN\n",
+    "Settings.json.rebuilt": {
+      "bytes": 1051,
+      "sha256": "fbb30d3751e41f3bf3afda3c67f930fc0531c38f5acda6eb123ba728185569f3"
+    }
+  }
+}

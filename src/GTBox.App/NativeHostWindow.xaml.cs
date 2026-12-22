@@ -27,6 +27,7 @@ public partial class NativeHostWindow : Window
     private readonly bool _autoTest;
     private readonly string? _autoShot;
     private NativeEmbedSession? _session;
+    private CancellationTokenSource? _startCts;
     private bool _actionBusy;
     private RgssInjectionClient? _rgssInject;
     private int _rgssInjectTick;
@@ -39,6 +40,7 @@ public partial class NativeHostWindow : Window
     private ConstructivistHostOverlayWindow? _overlay;
     private bool _hostClosed;
     private bool _userDetached;
+    private bool _embedFailed;
     private bool _gameExitHandled;
     private Process? _watchedProcess;
     private string _lastError = "";
@@ -569,12 +571,14 @@ public partial class NativeHostWindow : Window
         };
         waitingTimer.Start();
         NativeEmbedSession session;
+        using var startCts = new CancellationTokenSource();
+        _startCts = startCts;
         try
         {
-            session = await NativeEmbedSession.StartAsync(launchGame, TimeSpan.FromSeconds(120), default,
+            session = await NativeEmbedSession.StartAsync(launchGame, TimeSpan.FromSeconds(120), startCts.Token,
                 _prep?.ExtraArgs ?? "", launchW, launchH);
         }
-        finally { waitingTimer.Stop(); }
+        finally { waitingTimer.Stop(); if (ReferenceEquals(_startCts, startCts)) _startCts = null; }
         if (_hostClosed || !IsLoaded || !IsVisible)
         {
             // P1-A（M-4）：接管的是用户先启动的既存游戏，关闭宿主只断开，不得杀掉它。
@@ -700,16 +704,19 @@ public partial class NativeHostWindow : Window
     private async Task<bool> TryEmbedAsync()
     {
         if (_session is null || _host is null) return false;
+        _embedFailed = false;
         var task = Task.Run(() => _session.Embed(_host!.Hwnd));
         var done = await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(8)));
         if (done != task)
         {
+            _embedFailed = true;
             Log("嵌入超时（游戏窗口可能还没响应），先按外部窗口运行；可稍后再点「重新嵌入」");
             ModeText.Text = "未嵌入（超时）";
             return false;
         }
         var (ok, msg) = await task;
         Log(msg);
+        _embedFailed = !ok;
         if (ok) _userDetached = false;
         ModeText.Text = ok
             ? "已嵌入（父窗口 0x" + _host.Hwnd.ToString("X") + "）"
@@ -1106,17 +1113,32 @@ private void SetActionButtons(bool enabled)
         if (watched is not null) { try { watched.Exited -= OnGameProcessExited; } catch { } }
         var s = _session;
         _session = null;
-        if (s is null) return;
+        if (s is null)
+        {
+            // 启动中（NativeEmbedSession.StartAsync 还没返回、_session 尚未赋值）：取消它；它内部会清理本次新建的游戏进程。
+            try { _startCts?.Cancel(); } catch { }
+            return;
+        }
         // 关掉宿主窗口就该把游戏一起关掉；但用户先点过「脱离窗口」的话，那是他有意让游戏独立继续跑，
         // 这时只做清理、不杀进程。
         // P1-A（M-4）：“直接接管”的是用户在 GTBox 启动前就已在运行的游戏（可能已游玩很久），
         // 关闭宿主只解除嵌入/断开，绝不代为结束进程（避免未保存进度被强杀）。
-        var killGame = s.IsEmbedded && !s.AdoptedExisting;
+        // 已嵌入、或仍在启动/加载（未嵌入但用户没点「脱离窗口」、嵌入也没失败）时，关闭宿主都结束本次启动的游戏；
+        // 否则窗口在游戏真正嵌入前关闭会走 Stop(false)，只 Detach/Dispose，把本次启动的进程遗留成孤儿。
+        var killGame = ShouldEndGameOnHostClose(s.IsEmbedded, s.AdoptedExisting, _userDetached, _embedFailed);
         if (s.AdoptedExisting) Log("该游戏是 GTBox 启动前已在运行的既存进程：关闭宿主只解除嵌入，不结束游戏。");
+        if (!s.IsEmbedded && killGame) Log("宿主在游戏加载/嵌入完成前关闭：将结束本次启动的游戏进程。");
         // 同步等清理做完再让窗口销毁：async void 的话窗口会先没，清理在后台跑，
         // 停不掉游戏进程时用户已经看不到任何提示
         try { Task.Run(() => s.Stop(killGame)).Wait(TimeSpan.FromSeconds(8)); } catch { }
     }
+
+    /// <summary>
+    /// 宿主关闭时是否结束本次启动的游戏：已嵌入，或仍在启动/加载（未嵌入且用户没点「脱离窗口」、嵌入未失败）都结束；
+    /// 接管的既存进程、用户手动脱离、嵌入失败后退回外部窗口保持原行为不杀。
+    /// </summary>
+    internal static bool ShouldEndGameOnHostClose(bool embedded, bool adoptedExisting, bool userDetached, bool embedFailed)
+        => !adoptedExisting && !userDetached && (embedded || !embedFailed);
 
     /// <summary>监听游戏进程退出：用户直接关闭游戏窗口时，宿主不能停在空白/过期状态，必须自动关闭并返回主界面。</summary>
     private void WatchGameProcess(NativeEmbedSession session)

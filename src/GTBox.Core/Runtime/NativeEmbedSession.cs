@@ -161,49 +161,74 @@ public sealed class NativeEmbedSession : IDisposable
                     return Process.Start(shellPsi);
                 }
             });
-            var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(45), ct));
-            if (started == startTask && startTask.Result is { } direct)
+            try
             {
-                proc = direct;
-            }
-            else
-            {
-                // Process.Start 迟迟不返回：多半是大 exe / 杀软首次扫描（新拷贝的游戏常见）。
-                // 旧实现用 GetProcessesByName 任取一个同名进程 → 会认错别的目录的进程并把它当本会话杀掉。
-                // 现在：只在有限的“迟到吸收窗口”内等 startTask 返回，或接受完整路径一致且 PID 为本次新增的进程。
-                for (var i = 0; i < 40 && proc is null; i++)
+                var started = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(45), ct));
+                if (started == startTask && startTask.Result is { } direct)
                 {
-                    ct.ThrowIfCancellationRequested();
-                    if (startTask.IsCompleted)
-                    {
-                        try
-                        {
-                            var completed = startTask.Status == TaskStatus.RanToCompletion ? startTask.Result : null;
-                            if (completed is not null) { proc = completed; break; }
-                        }
-                        catch { }
-                    }
-                    proc = TryPickNewlyLaunched(game, exeName, snapshot);
-                    if (proc is null) await Task.Delay(500, ct);
+                    proc = direct;
                 }
-                if (proc is null)
+                else
                 {
-                    // 明确超时：之后若这个启动任务才返回真实进程（它可能是本次创建的游戏本体），显式结束并释放，避免留下无人跟踪的孤儿。
-                    _ = startTask.ContinueWith(t =>
+                    // Process.Start 迟迟不返回：多半是大 exe / 杀软首次扫描（新拷贝的游戏常见）。
+                    // 旧实现用 GetProcessesByName 任取一个同名进程 → 会认错别的目录的进程并把它当本会话杀掉。
+                    // 现在：只在有限的“迟到吸收窗口”内等 startTask 返回，或接受完整路径一致且 PID 为本次新增的进程。
+                    for (var i = 0; i < 40 && proc is null; i++)
                     {
-                        try
+                        ct.ThrowIfCancellationRequested();
+                        if (startTask.IsCompleted)
                         {
-                            if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
+                            try
                             {
-                                try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
-                                try { late.Dispose(); } catch { }
-                                Log.Warn("启动任务迟到返回：已结束该迟到进程，避免留下孤儿（PID=" + SafePid(late) + "）");
+                                var completed = startTask.Status == TaskStatus.RanToCompletion ? startTask.Result : null;
+                                if (completed is not null) { proc = completed; break; }
                             }
+                            catch { }
                         }
-                        catch { }
-                    }, TaskScheduler.Default);
-                    throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+                        proc = TryPickNewlyLaunched(game, exeName, snapshot);
+                        if (proc is null) await Task.Delay(500, ct);
+                    }
+                    if (proc is null)
+                    {
+                        // 明确超时：之后若这个启动任务才返回真实进程（它可能是本次创建的游戏本体），显式结束并释放，避免留下无人跟踪的孤儿。
+                        _ = startTask.ContinueWith(t =>
+                        {
+                            try
+                            {
+                                if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
+                                {
+                                    try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
+                                    try { late.Dispose(); } catch { }
+                                    Log.Warn("启动任务迟到返回：已结束该迟到进程，避免留下孤儿（PID=" + SafePid(late) + "）");
+                                }
+                            }
+                            catch { }
+                        }, TaskScheduler.Default);
+                        KillNewLaunchedProcess(game, exeName, snapshot);
+                        throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
+                    }
                 }
+            }
+            catch (OperationCanceledException)
+            {
+                // 宿主关闭/取消时 Process.Start 可能还卡在杀软扫描里（拿不到 Process 对象，WMI 路径也可能读不到）：
+                // 结束本次启动前快照里没有、同名且父 PID 为本进程的新进程；并挂上迟到返回时的兜底清理。
+                _ = startTask.ContinueWith(t =>
+                {
+                    try
+                    {
+                        if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
+                        {
+                            try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
+                            try { late.Dispose(); } catch { }
+                            Log.Warn("启动被取消后启动任务迟到返回：已结束该迟到进程（PID=" + SafePid(late) + "）");
+                        }
+                    }
+                    catch { }
+                }, TaskScheduler.Default);
+                KillNewLaunchedProcess(game, exeName, snapshot);
+                _ = Task.Run(async () => { await Task.Delay(800); KillNewLaunchedProcess(game, exeName, snapshot); });
+                throw;
             }
         }
 
@@ -740,6 +765,50 @@ public sealed class NativeEmbedSession : IDisposable
     }
 
     /// <summary>
+    /// 启动中取消/超时的兜底：Process.Start 被安全软件卡住时进程可能已经创建但路径不可读（拿不到 Process 对象）。
+    /// 只结束“不在启动前快照里 + 同名 + 父 PID 为本进程（或完整路径一致）”的新进程；绝不按名字清既有/别目录进程。
+    /// </summary>
+    private static void KillNewLaunchedProcess(GameEntry game, string exeName, LaunchSnapshot snapshot)
+    {
+        try
+        {
+            var full = Path.GetFullPath(game.ExePath);
+            var self = Environment.ProcessId;
+            var parentOf = new Dictionary<int, int>();
+            try { foreach (var r in QueryProcessTable()) parentOf[r.Pid] = r.ParentPid; } catch { }
+            foreach (var p in Process.GetProcessesByName(exeName))
+            {
+                try
+                {
+                    var pid = p.Id;
+                    if (snapshot.Pids.TryGetValue(pid, out var oldFt))
+                    {
+                        long ft = 0;
+                        try { ft = p.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                        if (ft == 0 || ft == oldFt) continue;   // 启动前既有或无法证明是新建：不动
+                    }
+                    var ours = parentOf.TryGetValue(pid, out var ppid) && ppid == self;
+                    if (!ours)
+                    {
+                        try
+                        {
+                            var path = p.MainModule?.FileName;
+                            ours = path is not null && string.Equals(Path.GetFullPath(path), full, StringComparison.OrdinalIgnoreCase);
+                        }
+                        catch { }
+                    }
+                    if (!ours) continue;
+                    Log.Warn($"启动中取消/超时：结束本次仍在创建的进程 PID={pid}");
+                    try { if (!p.HasExited) { p.Kill(true); p.WaitForExit(3000); } } catch { }
+                }
+                catch { }
+                finally { try { p.Dispose(); } catch { } }
+            }
+        }
+        catch { }
+    }
+
+    /// <summary>
     /// 读游戏进程的 DPI 感知级别（Win10 1703+ 的 GetProcessDpiAwareness）。
     /// 返回 0=Unaware（会被系统虚拟化）、1=System aware、2=PerMonitor aware；拿不到时返回 -1。
     /// </summary>
@@ -910,27 +979,7 @@ public sealed class NativeEmbedSession : IDisposable
         }
         if (killGame)
         {
-            try
-            {
-                if (!Process.HasExited)
-                {
-                    // 先请游戏自己正常退出/落盘；等 2.5 秒仍不退出才强杀进程树，降低存档写到一半被终止的风险。
-                    try { if (GameHwnd != IntPtr.Zero && IsWindow(GameHwnd)) PostMessage(GameHwnd, 0x0010, IntPtr.Zero, IntPtr.Zero); } catch { }
-                    if (!Process.WaitForExit(2500))
-                    {
-                        try
-                        {
-                            if (!Process.HasExited)
-                            {
-                                Log.Info($"会话进程未响应关闭请求，强制结束进程树 PID={SafePid(Process)}");
-                                Process.Kill(true); Process.WaitForExit(5000);
-                            }
-                        }
-                        catch (Exception ex) { Log.Warn("强制结束会话进程失败：" + ex.Message); }
-                    }
-                }
-            }
-            catch { }
+            EndLaunchedProcess(Process, GameHwnd);
             // 根进程已退出时 Process 是接管的子进程；还要清掉账本里剩余的本次产生进程（启动器、辅助进程、尚未出窗的候选）。
             // CleanupOwnedRemaining 逐个核对创建时间，PID 被复用的无关进程 / 启动前已存在的进程不会被误杀。
             if (_launch is not null)
@@ -946,6 +995,33 @@ public sealed class NativeEmbedSession : IDisposable
             Detach();
         }
         try { Process.Dispose(); } catch { }
+    }
+
+    /// <summary>
+    /// 结束本次会话自己启动的目标进程（只作用于传入的 Process 对象，不按进程名找）：已退出直接返回；
+    /// 否则先发 WM_CLOSE 请游戏正常落盘退出，等 graceMs（默认 2.5s）仍未退才 Kill(entireProcessTree:true) 并最多再等 5s。
+    /// 加载期窗口线程忙/还没嵌入完成时也走同一路径，避免关宿主后留下本次启动的游戏；异常记日志返回 false。
+    /// </summary>
+    internal static bool EndLaunchedProcess(Process process, IntPtr hwnd, int gracefulWaitMs = 2500)
+    {
+        try
+        {
+            if (process.HasExited) return true;
+            try { if (hwnd != IntPtr.Zero && IsWindow(hwnd)) PostMessage(hwnd, 0x0010, IntPtr.Zero, IntPtr.Zero); } catch { }
+            if (process.WaitForExit(gracefulWaitMs)) return true;
+            try
+            {
+                if (!process.HasExited)
+                {
+                    Log.Info($"会话进程未响应关闭请求，强制结束进程树 PID={SafePid(process)}");
+                    process.Kill(true);
+                    process.WaitForExit(5000);
+                }
+                return process.HasExited;
+            }
+            catch (Exception ex) { Log.Warn("强制结束会话进程失败：" + ex.Message); return false; }
+        }
+        catch (Exception ex) { Log.Warn("结束会话进程出错：" + ex.Message); return false; }
     }
 
     public void Dispose()

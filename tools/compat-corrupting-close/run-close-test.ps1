@@ -15,7 +15,8 @@ param(
     [string]$HostExe = '',
     [string]$GameRoot = '',
     [double]$CloseAtSec = -1,
-    [double]$CloseAfterEmbedMs = -1
+    [double]$CloseAfterEmbedMs = -1,
+    [double]$CloseOnFirstGameMs = -1
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
@@ -383,7 +384,7 @@ try {
     $rcActions = @()
     $hostSeen = $null; $hostAt = -1.0; $obsAt = -1.0; $observed = $false
     $done = $false
-    $script:closeArmed = $false; $script:closeDue = 0.0
+    $script:closeArmed = $false; $script:closeDue = 0.0; $script:procCloseArmed = $false; $script:procCloseDue = 0.0
     while ($script:sw.Elapsed.TotalSeconds -lt $WaitSec -and -not $done) {
         $swNow = $script:sw.Elapsed.TotalSeconds
         $allProc = @(Get-AllProcesses)
@@ -397,6 +398,7 @@ try {
             } else { $procTrack[$id].lastSeenSec = [math]::Round($swNow, 2) }
         }
         $liveIds = @($liveGame | ForEach-Object { [int]$_.ProcessId })
+        if (-not $script:procCloseArmed -and $CloseOnFirstGameMs -ge 0 -and $procTrack.Count -gt 0) { $script:procCloseArmed = $true; $script:procCloseDue = $swNow + $CloseOnFirstGameMs / 1000.0; Note ("关闭计划：首次看到游戏进程后再等 {0}ms（约 t+{1:0.00}s）关闭宿主" -f $CloseOnFirstGameMs, $script:procCloseDue) }
         $rec.gameProcessCounts += [ordered]@{ t = [math]::Round($swNow, 2); pids = $liveIds }
         # ---- GTBox 顶层窗口/覆盖层 ----
         $gtWins = @([CompatTriage.WinProbe]::WindowsOf($script:appPid))
@@ -442,6 +444,7 @@ try {
             }
         }
         if (-not $done -and $CloseAtSec -ge 0 -and $swNow -ge $CloseAtSec) { $done = $true; Note ("关闭计划：到达 t+{0:0.00}s 关闭宿主（加载期）" -f $swNow) }
+        if (-not $done -and $script:procCloseArmed -and $swNow -ge $script:procCloseDue) { $done = $true; Note ("关闭计划：首次见进程后到时 t+{0:0.00}s 关闭宿主（启动中）" -f $swNow) }
         if (-not $done -and $script:closeArmed -and $swNow -ge $script:closeDue) { $done = $true; Note ("关闭计划：嵌入后到时 t+{0:0.00}s 关闭宿主" -f $swNow) }
         # ---- 真实交互动作（点击/按键/滚轮，仅作用于本次隔离宿主/副本）----
         while ($script:actionIdx -lt $actions.Count -and $swNow -ge [double]$actions[$script:actionIdx].atSec) {
@@ -534,12 +537,16 @@ try {
     $close['action'] = $action; $close['sent'] = $sent; $close['actionAt'] = Now-Iso
     Note ("关闭测试：{0} sent={1}；隔离游戏进程={2}" -f $action, $sent, ($ourPidsBefore -join ','))
     $swc = [Diagnostics.Stopwatch]::StartNew()
-    $gameGoneMs = -1; $hostGoneMs = -1; $fgMs = -1
+    $gameGoneMs = -1; $hostGoneMs = -1; $fgMs = -1; $actualGameGoneMs = -1
     $mainHwndLong = [long]$main.hwndValue
     $closeSamples = @()
     while ($swc.Elapsed.TotalSeconds -lt 18) {
         $allNow = @(Get-AllProcesses)
         $gameNow = @(Get-OurGameProcesses $allNow)
+        # task-171：WMI ExecutablePath 在进程被安全软件卡在创建早期可能为空，Get-OurGameProcesses 会漏掉真残留；
+        # 额外按 exe 名 + 隔离副本路径（命令行或可读路径）核对“实际”是否还有本次副本进程。
+        $namedNow = @($allNow | Where-Object { $_.Name -ieq $s.relExe -and ((([string]$_.ExecutablePath) -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase)) -or ((([string]$_.CommandLine) -and ([string]$_.CommandLine).IndexOf($gameRootSlash, [StringComparison]::OrdinalIgnoreCase) -ge 0))) })
+        if ($actualGameGoneMs -lt 0 -and $namedNow.Count -eq 0 -and $swc.ElapsedMilliseconds -gt 120) { $actualGameGoneMs = [int]$swc.ElapsedMilliseconds }
         $hostAlive = $false
         foreach ($hh in $hostHwnds) { if ([CompatTriage.WinProbe]::IsWindow([IntPtr][long]$hh)) { $hostAlive = $true } }
         $fg = [CompatTriage.WinProbe]::GetForegroundWindow()
@@ -549,16 +556,18 @@ try {
         if ($hostGoneMs -lt 0 -and -not $hostAlive) { $hostGoneMs = [int]$swc.ElapsedMilliseconds }
         if ($fgMs -lt 0 -and $isMainFg) { $fgMs = [int]$swc.ElapsedMilliseconds }
         if (($closeSamples.Count -eq 0) -or ($swc.ElapsedMilliseconds - $closeSamples[-1].ms -ge 150)) {
-            $closeSamples += [ordered]@{ ms = [int]$swc.ElapsedMilliseconds; liveGamePids = @($gameNow | ForEach-Object { [int]$_.ProcessId }); hostAlive = $hostAlive; hostVisibleTitles = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like 'GTBox · *' } | ForEach-Object title); mainIsForeground = $isMainFg; mainVisible = $mi.visible; mainIconic = $mi.iconic; fgHwnd = [CompatTriage.WinProbe]::Hex($fg) }
+            $closeSamples += [ordered]@{ ms = [int]$swc.ElapsedMilliseconds; liveGamePids = @($gameNow | ForEach-Object { [int]$_.ProcessId }); namedGamePids = @($namedNow | ForEach-Object { [int]$_.ProcessId }); hostAlive = $hostAlive; hostVisibleTitles = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like 'GTBox · *' } | ForEach-Object title); mainIsForeground = $isMainFg; mainVisible = $mi.visible; mainIconic = $mi.iconic; fgHwnd = [CompatTriage.WinProbe]::Hex($fg) }
         }
         if ($gameGoneMs -ge 0 -and $hostGoneMs -ge 0 -and $fgMs -ge 0) { break }
         Start-Sleep -Milliseconds 80
     }
     Start-Sleep -Milliseconds 700
     $close['observeMs'] = [int]$swc.ElapsedMilliseconds; $close['gameGoneMs'] = $gameGoneMs; $close['hostGoneMs'] = $hostGoneMs; $close['mainForegroundMs'] = $fgMs
+    $close['actualGameGoneMs'] = $actualGameGoneMs
     $close['samples'] = $closeSamples
     $allAfter = @(Get-AllProcesses)
     $gameAfter = @(Get-OurGameProcesses $allAfter)
+    $namedAfter = @($allAfter | Where-Object { $_.Name -ieq $s.relExe -and ((([string]$_.ExecutablePath) -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase)) -or ((([string]$_.CommandLine) -and ([string]$_.CommandLine).IndexOf($gameRootSlash, [StringComparison]::OrdinalIgnoreCase) -ge 0))) })
     $appNow = @($allAfter | Where-Object { [int]$_.ProcessId -eq $script:appPid } | Select-Object -First 1)
     $appAlive = $appNow.Count -gt 0
     $oldHostsAlive = @($hostHwnds | Where-Object { [CompatTriage.WinProbe]::IsWindow([IntPtr][long]$_) })
@@ -569,7 +578,7 @@ try {
     $close['mainAfter'] = [ordered]@{ visible = $miFinal.visible; iconic = $miFinal.iconic; enabled = $miFinal.enabled; isForeground = ($fgFinal.ToInt64() -eq $mainHwndLong); rect = $miFinal.rect }
     $close['foregroundAfter'] = [ordered]@{ hwnd = [CompatTriage.WinProbe]::Hex($fgFinal); pid = $fgInfo.pid; process = $fgInfo.process; title = $fgInfo.title }
     $close['foregroundAfterIsOwnPid'] = ([int]$fgInfo.pid -eq [int]$script:appPid)
-    $rec.after = [ordered]@{ observedAt = Now-Iso; appAlive = $appAlive; appPid = if ($appNow.Count -gt 0) { [int]$appNow[0].ProcessId } else { 0 }; appPath = if ($appNow.Count -gt 0) { $appNow[0].ExecutablePath } else { '' }; oldHostWindowsAlive = $oldHostsAlive; hostVisibleTitles = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like 'GTBox · *' } | ForEach-Object title); residualGameProcesses = @($gameAfter | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine) }
+    $rec.after = [ordered]@{ observedAt = Now-Iso; appAlive = $appAlive; appPid = if ($appNow.Count -gt 0) { [int]$appNow[0].ProcessId } else { 0 }; appPath = if ($appNow.Count -gt 0) { $appNow[0].ExecutablePath } else { '' }; oldHostWindowsAlive = $oldHostsAlive; hostVisibleTitles = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like 'GTBox · *' } | ForEach-Object title); residualGameProcesses = @($gameAfter | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine); namedGameProcesses = @($namedAfter | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine) }
     if ($miFinal.visible) {
         [void][CompatTriage.WinProbe]::Capture([IntPtr]$mainHwndLong, (Join-Path $evDir '05-after-close.png'), $true)
         $afterBtns = @(Get-UIAElements $mainHwndLong | Where-Object { $_.type -eq 'Button' -and $_.name } | ForEach-Object { $_.name })
@@ -591,6 +600,9 @@ finally {
         $allFin = @(Get-AllProcesses)
         foreach ($gp in @(Get-OurGameProcesses $allFin)) {
             try { Stop-Process -Id ([int]$gp.ProcessId) -Force -ErrorAction Stop; $cleanup.killedGamePids += [int]$gp.ProcessId; Note "finally 清理隔离副本残留 PID=$($gp.ProcessId)（仅测试副本）" } catch { }
+        }
+        foreach ($gp in @($allFin | Where-Object { $_.Name -ieq $s.relExe -and ((([string]$_.ExecutablePath) -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase)) -or ((([string]$_.CommandLine) -and ([string]$_.CommandLine).IndexOf($gameRootSlash, [StringComparison]::OrdinalIgnoreCase) -ge 0))) })) {
+            try { Stop-Process -Id ([int]$gp.ProcessId) -Force -ErrorAction Stop; $cleanup.killedGamePids += [int]$gp.ProcessId; Note "finally 清理隔离副本命名残留 PID=$($gp.ProcessId)（仅测试副本）" } catch { }
         }
         if ($script:appPid) {
             $ap = @($allFin | Where-Object { [int]$_.ProcessId -eq $script:appPid } | Select-Object -First 1)

@@ -2,26 +2,24 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **73** / 部分 **7** / 未测 **0**（合计 80）。
+- 统计：已测 **75** / 部分 **5** / 未测 **0**（合计 80）。
 
 ## 未测（0）
 
 | # | 引擎 | 标题 | 说明 |
 |---|---|---|---|
 
-## 部分（7）
+## 部分（5）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
-| 14 | unity | Arrival of the Goddess v1.05 | Unity Mono Arrival of the Goddess v1.05（3.281GB）：round12 H1.87.34干净轮r3 t10~80（7时点foreign0/own fg、游戏Responding=True）嵌入UnityWndClass 1264×711/1.7778，子窗恒暗luma7.16/std3.17/dark0.9966/8色、整窗OCR仅标题，CPU1.55→3.58s缓慢上升/WS150.8→158.1MB，未到菜单；**同副本裸启同参数**窗口1280×750/client1264×711，t10~108s亦恒暗luma9.42/dark0.9234/23色、OCR仅标题，未到菜单→**非H独有，不判H P0**；H关闭999ms回原/ownPid/残留0；样本自身暗屏/超慢加载原因待定，可玩性未验；r1/r2 H轮受Electron/Sunmeadow foreignGtbox=1污染作废 |
 | 22 | renpy | HeroPartyMustFall | RenPy HeroPartyMustFall：仅裸启失败（样本自带 traceback: could not find label start）；H 未验 |
 | 23 | godot | InterdimensionalTFRogueWIN | Godot InterdimensionalTFRogueWIN：new-games-godot 仅静态（文本全在二进制资源，无可用安全副本），未真机 |
-| 29 | godot | Project Hadal V0.2.5 | Godot Project Hadal：godot-real-compat 仅安全副本历史实测被闸拦（4.5+ 重压缩 p_buffer 失败），H 注入未验 |
 | 42 | godot | ZombieSurvivalGame-v0.2-windows | Godot ZombieSurvivalGame：godot-real-compat 仅静态（PCK 文件表加密提取 0 条），未真机 |
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（73）
+## 已测（75）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
@@ -38,6 +36,7 @@
 | 11 | unity | Above The Immortality Realm | Unity IL2CPP Above The Immortality Realm：本轮 library5 裸启+H 注入通过（仅到标题页） |
 | 12 | unity | Adelaide_Inn_v1.0 | Unity Mono+Naninovel Adelaide_Inn_v1.0（顶层无AutoTranslator/ReiPatcher）：round9 H1.87.31无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t8白亮启动luma245.68/33色→t16/24稳定菜单luma80.62/77.59、colors501/498，OCR THE INN/English/NEW GAME/CONTINUE/CG GALLERY/SETTINGS/CREDITS/EXIT/Copyright@2019 NTRMAN；foreign0/own fg、游戏Responding=True CPU1.41→6.16s；关闭1538ms回原/ownPid/残留0）；仅到菜单，未点/翻译未验 |
 | 13 | unity | Adelaide_Remake_v1.01 | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Adelaide_Remake_v1.01：round8b r3无并发干净轮通过——嵌入UnityWndClass 1264×711，t8~16过渡→t24~40稳定菜单luma115.8~116.7/1568~1571色，OCR v1.01（中文）/开始/回忆/赞助/仅限成人/Copyright@2021 NTRMAN；foreign0/own fg、Responding=True CPU0.67→5.97s、关闭980ms回原/ownPid/残留0；round8 r1/r2污染作废；菜单中文归因预装补丁或内置未验，未点菜单/翻译未验 |
+| 14 | unity | Arrival of the Goddess v1.05 | Unity Mono+Naninovel Arrival of the Goddess v1.05（3.281GB）：round12 H1.87.34+裸启曾同暗屏（旧）；round22 task167 H1.87.37实际安装版真机复验通过（**仅H1.87.37实际复验，H1.87.38未重测**）：真实UIA注入→Naninovel 0字节Settings可逆自愈（0B Settings.json改名.gtbox-empty-bak-20261222-234148-902，备份留玩家LocalLow不自动清理；重建Settings 1051B SHA FBB30D37…85569F3；GlobalSave.nson 2103B原hash未动；Player.log无NRE）；t10暗→t16 luma21.19/117色可读Start→t24 luma46.62/std35.27/dark0.0092/255色 OCR Press or Click anywhere to Start/Language English/Arrival of the Goddess…，t32/38稳；关闭1512ms回原/ownPid/残留0；真实LocalLow已镜像还原为原0B Settings（旧备份留外部after-run-profile，真实Saves无bak）；**自愈仅对严格0字节Naninovel Settings；外置默认LaunchGame真机入口未验（当前UI无绑定，仅编译+helper单测）；未点Start/主菜单/正文/翻译/存档/缩放；证据 docs\evidence\arrival-h18737-verify-2026-12-22.md + tools\compat-arrival\evidence\selfheal-h18737\** |
 | 15 | twine | Ashfall RPG v0.6.4 | Twine Ashfall：game-compat-triage（WebFile 宿主/OCR/关闭通过） |
 | 16 | unity | CampWithMomExtend | Unity Mono CampWithMomExtend：round11 H1.87.33无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t8暗启动luma5.88/14色→t16 Loading luma0.25/12色→t24/32英文菜单luma88.10/88.11、colors755/746，OCR Language English/Start/Continue/Gallery/Config/Quit/©2021 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.59→3.84s WS116→197MB；关闭1066ms回原/ownPid/残留0）；仅到菜单/未点/翻译未验 |
 | 17 | unity | Chona | Unity Mono Chona：round10 H1.87.32无并发长采样t10~85（foreign0/own fg，游戏Responding=True但CPU t20起冻结1.33s/WS135.7MB恒定）；嵌入UnityWndClass 1264×711，t10 luma0.19/7色→t20~85恒luma0.28/std5.16/dark0.996/15色，OCR仅Chona/Loading，≥90s未到菜单；**P0确认**：同副本裸启同参数t6成人警告OCR→t≈18~20s标题屏 luma113.05/728色 OCR Chona/English/Click Anywhere to Start/NTRMAN，至58s稳定；H关闭1010ms回原/ownPid/游戏残留0；未改产品/裸启未验翻译 |
@@ -50,6 +49,7 @@
 | 26 | unity | Mother's_Lessons_v1.0（杂兵七夜汉化版本） | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Mother's Lessons：round6 H1.87.28 无并发重测 pass（嵌入1264×711，t24~50菜单OCR稳定，关闭983ms回主窗、残留0）；首轮污染作废 |
 | 27 | godot | ponedec-pinkie | Godot ponedec-pinkie：godot-real-compat / godot-safe-copy-visual / native桥回归 |
 | 28 | unity | Portals Of Phereon | Unity Mono+BepInEx Portals Of Phereon：round6 H1.87.28 无并发长采样t10~110 pass（中文免责声明OCR/455色，关闭1473ms回主窗、残留0；H1.87.27近黑未复现）；禁Doorstop副本clean r2亦pass |
+| 29 | godot | Project Hadal V0.2.5 | Godot Project Hadal V0.2.5（库ExePath Project Hadal V0.3141.exe，原件目录592MB含V0.2.5/V0.3141）：round15 H1.87.38真实注入一轮（隔离副本library5\games\hadal，V0.3141原件hash45EE130E…同原件未改/未重打包）——H PID15660启动V0.3141（--resolution1264x711 --windowed）；**t8~24加载重（CPU6.7→21.83s、WS296.8→415.9MB、私有升1.2GB、游戏Responding=False）且foreignGtbox=1（它方debug GTBox pid25636）/fg=dwm或它方，不作有效帧**；**t32~60 foreign0、fg=本游戏#18224(t32)/本H#15660(t45,60)，嵌入Engine title Project Hadal rect328,140,800×600(4:3原生)稳定，luma45.02/std38.73/dark0.25/colors220恒定，游戏Responding=True CPU22.38→23.73s WS437/私2GB；OCR空（无可读标题/菜单文字）**；关闭1523ms回原/ownPid/残留0。仅1轮试测：确认H1.87.38可启动/嵌入/渲染/关闭原版Godot4.5 exe（历史闸拦是安全重写副本专属，非原版注入）；未确认标题/菜单/可玩/正文/翻译。 |
 | 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（RuralHomecoming2）：round12 H1.87.34无并发干净通过（嵌入UnityWndClass 最终client1264×711/1.7778；t8暗底启动图luma18.33/27色→t16 Loading luma0.25/12色→t24/32英文主菜单luma71.45/71.35、std45.8、dark≈0.0004、colors514/520，OCR Language English/Rural Homecoming 2/Start/Continue/Gallery/Config/Credits/Quit/©2021 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.55→3.53s WS117.7→194.5MB；关闭1069ms回原/ownPid/残留0）；仅到菜单/未点/翻译未验 |
 | 31 | godot | Sachiko's Theory of Happiness | Godot Sachiko's Theory of Happiness（单exe约199MB，Godot4.7.0）：round14 H1.87.37无并发注入通过到标题/菜单——游戏SachikoNoKoufukuron.exe PID26980于t+5.64s嵌入Engine title='幸子の幸福論' 1264×711/1.7778；t8/16/24/32/45/60 foreign0/own fg（t8本游戏#26980，t16~60本H#12256）；t8启动图luma111.64/std24.19/20色 OCR Honey Jam → t16~60菜单luma38.02/std≈41.9/dark≈0.12/35色，整窗OCR Sachiko's Theory of Happiness+日文菜单乱序（含設定/終了），子窗OCR同类日文；游戏Responding=True CPU5.02→7.05s WS264MB；关闭917/917/917ms回原/ownPid/残留0；未点进正文/未验翻译；早期仅安全副本裸启，本轮H已验证 |
 | 32 | vxace | sayoko | VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过） |

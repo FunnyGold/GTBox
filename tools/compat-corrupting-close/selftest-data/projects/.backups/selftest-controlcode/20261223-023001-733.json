@@ -1,0 +1,26 @@
+{
+  "LastPatchBackupId": null,
+  "GameId": "selftest-controlcode",
+  "GameTitle": "Code",
+  "EngineId": "mv",
+  "SourceLang": "ja",
+  "TargetLang": "zh-CN",
+  "ProviderId": "echo",
+  "CreatedAt": 0,
+  "UpdatedAt": 1797964201687,
+  "Revision": 1,
+  "Segments": [
+    {
+      "Id": "c1",
+      "File": "Map001.json",
+      "Locator": "1",
+      "Original": "勇者が\\N[1]に%2した",
+      "Translated": "",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    }
+  ]
+}

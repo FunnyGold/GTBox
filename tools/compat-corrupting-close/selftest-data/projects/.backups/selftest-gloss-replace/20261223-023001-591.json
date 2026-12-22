@@ -1,0 +1,50 @@
+{
+  "LastPatchBackupId": null,
+  "GameId": "selftest-gloss-replace",
+  "GameTitle": "Replace",
+  "EngineId": "mv",
+  "SourceLang": "ja",
+  "TargetLang": "zh-CN",
+  "ProviderId": "echo",
+  "CreatedAt": 0,
+  "UpdatedAt": 1797964201186,
+  "Revision": 2,
+  "Segments": [
+    {
+      "Id": "p1",
+      "File": "Map001.json",
+      "Locator": "1",
+      "Original": "勇者が来た",
+      "Translated": "英雄来了",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "p2",
+      "File": "Map001.json",
+      "Locator": "2",
+      "Original": "勇者は強い",
+      "Translated": "英雄很强，英雄万岁",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "p3",
+      "File": "Map001.json",
+      "Locator": "3",
+      "Original": "村人",
+      "Translated": "村民",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    }
+  ]
+}

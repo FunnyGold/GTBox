@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Project HadaI VO 2 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕
+BOX	10	5	146	16	0 Project HadaI VO 2
+BOX	946	7	191	12	原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕

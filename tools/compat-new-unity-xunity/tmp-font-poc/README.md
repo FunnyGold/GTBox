@@ -1,4 +1,4 @@
-# Bastion TMP CJK Font POC2（hardened v0.3.0，experimental only）
+﻿# Bastion TMP CJK Font POC2（hardened v0.3.0，experimental only）
 
 > **实验工具，不是产品功能，默认不启用。** 仅在本仓库 `tools\compat-new-unity-xunity\` 与外部隔离副本 `bastion-font-poc` 验证；不改主产品/安装器/游戏原件。已验证环境：BepInEx 5.4.23.2 + XUnity.AutoTranslator 5.6.1 + Unity 2021.3 / TMP 1.4.0（Bastion 隔离副本），Windows x64。其它 Unity/TMP/BepInEx 版本未验证。
 
@@ -19,7 +19,7 @@ Bastion 的 New Game 剧情由 TMP（TextMeshPro）渲染，但游戏自带 TMP 
    ```powershell
    $env:GTBOX_TMP_CJK_FONT = 'C:\Windows\Fonts\NotoSansCJK-Regular.otf'
    ```
-2. **插件旁配置**：在 `GtboxTmpCjkPoc2.dll` 同目录创建 `font-path.txt`（参考 `font-path.example.txt`），第一行非 `#`/`;` 非空内容写绝对路径。环境变量存在时覆盖此文件。
+2. **插件旁配置**：在 `GtboxTmpCjkPoc2.dll` 同目录创建 `font-path.txt`（参考 `font-path.example.txt`），第一行非 `#`/`;` 非空内容写绝对路径。环境变量存在时覆盖此文件。**该路径已在隔离 Bastion 真机闭环**（v0.3.0、无 env、Noto OTF 有效路径 → 剧情无 tofu，见 `docs\evidence\bastion-tmp-font-localconfig-2026-12-23.md`）；env 优先级亦快验（env 无效时覆盖有效配置并 fail-open）。
 3. 两者都没有 → 插件只输出一条 `Warning`，**不启用**，游戏正常。
 
 字体要求：存在、可读、非符号链接/重解析点的普通文件；扩展名只接受 `.otf`/`.ttf`（**不接受** `.ttc`/`.woff` 等）；大小 16 KiB–64 MiB；文件名不能含 bold/italic/oblique/black/heavy/thin/light/medium/semi/demi/extra 等非 Regular 字样；`FontEngine.LoadFontFace(path,90)` 必须返回 `Success (0)` 且 face style（若有）包含 `Regular`。

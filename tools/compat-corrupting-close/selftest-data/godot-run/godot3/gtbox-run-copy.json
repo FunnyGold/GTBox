@@ -1,0 +1,28 @@
+{
+  "GameId": "godot3",
+  "SourceExe": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-corrupting-close\\selftest-data\\selftest-runtimeprep\\godot3-game\\g.exe",
+  "SourcePack": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-corrupting-close\\selftest-data\\selftest-runtimeprep\\godot3-game\\g.pck",
+  "RunExe": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-corrupting-close\\selftest-data\\godot-run\\godot3\\g.exe",
+  "Copied": [
+    "g.exe",
+    "g.pck"
+  ],
+  "SafeTextOnly": true,
+  "ValuesChanged": 1,
+  "FilesChanged": 1,
+  "ChangedPaths": [
+    "g.pck"
+  ],
+  "FilledTranslations": 1,
+  "WrittenTranslations": 1,
+  "SkippedOrUnmatched": 0,
+  "ProjectEntriesTotal": 1,
+  "ProjectEntriesByExt": {
+    ".json": 1
+  },
+  "UnwrittenByReason": {},
+  "SkippedCompanions": [],
+  "CompanionFiles": 0,
+  "CompanionBytes": 0,
+  "BuiltAt": "2026-12-23T02:30:39+08:00"
+}

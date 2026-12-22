@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using GTBox.Core.Runtime;
 
 namespace GTBox.App;
@@ -97,5 +98,38 @@ public static partial class SelfTest
         var tiny = EmbedDisplay.Fit(1920, 1080, 500, 100, false);
         Check("内嵌尺寸：极端比例下宽高不为 0", tiny.width > 0 && tiny.height > 0,
             $"{tiny.width}×{tiny.height}");
+
+        // ⑨ 宿主关闭清理决策：加载中/已嵌入结束本次启动游戏；接管/手动脱离/嵌入失败保持不杀
+        Check("关闭清理：已嵌入或加载中（未脱离/未失败/非接管）应结束本次启动的游戏",
+            NativeHostWindow.ShouldEndGameOnHostClose(true, false, false, false)
+            && NativeHostWindow.ShouldEndGameOnHostClose(false, false, false, false)
+            , "ok");
+        Check("关闭清理：接管的既存进程/用户脱离/嵌入失败不结束游戏",
+            !NativeHostWindow.ShouldEndGameOnHostClose(true, true, false, false)
+            && !NativeHostWindow.ShouldEndGameOnHostClose(true, false, true, false)
+            && !NativeHostWindow.ShouldEndGameOnHostClose(false, false, true, false)
+            && !NativeHostWindow.ShouldEndGameOnHostClose(false, false, false, true), "ok");
+        // ⑩ 合成进程：不响应关闭的子进程经宽限后被 Kill(true) 结束；已正常退出（exit=7）的原样返回、退出码不变
+        Process? stubborn = null, normal = null;
+        try
+        {
+            stubborn = Process.Start(new ProcessStartInfo("powershell.exe", "-NoProfile -NonInteractive -Command \"Start-Sleep -Seconds 60\"")
+            { UseShellExecute = false, CreateNoWindow = true });
+            if (stubborn is not null)
+            {
+                var killed = NativeEmbedSession.EndLaunchedProcess(stubborn, IntPtr.Zero, 200) && stubborn.HasExited;
+                Check("关闭清理：不响应关闭的合成子进程在宽限后被结束进程树", killed,
+                    $"pid={stubborn.Id} exited={stubborn.HasExited}");
+            }
+            else Check("关闭清理：不响应关闭的合成子进程在宽限后被结束进程树", false, "启动失败");
+            normal = Process.Start(new ProcessStartInfo("cmd.exe", "/c exit 7") { UseShellExecute = false, CreateNoWindow = true });
+            if (normal is not null) normal.WaitForExit(5000);
+            var untouched = normal is not null && NativeEmbedSession.EndLaunchedProcess(normal, IntPtr.Zero, 100);
+            Check("关闭清理：已正常退出的合成子进程不被改动（exit=7）",
+                normal is not null && untouched && normal.HasExited && normal.ExitCode == 7,
+                normal is null ? "启动失败" : $"exit={normal.ExitCode}");
+        }
+        catch (Exception ex) { Check("关闭清理：合成子进程自检", false, ex.Message); }
+        finally { try { stubborn?.Dispose(); normal?.Dispose(); } catch { } }
     }
 }

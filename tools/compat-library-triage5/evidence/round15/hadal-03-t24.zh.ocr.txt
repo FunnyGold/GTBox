@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Project HadaI VO 2 未 丿 汀 〕
+BOX	10	5	146	16	0 Project HadaI VO 2
+BOX	1067	8	70	11	未 丿 汀 〕

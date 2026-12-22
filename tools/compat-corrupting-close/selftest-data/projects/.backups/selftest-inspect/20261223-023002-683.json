@@ -1,0 +1,50 @@
+{
+  "LastPatchBackupId": null,
+  "GameId": "selftest-inspect",
+  "GameTitle": "Inspect",
+  "EngineId": "mv",
+  "SourceLang": "ja",
+  "TargetLang": "zh-CN",
+  "ProviderId": "echo",
+  "CreatedAt": 0,
+  "UpdatedAt": 1797964202275,
+  "Revision": 1,
+  "Segments": [
+    {
+      "Id": "u1",
+      "File": "Map001.json",
+      "Locator": "1",
+      "Original": "勇者が来た",
+      "Translated": "那人来了",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "u2",
+      "File": "Map001.json",
+      "Locator": "2",
+      "Original": "勇者は強い",
+      "Translated": "英雄很强",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "u3",
+      "File": "Map001.json",
+      "Locator": "3",
+      "Original": "村人が来た",
+      "Translated": "村民来了",
+      "Kind": "message",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    }
+  ]
+}
