@@ -41,5 +41,9 @@
 - **② Maze Cave 2（真实`E:\Other\Game\合集\New\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\RJ01432892\Maze Cave 2\Maze_Cave_2.exe`，Unity Mono4.694GB，H未覆盖）**：H PID10072，游戏PID23408+UnityCrashHandler7260；t8 H占位页；**t+12.23s嵌入`UnityWndClass title='Maze_Cave_2' rect328,195,1264×711 winAspect1.7778`**（启动参数`-screen-fullscreen 0 -screen-width1264 -screen-height711`）；t16–60全部foreignGtbox=[]、own fg（t8前H，t16本游戏，t24–60本H）；子窗 **luma35.41/36.17/35.98/36.09/36.07、colors848/872/860/861/868**（有渲染深色标题/系统菜单，非黑非白）；整窗OCR读到标题`Maze Cave 2`及中文菜单`新遊戲/設定/離開`（含OCR噪声；子窗OCR空）；游戏RespondingTrue CPU持续增长/WS稳定；无error串。关闭 **gameGone=hostGone=mainForeground1510ms**、returnedTrue/ownPid/残留0。→到标题/系统菜单渲染，无黑屏/卡死P0；未点菜单/正文/翻译；菜单日文/英文OCR部分乱序。
 - **未验/边界**：两真实样本未点进正文/存档/缩放/H翻译；无人工目视；库盘点不逐一启动152目录（含工具/依赖）；新增真实候选后续可继续triage；仅E:\Other\Game未复制未备份。
 
-## 5. 最终交付（待构建补齐）
-- 版本1.87.40；产品源码改动仅NativeEmbedSession.cs+SelfTest.EmbedDisplay.cs（800ms重扫竞态收紧）；其余为真实 Arrival 自愈验证/真实Bastion缺口报告/E:\Other\Game实际库triage/tools；待主代理集成Rebuild Debug/selftest、Release/Setup/H安装/H selftest/UIA/commit、同步镜像（保留前5版，本轮新增1.87.40后镜像应保留1.87.38/1.87.39/1.87.40；工作根dist只留1.87.40）、清理旧版按规则。
+## 5. 最终交付记录（2026-12-23 07:28）
+- 代码提交 `eef3b2737123237d72d5a81a62398c754d8d3e65`（1.87.40；docs收尾提交后续补记）。**产品源码仅2文件**：NativeEmbedSession.cs(+42/-18)、SelfTest.EmbedDisplay.cs(+11，2断言)；其余为真实Arrival自愈报告/工具、Bastion实际缺口报告/工具DLL、E:\Other\Game实际库triage报告/证据/runner。
+- Debug Rebuild 0错误；仓库根+全新数据 **1507/1507 PASS exit0**（`H:\File\DeepSeek\gtbox-audit-20261223\round44-selftest-debug\logs\selftest-20261223-064738.log`）。
+- H 安装版（Setup来自干净eef3b273）：GUI/CLI **1.87.40+eef3b2737123237d72d5a81a62398c754d8d3e65**；**H selftest 首次 1506/1506 PASS exit0**（`h18740-selftest\logs\selftest-20261223-072520.log`）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、exit0**（`round44-uia-smoke-H18740`一次通过）。
+- 产物：GTBox-1.87.40-Setup.exe **95,801,260B（91.4MB）**；zip **105,021,578B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.39，只留1.87.40（仅1版）**；**镜像 E:\LinShi\AI\DSH\软件\GTBox\dist 保留 1.87.38 / 1.87.39 / 1.87.40 共3版（≤5）**，1.87.40最新包已复制；镜像git随后ff-only到docs收尾提交；未push GitHub/未Release/未签名（公开最新仍v1.87.18）。
+- 本轮真实改动：真实Arrival LocalLow已自然自愈为合法Settings1051B+自然0B备份（**真实用户环境已改善，不再还原坏状态**）；真实Bastion未改动（纯原版缺基础）；E:\Other\Game两真实新样本运行后新修改文件数0；无复制/无备份。**原始#19极冷启进程创建卡住残留仍开放**（r24early复现，next优先）；800ms快速重启竞态仅纯函数未真机；H1.87.40最终仅H selftest首次/UIA/版本确认，未用最终H重跑游戏真机（真实游戏验证用H1.87.39）。
