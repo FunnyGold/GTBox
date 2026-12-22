@@ -33,5 +33,9 @@
 - **T1复现相关产品缺陷**：隔离Debug+trace，加载/嵌入转换早期 **t+3.24s** 关闭宿主，trace `session pid=23032 embedded=False adopted=False killGame=False; Stop(False) after 4ms`；`gameGoneMs=-1 residualGamePids=[23032]`，PID23032活到runner finally；`hostGoneMs=3328/mainForeground=3328ms`主窗回前。**根因强候选**：`NativeHostWindow.OnClosing` 用 `killGame = s.IsEmbedded && !s.AdoptedExisting`，加载完成前`IsEmbedded=False`被当作“不杀”（但用户未点脱离窗口/非既存接管），`Stop(false)`只Detach→留游戏进程。原始冷启H日志无强杀行与此路径吻合，但修复未验证。
 - **报告§3候选修（未构建/未验证/已回退，留待下轮）**：`ShouldEndGameOnHostClose = !AdoptedExisting && (IsEmbedded || (!userDetached && !embedFailed))` + `_embedFailed`跟踪 + `Stop(true)`抽 `EndLaunchedProcess(WM_CLOSE→2500ms→Kill(entireProcessTree:true)→Wait5000)`；需验证t+1~3s启动中/t+3~5s加载中/嵌入后/warm关闭，并回归Unity/MZ样本、补自检；P2保持未闭环，不能算已解决。
 
-## 5. 最终交付（待构建补齐）
-- 版本1.87.38；**无产品行为源码改动**（仅版本号与tools/文档/报告）；Chona临时trace/未验证重构已回退；待主代理集成Rebuild Debug/selftest、Release/Setup/H安装/H selftest/UIA/commit/dist与最终记录。
+## 5. 最终交付记录（2026-12-23 01:28）
+- 代码提交 `99a00ae940412151207b2a8826735cbb03235b59`（1.87.38；docs收尾提交后续补记）。**无产品行为源码改动**：Chona临时trace/未验证重构已回退，产品源码与1.87.37相同（仅版本号递增）；本轮改动为tools/报告/验收文档/测试工具。
+- Debug 1.87.38+源码构建0错误；仓库根+全新隔离数据 **首次selftest 1501/1501 PASS exit0**（round42-selftest-debug\logs\selftest-20261223-011330.log）。
+- H 安装版（Setup来自干净99a00ae9）GUI/CLI **1.87.38+99a00ae940412151207b2a8826735cbb03235b59**；**H selftest 首次 1500/1500 PASS、exit0**（`h18738-selftest\logs\selftest-20261223-012503.log`）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round42-uia-smoke-H18738一次通过）。
+- 产物：GTBox-1.87.38-Setup.exe **95,786,391B（91.3MB）**；zip **104,990,882B（100MB）**；保持排除docs/evidence瘦身。两处dist保留 **1.87.37/1.87.38**；dev/main+主仓库clean。**1.87.19–1.87.38均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机：Arrival H1.87.37实际安装版复验通过（备份/重建/标题t24 luma46.62/关1512ms/真实LocalLow恢复0字节）；Bastion TMP POC2硬化三组隔离真机（env Noto无tofu；缺/坏字体fail-open游戏正常，仅tools）；H库Round14 H1.87.37实际版（#6 MV官方demo/#31 Sachiko Godot干净通过）；#19加载期关闭隔离Debug T1复现但未闭环，产品回退。最终H1.87.38仅H selftest首次/UIA冒烟+版本确认，未重跑游戏真机；无活动GTBox/Game/注入器窗口。
