@@ -1,0 +1,13 @@
+ENGINE=en-US
+TEXT=Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish to continue, select Decline and exit. I am 18 or older • Accept Decline and exit Espaöol
+BOX	34	8	214	11	Corrupting_your_Guild_Demo_O.3
+BOX	499	221	279	30	Corrupting my Guild
+BOX	567	278	143	13	ADULTS ONLY 18+
+BOX	325	320	611	18	This game contains sexual content and adult themes. It is intended exclusively for
+BOX	326	347	179	17	people aged 18 or older.
+BOX	326	399	614	17	By accepting, you confirm that you are at least 18 years old and wish to access this
+BOX	326	425	586	17	content. If you do not meet this requirement or do not wish to continue, select
+BOX	326	451	124	13	Decline and exit.
+BOX	550	507	180	17	I am 18 or older • Accept
+BOX	581	577	119	13	Decline and exit
+BOX	611	642	56	18	Espaöol

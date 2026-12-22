@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/project_to_map.py",
+  "project": {
+    "game_title": "JustanNPC0.2",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN"
+  },
+  "selection_mode": "observed_capture_ranked",
+  "project_segments": 975,
+  "excluded_segments": 0,
+  "failed_segments": 0,
+  "semantic_valid_segments": 975,
+  "normalization_changed_originals": 188,
+  "original_with_square_brackets": 84,
+  "duplicate_keys_same_translation": 43,
+  "duplicate_occurrences_same_translation": 110,
+  "conflicting_translation_keys": 0,
+  "conflicting_translation_segments": 0,
+  "eligible_unique_keys": 636,
+  "map_entries": 14,
+  "omitted_due_to_bridge_cap": 0,
+  "skipped_reason_counts": {
+    "from_too_long": 11,
+    "normalization_not_wire_exact": 188,
+    "to_edge_ascii_whitespace": 36
+  },
+  "capture": {
+    "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m9\\raw-early-inject-check\\capture.jsonl",
+    "distinct_nonempty_captured_texts": 35,
+    "captured_event_count": 47,
+    "matched_project_distinct_keys": 14,
+    "matched_project_captured_events_before_cap": 14,
+    "selected_keys_observed_events": 14,
+    "selected_unique_event_coverage": 0.2978723404255319
+  },
+  "selected": [
+    {
+      "key": "-Added gallery to the main menu.",
+      "translated": "【中】汉化测试文本：-Added gallery to the main menu.",
+      "first_segment_index": 0,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o1737:33",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Adjusted head positioning on the arousal bar.",
+      "translated": "【中】汉化测试文本：-Adjusted head positioning on the arousa",
+      "first_segment_index": 1,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o1778:47",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Fixed fullscreen aspect ratio scaling.",
+      "translated": "【中】汉化测试文本：-Fixed fullscreen aspect ratio scaling.",
+      "first_segment_index": 2,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o1833:40",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Updated Violet’s character sprite.",
+      "translated": "【中】汉化测试文本：-Updated Violet’s character sprite.",
+      "first_segment_index": 3,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o1881:38",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Fixed minor bugs.",
+      "translated": "【中】汉化测试文本：-Fixed minor bugs.",
+      "first_segment_index": 4,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o1927:19",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Main story expanded with a new NTR scene featuring Violet.",
+      "translated": "【中】汉化测试文本：-Main story expanded with a new NTR scen",
+      "first_segment_index": 5,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o1967:60",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-New NPC story content, including a scene with Vivian.",
+      "translated": "【中】汉化测试文本：-New NPC story content, including a scen",
+      "first_segment_index": 6,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2035:55",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Chapter One story changes.",
+      "translated": "【中】汉化测试文本：-Chapter One story changes.",
+      "first_segment_index": 7,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2098:28",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-New area: The Town.",
+      "translated": "【中】汉化测试文本：-New area: The Town.",
+      "first_segment_index": 8,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2134:21",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-New quest.",
+      "translated": "【中】汉化测试文本：-New quest.",
+      "first_segment_index": 9,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2163:12",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-4 new scenes (Violet, Helen ×2, Mika) with 7 animations",
+      "translated": "【中】汉化测试文本：-4 new scenes (Violet, Helen ×2, Mika) w",
+      "first_segment_index": 10,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2221:58",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Building in the VR world (player home + Helen’s bakery)",
+      "translated": "【中】汉化测试文本：-Building in the VR world (player home +",
+      "first_segment_index": 11,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2287:59",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-NPC home invitations (Helen only for now)",
+      "translated": "【中】汉化测试文本：-NPC home invitations (Helen only for no",
+      "first_segment_index": 12,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2354:43",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "-Bug fixes and improvements",
+      "translated": "【中】汉化测试文本：-Bug fixes and improvements",
+      "first_segment_index": 13,
+      "occurrences_in_project": 1,
+      "file": "pck|.godot/exported/133200997/export-0b4c9d596ced222e2e9d92a9f64719e7-changelog_menu.scn",
+      "locator": "o2463:28",
+      "observed_captured_count": 1
+    }
+  ],
+  "wire_limits": {
+    "max_entries": 64,
+    "max_from_utf8_bytes": 127,
+    "max_to_utf8_bytes": 255
+  }
+}

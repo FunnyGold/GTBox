@@ -1,0 +1,9 @@
+ENGINE=en-US
+TEXT=Arrival of the Goddess vl.OS Language: Build VI .05 Arrival OF i H É• Goddesg right 02024-2025 NIRMAN
+BOX	34	8	186	9	Arrival of the Goddess vl.OS
+BOX	37	117	63	16	Language:
+BOX	27	763	64	10	Build VI .05
+BOX	159	364	241	66	Arrival
+BOX	408	410	97	14	OF i H É•
+BOX	253	416	322	83	Goddesg
+BOX	1098	759	157	15	right 02024-2025 NIRMAN

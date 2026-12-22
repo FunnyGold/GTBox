@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/run_project.py",
+  "ok": true,
+  "status": "ok",
+  "exit_code": 0,
+  "project": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n-verify\\data-mobhent\\projects\\7449be18caf38a476dc32d941cef4405.project.json",
+  "game": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\m4-mobhent\\Mobhent.exe",
+  "output_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-mobhent-real",
+  "observe_seconds": 18.0,
+  "baseline": {
+    "source": "reused",
+    "capture": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m10\\runs\\mobhent-observed\\capture.jsonl",
+    "controller_started": false,
+    "stopped_clean": null
+  },
+  "map": {
+    "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-mobhent-real\\generated.map",
+    "report": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-mobhent-real\\map-report.json",
+    "entries": 1,
+    "eligible_unique_keys": 6890,
+    "selected": [
+      {
+        "key": "SYSTEM",
+        "observed_captured_count": 1
+      }
+    ],
+    "capture": {
+      "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m10\\runs\\mobhent-observed\\capture.jsonl",
+      "distinct_nonempty_captured_texts": 22,
+      "captured_event_count": 103,
+      "matched_project_distinct_keys": 1,
+      "matched_project_captured_events_before_cap": 1,
+      "selected_keys_observed_events": 1,
+      "selected_unique_event_coverage": 0.009708737864077669
+    }
+  },
+  "live": {
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-mobhent-real\\live",
+    "controller_started": true,
+    "stopped_clean": true,
+    "map_entries": 1,
+    "start_health": {
+      "state": "running",
+      "bucket": "godot_4_7_2_mobhent_x64",
+      "pid": 26732,
+      "hooks_installed": true,
+      "skipped_reason": null,
+      "injector_exit_code": null,
+      "target_alive": true,
+      "report_ready": false,
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-mobhent-real\\live"
+    },
+    "report": {
+      "target_pid": 26732,
+      "requested_suspended_injection": true,
+      "hooks_bootstrap_seen_before_resume": true,
+      "primary_thread_resumed": true,
+      "translation_maps_configured": [
+        {
+          "from": "SYSTEM",
+          "to": "【中】汉化测试文本：SYSTEM"
+        }
+      ],
+      "ring_produced_captured": 76,
+      "ring_consumed_captured": 76,
+      "ring_produced_applied": 1,
+      "ring_consumed_applied": 1,
+      "ring_dropped_full": 0,
+      "ring_unconsumed": 0,
+      "ring_consumer_bad_events": 0,
+      "ring_consumer_write_errors": 0,
+      "map_reload_attempts": 0,
+      "map_reload_success": 0,
+      "map_reload_errors": 0,
+      "alive_after_observe": true,
+      "unload_worker_clean": true,
+      "module_unloaded": true,
+      "alive_after_unload": true,
+      "terminated_by_test_harness": true
+    },
+    "report_file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-mobhent-real\\live\\injection.json",
+    "applied": 1
+  },
+  "errors": [],
+  "project_info": {
+    "file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n-verify\\data-mobhent\\projects\\7449be18caf38a476dc32d941cef4405.project.json",
+    "game_title": "Mobhent-0.2.4",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN",
+    "segments": 8849,
+    "semantic_valid_segments": 8693,
+    "eligible_unique_keys": 6890
+  },
+  "totals": {
+    "project_segments": 8849,
+    "eligible_unique_keys": 6890,
+    "map_entries": 1,
+    "captured": 76,
+    "consumed": 76,
+    "applied": 1,
+    "dropped_full": 0
+  }
+}

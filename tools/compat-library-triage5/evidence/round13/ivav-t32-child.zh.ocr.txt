@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=GT 日 本 詒 EngIish
+BOX	1198	2	26	13	GT
+BOX	597	305	70	22	日 本 詒
+BOX	587	368	90	25	EngIish

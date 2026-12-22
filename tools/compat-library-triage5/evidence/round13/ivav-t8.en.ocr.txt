@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=[SLG.E*I 'VAV -2nd Girl._ver1.2.o
+BOX	35	7	222	12	[SLG.E*I 'VAV -2nd Girl._ver1.2.o

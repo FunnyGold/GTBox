@@ -113,6 +113,8 @@ public sealed class NativeEmbedSession : IDisposable
             };
         }
 
+        // 仅 Naninovel 0 字节 Settings：启动前改名备份让游戏重建；失败只告警，不阻塞。
+        NaninovelEmptySettingsGuard.TryHeal(game.ExePath);
         // 默认 UseShellExecute=false：实测 shell 启动在本机会卡几十秒（新拷贝的大 exe 尤其明显），
         // 直接 CreateProcess 秒开。只有直接启动失败（如需要提权）才退回 shell。
         var rootDir = Path.GetDirectoryName(Path.GetFullPath(game.ExePath))!;

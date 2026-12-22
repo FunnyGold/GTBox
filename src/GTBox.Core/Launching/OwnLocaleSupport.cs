@@ -274,6 +274,7 @@ public static class OwnLocaleSupport
         if (workDir.Length == 0 || !Directory.Exists(workDir))
             return Failed("找不到游戏工作目录：" + workDir);
 
+        GTBox.Core.Runtime.NaninovelEmptySettingsGuard.TryHeal(exe);
         var options = new OwnLocaleLaunchOptions
         {
             ExecutablePath = exe,

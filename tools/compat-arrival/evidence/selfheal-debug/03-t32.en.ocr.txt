@@ -1,0 +1,10 @@
+ENGINE=en-US
+TEXT=Arrival of the Goddess vl.OS Language: Build VI .05 Arrival Goddesg Press or Click anywhere to Start NT.RMAN
+BOX	34	8	186	9	Arrival of the Goddess vl.OS
+BOX	37	117	63	16	Language:
+BOX	27	763	64	10	Build VI .05
+BOX	159	364	241	66	Arrival
+BOX	253	416	322	83	Goddesg
+BOX	215	541	43	15	Press
+BOX	323	542	198	18	or Click anywhere to Start
+BOX	1201	762	54	10	NT.RMAN

@@ -1,0 +1,10 @@
+ENGINE=zh-Hans-CN
+TEXT=0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 * is gøme is iG 薊 0 n · char.aeter;s in t hi.s 9 ” 号 a-r.e ad.u'ts. T1his game is intended fo 疒 adu.lt•.s.. Min.0 5 ar•e prohibited p.烹动跖@09 9 皿 已 酐 丿 ： 父 二 0 巧 03 《 4 〕
+BOX	10	5	247	16	0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0
+BOX	342	316	340	26	* is gøme is iG 薊 0 n ·
+BOX	419	381	157	20	char.aeter;s
+BOX	380	415	368	26	in t hi.s 9 ” 号 a-r.e ad.u'ts.
+BOX	367	480	512	26	T1his game is intended fo 疒 adu.lt•.s..
+BOX	379	514	330	26	Min.0 5 ar•e prohibited
+BOX	479	548	258	26	p.烹动跖@09 9 皿
+BOX	1009	8	128	11	已 酐 丿 ： 父 二 0 巧 03 《 4 〕

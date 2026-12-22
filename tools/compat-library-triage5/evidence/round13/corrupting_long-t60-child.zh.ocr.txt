@@ -1,0 +1,20 @@
+ENGINE=zh-Hans-CN
+TEXT=Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and exit Espaö01 yGOld @提不起劲 明 E 方 舟 北 宅 - DeadlOCk te 玖 世 Cry 下 or MO
+BOX	336	108	279	30	Corrupting my GuiId
+BOX	404	165	143	13	ADULTS ONLY · 18 +
+BOX	162	207	611	18	This game contains sexual content and adult themes. 长 is intended exclusively for
+BOX	163	234	160	17	people aged 18 or 0 尾
+BOX	163	286	614	17	By accepti ng, you confirm that you are at least 18 years Old and wish tO access this
+BOX	163	312	586	17	content. If you dO not meet this requirement or dO not wish tO continue, select
+BOX	163	338	123	13	Decline and exit.
+BOX	387	394	180	17	丨 am 18 or older · Accept
+BOX	417	464	120	13	Decline and exit
+BOX	447	529	57	18	Espaö01
+BOX	1123	5	37	14	yGOld
+BOX	1119	50	69	14	@提不起劲
+BOX	1125	151	39	10	明 E 方 舟
+BOX	1119	234	27	13	北 宅
+BOX	1118	336	51	8	- DeadlOCk
+BOX	1124	420	12	10	te
+BOX	1119	602	28	13	玖 世
+BOX	1124	658	53	10	Cry 下 or MO

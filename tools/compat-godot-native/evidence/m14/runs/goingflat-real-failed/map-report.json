@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/project_to_map.py",
+  "project": {
+    "game_title": "Going Flat",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN"
+  },
+  "selection_mode": "observed_capture_ranked",
+  "project_segments": 23451,
+  "excluded_segments": 1527,
+  "failed_segments": 0,
+  "semantic_valid_segments": 21924,
+  "normalization_changed_originals": 19,
+  "original_with_square_brackets": 0,
+  "duplicate_keys_same_translation": 129,
+  "duplicate_occurrences_same_translation": 129,
+  "conflicting_translation_keys": 0,
+  "conflicting_translation_segments": 0,
+  "eligible_unique_keys": 20103,
+  "map_entries": 7,
+  "omitted_due_to_bridge_cap": 0,
+  "skipped_reason_counts": {
+    "excluded": 1527,
+    "from_too_long": 160,
+    "normalization_not_wire_exact": 19,
+    "to_edge_ascii_whitespace": 1522
+  },
+  "capture": {
+    "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m7\\goingflat-controller\\capture.jsonl",
+    "distinct_nonempty_captured_texts": 9,
+    "captured_event_count": 9,
+    "matched_project_distinct_keys": 7,
+    "matched_project_captured_events_before_cap": 7,
+    "selected_keys_observed_events": 7,
+    "selected_unique_event_coverage": 0.7777777777777778
+  },
+  "selected": [
+    {
+      "key": "ON THE RIG",
+      "translated": "【中】汉化测试文本：ON THE RIG",
+      "first_segment_index": 3391,
+      "occurrences_in_project": 1,
+      "file": "i18n/en.json",
+      "locator": "0fb6b8daf840",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "Six months. One phone.",
+      "translated": "【中】汉化测试文本：Six months. One phone.",
+      "first_segment_index": 3662,
+      "occurrences_in_project": 1,
+      "file": "i18n/en.json",
+      "locator": "13086cc46bdf",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "Going Flat is an adult story with explicit content.",
+      "translated": "【中】汉化测试文本：Going Flat is an adult story with explic",
+      "first_segment_index": 3777,
+      "occurrences_in_project": 1,
+      "file": "i18n/en.json",
+      "locator": "148ff617e8fc",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "No",
+      "translated": "【中】汉化测试文本：No",
+      "first_segment_index": 12770,
+      "occurrences_in_project": 1,
+      "file": "i18n/en.json",
+      "locator": "816c52fd2bdd",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "Yes, I'm 18 or older",
+      "translated": "【中】汉化测试文本：Yes, I'm 18 or older",
+      "first_segment_index": 15005,
+      "occurrences_in_project": 1,
+      "file": "i18n/en.json",
+      "locator": "9bb291daf666",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "WAITING ON THE PHONE",
+      "translated": "【中】汉化测试文本：WAITING ON THE PHONE",
+      "first_segment_index": 16645,
+      "occurrences_in_project": 1,
+      "file": "i18n/en.json",
+      "locator": "af5a3f2151c3",
+      "observed_captured_count": 1
+    },
+    {
+      "key": "Are you 18 or older?",
+      "translated": "【中】汉化测试文本：Are you 18 or older?",
+      "first_segment_index": 22046,
+      "occurrences_in_project": 1,
+      "file": "i18n/en.json",
+      "locator": "ef067d2bdf75",
+      "observed_captured_count": 1
+    }
+  ],
+  "wire_limits": {
+    "max_entries": 64,
+    "max_from_utf8_bytes": 127,
+    "max_to_utf8_bytes": 255
+  }
+}

@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 * 0 矿 人 物 上 矿 。 临 成 才 彳 《 L 唁 已 酐 丿 ： 父 二 0 巧 03 《 4 〕
+BOX	10	5	247	16	0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0
+BOX	323	397	548	35	* 0 矿 人 物 上 矿 。
+BOX	354	517	619	36	临 成 才 彳 《 L 唁
+BOX	1009	8	128	11	已 酐 丿 ： 父 二 0 巧 03 《 4 〕

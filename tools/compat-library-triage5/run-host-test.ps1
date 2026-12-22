@@ -1,5 +1,5 @@
 ﻿#requires -Version 5.1
-# H1.87.34 库未测样本 triage：真实 H 安装版 + library5 隔离副本/data/home。
+# H1.87.36 巨型/剩余样本 triage：真实 H 安装版 + library5 隔离副本/data/home。
 # 支持多时点采样、子窗裁切 OCR、真实点击/按键/滚轮；只读 H 安装 exe，数据全部隔离。
 param(
     [Parameter(Mandatory = $true)][string]$Key,
@@ -66,6 +66,8 @@ $samples = @{
     'queen'      = @{ relExe = 'The Queen.exe'; engine = 'unity'; engineName = 'Unity'; title = 'The_Queen_v1.1'; observe = 22.0 }
     'rh2'        = @{ relExe = 'RuralHomecoming2.exe'; engine = 'unity'; engineName = 'Unity'; title = 'RH2-Win64-Release'; observe = 22.0 }
     'arrival'    = @{ relExe = 'ArrivaloftheGoddess.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Arrival of the Goddess v1.05'; observe = 22.0 }
+    'corrupting' = @{ relExe = 'Corrupting_your_Guild_Demo_0.3.exe'; engine = 'godot'; engineName = 'Godot'; title = 'Corrupting_your_Guild_Demo_0.3'; observe = 22.0 }
+    'ivav'       = @{ relExe = 'IVAV2.exe'; engine = 'unity'; engineName = 'Unity'; title = '[SLG.官中] IVAV -2nd Girl-_Ver1.2.0'; observe = 22.0 }
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]
@@ -77,9 +79,9 @@ $gameExe = Join-Path $gameRoot $s.relExe
 if (-not (Test-Path -LiteralPath $gameExe)) { throw "隔离副本不存在：$gameExe" }
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
 $tagSuffix = if ($Tag) { "-$Tag" } else { '' }
-$dataDir = Join-Path $runnerRoot "data\$Key-h18734$tagSuffix"
-$homeDir = Join-Path $runnerRoot "home\$Key-h18734$tagSuffix"
-$evDir = Join-Path $runnerRoot "evidence\$Key-h18734$tagSuffix"
+$dataDir = Join-Path $runnerRoot "data\$Key-h18736$tagSuffix"
+$homeDir = Join-Path $runnerRoot "home\$Key-h18736$tagSuffix"
+$evDir = Join-Path $runnerRoot "evidence\$Key-h18736$tagSuffix"
 
 function Assert-OurPath([string]$p) {
     $full = [IO.Path]::GetFullPath($p)

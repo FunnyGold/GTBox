@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=Corrupting_your_Guild_Demo_O.3
+BOX	34	8	214	11	Corrupting_your_Guild_Demo_O.3

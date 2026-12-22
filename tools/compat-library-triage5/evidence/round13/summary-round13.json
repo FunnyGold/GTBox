@@ -1,0 +1,1482 @@
+{
+  "ivav": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\ivav-h18736",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72133991,
+      "lastWriteTime": "2026-12-22T22:17:12.0000000+08:00",
+      "fileVersion": "1.87.36.0",
+      "productVersion": "1.87.36+19e874ff6c431bd787db58e9a7a2c609a7923d6a",
+      "sha256": "0575BA7C406FFC4D2576E42427ABA9B3FCF285CB1C581A3C1331DEC8140082E7"
+    },
+    "status": "observed",
+    "appPid": 25824,
+    "processes": [
+      {
+        "pid": 3592,
+        "name": "IVAV2.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ivav\\IVAV2.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ivav\\IVAV2.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.65,
+        "lastSeenSec": 60.32
+      },
+      {
+        "pid": 26020,
+        "name": "UnityCrashHandler64.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ivav\\UnityCrashHandler64.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\ivav\\UnityCrashHandler64.exe\" --attach 3592 2836201017344",
+        "firstSeenSec": 2.38,
+        "lastSeenSec": 60.32
+      }
+    ],
+    "embedded": {
+      "atSec": 6.63,
+      "window": {
+        "hwndValue": 1444404,
+        "hwnd": "0x160A34",
+        "pid": 3592,
+        "tid": 25512,
+        "cls": "UnityWndClass",
+        "title": "IVAV2",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x503C4",
+        "owner": "0x0",
+        "rootOwner": "0x1908D0",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.2,
+        "foregroundAtStage": {
+          "pid": 3592,
+          "process": "IVAV2",
+          "title": "IVAV2"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 25824,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 253.8,
+            "privateMB": 134,
+            "threads": 22,
+            "handles": 601
+          },
+          {
+            "pid": 3592,
+            "name": "IVAV2",
+            "responding": true,
+            "cpuSec": 1.44,
+            "workingSetMB": 176.2,
+            "privateMB": 336.1,
+            "threads": 108,
+            "handles": 1063
+          },
+          {
+            "pid": 26020,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 102.81,
+          "stdLuma": 59.93,
+          "darkRatio": 0.001,
+          "nearWhiteRatio": 0,
+          "distinctColors": 75
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 249.24,
+          "stdLuma": 26.21,
+          "darkRatio": 0.0001,
+          "nearWhiteRatio": 0.9284,
+          "distinctColors": 168
+        },
+        "hostOCR_zh_excerpt": "0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 * 0 矿 人 物 上 矿 。 临 成 才 彳 《 L 唁 已 酐 丿 ： 父 二 0 巧 03 《 4 〕",
+        "hostOCR_en_excerpt": "[SLG.E*I 'VAV -2nd Girl._ver1.2.o",
+        "childOCR_excerpt": "* 2 作 甜 7 彳 彐 矿@，，"
+      },
+      "t16": {
+        "atSec": 16.46,
+        "foregroundAtStage": {
+          "pid": 25824,
+          "process": "GTBox",
+          "title": "GTBox · [SLG.官中] IVAV -2nd Girl-_Ver1.2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 25824,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 253.8,
+            "privateMB": 134,
+            "threads": 22,
+            "handles": 601
+          },
+          {
+            "pid": 3592,
+            "name": "IVAV2",
+            "responding": true,
+            "cpuSec": 1.62,
+            "workingSetMB": 183.6,
+            "privateMB": 300.6,
+            "threads": 108,
+            "handles": 1067
+          },
+          {
+            "pid": 26020,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 243.12,
+          "stdLuma": 38.47,
+          "darkRatio": 0.0003,
+          "nearWhiteRatio": 0.7687,
+          "distinctColors": 175
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 249.45,
+          "stdLuma": 27.57,
+          "darkRatio": 0.0003,
+          "nearWhiteRatio": 0.9432,
+          "distinctColors": 168
+        },
+        "hostOCR_zh_excerpt": "0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 * is gøme is iG 薊 0 n · char.aeter;s in t hi.s 9 ” 号 a-r.e ad.u'ts. T1his game is intended fo 疒 adu.lt•.s.. Min.0 5 ar•e prohibited p.烹动跖@09 9 皿 已 酐 丿 ： 父 二 0 巧 03 《 4 〕",
+        "hostOCR_en_excerpt": "[SLG.E*I 'VAV -2nd Girl._ver1.2.o * This game is intended for adults. Min.or.s are prohibited fr.em playing this game.",
+        "childOCR_excerpt": "* fihis game is 诉 iG 豆 O.n · 庶 char.aeter;s T1his game is intended fo 疒 ad.ul&t•s.. Min.0 5 ar•e prohibited fngm p, a. i09 this gaue."
+      },
+      "t24": {
+        "atSec": 24.49,
+        "foregroundAtStage": {
+          "pid": 25824,
+          "process": "GTBox",
+          "title": "GTBox · [SLG.官中] IVAV -2nd Girl-_Ver1.2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 25824,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 253.8,
+            "privateMB": 133.9,
+            "threads": 20,
+            "handles": 601
+          },
+          {
+            "pid": 3592,
+            "name": "IVAV2",
+            "responding": true,
+            "cpuSec": 2.11,
+            "workingSetMB": 198.6,
+            "privateMB": 323.6,
+            "threads": 108,
+            "handles": 1067
+          },
+          {
+            "pid": 26020,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 44.58,
+          "stdLuma": 90.44,
+          "darkRatio": 0.7815,
+          "nearWhiteRatio": 0.0117,
+          "distinctColors": 67
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 5.59,
+          "stdLuma": 31,
+          "darkRatio": 0.9594,
+          "nearWhiteRatio": 0.0071,
+          "distinctColors": 43
+        },
+        "hostOCR_zh_excerpt": "0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 0 已 酐 丿 ： 父 二 0 巧 03 《 4 〕 日 本 藉 EngIish 0",
+        "hostOCR_en_excerpt": "[SLG.E*I 'VAV -2nd Girl._ver1.2.o a*tä English",
+        "childOCR_excerpt": "GT 日 本 詒 EngIish"
+      },
+      "t32": {
+        "atSec": 32.11,
+        "foregroundAtStage": {
+          "pid": 25824,
+          "process": "GTBox",
+          "title": "GTBox · [SLG.官中] IVAV -2nd Girl-_Ver1.2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 25824,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 253.8,
+            "privateMB": 133.9,
+            "threads": 19,
+            "handles": 598
+          },
+          {
+            "pid": 3592,
+            "name": "IVAV2",
+            "responding": true,
+            "cpuSec": 2.17,
+            "workingSetMB": 199.1,
+            "privateMB": 323.6,
+            "threads": 108,
+            "handles": 1066
+          },
+          {
+            "pid": 26020,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.8,
+            "threads": 3,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 44.58,
+          "stdLuma": 90.44,
+          "darkRatio": 0.7815,
+          "nearWhiteRatio": 0.0117,
+          "distinctColors": 67
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 5.59,
+          "stdLuma": 31,
+          "darkRatio": 0.9594,
+          "nearWhiteRatio": 0.0071,
+          "distinctColors": 43
+        },
+        "hostOCR_zh_excerpt": "0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 0 已 酐 丿 ： 父 二 0 巧 03 《 4 〕 日 本 藉 EngIish 0",
+        "hostOCR_en_excerpt": "[SLG.E*I 'VAV -2nd Girl._ver1.2.o a*tä English",
+        "childOCR_excerpt": "GT 日 本 詒 EngIish"
+      },
+      "t45": {
+        "atSec": 45.41,
+        "foregroundAtStage": {
+          "pid": 25824,
+          "process": "GTBox",
+          "title": "GTBox · [SLG.官中] IVAV -2nd Girl-_Ver1.2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 25824,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.98,
+            "workingSetMB": 254,
+            "privateMB": 133.9,
+            "threads": 20,
+            "handles": 601
+          },
+          {
+            "pid": 3592,
+            "name": "IVAV2",
+            "responding": true,
+            "cpuSec": 2.41,
+            "workingSetMB": 199.7,
+            "privateMB": 323.6,
+            "threads": 107,
+            "handles": 1064
+          },
+          {
+            "pid": 26020,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.8,
+            "threads": 3,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 44.58,
+          "stdLuma": 90.44,
+          "darkRatio": 0.7815,
+          "nearWhiteRatio": 0.0117,
+          "distinctColors": 67
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 5.59,
+          "stdLuma": 31,
+          "darkRatio": 0.9594,
+          "nearWhiteRatio": 0.0071,
+          "distinctColors": 43
+        },
+        "hostOCR_zh_excerpt": "0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 0 已 酐 丿 ： 父 二 0 巧 03 《 4 〕 日 本 藉 EngIish 0",
+        "hostOCR_en_excerpt": "[SLG.E*I 'VAV -2nd Girl._ver1.2.o a*tä English",
+        "childOCR_excerpt": "GT 日 本 詒 EngIish"
+      },
+      "t60": {
+        "atSec": 60.32,
+        "foregroundAtStage": {
+          "pid": 25824,
+          "process": "GTBox",
+          "title": "GTBox · [SLG.官中] IVAV -2nd Girl-_Ver1.2.0"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 25824,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.73,
+            "workingSetMB": 255.2,
+            "privateMB": 133.9,
+            "threads": 17,
+            "handles": 602
+          },
+          {
+            "pid": 3592,
+            "name": "IVAV2",
+            "responding": true,
+            "cpuSec": 2.5,
+            "workingSetMB": 199.7,
+            "privateMB": 323.5,
+            "threads": 104,
+            "handles": 1064
+          },
+          {
+            "pid": 26020,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.1,
+            "privateMB": 1.8,
+            "threads": 3,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 44.37,
+          "stdLuma": 90.39,
+          "darkRatio": 0.7815,
+          "nearWhiteRatio": 0.0117,
+          "distinctColors": 69
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 5.59,
+          "stdLuma": 31,
+          "darkRatio": 0.9594,
+          "nearWhiteRatio": 0.0071,
+          "distinctColors": 43
+        },
+        "hostOCR_zh_excerpt": "0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 0 已 酐 丿 ： 父 二 0 巧 03 《 4 〕 日 本 藉 EngIish 0",
+        "hostOCR_en_excerpt": "[SLG.E*I 'VAV -2nd Girl._ver1.2.o a*tä English",
+        "childOCR_excerpt": "GT 日 本 詒 EngIish"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 861,
+      "hostGoneMs": 861,
+      "mainForegroundMs": 861,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x140956",
+        "pid": 25824,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T22:54:20.3163923+08:00",
+      "appAlive": true,
+      "appPid": 25824,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T22:54:21.8122068+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 25824
+    }
+  },
+  "corrupting_long": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\corrupting-h18736-long",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72133991,
+      "lastWriteTime": "2026-12-22T22:17:12.0000000+08:00",
+      "fileVersion": "1.87.36.0",
+      "productVersion": "1.87.36+19e874ff6c431bd787db58e9a7a2c609a7923d6a",
+      "sha256": "0575BA7C406FFC4D2576E42427ABA9B3FCF285CB1C581A3C1331DEC8140082E7"
+    },
+    "status": "observed",
+    "appPid": 14204,
+    "processes": [
+      {
+        "pid": 25964,
+        "name": "Corrupting_your_Guild_Demo_0.3.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\corrupting\\Corrupting_your_Guild_Demo_0.3.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\corrupting\\Corrupting_your_Guild_Demo_0.3.exe\" --resolution 1264x711 --windowed",
+        "firstSeenSec": 0.84,
+        "lastSeenSec": 120.67
+      }
+    ],
+    "embedded": {
+      "atSec": 8.45,
+      "window": {
+        "hwndValue": 2624046,
+        "hwnd": "0x280A2E",
+        "pid": 25964,
+        "tid": 19084,
+        "cls": "Engine",
+        "title": "Corrupting my Guild",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x30D18",
+        "owner": "0x0",
+        "rootOwner": "0x20D7A",
+        "style": "0x56000000",
+        "exStyle": "0x00040010",
+        "rect": [
+          328,
+          203,
+          1264,
+          696
+        ],
+        "client": [
+          1264,
+          696
+        ],
+        "clientOrigin": [
+          328,
+          203
+        ],
+        "aspect": 1.8160919540229885,
+        "clientAspect": 1.8160919540229885
+      }
+    },
+    "stages": {
+      "t10": {
+        "atSec": 10.11,
+        "foregroundAtStage": {
+          "pid": 25964,
+          "process": "Corrupting_your_Guild_Demo_0.3",
+          "title": "Corrupting my Guild"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.91,
+            "workingSetMB": 253.6,
+            "privateMB": 134.4,
+            "threads": 22,
+            "handles": 595
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 33.47,
+            "workingSetMB": 370.5,
+            "privateMB": 472.6,
+            "threads": 46,
+            "handles": 735
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.28,
+          "stdLuma": 82.56,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 132
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t20": {
+        "atSec": 20.5,
+        "foregroundAtStage": {
+          "pid": 14204,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.91,
+            "workingSetMB": 252.7,
+            "privateMB": 133.2,
+            "threads": 20,
+            "handles": 595
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 33.56,
+            "workingSetMB": 370.5,
+            "privateMB": 440.1,
+            "threads": 46,
+            "handles": 736
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.28,
+          "stdLuma": 82.56,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 132
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t30": {
+        "atSec": 30.03,
+        "foregroundAtStage": {
+          "pid": 14204,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.91,
+            "workingSetMB": 252.6,
+            "privateMB": 133.1,
+            "threads": 18,
+            "handles": 591
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 33.77,
+            "workingSetMB": 370.1,
+            "privateMB": 440.1,
+            "threads": 45,
+            "handles": 734
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.28,
+          "stdLuma": 82.56,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 132
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t40": {
+        "atSec": 40.31,
+        "foregroundAtStage": {
+          "pid": 14204,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.92,
+            "workingSetMB": 252.6,
+            "privateMB": 133.1,
+            "threads": 18,
+            "handles": 591
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 33.91,
+            "workingSetMB": 370,
+            "privateMB": 440,
+            "threads": 44,
+            "handles": 731
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.28,
+          "stdLuma": 82.56,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 132
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 57.39,
+          "stdLuma": 48.82,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0.0012,
+          "distinctColors": 132
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "1 0 ： 45 用 / 20 〕 3 / 26 04 、 项 目 中 VOL. LVI 1 VOI 换 a i 一 样 能 用 VoL. LVI 1 vol 不 过 我 的 目 的 是 ai 记 忆 库 还 有 个 人 的 知 识 库 昨 天 00 ℃ 7 VoL. LVI 1 vol 我 的 思 路 是 把 Notion 当 成 AI 的 外 置 记 忆 库 和 个 人 知 识 库 。 平 时 正 常 和 GPT 聊 天 、 研 究 东 西 ， 遇 到 值 得 保 存 的 知 讠 只 就 讠 上 它 整 理 进"
+      },
+      "t50": {
+        "atSec": 50.31,
+        "foregroundAtStage": {
+          "pid": 26124,
+          "process": "JustanNPC_0.2",
+          "title": ""
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.06,
+            "workingSetMB": 250.6,
+            "privateMB": 131.5,
+            "threads": 19,
+            "handles": 594
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 34.2,
+            "workingSetMB": 370,
+            "privateMB": 440,
+            "threads": 44,
+            "handles": 731
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.31,
+          "stdLuma": 82.57,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 136
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t60": {
+        "atSec": 60.97,
+        "foregroundAtStage": {
+          "pid": 11540,
+          "process": "explorer",
+          "title": ""
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.84,
+            "workingSetMB": 260.7,
+            "privateMB": 139.9,
+            "threads": 17,
+            "handles": 595
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 34.45,
+            "workingSetMB": 370,
+            "privateMB": 439.9,
+            "threads": 40,
+            "handles": 724
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 68.25,
+          "stdLuma": 83.15,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 150
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 35.04,
+          "stdLuma": 41.7,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 134
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t70": {
+        "atSec": 70.69,
+        "foregroundAtStage": {
+          "pid": 17376,
+          "process": "PowerToys.MouseWithoutBordersHelper",
+          "title": ""
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 8.08,
+            "workingSetMB": 260.1,
+            "privateMB": 139.1,
+            "threads": 15,
+            "handles": 595
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 34.62,
+            "workingSetMB": 370,
+            "privateMB": 439.9,
+            "threads": 40,
+            "handles": 724
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.62,
+          "stdLuma": 82.83,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 147
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t80": {
+        "atSec": 80.03,
+        "foregroundAtStage": {
+          "pid": 14204,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 8.08,
+            "workingSetMB": 260.1,
+            "privateMB": 139,
+            "threads": 14,
+            "handles": 592
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 34.77,
+            "workingSetMB": 370,
+            "privateMB": 439.9,
+            "threads": 40,
+            "handles": 724
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.62,
+          "stdLuma": 82.83,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 147
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t90": {
+        "atSec": 90.64,
+        "foregroundAtStage": {
+          "pid": 14204,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 8.08,
+            "workingSetMB": 260.1,
+            "privateMB": 139,
+            "threads": 14,
+            "handles": 592
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 34.97,
+            "workingSetMB": 370,
+            "privateMB": 439.9,
+            "threads": 40,
+            "handles": 724
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.62,
+          "stdLuma": 82.83,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 147
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t105": {
+        "atSec": 105.22,
+        "foregroundAtStage": {
+          "pid": 14204,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 8.08,
+            "workingSetMB": 260.1,
+            "privateMB": 139,
+            "threads": 14,
+            "handles": 592
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 35.2,
+            "workingSetMB": 370,
+            "privateMB": 439.9,
+            "threads": 40,
+            "handles": 724
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.62,
+          "stdLuma": 82.83,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 147
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      },
+      "t120": {
+        "atSec": 120.67,
+        "foregroundAtStage": {
+          "pid": 14204,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 14204,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 8.08,
+            "workingSetMB": 260.1,
+            "privateMB": 139,
+            "threads": 13,
+            "handles": 590
+          },
+          {
+            "pid": 25964,
+            "name": "Corrupting_your_Guild_Demo_0.3",
+            "responding": true,
+            "cpuSec": 35.56,
+            "workingSetMB": 370,
+            "privateMB": 439.9,
+            "threads": 40,
+            "handles": 724
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 67.62,
+          "stdLuma": 82.83,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 147
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 696,
+          "meanLuma": 30,
+          "stdLuma": 24.31,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 120
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 已 酐 丿 ： 父 二 0 巧 001 Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and ex",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3 Corrupting my Guild ADULTS ONLY 18+ This game contains sexual content and adult themes. It is intended exclusively for people aged 18 or older. By accepting, you confirm that you are at least 18 years old and wish to access this content. If you do not meet this requirement or do not wish ",
+        "childOCR_excerpt": "Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet thi"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1415,
+      "hostGoneMs": 1415,
+      "mainForegroundMs": 1415,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x6C0CEE",
+        "pid": 14204,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T22:49:27.3193231+08:00",
+      "appAlive": true,
+      "appPid": 14204,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T22:49:28.8261630+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 14204
+    }
+  },
+  "corrupting_short": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\corrupting-h18736",
+    "quality": "valid_cold_start_no_embed_before_close",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72133991,
+      "lastWriteTime": "2026-12-22T22:17:12.0000000+08:00",
+      "fileVersion": "1.87.36.0",
+      "productVersion": "1.87.36+19e874ff6c431bd787db58e9a7a2c609a7923d6a",
+      "sha256": "0575BA7C406FFC4D2576E42427ABA9B3FCF285CB1C581A3C1331DEC8140082E7"
+    },
+    "status": "observed",
+    "appPid": 19000,
+    "processes": [],
+    "embedded": null,
+    "stages": {
+      "t8": {
+        "atSec": 8.2,
+        "foregroundAtStage": {
+          "pid": 19000,
+          "process": "GTBox",
+          "title": "GTBox 覆盖层"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 19000,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.28,
+            "workingSetMB": 252.1,
+            "privateMB": 133.3,
+            "threads": 21,
+            "handles": 584
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.59,
+          "stdLuma": 29.43,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 53
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.05,
+        "foregroundAtStage": {
+          "pid": 19000,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 19000,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.28,
+            "workingSetMB": 252.2,
+            "privateMB": 133.3,
+            "threads": 21,
+            "handles": 584
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.59,
+          "stdLuma": 29.43,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 53
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3",
+        "childOCR_excerpt": ""
+      },
+      "t24": {
+        "atSec": 24.68,
+        "foregroundAtStage": {
+          "pid": 19000,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 19000,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.28,
+            "workingSetMB": 252,
+            "privateMB": 133.1,
+            "threads": 17,
+            "handles": 581
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.59,
+          "stdLuma": 29.43,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 53
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3",
+        "childOCR_excerpt": ""
+      },
+      "t32": {
+        "atSec": 32.05,
+        "foregroundAtStage": {
+          "pid": 19000,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 19000,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.48,
+            "workingSetMB": 252.6,
+            "privateMB": 133.3,
+            "threads": 19,
+            "handles": 595
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.59,
+          "stdLuma": 29.43,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 53
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3",
+        "childOCR_excerpt": ""
+      },
+      "t45": {
+        "atSec": 45.35,
+        "foregroundAtStage": {
+          "pid": 19000,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 19000,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.56,
+            "workingSetMB": 255.6,
+            "privateMB": 136.6,
+            "threads": 19,
+            "handles": 596
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.59,
+          "stdLuma": 29.43,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 53
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3",
+        "childOCR_excerpt": ""
+      },
+      "t60": {
+        "atSec": 60.64,
+        "foregroundAtStage": {
+          "pid": 19000,
+          "process": "GTBox",
+          "title": "GTBox · Corrupting_your_Guild_Demo_0.3"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 19000,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 8.69,
+            "workingSetMB": 254.2,
+            "privateMB": 134.8,
+            "threads": 16,
+            "handles": 591
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 234.59,
+          "stdLuma": 29.43,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 53
+        },
+        "childPixels": {
+          "width": null,
+          "height": null,
+          "meanLuma": null,
+          "stdLuma": null,
+          "darkRatio": null,
+          "nearWhiteRatio": null,
+          "distinctColors": null
+        },
+        "hostOCR_zh_excerpt": "0 Corrupting_your_Guild_Demo_O.3 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+        "hostOCR_en_excerpt": "Corrupting_your_Guild_Demo_O.3",
+        "childOCR_excerpt": ""
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": -1,
+      "hostGoneMs": 6533,
+      "mainForegroundMs": 6533,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0xBB07F4",
+        "pid": 19000,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T22:42:10.8136676+08:00",
+      "appAlive": true,
+      "appPid": 19000,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": [
+        {
+          "ProcessId": 368,
+          "ParentProcessId": 19000,
+          "Name": "Corrupting_your_Guild_Demo_0.3.exe",
+          "ExecutablePath": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\corrupting\\Corrupting_your_Guild_Demo_0.3.exe",
+          "CommandLine": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\corrupting\\Corrupting_your_Guild_Demo_0.3.exe\" --resolution 1264x711 --windowed"
+        }
+      ]
+    },
+    "finally": {
+      "at": "2026-12-22T22:42:12.2321049+08:00",
+      "killedGamePids": [
+        368
+      ],
+      "killedAppPid": 19000
+    }
+  }
+}

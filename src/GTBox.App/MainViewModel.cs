@@ -2028,6 +2028,7 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         try
         {
             if (!File.Exists(SelectedGame.ExePath)) { Ui.Error("找不到游戏主程序：" + SelectedGame.ExePath); return; }
+            NaninovelEmptySettingsGuard.TryHeal(SelectedGame.ExePath);
             var psi = new ProcessStartInfo(SelectedGame.ExePath)
             {
                 WorkingDirectory = SelectedGame.RootDir,

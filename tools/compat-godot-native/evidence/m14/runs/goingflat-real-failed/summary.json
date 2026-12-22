@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/run_project.py",
+  "ok": false,
+  "status": "live_failed",
+  "exit_code": 1,
+  "project": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n\\data\\projects\\2666dcdd787afe4d8daecfd4b8d80d93.project.json",
+  "game": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\m5-goingflat\\GoingFlat.exe",
+  "output_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-goingflat-real",
+  "observe_seconds": 28.0,
+  "baseline": {
+    "source": "reused",
+    "capture": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m7\\goingflat-controller\\capture.jsonl",
+    "controller_started": false,
+    "stopped_clean": null
+  },
+  "map": {
+    "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-goingflat-real\\generated.map",
+    "report": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-goingflat-real\\map-report.json",
+    "entries": 7,
+    "eligible_unique_keys": 20103,
+    "selected": [
+      {
+        "key": "ON THE RIG",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Six months. One phone.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Going Flat is an adult story with explicit content.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "No",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Yes, I'm 18 or older",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "WAITING ON THE PHONE",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "Are you 18 or older?",
+        "observed_captured_count": 1
+      }
+    ],
+    "capture": {
+      "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m7\\goingflat-controller\\capture.jsonl",
+      "distinct_nonempty_captured_texts": 9,
+      "captured_event_count": 9,
+      "matched_project_distinct_keys": 7,
+      "matched_project_captured_events_before_cap": 7,
+      "selected_keys_observed_events": 7,
+      "selected_unique_event_coverage": 0.7777777777777778
+    }
+  },
+  "live": {
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-goingflat-real\\live",
+    "controller_started": true,
+    "stopped_clean": false,
+    "map_entries": 7,
+    "report": null,
+    "health_after_error": {
+      "state": "starting",
+      "bucket": null,
+      "pid": null,
+      "hooks_installed": false,
+      "skipped_reason": null,
+      "injector_exit_code": null,
+      "target_alive": null,
+      "report_ready": false,
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-goingflat-real\\live"
+    }
+  },
+  "errors": [
+    "live BridgeError: bridge not ready within 20.0s: "
+  ],
+  "project_info": {
+    "file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n\\data\\projects\\2666dcdd787afe4d8daecfd4b8d80d93.project.json",
+    "game_title": "Going Flat",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN",
+    "segments": 23451,
+    "semantic_valid_segments": 21924,
+    "eligible_unique_keys": 20103
+  }
+}

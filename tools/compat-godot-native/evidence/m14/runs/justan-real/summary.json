@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/run_project.py",
+  "ok": true,
+  "status": "ok",
+  "exit_code": 0,
+  "project": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-triage\\data\\justannpc\\projects\\8a534f8488b733aa674e56742ec73167.project.json",
+  "game": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\m9-justan\\JustanNPC_0.2.exe",
+  "output_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-justan-real",
+  "observe_seconds": 25.0,
+  "baseline": {
+    "source": "reused",
+    "capture": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m9\\raw-early-inject-check\\capture.jsonl",
+    "controller_started": false,
+    "stopped_clean": null
+  },
+  "map": {
+    "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-justan-real\\generated.map",
+    "report": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-justan-real\\map-report.json",
+    "entries": 14,
+    "eligible_unique_keys": 636,
+    "selected": [
+      {
+        "key": "-Added gallery to the main menu.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Adjusted head positioning on the arousal bar.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Fixed fullscreen aspect ratio scaling.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Updated Violet’s character sprite.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Fixed minor bugs.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Main story expanded with a new NTR scene featuring Violet.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-New NPC story content, including a scene with Vivian.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Chapter One story changes.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-New area: The Town.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-New quest.",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-4 new scenes (Violet, Helen ×2, Mika) with 7 animations",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Building in the VR world (player home + Helen’s bakery)",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-NPC home invitations (Helen only for now)",
+        "observed_captured_count": 1
+      },
+      {
+        "key": "-Bug fixes and improvements",
+        "observed_captured_count": 1
+      }
+    ],
+    "capture": {
+      "file": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-godot-native\\evidence\\m9\\raw-early-inject-check\\capture.jsonl",
+      "distinct_nonempty_captured_texts": 35,
+      "captured_event_count": 47,
+      "matched_project_distinct_keys": 14,
+      "matched_project_captured_events_before_cap": 14,
+      "selected_keys_observed_events": 14,
+      "selected_unique_event_coverage": 0.2978723404255319
+    }
+  },
+  "live": {
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-justan-real\\live",
+    "controller_started": true,
+    "stopped_clean": true,
+    "map_entries": 14,
+    "start_health": {
+      "state": "running",
+      "bucket": "godot_4_7_0_justan_x64",
+      "pid": 26124,
+      "hooks_installed": true,
+      "skipped_reason": null,
+      "injector_exit_code": null,
+      "target_alive": true,
+      "report_ready": false,
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-justan-real\\live"
+    },
+    "report": {
+      "target_pid": 26124,
+      "requested_suspended_injection": false,
+      "hooks_bootstrap_seen_before_resume": false,
+      "primary_thread_resumed": false,
+      "translation_maps_configured": [
+        {
+          "from": "-Added gallery to the main menu.",
+          "to": "【中】汉化测试文本：-Added gallery to the main menu."
+        },
+        {
+          "from": "-Adjusted head positioning on the arousal bar.",
+          "to": "【中】汉化测试文本：-Adjusted head positioning on the arousa"
+        },
+        {
+          "from": "-Fixed fullscreen aspect ratio scaling.",
+          "to": "【中】汉化测试文本：-Fixed fullscreen aspect ratio scaling."
+        },
+        {
+          "from": "-Updated Violet’s character sprite.",
+          "to": "【中】汉化测试文本：-Updated Violet’s character sprite."
+        },
+        {
+          "from": "-Fixed minor bugs.",
+          "to": "【中】汉化测试文本：-Fixed minor bugs."
+        },
+        {
+          "from": "-Main story expanded with a new NTR scene featuring Violet.",
+          "to": "【中】汉化测试文本：-Main story expanded with a new NTR scen"
+        },
+        {
+          "from": "-New NPC story content, including a scene with Vivian.",
+          "to": "【中】汉化测试文本：-New NPC story content, including a scen"
+        },
+        {
+          "from": "-Chapter One story changes.",
+          "to": "【中】汉化测试文本：-Chapter One story changes."
+        },
+        {
+          "from": "-New area: The Town.",
+          "to": "【中】汉化测试文本：-New area: The Town."
+        },
+        {
+          "from": "-New quest.",
+          "to": "【中】汉化测试文本：-New quest."
+        },
+        {
+          "from": "-4 new scenes (Violet, Helen ×2, Mika) with 7 animations",
+          "to": "【中】汉化测试文本：-4 new scenes (Violet, Helen ×2, Mika) w"
+        },
+        {
+          "from": "-Building in the VR world (player home + Helen’s bakery)",
+          "to": "【中】汉化测试文本：-Building in the VR world (player home +"
+        },
+        {
+          "from": "-NPC home invitations (Helen only for now)",
+          "to": "【中】汉化测试文本：-NPC home invitations (Helen only for no"
+        },
+        {
+          "from": "-Bug fixes and improvements",
+          "to": "【中】汉化测试文本：-Bug fixes and improvements"
+        }
+      ],
+      "ring_produced_captured": 100,
+      "ring_consumed_captured": 100,
+      "ring_produced_applied": 14,
+      "ring_consumed_applied": 14,
+      "ring_dropped_full": 0,
+      "ring_unconsumed": 0,
+      "ring_consumer_bad_events": 0,
+      "ring_consumer_write_errors": 0,
+      "map_reload_attempts": 0,
+      "map_reload_success": 0,
+      "map_reload_errors": 0,
+      "alive_after_observe": true,
+      "unload_worker_clean": true,
+      "module_unloaded": true,
+      "alive_after_unload": true,
+      "terminated_by_test_harness": true
+    },
+    "report_file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m14-justan-real\\live\\injection.json",
+    "applied": 14
+  },
+  "errors": [],
+  "project_info": {
+    "file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-triage\\data\\justannpc\\projects\\8a534f8488b733aa674e56742ec73167.project.json",
+    "game_title": "JustanNPC0.2",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN",
+    "segments": 975,
+    "semantic_valid_segments": 975,
+    "eligible_unique_keys": 636
+  },
+  "totals": {
+    "project_segments": 975,
+    "eligible_unique_keys": 636,
+    "map_entries": 14,
+    "captured": 100,
+    "consumed": 100,
+    "applied": 14,
+    "dropped_full": 0
+  }
+}

@@ -1,6 +1,8 @@
-# GTBox Godot Native Bridge POC M13（实验，不接入默认构建）
+# GTBox Godot Native Bridge POC M14（实验，不接入默认构建）
 
 本目录只存放 clean-room 自研的可验证原型，不复制任何商业或 GPL 组件。**实验代码，未接入主产品/默认构建/发布流程。**
+
+> **M14真实项目覆盖/接入结论（只读评估，未改代码）**：外部compat四个真实Godot测试项目（译文均带`【中】汉化测试文本：`合成测试前缀，非真人译文/H数据）在64槽下observed匹配：Mobhent1/22唯一(1/103事件0.97%)、Justan14/35(14/47事件29.8%)、GoingFlat7/9(77.8%，离线)、pone0/44。**64槽不是当前瓶颈**：Mobhent多数UI/动态标签根本不在项目Original，免责声明在项目但Excluded空译/过长；Justan项目只覆盖部分changelog不含主菜单；GoingFlat剩2条是大小写不同/Excluded空译换行。真实run_project最终二进制：Mobhent真实项目成功map1/applied1/clean；Justan真实项目成功map14/applied14(14唯一changelog)/clean；GoingFlat真实项目生成map7但live遇瞬时suspended超时fail-closed exit1（未冒充成功、无新OCR）。产品接入需默认关闭opt-in、两阶段baseline→map→二次注入、外部run-copy/临时会话/profile、失败回退原i18n；当前**仍experimental不应默认发布**。详见`docs/evidence/godot-native-bridge-m14-2026-12-22.md`与`tools/compat-godot-native/evidence/m14/`。
 
 ## M6–M8 最小宿主控制器（产品化接线原型，M8健壮性收紧）
 

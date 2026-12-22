@@ -2,14 +2,12 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **69** / 部分 **9** / 未测 **2**（合计 80）。
+- 统计：已测 **71** / 部分 **9** / 未测 **0**（合计 80）。
 
-## 未测（2）
+## 未测（0）
 
 | # | 引擎 | 标题 | 说明 |
 |---|---|---|---|
-| 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除 |
-| 19 | godot | Corrupting_your_Guild_Demo_0.3 | Godot Corrupting_your_Guild_Demo_0.3 14.435GB：>5GB 本轮排除，未见运行证据 |
 
 ## 部分（9）
 
@@ -25,7 +23,7 @@
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（69）
+## 已测（71）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
@@ -34,6 +32,7 @@
 | 3 | mz | [RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0 | MZ 樱子被夺走的故事 桜子寝取られ譚 Ver2.0：round9 H1.87.31无并发内置宿主轮r3 t8~32干净通过（foreign0/own H；子窗1264×822，luma108.12/108.19/108.30/108.16，colors1882/1922/1933/1928，OCR仅标题“樱子被夺走的故事…Ver2.0”，按钮文本OCR未识别；左右各94列暗带/内容约1076×822=1.309与原生813×621同比例，黑边非拉伸）；关闭370/372/372ms回原/ownPid/残留0；裸启未跑、未点菜单/翻译未验 |
 | 4 | mz | [RPG.AI汉化] 不洁圣女 アンホーリーメイデン - Unholy maiden v1.08 | MZ 不洁圣女 Unholy maiden v1.08：round8 H1.87.30无并发内置WebView2宿主到主菜单（t8~28，OCR New game/Continue/Load/Options），关闭490ms回原/ownPid/残留0；round8b像素行列分析确认容器1264×822仅为上下黑边(顶56+底55行纯黑)，实际画布1264×711=1.7778与原生1280×720一致，**P1撤回**；裸启未跑/未点New game/翻译未验 |
 | 5 | mv | [RPG.官中] 全員寝取2-NTRエージェント Ver26.08.21 | MV 全員寝取2-NTRエージェント：H1.87.30确认P0（内置WebView2宿主近黑luma1.07/20色，OCR Error Uncaught TypeError reading gameTitle；裸启NW.js正常主菜单）；**H1.87.31+81ec004最终版复核通过**——内置宿主t8~t40五帧稳定中文主菜单OCR 开始游戏/继续游戏/设置（子窗luma59.71~59.96/1097~1108色，无gameTitle/Hakabox错误、foreign0/own fg），关闭339ms回原/ownPid/残留0；裸启正常，未点菜单/翻译未验 |
+| 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity Mono IVAV -2nd Girl-_Ver1.2.0（12.062GB）：round13 H1.87.36无并发轮通过——嵌入UnityWndClass title IVAV2 1264×711/1.7778（t+6.63s）；t8/16白亮启动/成人警告页 luma249.24/249.45、std≈26~28、colors168，OCR title + “This game is intended for adults. Minors are prohibited from playing this game.”；t24~60语言选择屏 luma5.59/std31/dark0.9594/43色稳定，整窗/子窗OCR 日本語/English（非黑屏，无error）；全程foreignGtbox=[]/own fg；游戏Responding=True CPU1.44→2.50s WS176→199.7MB；关闭861ms回原/ownPid=True/残留0；仅到语言选择屏/未点进游戏/未验翻译，无裸启 |
 | 8 | kirikiri | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | Kirikiri 被侵犯的勇者IV：game-compat-triage（裸启/旧版 P0）+ launcher-embed-fix |
 | 9 | mv | A Nursery Tale Story | MV A Nursery Tale Story：game-compat-triage（裸启/H 内置宿主/关闭） |
 | 10 | unity | A Small Village_v0.7 | Unity A Small Village：other-engines-compat / unity-compat（真实注入与提取） |
@@ -44,6 +43,7 @@
 | 16 | unity | CampWithMomExtend | Unity Mono CampWithMomExtend：round11 H1.87.33无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t8暗启动luma5.88/14色→t16 Loading luma0.25/12色→t24/32英文菜单luma88.10/88.11、colors755/746，OCR Language English/Start/Continue/Gallery/Config/Quit/©2021 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.59→3.84s WS116→197MB；关闭1066ms回原/ownPid/残留0）；仅到菜单/未点/翻译未验 |
 | 17 | unity | Chona | Unity Mono Chona：round10 H1.87.32无并发长采样t10~85（foreign0/own fg，游戏Responding=True但CPU t20起冻结1.33s/WS135.7MB恒定）；嵌入UnityWndClass 1264×711，t10 luma0.19/7色→t20~85恒luma0.28/std5.16/dark0.996/15色，OCR仅Chona/Loading，≥90s未到菜单；**P0确认**：同副本裸启同参数t6成人警告OCR→t≈18~20s标题屏 luma113.05/728色 OCR Chona/English/Click Anywhere to Start/NTRMAN，至58s稳定；H关闭1010ms回原/ownPid/游戏残留0；未改产品/裸启未验翻译 |
 | 18 | unity | ChristaAndTonyo | Unity Mono ChristaAndTonyo：round11 H1.87.33确认P0——无并发长轮long2 t10~85（foreign0/own fg，游戏Responding=True但CPU t20起冻结3.84s/WS250.5→250MB）嵌入UnityWndClass 1264×711恒luma0.19/std3.53/dark0.9967/7色、OCR仅标题/无菜单≥约92s；短轮t8曾luma2.43/22色成人警告OCR后t16/24 Loading luma0.28/15色；同副本裸启同参数t≈8启动暗屏→t≈14s英文主菜单luma78.56/443色 OCR Language English/Start/Continue/Extra/Config/Credits/Exit/©2025 NTRMAN，stabil至56s→样本正常，H嵌入加载停滞P0确认；H关闭1123ms回原/ownPid/残留0 |
+| 19 | godot | Corrupting_your_Guild_Demo_0.3 | Godot Corrupting_your_Guild_Demo_0.3（实际仅单exe 1,450,635,952B≈1.35GB Godot4.7.2内嵌PCK；库RootDir合集14.435GB为父目录口径）：round13 H1.87.36长轮warm通过——嵌入Engine title Corrupting my Guild 1264×696/1.816（t+8.45s）；t10~120整窗OCR稳定18+成人门禁“Corrupting my Guild ADULTS ONLY 18+ … I am 18 or older · Accept / Decline and exit”（t10/20/30/50/70/80/90/105/120子窗luma30/std24.31/dark0/120色；t40/t60子窗裁切被他方桌面前台覆盖，foreign仍0，非游戏内容不作数）；foreignGtbox=[]全程、t10/20/30/40/80/90/105/120 fg=自身（t50/60/70 fg外部应用瞬时，仅注记）；游戏Responding=True CPU33.47→35.56s WS370MB；关闭1415ms回原/ownPid=True/残留0。冷启动首轮（首次缓存前）t8~60仅H占位页，~68s才触发嵌入日志，关闭时gameGone=-1残留PID368由finally清理（仅冷启动/关在加载中，非稳态缺陷）；warm长轮无残留；仅到18+门禁未点Accept/未验正文/翻译，裸启窗口确证Engine/Corrupting my Guild 1264×711但截图OCR被他方窗口覆盖不作内容证据 |
 | 20 | unity | GALs_Naughty_Room_v1.1.0 | Unity IL2CPP GALs_Naughty_Room：new-games-unity-rpg + new-unity-xunity（嵌入/标题语言页/关闭） |
 | 21 | godot | Going Flat | Godot Going Flat：godot-i18n-goingflat* / godot-safe-copy-visual（i18n 汉化画面验证） |
 | 24 | vxace | LonaRPG | VX Ace LonaRPG：game-compat-triage（裸启/H 嵌入/关闭通过） |

@@ -1,0 +1,10 @@
+﻿{
+  "scope": "Read-only existing GTBox compat projects vs real captured nonempty Label originals; 64-slot project_to_map",
+  "translations_caveat": "All four projects in compat dirs use synthetic test translations (prefix 【中】汉化测试文本：); not human/user/H translations",
+  "projects": [
+    {"bucket":"Mobhent 4.7.2","game_title":"Mobhent-0.2.4","segments":8849,"semantic_valid":8693,"wire_eligible_unique":6890,"observed_unique":22,"observed_nonempty_events":103,"matched_keys":1,"matched_nonempty_events":1,"map_entries":1,"unique_coverage":0.04545,"event_coverage":0.009709,"selected":["SYSTEM"],"run_project_real":{"ok":true,"captured":76,"applied":1,"distinct_targets":1,"dropped":0,"clean":true}},
+    {"bucket":"JustanNPC 4.7.0","game_title":"JustanNPC0.2","segments":975,"semantic_valid":975,"wire_eligible_unique":636,"observed_unique":35,"observed_nonempty_events":47,"matched_keys":14,"matched_nonempty_events":14,"map_entries":14,"unique_coverage":0.4,"event_coverage":0.297872,"selected":["14 English changelog lines"],"run_project_real":{"ok":true,"captured":100,"applied":14,"distinct_targets":14,"dropped":0,"clean":true}},
+    {"bucket":"GoingFlat 4.4.1","game_title":"Going Flat","segments":23451,"semantic_valid":21924,"wire_eligible_unique":20103,"observed_unique":9,"observed_nonempty_events":9,"matched_keys":7,"matched_nonempty_events":7,"map_entries":7,"unique_coverage":0.777778,"event_coverage":0.777778,"selected":["ON THE RIG","Six months. One phone.","Going Flat is an adult story with explicit content.","No","Yes, I'm 18 or older","WAITING ON THE PHONE","Are you 18 or older?"],"run_project_real":{"ok":false,"status":"live_failed","exit_code":1,"reason":"transient suspended remote LoadLibrary timeout under load; map generated 7; fail-closed, cleaned by injector timeout process eventually exited"}},
+    {"bucket":"pone 4.6.0","game_title":"pone-pristine","segments":410,"semantic_valid":410,"wire_eligible_unique":277,"observed_unique":44,"observed_nonempty_events":100,"matched_keys":0,"matched_nonempty_events":0,"map_entries":0,"unique_coverage":0.0,"event_coverage":0.0,"selected":[]}
+  ]
+}

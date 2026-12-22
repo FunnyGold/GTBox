@@ -1,0 +1,1 @@
+{"ok": false, "status": "live_failed", "exit_code": 1, "baseline_source": "reused", "map_entries": 7, "live_applied": null, "live_stopped_clean": false, "errors": ["live BridgeError: bridge not ready within 20.0s: "]}

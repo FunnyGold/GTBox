@@ -1,0 +1,6 @@
+ENGINE=en-US
+TEXT=[SLG.E*I 'VAV -2nd Girl._ver1.2.o * This game is intended for adults. Min.or.s are prohibited fr.em playing this game.
+BOX	35	7	222	12	[SLG.E*I 'VAV -2nd Girl._ver1.2.o
+BOX	340	480	539	26	* This game is intended for adults.
+BOX	379	514	330	26	Min.or.s are prohibited
+BOX	394	548	364	26	fr.em playing this game.

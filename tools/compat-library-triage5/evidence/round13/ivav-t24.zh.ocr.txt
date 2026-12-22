@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0 0 已 酐 丿 ： 父 二 0 巧 03 《 4 〕 日 本 藉 EngIish 0
+BOX	10	5	247	16	0 [SLG.E 中 ] IVAV •2nd GirI•_VerI 。 2 · 0
+BOX	564	388	8	15	0
+BOX	1009	8	128	11	已 酐 丿 ： 父 二 0 巧 03 《 4 〕
+BOX	606	390	70	22	日 本 藉
+BOX	595	454	89	24	EngIish
+BOX	708	388	8	15	0

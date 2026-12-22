@@ -1,0 +1,12 @@
+ENGINE=zh-Hans-CN
+TEXT=Corrupting my GuiId ADULTS ONLY · 18 + This game contains sexual content and adult themes. 长 is intended exclusively for people aged 18 or 0 尾 By accepti ng, you confirm that you are at least 18 years Old and wish tO access this content. If you dO not meet this requirement or dO not wish tO continue, select Decline and exit. 丨 am 18 or older · Accept Decline and exit Espaö01
+BOX	491	128	279	30	Corrupting my GuiId
+BOX	559	185	143	13	ADULTS ONLY · 18 +
+BOX	317	227	611	18	This game contains sexual content and adult themes. 长 is intended exclusively for
+BOX	318	254	160	17	people aged 18 or 0 尾
+BOX	318	306	614	17	By accepti ng, you confirm that you are at least 18 years Old and wish tO access this
+BOX	318	332	586	17	content. If you dO not meet this requirement or dO not wish tO continue, select
+BOX	318	358	124	13	Decline and exit.
+BOX	542	414	180	17	丨 am 18 or older · Accept
+BOX	573	484	119	13	Decline and exit
+BOX	603	549	56	18	Espaö01

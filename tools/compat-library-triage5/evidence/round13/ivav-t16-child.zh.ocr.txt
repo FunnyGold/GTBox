@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=* fihis game is 诉 iG 豆 O.n · 庶 char.aeter;s T1his game is intended fo 疒 ad.ul&t•s.. Min.0 5 ar•e prohibited fngm p, a. i09 this gaue.
+BOX	334	231	340	26	* fihis game is 诉 iG 豆 O.n ·
+BOX	357	296	211	20	庶 char.aeter;s
+BOX	359	395	512	26	T1his game is intended fo 疒 ad.ul&t•s..
+BOX	371	429	330	26	Min.0 5 ar•e prohibited
+BOX	386	463	364	26	fngm p, a. i09 this gaue.
