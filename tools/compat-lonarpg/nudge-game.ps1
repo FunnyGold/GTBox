@@ -1,11 +1,11 @@
 ﻿#requires -Version 5.1
 # 诊断用：等待本次 lona-fix Game.exe 的 RGSS Player 顶层窗出现后，延迟若干秒调用 ActivateWindow（与 probe-bare 的捕获激活等效），验证“激活/前台”是否是脱离静默期的触发条件。不用于产品。
 param(
-    [string]$GameRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg\games\lona-fix',
+    [string]$GameRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\lonarpg\games\lona-fix',
     [double]$DelaySec = 3.0,
     [double]$WatchSec = 40,
     [double]$RepeatSec = 0,
-    [string]$LogPath = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg\evidence\nudge.log'
+    [string]$LogPath = 'H:\File\DeepSeek\gtbox-compat-20261221\lonarpg\evidence\nudge.log'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing

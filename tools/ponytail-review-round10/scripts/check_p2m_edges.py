@@ -1,6 +1,6 @@
 ﻿import json, sys, tempfile
 from pathlib import Path
-sys.path.insert(0, r"E:\Downloads\DeepSeek\GTBox\experimental\godot_bridge")
+sys.path.insert(0, r"H:\File\DeepSeek\GTBox\experimental\godot_bridge")
 import project_to_map as p2m
 
 def seg(orig, tr, **extra):

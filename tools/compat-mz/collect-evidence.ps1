@@ -1,7 +1,7 @@
 #requires -Version 5.1
 # Archive selected MZ black-screen before/after/regression evidence from the isolated triage root.
 $ErrorActionPreference = 'Stop'
-$Triage = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\triage'
+$Triage = 'H:\File\DeepSeek\gtbox-compat-20261221\triage'
 $EvidenceRoot = Join-Path $Triage 'evidence'
 $Destination = Join-Path $PSScriptRoot 'evidence'
 [void](New-Item -ItemType Directory -Force -Path $Destination)

@@ -533,7 +533,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         var fakeArg = args.FirstOrDefault(a => a.StartsWith("--fake=", StringComparison.OrdinalIgnoreCase));
-        _fakeExe = fakeArg?["--fake=".Length..] ?? @"E:\Downloads\DeepSeek\GTBox\tools\compat-launcher\fake\bin\Release\net10.0-windows\FakeLauncher.exe";
+        _fakeExe = fakeArg?["--fake=".Length..] ?? @"H:\File\DeepSeek\GTBox\tools\compat-launcher\fake\bin\Release\net10.0-windows\FakeLauncher.exe";
         var rootArg = args.FirstOrDefault(a => a.StartsWith("--root=", StringComparison.OrdinalIgnoreCase));
         _root = rootArg?["--root=".Length..] ?? Path.Combine(Path.GetTempPath(), "gtbox-launcher-embed-unit");
         var evArg = args.FirstOrDefault(a => a.StartsWith("--evidence=", StringComparison.OrdinalIgnoreCase));

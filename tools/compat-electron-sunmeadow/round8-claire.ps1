@@ -22,7 +22,7 @@ namespace Round8 {
 '@
 }
 $ev = Join-Path $root "docs\evidence\electron-sunmeadow\$Tag"; [void](New-Item -ItemType Directory -Force -Path $ev)
-$gameDir = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow'
+$gameDir = 'H:\File\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow'
 $ocrExe = Join-Path $root 'tools\compat-other-engine\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $TX=[double]$TargetX; $TZ=[double]$TargetZ
 function Note([string]$m) { Write-Host ("{0} {1}" -f (Get-Date -Format 'HH:mm:ss.fff'), $m) }

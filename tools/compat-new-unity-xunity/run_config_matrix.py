@@ -45,8 +45,8 @@ def set_ini(lines, section, key, value):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--iso", default=r"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-unity-xunity")
-    ap.add_argument("--repo", default=r"E:\Downloads\DeepSeek\GTBox")
+    ap.add_argument("--iso", default=r"H:\File\DeepSeek\gtbox-compat-20261221\new-unity-xunity")
+    ap.add_argument("--repo", default=r"H:\File\DeepSeek\GTBox")
     ap.add_argument("--game", default="bastion-r3")
     ap.add_argument("--data", default="data-bastion-r3")
     ap.add_argument("--out", default="evidence/r3")

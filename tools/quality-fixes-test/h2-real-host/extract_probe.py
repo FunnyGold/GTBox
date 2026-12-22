@@ -1,6 +1,6 @@
 ﻿import json
-root=r"E:\Downloads\DeepSeek\gtbox-audit-20261220\h2-real-host\logs\probe.jsonl"
-repo=r"E:\Downloads\DeepSeek\GTBox\tools\quality-fixes-test\h2-real-host\evidence\probe-key-events.jsonl"
+root=r"H:\File\DeepSeek\gtbox-audit-20261220\h2-real-host\logs\probe.jsonl"
+repo=r"H:\File\DeepSeek\GTBox\tools\quality-fixes-test\h2-real-host\evidence\probe-key-events.jsonl"
 keep=["trigger","trigger-error","msg","msg-end","oldtoken-send","oldtoken-result","window-error","unhandled-rejection","console-error"]
 snaps=[]; evs=[]
 for line in open(root,encoding="utf-8"):

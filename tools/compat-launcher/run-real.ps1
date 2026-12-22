@@ -23,7 +23,7 @@ if (-not ('CompatTriage.WinProbe' -as [type])) {
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$blankDir = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime'
+$blankDir = 'H:\File\DeepSeek\gtbox-compat-20261221\launcher-embed-fix\runtime'
 $evDir = Join-Path $PSScriptRoot "evidence\real\$Key-$Tag"
 if (Test-Path -LiteralPath $evDir) { Remove-Item -LiteralPath $evDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $evDir | Out-Null

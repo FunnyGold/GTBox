@@ -2,12 +2,12 @@
 # 独立验收 XUnity：Debug CLI `--cli xunity --install --from <离线>` 写出的配置 + xunity-serve Custom 协议回环命中。
 # 只写 main-gui-godot\xunity 隔离夹具/数据；不启动游戏、不联网、不碰原件。
 param(
-    [string]$ExePath = 'E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe',
-    [string]$Base = 'E:\Downloads\DeepSeek\gtbox-compat-20261221'
+    [string]$ExePath = 'H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe',
+    [string]$Base = 'H:\File\DeepSeek\gtbox-compat-20261221'
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$repo = 'E:\Downloads\DeepSeek\GTBox'
+$repo = 'H:\File\DeepSeek\GTBox'
 $mg = Join-Path $Base 'main-gui-godot'
 $xroot = Join-Path $mg 'xunity'
 $game = Join-Path $xroot 'game'

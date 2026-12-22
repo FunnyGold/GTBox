@@ -24,7 +24,7 @@ Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Windows.Forms
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$runnerRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\'
+$runnerRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\library5\'
 $winProbePath = Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs'
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path $winProbePath -ReferencedAssemblies @('System.Drawing.dll') }
 if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-aspect\WinAspect.cs') }
@@ -47,7 +47,7 @@ namespace CompatTriage {
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $hExe = if ($HostExe) { [IO.Path]::GetFullPath($HostExe) } else { [IO.Path]::GetFullPath('H:\Game\Other\GTBox\GTBox.exe') }
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $samples = @{
     'genes'      = @{ relExe = 'GoG_V_0603.exe'; engine = 'generic'; engineName = '资料打进 exe 的游戏（暂不支持）'; title = 'Genes_of_Glory_v0.6.0.3_WINDOWS'; observe = 22.0 }
     'immortal'   = @{ relExe = 'AboveImmortalRealms.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Above The Immortality Realm'; observe = 22.0 }

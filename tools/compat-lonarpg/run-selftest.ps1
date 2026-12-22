@@ -3,7 +3,7 @@
 param([string]$OutName = 'selftest-fix', [string]$AppLeaf = 'fix-debug')
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$root = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg'
+$root = 'H:\File\DeepSeek\gtbox-compat-20261221\lonarpg'
 $fx = Join-Path $root ("app\" + $AppLeaf)
 $st = Join-Path $root $OutName
 $logs = Join-Path $root 'evidence'

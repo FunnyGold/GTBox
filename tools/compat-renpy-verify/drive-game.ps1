@@ -88,14 +88,14 @@ public static class DriveNative {
 }
 '@ -ReferencedAssemblies @('System.Drawing.dll') -ErrorAction Stop
 
-$fix = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\vn-custom\fix'
+$fix = 'H:\File\DeepSeek\gtbox-compat-20261221\vn-custom\fix'
 $gameRoot = Join-Path $fix "games\$Key"
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
 $exeName = if ($Key -eq 'brokensky') { 'BrokenSky.exe' } elseif ($Key -eq 'heroine') { 'TheHeroine.exe' } else { 'FromWifetoWench.exe' }
 $outDir = Join-Path $fix "evidence\body-$Key-driver"
 if (Test-Path -LiteralPath $outDir) { Remove-Item -LiteralPath $outDir -Recurse -Force }
 [void](New-Item -ItemType Directory -Force -Path $outDir)
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $timeline = New-Object System.Collections.ArrayList
 function Note([string]$m) { $line = "$(Get-Date -Format 'HH:mm:ss.fff') $m"; [void]$timeline.Add($line); Write-Host $line }

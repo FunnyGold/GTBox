@@ -2,9 +2,9 @@
 # wifes_bedroom GenericAdapter JSON tolerance repro: fresh isolated extract, optional isolated apply.
 # ASCII-only on purpose: works in Windows PowerShell 5.1 regardless of console code page.
 param(
-    [string]$Sample = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\new-engines2\games\wifes',
+    [string]$Sample = 'H:\File\DeepSeek\gtbox-compat-20261221\new-engines2\games\wifes',
     [string]$Cli = (Join-Path $PSScriptRoot '..\..\src\GTBox.Cli\bin\Debug\net10.0\gtbox-cli.exe'),
-    [string]$Root = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\generic-json-tolerance-20261222',
+    [string]$Root = 'H:\File\DeepSeek\gtbox-compat-20261221\generic-json-tolerance-20261222',
     [switch]$Apply
 )
 $ErrorActionPreference = 'Stop'

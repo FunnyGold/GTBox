@@ -26,7 +26,7 @@ namespace LonaProbe {
 '@
 }
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
-$runnerRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg\'
+$runnerRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\lonarpg\'
 $evDir = Join-Path $runnerRoot "evidence\host-$Tag"
 if (-not $GameRoot) { $gameRoot = Join-Path $runnerRoot "games\$Tag" } else { $gameRoot = [IO.Path]::GetFullPath($GameRoot) }
 $gameRoot = $gameRoot.TrimEnd('\') + '\'

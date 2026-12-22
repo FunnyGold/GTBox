@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   只做隔离测试：
-    * 只在 -WorkRoot（默认 E:\Downloads\DeepSeek\update-dual-e2e）下创建隔离副本、独立 data、慢速本地 HTTP 源与证据；
+    * 只在 -WorkRoot（默认 H:\File\DeepSeek\update-dual-e2e）下创建隔离副本、独立 data、慢速本地 HTTP 源与证据；
       不读写 H:，不修改生产源码/其他脚本，不 build。
     * 每个“实例”都是 -AppSourceDir 的独立副本，各自使用 <实例目录>\data；绝不使用真实用户数据目录。
     * 本地慢速 HTTP 源（Python ThreadingHTTPServer，仅 127.0.0.1）：清单指向假版本，payload 为任意字节的测试文件
@@ -32,13 +32,13 @@
   A/B/C/D 的锁路径都按实际全局锁路径 %LOCALAPPDATA%\GTBox\update-global.lock 观测（可用 -GlobalLockPath 显式覆盖）。
 
 .EXAMPLE
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-dual-instance-test.ps1
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File H:\File\DeepSeek\GTBox\tools\update-dual-instance-test.ps1
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$WorkRoot = 'E:\Downloads\DeepSeek\update-dual-e2e',
-    [string]$AppSourceDir = 'E:\Downloads\DeepSeek\GTBox-1.85.21-installtest',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$WorkRoot = 'H:\File\DeepSeek\update-dual-e2e',
+    [string]$AppSourceDir = 'H:\File\DeepSeek\GTBox-1.85.21-installtest',
     [string]$AppSourceExe = '',
     [string]$TargetVersion = '1.85.22',
     [string]$PendingTargetVersion = '1.85.22',

@@ -7,7 +7,7 @@ GTBox 发布质量门禁：真实 UIA 冒烟（6 个主页面 + 设置页左栏�
   powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tools\release-ui-smoke\run-release-ui-smoke.ps1 -ExpectedVersion 1.87.18
 
 说明：
-  * 默认 ExePath=H:\Game\Other\GTBox\GTBox.exe，DataDir=E:\Downloads\DeepSeek\gtbox-library-test\data-wiring-visual。
+  * 默认 ExePath=H:\Game\Other\GTBox\GTBox.exe，DataDir=H:\File\DeepSeek\gtbox-library-test\data-wiring-visual。
   * DataDir 只作为只读模板；实际运行把模板复制到 %TEMP%\gtbox-release-ui-smoke\<stamp>\data，
     只把该临时副本通过 GTBOX_DATA_DIR 交给本次启动的 GTBox；绝不把真实用户数据/H 数据交给被测进程。
   * 临时副本内：重映射只指向 H 真实 covers 的 CoverPath、关闭启动自动更新检查并把更新源置为回环占位、写入请求的窗口尺寸。
@@ -19,7 +19,7 @@ GTBox 发布质量门禁：真实 UIA 冒烟（6 个主页面 + 设置页左栏�
 [CmdletBinding()]
 param(
     [string]$ExePath = 'H:\Game\Other\GTBox\GTBox.exe',
-    [string]$DataDir = 'E:\Downloads\DeepSeek\gtbox-library-test\data-wiring-visual',
+    [string]$DataDir = 'H:\File\DeepSeek\gtbox-library-test\data-wiring-visual',
     [string]$OutDir = '',
     [string]$TempRoot = '',
     [int]$WindowWidth = 1100,

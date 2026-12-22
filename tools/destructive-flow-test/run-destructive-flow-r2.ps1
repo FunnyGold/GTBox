@@ -8,10 +8,10 @@ GTBox 破坏性回归A：真实 UI（Windows UIAutomation + InvokePattern）实�
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow-r2',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$AuditRoot = 'H:\File\DeepSeek\gtbox-audit-20261218\destructive-flow-r2',
     [string]$Stamp = '',
-    [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json'
+    [string]$SettingsTemplate = 'H:\File\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
@@ -295,7 +295,7 @@ function Save-DialogEvidence([string]$Label, $Dialog) {
 
 # ===================== 1) 准备隔离样本、数据目录 =====================
 Note "准备隔离目录 AuditRoot=$script:AuditRoot"
-if (-not $script:AuditRoot.StartsWith('E:\Downloads\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝清理非审计根：$script:AuditRoot" }
+if (-not $script:AuditRoot.StartsWith('H:\File\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝清理非审计根：$script:AuditRoot" }
 foreach ($p in @($script:DataDir, (Join-Path $script:AuditRoot 'games'))) {
     $full = [IO.Path]::GetFullPath($p)
     if (-not $full.StartsWith($script:AuditRoot + '\', [StringComparison]::OrdinalIgnoreCase)) { throw "隔离路径校验失败：$full" }

@@ -20,7 +20,7 @@ from PIL import Image, ImageGrab
 
 user32 = ctypes.windll.user32
 user32.SetProcessDPIAware()
-OCR = r"E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe"
+OCR = r"H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe"
 VK = {"enter": 0x0D, "space": 0x20, "escape": 0x1B, "tab": 0x09, "down": 0x28, "up": 0x26,
       "left": 0x25, "right": 0x27, "backspace": 0x08, "f1": 0x70, "f2": 0x71}
 for _c in "abcdefghijklmnopqrstuvwxyz0123456789":

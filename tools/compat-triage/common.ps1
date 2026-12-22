@@ -10,7 +10,7 @@ if (-not ('CompatTriage.WinProbe' -as [type])) {
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 
-$script:TriageRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\triage'
+$script:TriageRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\triage'
 $script:ToolsDir = $PSScriptRoot
 $script:AppExe = Join-Path $script:TriageRoot 'app\GTBox.exe'
 $script:CliExe = Join-Path $script:TriageRoot 'app\gtbox-cli.exe'

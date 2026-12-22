@@ -20,10 +20,10 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (-not $Exe) { $Exe = Join-Path $PSScriptRoot 'bin-debug\GTBox.exe' }
 $Exe = [IO.Path]::GetFullPath($Exe)
-if (-not $GameRoot) { $GameRoot = "E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\$Key" }
+if (-not $GameRoot) { $GameRoot = "H:\File\DeepSeek\gtbox-compat-20261221\library5\games\$Key" }
 $GameRoot = [IO.Path]::GetFullPath($GameRoot).TrimEnd('\')
 $gameExe = Join-Path $GameRoot $GameExeName
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $winProbePath = Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes

@@ -16,7 +16,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
     [string]$RunId = '',
     [int]$FakeDelayMs = 120,
     [switch]$SkipBig,
@@ -439,7 +439,7 @@ function Get-OverflowInfo($Root) {
 }
 function Seed-Settings([string]$dataDir, [int]$port, [string]$lastGameId) {
     foreach ($sub in @('projects', 'backups', 'logs', 'tmp', 'covers', 'save-backups', 'save-edits', 'games\rttest')) { [void](New-Item -ItemType Directory -Path (Join-Path $dataDir $sub) -Force) }
-    $template = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json'
+    $template = 'H:\File\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json'
     if (-not (Test-Path -LiteralPath $template)) { $template = Join-Path $script:RepoRoot 'tools\clipboard-translate-test\work\data\settings.json' }
     if (-not (Test-Path -LiteralPath $template)) { throw "找不到 settings 模板：$template" }
     $settings = Get-Content -LiteralPath $template -Raw -Encoding UTF8 | ConvertFrom-Json

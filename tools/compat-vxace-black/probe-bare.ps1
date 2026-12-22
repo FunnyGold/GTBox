@@ -12,7 +12,7 @@ $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs') -ReferencedAssemblies @('System.Drawing.dll') }
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
-$root = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\vxace-black\'
+$root = 'H:\File\DeepSeek\gtbox-compat-20261221\vxace-black\'
 $gameRoot = Join-Path $root "games\$Key"
 $gameExe = Join-Path $gameRoot 'Game.exe'
 $evDir = Join-Path $root "evidence\$Tag"

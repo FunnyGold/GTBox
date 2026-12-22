@@ -1,7 +1,7 @@
 ﻿import json, time, sys, os
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
-ROOT = r"E:\Downloads\DeepSeek\gtbox-audit-20261220\h2-real-host\logs"
+ROOT = r"H:\File\DeepSeek\gtbox-audit-20261220\h2-real-host\logs"
 LOG = os.path.join(ROOT, "probe.jsonl"); CMDF = os.path.join(ROOT, "cmd.json")
 GIF = bytes.fromhex("47494638396101000100800000000000ffffff21f90401000000002c00000000010001000002024401003b")
 class H(BaseHTTPRequestHandler):

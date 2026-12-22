@@ -1,8 +1,8 @@
 ﻿import json,os,sys
-root=r"E:\Downloads\DeepSeek\gtbox-audit-20261220\h2-real-host"
+root=r"H:\File\DeepSeek\gtbox-audit-20261220\h2-real-host"
 data=os.path.join(root,"data"); game=os.path.join(root,"games","H2MvReal")
 os.makedirs(os.path.join(data,"projects"),exist_ok=True); os.makedirs(os.path.join(data,"logs"),exist_ok=True)
-r2=r"E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-realclick-r2\data\settings.json"
+r2=r"H:\File\DeepSeek\gtbox-audit-20261220\ui-realclick-r2\data\settings.json"
 s=json.load(open(r2,encoding="utf-8-sig"))
 s.update({"RealtimeFallbackEnabled":False,"LocalServerPort":18971,"ProviderId":"openai","Concurrency":1,"BatchOverride":2,"TimeoutSeconds":30,"AutoCoverOnLaunch":False,"UpdateAutoCheck":False,"UpdateFeedUrl":"","UseGlossary":False,"CacheEnabled":False,"ContextScope":"off","LastGameId":"h2-mv-real","LastHostGameId":"h2-mv-real","InstallRuntimePlugin":True,"RetryCount":0,"EmbedAspect":"fit","UsagePromptTokensTotal":0,"UsageCompletionTokensTotal":0,"UsageRequestsTotal":0,"WindowWidth":1500,"WindowHeight":980})
 for p in s["Providers"]:

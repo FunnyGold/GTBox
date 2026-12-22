@@ -13,10 +13,10 @@ GTBox 真实 UI 生命周期回归（1.87.3 生命周期修复）：
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$AuditRoot = 'H:\File\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression',
     [string]$Stamp = 'r15-18710-final',
-    [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
+    [string]$SettingsTemplate = 'H:\File\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
     [string]$ExePath = '',
     [switch]$SkipSlow
 )
@@ -91,7 +91,7 @@ $script:DataDirInUse = $script:DataDir
 $script:HotkeyThreadPid = 0
 
 foreach ($d in @($script:OutDir, $script:EvidenceDir)) { if (-not (Test-Path -LiteralPath $d)) { [void](New-Item -ItemType Directory -Path $d -Force) } }
-if (-not $script:AuditRoot.StartsWith('E:\Downloads\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
+if (-not $script:AuditRoot.StartsWith('H:\File\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
 function Assert-UnderAudit([string]$Path) {
     $full = [IO.Path]::GetFullPath($Path)
     if (-not $full.StartsWith($script:AuditRoot + '\', [StringComparison]::OrdinalIgnoreCase)) { throw "隔离路径校验失败：$full" }

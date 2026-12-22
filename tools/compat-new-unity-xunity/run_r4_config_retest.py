@@ -11,8 +11,8 @@ import re
 import subprocess
 import sys
 
-REPO = r"E:\Downloads\DeepSeek\GTBox"
-ISO = r"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-unity-xunity"
+REPO = r"H:\File\DeepSeek\GTBox"
+ISO = r"H:\File\DeepSeek\gtbox-compat-20261221\new-unity-xunity"
 GAME = os.path.join(ISO, "bastion-r4")
 DATA = os.path.join(ISO, "data-bastion-r4")
 OUT = os.path.join(ISO, "evidence", "r4")

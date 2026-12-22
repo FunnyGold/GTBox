@@ -22,7 +22,7 @@ namespace Round6 {
 }
 $ev = Join-Path $root "docs\evidence\electron-sunmeadow\$Tag"
 [void](New-Item -ItemType Directory -Force -Path $ev)
-$gameDir = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow'
+$gameDir = 'H:\File\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow'
 function Note([string]$m) { Write-Host ("{0} {1}" -f (Get-Date -Format 'HH:mm:ss.fff'), $m) }
 function Eval([string]$ws, [string]$expr, [int]$timeout = 1500) {
     $q = ConvertTo-Json -InputObject $expr -Compress

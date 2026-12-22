@@ -161,7 +161,7 @@ begin
       Exit;
     end;
     N := 0;
-    HFile := CreateFileA('E:\Downloads\DeepSeek\rgss_eval.txt', GENERIC_READ,
+    HFile := CreateFileA('H:\File\DeepSeek\rgss_eval.txt', GENERIC_READ,
       FILE_SHARE_READ or FILE_SHARE_WRITE, nil, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
     if HFile <> INVALID_HANDLE_VALUE then
     begin

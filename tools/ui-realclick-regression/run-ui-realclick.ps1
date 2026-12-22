@@ -7,10 +7,10 @@ GTBox 真实 UI 点击回归（隔离数据）：资产包 .gtbpack 导出/导�
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-realclick',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$AuditRoot = 'H:\File\DeepSeek\gtbox-audit-20261220\ui-realclick',
     [string]$Stamp = '',
-    [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json'
+    [string]$SettingsTemplate = 'H:\File\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json'
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
@@ -89,7 +89,7 @@ $script:AppPid = 0
 $script:MainHwnd = [IntPtr]::Zero
 
 foreach ($d in @($script:OutDir, $script:EvidenceDir)) { if (-not (Test-Path -LiteralPath $d)) { [void](New-Item -ItemType Directory -Path $d -Force) } }
-if (-not $script:AuditRoot.StartsWith('E:\Downloads\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$script:AuditRoot" }
+if (-not $script:AuditRoot.StartsWith('H:\File\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$script:AuditRoot" }
 
 function Now { (Get-Date).ToString('HH:mm:ss.fff') }
 function Note([string]$m) { [void]$script:Timeline.Add((Now) + ' ' + $m); Write-Host ((Now) + ' ' + $m) }

@@ -14,7 +14,7 @@ $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs') -ReferencedAssemblies @('System.Drawing.dll') }
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
-$root = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\vn-custom\fix'
+$root = 'H:\File\DeepSeek\gtbox-compat-20261221\vn-custom\fix'
 $gameRoot = Join-Path $root "games\$Key"
 $exe = Join-Path $gameRoot $ExeName
 $evDir = Join-Path $root "evidence\probe-$Key"
@@ -22,7 +22,7 @@ if (Test-Path $evDir) { Remove-Item -Recurse -Force $evDir }
 [void](New-Item -ItemType Directory -Force -Path $evDir)
 $homeDir = Join-Path $root "home\probe-$Key"
 foreach ($d in @('AppData\Roaming', 'AppData\Local', 'Temp')) { [void](New-Item -ItemType Directory -Force -Path (Join-Path $homeDir $d)) }
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $log = New-Object System.Collections.ArrayList
 function Note([string]$m) { $line = "$(Get-Date -Format 'HH:mm:ss.fff') $m"; Write-Host $line; [void]$script:log.Add($line) }
 $psi = New-Object System.Diagnostics.ProcessStartInfo

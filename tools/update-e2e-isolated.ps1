@@ -6,7 +6,7 @@
 .DESCRIPTION
   只做隔离演练：
     * 绝不启动真实游戏，绝不读写 H:\Game\Other\GTBox 及其 data。
-    * 不修改 GTBox 生产源码/现有构建产物；只写入本脚本和 -WorkRoot（默认 E:\Downloads\DeepSeek\update-e2e）下的临时目录/结果。
+    * 不修改 GTBox 生产源码/现有构建产物；只写入本脚本和 -WorkRoot（默认 H:\File\DeepSeek\update-e2e）下的临时目录/结果。
     * 只结束本脚本自己启动并记录了路径的 GTBox / cmd / wscript / Inno / 探针进程；不会结束其他无关 GTBox 进程。
     * 默认旧版取已有安装测试副本（-OldInstallDir），新版本取 dist 里版本号最高的 GTBox-<ver>-Setup.exe。
     * 场景：
@@ -21,13 +21,13 @@
   不依赖截图/视觉验收：通过 UI Automation 读取对话框文本并 Invoke 按钮，结合 HTTP 访问日志、进程观测、安装日志、文件哈希/版本/标记文件判定。
 
 .PARAMETER RepoRoot
-  GTBox 仓库根目录，默认 E:\Downloads\DeepSeek\GTBox。
+  GTBox 仓库根目录，默认 H:\File\DeepSeek\GTBox。
 
 .PARAMETER WorkRoot
-  隔离输出根目录，默认 E:\Downloads\DeepSeek\update-e2e；所有临时目录/证据都在其 runs\<runId> 下。
+  隔离输出根目录，默认 H:\File\DeepSeek\update-e2e；所有临时目录/证据都在其 runs\<runId> 下。
 
 .PARAMETER OldInstallDir
-  旧版安装副本来源目录（含 GTBox.exe / unins000.exe），默认 E:\Downloads\DeepSeek\GTBox-1.85.10-installtest。
+  旧版安装副本来源目录（含 GTBox.exe / unins000.exe），默认 H:\File\DeepSeek\GTBox-1.85.10-installtest。
 
 .PARAMETER SetupPath
   可选：显式指定新版本 Setup.exe；默认自动选取 dist 下版本最高的 GTBox-<x.y.z>-Setup.exe。
@@ -36,13 +36,13 @@
   跳过对应场景（被跳过的场景会在结果中记为 UNVERIFIED 并写明 skipped，不伪造 PASS）。
 
 .EXAMPLE
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-e2e-isolated.ps1
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File H:\File\DeepSeek\GTBox\tools\update-e2e-isolated.ps1
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$WorkRoot = 'E:\Downloads\DeepSeek\update-e2e',
-    [string]$OldInstallDir = 'E:\Downloads\DeepSeek\GTBox-1.85.10-installtest',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$WorkRoot = 'H:\File\DeepSeek\update-e2e',
+    [string]$OldInstallDir = 'H:\File\DeepSeek\GTBox-1.85.10-installtest',
     [string]$SetupPath = '',
     [switch]$SkipOldAscii,
     [switch]$SkipOldChinese,

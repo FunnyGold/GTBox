@@ -5,7 +5,7 @@
 import argparse, glob, json, os, subprocess, sys
 from PIL import Image, ImageChops
 
-ROOT = r"E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe"
+ROOT = r"H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe"
 
 
 def diff(a, b):

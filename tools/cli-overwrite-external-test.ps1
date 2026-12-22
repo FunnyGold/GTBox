@@ -1,7 +1,7 @@
 ﻿<#
 文件名：cli-overwrite-external-test.ps1
 用途：对已发布的 gtbox-cli.exe 做真实进程级 --overwrite-external 集成测试。
-范围：只写入脚本自己创建的 E:\Downloads\DeepSeek\cli-overwrite-e2e\run-* 目录，不读取或修改用户真实数据。
+范围：只写入脚本自己创建的 H:\File\DeepSeek\cli-overwrite-e2e\run-* 目录，不读取或修改用户真实数据。
 说明：脚本兼容 Windows PowerShell 5.1；默认保留 evidence，自动清理 work 和本脚本启动的 mock 进程。
 #>
 [CmdletBinding()]

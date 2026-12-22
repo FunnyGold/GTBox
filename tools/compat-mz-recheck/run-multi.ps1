@@ -20,8 +20,8 @@ Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Windows.Forms
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$runnerRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\mzrecheck'
-$sharedGamesRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\triage\games'
+$runnerRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\triage\mzrecheck'
+$sharedGamesRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\triage\games'
 [void](New-Item -ItemType Directory -Force -Path $runnerRoot)
 $winProbePath = Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs'
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path $winProbePath -ReferencedAssemblies @('System.Drawing.dll') }
@@ -31,7 +31,7 @@ try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $hExe = [IO.Path]::GetFullPath('H:\Game\Other\GTBox\GTBox.exe')
 if ($AppExe) { $hExe = [IO.Path]::GetFullPath($AppExe) }
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $samples = @{
     'mz-mogitate'  = @{ relExe = 'Game.exe'; engine = 'mz'; engineName = 'RPG Maker MZ'; title = 'Mogitate Bearing Fruit v1.01'; observe = 45.0 }
     'abyssal'      = @{ relExe = 'nw.exe'; engine = 'mz'; engineName = 'RPG Maker MZ'; title = '[RPG.官中] Abyssal_Erosion_v0.2.4'; observe = 38.0 }

@@ -13,7 +13,7 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 function Write-Utf8([string]$path, [string]$text) { [void](New-Item -ItemType Directory -Force -Path (Split-Path -Parent $path)); [IO.File]::WriteAllText($path, $text, $utf8) }
 function Save-Json([string]$path, $obj) { Write-Utf8 $path ((ConvertTo-Json -InputObject $obj -Depth 40) + "`n") }
 function Invoke-Ocr([string]$Png, [string]$Lang) {
-    $exe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+    $exe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
     $out = & $exe $Png $Lang 2>&1 | Out-String
     $text = ''; $boxes = @()
     foreach ($line in ($out -split "`r?`n")) {

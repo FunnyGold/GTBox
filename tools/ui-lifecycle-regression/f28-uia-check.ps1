@@ -10,9 +10,9 @@ F28 最小真实 UIA 核对（GTBox 1.87.9 Debug，隔离数据，仅主界面 p
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression\r14-1879-f28-uia',
-    [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$AuditRoot = 'H:\File\DeepSeek\gtbox-audit-20261220\ui-lifecycle-regression\r14-1879-f28-uia',
+    [string]$SettingsTemplate = 'H:\File\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
     [string]$OutTxt = '',
     [string]$ShotPrefix = 'ui-lifecycle-1879-f28',
     [switch]$ReuseData
@@ -40,7 +40,7 @@ public static class F28UiaNative {
 
 $script:RepoRoot = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\')
 $script:AuditRoot = [IO.Path]::GetFullPath($AuditRoot).TrimEnd('\')
-if (-not $script:AuditRoot.StartsWith('E:\Downloads\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
+if (-not $script:AuditRoot.StartsWith('H:\File\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
 $script:DataDir = Join-Path $script:AuditRoot 'data'
 $script:GameDir = Join-Path $script:AuditRoot 'games\DemoMv-Lifecycle'
 $script:EvidenceDir = Join-Path $script:RepoRoot 'tools\ui-lifecycle-regression\runs\r14-1879-f28-uia'

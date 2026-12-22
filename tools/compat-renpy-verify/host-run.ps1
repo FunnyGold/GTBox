@@ -13,7 +13,7 @@ Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Windows.Forms
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$runnerRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\vn-custom\fix\'
+$runnerRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\vn-custom\fix\'
 $winProbePath = Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs'
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path $winProbePath -ReferencedAssemblies @('System.Drawing.dll') }
 if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-aspect\WinAspect.cs') }
@@ -21,7 +21,7 @@ if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $rep
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $hExe = [IO.Path]::GetFullPath('H:\Game\Other\GTBox\GTBox.exe')
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $samples = @{
     'brokensky'   = @{ relExe = 'BrokenSky.exe'; engine = 'renpy'; engineName = "Ren'Py"; title = 'BrokenSky'; observe = 26.0 }
     'wife2wench'  = @{ relExe = 'FromWifetoWench.exe'; engine = 'renpy'; engineName = "Ren'Py"; title = 'FromWifetoWench'; observe = 18.0 }

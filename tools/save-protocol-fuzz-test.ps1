@@ -1,6 +1,6 @@
 ﻿param(
-    [string]$CoreDll = 'E:\Downloads\DeepSeek\GTBox\src\GTBox.Core\bin\Release\net10.0\GTBox.Core.dll',
-    [string]$WorkDir = 'E:\Downloads\DeepSeek\save-fuzz-work',
+    [string]$CoreDll = 'H:\File\DeepSeek\GTBox\src\GTBox.Core\bin\Release\net10.0\GTBox.Core.dll',
+    [string]$WorkDir = 'H:\File\DeepSeek\save-fuzz-work',
     [int]$Rounds = 30,
     [int]$Seed = 0,
     [int]$TimeoutSeconds = 120

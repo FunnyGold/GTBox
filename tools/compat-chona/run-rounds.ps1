@@ -1,7 +1,7 @@
 ﻿param([string]$Key,[string[]]$Tags,[string]$Offsets='24,28,32,38,44',[int]$WaitSec=52)
-$b='E:\Downloads\DeepSeek\GTBox\tools\compat-chona\build-debug\GTBox.exe'
-$root='E:\Downloads\DeepSeek\GTBox'
-$ev='E:\Downloads\DeepSeek\GTBox\tools\compat-chona\evidence'
+$b='H:\File\DeepSeek\GTBox\tools\compat-chona\build-debug\GTBox.exe'
+$root='H:\File\DeepSeek\GTBox'
+$ev='H:\File\DeepSeek\GTBox\tools\compat-chona\evidence'
 foreach($tag in $Tags){
   $out=Join-Path $env:TEMP ("round-$tag.log")
   Set-Location $root
@@ -12,7 +12,7 @@ foreach($tag in $Tags){
   $ocrT=@(); foreach($l in $lines){ if($l -match '\[t(\d+)\] 子窗OCR\(len=(\d+)\)=(.*)$'){ if([int]$Matches[2] -gt 0){ $ocrT += "$($Matches[1]):$($Matches[3])" } } }
   $hostOcr=@(); foreach($l in $lines){ if($l -match '\[t(\d+)\] OCR-en\(len=\d+\)=(.*)$'){ $hostOcr += "$($Matches[1]):$($Matches[2])" } }
   $close=@($lines | Where-Object {$_ -match '关闭观察毫秒|关闭后最终|检测到已有|异常'} | ForEach-Object { if($_.Length -gt 260){$_.Substring(0,260)}else{$_} })
-  $gate=@(Get-ChildItem "E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\data\$Key-h18732-$tag\logs\*.log" -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -Encoding UTF8 | Select-String -Pattern 'Unity 启动门控|嵌入宽高比' | ForEach-Object {$_.Line} })
+  $gate=@(Get-ChildItem "H:\File\DeepSeek\gtbox-compat-20261221\library5\data\$Key-h18732-$tag\logs\*.log" -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -Encoding UTF8 | Select-String -Pattern 'Unity 启动门控|嵌入宽高比' | ForEach-Object {$_.Line} })
   $pl="$env:USERPROFILE\AppData\LocalLow\NTRMAN\$(if($Key -eq 'chona'){'Chona'}elseif($Key -eq 'christa'){'ChristaAndTonyo'}elseif($Key -eq 'adelaideinn'){'Adelaide Inn'}elseif($Key -eq 'ruralhome'){'Rural Homecoming'}else{'Adelaide Remake'})\Player.log"
   if(Test-Path $pl){ Copy-Item $pl (Join-Path $ev "player-$tag.log") -Force -ErrorAction SilentlyContinue }
   $minL=80; $minC=500; $setL=80; $setC=500; if($Key -eq 'christa'){ $minL=70; $minC=380; $setL=60; $setC=350 }

@@ -44,7 +44,7 @@ namespace LonaProbe {
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$runnerRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg\'
+$runnerRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\lonarpg\'
 if (-not $GameRoot) { $GameRoot = Join-Path $runnerRoot "games\$Tag" }
 $GameRoot = [IO.Path]::GetFullPath($GameRoot)
 if (-not $GameRoot.StartsWith($runnerRoot, [StringComparison]::OrdinalIgnoreCase)) { throw "游戏副本必须位于隔离根下：$GameRoot" }
@@ -57,7 +57,7 @@ $capDir = Join-Path $evDir 'captures'
 $ocrDir = Join-Path $evDir 'ocr'
 if (Test-Path -LiteralPath $evDir) { Remove-Item -LiteralPath ([IO.Path]::GetFullPath($evDir)) -Recurse -Force }
 foreach ($d in @($evDir, $capDir, $ocrDir, (Join-Path $homeDir 'AppData\Roaming'), (Join-Path $homeDir 'AppData\Local'), (Join-Path $homeDir 'Temp'))) { [void](New-Item -ItemType Directory -Force -Path $d) }
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $log = New-Object System.Collections.ArrayList
 $events = New-Object System.Collections.ArrayList
 function Note([string]$m) {

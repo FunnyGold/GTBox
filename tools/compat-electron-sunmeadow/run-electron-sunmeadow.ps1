@@ -1,10 +1,10 @@
 ﻿#requires -Version 5.1
 <#
   Sunmeadow Ranch（Electron）真机收口脚本 —— 全部只操作隔离副本：
-    app   = E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\app   （H 1.87.24 GTBox.exe 的只读副本）
-    game  = E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow
-    data  = E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\data\electron-sunmeadow-<Mode>
-    home  = E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron\runtime\home\<Mode>  (APPDATA/LOCALAPPDATA/TEMP)
+    app   = H:\File\DeepSeek\gtbox-compat-20261221\new-electron\app   （H 1.87.24 GTBox.exe 的只读副本）
+    game  = H:\File\DeepSeek\gtbox-compat-20261221\new-electron\games\electron-sunmeadow
+    data  = H:\File\DeepSeek\gtbox-compat-20261221\new-electron\data\electron-sunmeadow-<Mode>
+    home  = H:\File\DeepSeek\gtbox-compat-20261221\new-electron\runtime\home\<Mode>  (APPDATA/LOCALAPPDATA/TEMP)
   不联网（仅 127.0.0.1 CDP 只读）、不碰原件 / H 真实数据、不改版本、不提交。
   模式：
     wmclose          注入运行 → 抓独立窗口 PrintWindow/CopyFromScreen+OCR+CDP → 对游戏窗口发 WM_CLOSE → 观察进程树/覆盖层/主窗回前
@@ -37,7 +37,7 @@ $ElectronToolsDir = $PSScriptRoot
 
 
 $script:OcrExe = Join-Path $Repo 'tools\compat-other-engine\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
-$Base = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\new-electron'
+$Base = 'H:\File\DeepSeek\gtbox-compat-20261221\new-electron'
 $AppDir = if ($AppDirOverride) { $AppDirOverride } else { Join-Path $Base 'app' }
 $script:AppExe = Join-Path $AppDir 'GTBox.exe'
 $GameDir = Join-Path $Base 'games\electron-sunmeadow'

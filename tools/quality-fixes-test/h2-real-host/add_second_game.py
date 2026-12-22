@@ -1,5 +1,5 @@
 ﻿import json,os,copy,shutil
-root=r"E:\Downloads\DeepSeek\gtbox-audit-20261220\h2-real-host"
+root=r"H:\File\DeepSeek\gtbox-audit-20261220\h2-real-host"
 data=os.path.join(root,"data")
 lib=json.load(open(os.path.join(data,"library.json"),encoding="utf-8-sig"))
 a=[g for g in lib if g["Id"]=="h2-mv-real"][0]

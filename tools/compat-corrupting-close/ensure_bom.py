@@ -1,4 +1,4 @@
-﻿p = r"E:\Downloads\DeepSeek\GTBox\tools\compat-corrupting-close\run-close-test.ps1"
+﻿p = r"H:\File\DeepSeek\GTBox\tools\compat-corrupting-close\run-close-test.ps1"
 b = open(p, "rb").read()
 if not b.startswith(b"\xef\xbb\xbf"):
     open(p, "wb").write(b"\xef\xbb\xbf" + b)

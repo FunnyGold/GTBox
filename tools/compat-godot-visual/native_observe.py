@@ -6,7 +6,7 @@
 import argparse, ctypes, ctypes.wintypes as wt, json, os, subprocess, sys, time, shutil
 from PIL import ImageGrab
 
-REPO = r"E:\Downloads\DeepSeek\GTBox"
+REPO = r"H:\File\DeepSeek\GTBox"
 INJ = os.path.join(REPO, r"experimental\godot_bridge\out\gtbox_inject64.exe")
 DLL = os.path.join(REPO, r"experimental\godot_bridge\out\gtbox_godot_bridge.dll")
 user32 = ctypes.windll.user32

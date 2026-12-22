@@ -1,8 +1,8 @@
 ﻿Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
-$exe = 'E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe'
-$data = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow\data'
-$game = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-flow\games\DemoMv-DF'
+$exe = 'H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe'
+$data = 'H:\File\DeepSeek\gtbox-audit-20261218\destructive-flow\data'
+$game = 'H:\File\DeepSeek\gtbox-audit-20261218\destructive-flow\games\DemoMv-DF'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 # 把样本 Map001 的台词也改成全角空格，与 Map002 的半角空格变体构成重复原文；同时更新项目 df-1 原文
 $m1p = Join-Path $game 'www\data\Map001.json'
@@ -41,6 +41,6 @@ for ($i = 0; $i -lt 24; $i++) {
         $desc += (" [win=" + $w.Current.Name + " els=" + $els.Count + " buttons=" + ($b -join ',') + "]")
     }
     Write-Output ((Get-Date).ToString('HH:mm:ss.fff') + " tops=" + $tops.Count + $desc)
-    if ($i -eq 8) { try { Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; $bmp = New-Object System.Drawing.Bitmap(1600, 1000); $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save('E:\Downloads\DeepSeek\GTBox\tools\destructive-flow-test\probe-screen.png'); $g.Dispose(); $bmp.Dispose() } catch {} }
+    if ($i -eq 8) { try { Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing; $bmp = New-Object System.Drawing.Bitmap(1600, 1000); $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save('H:\File\DeepSeek\GTBox\tools\destructive-flow-test\probe-screen.png'); $g.Dispose(); $bmp.Dispose() } catch {} }
 }
 if (-not $proc.HasExited) { Stop-Process -Id $appPid -Force -ErrorAction SilentlyContinue }

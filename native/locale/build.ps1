@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $ToolchainDir) {
-    $c = Get-ChildItem 'E:\Downloads\DeepSeek\locale-own-toolchain' -Directory -Filter 'llvm-mingw-*' -ErrorAction SilentlyContinue | Select-Object -First 1
+    $c = Get-ChildItem 'H:\File\DeepSeek\locale-own-toolchain' -Directory -Filter 'llvm-mingw-*' -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($c) { $ToolchainDir = Join-Path $c.FullName 'bin' }
 }
 if (-not $ToolchainDir -or -not (Test-Path (Join-Path $ToolchainDir 'x86_64-w64-mingw32-clang.exe'))) {

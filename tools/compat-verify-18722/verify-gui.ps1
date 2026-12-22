@@ -21,7 +21,7 @@ if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $rep
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $hExe = [IO.Path]::GetFullPath('H:\Game\Other\GTBox\GTBox.exe')
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $samples = @{
     'mz-mogitate'   = @{ relExe = 'Game.exe'; engine = 'mz'; engineName = 'RPG Maker MZ'; title = 'Mogitate Bearing Fruit v1.01'; observe = 30.0 }
     'kiri-hero4'    = @{ relExe = '犯され勇者Ⅳ～ANOTHER STORY～.exe'; engine = 'kirikiri'; engineName = 'Kirikiri 2 / Z'; title = '[汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～）'; observe = 11.0 }

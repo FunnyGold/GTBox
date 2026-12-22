@@ -1,7 +1,7 @@
 ﻿import json, time, sys
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
-LOG = r"E:\Downloads\DeepSeek\gtbox-audit-20261220\h2-real-host\logs\probe.jsonl"
+LOG = r"H:\File\DeepSeek\gtbox-audit-20261220\h2-real-host\logs\probe.jsonl"
 GIF = bytes.fromhex("47494638396101000100800000000000ffffff21f90401000000002c00000000010001000002024401003b")
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass

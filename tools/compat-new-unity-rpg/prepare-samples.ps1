@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Continue'
 $here = $PSScriptRoot
 $gamesDir = Join-Path $here 'games'
-$lib = Get-Content 'E:\Downloads\DeepSeek\gtbox-audit-20261218\newgames-scan-sandbox\library.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+$lib = Get-Content 'H:\File\DeepSeek\gtbox-audit-20261218\newgames-scan-sandbox\library.json' -Raw -Encoding UTF8 | ConvertFrom-Json
 $map = [ordered]@{
     'abyssal'      = 'Abyssal_Erosion_v0\.2\.4'
     'princess'     = '连公主大人也能做到'

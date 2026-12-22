@@ -8,15 +8,15 @@ GTBox 1.87.10 F-25 真实 UI 专项：筛选范围“应用替换 / 撤销替换
     → 填查找“苹果”/替换为“梨” → 取消勾选“整个项目范围” → 点预览（命中 1/扫描 1/涉及 1 + 子集警告）
     → 真实鼠标点击“应用替换” → 校验磁盘/UIA 仅失败条目 苹果汁→梨汁，其余 3 条不变，项目已保存
     → 真实鼠标点击“撤销替换” → 校验磁盘/UIA 仅失败条目恢复 苹果汁，其余 3 条不变。
-  只写审计根 E:\Downloads\DeepSeek\gtbox-audit-* 与 tools\ui-lifecycle-regression\runs\<Stamp>。
+  只写审计根 H:\File\DeepSeek\gtbox-audit-* 与 tools\ui-lifecycle-regression\runs\<Stamp>。
   必须用 Windows PowerShell 5.1 -STA 运行。
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-f25-apply',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$AuditRoot = 'H:\File\DeepSeek\gtbox-audit-20261220\ui-f25-apply',
     [string]$Stamp = 'f25-apply-18710-final',
-    [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
+    [string]$SettingsTemplate = 'H:\File\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
     [string]$ExePath = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -62,7 +62,7 @@ public static class UiF25ApplyNative {
 $script:StartedAt = Get-Date
 $script:RepoRoot = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\')
 $script:AuditRoot = [IO.Path]::GetFullPath($AuditRoot).TrimEnd('\')
-if (-not $script:AuditRoot.StartsWith('E:\Downloads\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
+if (-not $script:AuditRoot.StartsWith('H:\File\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
 $script:OutDir = Join-Path $script:AuditRoot 'out'
 $script:EvidenceDir = Join-Path $script:RepoRoot ('tools\ui-lifecycle-regression\runs\' + $Stamp)
 $script:Exe = if ($ExePath) { [IO.Path]::GetFullPath($ExePath) } else { Join-Path $script:RepoRoot 'src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe' }

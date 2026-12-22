@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 # 只读源目录 -> 隔离副本（robocopy）。绝不写 E:\Other\Game 或 H。
 $ErrorActionPreference = 'Continue'
-$t = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\triage'
+$t = 'H:\File\DeepSeek\gtbox-compat-20261221\triage'
 $samples = Get-Content -Raw -Encoding UTF8 (Join-Path $t 'samples.json') | ConvertFrom-Json
 foreach ($s in $samples) {
   $marker = Join-Path $s.dstRoot '_copy-complete.txt'

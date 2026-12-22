@@ -13,11 +13,11 @@ if (-not ('EmbedProbe.NativeProbe' -as [type])) {
 [void][EmbedProbe.NativeProbe]::SetProcessDPIAware()
 
 $script:Utf8 = New-Object System.Text.UTF8Encoding($false)
-$script:CompatRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\embed'
-$script:RepoTools = 'E:\Downloads\DeepSeek\GTBox\tools\compat-embed'
-$script:FixtureSettings = 'E:\Downloads\DeepSeek\GTBox\tools\quality-fixes-test\retranslate-ui\runs\run-20261221-043804\data-main\settings.json'
+$script:CompatRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\embed'
+$script:RepoTools = 'H:\File\DeepSeek\GTBox\tools\compat-embed'
+$script:FixtureSettings = 'H:\File\DeepSeek\GTBox\tools\quality-fixes-test\retranslate-ui\runs\run-20261221-043804\data-main\settings.json'
 $script:HExe = 'H:\Game\Other\GTBox\GTBox.exe'
-$script:DebugExe = 'E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe'
+$script:DebugExe = 'H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe'
 
 function Write-Utf8([string]$path, [string]$text) {
     $dir = Split-Path -Parent $path

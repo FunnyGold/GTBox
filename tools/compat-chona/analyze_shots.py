@@ -1,7 +1,7 @@
 ﻿import sys
 from PIL import Image
 import numpy as np
-E = "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence"
+E = "H:\\File\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence"
 files = {
  "r2a_t24": E + "\\chona-h18732-r2a\\03-t24-game.png",
  "r2b_t28": E + "\\chona-h18732-r2b\\03-t28-game.png",

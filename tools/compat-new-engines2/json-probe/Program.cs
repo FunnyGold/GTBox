@@ -4,7 +4,7 @@ using GTBox.Core.Engines;
 using GTBox.Core.Models;
 
 // 独立只读探针：验证“开启 AllowTrailingCommas 后两个 JSON 有多少条通过 GenericTextFilter”，不回写。
-var root = args.Length > 0 ? args[0] : @"E:\Downloads\DeepSeek\gtbox-compat-20261221\new-engines2\games\wifes";
+var root = args.Length > 0 ? args[0] : @"H:\File\DeepSeek\gtbox-compat-20261221\new-engines2\games\wifes";
 var options = new ExtractionOptions();
 var tolerant = new JsonDocumentOptions { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip };
 var totalStrict = 0;

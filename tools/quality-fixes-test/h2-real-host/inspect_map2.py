@@ -1,6 +1,6 @@
 ﻿import json,sys,io,re
 sys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding="utf-8")
-base=r"E:\Downloads\DeepSeek\gtbox-audit-20261220\h2-real-host\games\H2MvReal\www"
+base=r"H:\File\DeepSeek\gtbox-audit-20261220\h2-real-host\games\H2MvReal\www"
 d=json.load(open(base+r"\data\Map001.json",encoding="utf-8-sig"))
 ev=[e for e in d["events"] if e and e["id"]==7][0]
 print("EV007 keys:",list(ev.keys())); pg=ev["pages"][0]; print("page keys:",list(pg.keys())); print(json.dumps(pg,ensure_ascii=True)[:900])

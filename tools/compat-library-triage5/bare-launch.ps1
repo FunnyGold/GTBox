@@ -17,8 +17,8 @@ $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs') -ReferencedAssemblies @('System.Drawing.dll') }
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
-$scratch = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\'
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$scratch = 'H:\File\DeepSeek\gtbox-compat-20261221\library5\'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $gameRoot = Join-Path $scratch "games\$Key"
 if (-not $ExeRel) {
     $cand = @(Get-ChildItem -LiteralPath $gameRoot -Filter *.exe -File | Where-Object { $_.Name -notmatch 'Config|unins|bakinplayer' } | Sort-Object Length -Descending)

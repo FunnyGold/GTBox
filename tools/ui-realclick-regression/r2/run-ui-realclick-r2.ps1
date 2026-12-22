@@ -8,10 +8,10 @@ GTBox 1.87.2 真实 UI 点击回归第二轮（隔离数据）：
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$AuditRoot = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-realclick-r2',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$AuditRoot = 'H:\File\DeepSeek\gtbox-audit-20261220\ui-realclick-r2',
     [string]$Stamp = '',
-    [string]$SettingsTemplate = 'E:\Downloads\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
+    [string]$SettingsTemplate = 'H:\File\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
     [string]$ExePath = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -96,7 +96,7 @@ $script:AppPid = 0
 $script:MainHwnd = [IntPtr]::Zero
 
 foreach ($d in @($script:OutDir, $script:EvidenceDir)) { if (-not (Test-Path -LiteralPath $d)) { [void](New-Item -ItemType Directory -Path $d -Force) } }
-if (-not $script:AuditRoot.StartsWith('E:\Downloads\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$script:AuditRoot" }
+if (-not $script:AuditRoot.StartsWith('H:\File\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$script:AuditRoot" }
 
 function Now { (Get-Date).ToString('HH:mm:ss.fff') }
 function Note([string]$m) { [void]$script:Timeline.Add((Now) + ' ' + $m); Write-Host ((Now) + ' ' + $m) }
@@ -654,7 +654,7 @@ function Get-FakeStats {
 }
 
 # ===================== 0) 隔离环境与发送方项目 =====================
-$script:FailExpectedPath = 'E:\Downloads\DeepSeek\gtbox-audit-20261220\ui-realclick-r2'
+$script:FailExpectedPath = 'H:\File\DeepSeek\gtbox-audit-20261220\ui-realclick-r2'
 if (-not ($script:AuditRoot.Equals($script:FailExpectedPath, [StringComparison]::OrdinalIgnoreCase))) { throw "拒绝在非 r2 审计根下清理/操作：$($script:AuditRoot)" }
 $script:FakeProc = $null; $script:FakeLog = ''
 Note "===== r2 准备：Exe=$($script:Exe) Stamp=$Stamp ====="

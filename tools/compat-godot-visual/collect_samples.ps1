@@ -1,7 +1,7 @@
 ﻿param(
-  [string]$VisualRoot = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\godot-visual',
-  [string]$Cli = 'E:\Downloads\DeepSeek\GTBox\src\GTBox.Cli\bin\Debug\net10.0\gtbox-cli.exe',
-  [string]$Samples = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\godot\samples'
+  [string]$VisualRoot = 'H:\File\DeepSeek\gtbox-compat-20261221\godot-visual',
+  [string]$Cli = 'H:\File\DeepSeek\GTBox\src\GTBox.Cli\bin\Debug\net10.0\gtbox-cli.exe',
+  [string]$Samples = 'H:\File\DeepSeek\gtbox-compat-20261221\godot\samples'
 )
 # 隔离数据目录采集：extract（若尚未提取）→ 全量填确定性中文测试译文 → godotoverlay --run-copy。
 # 只写 $VisualRoot\data-ext；原始 samples 只读。可重复运行：已提取项目不重复 extract；已填过译文检测【中】前缀跳过。
@@ -16,7 +16,7 @@ $map = [ordered]@{
   'zombie-survival'  = Join-Path $Samples 'zombie-survival\ZombieSurvivalGame.exe'
   'succubus-manor'   = Join-Path $Samples 'succubus-manor\Succ.exe'
 }
-$patchPy = 'E:\Downloads\DeepSeek\GTBox\tools\compat-godot\patch_project.py'
+$patchPy = 'H:\File\DeepSeek\GTBox\tools\compat-godot\patch_project.py'
 foreach ($name in $map.Keys) {
   $game = $map[$name]; $log = Join-Path $logs "$name.log"
   Write-Output "================ $name ================"

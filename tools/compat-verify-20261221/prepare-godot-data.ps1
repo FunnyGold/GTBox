@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 # 准备 Godot GUI 安全运行副本验收用隔离数据（只写 main-gui-godot；不碰原游戏/原件/H 数据）。
 param(
-    [string]$Base = 'E:\Downloads\DeepSeek\gtbox-compat-20261221'
+    [string]$Base = 'H:\File\DeepSeek\gtbox-compat-20261221'
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)

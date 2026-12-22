@@ -5,16 +5,16 @@ GTBox 更新页真实按钮交互验证（隔离副本 + 隔离 data + 本地 HT
 不 build、不提交、不触碰其他 GTBox 实例。需要用 Windows PowerShell 5.1 运行（UIAutomation 托管程序集）。
 
 用法：
-  powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File E:\Downloads\DeepSeek\GTBox\tools\update-ui-interaction-test.ps1
+  powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File H:\File\DeepSeek\GTBox\tools\update-ui-interaction-test.ps1
   powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File ... -Scenario CancelRecover|ShaRetry|InstallFail5|PendingInject
 
 退出码：0 = 所有已执行场景 PASS；2 = 至少一个 FAIL；3 = 仅 UNVERIFIED（未执行任何断言场景）。
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'E:\Downloads\DeepSeek\GTBox',
-    [string]$WorkRoot = 'E:\Downloads\DeepSeek\update-ui-e2e',
-    [string]$InstallSource = 'E:\Downloads\DeepSeek\GTBox-1.85.20-installtest',
+    [string]$RepoRoot = 'H:\File\DeepSeek\GTBox',
+    [string]$WorkRoot = 'H:\File\DeepSeek\update-ui-e2e',
+    [string]$InstallSource = 'H:\File\DeepSeek\GTBox-1.85.20-installtest',
     [ValidateSet('All', 'CancelRecover', 'ShaRetry', 'InstallFail5', 'PendingInject', 'LockUnavailable', 'InsecureFeed')]
     [string]$Scenario = 'All',
     [string]$Version = '1.85.21',

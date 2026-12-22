@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 # compat-aspect: real GTBox main window -> UIA 'inject run' -> host/embedded geometry + OCR -> close game/host -> return to main.
-# Uses its own isolated copies/data under E:\Downloads\DeepSeek\gtbox-compat-20261221\aspect-fix.
+# Uses its own isolated copies/data under H:\File\DeepSeek\gtbox-compat-20261221\aspect-fix.
 # Only reads/writes its own isolated copies; never touches H install or real user data.
 param(
     [Parameter(Mandatory = $true)][string]$Key,
@@ -28,7 +28,7 @@ if (-not ('CompatAspect.WinAspect' -as [type])) {
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$blankDir = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\aspect-fix\runtime'
+$blankDir = 'H:\File\DeepSeek\gtbox-compat-20261221\aspect-fix\runtime'
 $evDir = Join-Path $PSScriptRoot "evidence\real\$Key-$Tag"
 if (Test-Path -LiteralPath $evDir) { Remove-Item -LiteralPath $evDir -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $evDir | Out-Null

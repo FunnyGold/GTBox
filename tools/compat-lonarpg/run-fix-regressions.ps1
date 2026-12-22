@@ -1,13 +1,13 @@
 ﻿#requires -Version 5.1
 # 候选修复版 Debug 的快速非 Lona 回归：rux / sayoko / hent / mogitate（直接使用既有隔离兼容副本，不写 H 真实数据）。
 param(
-    [string]$ExePath = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\lonarpg\app\fix-debug\GTBox.exe',
+    [string]$ExePath = 'H:\File\DeepSeek\gtbox-compat-20261221\lonarpg\app\fix-debug\GTBox.exe',
     [string]$Keys = 'rux,sayoko,hent,mogitate',
     [string]$SampleOffsets = '18,27,36',
     [double]$WaitSec = 44
 )
 $ErrorActionPreference = 'Stop'
-$root = 'E:\Downloads\DeepSeek\gtbox-compat-20261221'
+$root = 'H:\File\DeepSeek\gtbox-compat-20261221'
 $evRoot = Join-Path $root 'lonarpg\evidence'
 $map = @{
     rux      = 'vxace-black\games\rux'

@@ -2,11 +2,11 @@
 # 补取宿主「日志」原文：启动 Debug GTBox（GTBOX_NEW_OVERLAY_TAB=log），真实 UIA 点「注入运行」；
 # 先试 RawView 读折叠 LogText，读不到则真实鼠标点开覆盖层 GT 按钮（日志页）后读覆盖层文本。
 param(
-    [string]$ExePath = 'E:\Downloads\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe',
-    [string]$Base = 'E:\Downloads\DeepSeek\gtbox-compat-20261221',
+    [string]$ExePath = 'H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe',
+    [string]$Base = 'H:\File\DeepSeek\gtbox-compat-20261221',
     [string]$Tag = 'host-log'
 )
-. 'E:\Downloads\DeepSeek\GTBox\tools\compat-embed\common.ps1'
+. 'H:\File\DeepSeek\GTBox\tools\compat-embed\common.ps1'
 $mg = Join-Path $Base 'main-gui-godot'; $data = Join-Path $mg 'data'; $ev = Join-Path $mg "evidence\$Tag"
 if (Test-Path -LiteralPath $ev) { Remove-Item -LiteralPath $ev -Recurse -Force }
 [void](New-Item -ItemType Directory -Force -Path $ev)

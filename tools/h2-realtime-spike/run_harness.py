@@ -36,7 +36,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SPIKE_DIR = HERE
 REPO_ROOT = SPIKE_DIR.parent.parent
-DEFAULT_MV_JS = Path(r"E:\Downloads\DeepSeek\gtbox-audit-20261220\h2-realtime-spike\mv-sample\www\js\rpg_windows.js")
+DEFAULT_MV_JS = Path(r"H:\File\DeepSeek\gtbox-audit-20261220\h2-realtime-spike\mv-sample\www\js\rpg_windows.js")
 EDGE_CANDIDATES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",

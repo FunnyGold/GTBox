@@ -174,7 +174,7 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        _base = Environment.GetEnvironmentVariable("DQ_BASE") ?? @"E:\Downloads\DeepSeek\gtbox-audit-20261218\destructive-queue";
+        _base = Environment.GetEnvironmentVariable("DQ_BASE") ?? @"H:\File\DeepSeek\gtbox-audit-20261218\destructive-queue";
         _evidence = Path.Combine(_base, "evidence-" + DateTime.Now.ToString("HHmmss"));
         Directory.CreateDirectory(_evidence);
         _game = Path.Combine(_base, "game", "A Nursery Tale Story");

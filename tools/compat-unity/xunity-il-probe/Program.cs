@@ -17,7 +17,7 @@ var mode = args[0];
 var dll = args[1];
 var resolver = new DefaultAssemblyResolver();
 resolver.AddSearchDirectory(Path.GetDirectoryName(Path.GetFullPath(dll))!);
-resolver.AddSearchDirectory(@"E:\Downloads\DeepSeek\gtbox-compat-20261221\other\offline\xunity-bepinex5\BepInEx\core");
+resolver.AddSearchDirectory(@"H:\File\DeepSeek\gtbox-compat-20261221\other\offline\xunity-bepinex5\BepInEx\core");
 using var asm = AssemblyDefinition.ReadAssembly(dll, new ReaderParameters { AssemblyResolver = resolver, ReadSymbols = false });
 
 IEnumerable<TypeDefinition> AllTypes()

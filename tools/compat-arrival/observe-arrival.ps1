@@ -8,18 +8,18 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 if (-not ('CompatTriage.WinProbe' -as [type])) {
-    Add-Type -Path 'E:\Downloads\DeepSeek\GTBox\tools\compat-triage\WinProbe.cs' -ReferencedAssemblies @('System.Drawing.dll')
+    Add-Type -Path 'H:\File\DeepSeek\GTBox\tools\compat-triage\WinProbe.cs' -ReferencedAssemblies @('System.Drawing.dll')
 }
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
-$scratch = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\library5'
+$scratch = 'H:\File\DeepSeek\gtbox-compat-20261221\library5'
 $gameRoot = Join-Path $scratch 'games\arrival'
 $gameExe = Join-Path $gameRoot 'ArrivaloftheGoddess.exe'
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
 $evRoot = Join-Path $scratch 'evidence\arrival-triage-20261222'
 $evDir = Join-Path $evRoot $Tag
 $homeDir = Join-Path $scratch "home\arrival-triage-$Tag"
-$ocrExe = 'E:\Downloads\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $realProfile = 'C:\Users\Administrator\AppData\LocalLow\NTRMAN\ArrivaloftheGoddess'
 if (@(Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase) }).Count -gt 0) { throw '已有 Arrival 隔离副本进程，拒绝并发' }
 if (Test-Path -LiteralPath $evDir) { Remove-Item -LiteralPath $evDir -Recurse -Force }
