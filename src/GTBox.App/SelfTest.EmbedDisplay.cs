@@ -131,5 +131,16 @@ public static partial class SelfTest
         }
         catch (Exception ex) { Check("关闭清理：合成子进程自检", false, ex.Message); }
         finally { try { stubborn?.Dispose(); normal?.Dispose(); } catch { } }
+
+        // ⑪ 800ms 延迟重扫竞态：延迟重扫只认 PPID==本 GTBox 的新进程；explorer 快速重启同路径 exe（父不是本进程）不误杀
+        Check("关闭清理：延迟重扫只认本进程子进程（不误杀 explorer 快速重启的同路径 exe）",
+            NativeEmbedSession.ShouldKillPendingLaunch(false, 0, 123, 500, 500, false, true)
+            && !NativeEmbedSession.ShouldKillPendingLaunch(false, 0, 123, 999, 500, true, true)
+            && NativeEmbedSession.ShouldKillPendingLaunch(false, 0, 123, 999, 500, true, false), "ok");
+        Check("关闭清理：启动前既有/创建时间不可证明新建/不同路径的进程不清理（立即与延迟重扫一致）",
+            !NativeEmbedSession.ShouldKillPendingLaunch(true, 111, 111, 500, 500, true, false)
+            && !NativeEmbedSession.ShouldKillPendingLaunch(true, 111, 0, 500, 500, true, false)
+            && !NativeEmbedSession.ShouldKillPendingLaunch(false, 0, 123, 999, 500, false, false)
+            && !NativeEmbedSession.ShouldKillPendingLaunch(true, 111, 222, 999, 500, true, true), "ok");
     }
 }

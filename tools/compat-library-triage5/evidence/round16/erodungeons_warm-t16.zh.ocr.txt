@@ -1,0 +1,13 @@
+ENGINE=zh-Hans-CN
+TEXT=0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui" n d ' Of 《 understand.
+BOX	10	5	111	16	0 EroDungeons
+BOX	362	234	93	15	Disclaimer
+BOX	248	262	310	10	ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《
+BOX	239	277	339	10	ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are
+BOX	242	292	332	10	0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO
+BOX	246	307	324	10	not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent
+BOX	278	322	268	10	1 h p in 00 CIO 就 山 g00 地 now
+BOX	295	372	186	10	引 谰 by a n 》 t u “ Ofv
+BOX	258	387	318	10	啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui" n d
+BOX	411	402	61	8	' Of
+BOX	375	439	66	9	《 understand.

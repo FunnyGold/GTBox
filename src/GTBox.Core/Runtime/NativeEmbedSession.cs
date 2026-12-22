@@ -227,7 +227,8 @@ public sealed class NativeEmbedSession : IDisposable
                     catch { }
                 }, TaskScheduler.Default);
                 KillNewLaunchedProcess(game, exeName, snapshot);
-                _ = Task.Run(async () => { await Task.Delay(800); KillNewLaunchedProcess(game, exeName, snapshot); });
+                // 延迟重扫只认 PPID==本 GTBox 的新进程：取消后 ~0.8s 内用户从 explorer 手工重启同路径 exe 时，父 PID 不是本进程，不误杀。
+                _ = Task.Run(async () => { await Task.Delay(800); KillNewLaunchedProcess(game, exeName, snapshot, requireSelfParent: true); });
                 throw;
             }
         }
@@ -768,7 +769,7 @@ public sealed class NativeEmbedSession : IDisposable
     /// 启动中取消/超时的兜底：Process.Start 被安全软件卡住时进程可能已经创建但路径不可读（拿不到 Process 对象）。
     /// 只结束“不在启动前快照里 + 同名 + 父 PID 为本进程（或完整路径一致）”的新进程；绝不按名字清既有/别目录进程。
     /// </summary>
-    private static void KillNewLaunchedProcess(GameEntry game, string exeName, LaunchSnapshot snapshot)
+    private static void KillNewLaunchedProcess(GameEntry game, string exeName, LaunchSnapshot snapshot, bool requireSelfParent = false)
     {
         try
         {
@@ -781,24 +782,21 @@ public sealed class NativeEmbedSession : IDisposable
                 try
                 {
                     var pid = p.Id;
-                    if (snapshot.Pids.TryGetValue(pid, out var oldFt))
+                    var seenInSnapshot = snapshot.Pids.TryGetValue(pid, out var oldFt);
+                    long curFt = 0;
+                    try { curFt = p.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                    var parentPid = parentOf.TryGetValue(pid, out var ppid) ? ppid : 0;
+                    var pathMatches = false;
+                    try
                     {
-                        long ft = 0;
-                        try { ft = p.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
-                        if (ft == 0 || ft == oldFt) continue;   // 启动前既有或无法证明是新建：不动
+                        var path = p.MainModule?.FileName;
+                        pathMatches = path is not null && string.Equals(Path.GetFullPath(path), full, StringComparison.OrdinalIgnoreCase);
                     }
-                    var ours = parentOf.TryGetValue(pid, out var ppid) && ppid == self;
-                    if (!ours)
-                    {
-                        try
-                        {
-                            var path = p.MainModule?.FileName;
-                            ours = path is not null && string.Equals(Path.GetFullPath(path), full, StringComparison.OrdinalIgnoreCase);
-                        }
-                        catch { }
-                    }
-                    if (!ours) continue;
-                    Log.Warn($"启动中取消/超时：结束本次仍在创建的进程 PID={pid}");
+                    catch { }
+                    if (!ShouldKillPendingLaunch(seenInSnapshot, oldFt, curFt, parentPid, self, pathMatches, requireSelfParent)) continue;
+                    Log.Warn(requireSelfParent
+                        ? $"启动中取消/超时（延迟重扫）：结束仍归属本次启动的子进程 PID={pid}（父 PID={self}）"
+                        : $"启动中取消/超时：结束本次仍在创建的进程 PID={pid}");
                     try { if (!p.HasExited) { p.Kill(true); p.WaitForExit(3000); } } catch { }
                 }
                 catch { }
@@ -806,6 +804,21 @@ public sealed class NativeEmbedSession : IDisposable
             }
         }
         catch { }
+    }
+
+    /// <summary>
+    /// 启动中取消/超时清理的纯归属判定：启动前快照已有同 PID+同创建时间（或创建时间不可读）→ 既有/不明，不动；
+    /// 否则：PPID==本 GTBox 进程 → 本次直接派生的子进程（延迟重扫也只认这种）；requireSelfParent=false（立即/超时清理）时
+    /// 允许可读完整路径与游戏 exe 一致的新进程（兼容 shell 启动后父 PID 不是本进程的情况）。
+    /// shortcut: 延迟 800ms 重扫要求 PPID 仍为本进程；explorer 手工快速重启（父为 explorer）不会被误杀，若以后需要接管 shell 启动的取消清理，再按显式启动器 PID 归属。
+    /// </summary>
+    internal static bool ShouldKillPendingLaunch(bool seenInSnapshot, long snapshotFt, long currentFt, int parentPid, int selfPid,
+        bool pathMatchesExe, bool requireSelfParent)
+    {
+        if (seenInSnapshot && (currentFt == 0 || currentFt == snapshotFt)) return false;
+        if (selfPid > 4 && parentPid == selfPid) return true;
+        if (requireSelfParent) return false;
+        return pathMatchesExe;
     }
 
     /// <summary>

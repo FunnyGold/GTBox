@@ -2,4 +2,4 @@
 b = open(p, "rb").read()
 if not b.startswith(b"\xef\xbb\xbf"):
     open(p, "wb").write(b"\xef\xbb\xbf" + b)
-print("bom ok")
+print("bom ok; gameDirOverride present:", b"gameDirOverride" in b)

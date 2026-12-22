@@ -1,0 +1,14 @@
+ENGINE=en-US
+TEXT=EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui" over age Of 18 I understaMi.
+BOX	35	8	86	11	EroDungeons
+BOX	362	234	93	15	Disclaimer
+BOX	248	262	252	10	This gan• pornogr •d and
+BOX	239	277	339	10	aduk a&nces cont nuing to y N confirming that you are
+BOX	242	292	332	10	over legal age to such and are agreeng do so. If you do
+BOX	264	307	268	10	agree or are to any specifk type Of aduh
+BOX	267	322	281	10	Which may be in thB game. pleze gam• now.
+BOX	277	357	302	10	by t h S of degree
+BOX	243	372	133	10	deveoped. by a
+BOX	297	387	240	10	•d gender idenbt•s. All Char*ters irvolved aregui"
+BOX	405	402	79	10	over age Of 18
+BOX	375	439	66	9	I understaMi.

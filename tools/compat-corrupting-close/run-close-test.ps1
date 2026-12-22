@@ -81,11 +81,12 @@ $samples = @{
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]
+$gameDirOverride = $GameRoot   # PowerShell 变量大小写不敏感：先另存，避免下面 $gameRoot 赋值把 -GameRoot 参数覆盖
 if ($ObserveAfterHostSec -lt 0) { $ObserveAfterHostSec = [double]$s.observe }
 if (-not (Test-Path -LiteralPath $hExe)) { throw "H 安装版不存在：$hExe" }
 if (-not (Test-Path -LiteralPath $ocrExe)) { throw "OcrRead.exe 不存在：$ocrExe" }
 $gameRoot = Join-Path $runnerRoot "games\$Key"
-if ($GameRoot) { $gameRoot = [IO.Path]::GetFullPath($GameRoot) }
+if ($gameDirOverride) { $gameRoot = [IO.Path]::GetFullPath($gameDirOverride) }
 $gameExe = Join-Path $gameRoot $s.relExe
 if (-not (Test-Path -LiteralPath $gameExe)) { throw "隔离副本不存在：$gameExe" }
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
@@ -537,7 +538,7 @@ try {
     $close['action'] = $action; $close['sent'] = $sent; $close['actionAt'] = Now-Iso
     Note ("关闭测试：{0} sent={1}；隔离游戏进程={2}" -f $action, $sent, ($ourPidsBefore -join ','))
     $swc = [Diagnostics.Stopwatch]::StartNew()
-    $gameGoneMs = -1; $hostGoneMs = -1; $fgMs = -1; $actualGameGoneMs = -1
+    $gameGoneMs = -1; $hostGoneMs = -1; $fgMs = -1; $actualGameGoneMs = -1; $namedSeen = $false
     $mainHwndLong = [long]$main.hwndValue
     $closeSamples = @()
     while ($swc.Elapsed.TotalSeconds -lt 18) {
@@ -546,7 +547,8 @@ try {
         # task-171：WMI ExecutablePath 在进程被安全软件卡在创建早期可能为空，Get-OurGameProcesses 会漏掉真残留；
         # 额外按 exe 名 + 隔离副本路径（命令行或可读路径）核对“实际”是否还有本次副本进程。
         $namedNow = @($allNow | Where-Object { $_.Name -ieq $s.relExe -and ((([string]$_.ExecutablePath) -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase)) -or ((([string]$_.CommandLine) -and ([string]$_.CommandLine).IndexOf($gameRootSlash, [StringComparison]::OrdinalIgnoreCase) -ge 0))) })
-        if ($actualGameGoneMs -lt 0 -and $namedNow.Count -eq 0 -and $swc.ElapsedMilliseconds -gt 120) { $actualGameGoneMs = [int]$swc.ElapsedMilliseconds }
+        if ($namedNow.Count -gt 0) { $namedSeen = $true }
+        if ($actualGameGoneMs -lt 0 -and $namedNow.Count -eq 0 -and ($namedSeen -or $swc.ElapsedMilliseconds -gt 1500)) { $actualGameGoneMs = [int]$swc.ElapsedMilliseconds }
         $hostAlive = $false
         foreach ($hh in $hostHwnds) { if ([CompatTriage.WinProbe]::IsWindow([IntPtr][long]$hh)) { $hostAlive = $true } }
         $fg = [CompatTriage.WinProbe]::GetForegroundWindow()
@@ -558,7 +560,7 @@ try {
         if (($closeSamples.Count -eq 0) -or ($swc.ElapsedMilliseconds - $closeSamples[-1].ms -ge 150)) {
             $closeSamples += [ordered]@{ ms = [int]$swc.ElapsedMilliseconds; liveGamePids = @($gameNow | ForEach-Object { [int]$_.ProcessId }); namedGamePids = @($namedNow | ForEach-Object { [int]$_.ProcessId }); hostAlive = $hostAlive; hostVisibleTitles = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like 'GTBox · *' } | ForEach-Object title); mainIsForeground = $isMainFg; mainVisible = $mi.visible; mainIconic = $mi.iconic; fgHwnd = [CompatTriage.WinProbe]::Hex($fg) }
         }
-        if ($gameGoneMs -ge 0 -and $hostGoneMs -ge 0 -and $fgMs -ge 0) { break }
+        if ($gameGoneMs -ge 0 -and $hostGoneMs -ge 0 -and $fgMs -ge 0 -and $actualGameGoneMs -ge 0) { break }
         Start-Sleep -Milliseconds 80
     }
     Start-Sleep -Milliseconds 700

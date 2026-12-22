@@ -1,0 +1,1395 @@
+{
+  "tool": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-library-triage5\\run-actual-host.ps1 (no game copies; data/home/evidence only in H:\\File\\DeepSeek\\gtbox-audit-20261223)",
+  "H18939": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "productVersion": "1.87.39+7601412ee9dc58ad5621e9fa5942b95e5a191b12",
+    "sha256": "4C925E0FCDA8EB8F0A6F01F3FE9BD3AF0599889074AC51BE628FF573204C9EA2"
+  },
+  "samples": {
+    "erodungeons_cold_r1": {
+      "external_evidence_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\erodungeons-h18739",
+      "quality": "valid_cold_start_no_embed_before_t60",
+      "clean_frames_note": "t8~t60 H仅自身占位页; embed log appeared ~62s; no child frame sampled; close forced-killed PID27692",
+      "hBefore": {
+        "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "length": 72138445,
+        "lastWriteTime": "2026-12-23T03:03:56.0000000+08:00",
+        "fileVersion": "1.87.39.0",
+        "productVersion": "1.87.39+7601412ee9dc58ad5621e9fa5942b95e5a191b12",
+        "sha256": "4C925E0FCDA8EB8F0A6F01F3FE9BD3AF0599889074AC51BE628FF573204C9EA2"
+      },
+      "status": "observed",
+      "appPid": 15240,
+      "gameExe": "E:\\Other\\Game\\合集\\老画风\\EroDungeons\\PC\\EroDungeons.exe",
+      "gameRoot": "E:\\Other\\Game\\合集\\老画风\\EroDungeons\\PC",
+      "processes": [],
+      "embedded": null,
+      "stages": {
+        "t8": {
+          "atSec": 8.41,
+          "foregroundAtStage": {
+            "pid": 15240,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 15240,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.52,
+              "workingSetMB": 249.7,
+              "privateMB": 131.8,
+              "threads": 20
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.69,
+            "stdLuma": 29.22,
+            "darkRatio": 0,
+            "distinctColors": 46
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "EroDungeons",
+          "childOCR_excerpt": ""
+        },
+        "t16": {
+          "atSec": 16.31,
+          "foregroundAtStage": {
+            "pid": 15240,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 15240,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.61,
+              "workingSetMB": 250,
+              "privateMB": 131.9,
+              "threads": 21
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.69,
+            "stdLuma": 29.22,
+            "darkRatio": 0,
+            "distinctColors": 46
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "EroDungeons",
+          "childOCR_excerpt": ""
+        },
+        "t24": {
+          "atSec": 24.33,
+          "foregroundAtStage": {
+            "pid": 15240,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 15240,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.62,
+              "workingSetMB": 249.9,
+              "privateMB": 131.7,
+              "threads": 17
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.69,
+            "stdLuma": 29.22,
+            "darkRatio": 0,
+            "distinctColors": 46
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "EroDungeons",
+          "childOCR_excerpt": ""
+        },
+        "t32": {
+          "atSec": 32.39,
+          "foregroundAtStage": {
+            "pid": 15240,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 15240,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.75,
+              "workingSetMB": 248.8,
+              "privateMB": 130.6,
+              "threads": 19
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.69,
+            "stdLuma": 29.22,
+            "darkRatio": 0,
+            "distinctColors": 46
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "EroDungeons",
+          "childOCR_excerpt": ""
+        },
+        "t45": {
+          "atSec": 45.21,
+          "foregroundAtStage": {
+            "pid": 15240,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 15240,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.38,
+              "workingSetMB": 249.1,
+              "privateMB": 130.4,
+              "threads": 19
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.69,
+            "stdLuma": 29.22,
+            "darkRatio": 0,
+            "distinctColors": 46
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "EroDungeons",
+          "childOCR_excerpt": ""
+        },
+        "t60": {
+          "atSec": 60.03,
+          "foregroundAtStage": {
+            "pid": 15240,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 15240,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.09,
+              "workingSetMB": 248.4,
+              "privateMB": 130.2,
+              "threads": 17
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.69,
+            "stdLuma": 29.22,
+            "darkRatio": 0,
+            "distinctColors": 46
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "EroDungeons",
+          "childOCR_excerpt": ""
+        }
+      },
+      "close": {
+        "sent": true,
+        "gameGoneMs": 3241,
+        "hostGoneMs": 3241,
+        "mainForegroundMs": 3241,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x7B08AC",
+          "pid": 15240,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after": {
+        "observedAt": "2026-12-23T06:44:33.6483844+08:00",
+        "appAlive": true,
+        "appPid": 15240,
+        "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "oldHostWindowsAlive": [],
+        "hostVisibleTitles": [],
+        "residualGameProcesses": []
+      },
+      "finally": {
+        "at": "2026-12-23T06:44:35.0588045+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 15240
+      }
+    },
+    "erodungeons_warm_r2": {
+      "external_evidence_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\erodungeons-h18739-r2",
+      "quality": "valid_with_foreign_interval_t24_t75",
+      "clean_frames_note": "clean frames t16(game foreground) and t90(own H foreground), both foreign=[] and identical luma19.93/64 colors + disclaimer OCR; t24~t75 foreignGtbox=1 other debug GTBox PID8940 -> excluded; t8 placeholder game Responding=False",
+      "hBefore": {
+        "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "length": 72138445,
+        "lastWriteTime": "2026-12-23T03:03:56.0000000+08:00",
+        "fileVersion": "1.87.39.0",
+        "productVersion": "1.87.39+7601412ee9dc58ad5621e9fa5942b95e5a191b12",
+        "sha256": "4C925E0FCDA8EB8F0A6F01F3FE9BD3AF0599889074AC51BE628FF573204C9EA2"
+      },
+      "status": "observed",
+      "appPid": 3224,
+      "gameExe": "E:\\Other\\Game\\合集\\老画风\\EroDungeons\\PC\\EroDungeons.exe",
+      "gameRoot": "E:\\Other\\Game\\合集\\老画风\\EroDungeons\\PC",
+      "processes": [
+        {
+          "pid": 15196,
+          "name": "EroDungeons.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\EroDungeons\\PC\\EroDungeons.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\EroDungeons\\PC\\EroDungeons.exe\" --resolution 1264x711 --windowed",
+          "firstSeenSec": 0.68,
+          "lastSeenSec": 90.38
+        }
+      ],
+      "embedded": {
+        "atSec": 14.74,
+        "window": {
+          "hwndValue": 3148858,
+          "hwnd": "0x300C3A",
+          "pid": 15196,
+          "tid": 22588,
+          "cls": "Engine",
+          "title": "Ero Dungeons",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 0,
+          "parent": "0x0",
+          "owner": "0x0",
+          "rootOwner": "0x300C3A",
+          "style": "0x16CF0000",
+          "exStyle": "0x00040110",
+          "rect": [
+            328,
+            140,
+            800,
+            600
+          ],
+          "client": [
+            784,
+            561
+          ],
+          "clientOrigin": [
+            336,
+            171
+          ],
+          "aspect": 1.3333333333333333,
+          "clientAspect": 1.3975044563279857
+        }
+      },
+      "stages": {
+        "t8": {
+          "atSec": 8.41,
+          "foregroundAtStage": {
+            "pid": 3284,
+            "process": "dwm",
+            "title": ""
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.7,
+              "workingSetMB": 249.5,
+              "privateMB": 131.3,
+              "threads": 22
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": false,
+              "cpuSec": 6.81,
+              "workingSetMB": 330.2,
+              "privateMB": 385,
+              "threads": 52
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.69,
+            "stdLuma": 29.22,
+            "darkRatio": 0,
+            "distinctColors": 46
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "EroDungeons",
+          "childOCR_excerpt": ""
+        },
+        "t16": {
+          "atSec": 16.02,
+          "foregroundAtStage": {
+            "pid": 15196,
+            "process": "EroDungeons",
+            "title": "Ero Dungeons"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.08,
+              "workingSetMB": 251.7,
+              "privateMB": 132.5,
+              "threads": 23
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": true,
+              "cpuSec": 11.23,
+              "workingSetMB": 435.1,
+              "privateMB": 1038.9,
+              "threads": 52
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 139.85,
+            "stdLuma": 114.89,
+            "darkRatio": 0.3781,
+            "distinctColors": 70
+          },
+          "childPixels": {
+            "width": 800,
+            "height": 600,
+            "meanLuma": 19.93,
+            "stdLuma": 59.14,
+            "darkRatio": 0.8789,
+            "distinctColors": 64
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui\" n d ' Of 《 understand.",
+          "hostOCR_en_excerpt": "EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui\" over age Of 18 I understaMi.",
+          "childOCR_excerpt": "Disclaimer ThiS g00 诞 nt pornogra 1 •d d 《 Nt 《 and iS 《 ad 刂 就 n 0 ， COt 》 电 们 tO Y& 」 1 m 山 g that are 0 r 山 g 0 tO Ch n 在 谊 and 訕 0 0 ng dO If 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 00 aduh it 1 hm 吖 be p 儻 00 CIO 就 山 0 地 now 引 谰 by a n 》 u “ Ofv nt iOt gender "
+        },
+        "t24": {
+          "atSec": 24.26,
+          "foregroundAtStage": {
+            "pid": 3224,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [
+            {
+              "pid": 8940,
+              "path": "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe"
+            }
+          ],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.08,
+              "workingSetMB": 251.7,
+              "privateMB": 132.4,
+              "threads": 22
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": true,
+              "cpuSec": 11.53,
+              "workingSetMB": 435.2,
+              "privateMB": 1003.4,
+              "threads": 52
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 139.85,
+            "stdLuma": 114.89,
+            "darkRatio": 0.3781,
+            "distinctColors": 70
+          },
+          "childPixels": {
+            "width": 800,
+            "height": 600,
+            "meanLuma": 19.93,
+            "stdLuma": 59.14,
+            "darkRatio": 0.8789,
+            "distinctColors": 64
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui\" n d ' Of 《 understand.",
+          "hostOCR_en_excerpt": "EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui\" over age Of 18 I understaMi.",
+          "childOCR_excerpt": "Disclaimer ThiS g00 诞 nt pornogra 1 •d d 《 Nt 《 and iS 《 ad 刂 就 n 0 ， COt 》 电 们 tO Y& 」 1 m 山 g that are 0 r 山 g 0 tO Ch n 在 谊 and 訕 0 0 ng dO If 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 00 aduh it 1 hm 吖 be p 儻 00 CIO 就 山 0 地 now 引 谰 by a n 》 u “ Ofv nt iOt gender "
+        },
+        "t32": {
+          "atSec": 32.05,
+          "foregroundAtStage": {
+            "pid": 3224,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [
+            {
+              "pid": 8940,
+              "path": "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe"
+            }
+          ],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.08,
+              "workingSetMB": 248.9,
+              "privateMB": 129.6,
+              "threads": 20
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": true,
+              "cpuSec": 11.77,
+              "workingSetMB": 435.2,
+              "privateMB": 1003.3,
+              "threads": 51
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 139.85,
+            "stdLuma": 114.89,
+            "darkRatio": 0.3781,
+            "distinctColors": 70
+          },
+          "childPixels": {
+            "width": 800,
+            "height": 600,
+            "meanLuma": 19.93,
+            "stdLuma": 59.14,
+            "darkRatio": 0.8789,
+            "distinctColors": 64
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui\" n d ' Of 《 understand.",
+          "hostOCR_en_excerpt": "EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui\" over age Of 18 I understaMi.",
+          "childOCR_excerpt": "Disclaimer ThiS g00 诞 nt pornogra 1 •d d 《 Nt 《 and iS 《 ad 刂 就 n 0 ， COt 》 电 们 tO Y& 」 1 m 山 g that are 0 r 山 g 0 tO Ch n 在 谊 and 訕 0 0 ng dO If 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 00 aduh it 1 hm 吖 be p 儻 00 CIO 就 山 0 地 now 引 谰 by a n 》 u “ Ofv nt iOt gender "
+        },
+        "t45": {
+          "atSec": 45.1,
+          "foregroundAtStage": {
+            "pid": 3224,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [
+            {
+              "pid": 8940,
+              "path": "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe"
+            }
+          ],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.08,
+              "workingSetMB": 249.1,
+              "privateMB": 129.7,
+              "threads": 21
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": true,
+              "cpuSec": 12.3,
+              "workingSetMB": 435.3,
+              "privateMB": 1003.3,
+              "threads": 50
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 139.85,
+            "stdLuma": 114.89,
+            "darkRatio": 0.3781,
+            "distinctColors": 70
+          },
+          "childPixels": {
+            "width": 800,
+            "height": 600,
+            "meanLuma": 19.93,
+            "stdLuma": 59.14,
+            "darkRatio": 0.8789,
+            "distinctColors": 64
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui\" n d ' Of 《 understand.",
+          "hostOCR_en_excerpt": "EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui\" over age Of 18 I understaMi.",
+          "childOCR_excerpt": "Disclaimer ThiS g00 诞 nt pornogra 1 •d d 《 Nt 《 and iS 《 ad 刂 就 n 0 ， COt 》 电 们 tO Y& 」 1 m 山 g that are 0 r 山 g 0 tO Ch n 在 谊 and 訕 0 0 ng dO If 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 00 aduh it 1 hm 吖 be p 儻 00 CIO 就 山 0 地 now 引 谰 by a n 》 u “ Ofv nt iOt gender "
+        },
+        "t60": {
+          "atSec": 60.41,
+          "foregroundAtStage": {
+            "pid": 8940,
+            "process": "GTBox",
+            "title": "GTBoxCoverTest"
+          },
+          "foreignGtbox": [
+            {
+              "pid": 8940,
+              "path": "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe"
+            }
+          ],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.08,
+              "workingSetMB": 249,
+              "privateMB": 129.6,
+              "threads": 18
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": true,
+              "cpuSec": 12.97,
+              "workingSetMB": 435.3,
+              "privateMB": 1003.2,
+              "threads": 47
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 139.85,
+            "stdLuma": 114.89,
+            "darkRatio": 0.3781,
+            "distinctColors": 70
+          },
+          "childPixels": {
+            "width": 800,
+            "height": 600,
+            "meanLuma": 19.93,
+            "stdLuma": 59.14,
+            "darkRatio": 0.8789,
+            "distinctColors": 64
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui\" n d ' Of 《 understand.",
+          "hostOCR_en_excerpt": "EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui\" over age Of 18 I understaMi.",
+          "childOCR_excerpt": "Disclaimer ThiS g00 诞 nt pornogra 1 •d d 《 Nt 《 and iS 《 ad 刂 就 n 0 ， COt 》 电 们 tO Y& 」 1 m 山 g that are 0 r 山 g 0 tO Ch n 在 谊 and 訕 0 0 ng dO If 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 00 aduh it 1 hm 吖 be p 儻 00 CIO 就 山 0 地 now 引 谰 by a n 》 u “ Ofv nt iOt gender "
+        },
+        "t75": {
+          "atSec": 75.4,
+          "foregroundAtStage": {
+            "pid": 3224,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [
+            {
+              "pid": 8940,
+              "path": "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe"
+            }
+          ],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.08,
+              "workingSetMB": 248.1,
+              "privateMB": 129.5,
+              "threads": 15
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": true,
+              "cpuSec": 13.59,
+              "workingSetMB": 435.4,
+              "privateMB": 1003.2,
+              "threads": 47
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 139.85,
+            "stdLuma": 114.89,
+            "darkRatio": 0.3781,
+            "distinctColors": 70
+          },
+          "childPixels": {
+            "width": 800,
+            "height": 600,
+            "meanLuma": 19.93,
+            "stdLuma": 59.14,
+            "darkRatio": 0.8789,
+            "distinctColors": 64
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui\" n d ' Of 《 understand.",
+          "hostOCR_en_excerpt": "EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui\" over age Of 18 I understaMi.",
+          "childOCR_excerpt": "Disclaimer ThiS g00 诞 nt pornogra 1 •d d 《 Nt 《 and iS 《 ad 刂 就 n 0 ， COt 》 电 们 tO Y& 」 1 m 山 g that are 0 r 山 g 0 tO Ch n 在 谊 and 訕 0 0 ng dO If 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 00 aduh it 1 hm 吖 be p 儻 00 CIO 就 山 0 地 now 引 谰 by a n 》 u “ Ofv nt iOt gender "
+        },
+        "t90": {
+          "atSec": 90.38,
+          "foregroundAtStage": {
+            "pid": 3224,
+            "process": "GTBox",
+            "title": "GTBox · EroDungeons"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3224,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.08,
+              "workingSetMB": 248.1,
+              "privateMB": 129.5,
+              "threads": 15
+            },
+            {
+              "pid": 15196,
+              "name": "EroDungeons",
+              "responding": true,
+              "cpuSec": 14.05,
+              "workingSetMB": 437.5,
+              "privateMB": 1007.2,
+              "threads": 47
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 139.85,
+            "stdLuma": 114.89,
+            "darkRatio": 0.3781,
+            "distinctColors": 70
+          },
+          "childPixels": {
+            "width": 800,
+            "height": 600,
+            "meanLuma": 19.93,
+            "stdLuma": 59.14,
+            "darkRatio": 0.8789,
+            "distinctColors": 64
+          },
+          "hostOCR_zh_excerpt": "0 EroDungeons Disclaimer ThiS g00 的 nt pornogra 1 主 》 d ad 《 《 and iS 《 ad 刂 就 n 0 COt n 0 tO ， Yü 」 引 1 m 山 g thatyou are 0 r 山 g tO V Ch 醚 0 anda ng dO ， 《 f 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 t ， 00 aduh tontent 1 h p in 00 CIO 就 山 g00 地 now 引 谰 by a n 》 t u “ Ofv 啵 iOt gender 囝en以@生 收 h 憷 吓 inveved aregui\" n d ' Of 《 understand.",
+          "hostOCR_en_excerpt": "EroDungeons Disclaimer This gan• pornogr •d and aduk a&nces cont nuing to y N confirming that you are over legal age to such and are agreeng do so. If you do agree or are to any specifk type Of aduh Which may be in thB game. pleze gam• now. by t h S of degree deveoped. by a •d gender idenbt•s. All Char*ters irvolved aregui\" over age Of 18 I understaMi.",
+          "childOCR_excerpt": "Disclaimer ThiS g00 诞 nt pornogra 1 •d d 《 Nt 《 and iS 《 ad 刂 就 n 0 ， COt 》 电 们 tO Y& 」 1 m 山 g that are 0 r 山 g 0 tO Ch n 在 谊 and 訕 0 0 ng dO If 《 dO not 0 0 0 № Ot' 就 i 0 № any 即 00 aduh it 1 hm 吖 be p 儻 00 CIO 就 山 0 地 now 引 谰 by a n 》 u “ Ofv nt iOt gender "
+        }
+      },
+      "close": {
+        "sent": true,
+        "gameGoneMs": 3048,
+        "hostGoneMs": 3048,
+        "mainForegroundMs": 3048,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0xA80802",
+          "pid": 3224,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after": {
+        "observedAt": "2026-12-23T06:48:01.7830150+08:00",
+        "appAlive": true,
+        "appPid": 3224,
+        "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "oldHostWindowsAlive": [],
+        "hostVisibleTitles": [],
+        "residualGameProcesses": []
+      },
+      "finally": {
+        "at": "2026-12-23T06:48:03.1670000+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 3224
+      }
+    },
+    "mazecave2": {
+      "external_evidence_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\mazecave2-h18739",
+      "quality": "valid_clean",
+      "clean_frames_note": "t8 H placeholder; t16~t60 embedded UnityWndClass, all foreign=[] and own fg(game t16, H t24~60); t16~t60 OCR menu/system + stable luma/colors",
+      "hBefore": {
+        "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "length": 72138445,
+        "lastWriteTime": "2026-12-23T03:03:56.0000000+08:00",
+        "fileVersion": "1.87.39.0",
+        "productVersion": "1.87.39+7601412ee9dc58ad5621e9fa5942b95e5a191b12",
+        "sha256": "4C925E0FCDA8EB8F0A6F01F3FE9BD3AF0599889074AC51BE628FF573204C9EA2"
+      },
+      "status": "observed",
+      "appPid": 10072,
+      "gameExe": "E:\\Other\\Game\\合集\\New\\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\\RJ01432892\\Maze Cave 2\\Maze_Cave_2.exe",
+      "gameRoot": "E:\\Other\\Game\\合集\\New\\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\\RJ01432892\\Maze Cave 2",
+      "processes": [
+        {
+          "pid": 7260,
+          "name": "UnityCrashHandler64.exe",
+          "path": "E:\\Other\\Game\\合集\\New\\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\\RJ01432892\\Maze Cave 2\\UnityCrashHandler64.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\New\\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\\RJ01432892\\Maze Cave 2\\UnityCrashHandler64.exe\" --attach 23408 1455451410432",
+          "firstSeenSec": 4.73,
+          "lastSeenSec": 60.21
+        },
+        {
+          "pid": 23408,
+          "name": "Maze_Cave_2.exe",
+          "path": "E:\\Other\\Game\\合集\\New\\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\\RJ01432892\\Maze Cave 2\\Maze_Cave_2.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\New\\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\\RJ01432892\\Maze Cave 2\\Maze_Cave_2.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+          "firstSeenSec": 1.83,
+          "lastSeenSec": 60.21
+        }
+      ],
+      "embedded": {
+        "atSec": 12.23,
+        "window": {
+          "hwndValue": 5507734,
+          "hwnd": "0x540A96",
+          "pid": 23408,
+          "tid": 24616,
+          "cls": "UnityWndClass",
+          "title": "Maze_Cave_2",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0x730A0E",
+          "owner": "0x0",
+          "rootOwner": "0x3609C2",
+          "style": "0x56000000",
+          "exStyle": "0x00000000",
+          "rect": [
+            328,
+            195,
+            1264,
+            711
+          ],
+          "client": [
+            1264,
+            711
+          ],
+          "clientOrigin": [
+            328,
+            195
+          ],
+          "aspect": 1.7777777777777777,
+          "clientAspect": 1.7777777777777777
+        }
+      },
+      "stages": {
+        "t8": {
+          "atSec": 8.16,
+          "foregroundAtStage": {
+            "pid": 10072,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10072,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.56,
+              "workingSetMB": 250.3,
+              "privateMB": 131.6,
+              "threads": 21
+            },
+            {
+              "pid": 23408,
+              "name": "Maze_Cave_2",
+              "responding": true,
+              "cpuSec": 4.52,
+              "workingSetMB": 203.9,
+              "privateMB": 292.4,
+              "threads": 84
+            },
+            {
+              "pid": 7260,
+              "name": "UnityCrashHandler64",
+              "responding": true,
+              "cpuSec": 0,
+              "workingSetMB": 9.3,
+              "privateMB": 1.9,
+              "threads": 6
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.67,
+            "stdLuma": 29.28,
+            "darkRatio": 0,
+            "distinctColors": 47
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh_excerpt": "0 Maze Cave 2 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en_excerpt": "Maze Cave 2",
+          "childOCR_excerpt": ""
+        },
+        "t16": {
+          "atSec": 16.02,
+          "foregroundAtStage": {
+            "pid": 23408,
+            "process": "Maze_Cave_2",
+            "title": "Maze_Cave_2"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10072,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 8.53,
+              "workingSetMB": 253.2,
+              "privateMB": 133.3,
+              "threads": 22
+            },
+            {
+              "pid": 23408,
+              "name": "Maze_Cave_2",
+              "responding": true,
+              "cpuSec": 9.69,
+              "workingSetMB": 521.7,
+              "privateMB": 1044.8,
+              "threads": 111
+            },
+            {
+              "pid": 7260,
+              "name": "UnityCrashHandler64",
+              "responding": true,
+              "cpuSec": 0,
+              "workingSetMB": 9.3,
+              "privateMB": 1.9,
+              "threads": 6
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 69.24,
+            "stdLuma": 90.83,
+            "darkRatio": 0.3941,
+            "distinctColors": 787
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 35.41,
+            "stdLuma": 56.52,
+            "darkRatio": 0.4873,
+            "distinctColors": 848
+          },
+          "hostOCR_zh_excerpt": "0 Maze Cave 2 已 酐 丿 ： 父 二 0x73 日 AOE 〕 后 逆 辰 6MIE SYSTEn QUIT",
+          "hostOCR_en_excerpt": "Maze Cave 2 MAZECAVE SYSTE'I QUIT",
+          "childOCR_excerpt": ""
+        },
+        "t24": {
+          "atSec": 36.85,
+          "foregroundAtStage": {
+            "pid": 10072,
+            "process": "GTBox",
+            "title": "GTBox · Maze Cave 2"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10072,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 8.62,
+              "workingSetMB": 253.3,
+              "privateMB": 133.3,
+              "threads": 20
+            },
+            {
+              "pid": 23408,
+              "name": "Maze_Cave_2",
+              "responding": true,
+              "cpuSec": 15.53,
+              "workingSetMB": 887.1,
+              "privateMB": 3292.9,
+              "threads": 111
+            },
+            {
+              "pid": 7260,
+              "name": "UnityCrashHandler64",
+              "responding": true,
+              "cpuSec": 0,
+              "workingSetMB": 9.2,
+              "privateMB": 1.9,
+              "threads": 4
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 69.22,
+            "stdLuma": 90.86,
+            "darkRatio": 0.3958,
+            "distinctColors": 820
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 36.17,
+            "stdLuma": 57.73,
+            "darkRatio": 0.4829,
+            "distinctColors": 872
+          },
+          "hostOCR_zh_excerpt": "0 Maze Cave 2 已 酐 丿 ： 父 二 0x73 日 AOE 〕 新 導 戲 一 一 設 定 離 開",
+          "hostOCR_en_excerpt": "Maze Cave 2 AMAZECAVEH",
+          "childOCR_excerpt": ""
+        },
+        "t32": {
+          "atSec": 40.75,
+          "foregroundAtStage": {
+            "pid": 10072,
+            "process": "GTBox",
+            "title": "GTBox · Maze Cave 2"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10072,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 8.62,
+              "workingSetMB": 253.2,
+              "privateMB": 133.1,
+              "threads": 18
+            },
+            {
+              "pid": 23408,
+              "name": "Maze_Cave_2",
+              "responding": true,
+              "cpuSec": 15.81,
+              "workingSetMB": 825.9,
+              "privateMB": 3217.4,
+              "threads": 110
+            },
+            {
+              "pid": 7260,
+              "name": "UnityCrashHandler64",
+              "responding": true,
+              "cpuSec": 0,
+              "workingSetMB": 9.2,
+              "privateMB": 1.9,
+              "threads": 4
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 69.54,
+            "stdLuma": 90.92,
+            "darkRatio": 0.3917,
+            "distinctColors": 818
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 35.98,
+            "stdLuma": 57.66,
+            "darkRatio": 0.4888,
+            "distinctColors": 860
+          },
+          "hostOCR_zh_excerpt": "0 Maze Cave 2 已 酐 丿 ： 父 二 0x73 日 AOE 〕 設 離 開",
+          "hostOCR_en_excerpt": "Maze Cave 2 AMAZE CAVE H",
+          "childOCR_excerpt": ""
+        },
+        "t45": {
+          "atSec": 45.26,
+          "foregroundAtStage": {
+            "pid": 10072,
+            "process": "GTBox",
+            "title": "GTBox · Maze Cave 2"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10072,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 8.62,
+              "workingSetMB": 250.3,
+              "privateMB": 130.1,
+              "threads": 20
+            },
+            {
+              "pid": 23408,
+              "name": "Maze_Cave_2",
+              "responding": true,
+              "cpuSec": 16.28,
+              "workingSetMB": 809.2,
+              "privateMB": 3198.7,
+              "threads": 110
+            },
+            {
+              "pid": 7260,
+              "name": "UnityCrashHandler64",
+              "responding": true,
+              "cpuSec": 0,
+              "workingSetMB": 9.2,
+              "privateMB": 1.9,
+              "threads": 4
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 69.32,
+            "stdLuma": 90.9,
+            "darkRatio": 0.3956,
+            "distinctColors": 820
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 36.09,
+            "stdLuma": 57.57,
+            "darkRatio": 0.4837,
+            "distinctColors": 861
+          },
+          "hostOCR_zh_excerpt": "0 Maze Cave 2 已 酐 丿 ： 父 二 0x73 日 AOE 〕 新 戲 一 ． 設 定 離 開",
+          "hostOCR_en_excerpt": "Maze Cave 2 AMAZECAVEH",
+          "childOCR_excerpt": ""
+        },
+        "t60": {
+          "atSec": 60.21,
+          "foregroundAtStage": {
+            "pid": 10072,
+            "process": "GTBox",
+            "title": "GTBox · Maze Cave 2"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10072,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 8.64,
+              "workingSetMB": 250.4,
+              "privateMB": 130.4,
+              "threads": 17
+            },
+            {
+              "pid": 23408,
+              "name": "Maze_Cave_2",
+              "responding": true,
+              "cpuSec": 17.25,
+              "workingSetMB": 810.3,
+              "privateMB": 3198.8,
+              "threads": 110
+            },
+            {
+              "pid": 7260,
+              "name": "UnityCrashHandler64",
+              "responding": true,
+              "cpuSec": 0,
+              "workingSetMB": 9.2,
+              "privateMB": 1.9,
+              "threads": 4
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 69.4,
+            "stdLuma": 90.96,
+            "darkRatio": 0.3955,
+            "distinctColors": 802
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 36.07,
+            "stdLuma": 57.56,
+            "darkRatio": 0.484,
+            "distinctColors": 868
+          },
+          "hostOCR_zh_excerpt": "0 Maze Cave 2 已 酐 丿 ： 父 二 0x73 日 AOE 〕 設 定 離 開",
+          "hostOCR_en_excerpt": "Maze Cave 2 AMAZE CAVE H",
+          "childOCR_excerpt": ""
+        }
+      },
+      "close": {
+        "sent": true,
+        "gameGoneMs": 1510,
+        "hostGoneMs": 1510,
+        "mainForegroundMs": 1510,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0xF9053C",
+          "pid": 10072,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after": {
+        "observedAt": "2026-12-23T06:51:17.9191589+08:00",
+        "appAlive": true,
+        "appPid": 10072,
+        "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "oldHostWindowsAlive": [],
+        "hostVisibleTitles": [],
+        "residualGameProcesses": []
+      },
+      "finally": {
+        "at": "2026-12-23T06:51:19.3623531+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 10072
+      }
+    }
+  },
+  "actual_inventory_20261223": {
+    "root": "E:\\Other\\Game",
+    "walk_dirs": 29253,
+    "walk_files": 597708,
+    "exe_bat_cmd_lnk": 416,
+    "dirs_with_exe": 231,
+    "exe_dirs_inside_H_library80_RootDirs": 79,
+    "exe_dirs_outside_H_library80_RootDirs": 152,
+    "H_library_entries": 80,
+    "H_library_exe_exist": 80,
+    "H_library_root_exist": 80,
+    "H_library_engine_counts": {
+      "kirikiri": 3,
+      "mv": 9,
+      "mz": 14,
+      "unity": 20,
+      "twine": 1,
+      "godot": 14,
+      "renpy": 5,
+      "vxace": 4,
+      "electron": 1,
+      "bsscript": 1,
+      "generic": 7,
+      "srpg": 1
+    },
+    "coverage_old_80": {
+      "已测": 75,
+      "部分": 5,
+      "未测": 0
+    },
+    "top_level_dirs": {
+      "ACT": "空",
+      "F95Zon": [
+        "GoDot 1",
+        "RPG 14",
+        "VN 4",
+        "完结 8目录+2文件",
+        "未玩 16",
+        "玩一半 4"
+      ],
+      "RPG": 8,
+      "SLG": 9,
+      "合集": {
+        "ERAGame": {
+          "Other": 6,
+          "原创": 13,
+          "Touhou": 9
+        },
+        "NTRMAN合集": 15,
+        "New": 8,
+        "老画风": 5
+      },
+      "魔女的侵袭": 4
+    },
+    "note": "152 outside dirs include tools/loaders/node_modules/redistributables/Emuera per-game dirs/duplicate versions; curated uncovered real game candidates below. Full raw exe-dir dump: H:\\File\\DeepSeek\\gtbox-audit-20261223\\raw-uncovered-exes.txt",
+    "curated_uncovered_game_candidates": [
+      {
+        "name": "SiNiSistar2 V1.2.1 / V1.2.0 / V1.1.1",
+        "path": "E:\\Other\\Game\\合集\\New\\[ACT.官中] 哥特少女勇闯恶魔城2 - SiNiSistar2",
+        "engineHints": "Unity IL2CPP(GameAssembly.dll)+Mod",
+        "sizeGB": {
+          "V1.2.1": 2.871,
+          "V1.2.0": 2.29
+        },
+        "notInH80": true
+      },
+      {
+        "name": "Maze Cave 2",
+        "path": "E:\\Other\\Game\\合集\\New\\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\\RJ01432892\\Maze Cave 2",
+        "engineHints": "Unity Mono(UnityPlayer.dll+MonoBleedingEdge)",
+        "sizeGB": 4.694,
+        "notInH80": true,
+        "testedThisRound": true
+      },
+      {
+        "name": "EroDungeons",
+        "path": "E:\\Other\\Game\\合集\\老画风\\EroDungeons\\PC",
+        "engineHints": "Godot Engine v4.1.4.stable.official + EroDungeons.pck",
+        "sizeGB": 0.559,
+        "notInH80": true,
+        "testedThisRound": true
+      },
+      {
+        "name": "3D Custom Okazu Maker",
+        "path": "E:\\Other\\Game\\合集\\New\\[SLG.汉化] 3D定制配菜制作器 - 3Dかすたむオカズメーカー\\GameCore",
+        "engineHints": "Unity+MonoBleedingEdge+MelonLoader",
+        "sizeGB": 3.474,
+        "notInH80": true
+      },
+      {
+        "name": "CoC2 Package",
+        "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package",
+        "engineHints": "Electron(CoC II.exe/COC2 CN.exe/NoSandbox)",
+        "sizeGB": 4.02,
+        "notInH80": true
+      },
+      {
+        "name": "IsekaiNTRInn",
+        "path": "E:\\Other\\Game\\SLG\\[SLG.官中] 異世界NTR旅館 ～恋人と妹が知らない間に奪われていく～",
+        "engineHints": "PyInstaller-like _internal + Patcher exe",
+        "sizeGB": 3.788,
+        "notInH80": true
+      },
+      {
+        "name": "Magical Monstergirls Academy",
+        "path": "E:\\Other\\Game\\SLG\\[SLG.官中] 魔法兽娘学院 - Magical Monstergirls Academy\\Ma3.0.2",
+        "engineHints": "GameMaker data.win+audiogroup*.dat",
+        "sizeGB": 0.182,
+        "notInH80": true
+      },
+      {
+        "name": "変態兎頭巾",
+        "path": "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12",
+        "engineHints": "Wolf-like Game.exe+Config.exe+Data+GuruguruSMF4.dll",
+        "sizeGB": 0.09,
+        "notInH80": true
+      },
+      {
+        "name": "八星帝汉化",
+        "path": "E:\\Other\\Game\\SLG\\八星帝\\汉化版\\八星帝 - 甜族星人赞助汉化，请勿用于盈利用途",
+        "engineHints": "HSP? rai8.exe+hsp3imp/hspda/hspogg.dll+data dirs",
+        "sizeGB": null,
+        "notInH80": true
+      },
+      {
+        "name": "ユニゾンコード試作体験版",
+        "path": "E:\\Other\\Game\\合集\\New\\ユニゾンコード試作体験版",
+        "engineHints": "Qt5 + Data/LightTests.exe",
+        "sizeGB": null,
+        "notInH80": true
+      },
+      {
+        "name": "ERAGame Emuera games (Other 6 + 原创 13 + Touhou 9)",
+        "path": "E:\\Other\\Game\\合集\\ERAGame",
+        "engineHints": "Emuera .exe (1-22MB mostly; NTR-G 339.6MB; Godot 4.7.2 trial 172.5MB)",
+        "sizeGB": null,
+        "notInH80": true,
+        "note": "合集\\老画风\\ERA Game 有部分同名镜像，不重复计"
+      },
+      {
+        "name": "魔女的侵袭 UTW 三间（女巫之下/库洛的房间/泽恩的房间/黛博拉的房间）",
+        "path": "E:\\Other\\Game\\魔女的侵袭",
+        "engineHints": "Unreal Engine UTW*.exe wrapper + *-Win64-Shipping.exe 90~136MB",
+        "notInH80": true
+      },
+      {
+        "name": "对魔忍雪风2 AnimationDL / 对魔忍风雪",
+        "path": "E:\\Other\\Game\\合集\\老画风",
+        "engineHints": "VinosPlayer(CefSharp)/未单核",
+        "notInH80": true
+      }
+    ]
+  }
+}

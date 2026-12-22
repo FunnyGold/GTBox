@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Maze Cave 2 已 酐 丿 ： 父 二 0x73 日 AOE 〕 新 戲 一 ． 設 定 離 開
+BOX	10	5	106	16	0 Maze Cave 2
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0x73 日 AOE 〕
+BOX	603	555	106	27	新 戲 一 ．
+BOX	616	635	48	24	設 定
+BOX	616	675	48	24	離 開
