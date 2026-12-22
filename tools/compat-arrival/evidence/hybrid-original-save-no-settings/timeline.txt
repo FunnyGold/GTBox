@@ -1,0 +1,41 @@
+21:45:13.111 ARRIVAL-TRIAGE wait=60 args='-screen-fullscreen 0 -screen-width 1264 -screen-height 711' tag=hybrid-original-save-no-settings evDir=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\evidence\arrival-triage-20261222\hybrid-original-save-no-settings
+21:45:13.166 realProfileExistsBefore=True realProfileFiles=NaninovelData\Saves\GlobalSave.nson
+21:45:13.207 PID=6268 started
+21:45:13.718 Player.log length=483 mtime=21:45:13.363
+21:45:14.351 Player.log length=680 mtime=21:45:14.173
+21:45:15.118 t+1.90s WIN pid=6268 hwnd=0x360AFA cls=UnityWndClass title='ArrivaloftheGoddess' rect=320,165,1280,750 client=1264x711 style=0x14CA0000 exStyle=0x00000100
+21:45:15.122 Player.log length=806 mtime=21:45:14.801
+21:45:23.391 [shot 1] t=8.41s pid=6268 rect=320,165,1280,750 client=1264x711 luma=8.36 std=23.47 dark=0.8584 white=0.0003 colors=192
+21:45:23.392 [shot 1] OCR-en=ArrivaloftheGoddess
+21:45:23.394 [shot 1] OCR-zh=ArrivaloftheGoddess TR
+21:45:24.313 [metric] pid=6268 responding=True cpuSec=1.734 wsMB=134.59 privateMB=231.79 threads=93 handles=803 ioReadMB=16.503 ioWriteMB=0.007 pageFaults=48096
+21:45:24.970 Player.log length=1009 mtime=21:45:22.905
+21:45:26.358 Player.log length=1115 mtime=21:45:26.267
+21:45:27.083 Player.log length=1185 mtime=21:45:27.057
+21:45:27.706 Player.log length=1407 mtime=21:45:27.129
+21:45:31.283 [shot 2] t=16.49s pid=6268 rect=320,165,1280,750 client=1264x711 luma=4.67 std=19.46 dark=0.9236 white=0.0003 colors=154
+21:45:31.285 [shot 2] OCR-en=ArrivaloftheGoddess
+21:45:31.287 [shot 2] OCR-zh=ArrivaloftheGoddess
+21:45:31.608 [metric] pid=6268 responding=True cpuSec=4.562 wsMB=296.58 privateMB=405.3 threads=97 handles=877 ioReadMB=178.229 ioWriteMB=0.009 pageFaults=90217
+21:45:32.257 Player.log length=2852 mtime=21:45:32.221
+21:45:39.878 [shot 3] t=24.62s pid=6268 rect=320,165,1280,750 client=1264x711 luma=47.57 std=35.64 dark=0.0086 white=0.0105 colors=346
+21:45:39.879 [shot 3] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg NTRMAN copyright 02024-2025 NIRMAN
+21:45:39.880 [shot 3] OCR-zh=ArrivaloftheGoddess Larguage: Build vl ． 05 Arrival Goddesg 譬 R 赖 Copyright @2024．2025 NTRMAN
+21:45:40.241 [metric] pid=6268 responding=True cpuSec=5.406 wsMB=296.32 privateMB=455.34 threads=97 handles=853 ioReadMB=222.243 ioWriteMB=0.015 pageFaults=97174
+21:45:47.711 [shot 4] t=32.53s pid=6268 rect=320,165,1280,750 client=1264x711 luma=47.71 std=35.89 dark=0.009 white=0.0105 colors=364
+21:45:47.712 [shot 4] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN copyright 02024-2025 NIRMAN
+21:45:47.713 [shot 4] OCR-zh=ArrivaloftheGoddess Lar4Åage: Build vl ． 05 Arrival Goddesg 譬 R 赖 愿 Copyright @2024．2025 NTRMAN
+21:45:48.040 [metric] pid=6268 responding=True cpuSec=6.016 wsMB=296.3 privateMB=455.25 threads=95 handles=844 ioReadMB=222.243 ioWriteMB=0.02 pageFaults=97276
+21:46:00.599 [shot 5] t=45.50s pid=6268 rect=320,165,1280,750 client=1264x711 luma=47.84 std=35.89 dark=0.0076 white=0.0105 colors=357
+21:46:00.600 [shot 5] OCR-en=ArrivaloftheGoddess Language.' Build VI .05 English Arrival Goddesg Press or Click anywhere to Start NTRMAN copyright '2024-2025 NTRMAN
+21:46:00.602 [shot 5] OCR-zh=ArrivaloftheGoddess Build vl ． 05 TR 赖 Copyright @2024．2025 NTRMAN
+21:46:00.923 [metric] pid=6268 responding=True cpuSec=6.812 wsMB=296.22 privateMB=455.14 threads=93 handles=832 ioReadMB=222.243 ioWriteMB=0.03 pageFaults=97276
+21:46:15.526 [shot 6] t=60.38s pid=6268 rect=320,165,1280,750 client=1264x711 luma=47.8 std=36.04 dark=0.0083 white=0.0105 colors=359
+21:46:15.527 [shot 6] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN copyright 02024-2025 NIRMAN
+21:46:15.529 [shot 6] OCR-zh=ArrivaloftheGoddess Lar"uage: Build vl ． 05 Arrival Goddesg press 0 or Click angwhere tO Start 譬 R 赖 Copyright @2024．2025 NTRMAN
+21:46:15.858 [metric] pid=6268 responding=True cpuSec=7.812 wsMB=296.19 privateMB=455.05 threads=90 handles=829 ioReadMB=222.243 ioWriteMB=0.035 pageFaults=97281
+21:46:16.422 END elapsed=63.21s hasExited=False exitCode= livePids=6268,25856
+21:46:16.428 pid=6268 path=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe" -screen-fullscreen 0 -screen-width 1264 -screen-height 711
+21:46:16.429 pid=25856 path=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe" --attach 6268 1931506290688
+21:46:16.859 killed isolated pid 6268
+21:46:16.886 killed isolated pid 25856

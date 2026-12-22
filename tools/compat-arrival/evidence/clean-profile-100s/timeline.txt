@@ -1,0 +1,50 @@
+21:41:46.315 ARRIVAL-TRIAGE wait=100 args='-screen-fullscreen 0 -screen-width 1264 -screen-height 711' tag=clean-profile-100s evDir=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\evidence\arrival-triage-20261222\clean-profile-100s
+21:41:46.360 realProfileExistsBefore=False realProfileFiles=
+21:41:46.398 PID=25272 started
+21:41:46.903 Player.log length=483 mtime=21:41:46.551
+21:41:47.483 Player.log length=680 mtime=21:41:47.360
+21:41:48.176 t+1.77s WIN pid=25272 hwnd=0x4C02DC cls=UnityWndClass title='ArrivaloftheGoddess' rect=320,165,1280,750 client=1264x711 style=0x14CA0000 exStyle=0x00000100
+21:41:48.180 Player.log length=806 mtime=21:41:47.938
+21:41:56.446 [shot 1] t=8.33s pid=25272 rect=320,165,1280,750 client=1264x711 luma=6.79 std=18.84 dark=0.8583 white=0.0003 colors=60
+21:41:56.447 [shot 1] OCR-en=ArrivaloftheGoddess
+21:41:56.448 [shot 1] OCR-zh=ArrivaloftheGoddess TR
+21:41:57.410 [metric] pid=25272 responding=True cpuSec=1.875 wsMB=137.39 privateMB=236.05 threads=93 handles=803 ioReadMB=16.503 ioWriteMB=0.007 pageFaults=47988
+21:41:58.033 Player.log length=1009 mtime=21:41:56.042
+21:42:00.421 Player.log length=1115 mtime=21:42:00.397
+21:42:01.635 Player.log length=1407 mtime=21:42:01.187
+21:42:04.466 [shot 2] t=16.47s pid=25272 rect=320,165,1280,750 client=1264x711 luma=3.19 std=13.81 dark=0.9235 white=0.0003 colors=43
+21:42:04.468 [shot 2] OCR-en=ArrivaloftheGoddess
+21:42:04.470 [shot 2] OCR-zh=ArrivaloftheGoddess
+21:42:04.773 [metric] pid=25272 responding=True cpuSec=4.531 wsMB=294.55 privateMB=401.39 threads=97 handles=854 ioReadMB=178.227 ioWriteMB=0.009 pageFaults=91509
+21:42:05.982 Player.log length=2427 mtime=21:42:05.617
+21:42:06.599 Player.log length=2743 mtime=21:42:06.575
+21:42:07.199 Player.log length=2852 mtime=21:42:06.915
+21:42:12.616 [shot 3] t=24.42s pid=25272 rect=320,165,1280,750 client=1264x711 luma=46.26 std=35.1 dark=0.0096 white=0.0105 colors=241
+21:42:12.618 [shot 3] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN copyright 02024-2025 NIRMAN
+21:42:12.619 [shot 3] OCR-zh=ArrivaloftheGoddess Larguage: Build vl ． 05 Arrival Goddesg press 0 or Click anywhere tO Start 譬 R 赖 Copyright @2024．2025 NTRMAN
+21:42:12.940 [metric] pid=25272 responding=True cpuSec=5.797 wsMB=298.88 privateMB=456.12 threads=96 handles=853 ioReadMB=222.241 ioWriteMB=0.015 pageFaults=96305
+21:42:20.366 [shot 4] t=32.13s pid=25272 rect=320,165,1280,750 client=1264x711 luma=46.37 std=35.26 dark=0.0088 white=0.0113 colors=241
+21:42:20.368 [shot 4] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN Copyright 02024-2025 NIRMAN
+21:42:20.370 [shot 4] OCR-zh=ArrivaloftheGoddess Build vl ． 05 Arrival Goddesg press 0 Click anywhere tO Start 譬 R Copyright @2024．2025 NTRMAN
+21:42:20.690 [metric] pid=25272 responding=True cpuSec=7.031 wsMB=298.63 privateMB=455.84 threads=95 handles=850 ioReadMB=222.241 ioWriteMB=0.02 pageFaults=96314
+21:42:33.878 [shot 5] t=45.60s pid=25272 rect=320,165,1280,750 client=1264x711 luma=46.4 std=35.48 dark=0.008 white=0.0105 colors=272
+21:42:33.881 [shot 5] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN copyright 02024-2025 NIRMAN
+21:42:33.883 [shot 5] OCR-zh=ArrivaloftheGoddess Laruuage. Build vl ． 05 Arrival Goddesg press 0 or Click anywhere tO Start 譬 R 赖 Copyright @2024．2025 NTRMAN
+21:42:34.208 [metric] pid=25272 responding=True cpuSec=8.531 wsMB=298.63 privateMB=455.81 threads=94 handles=844 ioReadMB=222.241 ioWriteMB=0.03 pageFaults=96317
+21:42:48.325 [shot 6] t=60.15s pid=25272 rect=320,165,1280,750 client=1264x711 luma=46.25 std=34.78 dark=0.0086 white=0.0105 colors=252
+21:42:48.327 [shot 6] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN Copyright 02024-2025 NTRMAN
+21:42:48.329 [shot 6] OCR-zh=ArrivaloftheGoddess Build vl ． 05 Arrival Goddesg Press = or Click angwhere t0 Start 譬 R Copyright @2024．2025 NTRMAN
+21:42:48.623 [metric] pid=25272 responding=True cpuSec=10.109 wsMB=298.58 privateMB=455.72 threads=91 handles=841 ioReadMB=222.241 ioWriteMB=0.035 pageFaults=96317
+21:43:03.540 [shot 7] t=75.27s pid=25272 rect=320,165,1280,750 client=1264x711 luma=46.25 std=35.13 dark=0.0081 white=0.0113 colors=237
+21:43:03.542 [shot 7] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN copyright '2024-2025 NTRMAN
+21:43:03.543 [shot 7] OCR-zh=ArrivaloftheGoddess Build vl ． 05 Arrival Goddesg press 0 Click anywhere tO Start 譬 R Copyright @2024．閥25 NTRMAN
+21:43:03.840 [metric] pid=25272 responding=True cpuSec=11.844 wsMB=298.54 privateMB=455.64 threads=89 handles=831 ioReadMB=222.241 ioWriteMB=0.045 pageFaults=96320
+21:43:18.531 [shot 8] t=90.30s pid=25272 rect=320,165,1280,750 client=1264x711 luma=45.8 std=34.42 dark=0.0085 white=0.0105 colors=234
+21:43:18.532 [shot 8] OCR-en=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg NTRMAN copyright 02024-2025 NIRMAN
+21:43:18.533 [shot 8] OCR-zh=ArrivaloftheGoddess Larguage: Build vl ． 05 Arrival Goddesg 譬 R 赖 Copyright @2024．2025 NTRMAN
+21:43:18.891 [metric] pid=25272 responding=True cpuSec=14.109 wsMB=298.56 privateMB=455.64 threads=89 handles=831 ioReadMB=222.241 ioWriteMB=0.055 pageFaults=96325
+21:43:26.834 END elapsed=100.43s hasExited=False exitCode= livePids=25272,24588
+21:43:26.846 pid=25272 path=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe" -screen-fullscreen 0 -screen-width 1264 -screen-height 711
+21:43:26.848 pid=24588 path=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe" --attach 25272 2034630201344
+21:43:27.254 killed isolated pid 25272
+21:43:27.284 killed isolated pid 24588

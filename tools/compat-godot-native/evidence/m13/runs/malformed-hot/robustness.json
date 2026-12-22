@@ -1,0 +1,360 @@
+{
+  "case": "m13_malformed_hot_reload",
+  "steps": [
+    {
+      "name": "bad_utf8_target",
+      "before": {
+        "captured": 43,
+        "applied_total": 8,
+        "old_applied": 8,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 0,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 46,
+        "applied_total": 11,
+        "old_applied": 11,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 1,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "missing_arrow",
+      "before": {
+        "captured": 46,
+        "applied_total": 11,
+        "old_applied": 11,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 1,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 49,
+        "applied_total": 14,
+        "old_applied": 14,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 2,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "target_contains_arrow",
+      "before": {
+        "captured": 49,
+        "applied_total": 14,
+        "old_applied": 14,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 2,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 52,
+        "applied_total": 17,
+        "old_applied": 17,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 3,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "duplicate_keys",
+      "before": {
+        "captured": 52,
+        "applied_total": 17,
+        "old_applied": 17,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 3,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 55,
+        "applied_total": 20,
+        "old_applied": 20,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 4,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "over_64_entries",
+      "before": {
+        "captured": 55,
+        "applied_total": 20,
+        "old_applied": 20,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 4,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 58,
+        "applied_total": 23,
+        "old_applied": 23,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 5,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "from_128_bytes",
+      "before": {
+        "captured": 58,
+        "applied_total": 23,
+        "old_applied": 23,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 5,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 61,
+        "applied_total": 26,
+        "old_applied": 26,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 6,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "to_256_bytes",
+      "before": {
+        "captured": 61,
+        "applied_total": 26,
+        "old_applied": 26,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 6,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 64,
+        "applied_total": 29,
+        "old_applied": 29,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 7,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "empty_file",
+      "before": {
+        "captured": 64,
+        "applied_total": 29,
+        "old_applied": 29,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 7,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 67,
+        "applied_total": 32,
+        "old_applied": 32,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 8,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "comment_only",
+      "before": {
+        "captured": 67,
+        "applied_total": 32,
+        "old_applied": 32,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 8,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 70,
+        "applied_total": 35,
+        "old_applied": 35,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 9,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    },
+    {
+      "name": "missing_file",
+      "before": {
+        "captured": 70,
+        "applied_total": 35,
+        "old_applied": 35,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 9,
+        "applied_log": 0
+      },
+      "after": {
+        "captured": 73,
+        "applied_total": 38,
+        "old_applied": 38,
+        "new_applied": 0,
+        "last_applied": "[OLD] 9月1日 星期一 上午",
+        "rejected_log": 10,
+        "applied_log": 0
+      },
+      "rejected_delta": 1,
+      "old_applied_delta": 3,
+      "new_applied_delta": 0,
+      "health_state": "running"
+    }
+  ],
+  "start": {
+    "state": "running",
+    "bucket": "godot_4_7_2_mobhent_x64",
+    "pid": 13092,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": null,
+    "target_alive": true,
+    "report_ready": false,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m13-malformed-hot\\session"
+  },
+  "valid_initial": {
+    "captured": 43,
+    "applied_total": 8,
+    "old_applied": 8,
+    "new_applied": 0,
+    "last_applied": "[OLD] 9月1日 星期一 上午",
+    "rejected_log": 0,
+    "applied_log": 0
+  },
+  "recovered": {
+    "captured": 76,
+    "applied_total": 41,
+    "old_applied": 38,
+    "new_applied": 3,
+    "last_applied": "[NEW] 9月1日 星期一 上午",
+    "rejected_log": 10,
+    "applied_log": 1
+  },
+  "stop_result": "ok",
+  "report": {
+    "target_pid": 13092,
+    "shm_layout_version": 3,
+    "ring_produced_captured": 76,
+    "ring_consumed_captured": 76,
+    "ring_produced_applied": 41,
+    "ring_consumed_applied": 41,
+    "ring_dropped_full": 0,
+    "ring_unconsumed": 0,
+    "ring_consumer_bad_events": 0,
+    "ring_consumer_write_errors": 0,
+    "map_reload_attempts": 11,
+    "map_reload_success": 1,
+    "map_reload_errors": 10,
+    "map_generation": 2,
+    "hook_path_avg_us": 12.823684,
+    "hook_path_max_us": 41.3,
+    "alive_after_observe": true,
+    "unload_worker_clean": true,
+    "module_unloaded": true,
+    "alive_after_unload": true,
+    "terminated_by_test_harness": true
+  },
+  "health_after": {
+    "state": "stopped_clean",
+    "bucket": "godot_4_7_2_mobhent_x64",
+    "pid": 13092,
+    "hooks_installed": true,
+    "skipped_reason": null,
+    "injector_exit_code": 0,
+    "target_alive": null,
+    "report_ready": true,
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m13-malformed-hot\\session"
+  },
+  "hook_stats": {
+    "schema": 1,
+    "event": "hook_stats",
+    "pid": 13092,
+    "tid": 9408,
+    "tick_ms": 37019156,
+    "module_base": "0x7FF87EEA0000",
+    "module_path": "E:\\Downloads\\DeepSeek\\GTBox\\experimental\\godot_bridge\\out\\gtbox_godot_bridge.dll",
+    "probe_calls": 1,
+    "x64_pe": true,
+    "string_abi": 0,
+    "capture_events": 76,
+    "shm_attached": 1,
+    "produced_applied": 41,
+    "dropped_full": 0,
+    "qpc_total": 9746,
+    "qpc_max": 413,
+    "qpc_samples": 76,
+    "restore_threads_suspended": 70,
+    "restore_quiesce_attempts": 1,
+    "hooks_installed": 0,
+    "add_text_calls": 0,
+    "append_text_calls": 0,
+    "set_text_calls": 0,
+    "label_set_text_calls": 0,
+    "mobhent_label_set_text_calls": 76,
+    "flat_rt_add_calls": 0,
+    "flat_rt_append_calls": 0,
+    "flat_rt_set_calls": 0,
+    "flat_label_set_text_calls": 0,
+    "justan_label_set_text_calls": 0,
+    "pinned_allocations": 5,
+    "pinned_reuses": 36,
+    "pinned_release_decremented": 5,
+    "pinned_release_zero_freed": 2,
+    "pinned_release_left_to_engine": 3,
+    "retired_total": 2,
+    "retired_overflow": 0,
+    "map_snapshot_retries": 0,
+    "hook_guard": 0
+  }
+}

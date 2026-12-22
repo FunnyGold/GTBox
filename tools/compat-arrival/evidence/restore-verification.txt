@@ -1,0 +1,12 @@
+Arrival triage restoration verification (2026-12-22)
+Original file manifest SHA256/metadata: baseline-profile-manifest.json
+Restored file manifest: restored-profile-manifest.json
+Comparison excluding directory mtimes: ALL_ORIGINAL_FILES_IDENTICAL_BY_PATH_SIZE_MTIME_SHA256
+Registry: REGISTRY_RESTORED_IDENTICAL
+Original Settings.json: 0 bytes, SHA256 E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855, mtime 2026-12-15T05:18:13.3827113+08:00
+Original GlobalSave.nson: 2103 bytes, SHA256 852E5728131FFD49F4FB36E8FF639270962B42A4829633CBAEC697054D531B8B
+Original Player.log: 5456 bytes, SHA256 560C86CC418C16775FE104832B069B5C78D2132AA5210381BC74BB89057187FE
+Original Player-prev.log: 5456 bytes, SHA256 BDF4A877BFBBECCBA0EB70D5335D5581527D4F9747AF4AD55C7A8918DA4134E2
+Restored profile path: C:\Users\Administrator\AppData\LocalLow\NTRMAN\ArrivaloftheGoddess
+Residual Arrival isolated game processes: 0
+Note: directory mtimes followed backup copy; all files byte-identical with original mtimes.

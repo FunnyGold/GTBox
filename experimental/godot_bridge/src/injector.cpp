@@ -262,6 +262,11 @@ static bool encode_maps_utf8(const std::vector<std::pair<std::wstring, std::wstr
         std::string from = narrow_utf8(kv.first.c_str());
         std::string to = narrow_utf8(kv.second.c_str());
         if (from.empty() || to.empty() || from.size() >= GTBOX_MAP_FROM_MAX || to.size() >= GTBOX_MAP_TO_MAX) return false;
+        // The wire format has no escaping: reject ambiguity/control bytes and duplicate raw keys (first-wins would be implicit).
+        if (from.find("=>") != std::string::npos || to.find("=>") != std::string::npos) return false;
+        for (unsigned char c : from) if (c < 0x20 || c == 0x7f) return false;
+        for (unsigned char c : to) if (c < 0x20 || c == 0x7f) return false;
+        for (const auto& prev : out) if (prev.first == from) return false;
         out.emplace_back(from, to);
     }
     return true;

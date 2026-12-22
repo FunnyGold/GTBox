@@ -13,7 +13,7 @@ public static partial class SelfTest
     private static void TestPerfAndEdges()
     {
         var path = AppPaths.GlossaryFile;
-        var backup = File.Exists(path) ? File.ReadAllBytes(path) : null;
+        var backup = File.Exists(path) ? ReadAllBytesRetry(path) : null;
         try
         {
             // ── 1. 大术语表：2000 条 × 500 段，强制覆盖要够快 ──
@@ -83,7 +83,7 @@ public static partial class SelfTest
         {
             try
             {
-                if (backup is not null) File.WriteAllBytes(path, backup);
+                if (backup is not null) WriteAllBytesRetry(path, backup);
                 if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
             }
             catch { }

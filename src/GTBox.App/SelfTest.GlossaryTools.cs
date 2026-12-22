@@ -12,7 +12,7 @@ public static partial class SelfTest
     private static void TestGlossaryTools()
     {
         var path = AppPaths.GlossaryFile;
-        var backup = File.Exists(path) ? File.ReadAllBytes(path) : null;
+        var backup = File.Exists(path) ? ReadAllBytesRetry(path) : null;
         try
         {
             // ── 1. 提取人名/地名/专有名词 ──
@@ -123,7 +123,7 @@ public static partial class SelfTest
         {
             try
             {
-                if (backup is not null) File.WriteAllBytes(path, backup);
+                if (backup is not null) WriteAllBytesRetry(path, backup);
                 if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
             }
             catch { }

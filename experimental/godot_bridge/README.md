@@ -1,4 +1,4 @@
-# GTBox Godot Native Bridge POC M12（实验，不接入默认构建）
+# GTBox Godot Native Bridge POC M13（实验，不接入默认构建）
 
 本目录只存放 clean-room 自研的可验证原型，不复制任何商业或 GPL 组件。**实验代码，未接入主产品/默认构建/发布流程。**
 
@@ -62,6 +62,19 @@
 - `project_to_map.py`：`MAX_MAP_ENTRIES/MAX_FROM_BYTES/MAX_TO_BYTES`从`src/shm_ring.h`正则解析单一真值（64/127/255），统计`omitted_due_to_bridge_cap`；run_project/controller读取统计不硬编码容量，未改controller/run_project代码。
 - **验证摘要**：25项Python测试OK；四桶verify exit0；真实injector加载65条map文件**exit64、无report/capture、不启动游戏**；真实Mobhent+20条合成映射（来自真实观察标签，另2条原文>127B按规则跳过）`run_project`新实例：83捕获/非空61/唯一21，**applied58/58、distinct18目标、map_index0..17**，drop0/bad0/write0，pinned allocations18/reuses40/release_decremented18/zero_freed2/left_to_engine16，clean；新截图OCR识别 `[M12]` **聊天/画廊/动态/章节/存档/社区/商城/系统/游戏/关系** + 时钟`上午`、`4G`等10+中文标签。真实Justan+35条合成map（early）：100捕获/47非空全部命中**applied47/47、35唯一键全中、map_index0..34**，drop0/bad0、pinned alloc35/reuses12/release35/left_engine35、QPC均值10.106µs/最大48.3µs、clean；OCR主菜单 **`[M12] 开始/读取/画廊/设置/退出`五项中文**。真实Mobhent20条热重载：旧译11事件→改20条新译→新译10事件、generation2/attempts1/success1/errors0、index0..17、alloc18/release18/clean。详见`docs/evidence/godot-native-bridge-m12-2026-12-22.md`。
 - **边界**：容量64仍不是全项目；from≤127B/to≤255B长度限制、raw精确/规范化差异、仅Label、长译文控件截断仍存在；64槽满载真实游戏未逐槽全部命中，合成map64/65与70排序测试覆盖边界；全64槽热替换多代未压测（1024 retired上限）。真实Mobhent全程性能均值31.73µs/最大160.8µs（20条map；仍为远低于毫秒级实验值，非产品SLA）。Justan一次run_project默认ready_timeout20s在慢启动30s时fail-closed `live_failed`（未冒充成功），重试直接controller ready_timeout60s成功；未改controller默认超时。
+
+## M13 64槽稳定性/热更新/安全矩阵（发现并修复retired饱和泄漏）
+
+> 已重新加载并遵循`ponytail`：优先真实矩阵找bug；仅最小修2处并加诊断计数，不加产品抽象/服务。
+
+- **bridge.cpp修复**：原`kRetiredMax=1024`饱和（第1025个旧缓冲驱逐）只计overflow并丢弃旧指针，桥自己的初始引用永不归还→进程存活期间内存泄漏。最小重构`release_pinned_one()`供正常卸载与饱和路径共用：当retired槽满时**立即递减桥持有的旧缓冲引用**（引擎仍持有则before>1安全保留，仅桥最后引用则free），不再丢失。`hook_stats`新增诊断`retired_total`（累计入retire路径旧缓冲）、`retired_overflow`（已饱和条目数，同时立即归还数）、`map_snapshot_retries`；原alloc/reuse/release计数继续。正常路径不溢出时行为与M12一致。
+- **injector.cpp修复**：raw hand-written map热更新此前接受重复key（隐式first-wins）、目标含第二个`=>`或控制字节。`encode_maps_utf8`（启动+热更新共用）现拒绝：from/to含`=>`、含<0x20/0x7f控制字节、重复原始from键；原长度/总数/空/坏UTF8校验保留。真实的project_to_map生成物不受影响。
+- **真实矩阵摘要**：
+  - Justan全64条合成map（35真实观察标签+29 filler）early长稳45s：捕获100/100、非空47全部**applied47/47**、35个唯一目标、map_index0..34、drop0/bad0/write0；pinned alloc35/reuses12/release35/left_engine35；QPC均值11.106µs/最大37.3µs；retired0/overflow0；clean存活无残留（最终前一构建，bridge源码与最终相同）。
+  - Mobhent全64条合成map（20真实观察+filler）高频热更新长跑：**248.61秒、784捕获、765/765 applied、694/694 次整表热更新成功(errors0,generation1388)、drop0/bad0/write0、clean**；`pinned_allocations300,pinned_reuses465,release_decremented300,zero_freed282,left_engine18,retired_total282,retired_overflow0,map_snapshot_retries0`。**24+轮>16验证通过**；282未达到1024边界，真实饱和未触发。长跑第600次写临时文件时测试host遇一次Windows `PermissionError`退出，未自动stop；人工写`stop.control`后injector正常clean/报告完整（无残留）。这属于测试脚本写文件健壮性问题，非桥崩溃；重试加固未及跑满，饱和修复仅经代码审查/编译，未实证触发overflow。
+  - Mobhent真实**10类畸形热更新**（最终二进制）：坏UTF8/缺=>/目标含额外`=>`/重复key/65条超限/from128B/to256B/空文件/仅注释/缺失文件——每类`map_reload_errors`各+1、共10次拒绝，health持续running，每类后旧译继续各+3 applied（8→38），无崩溃/新译误生效；最后写回有效新表自动恢复（attempts11/success1/errors10/generation2），新译+3生效、总计41applied、drop0/bad0、pinned alloc5/reuses36/release5/zero2/left3/retired2、clean。重复key与额外`=>`拒绝由M13 injector修复后实证。
+  - 25项Python测试仍OK；四桶verify exit0；最终二进制`gtbox_godot_bridge.dll` `567D88B6…CC3F`、injector `6E58CCD4…C1D2`（修后重建；长跑数值来自前一构建，bridge源码相同；畸形矩阵用最终构建）。
+- **未达边界**：真实长跑retired_total282远小于1024，未实证overflow路径；未达到1024因而不能声称实际饱和后free计数已实测，只完成代码修复/编译/逻辑审查。`retired_total`≤applied事件且受映射槽更新频率限制（长跑约1.1/s），要自然饱和需更久（按此速率约15分钟）或专门注入压力接口（本轮不加测试后门）。报告详`docs/evidence/godot-native-bridge-m13-2026-12-22.md`。
 
 - `src/shm_ring.h`：自有共享内存布局（magic `GTB3`，1024×576B 有界无锁环，**M12 header32768B/64条UTF-8映射配置/version3**，总映射1MiB），注入器与 DLL 共用，`static_assert` 锁布局。
 - `src/bridge.cpp`：x64 DLL。`DllMain` 只创建工作线程；生命周期/环境/模块/`hook_stats` 仍写 receipt JSONL，**文本事件不再写文件**。注入器提供自有共享内存 `GTBOX_GODOT_SHM` 时按 **exe名 + 运行时映像大小** 分桶（未知组合 fail-closed）：

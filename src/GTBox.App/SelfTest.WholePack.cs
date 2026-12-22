@@ -11,7 +11,7 @@ public static partial class SelfTest
     private static void TestWholePack()
     {
         var path = AppPaths.GlossaryFile;
-        var backup = File.Exists(path) ? File.ReadAllBytes(path) : null;
+        var backup = File.Exists(path) ? ReadAllBytesRetry(path) : null;
         try
         {
             // ── 1. 分块：整包 = 每份数据文件一个请求（批次上限放大到 400） ──
@@ -78,7 +78,7 @@ public static partial class SelfTest
         {
             try
             {
-                if (backup is not null) File.WriteAllBytes(path, backup);
+                if (backup is not null) WriteAllBytesRetry(path, backup);
                 if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
             }
             catch { }

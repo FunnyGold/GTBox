@@ -51,8 +51,10 @@ static volatile LONG64 g_pinned_hash[GTBOX_MAP_MAX]{};
 static const int kRetiredMax = GTBOX_MAP_MAX * 16; // bounded hot-reload churn: 16 full-table replacements (1024 pointers)
 static volatile LONG64 g_retired_data[kRetiredMax]{};
 static volatile LONG g_retired_count = 0;
+static volatile LONG g_retired_total = 0;
 static volatile LONG g_map_snapshot_retries = 0;
 static volatile LONG g_map_reload_retired_overflow = 0;
+static void release_pinned_one(ULONG_PTR data);
 // String CowData ABI：0 = 4.6+/4.7 布局（ref@ptr-32,size@ptr-16,data@ptr）；
 //                   1 = 4.4 及更早布局（ref@ptr-16,size@ptr-8,data@ptr，无独立capacity字段）。
 static int g_string_abi = 0;
@@ -362,8 +364,14 @@ static const void* capture_prepare(HookSlot& h, void* self, const void* str_obj,
                         if (old_data) {
                             // 热更新改了译文：旧缓冲区不立即释放（可能仍被 Label 持有）；移入 retired，卸载时统一归还桥引用。
                             LONG slot = InterlockedIncrement(&g_retired_count) - 1;
+                            InterlockedIncrement(&g_retired_total);
                             if (slot < kRetiredMax) InterlockedExchange64(&g_retired_data[slot], (LONG64)old_data);
-                            else InterlockedIncrement(&g_map_reload_retired_overflow);
+                            else {
+                                // Retired ring saturated: drop only the bridge's own cache reference now.
+                                // Engine-held refs remain >0; if ours was the last ref (before==1) freeing is safe.
+                                InterlockedIncrement(&g_map_reload_retired_overflow);
+                                release_pinned_one(old_data);
+                            }
                         }
                         InterlockedExchange64(&g_pinned_data[i], (LONG64)new_data);
                         InterlockedExchange64(&g_pinned_hash[i], (LONG64)want_hash);
@@ -439,29 +447,30 @@ static bool install_one(HookSlot& h, BYTE* module_base, void* detour) {
 static volatile LONG g_restore_threads = 0;
 static volatile LONG g_restore_attempts = 0;
 
+static void release_pinned_one(ULONG_PTR data) {
+    if (!data) return;
+    unsigned char* base = (unsigned char*)(data - ((g_string_abi == 1) ? 16 : 32));
+    // CowData<char32_t> 实测 refcount 为 base 起始的 64 位原子计数；我们只减掉自己持有的那1份。
+    LONG64 before = InterlockedExchangeAdd64((volatile LONG64*)base, -1);
+    InterlockedIncrement(&g_pinned_release_decremented);
+    if (before == 1) {
+        free(base); // 减前仅剩本桥1份，之后无引擎引用；此块由本桥 calloc 分配
+        InterlockedIncrement(&g_pinned_release_zero_freed);
+    } else if (before > 1) {
+        // 减后仍>=1：Label（或引擎副本）持有剩余引用，块保持有效，最终由引擎最后一个引用的 _unref 释放。
+        InterlockedIncrement(&g_pinned_release_left_to_engine);
+    } // before<=0 为不可能的正常状态：不 free，避免误释放。
+}
+
 // 只在同进程其它线程已挂起、原入口字节已恢复、g_in_hook==0 时调用：归还桥持有的 pinned 引用。
 static void release_pinned_buffers_locked() {
-    auto release_one = [](ULONG_PTR data) {
-        if (!data) return;
-        unsigned char* base = (unsigned char*)(data - ((g_string_abi == 1) ? 16 : 32));
-        // CowData<char32_t> 实测 refcount 为 base 起始的 64 位原子计数；我们只减掉自己持有的那1份。
-        LONG64 before = InterlockedExchangeAdd64((volatile LONG64*)base, -1);
-        InterlockedIncrement(&g_pinned_release_decremented);
-        if (before == 1) {
-            free(base); // 减前仅剩本桥1份，之后无引擎引用；此块由本桥 calloc 分配
-            InterlockedIncrement(&g_pinned_release_zero_freed);
-        } else if (before > 1) {
-            // 减后仍>=1：Label（或引擎副本）持有剩余引用，块保持有效，最终由引擎最后一个引用的 _unref 释放。
-            InterlockedIncrement(&g_pinned_release_left_to_engine);
-        } // before<=0 为不可能的正常状态：不 free，避免误释放。
-    };
     for (uint32_t i = 0; i < GTBOX_MAP_MAX; ++i) {
         InterlockedExchange64(&g_pinned_hash[i], 0);
-        release_one((ULONG_PTR)InterlockedExchange64(&g_pinned_data[i], 0));
+        release_pinned_one((ULONG_PTR)InterlockedExchange64(&g_pinned_data[i], 0));
     }
     LONG count = InterlockedExchange(&g_retired_count, 0);
     if (count > kRetiredMax) count = kRetiredMax;
-    for (LONG i = 0; i < count; ++i) release_one((ULONG_PTR)InterlockedExchange64(&g_retired_data[i], 0));
+    for (LONG i = 0; i < count; ++i) release_pinned_one((ULONG_PTR)InterlockedExchange64(&g_retired_data[i], 0));
 }
 
 static void suspend_other_threads() {
@@ -543,7 +552,7 @@ static void emit_hook_stats() {
         L"\"hooks_installed\":%ld,\"add_text_calls\":%ld,"
         L"\"append_text_calls\":%ld,\"set_text_calls\":%ld,\"label_set_text_calls\":%ld,\"mobhent_label_set_text_calls\":%ld,"
         L"\"flat_rt_add_calls\":%ld,\"flat_rt_append_calls\":%ld,\"flat_rt_set_calls\":%ld,\"flat_label_set_text_calls\":%ld,\"justan_label_set_text_calls\":%ld,"
-        L"\"pinned_allocations\":%ld,\"pinned_reuses\":%ld,\"pinned_release_decremented\":%ld,\"pinned_release_zero_freed\":%ld,\"pinned_release_left_to_engine\":%ld,\"hook_guard\":%ld",
+        L"\"pinned_allocations\":%ld,\"pinned_reuses\":%ld,\"pinned_release_decremented\":%ld,\"pinned_release_zero_freed\":%ld,\"pinned_release_left_to_engine\":%ld,\"retired_total\":%ld,\"retired_overflow\":%ld,\"map_snapshot_retries\":%ld,\"hook_guard\":%ld",
         g_string_abi, produced_captured, g_shm ? 1 : 0, produced_applied, dropped, qtotal, qmax, qsamples,
         InterlockedCompareExchange(&g_restore_threads, 0, 0), InterlockedCompareExchange(&g_restore_attempts, 0, 0),
         InterlockedCompareExchange(&g_hook_active, 0, 0),
@@ -556,6 +565,9 @@ static void emit_hook_stats() {
         InterlockedCompareExchange(&g_pinned_allocations, 0, 0), InterlockedCompareExchange(&g_pinned_reuses, 0, 0),
         InterlockedCompareExchange(&g_pinned_release_decremented, 0, 0), InterlockedCompareExchange(&g_pinned_release_zero_freed, 0, 0),
         InterlockedCompareExchange(&g_pinned_release_left_to_engine, 0, 0),
+        InterlockedCompareExchange(&g_retired_total, 0, 0),
+        InterlockedCompareExchange(&g_map_reload_retired_overflow, 0, 0),
+        InterlockedCompareExchange(&g_map_snapshot_retries, 0, 0),
         InterlockedCompareExchange(&g_hook_guard, 0, 0));
     emit_event(L"hook_stats", extra);
 }

@@ -1,0 +1,26 @@
+21:40:12.506 ARRIVAL-TRIAGE wait=35 args='-screen-fullscreen 0 -screen-width 1264 -screen-height 711' tag=baseline-badprofile evDir=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\evidence\arrival-triage-20261222\baseline-badprofile
+21:40:12.560 realProfileExistsBefore=True realProfileFiles=Player-prev.log; Player.log; NaninovelData\Saves\GlobalSave.nson; NaninovelData\Saves\Settings.json
+21:40:12.593 PID=10296 started
+21:40:13.052 Player.log length=483 mtime=21:40:12.803
+21:40:13.648 Player.log length=680 mtime=21:40:13.551
+21:40:14.303 t+1.70s WIN pid=10296 hwnd=0xA80768 cls=UnityWndClass title='ArrivaloftheGoddess' rect=320,165,1280,750 client=1264x711 style=0x14CA0000 exStyle=0x00000100
+21:40:14.308 Player.log length=806 mtime=21:40:14.076
+21:40:22.433 [shot 1] t=8.14s pid=10296 rect=320,165,1280,750 client=1264x711 luma=6.79 std=18.84 dark=0.8583 white=0.0003 colors=60
+21:40:22.435 [shot 1] OCR-en=ArrivaloftheGoddess
+21:40:22.438 [shot 1] OCR-zh=ArrivaloftheGoddess TR
+21:40:22.841 [metric] pid=10296 responding=True cpuSec=1.109 wsMB=131.3 privateMB=230.36 threads=93 handles=800 ioReadMB=16.546 ioWriteMB=0.002 pageFaults=48381
+21:40:23.404 Player.log length=1009 mtime=21:40:22.190
+21:40:23.984 Player.log length=5456 mtime=21:40:23.663
+21:40:32.345 [shot 2] t=18.32s pid=10296 rect=320,165,1280,750 client=1264x711 luma=9.66 std=12.36 dark=0.9234 white=0.0003 colors=43
+21:40:32.347 [shot 2] OCR-en=ArrivaloftheGoddess
+21:40:32.349 [shot 2] OCR-zh=ArrivaloftheGoddess
+21:40:32.638 [metric] pid=10296 responding=True cpuSec=2.219 wsMB=153.75 privateMB=247.51 threads=96 handles=829 ioReadMB=18.361 ioWriteMB=0.017 pageFaults=54790
+21:40:44.257 [shot 3] t=30.18s pid=10296 rect=320,165,1280,750 client=1264x711 luma=9.66 std=12.36 dark=0.9234 white=0.0003 colors=43
+21:40:44.259 [shot 3] OCR-en=ArrivaloftheGoddess
+21:40:44.261 [shot 3] OCR-zh=ArrivaloftheGoddess
+21:40:44.555 [metric] pid=10296 responding=True cpuSec=2.766 wsMB=157.77 privateMB=247.48 threads=95 handles=826 ioReadMB=18.361 ioWriteMB=0.022 pageFaults=55829
+21:40:48.080 END elapsed=35.48s hasExited=False exitCode= livePids=10296,11868
+21:40:48.083 pid=10296 path=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe" -screen-fullscreen 0 -screen-width 1264 -screen-height 711
+21:40:48.085 pid=11868 path=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe cmd="E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe" --attach 10296 1838523486208
+21:40:48.520 killed isolated pid 10296
+21:40:48.558 killed isolated pid 11868

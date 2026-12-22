@@ -133,6 +133,7 @@ public static partial class SelfTest
             TestContext(root);
             TestMapOnly(root);
             TestGlossarySuggest(root);
+            TestGlossaryIoRetry(root);
             TestCommandRefresh();
             TestBusyLeases();
             TestTrialDemo();

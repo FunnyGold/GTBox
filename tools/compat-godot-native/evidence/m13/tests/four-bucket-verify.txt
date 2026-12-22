@@ -1,0 +1,4 @@
+﻿bucket=godot_4_6_0_x64 known_bucket=True header_matches=True exit=0
+bucket=godot_4_7_2_mobhent_x64 known_bucket=True header_matches=True exit=0
+bucket=godot_4_4_1_goingflat_x64 known_bucket=True header_matches=True exit=0
+bucket=godot_4_7_0_justan_x64 known_bucket=True header_matches=True exit=0

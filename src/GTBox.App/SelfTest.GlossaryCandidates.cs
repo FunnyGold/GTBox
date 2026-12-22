@@ -12,7 +12,7 @@ public static partial class SelfTest
         // 临时改动 glossary.json：先备份，测完恢复（不能把测试词留在用户表里）
         var glossaryFile = GTBox.Core.AppPaths.GlossaryFile;
         byte[]? backup = null;
-        try { if (File.Exists(glossaryFile)) backup = File.ReadAllBytes(glossaryFile); } catch { }
+        try { if (File.Exists(glossaryFile)) backup = ReadAllBytesRetry(glossaryFile); } catch { }
         try
         {
         // 1) 最少出现次数过滤
@@ -88,7 +88,7 @@ public static partial class SelfTest
         {
             try
             {
-                if (backup is not null) File.WriteAllBytes(glossaryFile, backup);
+                if (backup is not null) WriteAllBytesRetry(glossaryFile, backup);
                 else if (File.Exists(glossaryFile)) File.Delete(glossaryFile);
             }
             catch { }

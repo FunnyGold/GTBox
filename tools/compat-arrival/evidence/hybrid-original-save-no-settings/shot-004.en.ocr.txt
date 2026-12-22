@@ -1,0 +1,12 @@
+ENGINE=en-US
+TEXT=ArrivaloftheGoddess Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRMAN copyright 02024-2025 NIRMAN
+BOX	38	11	107	9	ArrivaloftheGoddess
+BOX	37	63	64	16	Language:
+BOX	27	709	64	10	Build VI .05
+BOX	161	64	40	14	English
+BOX	159	310	241	66	Arrival
+BOX	408	361	86	9	O F T HE
+BOX	253	363	322	82	Goddesg
+BOX	216	488	305	17	Press or Click anywhere to Start
+BOX	1129	58	122	19	NTRMAN
+BOX	1068	708	187	12	copyright 02024-2025 NIRMAN

@@ -1,0 +1,140 @@
+[
+    {
+        "index":  1,
+        "tSec":  8.144,
+        "png":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\arrival-triage-20261222\\baseline-badprofile\\shot-001.png",
+        "hwnd":  "0xA80768",
+        "pid":  10296,
+        "cls":  "UnityWndClass",
+        "title":  "ArrivaloftheGoddess",
+        "rect":  [
+                     320,
+                     165,
+                     1280,
+                     750
+                 ],
+        "client":  [
+                       1264,
+                       711
+                   ],
+        "iconic":  false,
+        "zoomed":  false,
+        "width":  1280,
+        "height":  750,
+        "meanLuma":  6.79,
+        "stdLuma":  18.84,
+        "darkRatio":  0.8583,
+        "nearWhiteRatio":  0.0003,
+        "distinctColors":  60,
+        "ocrZh":  "ArrivaloftheGoddess TR",
+        "ocrEn":  "ArrivaloftheGoddess",
+        "metric":  {
+                       "pid":  10296,
+                       "name":  "ArrivaloftheGoddess",
+                       "responding":  true,
+                       "cpuSec":  1.109,
+                       "wsMB":  131.3,
+                       "privateMB":  230.36,
+                       "pagedMB":  230.36,
+                       "threads":  93,
+                       "handles":  800,
+                       "ioReadMB":  16.546,
+                       "ioWriteMB":  0.002,
+                       "pageFaults":  48381,
+                       "mainWindowTitle":  "ArrivaloftheGoddess"
+                   },
+        "playerLogLength":  1009
+    },
+    {
+        "index":  2,
+        "tSec":  18.315,
+        "png":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\arrival-triage-20261222\\baseline-badprofile\\shot-002.png",
+        "hwnd":  "0xA80768",
+        "pid":  10296,
+        "cls":  "UnityWndClass",
+        "title":  "ArrivaloftheGoddess",
+        "rect":  [
+                     320,
+                     165,
+                     1280,
+                     750
+                 ],
+        "client":  [
+                       1264,
+                       711
+                   ],
+        "iconic":  false,
+        "zoomed":  false,
+        "width":  1280,
+        "height":  750,
+        "meanLuma":  9.66,
+        "stdLuma":  12.36,
+        "darkRatio":  0.9234,
+        "nearWhiteRatio":  0.0003,
+        "distinctColors":  43,
+        "ocrZh":  "ArrivaloftheGoddess",
+        "ocrEn":  "ArrivaloftheGoddess",
+        "metric":  {
+                       "pid":  10296,
+                       "name":  "ArrivaloftheGoddess",
+                       "responding":  true,
+                       "cpuSec":  2.219,
+                       "wsMB":  153.75,
+                       "privateMB":  247.51,
+                       "pagedMB":  247.51,
+                       "threads":  96,
+                       "handles":  829,
+                       "ioReadMB":  18.361,
+                       "ioWriteMB":  0.017,
+                       "pageFaults":  54790,
+                       "mainWindowTitle":  "ArrivaloftheGoddess"
+                   },
+        "playerLogLength":  5456
+    },
+    {
+        "index":  3,
+        "tSec":  30.18,
+        "png":  "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\arrival-triage-20261222\\baseline-badprofile\\shot-003.png",
+        "hwnd":  "0xA80768",
+        "pid":  10296,
+        "cls":  "UnityWndClass",
+        "title":  "ArrivaloftheGoddess",
+        "rect":  [
+                     320,
+                     165,
+                     1280,
+                     750
+                 ],
+        "client":  [
+                       1264,
+                       711
+                   ],
+        "iconic":  false,
+        "zoomed":  false,
+        "width":  1280,
+        "height":  750,
+        "meanLuma":  9.66,
+        "stdLuma":  12.36,
+        "darkRatio":  0.9234,
+        "nearWhiteRatio":  0.0003,
+        "distinctColors":  43,
+        "ocrZh":  "ArrivaloftheGoddess",
+        "ocrEn":  "ArrivaloftheGoddess",
+        "metric":  {
+                       "pid":  10296,
+                       "name":  "ArrivaloftheGoddess",
+                       "responding":  true,
+                       "cpuSec":  2.766,
+                       "wsMB":  157.77,
+                       "privateMB":  247.48,
+                       "pagedMB":  247.48,
+                       "threads":  95,
+                       "handles":  826,
+                       "ioReadMB":  18.361,
+                       "ioWriteMB":  0.022,
+                       "pageFaults":  55829,
+                       "mainWindowTitle":  "ArrivaloftheGoddess"
+                   },
+        "playerLogLength":  5456
+    }
+]

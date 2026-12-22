@@ -1,0 +1,45 @@
+Mono path[0] = 'E:/Downloads/DeepSeek/gtbox-compat-20261221/library5/games/arrival/ArrivaloftheGoddess_Data/Managed'
+Mono config path = 'E:/Downloads/DeepSeek/gtbox-compat-20261221/library5/games/arrival/MonoBleedingEdge/etc'
+Initialize engine version: 2019.4.40f1 (ffc62b691db5)
+[Subsystems] Discovering subsystems at path E:/Downloads/DeepSeek/gtbox-compat-20261221/library5/games/arrival/ArrivaloftheGoddess_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA Tesla P4 (ID=0x1bb3)
+    Vendor:   
+    VRAM:     8058 MB
+    Driver:   31.0.15.3956
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.219 seconds
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 1.786700 ms
+WARNING: Shader Unsupported: 'Hidden/BlendModes/LwrpSpritesDefault/Framebuffer' - All passes removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+Audio Refreshed 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+
+Unloading 23 unused Assets to reduce memory usage. Loaded Objects now: 32870.
+Total: 58.922400 ms (FindLiveObjects: 6.081700 ms CreateObjectMapping: 3.057400 ms MarkObjects: 49.675500 ms  DeleteObjects: 0.107200 ms)
+
+Custom variable `ending` doesn't exist, but its value is requested in a script expression; this could lead to evaluation errors. Make sure to initialize variables with `@set` command or via `Custom Variables` configuration menu before using them. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Custom variable `ending` doesn't exist, but its value is requested in a script expression; this could lead to evaluation errors. Make sure to initialize variables with `@set` command or via `Custom Variables` configuration menu before using them. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Custom variable `g_endingReached` doesn't exist, but its value is requested in a script expression; this could lead to evaluation errors. Make sure to initialize variables with `@set` command or via `Custom Variables` configuration menu before using them. 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+
+Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.281200 ms
+
+Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 38982.
+Total: 99.863800 ms (FindLiveObjects: 5.354100 ms CreateObjectMapping: 4.763900 ms MarkObjects: 89.639500 ms  DeleteObjects: 0.105600 ms)
+
+refresh audio done 
+(Filename: C:\buildslave\unity\build\Runtime/Export/Debug/Debug.bindings.h Line: 39)
+

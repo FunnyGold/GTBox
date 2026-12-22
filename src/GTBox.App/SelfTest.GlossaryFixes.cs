@@ -11,7 +11,7 @@ public static partial class SelfTest
     private static void TestGlossaryFixes()
     {
         var path = AppPaths.GlossaryFile;
-        var backup = File.Exists(path) ? File.ReadAllBytes(path) : null;
+        var backup = File.Exists(path) ? ReadAllBytesRetry(path) : null;
         try
         {
             // ── 1. 只填原文的条目不生效（否则译文里这个词会被删掉） ──
@@ -81,7 +81,7 @@ public static partial class SelfTest
         {
             try
             {
-                if (backup is not null) File.WriteAllBytes(path, backup);
+                if (backup is not null) WriteAllBytesRetry(path, backup);
                 else if (File.Exists(path)) File.Delete(path);
                 if (File.Exists(path + ".bak")) File.Delete(path + ".bak");
             }

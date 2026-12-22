@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=ArrivaloftheGoddess
+BOX	38	11	107	9	ArrivaloftheGoddess

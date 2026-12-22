@@ -11,7 +11,7 @@ public static partial class SelfTest
     /// <summary>整包翻译：请求耗时统计 + 翻完自动询问回写（用 echo，不联网）。</summary>
     private static void TestWholePackApply(string root)
     {
-        var glossaryBackup = File.Exists(AppPaths.GlossaryFile) ? File.ReadAllBytes(AppPaths.GlossaryFile) : null;
+        var glossaryBackup = File.Exists(AppPaths.GlossaryFile) ? ReadAllBytesRetry(AppPaths.GlossaryFile) : null;
         try
         {
             // 造一个真实可回写的 MV 游戏目录（复制夹具）
@@ -87,7 +87,7 @@ public static partial class SelfTest
         {
             try
             {
-                if (glossaryBackup is not null) File.WriteAllBytes(AppPaths.GlossaryFile, glossaryBackup);
+                if (glossaryBackup is not null) WriteAllBytesRetry(AppPaths.GlossaryFile, glossaryBackup);
                 if (File.Exists(AppPaths.GlossaryFile + ".bak")) File.Delete(AppPaths.GlossaryFile + ".bak");
             }
             catch { }

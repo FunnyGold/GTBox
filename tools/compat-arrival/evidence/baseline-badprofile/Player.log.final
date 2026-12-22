@@ -1,0 +1,66 @@
+Mono path[0] = 'E:/Downloads/DeepSeek/gtbox-compat-20261221/library5/games/arrival/ArrivaloftheGoddess_Data/Managed'
+Mono config path = 'E:/Downloads/DeepSeek/gtbox-compat-20261221/library5/games/arrival/MonoBleedingEdge/etc'
+Initialize engine version: 2019.4.40f1 (ffc62b691db5)
+[Subsystems] Discovering subsystems at path E:/Downloads/DeepSeek/gtbox-compat-20261221/library5/games/arrival/ArrivaloftheGoddess_Data/UnitySubsystems
+GfxDevice: creating device client; threaded=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA Tesla P4 (ID=0x1bb3)
+    Vendor:   
+    VRAM:     8058 MB
+    Driver:   31.0.15.3956
+Begin MonoManager ReloadAssembly
+- Completed reload, in  0.186 seconds
+<RI> Initializing input.
+<RI> Input initialized.
+<RI> Initialized touch support.
+UnloadTime: 1.635700 ms
+WARNING: Shader Unsupported: 'Hidden/BlendModes/LwrpSpritesDefault/Framebuffer' - All passes removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+NullReferenceException: Object reference not set to an instance of an object
+  at Naninovel.CameraManager.LoadServiceStateAsync (Naninovel.SettingsStateMap stateMap) [0x00000] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.StateManager+<LoadAllServicesFromStateAsync>d__87`2[TService,TState].MoveNext () [0x0002c] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw () [0x0000c] in <44afb4564e9347cf99a1865351ea8f4a>:0 
+  at Naninovel.UniTaskCompletionSource.Naninovel.Async.IAwaiter.GetResult () [0x0001e] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask.GetResult () [0x0000a] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask+Awaiter.GetResult () [0x00000] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.StateManager+<<PerformPostEngineInitializationTasks>g__LoadSettingsAsync|92_0>d.MoveNext () [0x000ed] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw () [0x0000c] in <44afb4564e9347cf99a1865351ea8f4a>:0 
+  at Naninovel.UniTaskCompletionSource.Naninovel.Async.IAwaiter.GetResult () [0x0001e] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask.GetResult () [0x0000a] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask+Awaiter.GetResult () [0x00000] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.StateManager+<PerformPostEngineInitializationTasks>d__92.MoveNext () [0x0006f] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw () [0x0000c] in <44afb4564e9347cf99a1865351ea8f4a>:0 
+  at Naninovel.UniTaskCompletionSource.Naninovel.Async.IAwaiter.GetResult () [0x0001e] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask.GetResult () [0x0000a] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask+Awaiter.GetResult () [0x00000] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.Engine+<InitializeAsync>d__44.MoveNext () [0x0037b] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw () [0x0000c] in <44afb4564e9347cf99a1865351ea8f4a>:0 
+  at Naninovel.UniTaskCompletionSource.Naninovel.Async.IAwaiter.GetResult () [0x0001e] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask.GetResult () [0x0000a] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask+Awaiter.GetResult () [0x00000] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.RuntimeInitializer+<InitializeAsync>d__3.MoveNext () [0x0043e] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw () [0x0000c] in <44afb4564e9347cf99a1865351ea8f4a>:0 
+  at Naninovel.UniTaskCompletionSource.Naninovel.Async.IAwaiter.GetResult () [0x0001e] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask.GetResult () [0x0000a] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel.UniTask+Awaiter.GetResult () [0x00000] in <0e3eae2cdf484485b0e543deaf87cbc4>:0 
+  at Naninovel_Init+<Start>d__4.MoveNext () [0x0008d] in <454439c4e874477c8d024dfa16cd0449>:0 
+--- End of stack trace from previous location where exception was thrown ---
+  at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw () [0x0000c] in <44afb4564e9347cf99a1865351ea8f4a>:0 
+  at System.Runtime.CompilerServices.AsyncMethodBuilderCore+<>c.<ThrowAsync>b__6_0 (System.Object state) [0x00000] in <44afb4564e9347cf99a1865351ea8f4a>:0 
+  at UnityEngine.UnitySynchronizationContext+WorkRequest.Invoke () [0x00002] in <85d1d3e7744a4a47b5f51883bf40bba2>:0 
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+UnityEngine.WorkRequest:Invoke()
+UnityEngine.UnitySynchronizationContext:Exec()
+UnityEngine.UnitySynchronizationContext:ExecuteTasks()
+ 
+(Filename: <0e3eae2cdf484485b0e543deaf87cbc4> Line: 0)
+
