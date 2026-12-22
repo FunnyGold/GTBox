@@ -1,0 +1,8 @@
+ENGINE=en-US
+TEXT=[RPG.E'P] Efi'P2kEdemo JP Se I ect I anguage ZH-TW Engl iSh
+BOX	35	7	236	12	[RPG.E'P] Efi'P2kEdemo
+BOX	220	431	27	22	JP
+BOX	543	287	83	20	Se I ect
+BOX	646	287	106	24	I anguage
+BOX	1008	431	73	22	ZH-TW
+BOX	600	575	96	24	Engl iSh

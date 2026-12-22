@@ -1,0 +1,55 @@
+23:41:41.195 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.37+de5d8df9d04c492ebbfd5f3461ba61443e0ed7ef | FileVersion=1.87.37.0 | SHA256=0A068852301C499D462FF984E9AB8DDC881ED50496704CAE31D08A94905A3711
+23:41:42.914 实际启动进程 PID=28656 path='H:\Game\Other\GTBox\GTBox.exe' sha256=0A068852301C499D462FF984E9AB8DDC881ED50496704CAE31D08A94905A3711 pathIsHInstall=True data=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\data\arrival-h18737-selfheal APPDATA=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\home\arrival-h18737-selfheal\AppData\Roaming TEMP=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\home\arrival-h18737-selfheal\Temp
+23:41:44.160 主窗出现 t+1.2s：hwnd=0x4C0CBE pid=28656(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;258193a4-1227-4b60-93b4-b9ba5da9c618]' title='GTBox — 游戏翻译工作台' parent=0x0
+23:41:47.531 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+23:41:48.360 UIA 点击「注入运行」=True
+23:41:48.877 t+0.01s GTBox 宿主顶层窗口：hwnd=0x560CCE pid=28656(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;cfe58ecf-d173-4a2c-bab7-83ec0e4e1345]' title='GTBox · Arrival of the Goddess v1.05' parent=0x0
+23:41:48.880 宿主窗口出现 t+0.01s hwnd=0x560CCE
+23:41:49.572 t+0.68s 覆盖层：hwnd=0x90994 pid=28656(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;d0900631-1ffd-4f37-9064-fd2a53289f93]' title='GTBox 覆盖层' parent=0x0
+23:41:50.001 t+1.33s 游戏/启动器进程出现：PID=10956 parent=28656 name='ArrivaloftheGoddess.exe' path='E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\ArrivaloftheGoddess.exe" -screen-fullscreen 0 -screen-width 1264 -screen-height 711'
+23:41:50.003 t+1.33s 游戏/启动器进程出现：PID=3772 parent=10956 name='UnityCrashHandler64.exe' path='E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe' cmd='"E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe" --attach 10956 2377095778304'
+23:41:50.953 t+1.98s 宿主内出现游戏子窗口：    SUB hwnd=0x1050A5E pid=10956 tid=23976 cls='UnityWndClass' title='ArrivaloftheGoddess' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x370246 owner=0x0 rootOwner=0x560CCE style=0x56000000 ex=0x00000000 rect=328,195,1264,711 client=1264x711 clientOrigin=328,195
+23:42:00.025   [t10] procStats=GTBox#28656:responding=True,cpu=6.47s,ws=252.8MB,priv=132.8MB,threads=22 | ArrivaloftheGoddess#10956:responding=True,cpu=1.52s,ws=150.7MB,priv=247.8MB,threads=93 | UnityCrashHandler64#3772:responding=True,cpu=0s,ws=9.1MB,priv=1.9MB,threads=6 fgStage=ArrivaloftheGoddess#10956 foreignGtbox=0
+23:42:03.139 [t10] t+14.75s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=45.81 stdLuma=85.04 darkRatio=0.8115 nearWhite=0 colors=39
+23:42:03.147 [t10] OCR-zh(len=53)=0 ArrivaI Of the GOddess VI.OS 已 酐 丿 ： 父 二 0 巧 7 45 〕
+23:42:03.151 [t10] OCR-en(len=28)=Arrival of the Goddess vl.OS
+23:42:03.710 [t10] 子窗 0x1050A5E cls=UnityWndClass title='ArrivaloftheGoddess' rect=328,195,1264,711 client=1264x711 winAspect=1.7778 relL/T/R/B=8/85/8/64 px meanLuma=0.19 stdLuma=3.53 dark=0.9967 white=0 colors=7
+23:42:03.712 [t10] 子窗OCR(len=0)=
+23:42:03.714   [t10] hostdesc   SUB hwnd=0x370246 pid=28656 tid=8896 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x560CCE owner=0x0 rootOwner=0x560CCE style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+23:42:05.590   [t16] procStats=GTBox#28656:responding=True,cpu=6.47s,ws=252.8MB,priv=132.8MB,threads=22 | ArrivaloftheGoddess#10956:responding=True,cpu=3.36s,ws=290.2MB,priv=403.1MB,threads=98 | UnityCrashHandler64#3772:responding=True,cpu=0s,ws=9.1MB,priv=1.9MB,threads=6 fgStage=GTBox#28656 foreignGtbox=0
+23:42:07.433 [t16] t+19.07s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=40.14 stdLuma=87.64 darkRatio=0.8115 nearWhite=0 colors=39
+23:42:07.435 [t16] OCR-zh(len=53)=0 ArrivaI Of the GOddess VI.OS 已 酐 丿 ： 父 二 0 巧 7 45 〕
+23:42:07.436 [t16] OCR-en(len=28)=Arrival of the Goddess vl.OS
+23:42:08.196 [t16] 子窗 0x1050A5E cls=UnityWndClass title='ArrivaloftheGoddess' rect=328,195,1264,711 client=1264x711 winAspect=1.7778 relL/T/R/B=8/85/8/64 px meanLuma=21.19 stdLuma=29.47 dark=0.0526 white=0.0098 colors=117
+23:42:08.199 [t16] 子窗OCR(len=112)=Larpuage. T H E Arrival Goddesg press 0 or Click angwhere tO Start Build vl ． 05 NTR Copyright @2024．2025 NTRMAN
+23:42:08.200   [t16] hostdesc   SUB hwnd=0x370246 pid=28656 tid=8896 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x560CCE owner=0x0 rootOwner=0x560CCE style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+23:42:13.725   [t24] procStats=GTBox#28656:responding=True,cpu=6.47s,ws=250MB,priv=131MB,threads=20 | ArrivaloftheGoddess#10956:responding=True,cpu=4.16s,ws=297.9MB,priv=457.1MB,threads=97 | UnityCrashHandler64#3772:responding=True,cpu=0s,ws=9.1MB,priv=1.9MB,threads=6 fgStage=GTBox#28656 foreignGtbox=0
+23:42:15.787 [t24] t+27.42s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=78.1 stdLuma=77.21 darkRatio=0.0071 nearWhite=0.0085 colors=264
+23:42:15.788 [t24] OCR-zh(len=155)=ArrivaI Of the GOddess VI.OS T H E Arrival Goddesg Press = or Click angwhere t0 Start Build vl ． 05 已 酐 丿 ： 父 二 0 巧 7 45 〕 譬 R 上 Copyright @2024．閥25 NTRMAN
+23:42:15.789 [t24] OCR-en(len=155)=Arrival of the Goddess vl.OS Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRL--T-- Copyright 02024-2025 NTRMAN
+23:42:16.581 [t24] 子窗 0x1050A5E cls=UnityWndClass title='ArrivaloftheGoddess' rect=328,195,1264,711 client=1264x711 winAspect=1.7778 relL/T/R/B=8/85/8/64 px meanLuma=46.62 stdLuma=35.27 dark=0.0092 white=0.0106 colors=255
+23:42:16.582 [t24] 子窗OCR(len=109)=Larguage: Build vl ． 05 T H E Arrival Goddesg press 0 Click anywhere tO Start NTR Copyright @2024．2025 NTRMAN
+23:42:16.584   [t24] hostdesc   SUB hwnd=0x370246 pid=28656 tid=8896 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x560CCE owner=0x0 rootOwner=0x560CCE style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+23:42:21.828   [t32] procStats=GTBox#28656:responding=True,cpu=6.47s,ws=250.4MB,priv=131.5MB,threads=17 | ArrivaloftheGoddess#10956:responding=True,cpu=4.64s,ws=297.6MB,priv=456.7MB,threads=95 | UnityCrashHandler64#3772:responding=True,cpu=0s,ws=9.1MB,priv=1.8MB,threads=4 fgStage=GTBox#28656 foreignGtbox=0
+23:42:23.947 [t32] t+35.58s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=77.95 stdLuma=77.2 darkRatio=0.0071 nearWhite=0.0085 colors=255
+23:42:23.948 [t32] OCR-zh(len=120)=ArrivaI Of the GOddess VI.OS T H E Arrival Goddesg Build vl ． 05 已 酐 丿 ： 父 二 0 巧 7 45 〕 譬 R 上 Copyright @2024．閥25 NTRMAN
+23:42:23.949 [t32] OCR-en(len=122)=Arrival of the Goddess vl.OS Language: Build VI .05 English Arrival O F T HE Goddesg NTRL--T-- Copyright 02024-2025 NTRMAN
+23:42:24.760 [t32] 子窗 0x1050A5E cls=UnityWndClass title='ArrivaloftheGoddess' rect=328,195,1264,711 client=1264x711 winAspect=1.7778 relL/T/R/B=8/85/8/64 px meanLuma=46.39 stdLuma=34.56 dark=0.0097 white=0.01 colors=243
+23:42:24.761 [t32] 子窗OCR(len=112)=Larguage: Build vl ． 05 T H E Arrival Goddesg press 0 or Click angwhere tO Start NTR Copyright @2024．2025 NTRMAN
+23:42:24.763   [t32] hostdesc   SUB hwnd=0x370246 pid=28656 tid=8896 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x560CCE owner=0x0 rootOwner=0x560CCE style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+23:42:28.184   [t38] procStats=GTBox#28656:responding=True,cpu=6.48s,ws=250.6MB,priv=131.6MB,threads=18 | ArrivaloftheGoddess#10956:responding=True,cpu=5.08s,ws=297.6MB,priv=456.7MB,threads=95 | UnityCrashHandler64#3772:responding=True,cpu=0s,ws=9.1MB,priv=1.8MB,threads=4 fgStage=GTBox#28656 foreignGtbox=0
+23:42:30.365 [t38] t+42.00s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=77.99 stdLuma=77.22 darkRatio=0.0068 nearWhite=0.0085 colors=263
+23:42:30.367 [t38] OCR-zh(len=159)=ArrivaI Of the GOddess VI.OS Larwage: Build vl ． 05 Arrival Goddesg Press = or Click angwhere t0 Start 已 酐 丿 ： 父 二 0 巧 7 45 〕 譬 R 上 Copyright @2024．2025 NTRMAN
+23:42:30.368 [t38] OCR-en(len=145)=Arrival of the Goddess vl.OS Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start Copyright 02024-2025 NIRMAN
+23:42:31.213 [t38] 子窗 0x1050A5E cls=UnityWndClass title='ArrivaloftheGoddess' rect=328,195,1264,711 client=1264x711 winAspect=1.7778 relL/T/R/B=8/85/8/64 px meanLuma=46.24 stdLuma=34.01 dark=0.0093 white=0.01 colors=248
+23:42:31.214 [t38] 子窗OCR(len=66)=T H E Arrival Goddesg Build vl ． 05 譬 R Copyright @2024．閥25 NTRMAN
+23:42:31.215   [t38] hostdesc   SUB hwnd=0x370246 pid=28656 tid=8896 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x560CCE owner=0x0 rootOwner=0x560CCE style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+23:42:31.374 GTBox 日志关键行（关闭前）：
+[23:41:48] INFO  [接管检查] 扫描 258 个进程，可读路径 242，同名 0，未命中 ArrivaloftheGoddess.exe
+[23:41:48] INFO  [启动器追踪] 启动前快照：可见进程 258 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[23:41:49] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=3772 parent=10956 路径=E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\games\arrival\UnityCrashHandler64.exe → 计入本次启动归属（用于接管/清理）
+[23:41:50] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理
+23:42:32.307 关闭测试：host-UIA-关闭 0x560CCE sent=True；隔离游戏进程=10956,3772
+23:42:36.953 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=28656
+23:42:36.954 关闭观察毫秒：gameGoneMs=1512 hostGoneMs=1512 mainForegroundMs=1512
+23:42:37.282 finally 清理本次验收 GTBox PID=28656

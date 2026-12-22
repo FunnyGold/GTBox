@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=Sachiko's Theory of Happiness 01 Honey Jam
+BOX	34	8	203	11	Sachiko's Theory of Happiness
+BOX	443	346	15	20	01
+BOX	656	416	399	67	Honey Jam

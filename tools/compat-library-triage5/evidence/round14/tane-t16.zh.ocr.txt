@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=[RPG.E 中 ] 种 付 萏 传 2 官 方 中 文 版 demo Se 丨 ect 丨 anguage ZH-TW Engl i sh
+BOX	35	7	236	12	[RPG.E 中 ] 种 付 萏 传 2 官 方 中 文 版 demo
+BOX	543	287	83	20	Se 丨 ect
+BOX	646	287	106	24	丨 anguage
+BOX	1008	431	73	22	ZH-TW
+BOX	600	575	96	24	Engl i sh

@@ -1,0 +1,29 @@
+{
+    "status":  "observed",
+    "clickedInjectRun":  true,
+    "appPid":  28656,
+    "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "executable":  {
+                       "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                       "length":  72137125,
+                       "lastWriteTime":  "2026-12-22T23:19:32.0000000+08:00",
+                       "fileVersion":  "1.87.37.0",
+                       "productVersion":  "1.87.37+de5d8df9d04c492ebbfd5f3461ba61443e0ed7ef",
+                       "sha256":  "0A068852301C499D462FF984E9AB8DDC881ED50496704CAE31D08A94905A3711"
+                   },
+    "gameGoneMs":  1512,
+    "hostGoneMs":  1512,
+    "mainForegroundMs":  1512,
+    "returnedToMain":  true,
+    "foregroundAfterIsOwnPid":  true,
+    "residualGameProcesses":  [
+
+                              ],
+    "finally":  {
+                    "at":  "2026-12-22T23:42:36.9557379+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  28656
+                }
+}

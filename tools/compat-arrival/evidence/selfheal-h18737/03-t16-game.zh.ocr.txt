@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=Larpuage. T H E Arrival Goddesg press 0 or Click angwhere tO Start Build vl ． 05 NTR Copyright @2024．2025 NTRMAN
+BOX	29	32	63	16	Larpuage.
+BOX	200	274	57	11	T H E
+BOX	151	279	241	66	Arrival
+BOX	245	331	322	83	Goddesg
+BOX	207	456	43	15	press
+BOX	261	456	252	21	0 or Click angwhere tO Start
+BOX	19	678	64	10	Build vl ． 05
+BOX	1121	27	59	19	NTR
+BOX	1060	677	187	12	Copyright @2024．2025 NTRMAN

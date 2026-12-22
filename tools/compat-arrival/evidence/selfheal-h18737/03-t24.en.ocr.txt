@@ -1,0 +1,12 @@
+ENGINE=en-US
+TEXT=Arrival of the Goddess vl.OS Language: Build VI .05 English Arrival O F T HE Goddesg Press or Click anywhere to Start NTRL--T-- Copyright 02024-2025 NTRMAN
+BOX	34	8	186	9	Arrival of the Goddess vl.OS
+BOX	37	117	63	16	Language:
+BOX	27	763	64	10	Build VI .05
+BOX	161	118	40	14	English
+BOX	159	364	241	66	Arrival
+BOX	408	415	86	9	O F T HE
+BOX	253	416	322	83	Goddesg
+BOX	215	542	306	17	Press or Click anywhere to Start
+BOX	1129	100	120	31	NTRL--T--
+BOX	1068	761	187	13	Copyright 02024-2025 NTRMAN

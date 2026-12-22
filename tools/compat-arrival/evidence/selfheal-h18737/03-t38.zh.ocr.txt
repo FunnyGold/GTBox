@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=ArrivaI Of the GOddess VI.OS Larwage: Build vl ． 05 Arrival Goddesg Press = or Click angwhere t0 Start 已 酐 丿 ： 父 二 0 巧 7 45 〕 譬 R 上 Copyright @2024．2025 NTRMAN
+BOX	34	8	186	9	ArrivaI Of the GOddess VI.OS
+BOX	38	117	62	16	Larwage:
+BOX	27	763	64	10	Build vl ． 05
+BOX	159	364	241	66	Arrival
+BOX	253	416	322	83	Goddesg
+BOX	215	541	306	21	Press = or Click angwhere t0 Start
+BOX	1003	8	134	11	已 酐 丿 ： 父 二 0 巧 7 45 〕
+BOX	1149	112	62	19	譬 R 上
+BOX	1068	762	187	12	Copyright @2024．2025 NTRMAN

@@ -1,0 +1,8 @@
+# GTBox TMP CJK Font POC2 (experimental) font path example.
+# Copy this file to "font-path.txt" in the SAME folder as GtboxTmpCjkPoc2.dll and set an absolute path below.
+# Environment variable GTBOX_TMP_CJK_FONT overrides this file if set.
+# Only a Regular-weight standalone .otf/.ttf you are licensed to use is accepted (16 KiB..64 MiB, no .ttc/.woff).
+# Open-source example (OFL Noto Sans CJK Regular installed on this machine; do not copy large fonts into the repo):
+# C:\Windows\Fonts\NotoSansCJK-Regular.otf
+# Another example: D:\Fonts\MyOflCjk-Regular.otf
+# Lines starting with # or ; and blank lines are ignored; the first other line is the font path.

@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sachiko•s Theory Of Happiness 已 酐 丿 ： 父 二 0x1 9 〕 隸 C 力 炉 芊 十 夕 丿 一 設 定 終 了
+BOX	10	5	227	16	0 Sachiko•s Theory Of Happiness
+BOX	1003	8	134	11	已 酐 丿 ： 父 二 0x1 9 〕
+BOX	590	472	81	17	隸 C 力 炉
+BOX	590	525	101	19	芊 十 夕 丿 一
+BOX	620	579	40	20	設 定
+BOX	620	633	39	20	終 了

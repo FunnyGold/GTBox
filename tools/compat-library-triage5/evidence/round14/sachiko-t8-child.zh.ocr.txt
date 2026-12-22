@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=Honey Jam
+BOX	648	332	398	66	Honey Jam

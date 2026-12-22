@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=JP Se 丨 ect 丨 anguage EN Engl i sh ZH-TW
+BOX	212	401	27	22	JP
+BOX	535	257	209	24	Se 丨 ect 丨 anguage
+BOX	617	393	46	37	EN
+BOX	592	545	96	24	Engl i sh
+BOX	1000	401	73	22	ZH-TW

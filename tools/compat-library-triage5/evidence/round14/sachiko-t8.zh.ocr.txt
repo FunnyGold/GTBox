@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sachiko•s Theory Of Happiness 已 酐 丿 ： 父 二 0x1 9 〕 Honey Jam
+BOX	10	5	227	16	0 Sachiko•s Theory Of Happiness
+BOX	1003	8	134	11	已 酐 丿 ： 父 二 0x1 9 〕
+BOX	656	416	399	67	Honey Jam

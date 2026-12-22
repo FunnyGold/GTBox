@@ -1,0 +1,10 @@
+ENGINE=zh-Hans-CN
+TEXT=ArrivaI Of the GOddess VI.OS T H E Arrival Goddesg Build vl ． 05 已 酐 丿 ： 父 二 0 巧 7 45 〕 譬 R 上 Copyright @2024．閥25 NTRMAN
+BOX	34	8	186	9	ArrivaI Of the GOddess VI.OS
+BOX	208	359	57	11	T H E
+BOX	159	364	241	66	Arrival
+BOX	253	416	322	83	Goddesg
+BOX	27	763	64	10	Build vl ． 05
+BOX	1003	8	134	11	已 酐 丿 ： 父 二 0 巧 7 45 〕
+BOX	1149	112	62	19	譬 R 上
+BOX	1068	761	187	13	Copyright @2024．閥25 NTRMAN

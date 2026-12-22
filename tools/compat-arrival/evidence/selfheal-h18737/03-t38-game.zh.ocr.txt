@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=T H E Arrival Goddesg Build vl ． 05 譬 R Copyright @2024．閥25 NTRMAN
+BOX	200	274	57	11	T H E
+BOX	151	279	241	66	Arrival
+BOX	245	332	322	82	Goddesg
+BOX	19	678	64	10	Build vl ． 05
+BOX	1141	27	39	19	譬 R
+BOX	1060	676	187	13	Copyright @2024．閥25 NTRMAN

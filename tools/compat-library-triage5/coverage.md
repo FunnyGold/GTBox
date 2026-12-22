@@ -2,28 +2,26 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **71** / 部分 **9** / 未测 **0**（合计 80）。
+- 统计：已测 **73** / 部分 **7** / 未测 **0**（合计 80）。
 
 ## 未测（0）
 
 | # | 引擎 | 标题 | 说明 |
 |---|---|---|---|
 
-## 部分（9）
+## 部分（7）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
-| 6 | mv | [RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo | MV 种付勇者传2 demo：仅裸启通过（new-games-unity-rpg/game-compat-triage），H 注入未验 |
 | 14 | unity | Arrival of the Goddess v1.05 | Unity Mono Arrival of the Goddess v1.05（3.281GB）：round12 H1.87.34干净轮r3 t10~80（7时点foreign0/own fg、游戏Responding=True）嵌入UnityWndClass 1264×711/1.7778，子窗恒暗luma7.16/std3.17/dark0.9966/8色、整窗OCR仅标题，CPU1.55→3.58s缓慢上升/WS150.8→158.1MB，未到菜单；**同副本裸启同参数**窗口1280×750/client1264×711，t10~108s亦恒暗luma9.42/dark0.9234/23色、OCR仅标题，未到菜单→**非H独有，不判H P0**；H关闭999ms回原/ownPid/残留0；样本自身暗屏/超慢加载原因待定，可玩性未验；r1/r2 H轮受Electron/Sunmeadow foreignGtbox=1污染作废 |
 | 22 | renpy | HeroPartyMustFall | RenPy HeroPartyMustFall：仅裸启失败（样本自带 traceback: could not find label start）；H 未验 |
 | 23 | godot | InterdimensionalTFRogueWIN | Godot InterdimensionalTFRogueWIN：new-games-godot 仅静态（文本全在二进制资源，无可用安全副本），未真机 |
 | 29 | godot | Project Hadal V0.2.5 | Godot Project Hadal：godot-real-compat 仅安全副本历史实测被闸拦（4.5+ 重压缩 p_buffer 失败），H 注入未验 |
-| 31 | godot | Sachiko's Theory of Happiness | Godot Sachiko：godot-safe-copy-visual 仅安全副本裸启到副本窗口（OCR 仅标题栏中文），H 注入未验 |
 | 42 | godot | ZombieSurvivalGame-v0.2-windows | Godot ZombieSurvivalGame：godot-real-compat 仅静态（PCK 文件表加密提取 0 条），未真机 |
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（71）
+## 已测（73）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
@@ -32,6 +30,7 @@
 | 3 | mz | [RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0 | MZ 樱子被夺走的故事 桜子寝取られ譚 Ver2.0：round9 H1.87.31无并发内置宿主轮r3 t8~32干净通过（foreign0/own H；子窗1264×822，luma108.12/108.19/108.30/108.16，colors1882/1922/1933/1928，OCR仅标题“樱子被夺走的故事…Ver2.0”，按钮文本OCR未识别；左右各94列暗带/内容约1076×822=1.309与原生813×621同比例，黑边非拉伸）；关闭370/372/372ms回原/ownPid/残留0；裸启未跑、未点菜单/翻译未验 |
 | 4 | mz | [RPG.AI汉化] 不洁圣女 アンホーリーメイデン - Unholy maiden v1.08 | MZ 不洁圣女 Unholy maiden v1.08：round8 H1.87.30无并发内置WebView2宿主到主菜单（t8~28，OCR New game/Continue/Load/Options），关闭490ms回原/ownPid/残留0；round8b像素行列分析确认容器1264×822仅为上下黑边(顶56+底55行纯黑)，实际画布1264×711=1.7778与原生1280×720一致，**P1撤回**；裸启未跑/未点New game/翻译未验 |
 | 5 | mv | [RPG.官中] 全員寝取2-NTRエージェント Ver26.08.21 | MV 全員寝取2-NTRエージェント：H1.87.30确认P0（内置WebView2宿主近黑luma1.07/20色，OCR Error Uncaught TypeError reading gameTitle；裸启NW.js正常主菜单）；**H1.87.31+81ec004最终版复核通过**——内置宿主t8~t40五帧稳定中文主菜单OCR 开始游戏/继续游戏/设置（子窗luma59.71~59.96/1097~1108色，无gameTitle/Hakabox错误、foreign0/own fg），关闭339ms回原/ownPid/残留0；裸启正常，未点菜单/翻译未验 |
+| 6 | mv | [RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo | MV 种付勇者传2 官方中文版demo（0.657GB）：round14 H1.87.37无并发内置WebView2宿主轮通过到语言选择屏——子窗Intermediate D3D Window 1264×822；t8/16/24/32 foreign0/own H#24220，H Responding=True CPU7.23→7.25s WS335.8→332.5MB；luma4.51/4.57/4.57/4.52、std21.5~21.9、dark0.9405、colors57/58/58/57（深色选择语言界面非黑屏/无error），整窗+子窗OCR `[RPG.官中] 种付勇者传2 官方中文版demo / Select Language / JP / EN / English / ZH-TW`；关闭380/382/382ms回原/ownPid/残留0；到语言选择屏，未点进游戏/翻译未验（早期仅裸启，本轮H已验证） |
 | 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity Mono IVAV -2nd Girl-_Ver1.2.0（12.062GB）：round13 H1.87.36无并发轮通过——嵌入UnityWndClass title IVAV2 1264×711/1.7778（t+6.63s）；t8/16白亮启动/成人警告页 luma249.24/249.45、std≈26~28、colors168，OCR title + “This game is intended for adults. Minors are prohibited from playing this game.”；t24~60语言选择屏 luma5.59/std31/dark0.9594/43色稳定，整窗/子窗OCR 日本語/English（非黑屏，无error）；全程foreignGtbox=[]/own fg；游戏Responding=True CPU1.44→2.50s WS176→199.7MB；关闭861ms回原/ownPid=True/残留0；仅到语言选择屏/未点进游戏/未验翻译，无裸启 |
 | 8 | kirikiri | [汉化] 被侵犯的勇者IV～ANOTHER STORY～（犯され勇者IV～ANOTHER STORY～） | Kirikiri 被侵犯的勇者IV：game-compat-triage（裸启/旧版 P0）+ launcher-embed-fix |
 | 9 | mv | A Nursery Tale Story | MV A Nursery Tale Story：game-compat-triage（裸启/H 内置宿主/关闭） |
@@ -52,6 +51,7 @@
 | 27 | godot | ponedec-pinkie | Godot ponedec-pinkie：godot-real-compat / godot-safe-copy-visual / native桥回归 |
 | 28 | unity | Portals Of Phereon | Unity Mono+BepInEx Portals Of Phereon：round6 H1.87.28 无并发长采样t10~110 pass（中文免责声明OCR/455色，关闭1473ms回主窗、残留0；H1.87.27近黑未复现）；禁Doorstop副本clean r2亦pass |
 | 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（RuralHomecoming2）：round12 H1.87.34无并发干净通过（嵌入UnityWndClass 最终client1264×711/1.7778；t8暗底启动图luma18.33/27色→t16 Loading luma0.25/12色→t24/32英文主菜单luma71.45/71.35、std45.8、dark≈0.0004、colors514/520，OCR Language English/Rural Homecoming 2/Start/Continue/Gallery/Config/Credits/Quit/©2021 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.55→3.53s WS117.7→194.5MB；关闭1069ms回原/ownPid/残留0）；仅到菜单/未点/翻译未验 |
+| 31 | godot | Sachiko's Theory of Happiness | Godot Sachiko's Theory of Happiness（单exe约199MB，Godot4.7.0）：round14 H1.87.37无并发注入通过到标题/菜单——游戏SachikoNoKoufukuron.exe PID26980于t+5.64s嵌入Engine title='幸子の幸福論' 1264×711/1.7778；t8/16/24/32/45/60 foreign0/own fg（t8本游戏#26980，t16~60本H#12256）；t8启动图luma111.64/std24.19/20色 OCR Honey Jam → t16~60菜单luma38.02/std≈41.9/dark≈0.12/35色，整窗OCR Sachiko's Theory of Happiness+日文菜单乱序（含設定/終了），子窗OCR同类日文；游戏Responding=True CPU5.02→7.05s WS264MB；关闭917/917/917ms回原/ownPid/残留0；未点进正文/未验翻译；早期仅安全副本裸启，本轮H已验证 |
 | 32 | vxace | sayoko | VX Ace sayoko：game-compat-triage（裸启/嵌入比例/关闭通过） |
 | 33 | unity | Seasons of Loss | Unity Mono Seasons of Loss v1.03：round9 H1.87.31无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t10/20/30加载暗屏luma0.25/12色、OCR仅Loading，t45/60到英文主菜单luma25.74/25.75、colors446/428，OCR Language English/Start/Continue/Gallery/Config/Credits/Quit/©2022-2025 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.95→5.91s WS118.6→323.4MB；关闭866ms回原/ownPid/残留0）；慢加载约30-45s确认到菜单，仅到菜单/未点/翻译未验 |
 | 34 | unity | Seed My Wife | Unity Mono Seed My Wife：round10 H1.87.32无并发r3干净通过（t10/20/30/45，foreign0/own fg；嵌入UnityWndClass 1264×711/1.7778；暗色菜单luma8.72/std10.84/dark0.5627/colors59恒定，host/child OCR language English/START/Seed/EXTRA/CONFIG/CREDITS/QUIT；游戏Responding=True CPU2.81→2.92s WS214→213.8MB；关闭1134ms回原/ownPid/残留0）；r1/r2被Sunmeadow foreignGtbox=1污染作废；仅到菜单/未点/翻译未验 |

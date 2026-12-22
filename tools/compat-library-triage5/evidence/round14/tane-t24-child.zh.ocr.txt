@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=GT Se 丨 ect | anguage ZH-TW JP EngI i sh
+BOX	1198	57	26	13	GT
+BOX	532	257	209	23	Se 丨 ect | anguage
+BOX	1000	391	73	25	ZH-TW
+BOX	212	409	27	23	JP
+BOX	595	544	96	25	EngI i sh
