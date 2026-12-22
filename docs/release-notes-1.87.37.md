@@ -32,5 +32,9 @@
 - **#7 IVAV -2nd Girl-_Ver1.2.0（Unity Mono 12.062GB）**：完整复制目录12,951,790,219B；H PID25824，t+6.63s嵌入`UnityWndClass title='IVAV2' rect328,195,1264×711 winAspect1.7778`，游戏IVAV2.exe PID3592+crashhandler26020；t8/16/24/32/45/60全部foreignGtbox=[]、fg本游戏#3592(t8)/本H#25824(t16–60)、RespondingTrue CPU1.44→2.50s WS176→199.7MB；t8白亮启动luma249.24/168色OCR标题；t16白亮成人警告luma249.45/168色OCR `This game is intended for adults. Minors are prohibited from playing this game.`；**t24–60语言选择屏恒 luma5.59/std31/dark0.9594/43色**（暗色主题非黑屏），整窗/子窗OCR `日本語/English`；无error；关闭 **861/861/861ms、returnedToMain=True、ownPid=True、残留0**。仅到语言选择屏未点进/未验翻译，未跑裸启（H正常无需）。
 - **未验**：#19/#7均未点菜单进正文/存档/缩放/H翻译；#19冷启/加载期关闭残留与裸启截图污染已如实记录；无人工目视；H库9部分不得当全通过。
 
-## 5. 最终交付（待构建补齐）
-- 版本1.87.37；产品源码改动仅Naninovel自愈guard+3启动调用+SelfTest10断言；experimental M14无代码改动（仅报告/README/证据）；Bastion POC2仅tools/报告；待主代理集成Rebuild Debug/selftest、Release/Setup/H安装/H selftest/UIA/commit/dist与最终记录。
+## 5. 最终交付记录（2026-12-22 23:26）
+- 代码提交 `de5d8df9d04c492ebbfd5f3461ba61443e0ed7ef`（1.87.37，干净树构建；docs收尾提交后续补记）。产品源码改动仅Arrival/Naninovel安全自愈：新增`NaninovelEmptySettingsGuard.cs`+3启动调用+SelfTest.NaninovelSelfHeal.cs10断言+SelfTest.cs1行；M14仅报告/README/证据；Bastion POC2仅tools/报告；其余工具/文档。
+- Debug 1.87.37+源码构建0错误；仓库根+全新隔离数据 **首次selftest 1501/1501 PASS exit0**（round41-selftest-debug\logs\selftest-20261222-231412.log）。
+- H 安装版（Setup来自干净de5d8df9）GUI/CLI **1.87.37+de5d8df9d04c492ebbfd5f3461ba61443e0ed7ef**；**H selftest 首次 1500/1500 PASS、exit0**（`h18737-selftest\logs\selftest-20261222-232329.log`）；H库 **80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、5/5设置节、exit0**（round41-uia-smoke-H18737一次通过）。
+- 产物：GTBox-1.87.37-Setup.exe **95,783,174B（91.3MB）**；zip **104,977,793B（100MB）**；保持排除docs/evidence瘦身。两处dist保留 **1.87.36/1.87.37**；dev/main+主仓库clean。**1.87.19–1.87.37均未push GitHub/未Release**（公开最新仍v1.87.18）；未签名。
+- 本轮真机：Arrival隔离副本新Debug真实嵌入自愈到标题t24 luma80.50/646色关921ms（真实LocalLow备份/恢复校验原0字节）；Bastion隔离副本POC2到New Game剧情4帧OCR豆腐块消失英文可读/GT标记渲染（仅实验POC）；Godot M14真实项目覆盖运行/离线评估（实验）；H库Round13在H1.87.36实际版（#19 Godot warm过18+门禁冷启残留P2；#7 IVAV到语言选择）。最终H1.87.37只做H selftest首次/UIA冒烟+版本确认，未重跑游戏真机；无活动GTBox/Game/注入器窗口。
