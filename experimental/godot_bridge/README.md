@@ -1,4 +1,4 @@
-# GTBox Godot Native Bridge POC M10（实验，不接入默认构建）
+# GTBox Godot Native Bridge POC M11（实验，不接入默认构建）
 
 本目录只存放 clean-room 自研的可验证原型，不复制任何商业或 GPL 组件。**实验代码，未接入主产品/默认构建/发布流程。**
 
@@ -38,6 +38,20 @@
   3. 回退与异常：无有效map/0条命中可继续无映射观测或直接回退旧路径，不把空表当失败DLL；BridgeError/health failed/degraded如实上报，超时可重试，目标早退/强杀injector按M8报告需终止/重建目标，绝不伪造clean；不联网、不自动上传项目/截图/捕获。
   4. 长期需扩共享表容量/增加native规范化或Gettext资源路径才能覆盖更多条目；当前只支持Label::set_text单行精确文本，RichText/Font/非Label标题未覆盖，OCR/捕获文字可能被控件宽度截断，不能承诺全项目翻译率。
 
+## M11 单命令两阶段编排 `run_project.py`
+
+> 已重新加载并遵循`ponytail`：仅新增一个标准库Python编排脚本+自检，复用`GodotBridgeController`与`project_to_map.generate`；不改DLL/injector/controller/主产品/版本，不加服务/UI自动化框架。
+
+- `python experimental\godot_bridge\run_project.py --project <id>.project.json --game <隔离game.exe> --output-dir <fresh-dir> [--baseline <已有真实capture.jsonl>] [--observe-seconds 12] [--game-args "--windowed --resolution 1024x576"]`
+  - 输入/坏项目预检：创建fresh输出目录前拒绝非空/文件；只读项目先用`project_to_map.generate`验证schema/JSON并计算eligible；坏JSON/schema→exit2；项目仅Excluded/Failed/无wire候选→exit3 `no_eligible_entries`，**不启动任何controller/游戏**。
+  - **阶段1无映射基线**：新controller实例+新`output_dir/baseline`状态目录启动（controller自行verify四桶/选择Justan early或其它suspended），有限`--observe-seconds`（默认12）后调用`stop()`安全卸载；捕获路径`baseline/capture.jsonl`。可传`--baseline`复用已有真实基线，跳过阶段1且**不会启动基线游戏**。基线`BridgeError`/不安全停止→exit1 `baseline_failed`，不生成/不启动阶段2；异常时即使controller.start已抛错也再次请求`stop()`清理仍存活的自有子进程（M11首次真实基线超时暴露的清理空档已补，单测覆盖）。
+  - **阶段2生成map**：调`project_to_map.generate(project, baseline_capture)`（已修Excluded/Failed），原子写`generated.map`与`map-report.json`。若`map_entries<1`→exit3 `no_observed_matches`，**不创建/启动live controller**，不冒充成功。
+  - **阶段3新实例应用**：仅map≥1才创建新controller实例+新空`output_dir/live`目录+`map_file=generated.map`启动，观察同样秒数后stop。汇总`summary.json`含project_info/baseline/map/live/totals/errors/status/exit_code/ok；live报告/捕获保存在`live/`。
+- **退出码明确**：`0=ok`（map≥1、live干净停止且applied>0且produced==consumed）；`1=runtime_failed`（baseline/live BridgeError、计数不一致等，`ok=false`）；`2=input_error`（参数/坏项目/缺文件/非空输出目录）；`3=no_map`（`no_eligible_entries`或`no_observed_matches`，live未启动）；`4=no_applied`（live已clean但applied==0，不算成功）。CLI最后一行打印紧凑JSON摘要，退出码同流程。
+- **边界/shortcut**：阶段1仅时间观察窗，不自动驱动游戏菜单/点击；需要更丰富基线可外部驱动isolated窗口（或复用M10已有真实基线）。Orchestrator不杀用户其它进程；只管理自己启动的controller子进程，按M8风险若injector自身被强杀仍可能目标残留需宿主终止/重建。输出目录必须fresh且不覆盖旧证据；每次运行真实创建/清理自己的目标/injector。未接产品/真实Provider/网络；工具/映射边界同M10/M10b（容量8、只Label raw精确、长译文控件宽度可能截断）。
+- **自检**：`python -m unittest -v test_run_project`（9 tests：两阶段成功且实例/目录/映射/摘要正确、坏JSON/schema不启动、Excluded/Failed-only不启动、0命中停止基线且不启动live、复用baseline仅启live、baseline/live start/stop BridgeError不冒充成功、start失败仍清理存活子进程、live Applied0=exit4、非空输出目录不覆盖及非法秒数/缺文件）；全套`test_run_project+test_project_to_map+test_controller`=**24 tests OK**。
+- **M11真实Mobhent验证**：真实只读Mobhent项目8849条→eligible6890→自动phase1基线捕获39非空事件/18唯一→生成observed map仍1条`SYSTEM=>【中】汉化测试文本：SYSTEM`45B/SHA `1A8648…075BC`→新实例live捕获64/64、applied1/1、drop0、clean，exit0（pid15316基线/pid22768 live）。另一路复用M10真实UI基线并新实例live+外部Continue/tap/Skip：捕获90/90、applied1（完整中文回执）、drop0、clean；新M11 PrintWindow截图RapidOCR底栏同位置`【中】汉化测试..`0.77、4×裁剪`【中】汉化测试`0.838（长译文被控件宽度截断）；基线M10同位置SYSTEM0.85。首次自动尝试遇到一次瞬时suspended远程LoadLibrary超时（remote exit259/module_loaded=false），工具如实exit1 `baseline_failed`未启动live/未冒充成功；随后重试自动两阶段成功；该失败也促成上述异常清理加固（真实失败原报告归档）。详见`docs/evidence/godot-native-bridge-m11-2026-12-22.md`。
+
 - `src/shm_ring.h`：自有共享内存布局（magic `GTB3`，1024×576B 有界无锁环，header4096B，8 条 UTF-8 映射配置，总映射1MiB），注入器与 DLL 共用，`static_assert` 锁布局。
 - `src/bridge.cpp`：x64 DLL。`DllMain` 只创建工作线程；生命周期/环境/模块/`hook_stats` 仍写 receipt JSONL，**文本事件不再写文件**。注入器提供自有共享内存 `GTBOX_GODOT_SHM` 时按 **exe名 + 运行时映像大小** 分桶（未知组合 fail-closed）：
   - **Godot 4.6.0 x64 / `pone.exe`（映像 105,877,504 B）** 安装以下 4 个入口（与 M3 相同）：
@@ -63,6 +77,6 @@
 - `out/`：M3 编译产物（可复现重建；不属于主产品发布物）。
 
 边界：只针对用户本机的单机离线样本副本；不改 exe/pck；不联网；不涉及保护进程。报告见
-`docs/evidence/godot-native-bridge-m10b-2026-12-22.md`（M10b P1修复/重算，权威更正）；`docs/evidence/godot-native-bridge-m10-2026-12-22.md`（M10初版真实项目→map验证，其中Excluded/Failed旧语义以M10b为准）；历史 M3–M9 报告在 `docs/evidence/godot-native-bridge-*.md`。辅助脚本/证据在 `tools/compat-godot-native/`（修复后报告/生成map/单测在`evidence/m10b`）。
+`docs/evidence/godot-native-bridge-m11-2026-12-22.md`（M11两阶段编排/真实验证）；`docs/evidence/godot-native-bridge-m10b-2026-12-22.md`（M10b P1修复/重算，权威更正）；`docs/evidence/godot-native-bridge-m10-2026-12-22.md`（M10初版真实项目→map验证，其中Excluded/Failed旧语义以M10b为准）；历史 M3–M9 报告在 `docs/evidence/godot-native-bridge-*.md`。辅助脚本/证据在 `tools/compat-godot-native/`（M11证据在`evidence/m11`）。
 
 已知限制（详见 M3 报告）：仍只验证该 4.6.0 x64 样本的 `Label::set_text` 路径；映射是启动前硬编码假翻译，不是真实 Provider；自建 String 的 pinned 分配/释放只做了每轮1次命中，未做高频/多标签压力；卸载采用全进程挂起，无 FPS/长稳数据；未实现 127.0.0.1 回环网络（用的是仅本地内存共享环），未接入主产品。

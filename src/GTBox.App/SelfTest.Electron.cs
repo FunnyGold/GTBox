@@ -95,6 +95,31 @@ public static partial class SelfTest
                 attrTpl.Contains("Welcome") && attrTpl.Contains("Hello Guest") &&
                 !attrTpl.Any(t => t.Contains("Player app") || t.Contains("${id}")),
                 string.Join(" | ", attrTpl));
+            var lineCommentTpl = ElectronAdapter.ExtractTemplateUiTexts(
+                "// const xn = \"0.0.0\";\nconst xn = \"0.38.2\"; r.innerHTML=`<div>A GAME v${xn}</div>`;",
+                new ExtractionOptions());
+            Check("Electron模板UI：行注释里的旧赋值不覆盖真实常量",
+                lineCommentTpl.Contains("A GAME v0.38.2") && !lineCommentTpl.Any(t => t.Contains("v0.0.0")),
+                string.Join(" | ", lineCommentTpl));
+            var blockCommentTpl = ElectronAdapter.ExtractTemplateUiTexts(
+                "/* var xn = '1.2.3'; */\nvar xn = '4.5.6'; r.innerHTML=`<div>Build v${xn}</div>`;",
+                new ExtractionOptions());
+            Check("Electron模板UI：块注释里的旧赋值不覆盖真实常量",
+                blockCommentTpl.Contains("Build v4.5.6") && !blockCommentTpl.Any(t => t.Contains("v1.2.3")),
+                string.Join(" | ", blockCommentTpl));
+            var multilineTpl = ElectronAdapter.ExtractTemplateUiTexts(
+                "const xn =\n  \"0.38.2\"; r.innerHTML=`<div>Build v${xn}</div>`;",
+                new ExtractionOptions());
+            Check("Electron模板UI：跨行赋值的字符串常量仍可折",
+                multilineTpl.Contains("Build v0.38.2") && !multilineTpl.Any(t => t.Contains("${xn}")),
+                string.Join(" | ", multilineTpl));
+            var entityTpl = ElectronAdapter.ExtractTemplateUiTexts(
+                "const x = `<div>Use &amp;lt;b&amp;gt; to make bold</div>`;const y = `<div>Use &lt;b&gt; now</div>`;",
+                new ExtractionOptions());
+            Check("Electron模板UI：HTML 实体只单次解码（&amp;lt;→&lt;，&lt;→<）",
+                entityTpl.Contains("Use &lt;b&gt; to make bold") && entityTpl.Contains("Use <b> now") &&
+                !entityTpl.Any(t => t.Contains("Use <b> to make bold")),
+                string.Join(" | ", entityTpl));
 
             // ── 写回：备份 + 重打包 + 原子替换 ──
             var project = new TranslationProject

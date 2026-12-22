@@ -1,0 +1,140 @@
+{
+  "source": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m11-mobhent-ui\\m11-after-skip.png",
+  "method": "RapidOCR offline on PrintWindow(PW_RENDERFULLCONTENT) of M11 orchestrated live run",
+  "full": [
+    {
+      "text": " Mobhent",
+      "score": 0.8290878997908698,
+      "box": [
+        12,
+        3,
+        91,
+        27
+      ]
+    },
+    {
+      "text": "08:00",
+      "score": 0.8239176571369171,
+      "box": [
+        1003,
+        92,
+        1047,
+        110
+      ]
+    },
+    {
+      "text": "CHAT",
+      "score": 0.7453845500946045,
+      "box": [
+        625,
+        260,
+        671,
+        277
+      ]
+    },
+    {
+      "text": "GALLERY",
+      "score": 0.8589213937520981,
+      "box": [
+        773,
+        260,
+        844,
+        277
+      ]
+    },
+    {
+      "text": "FEED",
+      "score": 0.7897733926773072,
+      "box": [
+        946,
+        260,
+        989,
+        277
+      ]
+    },
+    {
+      "text": "CHAPTERS",
+      "score": 0.8844738735093011,
+      "box": [
+        607,
+        427,
+        692,
+        444
+      ]
+    },
+    {
+      "text": "SAVES",
+      "score": 0.8261561095714569,
+      "box": [
+        782,
+        427,
+        835,
+        444
+      ]
+    },
+    {
+      "text": "COMMUNITY",
+      "score": 0.8913605511188507,
+      "box": [
+        915,
+        426,
+        1021,
+        444
+      ]
+    },
+    {
+      "text": "SHOPPING",
+      "score": 0.8148199982113309,
+      "box": [
+        605,
+        595,
+        692,
+        612
+      ]
+    },
+    {
+      "text": "【中】汉化测试..",
+      "score": 0.77340027987957,
+      "box": [
+        753,
+        595,
+        867,
+        612
+      ]
+    },
+    {
+      "text": "GAMES",
+      "score": 0.7326491971810659,
+      "box": [
+        939,
+        594,
+        997,
+        611
+      ]
+    },
+    {
+      "text": "RELATIONS",
+      "score": 0.8605532348155975,
+      "box": [
+        603,
+        762,
+        695,
+        779
+      ]
+    }
+  ],
+  "bottom_row_crop_4x": {
+    "source_box": [
+      720,
+      575,
+      930,
+      625
+    ],
+    "items": [
+      {
+        "text": "【中】汉化测试",
+        "score": 0.8378107845783234
+      }
+    ]
+  }
+}

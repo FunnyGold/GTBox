@@ -1,0 +1,13 @@
+ENGINE=zh-Hans-CN
+TEXT=The_Queen VI 。 1 继 纟 湔 戏 已 酐 丿 ： 父 二 0x2 蕊 2 ： 中 文 ） 设 i 制 新 游 戏 人 员 For AduIts OnIy / yright 2021 TRMA
+BOX	34	8	104	11	The_Queen VI 。 1
+BOX	369	511	83	20	继 纟 湔 戏
+BOX	999	8	138	11	已 酐 丿 ： 父 二 0x2 蕊 2 ：
+BOX	110	105	38	17	中 文 ）
+BOX	368	586	26	21	设 i
+BOX	369	623	19	20	制
+BOX	411	473	62	21	新 游 戏
+BOX	411	624	41	20	人 员
+BOX	492	768	109	15	For AduIts OnIy /
+BOX	647	768	70	15	yright 2021
+BOX	734	768	43	12	TRMA

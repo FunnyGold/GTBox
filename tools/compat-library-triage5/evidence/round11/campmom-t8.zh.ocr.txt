@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 CampWithMomEXtend 已 酐 丿 ： 父 二 0 巧 10BD6) TR 羸
+BOX	10	5	168	16	0 CampWithMomEXtend
+BOX	1001	8	136	11	已 酐 丿 ： 父 二 0 巧 10BD6)
+BOX	379	380	399	120	TR 羸

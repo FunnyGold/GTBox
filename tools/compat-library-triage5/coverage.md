@@ -2,20 +2,16 @@
 
 - 来源：`H:\Game\Other\GTBox\data\library.json`（只读；80 条，ExePath 均存在）；未修改库、原件或 H 数据。
 - 判定口径：**已测**=既有 `docs/evidence/*2026-12-21/22*.md` 或本轮有真实启动/注入证据；**部分**=仅裸启、仅静态提取/安全副本诊断、或本轮受并发污染待复测（均不等于通过）；**未测**=未见运行证据（引擎分类来自库内 EngineId/EngineName，不代表已实测验证）。
-- 统计：已测 **64** / 部分 **8** / 未测 **8**（合计 80）。
+- 统计：已测 **68** / 部分 **8** / 未测 **4**（合计 80）。
 
-## 未测（8）
+## 未测（4）
 
 | # | 引擎 | 标题 | 说明 |
 |---|---|---|---|
 | 7 | unity | [SLG.官中] IVAV -2nd Girl-_Ver1.2.0 | Unity IVAV -2nd Girl 12.062GB：other-engines 仅隔离复制未运行/未验收；>5GB 本轮排除 |
 | 14 | unity | Arrival of the Goddess v1.05 | Unity Arrival of the Goddess v1.05（3.281GB；未见运行证据） |
-| 16 | unity | CampWithMomExtend | Unity Mono CampWithMomExtend（0.578GB；未见运行证据） |
-| 18 | unity | ChristaAndTonyo | Unity Mono ChristaAndTonyo（0.342GB；未见运行证据） |
 | 19 | godot | Corrupting_your_Guild_Demo_0.3 | Godot Corrupting_your_Guild_Demo_0.3 14.435GB：>5GB 本轮排除，未见运行证据 |
 | 30 | unity | RH2-Win64-Release | Unity Mono RH2-Win64-Release（0.359GB；未见运行证据） |
-| 39 | unity | The_Queen_v1.1 | Unity Mono The_Queen_v1.1（0.403GB；未见运行证据） |
-| 43 | mv | 無知っ娘マオと堕落の街 | MV 無知っ娘マオと堕落の街（1.494GB；game-compat-triage 明列未测） |
 
 ## 部分（8）
 
@@ -30,7 +26,7 @@
 | 44 | bsscript | 鬼父～愛娘強制発情～ | BSScript 鬼父：game-compat-triage 仅裸启，样本自身保护认证失败；H 未测（不是产品黑屏证据） |
 | 45 | godot | 魅魔庄园 - SUCCUBUS MANORV0.97 | Godot 魅魔庄园 Succubus Manor：仅静态（v1/Godot 3 安全副本被闸拦，未真机 H） |
 
-## 已测（64）
+## 已测（68）
 
 | # | 引擎 | 标题 | 判定依据 / 备注 |
 |---|---|---|---|
@@ -46,7 +42,9 @@
 | 12 | unity | Adelaide_Inn_v1.0 | Unity Mono+Naninovel Adelaide_Inn_v1.0（顶层无AutoTranslator/ReiPatcher）：round9 H1.87.31无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t8白亮启动luma245.68/33色→t16/24稳定菜单luma80.62/77.59、colors501/498，OCR THE INN/English/NEW GAME/CONTINUE/CG GALLERY/SETTINGS/CREDITS/EXIT/Copyright@2019 NTRMAN；foreign0/own fg、游戏Responding=True CPU1.41→6.16s；关闭1538ms回原/ownPid/残留0）；仅到菜单，未点/翻译未验 |
 | 13 | unity | Adelaide_Remake_v1.01 | Unity Mono+Naninovel+预装ReiPatcher/AutoTranslator Adelaide_Remake_v1.01：round8b r3无并发干净轮通过——嵌入UnityWndClass 1264×711，t8~16过渡→t24~40稳定菜单luma115.8~116.7/1568~1571色，OCR v1.01（中文）/开始/回忆/赞助/仅限成人/Copyright@2021 NTRMAN；foreign0/own fg、Responding=True CPU0.67→5.97s、关闭980ms回原/ownPid/残留0；round8 r1/r2污染作废；菜单中文归因预装补丁或内置未验，未点菜单/翻译未验 |
 | 15 | twine | Ashfall RPG v0.6.4 | Twine Ashfall：game-compat-triage（WebFile 宿主/OCR/关闭通过） |
+| 16 | unity | CampWithMomExtend | Unity Mono CampWithMomExtend：round11 H1.87.33无并发轮干净通过（嵌入UnityWndClass 1264×711/1.7778；t8暗启动luma5.88/14色→t16 Loading luma0.25/12色→t24/32英文菜单luma88.10/88.11、colors755/746，OCR Language English/Start/Continue/Gallery/Config/Quit/©2021 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.59→3.84s WS116→197MB；关闭1066ms回原/ownPid/残留0）；仅到菜单/未点/翻译未验 |
 | 17 | unity | Chona | Unity Mono Chona：round10 H1.87.32无并发长采样t10~85（foreign0/own fg，游戏Responding=True但CPU t20起冻结1.33s/WS135.7MB恒定）；嵌入UnityWndClass 1264×711，t10 luma0.19/7色→t20~85恒luma0.28/std5.16/dark0.996/15色，OCR仅Chona/Loading，≥90s未到菜单；**P0确认**：同副本裸启同参数t6成人警告OCR→t≈18~20s标题屏 luma113.05/728色 OCR Chona/English/Click Anywhere to Start/NTRMAN，至58s稳定；H关闭1010ms回原/ownPid/游戏残留0；未改产品/裸启未验翻译 |
+| 18 | unity | ChristaAndTonyo | Unity Mono ChristaAndTonyo：round11 H1.87.33确认P0——无并发长轮long2 t10~85（foreign0/own fg，游戏Responding=True但CPU t20起冻结3.84s/WS250.5→250MB）嵌入UnityWndClass 1264×711恒luma0.19/std3.53/dark0.9967/7色、OCR仅标题/无菜单≥约92s；短轮t8曾luma2.43/22色成人警告OCR后t16/24 Loading luma0.28/15色；同副本裸启同参数t≈8启动暗屏→t≈14s英文主菜单luma78.56/443色 OCR Language English/Start/Continue/Extra/Config/Credits/Exit/©2025 NTRMAN，stabil至56s→样本正常，H嵌入加载停滞P0确认；H关闭1123ms回原/ownPid/残留0 |
 | 20 | unity | GALs_Naughty_Room_v1.1.0 | Unity IL2CPP GALs_Naughty_Room：new-games-unity-rpg + new-unity-xunity（嵌入/标题语言页/关闭） |
 | 21 | godot | Going Flat | Godot Going Flat：godot-i18n-goingflat* / godot-safe-copy-visual（i18n 汉化画面验证） |
 | 24 | vxace | LonaRPG | VX Ace LonaRPG：game-compat-triage（裸启/H 嵌入/关闭通过） |
@@ -61,8 +59,10 @@
 | 36 | electron | Sunmeadow Ranch-win32-x64 | Electron Sunmeadow Ranch：electron-sunmeadow*（真机启动/翻译注入/DOM/关闭） |
 | 37 | unity | Tenants_of_the_Dead_v1.08 | Unity Mono Tenants_of_the_Dead_v1.08：round8b H1.87.30无并发长采样t12~145：t12仍近黑(luma0.26/10色)→t25已菜单(luma38.54/422色)→t40~145稳定~38.1~38.8/427~437色，OCR Language/NTR TENANTS OF THE DEAD/Start/Extras/Config/Credits；foreign0/own fg、Responding=True、关闭927ms回原/ownPid/残留0；裸启同参数t6~12暗→t18~54同菜单(~38.8~39.2/394~407色)。→慢加载非黑屏，P0候选撤回/通过（仅到主菜单） |
 | 38 | unity | The Lust Voyage v1.04 | Unity Mono The Lust Voyage：round6 H1.87.28 无并发clean r2 pass（嵌入1264×711，t24~36英文菜单OCR，关闭975ms回主窗、残留0）；首轮t24/36有外来GTBox污染作废；裸启通过 |
+| 39 | unity | The_Queen_v1.1 | Unity Mono+Naninovel The_Queen_v1.1：round11 H1.87.33无并发r2干净通过（嵌入UnityWndClass 1264×711/1.7778；t8启动暗屏luma0.19/7色→t16/24/32稳定菜单luma147.44/std46.54/dark0.0002/1177色，整窗OCR中文 `继续游戏/设置/制作人员/新游戏/中文/For Adults Only/©2021 TRMA`；foreign0/own fg（r2 t8 fg=本游戏#11012、t16+本H#21744；r1 t8曾fg=Mobhent作废），游戏Responding=True CPU0.73→4.09s WS96→220→201MB；关闭1018ms回原/ownPid/残留0）；菜单中文为游戏自带/不归因H，未点/翻译未验 |
 | 40 | unity | The_Rural_Homecoming_v1.0 | Unity Mono+Naninovel The_Rural_Homecoming_v1.0：round10 H1.87.32无并发干净通过（嵌入UnityWndClass 1264×711/1.7778；t8暗luma0.19/7色但整窗OCR已读成人警告；t16/24/32稳定菜单luma38.94/38.97/39.01、colors425/430/434，OCR The Rural Homecoming v1.02/Start/Continue/Scenarios/Config/Credits/Quit/©2019 NTRMAN；foreign0/own fg、游戏Responding=True CPU0.84→6.45s；关闭2192ms回原/ownPid/残留0）；仅到菜单/未点/翻译未验 |
 | 41 | renpy | TheHeroine-0.1.6.5-pc | RenPy TheHeroine：renpy-brokensky-theheroine（旧中文游戏回归） |
+| 43 | mv | 無知っ娘マオと堕落の街 | MV 無知っ娘マオと堕落の街 Ver1.00（1.494GB）：round11 H1.87.33无并发内置WebView2宿主t8/16/24/32（foreign0/own H#3668；子窗Intermediate D3D Window 1264×822，luma55.27/55.26/55.10/55.18、std≈70.7、dark0.5114、colors1873/1874/1869/1874；host OCR多为噪声“丶哆”，子窗OCR日文乱序含 `堕…落…街…始…統…`，无可读菜单选项但非黑屏/无错误）；H Responding=True；关闭430/432/432ms回原/ownPid/残留0；无裸启/未点菜单/翻译未验，仅到标题画面线索 |
 | 46 | godot | agent_feminine_0.5.0 | Godot 4.4.1 agent_feminine：new-games-godot / safe-copy-visual（已有真机/静态覆盖） |
 | 47 | mz | [RPG.AI汉化] 连公主大人也能做到 | MZ 连公主大人也能做到：new-games-unity-rpg / mz-nw-compat（既有覆盖） |
 | 48 | generic | [RPG.AI汉化] 黄泉归来的索瓦蕾 黄泉下りのソワレ | Bakin/generic 黄泉归来的索瓦蕾：new-games-vn-custom + generic-capability（真机+WOLF识别） |

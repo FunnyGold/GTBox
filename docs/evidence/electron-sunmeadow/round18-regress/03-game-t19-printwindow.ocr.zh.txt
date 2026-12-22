@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=Sunmeadow Ranch SUNMEADOW RANCH 〖 釘 测 试 ] 画 面 设 （ 釘 测 试 ] 开 发 者 工 具
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	320	303	960	66	SUNMEADOW RANCH
+BOX	1406	766	133	16	〖 釘 测 试 ] 画 面 设
+BOX	1389	808	168	16	（ 釘 测 试 ] 开 发 者 工 具

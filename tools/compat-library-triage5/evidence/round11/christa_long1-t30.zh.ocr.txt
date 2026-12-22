@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Chona 已 酐 丿 ： 父 二 Ox3A 34 〕
+BOX	10	5	65	16	0 Chona
+BOX	1001	8	136	11	已 酐 丿 ： 父 二 Ox3A 34 〕

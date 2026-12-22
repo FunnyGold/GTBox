@@ -1,5 +1,5 @@
 ﻿#requires -Version 5.1
-# H1.87.33 ntragent复核：真实 H 安装版 + library5 隔离副本/data/home。
+# H1.87.33 库未测样本 triage：真实 H 安装版 + library5 隔离副本/data/home。
 # 支持多时点采样、子窗裁切 OCR、真实点击/按键/滚轮；只读 H 安装 exe，数据全部隔离。
 param(
     [Parameter(Mandatory = $true)][string]$Key,
@@ -60,6 +60,10 @@ $samples = @{
     'chona'      = @{ relExe = 'Chona.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Chona'; observe = 22.0 }
     'ruralhome'  = @{ relExe = 'Rural Homecoming.exe'; engine = 'unity'; engineName = 'Unity'; title = 'The_Rural_Homecoming_v1.0'; observe = 22.0 }
     'seedwife'   = @{ relExe = 'SeedMyWife.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Seed My Wife'; observe = 22.0 }
+    'muichi'     = @{ relExe = 'Game.exe'; engine = 'mv'; engineName = 'RPG Maker MV'; title = '無知っ娘マオと堕落の街 Ver1.00'; observe = 22.0 }
+    'campmom'    = @{ relExe = 'CampWithMomExtend.exe'; engine = 'unity'; engineName = 'Unity'; title = 'CampWithMomExtend'; observe = 22.0 }
+    'christa'    = @{ relExe = 'ChristaAndTonyo.exe'; engine = 'unity'; engineName = 'Unity'; title = 'ChristaAndTonyo'; observe = 22.0 }
+    'queen'      = @{ relExe = 'The Queen.exe'; engine = 'unity'; engineName = 'Unity'; title = 'The_Queen_v1.1'; observe = 22.0 }
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]

@@ -288,5 +288,53 @@ public static partial class SelfTest
         Check("XUnity 真实旧缓存样例：Purge 只删 3 条自缓存占位、真译文保留",
             oldPurged == 3 && oldRemain.Contains("【GT译】") && !oldRemain.Contains("v6d=v6d") && !oldRemain.Contains("Ben:</color> Oh. Well, there it is. =<color"),
             $"purged={oldPurged}");
+
+        // P2 边界：尾部三个反斜杠、双反斜杠+等号/单反斜杠+等号都必须往返一致。
+        var p2Dir = Path.Combine(root, "XUnityEscapeP2");
+        if (Directory.Exists(p2Dir)) Directory.Delete(p2Dir, true);
+        var p2Cases = new (string key, string val)[]
+        {
+            ("tail" + new string('\\', 3), "尾" + new string('\\', 3)),
+            ("Has " + new string('\\', 2) + "=", "译：Has " + new string('\\', 2) + "="),
+            ("End \\=", "末 \\="),
+        };
+        var p2Project = new TranslationProject { GameId = "test-unity-p2", GameTitle = "T", EngineId = "unity", SourceLang = "en", TargetLang = "zh-CN" };
+        foreach (var c in p2Cases)
+            p2Project.Segments.Add(new Segment { Id = "p" + c.key.Length, File = "x", Locator = c.key.Length.ToString(), Original = c.key, Translated = c.val, Kind = "message" });
+        var (p2Count, _) = UnityXUnity.Export(p2Project, p2Dir);
+        var p2Back = new TranslationProject { GameId = "test-unity-p2", GameTitle = "T", EngineId = "unity", SourceLang = "en", TargetLang = "zh-CN" };
+        foreach (var c in p2Cases)
+            p2Back.Segments.Add(new Segment { Id = "b" + c.key.Length, File = "x", Locator = c.key.Length.ToString(), Original = c.key, Kind = "message" });
+        var (p2Matched, p2Entries, _) = UnityXUnity.Import(p2Back, p2Dir);
+        Check("XUnity 转义往返：尾部三个反斜杠、双反斜杠+等号、单反斜杠+等号一致",
+            p2Count == p2Cases.Length && p2Matched == p2Cases.Length && p2Entries == p2Cases.Length &&
+            p2Cases.All(c => p2Back.Segments.Any(s => s.Original == c.key && s.Translated == c.val)),
+            $"count={p2Count} matched={p2Matched} entries={p2Entries}");
+
+        // P2 边界：字面 \n、真实 LF 换行、孤立 CR（必须转义为 \r，不得写裸 0x0D 截断）、CRLF 按既有语义归 LF。
+        var nlDir = Path.Combine(root, "XUnityEscapeNewline");
+        if (Directory.Exists(nlDir)) Directory.Delete(nlDir, true);
+        var nlCases = new (string key, string val)[]
+        {
+            ("Lit\\nKey", "字面\\n值"),
+            ("Line1\nLine2", "第一行\n第二行"),
+            ("CR1\rCR2", "回车甲\r回车乙"),
+            ("Win1\r\nWin2", "温甲\r\n温乙"),
+        };
+        var nlProject = new TranslationProject { GameId = "test-unity-nl", GameTitle = "T", EngineId = "unity", SourceLang = "en", TargetLang = "zh-CN" };
+        for (var i = 0; i < nlCases.Length; i++)
+            nlProject.Segments.Add(new Segment { Id = "n" + i, File = "x", Locator = i.ToString(), Original = nlCases[i].key, Translated = nlCases[i].val, Kind = "message" });
+        var (nlCount, nlPath) = UnityXUnity.Export(nlProject, nlDir);
+        var nlText = File.ReadAllText(nlPath);
+        var noNakedCr = nlText.Replace("\r\n", "").IndexOf('\r') < 0;
+        var nlBack = new TranslationProject { GameId = "test-unity-nl", GameTitle = "T", EngineId = "unity", SourceLang = "en", TargetLang = "zh-CN" };
+        var (_, nlEntries, _) = UnityXUnity.Import(nlBack, nlDir, out var nlAdded);
+        var nlHas = new Func<string, string, bool>((k, v) => nlBack.Segments.Any(s => s.Original == k && s.Translated == v));
+        Check("XUnity 转义往返：字面 \\n / 真实换行 / 孤立 \\r 保留 / CRLF 归 LF，导出无裸 CR",
+            nlCount == 4 && nlAdded == 4 && nlEntries == 4 && noNakedCr && nlText.Contains("CR1\\rCR2") &&
+            nlHas("Lit\\nKey", "字面\\n值") && nlHas("Line1\nLine2", "第一行\n第二行") &&
+            nlHas("CR1\rCR2", "回车甲\r回车乙") && nlHas("Win1\nWin2", "温甲\n温乙") &&
+            !nlBack.Segments.Any(s => s.Original == "Win1\r\nWin2" || s.Translated == "温甲\r\n温乙"),
+            $"count={nlCount} entries={nlEntries} added={nlAdded} noNakedCr={noNakedCr}");
     }
 }

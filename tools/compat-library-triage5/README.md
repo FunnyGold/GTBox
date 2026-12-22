@@ -1,3 +1,5 @@
+Round11（task-153，H1.87.33 `h18733`）：新增样本 `muichi/campmom/christa/queen`；campmom干净通过到英文菜单(luma88.1/755色,关闭1066ms)、queen r2干净通过到中文菜单(luma147.44/1177色,关闭1018ms)、muichi内置MV宿主到标题线索(luma55/约1870色,OCR乱码,关闭430ms)；**christa确认P0：H嵌入黑屏停滞≥约92s(luma0.19/7色,CPU3.84s冻结)而裸启同参数约14s到英文菜单(luma78.56/443色)**，关闭1123ms/ownPid/残留0。轻量证据 `evidence\round11\`（246KB文本）；详见 `docs\evidence\library-coverage-triage11-2026-12-22.md`；`coverage.md` 已测68/部分8/未测4。
+
 # compat-library-triage5：H 库 80 条覆盖盘点 + 未测游戏隔离 triage
 
 对应报告：`docs\evidence\library-coverage-triage5-2026-12-22.md`。只读 H `library.json`/原件；运行副本、data、home、evidence、logs 全在外部 `E:\Downloads\DeepSeek\gtbox-compat-20261221\library5\`，不写仓库/H 数据。

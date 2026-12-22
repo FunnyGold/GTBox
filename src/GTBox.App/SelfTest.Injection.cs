@@ -54,10 +54,14 @@ public static partial class SelfTest
             withoutEngine.Contains("h.indexOf(token)") &&
             withoutEngine.Contains("INLINE_TAGS.test(only.tagName)"),
             "");
-        Check("注入脚本：内联拆译归属标记防同步 applyNode 覆盖，锚点词可走自身词典翻译",
-            withoutEngine.Contains("const inlineOwned = new WeakSet();") &&
+        Check("注入脚本：内联拆译归属记录写入值（外部改写释放重译，锚点词可走自身词典翻译）",
+            withoutEngine.Contains("const inlineOwned = new WeakMap();") &&
             withoutEngine.Contains("if (inlineOwned.has(n)) {") &&
-            withoutEngine.Contains("inlineOwned.add(n);") &&
+            withoutEngine.Contains("if (n.nodeValue === inlineOwned.get(n)) {") &&
+            withoutEngine.Contains("inlineOwned.delete(n);") &&
+            withoutEngine.Contains("orig.delete(n);") &&
+            withoutEngine.Contains("inlineOwned.set(n, next);") &&
+            withoutEngine.Contains("inlineOwned.set(n, n.nodeValue);") &&
             withoutEngine.Contains("const th = dict[norm(token)];") &&
             withoutEngine.Contains("setNodes(Array.from(inside), tokenOut);"),
             "");

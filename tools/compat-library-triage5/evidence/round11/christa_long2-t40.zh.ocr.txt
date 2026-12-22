@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕
+BOX	10	5	135	16	0 ChristaAndTonyo
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0 1 日 AE4 〕

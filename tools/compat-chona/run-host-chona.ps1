@@ -61,6 +61,7 @@ $samples = @{
     'adelaideinn'= @{ relExe = 'Adelaide Inn.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Adelaide_Inn_v1.0'; observe = 22.0 }
     'hc3'        = @{ relExe = 'Game.exe'; engine = 'mv'; engineName = 'RPG Maker MV'; title = 'Henteria Chronicles 3 v20 part 1'; observe = 22.0 }
     'chona'      = @{ relExe = 'Chona.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Chona'; observe = 22.0 }
+    'christa'    = @{ relExe = 'ChristaAndTonyo.exe'; engine = 'unity'; engineName = 'Unity'; title = 'ChristaAndTonyo'; observe = 22.0 }
     'ruralhome'  = @{ relExe = 'Rural Homecoming.exe'; engine = 'unity'; engineName = 'Unity'; title = 'The_Rural_Homecoming_v1.0'; observe = 22.0 }
     'seedwife'   = @{ relExe = 'SeedMyWife.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Seed My Wife'; observe = 22.0 }
 }
@@ -288,12 +289,12 @@ try {
     # 严格无并发：启动前等待所有 GTBox.exe（H 或其它子任务副本）归零；运行中出现的其它 GTBox 记入证据，绝不终止它们。
     $allBefore = @(Get-AllProcesses)
     $swFree = [Diagnostics.Stopwatch]::StartNew()
-    while (@($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' -and $_.ExecutablePath -and ([IO.Path]::GetFullPath([string]$_.ExecutablePath) -ieq $hExe) }).Count -gt 0 -and $swFree.Elapsed.TotalSeconds -lt $WaitFreeSec) {
+    while (@($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' }).Count -gt 0 -and $swFree.Elapsed.TotalSeconds -lt $WaitFreeSec) {
         Start-Sleep -Milliseconds 2000
         $allBefore = @(Get-AllProcesses)
     }
     $rec.waitedForFreeSec = [math]::Round($swFree.Elapsed.TotalSeconds, 1)
-    $existing = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' -and $_.ExecutablePath -and ([IO.Path]::GetFullPath([string]$_.ExecutablePath) -ieq $hExe) })
+    $existing = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' })
     $rec.preexistingGtbox = @($existing | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine)
     if ($existing.Count -gt 0) { throw "检测到已有 GTBox.exe 进程，为防串扰中止：$($existing.ProcessId -join ',')" }
     $rec.otherVisibleAppsBefore = @($allBefore | Where-Object { $_.Name -match 'PortalsOfPhereon|VoyageOfLust|Mother Lessons|LonaRPG|Sunmeadow|msedgewebview2' } | Select-Object ProcessId, Name, ExecutablePath)

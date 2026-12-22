@@ -30,6 +30,8 @@ public sealed class UnityAdapter : IEngineAdapter
         "sfx volume", "sound volume", "resolution", "language", "audio", "video", "graphics", "controls",
         "key bindings", "edit deck", "accept and continue", "end the adventure", "leave game", "return to title",
         "back to title", "back to menu", "game over", "attack enemy",
+        // shortcut: 斜杠成对标签（Save/Load、OK/Cancel…）走白名单；新组合出现时补词或扩展短标签模式
+        "save/load", "bgm/sfx", "ok/cancel", "yes/no", "play/stop",
         // Naninovel/视觉小说常见设置与存档槽标签（A Small Village 回归实测）
         "basic", "basic settings", "external scripts", "quick load", "quick save", "q.load", "q.save", "cg gallery",
         "bgm volume", "voice volume", "actor name", "author name", "character name", "load game", "save game",
@@ -374,14 +376,17 @@ public sealed class UnityAdapter : IEngineAdapter
             if (System.Text.RegularExpressions.Regex.IsMatch(s, @"[a-z]\.[a-z]") && !hasFunction && !endsPunct) return true;
             // Shader/资源路径名（Legacy Shaders/VertexLit / Particles/Standard Unlit）：只在短标题且无句子线索时过滤
             if (s.Contains('/') && !hasFunction && !endsPunct) return true;
-            // 单字母对象名（b card b / F care / B - exit）仅在无可读句子线索时过滤；Press X to continue. / Plan B failed 保留
+            // 单字母对象名（b card b / F care / B - exit）仅在无句末标点时过滤；非首位独立大写字母是按键/等级提示
+            // （Press X / Key Z / Plan B / Stage B / Sample B file），Press X to continue. / Plan B failed 等句子也保留
             if (!endsPunct)
             {
-                foreach (var rawWord in split)
+                for (var wi = 0; wi < split.Length; wi++)
                 {
+                    var rawWord = split[wi];
                     var cw = rawWord.Trim('.', ',', ';', ':', '!', '?', '"', '\'', '(', ')');
                     if (cw.Length != 1 || !char.IsLetter(cw[0])) continue;
                     if (cw[0] is 'I' or 'i' or 'A' or 'a') continue;
+                    if (wi > 0 && char.IsUpper(cw[0])) continue;
                     return true;   // "B - exit" / "F care" / "b card b" / "r door"
                 }
             }
@@ -399,7 +404,7 @@ public sealed class UnityAdapter : IEngineAdapter
             // 标题式材质/字体/对象名：只收窄到含属性/控件/字体技术词的短标题串，不再把所有 TitleCase 短语当对象名（Attack Enemy 等保留）
             if (split.Length <= 6 && !hasFunction && !endsPunct &&
                 split.All(t => t.Length > 0 && (char.IsUpper(t[0]) || char.IsDigit(t[0]))) &&
-                low.Any(lw => PropertyWords.Contains(lw) || ControlWords.Contains(lw) || FontWords.Contains(lw) || ObjectNameWords.Contains(lw)))
+                low.Any(lw => lw.Length >= 2 && (PropertyWords.Contains(lw) || ControlWords.Contains(lw) || FontWords.Contains(lw) || ObjectNameWords.Contains(lw))))
                 return true;
         }
         // 全大写常量 / 类型名（PureCamelCase 且无空格）；UI 白名单在上面已经放行
@@ -446,6 +451,9 @@ public sealed class UnityAdapter : IEngineAdapter
         var endsPunct = raw.TrimEnd().EndsWith('.') || raw.TrimEnd().EndsWith('!') || raw.TrimEnd().EndsWith('?') ||
                         raw.TrimEnd().EndsWith('…') || raw.TrimEnd().EndsWith(':') || raw.TrimEnd().EndsWith('：');
         var letters2 = raw.Count(char.IsLetter);
+        // 短按键/等级提示（Press X / Key Z / Plan B / Stage B / Sample B file）：非首位独立大写字母是提示信号，不是对象名；
+        // 不含 A（A 常是对象/选项后缀，如 Image monster A / Option A，避免回归噪声）
+        if (letters2 >= 4 && words.Skip(1).Any(w => w.Length == 1 && w[0] is >= 'B' and <= 'Z')) return true;
         if (endsPunct && words.Length >= 3 && letters2 >= 12) return true;
         if (letters2 >= 20 && words.Length >= 4 && (hasFunc || endsPunct)) return true;
         if (endsPunct && words.Length >= 2 && letters2 >= 20) return true;

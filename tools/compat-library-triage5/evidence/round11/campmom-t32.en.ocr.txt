@@ -1,0 +1,14 @@
+ENGINE=en-US
+TEXT=CampWithMomExtend Langu age: English WIIH friend who rail her... Start Continue Gallery Config Quit, Copyright@ 2021 NTRMAN 172021r2
+BOX	34	8	144	11	CampWithMomExtend
+BOX	34	110	68	16	Langu age:
+BOX	123	110	45	16	English
+BOX	341	295	43	28	WIIH
+BOX	324	329	192	27	friend who rail her...
+BOX	288	434	39	15	Start
+BOX	288	474	78	15	Continue
+BOX	288	512	61	22	Gallery
+BOX	288	551	56	22	Config
+BOX	288	631	44	20	Quit,
+BOX	32	757	178	16	Copyright@ 2021 NTRMAN
+BOX	1199	762	51	10	172021r2

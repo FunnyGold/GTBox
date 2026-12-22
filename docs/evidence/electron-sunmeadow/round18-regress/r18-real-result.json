@@ -1,0 +1,87 @@
+{
+  "startedAt": "2026-12-22T10:29:32.252Z",
+  "errors": [],
+  "shots": [
+    {
+      "name": "title",
+      "text": "0 〖 测 试 〗 阳 光 牧 场 准 备 就 绪"
+    },
+    {
+      "name": "choice",
+      "text": "0 ÜO 、 河 C ！ 、 ， 〖 测 试 ] 画 面 设 （ 测 试 ] 开 发 者 工 具"
+    }
+  ],
+  "events": [],
+  "title": {
+    "body": "【GT测试】阳光牧场\n准备就绪\n【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】春春丸开发 · v0.38.2版\n【GT测试】阳光牧场标题\n【GT测试】感谢游玩\n【GT测试】Sunmeadow Ranch 由独立开发者制作。每一次更新、每一个场景、每一项新功能，都是我在业余时间完成的。\n【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。\n【GT测试】赞助开发者\n【GT测试】继续游戏\nwww.patreon.com/c/ChunchunmaruDev",
+    "bolds": [
+      {
+        "text": "Patreon",
+        "html": "<b style=\"color:#ff7a5c\">Patreon</b>",
+        "parent": "【GT测试】在 Patreon 关注开发进展，第一时间看到最新更新，并帮助改善制作这款游戏的硬件。"
+      }
+    ],
+    "stats": {
+      "installed": true,
+      "enabled": true,
+      "enginePatchRequested": false,
+      "scriptVersion": "p0-3",
+      "hits": 19,
+      "sentenceHits": 0,
+      "subHits": 0,
+      "attrHits": 0,
+      "enNodes": 117,
+      "enHits": 15,
+      "uiHits": 8,
+      "looked": 1878,
+      "misses": 1817,
+      "nodes": 970,
+      "enginePatched": false,
+      "windowBasePatched": false,
+      "bitmapPatched": false,
+      "messageWrapped": false,
+      "messageHits": 0,
+      "engineHits": 0,
+      "typewriterHits": 0,
+      "typewriterOverlay": false,
+      "cheatInstalled": false,
+      "cheatPanelOpened": false
+    }
+  },
+  "titleInlineOk": true,
+  "choiceBody": "【GT测试】阳光牧场\n【GT测试】你的农场\n08:00\n清晨\nN\n【GT测试】阳光牧场标题\n【GT测试】回到农场，回到她的身边\n继续游戏\n【GT测试】阳光牧场\n新的旅程\n选择\nSpace\n开始\n【GT测试】春春丸开发 · patreon.com/c/ChunchunmaruDev\nL\n【GT测试】开发者工具\n【GT测试】画面设置",
+  "choiceOk": true,
+  "stats": {
+    "installed": true,
+    "enabled": true,
+    "enginePatchRequested": false,
+    "scriptVersion": "p0-3",
+    "hits": 28,
+    "sentenceHits": 0,
+    "subHits": 0,
+    "attrHits": 0,
+    "enNodes": 150,
+    "enHits": 24,
+    "uiHits": 10,
+    "looked": 2380,
+    "misses": 2266,
+    "nodes": 994,
+    "enginePatched": false,
+    "windowBasePatched": false,
+    "bitmapPatched": false,
+    "messageWrapped": false,
+    "messageHits": 0,
+    "engineHits": 0,
+    "typewriterHits": 0,
+    "typewriterOverlay": false,
+    "cheatInstalled": false,
+    "cheatPanelOpened": false
+  },
+  "exceptionEvents": 0,
+  "logErrors": 0,
+  "eventMethods": [
+    "Runtime.executionContextCreated",
+    "Runtime.consoleAPICalled"
+  ],
+  "finishedAt": "2026-12-22T10:29:40.872Z"
+}

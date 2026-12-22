@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=For Adults Only / yright 2021 TRMA
+BOX	492	768	109	15	For Adults Only /
+BOX	647	768	70	15	yright 2021
+BOX	734	768	43	12	TRMA

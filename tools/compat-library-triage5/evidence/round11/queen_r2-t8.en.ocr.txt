@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=rnraraara
+BOX	245	380	789	120	rnraraara

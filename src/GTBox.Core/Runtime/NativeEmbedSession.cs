@@ -410,6 +410,14 @@ public sealed class NativeEmbedSession : IDisposable
                 if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
                 if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
             }
+            // Unity 2021.3.33 Mono 的 NTRMAN 样本（Chona / ChristaAndTonyo）窗口一出现就 SetParent 时，加载期会被
+            // 前台切换打断并停在 Loading（CPU/WS 恒定，事后 SetForegroundWindow 也救不回）。先作为独立顶层窗加载完成再嵌入。
+            if (TryGetUnityStartupGate(game, out var gateLog, out var gateMarker, out var gateSettleMs))
+            {
+                await WaitUnityStartupGateAsync(gateLog, gateMarker, gateSettleMs, gameHwnd, proc, ct);
+                if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
+                if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
+            }
             return new NativeEmbedSession(game, proc, gameHwnd, state,
                 tookOverLauncherChild ? state.RootPid : 0, tookOverLauncherChild, retriedAfterQuickExit)
             {
@@ -424,6 +432,120 @@ public sealed class NativeEmbedSession : IDisposable
             CleanupOwnedForFailure(state, proc);
             throw;
         }
+    }
+
+    private static readonly TimeSpan UnityStartupGateTimeout = TimeSpan.FromSeconds(45);
+
+    /// <summary>
+    /// Unity 启动门控的窄条件（避免让所有 Unity 都延迟启动）：只认 unity + NTRMAN 的 Chona / ChristaAndTonyo 两个已验证样本。
+    /// shortcut: 只覆盖这两个实测样本（同为 Unity 2021.3.33 Mono）；若以后出现同类“嵌入即停 Loading”的 Unity 游戏，再按实测特征扩充/泛化。
+    /// </summary>
+    public static bool IsUnityStartupGateApp(string? engineId, string? exeName, string? company, string? product)
+        => string.Equals(engineId, "unity", StringComparison.OrdinalIgnoreCase)
+           && string.Equals(company, "NTRMAN", StringComparison.Ordinal)
+           && ((string.Equals(exeName, "Chona.exe", StringComparison.OrdinalIgnoreCase) && string.Equals(product, "Chona", StringComparison.Ordinal))
+               || (string.Equals(exeName, "ChristaAndTonyo.exe", StringComparison.OrdinalIgnoreCase) && string.Equals(product, "ChristaAndTonyo", StringComparison.Ordinal)));
+
+    /// <summary>解析 Unity Player.log 路径与加载完成标记（LocalLow 用 KnownFolder，不受测试环境 USERPROFILE 覆盖影响）。</summary>
+    private static bool TryGetUnityStartupGate(GameEntry game, out string logPath, out string readyMarker, out int settleMs)
+    {
+        logPath = "";
+        readyMarker = "";
+        settleMs = 0;
+        if (!string.Equals(game.EngineId, "unity", StringComparison.OrdinalIgnoreCase)) return false;
+        try
+        {
+            var full = Path.GetFullPath(game.ExePath);
+            var root = Path.GetDirectoryName(full);
+            if (string.IsNullOrEmpty(root)) return false;
+            var info = Path.Combine(root, Path.GetFileNameWithoutExtension(full) + "_Data", "app.info");
+            if (!File.Exists(info)) return false;
+            var lines = File.ReadAllLines(info);
+            if (lines.Length < 2) return false;
+            var company = lines[0].Trim();
+            var product = lines[1].Trim();
+            if (!IsUnityStartupGateApp(game.EngineId, Path.GetFileName(full), company, product)) return false;
+            var low = GetKnownFolderLocalAppDataLow();
+            if (string.IsNullOrEmpty(low)) return false;
+            logPath = Path.Combine(low!, company, product, "Player.log");
+            // Chona 的日志在标题场景创建时写 TITLE_CG created；ChristaAndTonyo 无场景名日志，
+            // 以初始场景加载完成后的 Unity 资源卸载标记为准，并多留一点标题淡入渲染时间。
+            if (product == "Chona") { readyMarker = "TITLE_CG created"; settleMs = 600; }
+            else { readyMarker = "unused Assets to reduce memory usage"; settleMs = 1500; }
+            return true;
+        }
+        catch { return false; }
+    }
+
+    private static string? GetKnownFolderLocalAppDataLow()
+    {
+        var id = new Guid("A520A1A4-1780-4FF6-BD18-167343C5AF16");
+        IntPtr p = IntPtr.Zero;
+        try
+        {
+            return SHGetKnownFolderPath(ref id, 0, IntPtr.Zero, out p) == 0 && p != IntPtr.Zero ? Marshal.PtrToStringUni(p) : null;
+        }
+        finally { if (p != IntPtr.Zero) Marshal.FreeCoTaskMem(p); }
+    }
+
+    /// <summary>
+    /// 等 Player.log 出现加载完成标记再嵌入（Chona 约 15~22s、ChristaAndTonyo 约 10~14s；45s 保底，超时仍按原流程嵌入并记告警）。
+    /// 等待期间只在 GTBox 自己抢走前台时把已是顶层窗口的游戏还回前台（此时 SetForegroundWindow 合法；不抢别的应用）。
+    /// </summary>
+    private static async Task WaitUnityStartupGateAsync(string logPath, string readyMarker, int settleMs, IntPtr gameHwnd, Process proc, CancellationToken ct)
+    {
+        var sw = Stopwatch.StartNew();
+        var procStart = DateTime.MinValue;
+        try { procStart = proc.StartTime.ToUniversalTime(); } catch { }
+        Log.Info($"Unity 启动门控：先以独立窗口加载到 “{readyMarker}” 再嵌入（log={logPath}，保底 {(int)UnityStartupGateTimeout.TotalSeconds}s）");
+        var titleSeen = false;
+        var returned = 0;
+        while (sw.Elapsed < UnityStartupGateTimeout)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (proc.HasExited) break;
+            try
+            {
+                var fg = GetForegroundWindow();
+                if (fg != IntPtr.Zero && fg != gameHwnd)
+                {
+                    GetWindowThreadProcessId(fg, out var fgPid);
+                    if (fgPid == (uint)Environment.ProcessId && GetParent(gameHwnd) == IntPtr.Zero && SetForegroundWindow(gameHwnd))
+                    {
+                        returned++;
+                        if (returned <= 3) Log.Info($"Unity 启动门控：GTBox 抢回前台，已把顶层游戏窗口还回前台（第 {returned} 次，{sw.Elapsed.TotalSeconds:0.0}s）。");
+                    }
+                }
+                if (File.Exists(logPath) && (procStart == DateTime.MinValue || File.GetLastWriteTimeUtc(logPath) >= procStart) &&
+                    LogContains(logPath, readyMarker))
+                {
+                    titleSeen = true;
+                    break;
+                }
+            }
+            catch { }
+            await Task.Delay(200, ct);
+        }
+        if (titleSeen)
+        {
+            await Task.Delay(settleMs, ct);   // 给标题/菜单渲染留一点时间再 SetParent
+            Log.Info($"Unity 启动门控：Player.log 已出现 “{readyMarker}”（{sw.Elapsed.TotalSeconds:0.0}s，归还前台 {returned} 次），{settleMs}ms 后转入嵌入。");
+        }
+        else
+        {
+            Log.Warn($"Unity 启动门控：{sw.Elapsed.TotalSeconds:0.0}s 内未等到 “{readyMarker}”（保底），按原流程嵌入，可能仍停在 Loading。");
+        }
+    }
+
+    private static bool LogContains(string path, string marker)
+    {
+        try
+        {
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            using var sr = new StreamReader(fs, Encoding.UTF8);
+            return sr.ReadToEnd().Contains(marker, StringComparison.Ordinal);
+        }
+        catch { return false; }
     }
 
     /// <summary>嵌到宿主的子窗口里。宿主窗口要做成 WS_CHILD 才能被正确合成。</summary>
@@ -1469,6 +1591,9 @@ public sealed class NativeEmbedSession : IDisposable
     [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
     [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int cmd);
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr hWnd);
+    [DllImport("shell32.dll")] private static extern int SHGetKnownFolderPath(ref Guid rfid, uint dwFlags, IntPtr hToken, out IntPtr ppszPath);
     [DllImport("user32.dll")] private static extern bool IsWindow(IntPtr hWnd);
     [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowTextLength(IntPtr hWnd);

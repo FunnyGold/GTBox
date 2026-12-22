@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=ChristaAndTonyo OX140AAC) Loadinc
+BOX	34	8	111	11	ChristaAndTonyo
+BOX	1080	9	57	10	OX140AAC)
+BOX	1164	744	79	23	Loadinc

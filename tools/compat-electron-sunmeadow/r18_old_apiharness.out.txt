@@ -1,0 +1,9 @@
+﻿
+=== ElectronAdapter.ExtractTemplateUiTexts after 1.87.29 (HEAD a33dc0e) ===
+A html attr fold: Welcome
+B commented assignment before real: A GAME v0.0.0
+C block comment stale assignment: Build v1.2.3
+D multiline assignment: 
+E amp-lt double decode: Use <b> to make bold
+F normal folding: Build v0.38.2
+G string containing assignment before real: Build v0.38.2

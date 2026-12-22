@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 The_Queen VI 。 1 已 酐 丿 ： 父 二 0x2 蕊 2 ： TR
+BOX	10	5	16	16	0
+BOX	34	8	104	11	The_Queen VI 。 1
+BOX	999	8	138	11	已 酐 丿 ： 父 二 0x2 蕊 2 ：
+BOX	379	380	248	120	TR

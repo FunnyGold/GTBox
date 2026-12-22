@@ -112,7 +112,9 @@ public static partial class SelfTest
             {
                 "Press X to continue.", "Press Z to interact with objects.", "Visit example.com for more information.",
                 "Attack Enemy", "Plan B failed, but we keep moving.", "Do you know what e.g. means?",
-                "She graded it a C yesterday."
+                "She graded it a C yesterday.",
+                "Save/Load", "BGM/SFX", "OK/Cancel", "Yes/No", "Play/Stop",
+                "Press X", "Key Z", "Plan B", "Stage B", "Sample B file"
             };
             var keepNoise = new[]
             {
@@ -129,7 +131,7 @@ public static partial class SelfTest
                 ExePath = Path.Combine(retain, "Game.exe"), RootDir = retain
             };
             var retainTexts = adapter.Extract(retainGame, new ExtractionOptions(), new Progress<string>(), default).Segments.Select(s => s.Original).ToList();
-            Check("Unity：收窄噪声规则后保留真实短句/UI/对白 7 条（level 场景）",
+            Check("Unity：收窄噪声规则后保留真实短句/UI/对白/标签 17 条（level 场景）",
                 keep.All(retainTexts.Contains), string.Join(" || ", keep.Where(t => !retainTexts.Contains(t))));
             Check("Unity：收窄噪声规则后原对象/属性/单字母/点号噪声仍过滤（level 场景）",
                 keepNoise.All(t => !retainTexts.Contains(t)), string.Join(" || ", keepNoise.Where(retainTexts.Contains)));
@@ -142,7 +144,7 @@ public static partial class SelfTest
                 ExePath = Path.Combine(retainAssets, "Game.exe"), RootDir = retainAssets
             };
             var retainAssetTexts = adapter.Extract(retainAssetsGame, new ExtractionOptions(), new Progress<string>(), default).Segments.Select(s => s.Original).ToList();
-            Check("Unity：收窄噪声规则后保留 7 条且原噪声仍过滤（assets 路径）",
+            Check("Unity：收窄噪声规则后保留 17 条且原噪声仍过滤（assets 路径）",
                 keep.All(retainAssetTexts.Contains) && keepNoise.All(t => !retainAssetTexts.Contains(t)),
                 $"缺保留: {string.Join(" | ", keep.Where(t => !retainAssetTexts.Contains(t)))}；漏噪声: {string.Join(" | ", keepNoise.Where(retainAssetTexts.Contains))}");
 

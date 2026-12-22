@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 巧 AE 的 @18 ， Re d1018 and OVer ℃ EO This is a work of fiction 、 AI 《 Characters depicted are above the age 18 + Any resemblance tO actual persons, living or dead or actual events is purely coincidental This media containts material only for Adults and may include animations, pictures and material that some VIeWerS may find offensive. If you are under the age of 18 ， if such material offends you or if it is illegal t0 View such material in your community, please exit the game.
+BOX	10	5	135	16	0 ChristaAndTonyo
+BOX	1000	8	137	11	已 酐 丿 ： 父 二 0 巧 AE 的
+BOX	556	309	62	36	@18 ，
+BOX	634	320	75	10	Re d1018
+BOX	633	331	43	10	and OVer
+BOX	590	350	23	7	℃ EO
+BOX	312	397	654	22	This is a work of fiction 、 AI 《 Characters depicted are above the age 18 +
+BOX	251	423	776	22	Any resemblance tO actual persons, living or dead or actual events is purely coincidental
+BOX	361	477	546	22	This media containts material only for Adults and may include
+BOX	322	503	630	22	animations, pictures and material that some VIeWerS may find offensive.
+BOX	298	529	674	22	If you are under the age of 18 ， if such material offends you or if it is illegal t0
+BOX	369	555	536	22	View such material in your community, please exit the game.

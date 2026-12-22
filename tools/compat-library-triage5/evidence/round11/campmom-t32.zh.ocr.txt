@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=0 CampWithMomEXtend Language: English Start Conti nue GaIIery Config Copyright@ 2021 NTRMAN 已 酐 丿 ： 父 二 0 巧 10BD6) NTRi - ： 艹 产 冖 0 · 172021r2
+BOX	10	5	168	16	0 CampWithMomEXtend
+BOX	34	110	68	16	Language:
+BOX	123	110	45	16	English
+BOX	288	434	39	15	Start
+BOX	288	474	78	15	Conti nue
+BOX	288	512	61	22	GaIIery
+BOX	288	551	56	22	Config
+BOX	32	757	178	16	Copyright@ 2021 NTRMAN
+BOX	1001	8	136	11	已 酐 丿 ： 父 二 0 巧 10BD6)
+BOX	1122	108	74	20	NTRi
+BOX	993	192	88	10	- ： 艹 产 冖 0 ·
+BOX	1199	762	51	10	172021r2

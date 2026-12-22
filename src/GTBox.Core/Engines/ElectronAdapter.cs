@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -177,6 +178,7 @@ public sealed class ElectronAdapter : IEngineAdapter
     private static readonly Regex TemplateTitleLabelRx = new(@"^[A-Z][A-Za-z]{3,39}$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex TemplateInterpIdentRx = new(@"\$\{\s*([A-Za-z_$][\w$]*)\s*\}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex TemplateQuotedRx = new(@"'(?:\\[\s\S]|[^'\\\r\n])*'|""(?:\\[\s\S]|[^""\\\r\n])*""", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex TemplateCommentRx = new(@"/\*[\s\S]*?\*/|//[^\r\n]*", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     /// <summary>
     /// 模板字符串（反引号）里硬编码的 UI 文案：JsLiterals 为防误伤整体跳过模板字符串，欢迎页/弹窗的
@@ -195,6 +197,7 @@ public sealed class ElectronAdapter : IEngineAdapter
         // 只在 JS 代码区找“标识符=字面量”：模板/字符串字面量整体抹成等长空格，HTML 属性 id="app" 不再被当成常量。
         var jsCode = TemplateLiteralRx.Replace(js, m => new string(' ', m.Length));
         jsCode = TemplateQuotedRx.Replace(jsCode, m => new string(' ', m.Length));
+        jsCode = TemplateCommentRx.Replace(jsCode, m => new string(' ', m.Length));
         var consts = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var b in bodies)
         {
@@ -205,7 +208,7 @@ public sealed class ElectronAdapter : IEngineAdapter
                 var am = Regex.Match(jsCode, @"(?:^|[;,{(\s])" + Regex.Escape(name) + @"\s*=");
                 if (!am.Success) continue;
                 var p = am.Index + am.Length;
-                while (p < js.Length && (js[p] == ' ' || js[p] == '\t')) p++;
+                while (p < js.Length && char.IsWhiteSpace(js[p])) p++;
                 if (p >= js.Length) continue;
                 var q = js[p];
                 if (q != '`' && q != '\'' && q != '"') continue;
@@ -233,8 +236,7 @@ public sealed class ElectronAdapter : IEngineAdapter
                 var html = TemplateStyleScriptRx.Replace(body, "\u0001");
                 html = TemplateBlockEndRx.Replace(html, "\u0001");
                 html = TemplateTagRx.Replace(html, "");
-                html = html.Replace("&nbsp;", " ").Replace("&amp;", "&").Replace("&lt;", "<").Replace("&gt;", ">")
-                           .Replace("&quot;", "\"").Replace("&#39;", "'").Replace("&#x27;", "'");
+                html = WebUtility.HtmlDecode(html).Replace('\u00A0', ' ');
                 foreach (var line in html.Split('\u0001')) Add(line);
             }
             else if (TemplateHtmlTagRx.IsMatch(js))

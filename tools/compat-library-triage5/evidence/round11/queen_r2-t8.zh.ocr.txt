@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 The_Queen VI 。 1 已 酐 丿 ： 父 二 27 日 E54 〕 TR
+BOX	10	5	16	16	0
+BOX	34	8	104	11	The_Queen VI 。 1
+BOX	1003	8	134	11	已 酐 丿 ： 父 二 27 日 E54 〕
+BOX	379	380	248	120	TR

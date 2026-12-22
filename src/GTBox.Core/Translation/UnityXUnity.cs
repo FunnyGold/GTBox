@@ -279,10 +279,11 @@ public static class UnityXUnity
     }
 
     /// <summary>
-    /// XUnity 文本表转义：先 '\'→'\\'，再换行→'\n'、'='→'\='（顺序不可反，否则会把刚生成的转义反斜杠再翻倍）。
+    /// XUnity 文本表转义：先 '\'→'\\'，再 CRLF→LF、换行→'\n'、孤立 '\r'→'\r'、'='→'\='（顺序不可反，否则会把刚生成的转义反斜杠再翻倍）。
     /// 不先转义反斜杠时，尾部 '\' 会吃掉赋值 '=' 导致整条丢失，'\=' 会与转义等号混淆。
+    /// 孤立 '\r' 若不转义会写出裸 0x0D，Import 的 ReadAllLines 会把它当换行拆成两行导致译文截断；CRLF 仍按既有语义归为 LF。
     /// </summary>
-    private static string Escape(string s) => s.Replace("\\", "\\\\").Replace("\r\n", "\n").Replace("\n", "\\n").Replace("=", "\\=");
+    private static string Escape(string s) => s.Replace("\\", "\\\\").Replace("\r\n", "\n").Replace("\n", "\\n").Replace("\r", "\\r").Replace("=", "\\=");
 
     private static string Unescape(string s)
     {
@@ -296,6 +297,7 @@ public static class UnityXUnity
                 var n = s[i + 1];
                 if (n == '\\') { sb.Append('\\'); i++; continue; }
                 if (n == 'n') { sb.Append('\n'); i++; continue; }
+                if (n == 'r') { sb.Append('\r'); i++; continue; }
                 if (n == '=') { sb.Append('='); i++; continue; }
             }
             sb.Append(c);

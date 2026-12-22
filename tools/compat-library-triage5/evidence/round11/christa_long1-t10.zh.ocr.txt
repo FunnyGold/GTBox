@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 ChristaAndTonyo 已 酐 丿 ： 父 二 0x14 日 A 0 Loadirw
+BOX	10	5	135	16	0 ChristaAndTonyo
+BOX	1000	8	137	11	已 酐 丿 ： 父 二 0x14 日 A 0
+BOX	1164	744	79	23	Loadirw

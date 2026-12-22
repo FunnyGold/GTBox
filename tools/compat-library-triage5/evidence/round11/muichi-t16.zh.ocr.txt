@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=丶 哆
+BOX	693	560	35	18	丶 哆

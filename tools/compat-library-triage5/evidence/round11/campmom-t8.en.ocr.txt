@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=CampWithMomExtend NTRMAN
+BOX	34	8	144	11	CampWithMomExtend
+BOX	245	380	790	120	NTRMAN

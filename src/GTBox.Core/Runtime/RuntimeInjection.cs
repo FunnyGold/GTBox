@@ -214,15 +214,20 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
   };
 
   const applyNode = (n) => {
+    // walkInline 写入的节点只有在当前值仍等于上次写入值时才归属 owned（WeakMap 记录写入值）。
+    // 外部改写节点后释放归属/orig，按新文本走常规翻译；禁用还原也只在仍是写入值时才还原，不覆盖外部新内容。
+    if (inlineOwned.has(n)) {
+      if (n.nodeValue === inlineOwned.get(n)) {
+        if (n.nodeValue && n.nodeValue.trim()) stats.looked++;
+        if (!stats.enabled) { const back = orig.get(n); if (back !== undefined && n.nodeValue !== back) n.nodeValue = back; }
+        return;
+      }
+      inlineOwned.delete(n);
+      orig.delete(n);
+    }
     const t = n.nodeValue;
     if (!t || !t.trim()) return;
     stats.looked++;
-    // walkInline 拆译的节点由 inlineOwned 接管：启用时不得再按片段原文复用 translateText，否则把整句拆译覆盖回“立即…”；
-    // 关闭时仍按 orig 还原各节点原文；重开由 walkInline 先重新拆译。
-    if (inlineOwned.has(n)) {
-      if (!stats.enabled) { const back = orig.get(n); if (back !== undefined && n.nodeValue !== back) n.nodeValue = back; }
-      return;
-    }
     if (orig.has(n)) {
 
       if (stats.enabled) {
@@ -271,7 +276,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
   // shortcut: 只支持单层单内联片段且译文保留锚点原文或其词典译文；多链接/复杂改写先跳过，需要时再做跨节点对齐。
   const INLINE_HOSTS = 'div,p,span,li,label,td,th,h1,h2,h3,h4,h5,h6,blockquote,figcaption,small';
   const INLINE_TAGS = /^(?:A|ABBR|B|BDI|BDO|CITE|CODE|EM|I|KBD|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|TIME|U|VAR|BUTTON)$/;
-  const inlineOwned = new WeakSet();
+  const inlineOwned = new WeakMap();
   const textNodesOf = (el) => {
     const list = [];
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -325,8 +330,8 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
           if (!list.length) return;
           const target = list[list.length - 1];
           for (const n of list) {
-            inlineOwned.add(n);
             const next = n === target ? text : '';
+            inlineOwned.set(n, next);
             if (n.nodeValue === next) continue;
             const firstTime = !orig.has(n);
             if (firstTime) orig.set(n, n.nodeValue);
@@ -345,7 +350,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
         };
         setNodes(beforeNodes, before);
         setNodes(afterNodes, after);
-        for (const n of inside) inlineOwned.add(n);
+        for (const n of inside) inlineOwned.set(n, n.nodeValue);
         if (tokenOut !== token) setNodes(Array.from(inside), tokenOut);
       } catch (e) { }
     }

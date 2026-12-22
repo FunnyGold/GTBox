@@ -1,0 +1,11 @@
+ENGINE=en-US
+TEXT=ChristaAndTonyo Restricted to 18 and over This is a work of fiction. All Characters depicted are all above the age 18+ Any resemblance to actual persons, living or dead or actual events is purely coincidental This media containts material only for Adults and may include animations, pictures and material that some viewers may find offensive. If you are under the age of 18, if such material offends you or if it is illegal to view such material in your community, please exit the game.
+BOX	34	8	111	11	ChristaAndTonyo
+BOX	634	320	75	10	Restricted to 18
+BOX	633	331	43	10	and over
+BOX	312	397	654	22	This is a work of fiction. All Characters depicted are all above the age 18+
+BOX	251	423	776	22	Any resemblance to actual persons, living or dead or actual events is purely coincidental
+BOX	361	477	546	22	This media containts material only for Adults and may include
+BOX	322	503	630	22	animations, pictures and material that some viewers may find offensive.
+BOX	298	529	674	22	If you are under the age of 18, if such material offends you or if it is illegal to
+BOX	369	555	536	22	view such material in your community, please exit the game.

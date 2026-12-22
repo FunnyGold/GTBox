@@ -1,0 +1,2728 @@
+{
+  "muichi": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\muichi-h18733",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120726,
+      "lastWriteTime": "2026-12-22T15:50:42.0000000+08:00",
+      "fileVersion": "1.87.33.0",
+      "productVersion": "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+      "sha256": "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+    },
+    "status": "observed",
+    "appPid": 3668,
+    "processes": [],
+    "embedded": null,
+    "stages": {
+      "t8": {
+        "atSec": 8.16,
+        "foregroundAtStage": {
+          "pid": 3668,
+          "process": "GTBox",
+          "title": "GTBox · 無知っ娘マオと堕落の街 Ver1.00"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 3668,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.81,
+            "workingSetMB": 276.7,
+            "privateMB": 149.5,
+            "threads": 29,
+            "handles": 718
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 60.34,
+          "stdLuma": 74.85,
+          "darkRatio": 0.4829,
+          "nearWhiteRatio": 0.0109,
+          "distinctColors": 1769
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 55.27,
+          "stdLuma": 70.77,
+          "darkRatio": 0.5114,
+          "nearWhiteRatio": 0.0172,
+          "distinctColors": 1873
+        },
+        "hostOCR_zh_excerpt": "",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": "0 才 & 墮 落 ． 街 这 新 U 《 始 統 芑 力 \\ 5 始"
+      },
+      "t16": {
+        "atSec": 16.45,
+        "foregroundAtStage": {
+          "pid": 3668,
+          "process": "GTBox",
+          "title": "GTBox · 無知っ娘マオと堕落の街 Ver1.00"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 3668,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.81,
+            "workingSetMB": 276.7,
+            "privateMB": 149.5,
+            "threads": 29,
+            "handles": 718
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 60.39,
+          "stdLuma": 74.88,
+          "darkRatio": 0.4829,
+          "nearWhiteRatio": 0.0109,
+          "distinctColors": 1772
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 55.26,
+          "stdLuma": 70.76,
+          "darkRatio": 0.5114,
+          "nearWhiteRatio": 0.0172,
+          "distinctColors": 1874
+        },
+        "hostOCR_zh_excerpt": "丶 哆",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": "0 才 & 墮 落 ． 街 这 新 U 《 始 統 芑 力 \\ 5 始"
+      },
+      "t24": {
+        "atSec": 24.51,
+        "foregroundAtStage": {
+          "pid": 3668,
+          "process": "GTBox",
+          "title": "GTBox · 無知っ娘マオと堕落の街 Ver1.00"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 3668,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.81,
+            "workingSetMB": 273.5,
+            "privateMB": 148,
+            "threads": 29,
+            "handles": 718
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 60.4,
+          "stdLuma": 74.89,
+          "darkRatio": 0.4829,
+          "nearWhiteRatio": 0.0109,
+          "distinctColors": 1775
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 55.1,
+          "stdLuma": 70.61,
+          "darkRatio": 0.5114,
+          "nearWhiteRatio": 0.0172,
+          "distinctColors": 1869
+        },
+        "hostOCR_zh_excerpt": "丶 哆",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": "0 才 & 墮 落 ． 街 这 統 芑 力 \\ 弓 始"
+      },
+      "t32": {
+        "atSec": 32.05,
+        "foregroundAtStage": {
+          "pid": 3668,
+          "process": "GTBox",
+          "title": "GTBox · 無知っ娘マオと堕落の街 Ver1.00"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 3668,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.81,
+            "workingSetMB": 273.2,
+            "privateMB": 147.8,
+            "threads": 22,
+            "handles": 700
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 60.27,
+          "stdLuma": 74.82,
+          "darkRatio": 0.4829,
+          "nearWhiteRatio": 0.0109,
+          "distinctColors": 1751
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 822,
+          "meanLuma": 55.18,
+          "stdLuma": 70.67,
+          "darkRatio": 0.5114,
+          "nearWhiteRatio": 0.0172,
+          "distinctColors": 1874
+        },
+        "hostOCR_zh_excerpt": "",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": "0 才 & 墮 落 ． 街 这 統 芑 力 \\ 5 始"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 430,
+      "hostGoneMs": 432,
+      "mainForegroundMs": 432,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x1C0948",
+        "pid": 3668,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T18:16:14.7452814+08:00",
+      "appAlive": true,
+      "appPid": 3668,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T18:16:16.2301453+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 3668
+    }
+  },
+  "campmom": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\campmom-h18733",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120726,
+      "lastWriteTime": "2026-12-22T15:50:42.0000000+08:00",
+      "fileVersion": "1.87.33.0",
+      "productVersion": "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+      "sha256": "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+    },
+    "status": "observed",
+    "appPid": 12684,
+    "processes": [
+      {
+        "pid": 20268,
+        "name": "CampWithMomExtend.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\campmom\\CampWithMomExtend.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\campmom\\CampWithMomExtend.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.96,
+        "lastSeenSec": 32.55
+      },
+      {
+        "pid": 21600,
+        "name": "UnityCrashHandler64.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\campmom\\UnityCrashHandler64.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\campmom\\UnityCrashHandler64.exe\" --attach 20268 1410355499008",
+        "firstSeenSec": 1.75,
+        "lastSeenSec": 32.55
+      }
+    ],
+    "embedded": {
+      "atSec": 4.2,
+      "window": {
+        "hwndValue": 3345096,
+        "hwnd": "0x330AC8",
+        "pid": 20268,
+        "tid": 23428,
+        "cls": "UnityWndClass",
+        "title": "CampWithMomExtend",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x510BD6",
+        "owner": "0x0",
+        "rootOwner": "0x300AB4",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.07,
+        "foregroundAtStage": {
+          "pid": 20268,
+          "process": "CampWithMomExtend",
+          "title": "CampWithMomExtend"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 12684,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.7,
+            "workingSetMB": 252.4,
+            "privateMB": 133,
+            "threads": 22,
+            "handles": 599
+          },
+          {
+            "pid": 20268,
+            "name": "CampWithMomExtend",
+            "responding": true,
+            "cpuSec": 0.59,
+            "workingSetMB": 116.2,
+            "privateMB": 224.1,
+            "threads": 93,
+            "handles": 803
+          },
+          {
+            "pid": 21600,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 47.75,
+          "stdLuma": 89.43,
+          "darkRatio": 0.752,
+          "nearWhiteRatio": 0,
+          "distinctColors": 55
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 5.88,
+          "stdLuma": 20.72,
+          "darkRatio": 0.924,
+          "nearWhiteRatio": 0,
+          "distinctColors": 14
+        },
+        "hostOCR_zh_excerpt": "0 CampWithMomEXtend 已 酐 丿 ： 父 二 0 巧 10BD6) TR 羸",
+        "hostOCR_en_excerpt": "CampWithMomExtend NTRMAN",
+        "childOCR_excerpt": "TR 焦"
+      },
+      "t16": {
+        "atSec": 16.79,
+        "foregroundAtStage": {
+          "pid": 12684,
+          "process": "GTBox",
+          "title": "GTBox · CampWithMomExtend"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 12684,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.81,
+            "workingSetMB": 252.6,
+            "privateMB": 133.1,
+            "threads": 22,
+            "handles": 599
+          },
+          {
+            "pid": 20268,
+            "name": "CampWithMomExtend",
+            "responding": true,
+            "cpuSec": 2.11,
+            "workingSetMB": 135.4,
+            "privateMB": 229.5,
+            "threads": 97,
+            "handles": 850
+          },
+          {
+            "pid": 21600,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.19,
+          "stdLuma": 87.62,
+          "darkRatio": 0.8108,
+          "nearWhiteRatio": 0.0001,
+          "distinctColors": 53
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.25,
+          "stdLuma": 5.11,
+          "darkRatio": 0.9963,
+          "nearWhiteRatio": 0,
+          "distinctColors": 12
+        },
+        "hostOCR_zh_excerpt": "0 CampWithMomEXtend 已 酐 丿 ： 父 二 0 巧 10BD6) Loading..",
+        "hostOCR_en_excerpt": "CampWithMomExtend Loading...",
+        "childOCR_excerpt": ""
+      },
+      "t24": {
+        "atSec": 24.55,
+        "foregroundAtStage": {
+          "pid": 12684,
+          "process": "GTBox",
+          "title": "GTBox · CampWithMomExtend"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 12684,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.84,
+            "workingSetMB": 249.5,
+            "privateMB": 130.3,
+            "threads": 19,
+            "handles": 595
+          },
+          {
+            "pid": 20268,
+            "name": "CampWithMomExtend",
+            "responding": true,
+            "cpuSec": 3.52,
+            "workingSetMB": 215.2,
+            "privateMB": 410,
+            "threads": 96,
+            "handles": 860
+          },
+          {
+            "pid": 21600,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 111.88,
+          "stdLuma": 80.13,
+          "darkRatio": 0.0006,
+          "nearWhiteRatio": 0.0152,
+          "distinctColors": 712
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 88.1,
+          "stdLuma": 63.77,
+          "darkRatio": 0.0005,
+          "nearWhiteRatio": 0.0175,
+          "distinctColors": 755
+        },
+        "hostOCR_zh_excerpt": "0 CampWithMomEXtend Language: English Start Conti nue GaIIery Config Copyright@ 2021 NTRMAN 已 酐 丿 ： 父 二 0 巧 10BD6) NTRi 172021r2",
+        "hostOCR_en_excerpt": "CampWithMomExtend Langu age: English WIIH friend who rail her... Start Continue Gallery Config Quit, Copyright@ 2021 NTRMAN 172021r2",
+        "childOCR_excerpt": "Start 1720 ．"
+      },
+      "t32": {
+        "atSec": 32.55,
+        "foregroundAtStage": {
+          "pid": 12684,
+          "process": "GTBox",
+          "title": "GTBox · CampWithMomExtend"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 12684,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.84,
+            "workingSetMB": 250,
+            "privateMB": 130.8,
+            "threads": 18,
+            "handles": 594
+          },
+          {
+            "pid": 20268,
+            "name": "CampWithMomExtend",
+            "responding": true,
+            "cpuSec": 3.84,
+            "workingSetMB": 196.6,
+            "privateMB": 391.2,
+            "threads": 95,
+            "handles": 857
+          },
+          {
+            "pid": 21600,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 4,
+            "handles": 149
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 111.92,
+          "stdLuma": 80.12,
+          "darkRatio": 0.0004,
+          "nearWhiteRatio": 0.0151,
+          "distinctColors": 698
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 88.11,
+          "stdLuma": 63.77,
+          "darkRatio": 0.0007,
+          "nearWhiteRatio": 0.0172,
+          "distinctColors": 746
+        },
+        "hostOCR_zh_excerpt": "0 CampWithMomEXtend Language: English Start Conti nue GaIIery Config Copyright@ 2021 NTRMAN 已 酐 丿 ： 父 二 0 巧 10BD6) NTRi - ： 艹 产 冖 0 · 172021r2",
+        "hostOCR_en_excerpt": "CampWithMomExtend Langu age: English WIIH friend who rail her... Start Continue Gallery Config Quit, Copyright@ 2021 NTRMAN 172021r2",
+        "childOCR_excerpt": "Start 1720 ．"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1066,
+      "hostGoneMs": 1066,
+      "mainForegroundMs": 1066,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x110B40",
+        "pid": 12684,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T18:17:34.0683518+08:00",
+      "appAlive": true,
+      "appPid": 12684,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T18:17:35.6303556+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 12684
+    }
+  },
+  "queen_r2": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\queen-h18733-r2",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120726,
+      "lastWriteTime": "2026-12-22T15:50:42.0000000+08:00",
+      "fileVersion": "1.87.33.0",
+      "productVersion": "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+      "sha256": "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+    },
+    "status": "observed",
+    "appPid": 21744,
+    "processes": [
+      {
+        "pid": 22564,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\UnityCrashHandler32.exe\" --attach 11012 1576960",
+        "firstSeenSec": 1.47,
+        "lastSeenSec": 32.39
+      },
+      {
+        "pid": 11012,
+        "name": "The Queen.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\The Queen.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\The Queen.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.77,
+        "lastSeenSec": 32.39
+      }
+    ],
+    "embedded": {
+      "atSec": 2.21,
+      "window": {
+        "hwndValue": 3804132,
+        "hwnd": "0x3A0BE4",
+        "pid": 11012,
+        "tid": 6784,
+        "cls": "UnityWndClass",
+        "title": "The Queen",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x270B54",
+        "owner": "0x0",
+        "rootOwner": "0x150B2E",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.44,
+        "foregroundAtStage": {
+          "pid": 11012,
+          "process": "The Queen",
+          "title": "The Queen"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21744,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.39,
+            "workingSetMB": 252.4,
+            "privateMB": 132.7,
+            "threads": 22,
+            "handles": 596
+          },
+          {
+            "pid": 11012,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 0.73,
+            "workingSetMB": 96.3,
+            "privateMB": 131.2,
+            "threads": 90,
+            "handles": 797
+          },
+          {
+            "pid": 22564,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 42.82,
+          "stdLuma": 87.13,
+          "darkRatio": 0.7527,
+          "nearWhiteRatio": 0,
+          "distinctColors": 48
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 The_Queen VI 。 1 已 酐 丿 ： 父 二 27 日 E54 〕 TR",
+        "hostOCR_en_excerpt": "rnraraara",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.14,
+        "foregroundAtStage": {
+          "pid": 21744,
+          "process": "GTBox",
+          "title": "GTBox · The_Queen_v1.1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21744,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.41,
+            "workingSetMB": 252.4,
+            "privateMB": 132.7,
+            "threads": 22,
+            "handles": 596
+          },
+          {
+            "pid": 11012,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 3.16,
+            "workingSetMB": 220,
+            "privateMB": 232,
+            "threads": 96,
+            "handles": 888
+          },
+          {
+            "pid": 22564,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 160.2,
+          "stdLuma": 55.92,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0459,
+          "distinctColors": 1120
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 147.44,
+          "stdLuma": 46.54,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0563,
+          "distinctColors": 1177
+        },
+        "hostOCR_zh_excerpt": "The_Queen VI 。 1 继 纟 湔 戏 已 酐 丿 ： 父 二 27 日 E54 〕 中 文 ） 设 i 制 新 游 戏 人 员 For AduIts OnIy / yright 2021 TRMA",
+        "hostOCR_en_excerpt": "For Adults Only / yright 2021 TRMA",
+        "childOCR_excerpt": ""
+      },
+      "t24": {
+        "atSec": 24.27,
+        "foregroundAtStage": {
+          "pid": 21744,
+          "process": "GTBox",
+          "title": "GTBox · The_Queen_v1.1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21744,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.41,
+            "workingSetMB": 252.4,
+            "privateMB": 132.6,
+            "threads": 20,
+            "handles": 596
+          },
+          {
+            "pid": 11012,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 3.56,
+            "workingSetMB": 200.8,
+            "privateMB": 208.3,
+            "threads": 96,
+            "handles": 888
+          },
+          {
+            "pid": 22564,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 160.2,
+          "stdLuma": 55.92,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0459,
+          "distinctColors": 1119
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 147.44,
+          "stdLuma": 46.54,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0563,
+          "distinctColors": 1177
+        },
+        "hostOCR_zh_excerpt": "The_Queen VI 。 1 继 纟 湔 戏 已 酐 丿 ： 父 二 27 日 E54 〕 中 文 ） 设 i 制 新 游 戏 人 员 For AduIts OnIy / yright 2021 TRMA",
+        "hostOCR_en_excerpt": "For Adults Only / yright 2021 TRMA",
+        "childOCR_excerpt": ""
+      },
+      "t32": {
+        "atSec": 32.39,
+        "foregroundAtStage": {
+          "pid": 21744,
+          "process": "GTBox",
+          "title": "GTBox · The_Queen_v1.1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 21744,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.41,
+            "workingSetMB": 249.5,
+            "privateMB": 129.8,
+            "threads": 18,
+            "handles": 592
+          },
+          {
+            "pid": 11012,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 4.09,
+            "workingSetMB": 200.8,
+            "privateMB": 208.2,
+            "threads": 95,
+            "handles": 885
+          },
+          {
+            "pid": 22564,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 160.2,
+          "stdLuma": 55.92,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0459,
+          "distinctColors": 1120
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 147.44,
+          "stdLuma": 46.54,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0563,
+          "distinctColors": 1177
+        },
+        "hostOCR_zh_excerpt": "The_Queen VI 。 1 继 纟 湔 戏 已 酐 丿 ： 父 二 27 日 E54 〕 中 文 ） 设 i 制 新 游 戏 人 员 For AduIts OnIy / yright 2021 TRMA",
+        "hostOCR_en_excerpt": "For Adults Only / yright 2021 TRMA",
+        "childOCR_excerpt": ""
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1018,
+      "hostGoneMs": 1018,
+      "mainForegroundMs": 1018,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x390B5C",
+        "pid": 21744,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T18:32:04.9233518+08:00",
+      "appAlive": true,
+      "appPid": 21744,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T18:32:06.3333230+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 21744
+    }
+  },
+  "queen_r1": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\queen-h18733",
+    "quality": "valid_r1_t8_foreign_fg",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120726,
+      "lastWriteTime": "2026-12-22T15:50:42.0000000+08:00",
+      "fileVersion": "1.87.33.0",
+      "productVersion": "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+      "sha256": "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+    },
+    "status": "observed",
+    "appPid": 26180,
+    "processes": [
+      {
+        "pid": 24100,
+        "name": "The Queen.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\The Queen.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\The Queen.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.83,
+        "lastSeenSec": 32.08
+      },
+      {
+        "pid": 24496,
+        "name": "UnityCrashHandler32.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\UnityCrashHandler32.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\queen\\UnityCrashHandler32.exe\" --attach 24100 14618624",
+        "firstSeenSec": 1.65,
+        "lastSeenSec": 32.08
+      }
+    ],
+    "embedded": {
+      "atSec": 3.25,
+      "window": {
+        "hwndValue": 6752228,
+        "hwnd": "0x6707E4",
+        "pid": 24100,
+        "tid": 15912,
+        "cls": "UnityWndClass",
+        "title": "The Queen",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x2D0CC2",
+        "owner": "0x0",
+        "rootOwner": "0x950CBC",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.18,
+        "foregroundAtStage": {
+          "pid": 24440,
+          "process": "Mobhent",
+          "title": "Mobhent"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 26180,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 5.34,
+            "workingSetMB": 252.9,
+            "privateMB": 133.5,
+            "threads": 22,
+            "handles": 600
+          },
+          {
+            "pid": 24100,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 0.53,
+            "workingSetMB": 96.3,
+            "privateMB": 131.4,
+            "threads": 90,
+            "handles": 796
+          },
+          {
+            "pid": 24496,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 43.84,
+          "stdLuma": 87.35,
+          "darkRatio": 0.7525,
+          "nearWhiteRatio": 0,
+          "distinctColors": 81
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 2.02,
+          "stdLuma": 7.43,
+          "darkRatio": 0.9253,
+          "nearWhiteRatio": 0,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 The_Queen VI 。 1 已 酐 丿 ： 父 二 0x2 蕊 2 ： TR",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": ""
+      },
+      "t16": {
+        "atSec": 16.11,
+        "foregroundAtStage": {
+          "pid": 26180,
+          "process": "GTBox",
+          "title": "GTBox · The_Queen_v1.1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 26180,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 5.47,
+            "workingSetMB": 250.8,
+            "privateMB": 131.3,
+            "threads": 22,
+            "handles": 600
+          },
+          {
+            "pid": 24100,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 1.69,
+            "workingSetMB": 209,
+            "privateMB": 219.9,
+            "threads": 96,
+            "handles": 893
+          },
+          {
+            "pid": 24496,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 66.47,
+          "stdLuma": 76.02,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 67
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 147.44,
+          "stdLuma": 46.54,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0563,
+          "distinctColors": 1177
+        },
+        "hostOCR_zh_excerpt": "0 The_Queen VI 。 1 已 酐 丿 ： 父 二 0x2 蕊 2 ：",
+        "hostOCR_en_excerpt": "",
+        "childOCR_excerpt": ""
+      },
+      "t24": {
+        "atSec": 24.44,
+        "foregroundAtStage": {
+          "pid": 26180,
+          "process": "GTBox",
+          "title": "GTBox · The_Queen_v1.1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 26180,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 5.48,
+            "workingSetMB": 250.8,
+            "privateMB": 131.2,
+            "threads": 20,
+            "handles": 600
+          },
+          {
+            "pid": 24100,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 2.41,
+            "workingSetMB": 201.3,
+            "privateMB": 209.4,
+            "threads": 96,
+            "handles": 896
+          },
+          {
+            "pid": 24496,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 160.64,
+          "stdLuma": 55.35,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.046,
+          "distinctColors": 1119
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 147.44,
+          "stdLuma": 46.54,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0563,
+          "distinctColors": 1177
+        },
+        "hostOCR_zh_excerpt": "The_Queen VI 。 1 继 纟 湔 戏 已 酐 丿 ： 父 二 0x2 蕊 2 ： 中 文 ） 设 i 制 新 游 戏 人 员 For AduIts OnIy / yright 2021 TRMA",
+        "hostOCR_en_excerpt": "For Adults Only / yright 2021 TRMA",
+        "childOCR_excerpt": ""
+      },
+      "t32": {
+        "atSec": 32.08,
+        "foregroundAtStage": {
+          "pid": 26180,
+          "process": "GTBox",
+          "title": "GTBox · The_Queen_v1.1"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 26180,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 5.48,
+            "workingSetMB": 249.8,
+            "privateMB": 130.3,
+            "threads": 18,
+            "handles": 594
+          },
+          {
+            "pid": 24100,
+            "name": "The Queen",
+            "responding": true,
+            "cpuSec": 2.73,
+            "workingSetMB": 201.2,
+            "privateMB": 209.2,
+            "threads": 93,
+            "handles": 881
+          },
+          {
+            "pid": 24496,
+            "name": "UnityCrashHandler32",
+            "responding": true,
+            "cpuSec": 0,
+            "workingSetMB": 9.5,
+            "privateMB": 1.7,
+            "threads": 4,
+            "handles": 168
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 160.22,
+          "stdLuma": 55.91,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0459,
+          "distinctColors": 1123
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 147.44,
+          "stdLuma": 46.54,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0563,
+          "distinctColors": 1177
+        },
+        "hostOCR_zh_excerpt": "The_Queen VI 。 1 继 纟 湔 戏 已 酐 丿 ： 父 二 0x2 蕊 2 ： 中 文 ） 设 i 制 新 游 戏 人 员 For AduIts OnIy / yright 2021 TRMA",
+        "hostOCR_en_excerpt": "For Adults Only / yright 2021 TRMA",
+        "childOCR_excerpt": ""
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1198,
+      "hostGoneMs": 1198,
+      "mainForegroundMs": 1198,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x540AE2",
+        "pid": 26180,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T18:25:18.7318077+08:00",
+      "appAlive": true,
+      "appPid": 26180,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T18:25:20.2182854+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 26180
+    }
+  },
+  "christa_long2": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\christa-h18733-long2",
+    "quality": "valid",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120726,
+      "lastWriteTime": "2026-12-22T15:50:42.0000000+08:00",
+      "fileVersion": "1.87.33.0",
+      "productVersion": "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+      "sha256": "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+    },
+    "status": "observed",
+    "appPid": 16912,
+    "processes": [
+      {
+        "pid": 25996,
+        "name": "ChristaAndTonyo.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\ChristaAndTonyo.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\ChristaAndTonyo.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.78,
+        "lastSeenSec": 85.14
+      },
+      {
+        "pid": 22900,
+        "name": "UnityCrashHandler64.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\UnityCrashHandler64.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\UnityCrashHandler64.exe\" --attach 25996 2493780398080",
+        "firstSeenSec": 0.78,
+        "lastSeenSec": 85.14
+      }
+    ],
+    "embedded": {
+      "atSec": 2.24,
+      "window": {
+        "hwndValue": 7605214,
+        "hwnd": "0x740BDE",
+        "pid": 25996,
+        "tid": 25696,
+        "cls": "UnityWndClass",
+        "title": "ChristaAndTonyo",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x610AE4",
+        "owner": "0x0",
+        "rootOwner": "0x1E0B52",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t10": {
+        "atSec": 10.33,
+        "foregroundAtStage": {
+          "pid": 25996,
+          "process": "ChristaAndTonyo",
+          "title": "ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 16912,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.62,
+            "workingSetMB": 252.8,
+            "privateMB": 133.1,
+            "threads": 22,
+            "handles": 596
+          },
+          {
+            "pid": 25996,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 3.27,
+            "workingSetMB": 250.9,
+            "privateMB": 434.9,
+            "threads": 113,
+            "handles": 1180
+          },
+          {
+            "pid": 22900,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.15,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 39
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕",
+        "hostOCR_en_excerpt": "ChristaAndTonyo",
+        "childOCR_excerpt": ""
+      },
+      "t20": {
+        "atSec": 20.34,
+        "foregroundAtStage": {
+          "pid": 16912,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 16912,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 252.8,
+            "privateMB": 133.1,
+            "threads": 20,
+            "handles": 596
+          },
+          {
+            "pid": 25996,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 3.84,
+            "workingSetMB": 250.5,
+            "privateMB": 433.3,
+            "threads": 111,
+            "handles": 1172
+          },
+          {
+            "pid": 22900,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.15,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 39
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕",
+        "hostOCR_en_excerpt": "ChristaAndTonyo",
+        "childOCR_excerpt": ""
+      },
+      "t30": {
+        "atSec": 30.15,
+        "foregroundAtStage": {
+          "pid": 16912,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 16912,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 252.8,
+            "privateMB": 132.9,
+            "threads": 17,
+            "handles": 589
+          },
+          {
+            "pid": 25996,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 3.84,
+            "workingSetMB": 250.5,
+            "privateMB": 433.2,
+            "threads": 110,
+            "handles": 1169
+          },
+          {
+            "pid": 22900,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.15,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 39
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕",
+        "hostOCR_en_excerpt": "ChristaAndTonyo",
+        "childOCR_excerpt": ""
+      },
+      "t40": {
+        "atSec": 40.13,
+        "foregroundAtStage": {
+          "pid": 16912,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 16912,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 252.8,
+            "privateMB": 132.9,
+            "threads": 18,
+            "handles": 592
+          },
+          {
+            "pid": 25996,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 3.84,
+            "workingSetMB": 250.4,
+            "privateMB": 431.2,
+            "threads": 108,
+            "handles": 1157
+          },
+          {
+            "pid": 22900,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.15,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 39
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕",
+        "hostOCR_en_excerpt": "ChristaAndTonyo",
+        "childOCR_excerpt": ""
+      },
+      "t55": {
+        "atSec": 55.4,
+        "foregroundAtStage": {
+          "pid": 16912,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 16912,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 250.8,
+            "privateMB": 131.3,
+            "threads": 16,
+            "handles": 591
+          },
+          {
+            "pid": 25996,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 3.84,
+            "workingSetMB": 250.4,
+            "privateMB": 431.2,
+            "threads": 108,
+            "handles": 1157
+          },
+          {
+            "pid": 22900,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.15,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 39
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕",
+        "hostOCR_en_excerpt": "ChristaAndTonyo",
+        "childOCR_excerpt": ""
+      },
+      "t70": {
+        "atSec": 70.45,
+        "foregroundAtStage": {
+          "pid": 16912,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 16912,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 249,
+            "privateMB": 130.7,
+            "threads": 14,
+            "handles": 591
+          },
+          {
+            "pid": 25996,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 3.84,
+            "workingSetMB": 250.4,
+            "privateMB": 430.1,
+            "threads": 104,
+            "handles": 1150
+          },
+          {
+            "pid": 22900,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.1,
+            "privateMB": 1.8,
+            "threads": 3,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.15,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 39
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕",
+        "hostOCR_en_excerpt": "ChristaAndTonyo",
+        "childOCR_excerpt": ""
+      },
+      "t85": {
+        "atSec": 85.14,
+        "foregroundAtStage": {
+          "pid": 16912,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 16912,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.64,
+            "workingSetMB": 249,
+            "privateMB": 130.7,
+            "threads": 14,
+            "handles": 591
+          },
+          {
+            "pid": 25996,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 3.84,
+            "workingSetMB": 250,
+            "privateMB": 430.1,
+            "threads": 104,
+            "handles": 1150
+          },
+          {
+            "pid": 22900,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.03,
+            "workingSetMB": 9.1,
+            "privateMB": 1.8,
+            "threads": 3,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.15,
+          "stdLuma": 87.64,
+          "darkRatio": 0.8115,
+          "nearWhiteRatio": 0,
+          "distinctColors": 39
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.19,
+          "stdLuma": 3.53,
+          "darkRatio": 0.9967,
+          "nearWhiteRatio": 0,
+          "distinctColors": 7
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 1 日 AE4 〕",
+        "hostOCR_en_excerpt": "ChristaAndTonyo",
+        "childOCR_excerpt": ""
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1123,
+      "hostGoneMs": 1123,
+      "mainForegroundMs": 1123,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x2F0A0E",
+        "pid": 16912,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T18:27:32.1738233+08:00",
+      "appAlive": true,
+      "appPid": 16912,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T18:27:33.6655645+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 16912
+    }
+  },
+  "christa_short": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\christa-h18733",
+    "quality": "valid_short",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120726,
+      "lastWriteTime": "2026-12-22T15:50:42.0000000+08:00",
+      "fileVersion": "1.87.33.0",
+      "productVersion": "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+      "sha256": "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+    },
+    "status": "observed",
+    "appPid": 23216,
+    "processes": [
+      {
+        "pid": 3220,
+        "name": "ChristaAndTonyo.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\ChristaAndTonyo.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\ChristaAndTonyo.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 0.79,
+        "lastSeenSec": 24.27
+      },
+      {
+        "pid": 22844,
+        "name": "UnityCrashHandler64.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\UnityCrashHandler64.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\UnityCrashHandler64.exe\" --attach 3220 2554893373440",
+        "firstSeenSec": 3.58,
+        "lastSeenSec": 24.27
+      }
+    ],
+    "embedded": {
+      "atSec": 16.35,
+      "window": {
+        "hwndValue": 3934902,
+        "hwnd": "0x3C0AB6",
+        "pid": 3220,
+        "tid": 25680,
+        "cls": "UnityWndClass",
+        "title": "ChristaAndTonyo",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x3D0AE0",
+        "owner": "0x0",
+        "rootOwner": "0x590CCA",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t8": {
+        "atSec": 8.38,
+        "foregroundAtStage": {
+          "pid": 3220,
+          "process": "ChristaAndTonyo",
+          "title": "ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 23216,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.69,
+            "workingSetMB": 250.3,
+            "privateMB": 131,
+            "threads": 21,
+            "handles": 598
+          },
+          {
+            "pid": 3220,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 0.53,
+            "workingSetMB": 130.8,
+            "privateMB": 320.9,
+            "threads": 108,
+            "handles": 974
+          },
+          {
+            "pid": 22844,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 42.53,
+          "stdLuma": 87.87,
+          "darkRatio": 0.7822,
+          "nearWhiteRatio": 0,
+          "distinctColors": 52
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 2.43,
+          "stdLuma": 20,
+          "darkRatio": 0.9833,
+          "nearWhiteRatio": 0,
+          "distinctColors": 22
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 巧 AE 的 @18 ， Re d1018 and OVer ℃ EO This is a work of fiction 、 AI 《 Characters depicted are above the age 18 + Any resemblance tO actual persons, living or dead or actual events is purely coincidental This media containts material only for Adults and may include animations, pictures and material that some VIeWerS may find offensive. If you are under the age of 18 ， if such material of",
+        "hostOCR_en_excerpt": "ChristaAndTonyo Restricted to 18 and over This is a work of fiction. All Characters depicted are all above the age 18+ Any resemblance to actual persons, living or dead or actual events is purely coincidental This media containts material only for Adults and may include animations, pictures and material that some viewe",
+        "childOCR_excerpt": "T O O L K 1 T"
+      },
+      "t16": {
+        "atSec": 16.35,
+        "foregroundAtStage": {
+          "pid": 23216,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 23216,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.19,
+            "workingSetMB": 250.3,
+            "privateMB": 131,
+            "threads": 21,
+            "handles": 598
+          },
+          {
+            "pid": 3220,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.02,
+            "workingSetMB": 144.7,
+            "privateMB": 316.1,
+            "threads": 108,
+            "handles": 1015
+          },
+          {
+            "pid": 22844,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.27,
+          "stdLuma": 87.71,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 48
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 巧 AE 的 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t24": {
+        "atSec": 24.27,
+        "foregroundAtStage": {
+          "pid": 23216,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 23216,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 7.2,
+            "workingSetMB": 250.9,
+            "privateMB": 131.5,
+            "threads": 20,
+            "handles": 598
+          },
+          {
+            "pid": 3220,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.02,
+            "workingSetMB": 141.4,
+            "privateMB": 312.6,
+            "threads": 108,
+            "handles": 1015
+          },
+          {
+            "pid": 22844,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.27,
+          "stdLuma": 87.71,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 48
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0 巧 AE 的 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo Loadinc",
+        "childOCR_excerpt": "Loading-"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1021,
+      "hostGoneMs": 1021,
+      "mainForegroundMs": 1021,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x260C00",
+        "pid": 23216,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T18:19:43.4880669+08:00",
+      "appAlive": true,
+      "appPid": 23216,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T18:19:44.9412111+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 23216
+    }
+  },
+  "christa_long1": {
+    "external_evidence_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\evidence\\christa-h18733-long",
+    "quality": "contaminated",
+    "hBefore": {
+      "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "length": 72120726,
+      "lastWriteTime": "2026-12-22T15:50:42.0000000+08:00",
+      "fileVersion": "1.87.33.0",
+      "productVersion": "1.87.33+123a1a9be38a8931cd92780c0ad416984fb6f5fa",
+      "sha256": "42810337A9EC56F295D50B5E45EE421108ECFA9A6A343DB17667EC725B2EEB2F"
+    },
+    "status": "observed",
+    "appPid": 12836,
+    "processes": [
+      {
+        "pid": 26408,
+        "name": "UnityCrashHandler64.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\UnityCrashHandler64.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\UnityCrashHandler64.exe\" --attach 19844 2660757475328",
+        "firstSeenSec": 1.33,
+        "lastSeenSec": 85.39
+      },
+      {
+        "pid": 19844,
+        "name": "ChristaAndTonyo.exe",
+        "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\ChristaAndTonyo.exe",
+        "cmd": "\"E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\library5\\games\\christa\\ChristaAndTonyo.exe\" -screen-fullscreen 0 -screen-width 1264 -screen-height 711",
+        "firstSeenSec": 1.33,
+        "lastSeenSec": 85.39
+      }
+    ],
+    "embedded": {
+      "atSec": 3.15,
+      "window": {
+        "hwndValue": 3410768,
+        "hwnd": "0x340B50",
+        "pid": 19844,
+        "tid": 22904,
+        "cls": "UnityWndClass",
+        "title": "ChristaAndTonyo",
+        "visible": true,
+        "iconic": false,
+        "zoomed": false,
+        "enabled": true,
+        "topLevel": false,
+        "depth": 2,
+        "parent": "0x140AAC",
+        "owner": "0x0",
+        "rootOwner": "0x150CEE",
+        "style": "0x56000000",
+        "exStyle": "0x00000000",
+        "rect": [
+          328,
+          195,
+          1264,
+          711
+        ],
+        "client": [
+          1264,
+          711
+        ],
+        "clientOrigin": [
+          328,
+          195
+        ],
+        "aspect": 1.7777777777777777,
+        "clientAspect": 1.7777777777777777
+      }
+    },
+    "stages": {
+      "t10": {
+        "atSec": 10.17,
+        "foregroundAtStage": {
+          "pid": 19844,
+          "process": "ChristaAndTonyo",
+          "title": "ChristaAndTonyo"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 9412,
+            "path": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-chona\\build-debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 12836,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.44,
+            "workingSetMB": 252.7,
+            "privateMB": 133,
+            "threads": 22,
+            "handles": 598
+          },
+          {
+            "pid": 19844,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.66,
+            "workingSetMB": 176.6,
+            "privateMB": 346.2,
+            "threads": 113,
+            "handles": 1097
+          },
+          {
+            "pid": 26408,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.43,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8108,
+          "nearWhiteRatio": 0,
+          "distinctColors": 45
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0x14 日 A 0 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo OX140AAC) Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t20": {
+        "atSec": 20.24,
+        "foregroundAtStage": {
+          "pid": 12836,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 9412,
+            "path": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-chona\\build-debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 12836,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.45,
+            "workingSetMB": 252.7,
+            "privateMB": 132.9,
+            "threads": 20,
+            "handles": 598
+          },
+          {
+            "pid": 19844,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.81,
+            "workingSetMB": 215.8,
+            "privateMB": 385.9,
+            "threads": 113,
+            "handles": 1173
+          },
+          {
+            "pid": 26408,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.43,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8108,
+          "nearWhiteRatio": 0,
+          "distinctColors": 45
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 239.2,
+          "stdLuma": 10.38,
+          "darkRatio": 0,
+          "nearWhiteRatio": 0,
+          "distinctColors": 17
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0x14 日 A 0 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo OX140AAC) Loadinc",
+        "childOCR_excerpt": ""
+      },
+      "t30": {
+        "atSec": 30.64,
+        "foregroundAtStage": {
+          "pid": 9412,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 9412,
+            "path": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-chona\\build-debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 12836,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.47,
+            "workingSetMB": 249.6,
+            "privateMB": 130.2,
+            "threads": 18,
+            "handles": 594
+          },
+          {
+            "pid": 19844,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.83,
+            "workingSetMB": 215.7,
+            "privateMB": 383.8,
+            "threads": 110,
+            "handles": 1158
+          },
+          {
+            "pid": 26408,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 135.07,
+          "stdLuma": 70.9,
+          "darkRatio": 0.0001,
+          "nearWhiteRatio": 0.0333,
+          "distinctColors": 705
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 116.52,
+          "stdLuma": 59.65,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0412,
+          "distinctColors": 733
+        },
+        "hostOCR_zh_excerpt": "0 Chona 已 酐 丿 ： 父 二 Ox3A 34 〕",
+        "hostOCR_en_excerpt": "Chona OX3AOC34)",
+        "childOCR_excerpt": ""
+      },
+      "t40": {
+        "atSec": 40.49,
+        "foregroundAtStage": {
+          "pid": 9412,
+          "process": "GTBox",
+          "title": "GTBox · Chona"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 9412,
+            "path": "E:\\Downloads\\DeepSeek\\GTBox\\tools\\compat-chona\\build-debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 12836,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.48,
+            "workingSetMB": 249.7,
+            "privateMB": 130.3,
+            "threads": 18,
+            "handles": 594
+          },
+          {
+            "pid": 19844,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.83,
+            "workingSetMB": 215.7,
+            "privateMB": 383.8,
+            "threads": 110,
+            "handles": 1158
+          },
+          {
+            "pid": 26408,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.43,
+          "stdLuma": 87.78,
+          "darkRatio": 0.8108,
+          "nearWhiteRatio": 0,
+          "distinctColors": 45
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 116.52,
+          "stdLuma": 59.65,
+          "darkRatio": 0.0002,
+          "nearWhiteRatio": 0.0412,
+          "distinctColors": 733
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0x14 日 A 0 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo OX140AAC) Loadinc",
+        "childOCR_excerpt": ""
+      },
+      "t55": {
+        "atSec": 55.2,
+        "foregroundAtStage": {
+          "pid": 12836,
+          "process": "GTBox",
+          "title": "GTBox · ChristaAndTonyo"
+        },
+        "foreignGtbox": [],
+        "procStats": [
+          {
+            "pid": 12836,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.59,
+            "workingSetMB": 250,
+            "privateMB": 130.5,
+            "threads": 16,
+            "handles": 593
+          },
+          {
+            "pid": 19844,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.84,
+            "workingSetMB": 215.4,
+            "privateMB": 381.8,
+            "threads": 108,
+            "handles": 1146
+          },
+          {
+            "pid": 26408,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.9,
+            "threads": 6,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.27,
+          "stdLuma": 87.71,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 47
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0x14 日 A 0 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo OX140AAC) Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t70": {
+        "atSec": 70.3,
+        "foregroundAtStage": {
+          "pid": 15316,
+          "process": "Mobhent",
+          "title": "Mobhent"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 14748,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-unity-xunity\\selftest-art-r18\\bin\\GTBox.App\\debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 12836,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.59,
+            "workingSetMB": 249.9,
+            "privateMB": 130.4,
+            "threads": 14,
+            "handles": 593
+          },
+          {
+            "pid": 19844,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.84,
+            "workingSetMB": 215.4,
+            "privateMB": 381.7,
+            "threads": 105,
+            "handles": 1145
+          },
+          {
+            "pid": 26408,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.8,
+            "threads": 3,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.69,
+          "stdLuma": 87.92,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 71
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0x14 日 A 0 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo OX140AAC) Loadinc",
+        "childOCR_excerpt": "Loading-"
+      },
+      "t85": {
+        "atSec": 85.39,
+        "foregroundAtStage": {
+          "pid": 22768,
+          "process": "Mobhent",
+          "title": "Mobhent"
+        },
+        "foreignGtbox": [
+          {
+            "pid": 14748,
+            "path": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-unity-xunity\\selftest-art-r18\\bin\\GTBox.App\\debug\\GTBox.exe"
+          }
+        ],
+        "procStats": [
+          {
+            "pid": 12836,
+            "name": "GTBox",
+            "responding": true,
+            "cpuSec": 6.59,
+            "workingSetMB": 249.8,
+            "privateMB": 130.4,
+            "threads": 14,
+            "handles": 593
+          },
+          {
+            "pid": 19844,
+            "name": "ChristaAndTonyo",
+            "responding": true,
+            "cpuSec": 1.84,
+            "workingSetMB": 215.3,
+            "privateMB": 380.7,
+            "threads": 104,
+            "handles": 1139
+          },
+          {
+            "pid": 26408,
+            "name": "UnityCrashHandler64",
+            "responding": true,
+            "cpuSec": 0.02,
+            "workingSetMB": 9.1,
+            "privateMB": 1.8,
+            "threads": 3,
+            "handles": 129
+          }
+        ],
+        "hostPixels": {
+          "width": 1280,
+          "height": 860,
+          "meanLuma": 40.69,
+          "stdLuma": 87.92,
+          "darkRatio": 0.8107,
+          "nearWhiteRatio": 0,
+          "distinctColors": 71
+        },
+        "childPixels": {
+          "width": 1264,
+          "height": 711,
+          "meanLuma": 0.28,
+          "stdLuma": 5.16,
+          "darkRatio": 0.996,
+          "nearWhiteRatio": 0,
+          "distinctColors": 15
+        },
+        "hostOCR_zh_excerpt": "0 ChristaAndTonyo 已 酐 丿 ： 父 二 0x14 日 A 0 Loadirw",
+        "hostOCR_en_excerpt": "ChristaAndTonyo OX140AAC) Loadinc",
+        "childOCR_excerpt": "Loading-"
+      }
+    },
+    "close": {
+      "sent": true,
+      "gameGoneMs": 1122,
+      "hostGoneMs": 1827,
+      "mainForegroundMs": 1122,
+      "returnedToMain": true,
+      "foregroundAfterIsOwnPid": true,
+      "foregroundAfter": {
+        "hwnd": "0x280B72",
+        "pid": 12836,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台"
+      },
+      "mainAfter": {
+        "visible": true,
+        "iconic": false,
+        "enabled": true,
+        "isForeground": true,
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      }
+    },
+    "after": {
+      "observedAt": "2026-12-22T18:22:02.7573297+08:00",
+      "appAlive": true,
+      "appPid": 12836,
+      "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+      "oldHostWindowsAlive": [],
+      "hostVisibleTitles": [],
+      "residualGameProcesses": []
+    },
+    "finally": {
+      "at": "2026-12-22T18:22:04.4390639+08:00",
+      "killedGamePids": [],
+      "killedAppPid": 12836
+    }
+  }
+}

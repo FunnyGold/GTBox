@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=ChristaAndTonyo Loadinc
+BOX	34	8	111	11	ChristaAndTonyo
+BOX	1164	744	79	23	Loadinc

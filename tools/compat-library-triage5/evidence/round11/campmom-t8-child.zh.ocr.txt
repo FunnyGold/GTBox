@@ -1,0 +1,3 @@
+ENGINE=zh-Hans-CN
+TEXT=TR 焦
+BOX	371	295	521	120	TR 焦

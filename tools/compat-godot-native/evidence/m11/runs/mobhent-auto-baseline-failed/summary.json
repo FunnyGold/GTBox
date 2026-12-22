@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "tool": "experimental/godot_bridge/run_project.py",
+  "ok": false,
+  "status": "baseline_failed",
+  "exit_code": 1,
+  "project": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n-verify\\data-mobhent\\projects\\7449be18caf38a476dc32d941cef4405.project.json",
+  "game": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\m4-mobhent\\Mobhent.exe",
+  "output_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m11-mobhent-auto",
+  "observe_seconds": 14.0,
+  "baseline": {
+    "source": "captured",
+    "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m11-mobhent-auto\\baseline",
+    "controller_started": true,
+    "stopped_clean": false,
+    "report": null,
+    "health_after_error": {
+      "state": "starting",
+      "bucket": null,
+      "pid": null,
+      "hooks_installed": false,
+      "skipped_reason": null,
+      "injector_exit_code": null,
+      "target_alive": null,
+      "report_ready": false,
+      "state_dir": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\godot-native\\evidence\\m11-mobhent-auto\\baseline"
+    }
+  },
+  "map": {},
+  "live": {},
+  "errors": [
+    "baseline BridgeError: bridge not ready within 20.0s: "
+  ],
+  "project_info": {
+    "file": "E:\\Downloads\\DeepSeek\\gtbox-compat-20261221\\new-godot-i18n-verify\\data-mobhent\\projects\\7449be18caf38a476dc32d941cef4405.project.json",
+    "game_title": "Mobhent-0.2.4",
+    "engine_id": "godot",
+    "revision": 1,
+    "source_lang": "ja",
+    "target_lang": "zh-CN",
+    "segments": 8849,
+    "semantic_valid_segments": 8693,
+    "eligible_unique_keys": 6890
+  }
+}

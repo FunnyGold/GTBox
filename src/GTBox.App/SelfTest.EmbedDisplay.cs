@@ -1,4 +1,4 @@
-﻿using GTBox.Core.Runtime;
+using GTBox.Core.Runtime;
 
 namespace GTBox.App;
 
@@ -19,6 +19,15 @@ public static partial class SelfTest
             EmbedDisplay.UnitArgs("godot", 1600, 900));
         Check("内嵌尺寸：其它引擎不加参数", EmbedDisplay.UnitArgs("renpy", 1600, 900) == "",
             "空串");
+        // ①b Unity 启动门控：只认两个已实测的 NTRMAN/Unity 2021.3.33 Mono 样本，其它 Unity 游戏不能被延迟启动
+        Check("内嵌尺寸：Unity 启动门控只匹配 NTRMAN 的 Chona / ChristaAndTonyo",
+            NativeEmbedSession.IsUnityStartupGateApp("unity", "Chona.exe", "NTRMAN", "Chona")
+            && NativeEmbedSession.IsUnityStartupGateApp("unity", "ChristaAndTonyo.exe", "NTRMAN", "ChristaAndTonyo"), "ok");
+        Check("内嵌尺寸：Unity 启动门控不匹配其它 Unity/其它引擎",
+            !NativeEmbedSession.IsUnityStartupGateApp("unity", "Adelaide Inn.exe", "NTRMAN", "Adelaide Inn")
+            && !NativeEmbedSession.IsUnityStartupGateApp("unity", "Chona.exe", "NTRMAN", "Other")
+            && !NativeEmbedSession.IsUnityStartupGateApp("godot", "Chona.exe", "NTRMAN", "Chona")
+            && !NativeEmbedSession.IsUnityStartupGateApp(null, null, null, null), "ok");
 
         // ② 启动分辨率策略
         var follow = EmbedDisplay.PickLaunchSize(1366, 768, "follow", 1280, 720);
