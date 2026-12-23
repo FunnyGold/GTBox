@@ -1,0 +1,113 @@
+{
+  "tag": "r39",
+  "startedAt": "2026-12-23T20:35:51.1251526+08:00",
+  "hostExe": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-embed-host-exit\\build-debug\\GTBox.exe",
+  "sourceData": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\utw_kuro-h18745-r38a",
+  "events": [
+    "20:35:51.880 H Debug started PID=31428",
+    "20:35:54.001 main hwnd=0x18F0AAC",
+    "20:35:56.017 clicked 注入运行 at 735,573",
+    "20:35:57.143 UTW appeared PID=13396 t+1.11s",
+    "20:36:00.401 UTW UnrealWindow hwnd=0x1B70898",
+    "20:36:00.475 embeddedDetected=True gameHwnd=0x1B70898",
+    "20:36:01.972 hostHwnd=0x8C0F5C title=GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+    "20:36:02.008 sent WM_CLOSE to game hwnd=0x1B70898 result=True",
+    "20:36:15.240 host gone ms=12466",
+    "20:36:15.241 main foreground ms=12466",
+    "20:36:15.249 exit log ms=12466 : [20:36:14] INFO  宿主自动关闭：游戏进程已退出（exit=0），自动关闭宿主并返回 GTBox 主界面。",
+    "20:36:15.725 game gone ms=13357",
+    "20:36:16.746 RESULT gameGone=13357 hostGone=12466 mainFg=12466 exitLog=12466 autoCloseLogCount=1 mainFgAfter=True utwAfter=0 appAlive=True",
+    "20:36:16.838 cleanup: killed H PID=31428"
+  ],
+  "appPid": 31428,
+  "mainHwnd": "0x18F0AAC",
+  "gamePid": 13396,
+  "gameHwnd": "0x1B70898",
+  "embeddedDetected": true,
+  "hostHwnd": "0x8C0F5C",
+  "sentGameWmClose": true,
+  "gameGoneMs": 13357,
+  "hostGoneMs": 12466,
+  "mainForegroundMs": 12466,
+  "exitLogMs": 12466,
+  "exitLogLine": "[20:36:14] INFO  宿主自动关闭：游戏进程已退出（exit=0），自动关闭宿主并返回 GTBox 主界面。",
+  "samples": [
+    {
+      "ms": 4,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": false,
+      "fg": "0x1430EA8"
+    },
+    {
+      "ms": 9243,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": false,
+      "fg": "0x1430EA8"
+    },
+    {
+      "ms": 10071,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": false,
+      "fg": "0x1430EA8"
+    },
+    {
+      "ms": 10819,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": false,
+      "fg": "0x1430EA8"
+    },
+    {
+      "ms": 11372,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": false,
+      "fg": "0x1430EA8"
+    },
+    {
+      "ms": 11916,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": false,
+      "fg": "0x1430EA8"
+    },
+    {
+      "ms": 12466,
+      "gamePresent": true,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x18F0AAC"
+    },
+    {
+      "ms": 13357,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x18F0AAC"
+    }
+  ],
+  "appAliveAfter": true,
+  "mainVisibleAfter": true,
+  "mainIconicAfter": false,
+  "utwAfter": [],
+  "hostWindowsAfter": [
+    {
+      "title": "",
+      "hwndValue": 9244508
+    },
+    {
+      "title": "GTBox — 游戏翻译工作台",
+      "hwndValue": 26151596
+    }
+  ],
+  "foregroundAfter": "0x18F0AAC",
+  "mainForegroundAfter": true,
+  "autoCloseLogLines": [
+    "[20:36:14] INFO  宿主自动关闭：游戏进程已退出（exit=0），自动关闭宿主并返回 GTBox 主界面。"
+  ],
+  "autoCloseLogCount": 1,
+  "finishedAt": "2026-12-23T20:36:17.2538040+08:00"
+}

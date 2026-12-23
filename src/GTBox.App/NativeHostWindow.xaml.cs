@@ -154,7 +154,7 @@ public partial class NativeHostWindow : Window
             // 注意：仅在调用方已按 GTBOX_RGSS_INJECT=1 显式 opt-in 时才会走到这里；默认不加载探针 DLL。
             if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _) || !ReferenceEquals(_session, session)) { client.Dispose(); return; }
             await Task.Delay(30000);
-            if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _)) return;
+            if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _)) { try { client.Dispose(); } catch { } return; }
             // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
             // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
             // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
@@ -595,6 +595,7 @@ public partial class NativeHostWindow : Window
         WatchGameProcess(session);
         Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
             await TryEmbedAsync();
+            if (_hostClosed || _session is null) return;
             if (_session.IsEmbedded)
             {
                 ResizeSessionToHost();
@@ -709,10 +710,13 @@ public partial class NativeHostWindow : Window
     /// <summary>SetParent 可能卡在目标窗口的窗口管理器调用上，所以放到后台线程并加超时。</summary>
     private async Task<bool> TryEmbedAsync()
     {
-        if (_session is null || _host is null) return false;
+        var session = _session;
+        var host = _host;
+        if (session is null || host is null) return false;
         _embedFailed = false;
-        var task = Task.Run(() => _session.Embed(_host!.Hwnd));
+        var task = Task.Run(() => session.Embed(host.Hwnd));
         var done = await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(8)));
+        if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || _host is null || !ReferenceEquals(_host, host)) return false;
         if (done != task)
         {
             _embedFailed = true;
@@ -721,11 +725,12 @@ public partial class NativeHostWindow : Window
             return false;
         }
         var (ok, msg) = await task;
+        if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || _host is null || !ReferenceEquals(_host, host)) return false;
         Log(msg);
         _embedFailed = !ok;
         if (ok) _userDetached = false;
         ModeText.Text = ok
-            ? "已嵌入（父窗口 0x" + _host.Hwnd.ToString("X") + "）"
+            ? "已嵌入（父窗口 0x" + host.Hwnd.ToString("X") + "）"
             : "未能嵌入：" + msg;
         if (ok) ResizeSessionToHost();
         return ok;
@@ -901,15 +906,15 @@ private async Task ApplyCoreAsync(bool confirmedByOverlay)
         {
             Log("开始应用译文（写前自动备份）…");
             var (ok, msg) = await _apply();
+            if (_hostClosed) return;
             Log(msg);
             Notify(ok ? "已应用译文" : ("应用失败：" + msg), !ok);
         }
         catch (Exception ex)
         {
-            Log("应用失败：" + ex.Message);
-            Notify("应用失败：" + ex.Message, true);
+            if (!_hostClosed) { Log("应用失败：" + ex.Message); Notify("应用失败：" + ex.Message, true); }
         }
-        finally { _actionBusy = false; SetActionButtons(true); }
+        finally { _actionBusy = false; if (!_hostClosed) SetActionButtons(true); }
     }
 
     private async void OnRestoreClick(object sender, RoutedEventArgs e)
@@ -922,15 +927,15 @@ private async Task ApplyCoreAsync(bool confirmedByOverlay)
         try
         {
             var (ok, msg) = await _restore();
+            if (_hostClosed) return;
             Log(msg);
             Notify(ok ? "已还原最近备份" : ("还原没有完全成功：" + msg), !ok);
         }
         catch (Exception ex)
         {
-            Log("还原失败：" + ex.Message);
-            Notify("还原失败：" + ex.Message, true);
+            if (!_hostClosed) { Log("还原失败：" + ex.Message); Notify("还原失败：" + ex.Message, true); }
         }
-        finally { _actionBusy = false; SetActionButtons(true); }
+        finally { _actionBusy = false; if (!_hostClosed) SetActionButtons(true); }
     }
 
 private void SetActionButtons(bool enabled)
@@ -1182,6 +1187,7 @@ private void SetActionButtons(bool enabled)
         var exitCode = "?";
         try { exitCode = s.Process.ExitCode.ToString(); } catch { }
         Log("游戏进程已退出（exit=" + exitCode + "），自动关闭宿主并返回 GTBox 主界面。");
+        try { GTBox.Core.Log.Info("宿主自动关闭：游戏进程已退出（exit=" + exitCode + "），自动关闭宿主并返回 GTBox 主界面。"); } catch { }
         try { FitTimer.Stop(); _hwndWatch?.Stop(); _rgssMapTimer?.Stop(); } catch { }
         try { Close(); }
         catch (Exception ex) { Log("关闭宿主失败：" + ex.Message); ReturnToOwnerShell(); }

@@ -84,8 +84,9 @@ try {
  $app.Refresh(); $rec.appAliveAfter=$(-not $app.HasExited); $mw=[CompatTriage.WinProbe]::Info($main,$true); $rec.mainVisibleAfter=$mw.visible; $rec.mainIconicAfter=$mw.iconic
  $rec.utwAfter=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -eq 'UTW_Gothic-Win64-Shipping.exe'} | Select-Object ProcessId,ParentProcessId,ExecutablePath)
  $rec.hostWindowsAfter=@([CompatTriage.WinProbe]::WindowsOf(@($app.Id)) | Where-Object {$_.visible} | Select-Object title,hwndValue)
- if($lf){ $rec.hLogTail=@(Get-Content $lf.FullName -Encoding UTF8 | Select-Object -Last 14); Copy-Item $lf.FullName (Join-Path $ev ("$Tag-host.log")) -Force }
- Note "RESULT gameGone=$tGame hostGone=$tHost mainFg=$tFg exitLog=$tLog utwAfter=$($rec.utwAfter.Count) appAlive=$($rec.appAliveAfter)"
+ $rec.foregroundAfter=[CompatTriage.WinProbe]::Hex([CompatTriage.WinProbe]::GetForegroundWindow()); $rec.mainForegroundAfter=([CompatTriage.WinProbe]::GetForegroundWindow() -eq $main)
+ if($lf){ $allLines=@(Get-Content $lf.FullName -Encoding UTF8 | ForEach-Object { [string]$_ }); $rec.autoCloseLogLines=@($allLines | Where-Object { $_ -match '宿主自动关闭：游戏进程已退出（exit=' }); $rec.autoCloseLogCount=@($rec.autoCloseLogLines).Count; Copy-Item $lf.FullName (Join-Path $ev ("$Tag-host.log")) -Force }
+ Note "RESULT gameGone=$tGame hostGone=$tHost mainFg=$tFg exitLog=$tLog autoCloseLogCount=$($rec.autoCloseLogCount) mainFgAfter=$($rec.mainForegroundAfter) utwAfter=$($rec.utwAfter.Count) appAlive=$($rec.appAliveAfter)"
 } catch { $rec.error="$($_.Exception.Message)"; Note "ERROR $($rec.error)" }
 finally {
  try { if($app -and -not $app.HasExited){ Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue; Note "cleanup: killed H PID=$($app.Id)" } } catch {}

@@ -1,0 +1,57 @@
+# Round39 Host 退出后收口守卫 — 独立只读审查（2026-12-23）
+
+- **审查对象**：工作根 `H:\File\DeepSeek\GTBox` HEAD `ba8935dc`（1.87.54）；chona 未提交 diff（审查快照 **2026-12-23 20:37**）：产品代码**仅 `src\GTBox.App\NativeHostWindow.xaml.cs`（+16/-10，共 26 行变更）**；另有测试工具 `tools\compat-embed-host-exit\run-selfclose.ps1`（+5/-2，仅测试脚本，不属产品）及 untracked `tools\compat-embed-host-exit\`（build-debug/work/evidence）。
+- **权限/方法**：只读静态审查 + 读取 chona 的 r39 自检/真机证据；**未编译、未运行 GUI/游戏/Selftest、未改产品/脚本/联网**；唯一写入本报告。对照 Round38 审查 `docs\evidence\host-exit-confirm-review-2026-12-23.md` 与 `NativeHostWindow.xaml.cs`/`NativeEmbedSession.Embed`/Core.Log 实现。
+- **chona 运行证据（非本审查执行，已读文件核对）**：`selftest-r39-debug.log` 隔离 `--selftest` **1528/1528 PASS**（20:35:01；本轮未新增断言，与 Round38 Debug 基线相同）；`evidence\r39-selfclose.log/.out/.json` 与 `r39-host.log`：最终 Debug H PID31428，UIA 注入启动真实 UTW PID13396，嵌入 host `0x8C0F5C`/game `0x1B70898`；**只对内嵌游戏窗 PostMessage WM_CLOSE（20:36:02.008 result=True，未关宿主/未杀进程）** → 宿主自行消失 **hostGone=12466ms**（20:36:15.240）、主窗前台 `mainForegroundMs=12466`、`mainFgAfter=True`、`gameGone=13357ms`、`utwAfter=0`、`appAlive=True`；主日志文件 `r39-host.log` 含恰好一条 `[20:36:14] INFO 宿主自动关闭：游戏进程已退出（exit=0），自动关闭宿主并返回 GTBox 主界面。`（run 输出 `exitLog=12466, autoCloseLogCount=1`）；**无 OnClosing“强制结束/结束进程树”行**。另有既有的 `游戏窗口句柄失效：已重找 HWND=0x1B70898 并重新嵌入 → 游戏窗口已不存在` 一条（退出过程中 TryRecoverGameWindow 的既有日志，非失败关闭）。chona 20:40 补充：`r39-selfclose-result.json` 已瘦身至 **3,379B**、build/work 临时目录已清；`r39a`（关宿主旧路径，隔离数据）gameGone=3284ms/hostGone=3284ms/mainForeground=3284ms/returnedToMain True/残0/`autoCloseCount=0`，证明旧路径不误写自动关闭行；最终产品 diff 仍仅 NativeHostWindow +16/-10，`run-selfclose.ps1` +5/-2 为测试工具。
+
+## What this change does（这次改动做什么）
+
+仅收口 Round38 自动关闭后的边角：①`HandleGameExited` 在确认真退出并置 `_gameExitHandled` 后，除原 UI `Log` 外新增 `GTBox.Core.Log.Info("宿主自动关闭：游戏进程已退出（exit=…），自动关闭宿主并返回 GTBox 主界面。")`（try/catch）到持久主日志；②`TryEmbedAsync` 用本地 `session/host` 快照发起 `Embed`，在 `WhenAny` 后与 `await task` 后都检查 `_hostClosed`/`_session is null`/`_session`与`_host`未更换，否则直接 `return false` 不记 log/不改 `_embedFailed/_userDetached/ModeText`/不 Resize；`ModeText` 用快照 `host.Hwnd`；③`StartAsync` 在 `await TryEmbedAsync()` 后若 `_hostClosed || _session is null` 直接 return，跳过后续 RGSS/诊断/自动重排；④`ApplyCoreAsync`、`OnRestoreClick` 在 `await _apply()/_restore()` 后若 `_hostClosed` 直接 return（不 Log/Notify），catch 内仅 `!_hostClosed` 才 Log/Notify，finally 仍重置 `_actionBusy=false`、仅 `!_hostClosed` 才 `SetActionButtons(true)`；⑤RGSS 30 秒后退出/关闭分支 dispose `client`（try/catch）。
+
+## 结论（Verdict）
+
+**Ship。未发现 must-fix 阻断，也无过度改动。** 改动严格限定在 5 个收口点、仅一个产品文件；逻辑与 Round38 的确认门/轮询/OnClosing 流程一致，不改变用户操作语义；r39 真机自关已验证持久主日志 `exit=0` 单次落盘、宿主自动消失/回主窗/无残留。
+
+## Must fix（阻断项）
+
+无。
+
+## Should fix / Nice to have（非阻断）
+
+1. **RGSS client 仍非所有异常/成功路径都 Dispose（既有，本轮只补第二处 return）**（`NativeHostWindow.xaml.cs:144-174`）
+   - **What this is / Problem:** 新 diff 只把 `await Task.Delay(30000)` 后 `_hostClosed || HasActuallyExited(...)` 的 return 改为 `try { client.Dispose(); } catch { } return`；但 client 已创建后仍可能：`RgssCheats.BuildRubyScript`/`Regex.Replace`/`await Task.Run(() => client.Eval(snippet))` 抛异常 → 被外层 `catch (Exception ex) { Log("RGSS 注入不可用：…"); }` 捕获时未 Dispose client；以及 `r==0` 成功赋给 `_rgssInject` 后，在宿主关闭/Closed 时 grep 无 `_rgssInject?.Dispose()`（成功持有的桥也从未显式释放）。属 opt-in `GTBOX_RGSS_INJECT=1` 的既有资源缺口，非本轮引入、非阻断。
+   - **建议（后续）:** 将 client 创建后的逻辑用 `try/finally` 或标志位在未转交 `_rgssInject` 时 Dispose；`Closed`/`OnClosed` 释放 `_rgssInject`。**If skip:** RGSS opt-in 场景可能残留非托管桥/RAII 句柄到进程退出；不影响常规流程/自动关闭。非阻断。
+2. **`TryEmbedAsync` 的 `Task.Run(() => session.Embed(host.Hwnd))` 仍可能在宿主关闭后读取已销毁 HWND**（`:710-733`；`HostChild.Hwnd` 返回 `_hwnd`，`DestroyWindowCore` 未清空 `_hwnd`）
+   - **What this is / Problem:** 快照 `host` 防止了 `_host` 被替换后引用错误对象，但 closure 在线程池执行时 `host.Hwnd` 可能是已销毁窗口的旧数值句柄；`Embed` 的 `SetParent` 失败会返回 `(false,"SetParent 失败…")` 并 `RestoreStyle()`（不崩、不抛）；但若游戏进程仍存活而宿主被手动关闭，后台 Embed 可能对游戏窗口做一次 Style 修改/还原，与 OnClosing Stop 并发；这是既有 `Task.Run` 后台嵌入的竞态，guard 只是让 UI 不接收结果。另 `await task` 若 `Embed` 抛异常仍会沿 TryEmbedAsync→`OnReEmbedClick` async void 传播（TryEmbedAsync 无 catch；基线同样）；常规用户关闭时游戏已退出/即将 Stop，影响窗口很小。
+   - **建议（可选）:** 在 `Task.Run` 前取 `var hostHwnd = host.Hwnd` 作为值快照并避免在后台读 `HwndHost`；`await task` 用 try/catch 返回 false 记 log 防止 async void 未处理异常。**If skip:** 极端“嵌入中关宿主”可能有旧 HWND 失败日志或后台异常，无 UI 崩溃证据；非阻断。
+3. **`StartAsync` 收口只判 `_hostClosed || _session is null`，不判 `_session` 是否仍为本次 `session`**（`:597-599`）
+   - **What this is / Problem:** 若在 `await TryEmbedAsync()` 期间 `_session` 被 `RestartGameAsync`/重嵌替换为**非 null 的新会话**（而非关闭/清空），旧 StartAsync 会继续使用新的 `_session` 执行 RGSS 判断/DSI 诊断/自动重排，日志/自动重排可能作用到新会话（虽然通常 Restart 只在旧 StartAsync 结束后由 UI 触发）。本轮快照 TryEmbed 自身会因 `!ReferenceEquals(_session,session)` 返回 false，但 StartAsync 仅查 null，没有复核身份；属极窄重入路径、基线无守卫更宽松，不是新增函数回归。
+   - **建议（可选）:** StartAsync 保存 `var startedSession = session;` 并改为 `if (_hostClosed || !ReferenceEquals(_session, startedSession)) return;`。**If skip:** 仅极端并发 Restart 下旧 StartAsync 多做一次诊断/自动重排；非阻断。
+4. **`Apply/Restore` 关闭后只跳过 UI 副作用，不取消/不回滚后台用户操作**（`:883-934`）
+   - **What this is / Problem:** `_apply()/_restore()` 的 Task 仍完整执行并由 Core/VM 落盘；`await` 后 `_hostClosed` 只阻止 `Log/Notify/SetActionButtons`，`_actionBusy` 在 finally 正确归 false；这符合“语义保持（不中断写回/还原）”，但如果宿主关闭时操作失败，用户不会在已关闭的宿主界面看到失败提示（主界面日志/状态可能记录）。另 `finally` 在 closed 时跳过 `SetActionButtons(true)` 合理（窗口已关）；不会遗留 busy 阻止其它操作（`_actionBusy` 字段在窗口实例上，窗口关闭对象即弃）。
+   - **建议:** 无需改；若需要可在 `_hostClosed` 时把错误写入 `GTBox.Core.Log` 或主界面通知，但属产品交互选择。**If skip:** 关闭期间写回/还原结果不在宿主 UI 提示；非阻断。
+5. **证据与测试范围**：本轮 `HandleGameExited` 持久日志/`TryEmbed`/`StartAsync`/`Apply/Restore`/RGSS guard 均未新增自动断言；selftest 仍 1528/1528（只沿用 Round38 的 `ConfirmHostGameExit` 2 条 gate）。r39 真机证明持久行 `exit=0`、`autoCloseLogCount=1`、自动关宿主/回主窗；`r39-selfclose-result.json` 已由 chona 从膨胀的~97.7MB 重写为 **3,379B**，build/work 临时目录已清，`run-selfclose.ps1`(+5/-2) 为测试工具而非产品，提交前由 lead 决定归档/不提交；r39 仍未区分事件 vs `_hwndWatch` Tick 触发（日志只在 `HandleGameExited` 内，两条路径只经 handled 防重；r39 单次 count=1 支持只写一次），未测 apply/restore 关闭竞态、embed 超时后关闭、RGSS abort。属测试/证据卫生，不阻断。
+
+## 已确认通过（逐项）
+
+- **① 持久主日志仅一次/exit 合法/不泄密**：`HandleGameExited` 入口 `_hostClosed || _gameExitHandled` 双闸；身份校验、`ConfirmHostGameExit`（`HasActuallyExited`）确认真退出后才 `_gameExitHandled=true`；随后读 `exitCode = s.Process.ExitCode.ToString()`（try/catch→"?"）→ UI `Log(...)` → `try { GTBox.Core.Log.Info("宿主自动关闭：游戏进程已退出（exit=" + exitCode + "），自动关闭宿主并返回 GTBox 主界面。"); } catch { }` → 停 timer → `Close()`。`Core.Log.Info`（`GTBox.Core.AppEnvironment.cs:532-555`）在锁内 `File.AppendAllText(Path.Combine(AppPaths.LogsDir,"gtbox-YYYYMMDD.log"), ...)` 同步落盘、失败捕获不影响主流程；只含 exit code/固定中文文案，无路径/密钥/用户数据；调用在 Close 前、单次 `HandleGameExited` 内，重复事件/轮询由 `_gameExitHandled/_hostClosed` 阻止 → 只写一次。r39 真机日志文件确有 `exit=0` 一行且 `autoCloseLogCount=1`，验证了落盘与单次（该 run）；exit code 读取/“恰好一次”在重复事件压力下仍为代码保证（未独立合成压测）。
+- **② TryEmbedAsync 快照/closed/替换/超时**：`var session=_session; var host=_host;` null 检查后 `_embedFailed=false`；`Task.Run(() => session.Embed(host.Hwnd))` 使用快照不再捕获可变字段；`Task.WhenAny(task, Delay(8s))` 返回后及 `await task` 完成后两次检查 `_hostClosed || _session is null || !ReferenceEquals(_session,session) || _host is null || !ReferenceEquals(_host,host)` → true 立即 `return false`，**不写 Log、不改 `_embedFailed`/`_userDetached`/`ModeText`、不 Resize**（避免关闭后访问 UI/旧会话状态）；`ModeText` 的父窗口显示改用快照 `host.Hwnd`（与 `_host` 一致）；超时分支仍 `_embedFailed=true`+Log+ModeText+return false，未改变“未嵌入按外部窗口运行”；`done==task` 正常路径 `await task` 后再次守卫，成功才 ResizeSessionToHost（其自身还检查 `_session is { IsEmbedded: true }`）；后台 `Embed` 失败返回 false/恢复样式；无新阻塞/无跨线程 UI 访问（await 回 UI 线程）。`TryEmbedAsync` 被 StartAsync 和 OnReEmbedClick 调用，返回 false 均安全。**快照/守卫逻辑正确（残余见 Should-fix #2）。**
+- **③ StartAsync 收口**：`await TryEmbedAsync(); if (_hostClosed || _session is null) return;` 位于 RGSS 启动、DPI 诊断、自动重排、自测清理之前；自动关闭/OnClosing 已停 timer/Stop/Dispose/置 `_session=null` 时旧 StartAsync 直接结束，不再触发 `_session.IsEmbedded` NRE（Round38 遗留）、不再启动 RGSS 或自动重排、不再访问已关闭控件；`using startCts`/`finally waitingTimer.Stop` 已正常释放；返回前没有未清理的额外资源（进程由 OnClosing Stop 清理）；非自动测试模式下安全。**已解决上轮指出的 loading-exit NRE 路径。**
+- **④ Apply/Restore 关闭守卫**：`ApplyCoreAsync` 在 `await _apply()` 后 `if (_hostClosed) return;`；catch 仅在 `!_hostClosed` 时 `Log/Notify`；finally `_actionBusy=false` 无条件复位、`SetActionButtons(true)` 仅在 `!_hostClosed` 调用；`OnRestoreClick` 同样对 `_restore()` 加持守卫。用户点击触发的写回/还原后台 Task 仍执行完并落盘（未改变语义），仅关闭后不碰已关闭窗口的日志/通知/按钮；`_actionBusy` 不会卡死（reset 无条件），关闭期间不会遗留按钮状态问题；无新异常路径；符合“await后closed守卫”目标。
+- **⑤ RGSS Dispose**：第二处 `if (_hostClosed || HasActuallyExited(...)) { try { client.Dispose(); } catch { } return; }` 覆盖了宿主关闭与真退出两种提前 return；client.Dispose 异常被吞不阻断辅助线程返回；Eval 非 0 分支仍 `client.Dispose()`；成功 `r==0` 转交 `_rgssInject`（后续生命周期问题见 Should-fix #1）。两处 `HasActuallyExited` 语义正确（运行中/fake True 不误判退出，继续等待/注入）。
+- **不越界/无回归**：产品 diff 仅 `NativeHostWindow.xaml.cs` +16/-10；未改 NativeEmbedSession/Core/SelfTest/XAML/版本；`git status` 的 `run-selfclose.ps1` 修改为测试脚本 +5/-2，不属产品；未见新增字段/命令/行为改变，无过度重构；原 `WatchGameProcess`/`_hwndWatch`/确认门/OnClosing 逻辑未动（仅补日志与前置 guard），与 Round38 Ship 结论兼容。selftest 1528/1528（Debug；未新增测试），r39 真机自关证据有效（日志行+hostGone/gameGone/残0/主窗前台/autoCloseLogCount=1；result JSON 已瘦身3,379B；r39a旧路径 autoCloseCount=0 无误写）。
+
+## 未验/风险（如实）
+
+- 本审查未编译/未运行；只读了 chona 成果日志 `r39-host.log`/`r39-run.out`/`selftest-r39-debug.log` 片段、静态 diff；未独立复核构建产物哈希/版本一致性。r39 的 `r39-selfclose-result.json` 原97.7MB版未完整解析，chona 已重写为3,379B；本审查采信 `r39-run.out`/log 摘要字段（已核对文件存在/日志原文/瘦身后大小）。
+- 未真机验证：`TryEmbedAsync` 在关闭/重嵌/Delach 并发时的行为（r39 是嵌入完成后游戏自退，不是嵌入中途关宿主）；`Apply/Restore` 中途关宿主（仍执行后台操作但跳过 UI 证据）；`StartAsync` 非 null `_session` 并发替换极端路径；`TryEmbedAsync` await task 异常/超时后后台 Embed 完成；RGSS 真实断开/异常路径；fake HasExited=True 误报仍由 Round38 门自检静态保障。
+- r39 真机日志显示宿主消失 `12466ms` 先于 CIM `gameGone=13357ms`（进程退出信号常规先于对象从列表移除），持久日志 `exit=0` 与 `autoCloseLogCount=1` 已落盘；但无法仅凭日志区分该次自动关闭由 Exited 事件还是 `_hwndWatch` Tick 轮询触发（两者在同一 `HandleGameExited` 路径并受 handled 单次约束）；未额外压测重复事件下日志恰好一条（代码闸门保证）。
+- 未验高 DPI/高负载；r39 测试脚本曾因采样数组写出97.7MB result，chona 已瘦身为3,379B并清理 build/work，当前仅剩 evidence/r39*（非产品工具产物）；测试工具 run-selfclose.ps1 的修改是否随提交由 lead 决定（非产品要求）。
+
+## 证据行号索引（最终工作树）
+
+- `src\GTBox.App\NativeHostWindow.xaml.cs`（HEAD ba8935dc + 未提交 diff）：RGSS 第二次提前 return dispose :154-157；StartAsync TryEmbed 后 guard :595-599（`await TryEmbedAsync(); if (_hostClosed || _session is null) return;`）；`TryEmbedAsync` :710-735（快照 :712-713；`Task.Run` :716；After-WhenAny guard :718；超时 :719-725；After-await guard :727；快照 host.Hwnd :731）；`ApplyCoreAsync` :883-916（await 后 closed guard :906-909；catch/finally :910-916）；`OnRestoreClick` :920-940+（await 后 guard、catch/finally）；`HandleGameExited` :1176-1190（确认门 :1182、ExitCode :1185、UI Log :1186、新增 `GTBox.Core.Log.Info` :1187、停 timer/Close :1188-1190）；`ConfirmHostGameExit` :1194-1199；`Log(string)` :176-183（仅 UI LogText，不落文件，因此新增 Core.Log.Info）；`HostChild.Hwnd/_hwnd` :1264-1277。
+- `src\GTBox.Core\AppEnvironment.cs`：`Log.Info/Write` :532-555（锁+LogsDir/gtbox-YYYYMMDD.log AppendAllText、异常吞）。
+- 证据：`tools\compat-embed-host-exit\evidence\{r39-host.log（exit=0 自动关闭行唯一）、r39-run.out（RESULT gameGone=13357 hostGone=12466 mainFg=12466 exitLog=12466 autoCloseLogCount=1 utwAfter=0 appAlive=True）、r39-selfclose.log、selftest-r39-debug.log（1528/1528 PASS）、r39a-host.log/r39a-out.log（旧关宿主路径 autoCloseCount=0）、r39-selfclose-result.json（chona重写后3,379B）}`；`tools\compat-embed-host-exit\run-selfclose.ps1` 为本轮测试脚本改动 +5/-2（不属产品）。
+- 参考：Round38 审查 `docs\evidence\host-exit-confirm-review-2026-12-23.md`、Round38 真机 r38b2 证据、`NativeEmbedSession.Embed` :648-727（SetParent 失败 RestoreStyle 返回 false）与 `NativeEmbedSession.HasActuallyExited`。
+- 本轮只写本报告；未改产品/脚本/配置，未 commit/push/Release/联网，未碰真实游戏/库。
