@@ -24,5 +24,9 @@
 ## 2. 本轮其它（如适用）
 - 无其它产品/工具改动超出上述范围；`run-utw-coldclose.ps1`仅新增`utw_zein`样本条目；新增`summarize_r31.py`与r31证据小文本；临时Debug build/selftest目录已删除不提交。
 
-## 3. 最终交付（待构建补齐）
-- 版本1.87.47；产品仅 `NativeEmbedSession.cs`(+95/-8)、`SelfTest.EmbedDisplay.cs`(+22) + 版本号7文件 + tools/报告/证据。待主代理正式构建/安装H/selftest/UIA/commit/镜像同步；**H工作根dist仅留1.87.47；镜像当前1.87.42–46五版满上限，新增1.87.47后必须删最旧1.87.42，保留1.87.43–1.87.47五版**；未push/Release/签名（上次授权已用，本轮无新授权）。
+
+## 3. 最终交付记录（2026-12-23 14:46）
+- 提交 `1136e43715bca4114323c2af60ea4f8a4c83800a`（1.87.47；docs收尾提交后续补记）。**产品源码仅2文件**：`NativeEmbedSession.cs`(+95/-8)、`SelfTest.EmbedDisplay.cs`(+22，4新断言)；其它为版本号7文件、tools（`run-utw-coldclose.ps1`加`utw_zein`样本+1、`summarize_r31.py`、r31证据小文本）、报告。
+- H安装版（Setup来自干净1136e437）：GUI/CLI **1.87.47+1136e43715bca4114323c2af60ea4f8a4c83800a**；**H selftest 首次1518/1518 PASS exit0**（`H:\File\DeepSeek\gtbox-audit-20261224\h18747-selftest\logs\selftest-20261223-144400.log`，H1.87.46基线1514+本轮4新断言=1518）；H库**80条/失效0**；H发布UIA **95/95 PASS、6/6页、exit0**（`round51-uia-smoke-H18747`一次通过）。fresh Debug最终1515/1515 PASS（本机该fresh Debug构建总数，同含全部4新断言；`tools\compat-utw-coldclose\evidence\selftest-r31-debug.log`）。
+- 产物：GTBox-1.87.47-Setup.exe **95,860,240B（91.4MB）**；zip **105,125,069B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.46部件，只留1.87.47（1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 已删最旧1.87.42，保留 1.87.43 / 1.87.44 / 1.87.45 / 1.87.46 / 1.87.47 共5版（前5版上限）**，最新1.87.47包已复制；镜像git随后ff-only到H仓库docs收尾提交；**本轮未push GitHub/未Release/未签名**（上次授权已用，无新授权；GitHub公开最新仍v1.87.44、远端main仍c6a67c54；本地dist gtbox-update.json仍指向公开v1.87.44清单，1.87.47未对外发布）。
+- 本轮真实改动：真实UTW泽恩房间两轮目录before57/after57 changed0/removed0；无副本/无额外备份/未编辑游戏；未改H真实库。H1.87.47最终仅H selftest首次/UIA/版本确认，未用最终H重跑真实游戏；真实真机验证用含本轮修改的fresh Debug（r31zein pre-HasActuallyExited、r31zein2 post-HasActuallyExited warm）；**post-fix HasActuallyExited 的真冷幽灵路径尚未实机复测，需下一次全新极冷样本确认**；若仍win32=5滞留>120s属shortcut已知边界。
