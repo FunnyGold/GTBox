@@ -202,6 +202,8 @@ public static partial class SelfTest
             {
                 var stillRunning = !NativeEmbedSession.HasActuallyExited(suspendedB, out var suspendedDetail);
                 Check("关闭清理：仍挂起运行的合成子进程 HasActuallyExited 为 false", stillRunning, suspendedDetail);
+                var hostGateRejectsRunning = !NativeHostWindow.ConfirmHostGameExit(suspendedB, out var hostGateDetail);
+                Check("关闭清理：宿主退出确认门拒绝仍挂起/未退出的进程（不自动关宿主）", hostGateRejectsRunning, hostGateDetail);
                 var ftB = NativeEmbedSession.GetProcessStartFileTime(suspendedB.Id);
                 var killed = NativeEmbedSession.KillOwnedProcessNow(suspendedB, ftB, out var killDetail);
                 Check("关闭清理：KillOwnedProcessNow 终止挂起子进程（.NET Kill(true) 或 Win32 fallback）",
@@ -214,6 +216,8 @@ public static partial class SelfTest
                 var endedByClose = NativeEmbedSession.EndLaunchedProcess(suspendedC, IntPtr.Zero, 50);
                 var confirmedC = NativeEmbedSession.HasActuallyExited(suspendedC, out var closedDetail);
                 Check("关闭清理：EndLaunchedProcess 强制结束挂起子进程并确认退出", endedByClose && confirmedC, closedDetail);
+                var hostGateAcceptsExited = NativeHostWindow.ConfirmHostGameExit(suspendedC, out var hostGateExitDetail);
+                Check("关闭清理：宿主退出确认门仅在进程真实退出后放行", hostGateAcceptsExited, hostGateExitDetail);
             }
             else Check("关闭清理：EndLaunchedProcess 强制结束挂起子进程并确认退出", false, "CREATE_SUSPENDED 失败");
         }

@@ -1,0 +1,358 @@
+{
+    "tool":  "tools/compat-ui-transfer/e2e-r38/run-export-e2e.ps1",
+    "phase":  "A-export",
+    "startedStamp":  "20261223-195158",
+    "finishedAt":  "2026-12-23T19:52:50.9886801+08:00",
+    "hexe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "hVersion":  "1.87.53.0",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-A-full",
+    "outDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full",
+    "results":  [
+                    {
+                        "aid":  "ExportFormatCsv",
+                        "key":  "csv",
+                        "label":  "CSV 表格",
+                        "startedAt":  "2026-12-23T19:52:10.3462035+08:00",
+                        "verdict":  "PASS",
+                        "exportPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.csv",
+                        "nativeTitle":  "导出 CSV（Excel 编辑）",
+                        "nativeHwnd":  "0x1D0F16",
+                        "dialogTitle":  "GTBox 译文交换",
+                        "dialogButtons":  [
+                                              "导出为 CSV 表格|ExportFormatCsv",
+                                              "导出为 JSONL 行式|ExportFormatJsonl",
+                                              "导出为 分片 CSV 索引|ExportFormatSplit",
+                                              "导出为 JSON 交换|ExportFormatJson",
+                                              "导出为 资产包 .gtbpack|ExportFormatAssetPack",
+                                              "导出为 汉化补丁 .gtboxpatch|ExportFormatGamePatch",
+                                              "取消|TransferCancel"
+                                          ],
+                        "dialogTexts":  [
+                                            "GTBOX",
+                                            " · 译文交换",
+                                            "导出译文",
+                                            "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：",
+                                            "CSV 表格",
+                                            "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                            "JSONL 行式",
+                                            "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                            "分片 CSV 索引",
+                                            "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                            "JSON 交换",
+                                            "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                            "资产包 .gtbpack",
+                                            "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                            "汉化补丁 .gtboxpatch",
+                                            "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                            "取消"
+                                        ],
+                        "infoTitle":  "GTBOX  · 通知 GTBox 已导出 16838 条。\n· 同目录还写了一份 Ashfall_full.glossary.tsv（术语表）\n\n填好译文后点「导入译文」回来。CSV 可以直接用 Excel 打开（UTF-8 BOM）。 知道了",
+                        "infoTexts":  [
+                                          "GTBOX",
+                                          " · 通知",
+                                          "GTBox",
+                                          "已导出 16838 条。\n· 同目录还写了一份 Ashfall_full.glossary.tsv（术语表）\n\n填好译文后点「导入译文」回来。CSV 可以直接用 Excel 打开（UTF-8 BOM）。",
+                                          "知道了"
+                                      ],
+                        "infoButtons":  [
+                                            "知道了|OkButton"
+                                        ],
+                        "notes":  [
+                                      "filenameEditAfterTyping=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.csv",
+                                      "infoDialogClosed=True"
+                                  ],
+                        "outputExists":  true,
+                        "outputBytes":  2487539,
+                        "elapsedMs":  7272
+                    },
+                    {
+                        "aid":  "ExportFormatJsonl",
+                        "key":  "jsonl",
+                        "label":  "JSONL 行式",
+                        "startedAt":  "2026-12-23T19:52:17.6510403+08:00",
+                        "verdict":  "PASS",
+                        "exportPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.jsonl",
+                        "nativeTitle":  "导出 JSONL（每行一条，带 id）",
+                        "nativeHwnd":  "0xD20E62",
+                        "dialogTitle":  "GTBox 译文交换",
+                        "dialogButtons":  [
+                                              "导出为 CSV 表格|ExportFormatCsv",
+                                              "导出为 JSONL 行式|ExportFormatJsonl",
+                                              "导出为 分片 CSV 索引|ExportFormatSplit",
+                                              "导出为 JSON 交换|ExportFormatJson",
+                                              "导出为 资产包 .gtbpack|ExportFormatAssetPack",
+                                              "导出为 汉化补丁 .gtboxpatch|ExportFormatGamePatch",
+                                              "取消|TransferCancel"
+                                          ],
+                        "dialogTexts":  [
+                                            "GTBOX",
+                                            " · 译文交换",
+                                            "导出译文",
+                                            "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：",
+                                            "CSV 表格",
+                                            "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                            "JSONL 行式",
+                                            "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                            "分片 CSV 索引",
+                                            "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                            "JSON 交换",
+                                            "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                            "资产包 .gtbpack",
+                                            "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                            "汉化补丁 .gtboxpatch",
+                                            "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                            "取消"
+                                        ],
+                        "infoTitle":  "GTBOX  · 通知 GTBox 已导出 16838 条。\n· 同目录还写了一份 Ashfall_full.glossary.tsv（术语表）\n\n填好译文后点「导入译文」回来。CSV 可以直接用 Excel 打开（UTF-8 BOM）。 知道了",
+                        "infoTexts":  [
+                                          "GTBOX",
+                                          " · 通知",
+                                          "GTBox",
+                                          "已导出 16838 条。\n· 同目录还写了一份 Ashfall_full.glossary.tsv（术语表）\n\n填好译文后点「导入译文」回来。CSV 可以直接用 Excel 打开（UTF-8 BOM）。",
+                                          "知道了"
+                                      ],
+                        "infoButtons":  [
+                                            "知道了|OkButton"
+                                        ],
+                        "notes":  [
+                                      "filenameEditAfterTyping=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.jsonl",
+                                      "infoDialogClosed=True"
+                                  ],
+                        "outputExists":  true,
+                        "outputBytes":  3330026,
+                        "elapsedMs":  6305
+                    },
+                    {
+                        "aid":  "ExportFormatJson",
+                        "key":  "json",
+                        "label":  "JSON 交换",
+                        "startedAt":  "2026-12-23T19:52:23.9591947+08:00",
+                        "verdict":  "PASS",
+                        "exportPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.json",
+                        "nativeTitle":  "导出 JSON（{原文: 译文}）",
+                        "nativeHwnd":  "0xE00D84",
+                        "dialogTitle":  "GTBox 译文交换",
+                        "dialogButtons":  [
+                                              "导出为 CSV 表格|ExportFormatCsv",
+                                              "导出为 JSONL 行式|ExportFormatJsonl",
+                                              "导出为 分片 CSV 索引|ExportFormatSplit",
+                                              "导出为 JSON 交换|ExportFormatJson",
+                                              "导出为 资产包 .gtbpack|ExportFormatAssetPack",
+                                              "导出为 汉化补丁 .gtboxpatch|ExportFormatGamePatch",
+                                              "取消|TransferCancel"
+                                          ],
+                        "dialogTexts":  [
+                                            "GTBOX",
+                                            " · 译文交换",
+                                            "导出译文",
+                                            "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：",
+                                            "CSV 表格",
+                                            "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                            "JSONL 行式",
+                                            "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                            "分片 CSV 索引",
+                                            "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                            "JSON 交换",
+                                            "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                            "资产包 .gtbpack",
+                                            "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                            "汉化补丁 .gtboxpatch",
+                                            "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                            "取消"
+                                        ],
+                        "infoTitle":  "GTBOX  · 通知 GTBox 已导出 16838 条。\n· 同目录还写了一份 Ashfall_full.glossary.tsv（术语表）\n\n填好译文后点「导入译文」回来。CSV 可以直接用 Excel 打开（UTF-8 BOM）。 知道了",
+                        "infoTexts":  [
+                                          "GTBOX",
+                                          " · 通知",
+                                          "GTBox",
+                                          "已导出 16838 条。\n· 同目录还写了一份 Ashfall_full.glossary.tsv（术语表）\n\n填好译文后点「导入译文」回来。CSV 可以直接用 Excel 打开（UTF-8 BOM）。",
+                                          "知道了"
+                                      ],
+                        "infoButtons":  [
+                                            "知道了|OkButton"
+                                        ],
+                        "notes":  [
+                                      "filenameEditAfterTyping=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.json",
+                                      "infoDialogClosed=True"
+                                  ],
+                        "outputExists":  true,
+                        "outputBytes":  1596011,
+                        "elapsedMs":  6358
+                    },
+                    {
+                        "aid":  "ExportFormatAssetPack",
+                        "key":  "assetpack",
+                        "label":  "资产包 .gtbpack",
+                        "startedAt":  "2026-12-23T19:52:30.3209197+08:00",
+                        "verdict":  "PASS",
+                        "exportPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtbpack",
+                        "nativeTitle":  "导出翻译记忆+术语资产包",
+                        "nativeHwnd":  "0xE20D84",
+                        "dialogTitle":  "GTBox 译文交换",
+                        "dialogButtons":  [
+                                              "导出为 CSV 表格|ExportFormatCsv",
+                                              "导出为 JSONL 行式|ExportFormatJsonl",
+                                              "导出为 分片 CSV 索引|ExportFormatSplit",
+                                              "导出为 JSON 交换|ExportFormatJson",
+                                              "导出为 资产包 .gtbpack|ExportFormatAssetPack",
+                                              "导出为 汉化补丁 .gtboxpatch|ExportFormatGamePatch",
+                                              "取消|TransferCancel"
+                                          ],
+                        "dialogTexts":  [
+                                            "GTBOX",
+                                            " · 译文交换",
+                                            "导出译文",
+                                            "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：",
+                                            "CSV 表格",
+                                            "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                            "JSONL 行式",
+                                            "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                            "分片 CSV 索引",
+                                            "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                            "JSON 交换",
+                                            "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                            "资产包 .gtbpack",
+                                            "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                            "汉化补丁 .gtboxpatch",
+                                            "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                            "取消"
+                                        ],
+                        "infoTitle":  "GTBOX  · 通知 GTBox 已导出翻译记忆+术语资产包：\nH:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtbpack\n\n术语 2 条；翻译记忆 16838 条（已译句子，未译/空译文不导出）\n大小 734,293 字节 · 格式版本 v1\n\n包内只含术语和已译句子，不包含 API Key、翻译缓存、项目路径或设置。\n导入到另一个项目后，同语言对、原文逐字相同的句子会直接复用译文，不再调用翻译引擎。 知道了",
+                        "infoTexts":  [
+                                          "GTBOX",
+                                          " · 通知",
+                                          "GTBox",
+                                          "已导出翻译记忆+术语资产包：\nH:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtbpack\n\n术语 2 条；翻译记忆 16838 条（已译句子，未译/空译文不导出）\n大小 734,293 字节 · 格式版本 v1\n\n包内只含术语和已译句子，不包含 API Key、翻译缓存、项目路径或设置。\n导入到另一个项目后，同语言对、原文逐字相同的句子会直接复用译文，不再调用翻译引擎。",
+                                          "知道了"
+                                      ],
+                        "infoButtons":  [
+                                            "知道了|OkButton"
+                                        ],
+                        "notes":  [
+                                      "filenameEditAfterTyping=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtbpack",
+                                      "infoDialogClosed=True"
+                                  ],
+                        "outputExists":  true,
+                        "outputBytes":  734293,
+                        "elapsedMs":  6802
+                    },
+                    {
+                        "aid":  "ExportFormatGamePatch",
+                        "key":  "gamepatch",
+                        "label":  "汉化补丁 .gtboxpatch",
+                        "startedAt":  "2026-12-23T19:52:37.1258224+08:00",
+                        "verdict":  "PASS",
+                        "exportPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtboxpatch",
+                        "nativeTitle":  "导出可分享汉化补丁包",
+                        "nativeHwnd":  "0x1BC0BF4",
+                        "dialogTitle":  "GTBox 译文交换",
+                        "dialogButtons":  [
+                                              "导出为 CSV 表格|ExportFormatCsv",
+                                              "导出为 JSONL 行式|ExportFormatJsonl",
+                                              "导出为 分片 CSV 索引|ExportFormatSplit",
+                                              "导出为 JSON 交换|ExportFormatJson",
+                                              "导出为 资产包 .gtbpack|ExportFormatAssetPack",
+                                              "导出为 汉化补丁 .gtboxpatch|ExportFormatGamePatch",
+                                              "取消|TransferCancel"
+                                          ],
+                        "dialogTexts":  [
+                                            "GTBOX",
+                                            " · 译文交换",
+                                            "导出译文",
+                                            "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：",
+                                            "CSV 表格",
+                                            "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                            "JSONL 行式",
+                                            "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                            "分片 CSV 索引",
+                                            "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                            "JSON 交换",
+                                            "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                            "资产包 .gtbpack",
+                                            "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                            "汉化补丁 .gtboxpatch",
+                                            "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                            "取消"
+                                        ],
+                        "infoTitle":  "GTBOX  · 通知 GTBox 已导出可分享汉化补丁包：\nH:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtboxpatch\n\n含 16808 条已译文本（只导出原文/译文与定位元数据，822,630 字节）。\n语言对：ja → zh-CN；引擎：twine\n跳过控制码结构不一致的译文 30 条\n\n包内不包含游戏资源、可执行文件、存档、API Key、翻译缓存或任何绝对路径。\n导出不会修改游戏文件；接收方导入补丁后也需自行点「写回游戏文件…」。 知道了",
+                        "infoTexts":  [
+                                          "GTBOX",
+                                          " · 通知",
+                                          "GTBox",
+                                          "已导出可分享汉化补丁包：\nH:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtboxpatch\n\n含 16808 条已译文本（只导出原文/译文与定位元数据，822,630 字节）。\n语言对：ja → zh-CN；引擎：twine\n跳过控制码结构不一致的译文 30 条\n\n包内不包含游戏资源、可执行文件、存档、API Key、翻译缓存或任何绝对路径。\n导出不会修改游戏文件；接收方导入补丁后也需自行点「写回游戏文件…」。",
+                                          "知道了"
+                                      ],
+                        "infoButtons":  [
+                                            "知道了|OkButton"
+                                        ],
+                        "notes":  [
+                                      "filenameEditAfterTyping=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\Ashfall_full.gtboxpatch",
+                                      "infoDialogClosed=True"
+                                  ],
+                        "outputExists":  true,
+                        "outputBytes":  822630,
+                        "elapsedMs":  6893
+                    },
+                    {
+                        "aid":  "ExportFormatSplit",
+                        "key":  "split",
+                        "label":  "分片 CSV 索引",
+                        "startedAt":  "2026-12-23T19:52:44.0232088+08:00",
+                        "verdict":  "PASS",
+                        "exportPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\split-parent\\Ashfall RPG v0.6.4_分片_20261223-195248",
+                        "nativeTitle":  "选择导出目录（每份数据文件会生成一个 CSV）",
+                        "nativeHwnd":  "0x6D0F46",
+                        "dialogTitle":  "GTBox 译文交换",
+                        "dialogButtons":  [
+                                              "导出为 CSV 表格|ExportFormatCsv",
+                                              "导出为 JSONL 行式|ExportFormatJsonl",
+                                              "导出为 分片 CSV 索引|ExportFormatSplit",
+                                              "导出为 JSON 交换|ExportFormatJson",
+                                              "导出为 资产包 .gtbpack|ExportFormatAssetPack",
+                                              "导出为 汉化补丁 .gtboxpatch|ExportFormatGamePatch",
+                                              "取消|TransferCancel"
+                                          ],
+                        "dialogTexts":  [
+                                            "GTBOX",
+                                            " · 译文交换",
+                                            "导出译文",
+                                            "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：",
+                                            "CSV 表格",
+                                            "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                            "JSONL 行式",
+                                            "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                            "分片 CSV 索引",
+                                            "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                            "JSON 交换",
+                                            "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                            "资产包 .gtbpack",
+                                            "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                            "汉化补丁 .gtboxpatch",
+                                            "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                            "取消"
+                                        ],
+                        "infoTitle":  "GTBOX  · 通知 GTBox 导出完成：1 个文件、16838 条。\n\nH:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\split-parent\\Ashfall RPG v0.6.4_分片_20261223-195248\n\n整套分片请通过「导入译文」选择 _index.csv（一次导入全部）；只改了一张分片时直接选该 CSV，只导入该片、不会覆盖其它分片。\n· 目录里有一份 .glossary.tsv（术语表） 知道了",
+                        "infoTexts":  [
+                                          "GTBOX",
+                                          " · 通知",
+                                          "GTBox",
+                                          "导出完成：1 个文件、16838 条。\n\nH:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\split-parent\\Ashfall RPG v0.6.4_分片_20261223-195248\n\n整套分片请通过「导入译文」选择 _index.csv（一次导入全部）；只改了一张分片时直接选该 CSV，只导入该片、不会覆盖其它分片。\n· 目录里有一份 .glossary.tsv（术语表）",
+                                          "知道了"
+                                      ],
+                        "infoButtons":  [
+                                            "知道了|OkButton"
+                                        ],
+                        "notes":  [
+                                      "folderDialogClosed=True",
+                                      "infoDialogClosed=True"
+                                  ],
+                        "outputExists":  true,
+                        "outputBytes":  0,
+                        "elapsedMs":  6653
+                    }
+                ],
+    "fatal":  null,
+    "existingOtherGtbox":  [
+
+                           ]
+}

@@ -1,0 +1,299 @@
+{
+  "tag": "r38b2",
+  "startedAt": "2026-12-23T19:48:27.0555676+08:00",
+  "hostExe": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-embed-host-exit\\build-debug\\GTBox.exe",
+  "sourceData": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\utw_kuro-h18745-r38a",
+  "appPid": 22996,
+  "gamePid": 31012,
+  "mainHwnd": "0x240F4C",
+  "gameHwnd": "0x13B0B1E",
+  "hostHwnd": "0xF40C1A",
+  "embeddedDetected": true,
+  "sentGameWmClose": true,
+  "gameGoneMs": 13294,
+  "hostGoneMs": 12502,
+  "mainForegroundMs": 4,
+  "exitLogMs": -1,
+  "exitLogLine": "",
+  "appAliveAfter": true,
+  "mainVisibleAfter": true,
+  "mainIconicAfter": false,
+  "utwAfter": [],
+  "samples": [
+    {
+      "ms": 4,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 7154,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 7907,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 8655,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 9423,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 10173,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 10921,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 11456,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 11987,
+      "gamePresent": true,
+      "hostAlive": true,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 12502,
+      "gamePresent": true,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 13294,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 13997,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 14716,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 15424,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 16137,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 16872,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 17596,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 18314,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 19032,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 19752,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 20486,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 21206,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 21924,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 22641,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 23359,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 24078,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 24815,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 25548,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 26265,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 27001,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 27734,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 28454,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 29205,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    },
+    {
+      "ms": 29954,
+      "gamePresent": false,
+      "hostAlive": false,
+      "mainFg": true,
+      "fg": "0x240F4C"
+    }
+  ],
+  "finishedAt": "2026-12-23T19:49:09.5016383+08:00",
+  "events": [
+    "19:48:27.726 H Debug started PID=22996",
+    "19:48:29.821 main hwnd=0x240F4C",
+    "19:48:31.826 clicked 注入运行 at 735,573",
+    "19:48:32.886 UTW appeared PID=31012 t+1.05s",
+    "19:48:36.058 UTW MainWindowHandle=0x13B0B1E",
+    "19:48:36.188 embeddedDetected=True gameHwnd=0x13B0B1E",
+    "19:48:37.486 hostHwnd=0xF40C1A title=GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+    "19:48:37.534 sent WM_CLOSE to game hwnd=0x13B0B1E result=True",
+    "19:48:44.557 main foreground ms=4",
+    "19:48:50.725 host gone ms=12502",
+    "19:48:51.168 game gone ms=13294",
+    "19:49:09.053 RESULT gameGone=13294 hostGone=12502 mainFg=4 exitLog=-1 utwAfter=0 appAlive=True",
+    "19:49:09.130 cleanup: killed H PID=22996"
+  ],
+  "hostWindowsAfter": [
+    {
+      "title": "",
+      "hwndValue": 9309850
+    },
+    {
+      "title": "GTBox — 游戏翻译工作台",
+      "hwndValue": 2363212
+    }
+  ],
+  "hLogTail": [
+    "[19:38:34] INFO  [接管检查] 扫描 304 个进程，可读路径 288，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe",
+    "[19:38:34] INFO  [启动器追踪] 启动前快照：可见进程 304 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+    "[19:38:46] INFO  已把全屏窗口降级为窗口：1536×864 @(192,108)",
+    "[19:38:46] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比",
+    "[19:38:55] INFO  会话进程未响应关闭请求，强制结束进程树 PID=8836",
+    "[19:48:32] INFO  [接管检查] 扫描 302 个进程，可读路径 285，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe",
+    "[19:48:32] INFO  [启动器追踪] 启动前快照：可见进程 302 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+    "[19:48:36] INFO  已把全屏窗口降级为窗口：1536×864 @(192,108)",
+    "[19:48:36] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比"
+  ]
+}

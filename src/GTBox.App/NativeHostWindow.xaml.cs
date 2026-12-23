@@ -110,6 +110,12 @@ public partial class NativeHostWindow : Window
         _hwndWatch = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1500) };
         _hwndWatch.Tick += (_, _) =>
         {
+            // 退出确认兜底：Exited 事件可能误报/漏报或订阅前已退出；每 1.5s 用 HasActuallyExited 确认，真退出才自动关闭宿主。
+            if (_hostClosed || _gameExitHandled) return;
+            var watchedSession = _session;
+            var watchedProc = _watchedProcess;
+            if (watchedSession is not null && watchedProc is not null) HandleGameExited(watchedProc);
+            if (_hostClosed || _gameExitHandled) return;
             if (_hostClosed || _session is not { IsEmbedded: true } || _actionBusy) return;
             try
             {
@@ -146,9 +152,9 @@ public partial class NativeHostWindow : Window
             if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
             // 等游戏完成启动/进入标题事件循环后再执行 Ruby；sayoko 启动耗时不稳定，较早执行曾出现黑屏/失败。
             // 注意：仅在调用方已按 GTBOX_RGSS_INJECT=1 显式 opt-in 时才会走到这里；默认不加载探针 DLL。
-            if (_hostClosed || session.Process.HasExited || !ReferenceEquals(_session, session)) { client.Dispose(); return; }
+            if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _) || !ReferenceEquals(_session, session)) { client.Dispose(); return; }
             await Task.Delay(30000);
-            if (_hostClosed || session.Process.HasExited) return;
+            if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _)) return;
             // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
             // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
             // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
@@ -1150,7 +1156,7 @@ private void SetActionButtons(bool enabled)
             proc.EnableRaisingEvents = true;
             proc.Exited += OnGameProcessExited;
             // 订阅前可能已经退出：补一次投递，避免错过事件后宿主一直停在过期状态。
-            if (proc.HasExited) Dispatcher.BeginInvoke(new Action(() => OnGameProcessExited(proc, EventArgs.Empty)));
+            if (NativeEmbedSession.HasActuallyExited(proc, out _)) Dispatcher.BeginInvoke(new Action(() => OnGameProcessExited(proc, EventArgs.Empty)));
         }
         catch (Exception ex) { Log("监听游戏进程退出失败：" + ex.Message); }
     }
@@ -1170,13 +1176,23 @@ private void SetActionButtons(bool enabled)
         if (_hostClosed || _gameExitHandled) return;
         var s = _session;
         if (s is null || (sender is not null && !ReferenceEquals(s.Process, sender))) return;
+        // 绝不单信 .NET Process.HasExited / Exited 事件（R30/R31 实证过创建卡住时假 True）：必须经 HasActuallyExited 确认真实退出才 handled/Close。
+        if (!ConfirmHostGameExit(s.Process, out _)) return;
         _gameExitHandled = true;
         var exitCode = "?";
-        try { if (s.Process.HasExited) exitCode = s.Process.ExitCode.ToString(); } catch { }
+        try { exitCode = s.Process.ExitCode.ToString(); } catch { }
         Log("游戏进程已退出（exit=" + exitCode + "），自动关闭宿主并返回 GTBox 主界面。");
         try { FitTimer.Stop(); _hwndWatch?.Stop(); _rgssMapTimer?.Stop(); } catch { }
         try { Close(); }
         catch (Exception ex) { Log("关闭宿主失败：" + ex.Message); ReturnToOwnerShell(); }
+    }
+
+    /// <summary>宿主自动关闭前的退出确认门：仅当 NativeEmbedSession.HasActuallyExited 确认进程真实退出才放行；null/假 HasExited/异常一律拒绝。</summary>
+    internal static bool ConfirmHostGameExit(Process? process, out string detail)
+    {
+        if (process is null) { detail = "进程对象为空"; return false; }
+        try { return NativeEmbedSession.HasActuallyExited(process, out detail); }
+        catch (Exception ex) { detail = "HasActuallyExited 异常：" + ex.Message; return false; }
     }
 
     [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
