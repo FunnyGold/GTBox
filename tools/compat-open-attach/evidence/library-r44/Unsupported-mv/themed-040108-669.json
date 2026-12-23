@@ -1,0 +1,86 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  701,
+        "top":  387,
+        "width":  58,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  " · 通知",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  764,
+        "top":  389,
+        "width":  41,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "GTBox",
+        "aid":  "TitleText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  821,
+        "top":  387,
+        "width":  43,
+        "height":  17
+    },
+    {
+        "type":  "Pane",
+        "name":  "该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：MV/MZ 用本地静态服务加载",
+        "aid":  "MessageScroll",
+        "cls":  "ScrollViewer",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  435,
+        "width":  510,
+        "height":  154
+    },
+    {
+        "type":  "Text",
+        "name":  "该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：MV/MZ 用本地静态服务加载",
+        "aid":  "MessageText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  435,
+        "width":  510,
+        "height":  154
+    },
+    {
+        "type":  "Button",
+        "name":  "知道了",
+        "aid":  "OkButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1129,
+        "top":  611,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "知道了",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1154,
+        "top":  622,
+        "width":  36,
+        "height":  15
+    }
+]

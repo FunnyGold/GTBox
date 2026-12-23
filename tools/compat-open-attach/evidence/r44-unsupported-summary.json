@@ -1,0 +1,107 @@
+{
+    "verifier":  "chona-r44-explicit-attach",
+    "mode":  "unsupported",
+    "engine":  "WOLF",
+    "round":  1,
+    "hostExe":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-open-attach\\build-debug\\GTBox.exe",
+    "exe":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-open-attach\\chona\\work\\unsupported\\data",
+    "startedAt":  "2026-12-24T03:45:56.512+08:00",
+    "checks":  {
+                   "unsupported-honest-msg":  true,
+                   "unsupported-no-process-launch":  true,
+                   "no-host-created":  true
+               },
+    "events":  [
+                   "03:46:00.360 H PID=17748 主窗=0x2B02AA rect=320,110,1280,860 title=\u0027GTBox — 游戏翻译工作台\u0027",
+                   "03:46:01.867 点击卡片「附加运行…」=True",
+                   "03:46:02.396 对话框 title=\u0027GTBox\u0027 文本=GTBOX ||  · 通知 || GTBox || 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立） || 该引擎当前不支持「附加运行中游戏…」（首版仅支",
+                   "03:46:03.262 不支持提示确定=True 进程 before= after="
+               ],
+    "oursBefore":  [
+
+                   ],
+    "appPid":  17748,
+    "hStart":  {
+                   "pid":  17748,
+                   "mainHwnd":  "0x2B02AA",
+                   "rect":  [
+                                320,
+                                110,
+                                1280,
+                                860
+                            ]
+               },
+    "attachButtons":  [
+                          {
+                              "name":  "附加运行…",
+                              "aid":  "AttachRunningButton",
+                              "type":  "Button",
+                              "left":  614,
+                              "top":  574,
+                              "width":  75,
+                              "height":  36,
+                              "offscreen":  false
+                          },
+                          {
+                              "name":  "附加运行…",
+                              "aid":  "",
+                              "type":  "Text",
+                              "left":  624,
+                              "top":  585,
+                              "width":  55,
+                              "height":  14,
+                              "offscreen":  false
+                          }
+                      ],
+    "cardButtonBounds":  [
+                             {
+                                 "name":  "附加运行…",
+                                 "left":  614,
+                                 "top":  574,
+                                 "width":  75,
+                                 "height":  36
+                             },
+                             {
+                                 "name":  "注入运行",
+                                 "left":  695,
+                                 "top":  574,
+                                 "width":  80,
+                                 "height":  36
+                             },
+                             {
+                                 "name":  "开始翻译",
+                                 "left":  781,
+                                 "top":  574,
+                                 "width":  80,
+                                 "height":  36
+                             }
+                         ],
+    "clickedAttach":  true,
+    "dialog":  {
+                   "title":  "GTBox",
+                   "cls":  "HwndWrapper[GTBox;;af75aea7-6579-40cb-836f-d65496a42024]",
+                   "rect":  [
+                                680,
+                                373,
+                                560,
+                                334
+                            ],
+                   "text":  "GTBOX ||  · 通知 || GTBox || 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立） || 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立） || 知道了 || 知道了"
+               },
+    "dialogText":  "GTBOX ||  · 通知 || GTBox || 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立） || 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立） || 知道了 || 知道了",
+    "confirmClicked":  true,
+    "status":  "completed",
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalGame":  [
+
+                                  ]
+                },
+    "afterLogs":  [
+
+                  ],
+    "finishedAt":  "2026-12-24T03:46:04.318+08:00"
+}

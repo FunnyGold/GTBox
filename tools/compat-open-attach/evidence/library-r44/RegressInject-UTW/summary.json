@@ -1,0 +1,121 @@
+{
+    "verifier":  "r44-explicit-attach",
+    "mode":  "RegressInject",
+    "engine":  "UTW",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T04:01:14.371+08:00",
+    "checks":  [
+                   {
+                       "id":  "inject-normal-self-starts-and-embeds",
+                       "ok":  true,
+                       "detail":  "before=0 newGamePid=11760 embedded=True"
+                   },
+                   {
+                       "id":  "normal-inject-overlay-has-endgame-not-disconnect",
+                       "ok":  true,
+                       "detail":  "names=[GTBOX · 运行覆盖层 | UTW Kuros Room 0.5.2 (Unreal Shipping) | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]"
+                   },
+                   {
+                       "id":  "normal-inject-align-1to1",
+                       "ok":  true,
+                       "detail":  "click=True host=1536x863 area=1520x825 game=1520x825"
+                   },
+                   {
+                       "id":  "normal-inject-close-ends-own-game-resid0-main-foreground",
+                       "ok":  true,
+                       "detail":  "sent=True gameGoneMs=2745 hostGoneMs=2926 mainFgMs=2832 appAlive=True"
+                   }
+               ],
+    "action":  {
+                   "clicked":  true,
+                   "at":  "2026-12-24T04:01:20.283+08:00"
+               },
+    "attach":  {
+                   "newGamePid":  11760,
+                   "newGameSpawned":  true,
+                   "hostSeen":  true,
+                   "embedded":  true,
+                   "hostHwnd":  "0xF0664"
+               },
+    "overlay":  {
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "hasEndGame":  true,
+                    "hasDisconnect":  false
+                },
+    "stages":  {
+                   "aligned":  {
+                                   "host":  [
+                                                1536,
+                                                863
+                                            ],
+                                   "area":  [
+                                                1520,
+                                                825
+                                            ],
+                                   "game":  [
+                                                1520,
+                                                825
+                                            ]
+                               }
+               },
+    "close":  {
+                  "sent":  true,
+                  "gameGoneMs":  2745,
+                  "hostGoneMs":  2926,
+                  "mainForegroundMs":  2832,
+                  "appAlive":  true
+              },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGame":  [
+
+                                  ],
+                    "otherGtbox":  [
+
+                                   ]
+                },
+    "events":  [
+                   "04:01:15.659 [RegressInject-UTW] H=1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec sha=57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E data=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-explicit-attach\\work\\RegressInject-UTW\\data",
+                   "04:01:18.294 [RegressInject-UTW] H PID=19696 main=0x340A1A title=GTBox — 游戏翻译工作台",
+                   "04:01:20.286 [RegressInject-UTW] UIA点注入运行=True beforeGame=0",
+                   "04:01:21.031 [RegressInject-UTW] 注入运行新起自有Game PID=11760 t+0.73s",
+                   "04:01:26.890 CHECK inject-normal-self-starts-and-embeds=True :: before=0 newGamePid=11760 embedded=True",
+                   "04:01:33.665 CHECK normal-inject-overlay-has-endgame-not-disconnect=True :: names=[GTBOX · 运行覆盖层 | UTW Kuros Room 0.5.2 (Unreal Shipping) | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]",
+                   "04:01:38.111 CHECK normal-inject-align-1to1=True :: click=True host=1536x863 area=1520x825 game=1520x825",
+                   "04:01:41.288 CHECK normal-inject-close-ends-own-game-resid0-main-foreground=True :: sent=True gameGoneMs=2745 hostGoneMs=2926 mainFgMs=2832 appAlive=True"
+               ],
+    "finishedAt":  "2026-12-24T04:01:41.959+08:00",
+    "hMeta":  {
+                  "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "fileVersion":  "1.87.59.0",
+                  "productVersion":  "1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec",
+                  "sha256":  "57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E",
+                  "mtime":  "2026-12-24 03:49:52"
+              }
+}

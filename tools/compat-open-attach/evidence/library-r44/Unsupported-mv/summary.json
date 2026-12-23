@@ -1,0 +1,107 @@
+{
+    "verifier":  "r44-explicit-attach",
+    "mode":  "Unsupported",
+    "sampleEngine":  "mv",
+    "picked":  {
+                   "id":  "a55b3e1390e2d462d06be294bfc8c557",
+                   "title":  "[RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3",
+                   "engineId":  "mv",
+                   "exePath":  "E:\\Other\\Game\\RPG\\[RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3\\Game.exe",
+                   "rootDir":  "E:\\Other\\Game\\RPG\\[RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3"
+               },
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T04:01:01.189+08:00",
+    "checks":  [
+                   {
+                       "id":  "unsupported-dialog-mentions-not-supported-and-alternative",
+                       "ok":  true,
+                       "detail":  "text=[GTBOX\n · 通知\nGTBox\n该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：MV/MZ 用本地静态服务加载\n知道了] buttons=[知道了,知道了]"
+                   },
+                   {
+                       "id":  "unsupported-info-no-confirm",
+                       "ok":  true,
+                       "detail":  "buttons=[知道了,知道了]"
+                   },
+                   {
+                       "id":  "unsupported-no-process-launched-no-host",
+                       "ok":  true,
+                       "detail":  "target=Game before=0 maxCount=0 counts=[500=0; 1000=0; 1500=0; 2000=0; 2500=0; 3000=0] hostSeen=False"
+                   }
+               ],
+    "action":  {
+                   "found":  true,
+                   "name":  "附加运行…",
+                   "aid":  "AttachRunningButton",
+                   "how":  "InvokePattern",
+                   "at":  "2026-12-24T04:01:08.124+08:00"
+               },
+    "dialogTexts":  [
+                        "GTBOX",
+                        " · 通知",
+                        "GTBox",
+                        "该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：MV/MZ 用本地静态服务加载",
+                        "知道了"
+                    ],
+    "dialogButtons":  [
+                          "知道了",
+                          "知道了"
+                      ],
+    "processCounts":  [
+                          {
+                              "ms":  500,
+                              "count":  0
+                          },
+                          {
+                              "ms":  1000,
+                              "count":  0
+                          },
+                          {
+                              "ms":  1500,
+                              "count":  0
+                          },
+                          {
+                              "ms":  2000,
+                              "count":  0
+                          },
+                          {
+                              "ms":  2500,
+                              "count":  0
+                          },
+                          {
+                              "ms":  3000,
+                              "count":  0
+                          }
+                      ],
+    "hostSeen":  null,
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGame":  [
+
+                                  ],
+                    "otherGtbox":  [
+
+                                   ]
+                },
+    "events":  [
+                   "04:01:02.381 [Unsupported-mv] H=1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec sha=57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E data=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-explicit-attach\\work\\Unsupported-mv\\data",
+                   "04:01:05.389 [Unsupported-mv] H PID=21228 main=0x400920 title=GTBox — 游戏翻译工作台",
+                   "04:01:08.134 [Unsupported-mv] 不支持样本 engine=mv title=[RPG.AI汉化.NTR] 亨特里亚编年史3 v20 part 1 Henteria Chronicles 3 点附加 found=True name=\u0027附加运行…\u0027 aid=\u0027AttachRunningButton\u0027",
+                   "04:01:08.702 CHECK unsupported-dialog-mentions-not-supported-and-alternative=True :: text=[GTBOX\n · 通知\nGTBox\n该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：MV/MZ 用本地静态服务加载\n知道了] buttons=[知道了,知道了]",
+                   "04:01:08.710 CHECK unsupported-info-no-confirm=True :: buttons=[知道了,知道了]",
+                   "04:01:12.022 CHECK unsupported-no-process-launched-no-host=True :: target=Game before=0 maxCount=0 counts=[500=0; 1000=0; 1500=0; 2000=0; 2500=0; 3000=0] hostSeen=False"
+               ],
+    "finishedAt":  "2026-12-24T04:01:12.767+08:00",
+    "hMeta":  {
+                  "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "fileVersion":  "1.87.59.0",
+                  "productVersion":  "1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec",
+                  "sha256":  "57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E",
+                  "mtime":  "2026-12-24 03:49:52"
+              }
+}

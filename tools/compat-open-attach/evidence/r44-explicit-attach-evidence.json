@@ -1,0 +1,610 @@
+{
+  "verifier": "chona-r44-explicit-attach-Debug",
+  "hostExe": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-open-attach\\build-debug\\GTBox.exe (d89496c2 source, temp deleted after test)",
+  "runs": [
+    {
+      "tag": "WOLF-r1",
+      "mode": "attach",
+      "engine": "WOLF",
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "confirm-lists-candidate-and-capability": true,
+        "same-pid-hwnd-embedded": true,
+        "host-log-explicit-attach": true,
+        "overlay-disconnect-not-endgame": true,
+        "overlay-gt-visible": true,
+        "align-1to1": true,
+        "dedup-activates-existing-no-second-host": true,
+        "disconnect-keeps-existing-alive-top": true,
+        "disconnect-returns-main": true
+      },
+      "appPid": 19668,
+      "preGame": {
+        "pid": 18408,
+        "hwnd": "0x2409DC",
+        "title": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+        "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+        "rect": [
+          464,
+          219,
+          976,
+          579
+        ],
+        "client": [
+          960,
+          540
+        ]
+      },
+      "hStart": {
+        "pid": 19668,
+        "mainHwnd": "0x2608BA",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      },
+      "host": {
+        "hwnd": "0x26087C",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "title": "GTBox · 変態兎頭巾"
+      },
+      "embedded": {
+        "hwnd": "0x2409DC",
+        "pid": 18408,
+        "rect": [
+          480,
+          281,
+          960,
+          540
+        ],
+        "client": [
+          960,
+          540
+        ]
+      },
+      "afterAttachPids": [
+        18408
+      ],
+      "overlayGtVisible": true,
+      "overlayGtRect": [
+        1514,
+        194,
+        64,
+        44
+      ],
+      "overlayNamesHasDisconnect": true,
+      "overlayNamesHasEndGame": false,
+      "overlayNamesHasAlign": true,
+      "aligned": {
+        "hostRect": [
+          472,
+          251,
+          976,
+          578
+        ],
+        "area": [
+          960,
+          540
+        ],
+        "game": [
+          960,
+          540
+        ],
+        "client": [
+          960,
+          540
+        ],
+        "rel": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "inside": true,
+        "centered": true,
+        "samePx": true
+      },
+      "alignAction": {
+        "clicked": true,
+        "actualName": "对齐游戏分辨率",
+        "point": [
+          1218,
+          371
+        ],
+        "overlayHwnd": "0x140A36"
+      },
+      "dedupDialog": "GTBOX ||  · 通知 || GTBox || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 知道了 || 知道了",
+      "disconnectAction": {
+        "clicked": true,
+        "actualName": "断开附加",
+        "point": [
+          1310,
+          522
+        ],
+        "overlayHwnd": "0x140A36"
+      },
+      "disconnectDialog": "是(Y) || 否(N) || 只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？",
+      "disconnectButtons": [
+        "Pane:是(Y)",
+        "Pane:否(N)",
+        "Pane:只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？"
+      ],
+      "disconnectConfirm": "是(Y)",
+      "afterDisconnect": {
+        "hostGoneMs": 417,
+        "mainForegroundMs": 420,
+        "existingAlive": true,
+        "pids": [
+          18408
+        ],
+        "topWindow": {
+          "hwnd": "0x2409DC",
+          "rect": [
+            80,
+            80,
+            960,
+            540
+          ],
+          "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+          "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments."
+        },
+        "appAlive": true
+      },
+      "dialogText": null,
+      "cleanup": {
+        "finalGtbox": [],
+        "finalGame": []
+      },
+      "hostLogAttach": [
+        "[03:44:39] INFO  显式附加：命中已确认的运行中游戏 PID=18408 hwnd=0x2409DC title='怴婯僎乕儉          F4:Change Display / F8:Change Info'（仅接管现有窗口，不启动新进程）",
+        "[03:44:39] INFO  显式附加宿主已接管：変態兎頭巾（PID 18408，HWND 0x2409DC，generic）；仅接管窗口，不写回、不新启动、不结束原游戏。"
+      ],
+      "cardButtonBounds": [
+        {
+          "name": "附加运行…",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36
+        },
+        {
+          "name": "注入运行",
+          "left": 695,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        },
+        {
+          "name": "开始翻译",
+          "left": 781,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        }
+      ],
+      "attachButtons": [
+        {
+          "name": "附加运行…",
+          "aid": "AttachRunningButton",
+          "type": "Button",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36,
+          "offscreen": false
+        },
+        {
+          "name": "附加运行…",
+          "aid": "",
+          "type": "Text",
+          "left": 624,
+          "top": 585,
+          "width": 55,
+          "height": 14,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "tag": "WOLF-r2",
+      "mode": "attach",
+      "engine": "WOLF",
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "confirm-lists-candidate-and-capability": true,
+        "same-pid-hwnd-embedded": true,
+        "host-log-explicit-attach": true,
+        "overlay-disconnect-not-endgame": true,
+        "overlay-gt-visible": true,
+        "align-1to1": true,
+        "dedup-activates-existing-no-second-host": true,
+        "disconnect-keeps-existing-alive-top": true,
+        "disconnect-returns-main": true
+      },
+      "appPid": 13044,
+      "preGame": {
+        "pid": 8640,
+        "hwnd": "0x1B0568",
+        "title": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+        "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+        "rect": [
+          464,
+          219,
+          976,
+          579
+        ],
+        "client": [
+          960,
+          540
+        ]
+      },
+      "hStart": {
+        "pid": 13044,
+        "mainHwnd": "0x1F0820",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      },
+      "host": {
+        "hwnd": "0x140A54",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "title": "GTBox · 変態兎頭巾"
+      },
+      "embedded": {
+        "hwnd": "0x1B0568",
+        "pid": 8640,
+        "rect": [
+          480,
+          281,
+          960,
+          540
+        ],
+        "client": [
+          960,
+          540
+        ]
+      },
+      "afterAttachPids": [
+        8640
+      ],
+      "overlayGtVisible": true,
+      "overlayGtRect": [
+        1514,
+        194,
+        64,
+        44
+      ],
+      "overlayNamesHasDisconnect": true,
+      "overlayNamesHasEndGame": false,
+      "overlayNamesHasAlign": true,
+      "aligned": {
+        "hostRect": [
+          472,
+          251,
+          976,
+          578
+        ],
+        "area": [
+          960,
+          540
+        ],
+        "game": [
+          960,
+          540
+        ],
+        "client": [
+          960,
+          540
+        ],
+        "rel": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "inside": true,
+        "centered": true,
+        "samePx": true
+      },
+      "alignAction": {
+        "clicked": true,
+        "actualName": "对齐游戏分辨率",
+        "point": [
+          1218,
+          371
+        ],
+        "overlayHwnd": "0xD0716"
+      },
+      "dedupDialog": "GTBOX ||  · 通知 || GTBox || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 知道了 || 知道了",
+      "disconnectAction": {
+        "clicked": true,
+        "actualName": "断开附加",
+        "point": [
+          1310,
+          522
+        ],
+        "overlayHwnd": "0xD0716"
+      },
+      "disconnectDialog": "是(Y) || 否(N) || 只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？",
+      "disconnectButtons": [
+        "Pane:是(Y)",
+        "Pane:否(N)",
+        "Pane:只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？"
+      ],
+      "disconnectConfirm": "是(Y)",
+      "afterDisconnect": {
+        "hostGoneMs": 622,
+        "mainForegroundMs": 624,
+        "existingAlive": true,
+        "pids": [
+          8640
+        ],
+        "topWindow": {
+          "hwnd": "0x1B0568",
+          "rect": [
+            80,
+            80,
+            960,
+            540
+          ],
+          "title": "Starting up, initializing system",
+          "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments."
+        },
+        "appAlive": true
+      },
+      "dialogText": null,
+      "cleanup": {
+        "finalGtbox": [],
+        "finalGame": []
+      },
+      "hostLogAttach": [
+        "[03:45:29] INFO  显式附加：命中已确认的运行中游戏 PID=8640 hwnd=0x1B0568 title='Starting up, initializing system'（仅接管现有窗口，不启动新进程）",
+        "[03:45:29] INFO  显式附加宿主已接管：変態兎頭巾（PID 8640，HWND 0x1B0568，generic）；仅接管窗口，不写回、不新启动、不结束原游戏。"
+      ],
+      "cardButtonBounds": [
+        {
+          "name": "附加运行…",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36
+        },
+        {
+          "name": "注入运行",
+          "left": 695,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        },
+        {
+          "name": "开始翻译",
+          "left": 781,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        }
+      ],
+      "attachButtons": [
+        {
+          "name": "附加运行…",
+          "aid": "AttachRunningButton",
+          "type": "Button",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36,
+          "offscreen": false
+        },
+        {
+          "name": "附加运行…",
+          "aid": "",
+          "type": "Text",
+          "left": 624,
+          "top": 585,
+          "width": 55,
+          "height": 14,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "tag": "nocandidate",
+      "mode": "nocandidate",
+      "engine": "WOLF",
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "nocandidate-honest-no-launch": true,
+        "nocandidate-no-new-process": true,
+        "no-host-created": true
+      },
+      "appPid": 17984,
+      "preGame": null,
+      "hStart": {
+        "pid": 17984,
+        "mainHwnd": "0xD094A",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      },
+      "host": null,
+      "embedded": null,
+      "afterAttachPids": null,
+      "overlayGtVisible": null,
+      "overlayGtRect": null,
+      "overlayNamesHasDisconnect": false,
+      "overlayNamesHasEndGame": false,
+      "overlayNamesHasAlign": false,
+      "aligned": null,
+      "alignAction": null,
+      "dedupDialog": null,
+      "disconnectAction": null,
+      "disconnectDialog": null,
+      "disconnectButtons": null,
+      "disconnectConfirm": null,
+      "afterDisconnect": null,
+      "dialogText": "GTBOX ||  · 通知 || GTBox || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。 || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。 || 知道了 || 知道了",
+      "cleanup": {
+        "finalGtbox": [],
+        "finalGame": []
+      },
+      "hostLogAttach": null,
+      "cardButtonBounds": [
+        {
+          "name": "附加运行…",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36
+        },
+        {
+          "name": "注入运行",
+          "left": 695,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        },
+        {
+          "name": "开始翻译",
+          "left": 781,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        }
+      ],
+      "attachButtons": [
+        {
+          "name": "附加运行…",
+          "aid": "AttachRunningButton",
+          "type": "Button",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36,
+          "offscreen": false
+        },
+        {
+          "name": "附加运行…",
+          "aid": "",
+          "type": "Text",
+          "left": 624,
+          "top": 585,
+          "width": 55,
+          "height": 14,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "tag": "unsupported",
+      "mode": "unsupported",
+      "engine": "WOLF",
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "unsupported-honest-msg": true,
+        "unsupported-no-process-launch": true,
+        "no-host-created": true
+      },
+      "appPid": 17748,
+      "preGame": null,
+      "hStart": {
+        "pid": 17748,
+        "mainHwnd": "0x2B02AA",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      },
+      "host": null,
+      "embedded": null,
+      "afterAttachPids": null,
+      "overlayGtVisible": null,
+      "overlayGtRect": null,
+      "overlayNamesHasDisconnect": false,
+      "overlayNamesHasEndGame": false,
+      "overlayNamesHasAlign": false,
+      "aligned": null,
+      "alignAction": null,
+      "dedupDialog": null,
+      "disconnectAction": null,
+      "disconnectDialog": null,
+      "disconnectButtons": null,
+      "disconnectConfirm": null,
+      "afterDisconnect": null,
+      "dialogText": "GTBOX ||  · 通知 || GTBox || 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立） || 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n原因：Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立） || 知道了 || 知道了",
+      "cleanup": {
+        "finalGtbox": [],
+        "finalGame": []
+      },
+      "hostLogAttach": null,
+      "cardButtonBounds": [
+        {
+          "name": "附加运行…",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36
+        },
+        {
+          "name": "注入运行",
+          "left": 695,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        },
+        {
+          "name": "开始翻译",
+          "left": 781,
+          "top": 574,
+          "width": 80,
+          "height": 36
+        }
+      ],
+      "attachButtons": [
+        {
+          "name": "附加运行…",
+          "aid": "AttachRunningButton",
+          "type": "Button",
+          "left": 614,
+          "top": 574,
+          "width": 75,
+          "height": 36,
+          "offscreen": false
+        },
+        {
+          "name": "附加运行…",
+          "aid": "",
+          "type": "Text",
+          "left": 624,
+          "top": 585,
+          "width": 55,
+          "height": 14,
+          "offscreen": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+    "verifier":  "r44-explicit-attach",
+    "mode":  "NoGame",
+    "engine":  "UTW",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T04:00:45.943+08:00",
+    "checks":  [
+                   {
+                       "id":  "nogame-dialog-mentions-not-detected-and-no-autostart",
+                       "ok":  true,
+                       "detail":  "text=[GTBOX\n · 通知\nGTBox\n未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。\n知道了] buttons=[知道了,知道了]"
+                   },
+                   {
+                       "id":  "nogame-info-not-confirm",
+                       "ok":  true,
+                       "detail":  "buttons=[知道了,知道了]"
+                   },
+                   {
+                       "id":  "nogame-no-new-game-process-4s-no-host",
+                       "ok":  true,
+                       "detail":  "before=0 maxCount=0 counts=[500=0; 1000=0; 1500=0; 2000=0; 2500=0; 3000=0; 3500=0; 4000=0; 4500=0] hostSeen=False"
+                   }
+               ],
+    "action":  {
+                   "found":  true,
+                   "name":  "附加运行…",
+                   "aid":  "AttachRunningButton",
+                   "how":  "InvokePattern",
+                   "at":  "2026-12-24T04:00:52.857+08:00"
+               },
+    "dialogTexts":  [
+                        "GTBOX",
+                        " · 通知",
+                        "GTBox",
+                        "未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。",
+                        "知道了"
+                    ],
+    "dialogButtons":  [
+                          "知道了",
+                          "知道了"
+                      ],
+    "processCounts":  [
+                          {
+                              "ms":  500,
+                              "count":  0
+                          },
+                          {
+                              "ms":  1000,
+                              "count":  0
+                          },
+                          {
+                              "ms":  1500,
+                              "count":  0
+                          },
+                          {
+                              "ms":  2000,
+                              "count":  0
+                          },
+                          {
+                              "ms":  2500,
+                              "count":  0
+                          },
+                          {
+                              "ms":  3000,
+                              "count":  0
+                          },
+                          {
+                              "ms":  3500,
+                              "count":  0
+                          },
+                          {
+                              "ms":  4000,
+                              "count":  0
+                          },
+                          {
+                              "ms":  4500,
+                              "count":  0
+                          }
+                      ],
+    "hostSeen":  false,
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGame":  [
+
+                                  ],
+                    "otherGtbox":  [
+
+                                   ]
+                },
+    "events":  [
+                   "04:00:47.178 [NoGame-UTW] H=1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec sha=57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E data=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-explicit-attach\\work\\NoGame-UTW\\data",
+                   "04:00:50.177 [NoGame-UTW] H PID=18328 main=0x2C0936 title=GTBox — 游戏翻译工作台",
+                   "04:00:52.868 [NoGame-UTW] 无运行游戏点附加 found=True name=\u0027附加运行…\u0027 aid=\u0027AttachRunningButton\u0027",
+                   "04:00:53.422 CHECK nogame-dialog-mentions-not-detected-and-no-autostart=True :: text=[GTBOX\n · 通知\nGTBox\n未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。\n知道了] buttons=[知道了,知道了]",
+                   "04:00:53.432 CHECK nogame-info-not-confirm=True :: buttons=[知道了,知道了]",
+                   "04:00:58.380 CHECK nogame-no-new-game-process-4s-no-host=True :: before=0 maxCount=0 counts=[500=0; 1000=0; 1500=0; 2000=0; 2500=0; 3000=0; 3500=0; 4000=0; 4500=0] hostSeen=False"
+               ],
+    "finishedAt":  "2026-12-24T04:00:59.330+08:00",
+    "hMeta":  {
+                  "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "fileVersion":  "1.87.59.0",
+                  "productVersion":  "1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec",
+                  "sha256":  "57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E",
+                  "mtime":  "2026-12-24 03:49:52"
+              }
+}

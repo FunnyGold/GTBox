@@ -1,0 +1,50 @@
+[
+    {
+        "type":  "Pane",
+        "name":  "是(Y)",
+        "aid":  "6",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  987,
+        "top":  613,
+        "width":  88,
+        "height":  28
+    },
+    {
+        "type":  "Pane",
+        "name":  "否(N)",
+        "aid":  "7",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1085,
+        "top":  613,
+        "width":  88,
+        "height":  28
+    },
+    {
+        "type":  "Pane",
+        "name":  "",
+        "aid":  "20",
+        "cls":  "Static",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  772,
+        "top":  541,
+        "width":  32,
+        "height":  32
+    },
+    {
+        "type":  "Pane",
+        "name":  "只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？",
+        "aid":  "65535",
+        "cls":  "Static",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  812,
+        "top":  549,
+        "width":  343,
+        "height":  18
+    }
+]

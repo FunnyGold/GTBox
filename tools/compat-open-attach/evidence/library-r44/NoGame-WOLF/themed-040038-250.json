@@ -1,0 +1,86 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  701,
+        "top":  409,
+        "width":  58,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  " · 通知",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  764,
+        "top":  411,
+        "width":  41,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "GTBox",
+        "aid":  "TitleText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  821,
+        "top":  409,
+        "width":  43,
+        "height":  17
+    },
+    {
+        "type":  "Pane",
+        "name":  "未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。",
+        "aid":  "MessageScroll",
+        "cls":  "ScrollViewer",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  457,
+        "width":  510,
+        "height":  110
+    },
+    {
+        "type":  "Text",
+        "name":  "未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。",
+        "aid":  "MessageText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  457,
+        "width":  510,
+        "height":  110
+    },
+    {
+        "type":  "Button",
+        "name":  "知道了",
+        "aid":  "OkButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1129,
+        "top":  589,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "知道了",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1154,
+        "top":  600,
+        "width":  36,
+        "height":  15
+    }
+]

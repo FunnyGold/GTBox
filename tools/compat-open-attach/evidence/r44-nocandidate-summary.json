@@ -1,0 +1,107 @@
+{
+    "verifier":  "chona-r44-explicit-attach",
+    "mode":  "nocandidate",
+    "engine":  "WOLF",
+    "round":  1,
+    "hostExe":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-open-attach\\build-debug\\GTBox.exe",
+    "exe":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-open-attach\\chona\\work\\nocandidate\\data",
+    "startedAt":  "2026-12-24T03:45:46.654+08:00",
+    "checks":  {
+                   "nocandidate-honest-no-launch":  true,
+                   "nocandidate-no-new-process":  true,
+                   "no-host-created":  true
+               },
+    "events":  [
+                   "03:45:50.849 H PID=17984 主窗=0xD094A rect=320,110,1280,860 title=\u0027GTBox — 游戏翻译工作台\u0027",
+                   "03:45:52.239 点击卡片「附加运行…」=True",
+                   "03:45:52.769 对话框 title=\u0027GTBox\u0027 文本=GTBOX ||  · 通知 || GTBox || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。 || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打",
+                   "03:45:53.622 无候选提示确定=True 进程 before= after="
+               ],
+    "oursBefore":  [
+
+                   ],
+    "appPid":  17984,
+    "hStart":  {
+                   "pid":  17984,
+                   "mainHwnd":  "0xD094A",
+                   "rect":  [
+                                320,
+                                110,
+                                1280,
+                                860
+                            ]
+               },
+    "attachButtons":  [
+                          {
+                              "name":  "附加运行…",
+                              "aid":  "AttachRunningButton",
+                              "type":  "Button",
+                              "left":  614,
+                              "top":  574,
+                              "width":  75,
+                              "height":  36,
+                              "offscreen":  false
+                          },
+                          {
+                              "name":  "附加运行…",
+                              "aid":  "",
+                              "type":  "Text",
+                              "left":  624,
+                              "top":  585,
+                              "width":  55,
+                              "height":  14,
+                              "offscreen":  false
+                          }
+                      ],
+    "cardButtonBounds":  [
+                             {
+                                 "name":  "附加运行…",
+                                 "left":  614,
+                                 "top":  574,
+                                 "width":  75,
+                                 "height":  36
+                             },
+                             {
+                                 "name":  "注入运行",
+                                 "left":  695,
+                                 "top":  574,
+                                 "width":  80,
+                                 "height":  36
+                             },
+                             {
+                                 "name":  "开始翻译",
+                                 "left":  781,
+                                 "top":  574,
+                                 "width":  80,
+                                 "height":  36
+                             }
+                         ],
+    "clickedAttach":  true,
+    "dialog":  {
+                   "title":  "GTBox",
+                   "cls":  "HwndWrapper[GTBox;;54784745-d17c-4c0d-a7d5-ea73e519d9b2]",
+                   "rect":  [
+                                680,
+                                395,
+                                560,
+                                290
+                            ],
+                   "text":  "GTBOX ||  · 通知 || GTBox || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。 || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。 || 知道了 || 知道了"
+               },
+    "dialogText":  "GTBOX ||  · 通知 || GTBox || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。 || 未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n本次不会自动启动新游戏，也没有改动任何进程。\n若游戏确实已打开，可能是当前权限无法枚举进程/窗口。 || 知道了 || 知道了",
+    "confirmClicked":  true,
+    "status":  "completed",
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalGame":  [
+
+                                  ]
+                },
+    "afterLogs":  [
+
+                  ],
+    "finishedAt":  "2026-12-24T03:45:54.675+08:00"
+}

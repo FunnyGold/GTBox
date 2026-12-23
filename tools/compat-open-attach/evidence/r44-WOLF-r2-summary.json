@@ -1,0 +1,276 @@
+{
+    "verifier":  "chona-r44-explicit-attach",
+    "mode":  "attach",
+    "engine":  "WOLF",
+    "round":  2,
+    "hostExe":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-open-attach\\build-debug\\GTBox.exe",
+    "exe":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-open-attach\\chona\\work\\WOLF-r2\\data",
+    "startedAt":  "2026-12-24T03:45:21.529+08:00",
+    "checks":  {
+                   "confirm-lists-candidate-and-capability":  true,
+                   "same-pid-hwnd-embedded":  true,
+                   "host-log-explicit-attach":  true,
+                   "overlay-disconnect-not-endgame":  true,
+                   "overlay-gt-visible":  true,
+                   "align-1to1":  true,
+                   "dedup-activates-existing-no-second-host":  true,
+                   "disconnect-keeps-existing-alive-top":  true,
+                   "disconnect-returns-main":  true
+               },
+    "events":  [
+                   "03:45:21.711 预启动真实游戏 PID=8640",
+                   "03:45:22.908 预启动窗口 hwnd=0x1B0568 rect=464,219,976,579 client=960x540 title=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027",
+                   "03:45:27.058 H PID=13044 主窗=0x1F0820 rect=320,110,1280,860 title=\u0027GTBox — 游戏翻译工作台\u0027",
+                   "03:45:28.452 点击卡片「附加运行…」=True",
+                   "03:45:29.036 对话框 title=\u0027GTBox\u0027 文本=GTBOX ||  · 通知 || 确认 || 检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 8640 · Starting up, initializing system · 启动于 03:45:21\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或",
+                   "03:45:29.069 确认对话框『确定』=True",
+                   "03:45:29.740 host=0x140A54 rect=320,110,1280,860 child=0x1B0568 pid=8640 pids=[8640] embeddedSame=True",
+                   "03:45:32.825 悬浮GT可见=True 名字含断开附加=True 含结束游戏=False",
+                   "03:45:34.548 对齐 clicked=True",
+                   "03:45:37.609 aligned host=976 x 578 area=960 x 540 game=960 x 540 inside=True samePx=True",
+                   "03:45:39.803 去重重复点击=True 对话框=GTBOX ||  · 通知 || GTBox || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 知道了 || 知道了 hostCount=1",
+                   "03:45:41.328 断开附加 clicked=True",
+                   "03:45:42.394 断开确认 MessageBox 按钮=是(Y) 文本=是(Y) || 否(N) || 只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？",
+                   "03:45:43.614 断开后 hostGoneMs=622 mainFgMs=624 原游戏alive=True pids=[8640] topWindow=0x1B0568 appAlive=True",
+                   "03:45:44.101 cleanup own prelaunched game PID=8640",
+                   "03:45:44.188 cleanup own H PID=13044"
+               ],
+    "preGame":  {
+                    "pid":  8640,
+                    "hwnd":  "0x1B0568",
+                    "title":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                    "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                    "rect":  [
+                                 464,
+                                 219,
+                                 976,
+                                 579
+                             ],
+                    "client":  [
+                                   960,
+                                   540
+                               ]
+                },
+    "oursBefore":  [
+                       "Game#8640"
+                   ],
+    "appPid":  13044,
+    "hStart":  {
+                   "pid":  13044,
+                   "mainHwnd":  "0x1F0820",
+                   "rect":  [
+                                320,
+                                110,
+                                1280,
+                                860
+                            ]
+               },
+    "attachButtons":  [
+                          {
+                              "name":  "附加运行…",
+                              "aid":  "AttachRunningButton",
+                              "type":  "Button",
+                              "left":  614,
+                              "top":  574,
+                              "width":  75,
+                              "height":  36,
+                              "offscreen":  false
+                          },
+                          {
+                              "name":  "附加运行…",
+                              "aid":  "",
+                              "type":  "Text",
+                              "left":  624,
+                              "top":  585,
+                              "width":  55,
+                              "height":  14,
+                              "offscreen":  false
+                          }
+                      ],
+    "cardButtonBounds":  [
+                             {
+                                 "name":  "附加运行…",
+                                 "left":  614,
+                                 "top":  574,
+                                 "width":  75,
+                                 "height":  36
+                             },
+                             {
+                                 "name":  "注入运行",
+                                 "left":  695,
+                                 "top":  574,
+                                 "width":  80,
+                                 "height":  36
+                             },
+                             {
+                                 "name":  "开始翻译",
+                                 "left":  781,
+                                 "top":  574,
+                                 "width":  80,
+                                 "height":  36
+                             }
+                         ],
+    "clickedAttach":  true,
+    "dialog":  {
+                   "title":  "GTBox",
+                   "cls":  "HwndWrapper[GTBox;;7ccb5f2c-0f61-44d3-ac08-8ff4fb2720e5]",
+                   "rect":  [
+                                680,
+                                340,
+                                560,
+                                400
+                            ],
+                   "text":  "GTBOX ||  · 通知 || 确认 || 检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 8640 · Starting up, initializing system · 启动于 03:45:21\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？ || 检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 8640 · Starting up, initializing system · 启动于 03:45:21\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？ || 取消 || 取消 || 确定 || 确定"
+               },
+    "confirmClicked":  true,
+    "host":  {
+                 "hwnd":  "0x140A54",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "title":  "GTBox · 変態兎頭巾"
+             },
+    "embedded":  {
+                     "hwnd":  "0x1B0568",
+                     "pid":  8640,
+                     "rect":  [
+                                  480,
+                                  281,
+                                  960,
+                                  540
+                              ],
+                     "client":  [
+                                    960,
+                                    540
+                                ]
+                 },
+    "afterAttachPids":  [
+                            8640
+                        ],
+    "hostLogAttach":  [
+                          "[03:45:29] INFO  显式附加：命中已确认的运行中游戏 PID=8640 hwnd=0x1B0568 title=\u0027Starting up, initializing system\u0027（仅接管现有窗口，不启动新进程）",
+                          "[03:45:29] INFO  显式附加宿主已接管：変態兎頭巾（PID 8640，HWND 0x1B0568，generic）；仅接管窗口，不写回、不新启动、不结束原游戏。"
+                      ],
+    "overlayGtVisible":  true,
+    "overlayGtRect":  [
+                          1514,
+                          194,
+                          64,
+                          44
+                      ],
+    "overlayNames":  [
+                         "GTBOX · 运行覆盖层",
+                         "変態兎頭巾",
+                         "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                         "关闭 ×",
+                         "运行",
+                         "状态",
+                         "修改",
+                         "日志",
+                         "应用译文",
+                         "还原最近备份",
+                         "重新嵌入",
+                         "对齐游戏分辨率",
+                         "跟随宿主面板",
+                         "脱离窗口",
+                         "强制重排",
+                         "截图",
+                         "断开附加",
+                         "关闭宿主",
+                         "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                     ],
+    "alignAction":  {
+                        "clicked":  true,
+                        "actualName":  "对齐游戏分辨率",
+                        "point":  [
+                                      1218,
+                                      371
+                                  ],
+                        "overlayHwnd":  "0xD0716"
+                    },
+    "stageAligned":  null,
+    "aligned":  {
+                    "hostRect":  [
+                                     472,
+                                     251,
+                                     976,
+                                     578
+                                 ],
+                    "area":  [
+                                 960,
+                                 540
+                             ],
+                    "game":  [
+                                 960,
+                                 540
+                             ],
+                    "client":  [
+                                   960,
+                                   540
+                               ],
+                    "rel":  [
+                                0,
+                                0,
+                                0,
+                                0
+                            ],
+                    "inside":  true,
+                    "centered":  true,
+                    "samePx":  true
+                },
+    "dedupDialog":  "GTBOX ||  · 通知 || GTBox || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 已有打开的宿主窗口，已切到前台，不会重复附加。 || 知道了 || 知道了",
+    "dedupOkClicked":  true,
+    "disconnectAction":  {
+                             "clicked":  true,
+                             "actualName":  "断开附加",
+                             "point":  [
+                                           1310,
+                                           522
+                                       ],
+                             "overlayHwnd":  "0xD0716"
+                         },
+    "disconnectDialog":  "是(Y) || 否(N) || 只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？",
+    "disconnectButtons":  [
+                              "Pane:是(Y)",
+                              "Pane:否(N)",
+                              "Pane:只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？"
+                          ],
+    "disconnectConfirm":  "是(Y)",
+    "afterDisconnect":  {
+                            "hostGoneMs":  622,
+                            "mainForegroundMs":  624,
+                            "existingAlive":  true,
+                            "pids":  [
+                                         8640
+                                     ],
+                            "topWindow":  {
+                                              "hwnd":  "0x1B0568",
+                                              "rect":  [
+                                                           80,
+                                                           80,
+                                                           960,
+                                                           540
+                                                       ],
+                                              "title":  "Starting up, initializing system",
+                                              "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments."
+                                          },
+                            "appAlive":  true
+                        },
+    "status":  "completed",
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalGame":  [
+
+                                  ]
+                },
+    "afterLogs":  [
+                      "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-open-attach\\chona\\evidence\\WOLF-r2\\host-final-gtbox-20261224.log"
+                  ],
+    "finishedAt":  "2026-12-24T03:45:44.552+08:00"
+}

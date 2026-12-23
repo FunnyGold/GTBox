@@ -1,0 +1,396 @@
+{
+    "verifier":  "r44-explicit-attach",
+    "mode":  "Attach",
+    "engine":  "UTW",
+    "round":  "2",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T03:57:19.788+08:00",
+    "checks":  [
+                   {
+                       "id":  "attached-confirm-text-has-only-takeover-no-runtime-guarantee-no-kill",
+                       "ok":  true,
+                       "detail":  "text=[GTBOX\n · 通知\n确认\n检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 1072 · UTW_Gothic · 启动于 03:57:20\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？\n取消\n确定] bucket={\"onlyTakeover\":true,\"noRuntimeGuarantee\":true,\"noKillOriginal\":true}"
+                   },
+                   {
+                       "id":  "cancel-keeps-original-game-no-host-no-new-game",
+                       "ok":  true,
+                       "detail":  "cancelClicked=True gameAlive=True topWins=1 hostSeen=False gamePids=[1072]"
+                   },
+                   {
+                       "id":  "attach-capability-confirm-text-buckets",
+                       "ok":  true,
+                       "detail":  "bucket={\"onlyTakeover\":true,\"noRuntimeGuarantee\":true,\"noKillOriginal\":true}"
+                   },
+                   {
+                       "id":  "attach-confirm-has-ok-and-cancel",
+                       "ok":  true,
+                       "detail":  "buttons=[取消,取消,确定,确定]"
+                   },
+                   {
+                       "id":  "attach-no-new-game-same-only-pid",
+                       "ok":  true,
+                       "detail":  "pre=1072 current=[1072] new=[] snaps=[24:1072]"
+                   },
+                   {
+                       "id":  "attach-adopted-same-pid-same-hwnd-embedded",
+                       "ok":  true,
+                       "detail":  "embedded=True childPid=1072 childHwnd=0x450846 preHwnd=0x450846"
+                   },
+                   {
+                       "id":  "overlay-gt-visible-expand-and-disconnect-button-no-endgame",
+                       "ok":  true,
+                       "detail":  "gtVisible=True open=True disconnect=\u0027断开附加\u0027 hasEndGame=False names=[GTBOX · 运行覆盖层 | UTW Kuros Room 0.5.2 (Unreal Shipping) | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 断开附加 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]"
+                   },
+                   {
+                       "id":  "attach-align-1to1",
+                       "ok":  true,
+                       "detail":  "host=1536x863 area=1520x825 game=1520x825 inside=True centered=True samePx=True"
+                   },
+                   {
+                       "id":  "duplicate-attach-host-deduplicated-single-host",
+                       "ok":  true,
+                       "detail":  "hostsBefore=1 hostsAfter=1 gamePids=[1072] dialogText=[GTBOX\n · 通知\nGTBox\n已有打开的宿主窗口，已切到前台，不会重复附加。\n知道了] infoText=[]"
+                   },
+                   {
+                       "id":  "duplicate-attach-reports-existing-host-activated",
+                       "ok":  true,
+                       "detail":  "infoText=[GTBOX\n · 通知\nGTBox\n已有打开的宿主窗口，已切到前台，不会重复附加。\n知道了]"
+                   },
+                   {
+                       "id":  "disconnect-original-game-alive-visible-top-level-not-orphan",
+                       "ok":  true,
+                       "detail":  "alive=True currentPids=[1072] topWins=1 visibleFoundMs=298 top=0x450846 rect=80,80,1520,825"
+                   },
+                   {
+                       "id":  "disconnect-host-gone-main-foreground",
+                       "ok":  true,
+                       "detail":  "hostGoneMs=225 mainForegroundMs=227 hostSeenAfter=False appAlive=True"
+                   },
+                   {
+                       "id":  "disconnect-dialog-text-no-kill",
+                       "ok":  true,
+                       "detail":  "text=[是(Y)\n否(N)\n只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？]"
+                   }
+               ],
+    "preGame":  {
+                    "pid":  1072,
+                    "alive":  true,
+                    "hwnd":  "0x450846",
+                    "title":  "UTW_Gothic  ",
+                    "cls":  "UnrealWindow",
+                    "rect":  [
+                                 0,
+                                 0,
+                                 1920,
+                                 1080
+                             ],
+                    "client":  [
+                                   1920,
+                                   1080
+                               ],
+                    "dpi":  96
+                },
+    "cancelCase":  {
+                       "action":  {
+                                      "found":  true,
+                                      "name":  "附加运行…",
+                                      "aid":  "AttachRunningButton",
+                                      "how":  "InvokePattern",
+                                      "at":  "2026-12-24T03:57:32.042+08:00"
+                                  },
+                       "dialogTexts":  [
+                                           "GTBOX",
+                                           " · 通知",
+                                           "确认",
+                                           "检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 1072 · UTW_Gothic · 启动于 03:57:20\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？",
+                                           "取消",
+                                           "确定"
+                                       ],
+                       "dialogButtons":  [
+                                             "取消",
+                                             "取消",
+                                             "确定",
+                                             "确定"
+                                         ],
+                       "cap":  {
+                                   "onlyTakeover":  true,
+                                   "noRuntimeGuarantee":  true,
+                                   "noKillOriginal":  true
+                               },
+                       "cancelButton":  true,
+                       "cancelClicked":  true,
+                       "gameAlive":  true,
+                       "gamePids":  [
+                                        1072
+                                    ],
+                       "topWindows":  1,
+                       "hostSeen":  false
+                   },
+    "confirmDialog":  {
+                          "action":  {
+                                         "found":  true,
+                                         "name":  "附加运行…",
+                                         "aid":  "AttachRunningButton",
+                                         "how":  "InvokePattern",
+                                         "at":  "2026-12-24T03:57:34.805+08:00"
+                                     },
+                          "texts":  [
+                                        "GTBOX",
+                                        " · 通知",
+                                        "确认",
+                                        "检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 1072 · UTW_Gothic · 启动于 03:57:20\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？",
+                                        "取消",
+                                        "确定"
+                                    ],
+                          "buttons":  [
+                                          "取消",
+                                          "取消",
+                                          "确定",
+                                          "确定"
+                                      ],
+                          "cap":  {
+                                      "onlyTakeover":  true,
+                                      "noRuntimeGuarantee":  true,
+                                      "noKillOriginal":  true
+                                  }
+                      },
+    "attach":  {
+                   "hostSeen":  true,
+                   "hostAtMs":  273,
+                   "hostHwnd":  "0x1C092C",
+                   "embedded":  true,
+                   "embedAtMs":  558,
+                   "child":  {
+                                 "hwnd":  "0x450846",
+                                 "pid":  1072,
+                                 "cls":  "UnrealWindow",
+                                 "title":  "UTW_Gothic  ",
+                                 "rect":  [
+                                              520,
+                                              248,
+                                              1536,
+                                              864
+                                          ],
+                                 "topLevel":  false,
+                                 "parent":  "0x29069C"
+                             },
+                   "currentPids":  [
+                                       1072
+                                   ],
+                   "newPids":  [
+
+                               ],
+                   "pidSnapshots":  [
+                                        {
+                                            "ms":  24,
+                                            "pids":  [
+                                                         1072
+                                                     ]
+                                        }
+                                    ],
+                   "samePid":  true,
+                   "sameHwnd":  true
+               },
+    "overlay":  {
+                    "gtVisible":  true,
+                    "open":  true,
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "断开附加",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "disconnectName":  "断开附加",
+                    "hasDisconnect":  true,
+                    "hasEndGame":  false,
+                    "hasAlign":  true
+                },
+    "stages":  {
+                   "pre":  {
+                               "host":  1280,
+                               "hostH":  860,
+                               "area":  [
+                                            1264,
+                                            822
+                                        ],
+                               "game":  [
+                                            1264,
+                                            686
+                                        ]
+                           },
+                   "aligned":  {
+                                   "host":  [
+                                                192,
+                                                109,
+                                                1536,
+                                                863
+                                            ],
+                                   "area":  [
+                                                200,
+                                                139,
+                                                1520,
+                                                825
+                                            ],
+                                   "game":  [
+                                                200,
+                                                139,
+                                                1520,
+                                                825,
+                                                1520,
+                                                825
+                                            ],
+                                   "inside":  true,
+                                   "centered":  true,
+                                   "samePx":  true
+                               }
+               },
+    "dedupe":  {
+                   "action":  {
+                                  "found":  true,
+                                  "name":  "附加运行…",
+                                  "aid":  "AttachRunningButton",
+                                  "how":  "InvokePattern",
+                                  "at":  "2026-12-24T03:57:48.369+08:00"
+                              },
+                   "dialogTexts":  [
+                                       "GTBOX",
+                                       " · 通知",
+                                       "GTBox",
+                                       "已有打开的宿主窗口，已切到前台，不会重复附加。",
+                                       "知道了"
+                                   ],
+                   "dialogButtons":  [
+                                         "知道了",
+                                         "知道了"
+                                     ],
+                   "infoTexts":  [
+                                     "GTBOX",
+                                     " · 通知",
+                                     "GTBox",
+                                     "已有打开的宿主窗口，已切到前台，不会重复附加。",
+                                     "知道了"
+                                 ],
+                   "infoButtons":  [
+
+                                   ],
+                   "infoTextCombined":  "GTBOX\n · 通知\nGTBox\n已有打开的宿主窗口，已切到前台，不会重复附加。\n知道了",
+                   "hostsBefore":  1,
+                   "hostsAfter":  1,
+                   "hostHwndAfter":  "0x1C092C",
+                   "gamePids":  [
+                                    1072
+                                ]
+               },
+    "disconnect":  {
+                       "buttonName":  "断开附加",
+                       "clicked":  true,
+                       "dialogClass":  "#32770",
+                       "dialogRawTitle":  "GTBox",
+                       "dialogTexts":  [
+                                           "是(Y)",
+                                           "否(N)",
+                                           "只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？"
+                                       ],
+                       "dialogButtons":  [
+                                             "是(Y)",
+                                             "否(N)"
+                                         ],
+                       "dialogAckClicked":  true,
+                       "dialogMentionsNoKill":  true
+                   },
+    "afterDisconnect":  {
+                            "hostGoneMs":  225,
+                            "mainForegroundMs":  227,
+                            "visibleFoundMs":  298,
+                            "originalGameAlive":  true,
+                            "currentPids":  [
+                                                1072
+                                            ],
+                            "newPids":  [
+
+                                        ],
+                            "topWindowCount":  1,
+                            "topWindows":  [
+                                               {
+                                                   "hwnd":  "0x450846",
+                                                   "title":  "UTW_Gothic  ",
+                                                   "cls":  "UnrealWindow",
+                                                   "visible":  true,
+                                                   "topLevel":  true,
+                                                   "iconic":  false,
+                                                   "rect":  [
+                                                                80,
+                                                                80,
+                                                                1520,
+                                                                825
+                                                            ]
+                                               }
+                                           ],
+                            "appAlive":  true,
+                            "mainForeground":  true
+                        },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGame":  [
+
+                                  ],
+                    "otherGtbox":  [
+
+                                   ]
+                },
+    "events":  [
+                   "03:57:24.221 [Attach-UTW-r2] 预启动真实游戏 PID=1072 hwnd=0x450846 rect=0,0,1920,1080 client=1920x1080",
+                   "03:57:25.553 [Attach-UTW-r2] H=1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec sha=57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E data=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-explicit-attach\\work\\Attach-UTW-r2\\data",
+                   "03:57:29.370 [Attach-UTW-r2] H PID=1380 main=0x3C08FA title=GTBox — 游戏翻译工作台",
+                   "03:57:34.011 CHECK attached-confirm-text-has-only-takeover-no-runtime-guarantee-no-kill=True :: text=[GTBOX\n · 通知\n确认\n检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 1072 · UTW_Gothic · 启动于 03:57:20\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？\n取消\n确定] bucket={\"onlyTakeover\":true,\"noRuntimeGuarantee\":true,\"noKillOriginal\":true}",
+                   "03:57:34.024 CHECK cancel-keeps-original-game-no-host-no-new-game=True :: cancelClicked=True gameAlive=True topWins=1 hostSeen=False gamePids=[1072]",
+                   "03:57:34.818 [Attach-UTW-r2] 点显式附加入口 found=True name=\u0027附加运行…\u0027 aid=\u0027AttachRunningButton\u0027 how=InvokePattern",
+                   "03:57:35.415 [Attach-UTW-r2] 能力确认框 texts=[GTBOX /  · 通知 / 确认 / 检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 1072 · UTW_Gothic · 启动于 03:57:20\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？ / 取消 / 确定] buttons=[取消,取消,确定,确定]",
+                   "03:57:35.417 CHECK attach-capability-confirm-text-buckets=True :: bucket={\"onlyTakeover\":true,\"noRuntimeGuarantee\":true,\"noKillOriginal\":true}",
+                   "03:57:35.420 CHECK attach-confirm-has-ok-and-cancel=True :: buttons=[取消,取消,确定,确定]",
+                   "03:57:35.667 [Attach-UTW-r2] 已点确定，等待接管嵌入",
+                   "03:57:35.945 [Attach-UTW-r2] host出现 t+0.27s hwnd=0x1C092C",
+                   "03:57:36.229 [Attach-UTW-r2] 嵌入完成 t+0.56s host=0x1C092C child=0x450846 pid=1072 rect=520,248,1536,864",
+                   "03:57:36.258 CHECK attach-no-new-game-same-only-pid=True :: pre=1072 current=[1072] new=[] snaps=[24:1072]",
+                   "03:57:36.260 CHECK attach-adopted-same-pid-same-hwnd-embedded=True :: embedded=True childPid=1072 childHwnd=0x450846 preHwnd=0x450846",
+                   "03:57:39.202 CHECK overlay-gt-visible-expand-and-disconnect-button-no-endgame=True :: gtVisible=True open=True disconnect=\u0027断开附加\u0027 hasEndGame=False names=[GTBOX · 运行覆盖层 | UTW Kuros Room 0.5.2 (Unreal Shipping) | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 断开附加 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]",
+                   "03:57:44.852 CHECK attach-align-1to1=True :: host=1536x863 area=1520x825 game=1520x825 inside=True centered=True samePx=True",
+                   "03:57:50.109 CHECK duplicate-attach-host-deduplicated-single-host=True :: hostsBefore=1 hostsAfter=1 gamePids=[1072] dialogText=[GTBOX\n · 通知\nGTBox\n已有打开的宿主窗口，已切到前台，不会重复附加。\n知道了] infoText=[]",
+                   "03:57:50.112 CHECK duplicate-attach-reports-existing-host-activated=True :: infoText=[GTBOX\n · 通知\nGTBox\n已有打开的宿主窗口，已切到前台，不会重复附加。\n知道了]",
+                   "03:57:52.859 [Attach-UTW-r2] 点击断开附加 actualName=\u0027断开附加\u0027 clicked=True",
+                   "03:57:54.710 CHECK disconnect-original-game-alive-visible-top-level-not-orphan=True :: alive=True currentPids=[1072] topWins=1 visibleFoundMs=298 top=0x450846 rect=80,80,1520,825",
+                   "03:57:54.916 CHECK disconnect-host-gone-main-foreground=True :: hostGoneMs=225 mainForegroundMs=227 hostSeenAfter=False appAlive=True",
+                   "03:57:54.918 CHECK disconnect-dialog-text-no-kill=True :: text=[是(Y)\n否(N)\n只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？]",
+                   "03:57:56.825 [Attach-UTW-r2] cleanup own prelaunched game PID=1072",
+                   "03:57:57.039 [Attach-UTW-r2] cleanup own H PID=1380"
+               ],
+    "finishedAt":  "2026-12-24T03:57:57.488+08:00",
+    "hMeta":  {
+                  "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "fileVersion":  "1.87.59.0",
+                  "productVersion":  "1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec",
+                  "sha256":  "57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E",
+                  "mtime":  "2026-12-24 03:49:52"
+              }
+}

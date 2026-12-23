@@ -1,0 +1,121 @@
+{
+    "verifier":  "r44-explicit-attach",
+    "mode":  "RegressInject",
+    "engine":  "WOLF",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T03:59:20.119+08:00",
+    "checks":  [
+                   {
+                       "id":  "inject-normal-self-starts-and-embeds",
+                       "ok":  true,
+                       "detail":  "before=0 newGamePid=11704 embedded=True"
+                   },
+                   {
+                       "id":  "normal-inject-overlay-has-endgame-not-disconnect",
+                       "ok":  true,
+                       "detail":  "names=[GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]"
+                   },
+                   {
+                       "id":  "normal-inject-align-1to1",
+                       "ok":  true,
+                       "detail":  "click=True host=976x578 area=960x540 game=960x540"
+                   },
+                   {
+                       "id":  "normal-inject-close-ends-own-game-resid0-main-foreground",
+                       "ok":  true,
+                       "detail":  "sent=True gameGoneMs=680 hostGoneMs=865 mainFgMs=774 appAlive=True"
+                   }
+               ],
+    "action":  {
+                   "clicked":  true,
+                   "at":  "2026-12-24T03:59:26.282+08:00"
+               },
+    "attach":  {
+                   "newGamePid":  11704,
+                   "newGameSpawned":  true,
+                   "hostSeen":  true,
+                   "embedded":  true,
+                   "hostHwnd":  "0x2709C0"
+               },
+    "overlay":  {
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "変態兎頭巾",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "hasEndGame":  true,
+                    "hasDisconnect":  false
+                },
+    "stages":  {
+                   "aligned":  {
+                                   "host":  [
+                                                976,
+                                                578
+                                            ],
+                                   "area":  [
+                                                960,
+                                                540
+                                            ],
+                                   "game":  [
+                                                960,
+                                                540
+                                            ]
+                               }
+               },
+    "close":  {
+                  "sent":  true,
+                  "gameGoneMs":  680,
+                  "hostGoneMs":  865,
+                  "mainForegroundMs":  774,
+                  "appAlive":  true
+              },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGame":  [
+
+                                  ],
+                    "otherGtbox":  [
+
+                                   ]
+                },
+    "events":  [
+                   "03:59:21.399 [RegressInject-WOLF] H=1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec sha=57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E data=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r44-explicit-attach\\work\\RegressInject-WOLF\\data",
+                   "03:59:24.395 [RegressInject-WOLF] H PID=20544 main=0x170944 title=GTBox — 游戏翻译工作台",
+                   "03:59:26.285 [RegressInject-WOLF] UIA点注入运行=True beforeGame=0",
+                   "03:59:26.859 [RegressInject-WOLF] 注入运行新起自有Game PID=11704 t+0.56s",
+                   "03:59:31.695 CHECK inject-normal-self-starts-and-embeds=True :: before=0 newGamePid=11704 embedded=True",
+                   "03:59:35.583 CHECK normal-inject-overlay-has-endgame-not-disconnect=True :: names=[GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]",
+                   "03:59:40.064 CHECK normal-inject-align-1to1=True :: click=True host=976x578 area=960x540 game=960x540",
+                   "03:59:41.192 CHECK normal-inject-close-ends-own-game-resid0-main-foreground=True :: sent=True gameGoneMs=680 hostGoneMs=865 mainFgMs=774 appAlive=True"
+               ],
+    "finishedAt":  "2026-12-24T03:59:41.838+08:00",
+    "hMeta":  {
+                  "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "fileVersion":  "1.87.59.0",
+                  "productVersion":  "1.87.59+d89496c2578fa0d28eb30410481158b63d59c3ec",
+                  "sha256":  "57D750C4FBFB1F1EC3DC3BC1822CDC498209C8D58B94BCDAA4B6588EA5291E0E",
+                  "mtime":  "2026-12-24 03:49:52"
+              }
+}
