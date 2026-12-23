@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=The Ruins ot Mist and a Lone Swordsman
+BOX	34	8	271	9	The Ruins ot Mist and a Lone Swordsman

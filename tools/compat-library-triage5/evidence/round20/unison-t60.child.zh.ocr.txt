@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=二 冫 口 一 卜 0 0 NewGame continue Load Confi Extra Exit
+BOX	1080	80	128	22	二 冫 口 一 卜
+BOX	810	152	25	54	0
+BOX	1021	147	25	54	0
+BOX	954	368	157	26	NewGame
+BOX	964	420	141	29	continue
+BOX	998	473	74	28	Load
+BOX	984	525	82	29	Confi
+BOX	999	579	83	25	Extra
+BOX	1005	631	62	28	Exit

@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=Language English
+BOX	376	266	84	19	Language
+BOX	380	301	52	16	English

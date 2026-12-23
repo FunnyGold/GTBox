@@ -1,0 +1,22 @@
+﻿{
+    "beforeCount":  5769,
+    "afterCount":  5770,
+    "addedCount":  1,
+    "changedCount":  1,
+    "removedCount":  0,
+    "added":  [
+                  "日本語_受領.txt"
+              ],
+    "changed":  [
+                    {
+                        "rel":  "Game.ini",
+                        "oldLen":  152,
+                        "newLen":  152,
+                        "oldTicks":  639335991112372346,
+                        "newTicks":  639335993647592158
+                    }
+                ],
+    "removed":  [
+
+                ]
+}

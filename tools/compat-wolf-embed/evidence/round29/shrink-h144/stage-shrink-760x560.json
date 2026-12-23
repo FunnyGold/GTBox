@@ -1,0 +1,138 @@
+{
+    "name":  "shrink-760x560",
+    "at":  "2026-12-23T13:06:09.9250441+08:00",
+    "host":  {
+                 "hwnd":  "0x1C0CFC",
+                 "rect":  [
+                              320,
+                              110,
+                              760,
+                              560
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                760,
+                                560
+                            ],
+                 "title":  "GTBox · 変態兎頭巾"
+             },
+    "procStats":  [
+                      {
+                          "pid":  23712,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  6.89,
+                          "wsMB":  262.4,
+                          "threads":  20
+                      },
+                      {
+                          "pid":  6132,
+                          "name":  "Game",
+                          "responding":  true,
+                          "cpuSec":  10.03,
+                          "wsMB":  230.8,
+                          "threads":  47
+                      }
+                  ],
+    "embedded":  {
+                     "hwnd":  "0x590BF4",
+                     "pid":  6132,
+                     "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                     "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                     "rect":  [
+                                  310,
+                                  151,
+                                  960,
+                                  540
+                              ],
+                     "client":  [
+                                    960,
+                                    540
+                                ],
+                     "relLeft":  -18,
+                     "relTop":  11,
+                     "relRight":  -18,
+                     "relBottom":  11,
+                     "insideStatic":  false,
+                     "centeredInStatic":  true,
+                     "winAspect":  1.7778,
+                     "visibleWidth":  924,
+                     "visibleHeight":  540,
+                     "visibleAreaPct":  96.2
+                 },
+    "static":  {
+                   "hwnd":  "0xDE0B5A",
+                   "rect":  [
+                                328,
+                                140,
+                                924,
+                                562
+                            ],
+                   "client":  [
+                                  924,
+                                  562
+                              ]
+               },
+    "hostPixels":  {
+                       "width":  760,
+                       "height":  560,
+                       "meanLuma":  54.83,
+                       "stdLuma":  75.14,
+                       "darkRatio":  0.4172,
+                       "nearWhiteRatio":  0.0115,
+                       "distinctColors":  974,
+                       "aspect":  1.3571
+                   },
+    "hostOcr":  {
+                    "zh":  {
+                               "text":  "0 变 蔸 頭 巾 」 的 地 力 力 5 器 用 密 5 睾 蓮 已 酐 丿 ： 父 二 聞 地 話 5"
+                           },
+                    "en":  {
+                               "text":  "5 % Ffi CH ARM LEG-STR"
+                           }
+                },
+    "gamePixels":  {
+                       "width":  960,
+                       "height":  540,
+                       "meanLuma":  76.07,
+                       "stdLuma":  88.71,
+                       "darkRatio":  0.3545,
+                       "nearWhiteRatio":  0.0097,
+                       "distinctColors":  912,
+                       "aspect":  1.7778
+                   },
+    "gameOcr":  {
+                    "lang":  "zh-Hans-CN",
+                    "text":  "18 」 的 地 已 i 丝 页 目 聞 地 。 ． 囗 显 示 已 收 新 卉 力 憷 力 器 用",
+                    "boxes":  [
+                                  {
+                                      "text":  "18"
+                                  },
+                                  {
+                                      "text":  "」 的 地"
+                                  },
+                                  {
+                                      "text":  "已 i 丝 页 目"
+                                  },
+                                  {
+                                      "text":  "聞 地 。 ．"
+                                  },
+                                  {
+                                      "text":  "囗 显 示 已"
+                                  },
+                                  {
+                                      "text":  "收 新 卉"
+                                  },
+                                  {
+                                      "text":  "力"
+                                  },
+                                  {
+                                      "text":  "憷 力"
+                                  },
+                                  {
+                                      "text":  "器 用"
+                                  }
+                              ]
+                }
+}

@@ -1,0 +1,33 @@
+13:05:38.557 验收 H：H:\Game\Other\GTBox\GTBox.exe FileVersion=1.87.44.0 ProductVersion=1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6 SHA256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B
+13:05:40.548 实际启动进程 PID=23712 path='H:\Game\Other\GTBox\GTBox.exe' SHA256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B data=H:\File\DeepSeek\gtbox-audit-20261223\data\hentaiusagi-h18740-wolf29-shrink
+13:05:41.795 主窗 hwnd=0xD90AFC rect=320,110,1280,860 title='GTBox — 游戏翻译工作台'
+13:05:42.270 UIA 点击「注入运行」=True
+13:05:56.422 STAGE[initial] hostRect=320,110,1280,860 static=328,140,1264,822 | game=0x590BF4 rect=480,281,960,540 relStatic=152/141/152/141 inside=True centered=True visible=960x540(100%) | GTBox#23712:responding=True,cpu=6.08,ws=252.6MB | Game#6132:responding=True,cpu=10.03,ws=228.9MB
+13:05:56.436   OCR-host en(len=72)='*135 5 % Ffi > 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k" NGER 20' 100 % | zh(len=164)=0 变 蔸 頭 巾 目 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0x0E035 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100
+13:05:56.440   OCR-game zh(len=135)=目 的 地 「 才 午 士 、 聞 地 丶 、 《 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。
+13:05:56.452   pixels host mean=147.82/std=105.2/colors=708
+13:05:56.939 ACTION shrink-1024x720：请求 1024x720 dispatched=True
+13:06:01.998 STAGE[shrink-1024x720] hostRect=320,110,1024,720 static=328,140,1008,682 | game=0x590BF4 rect=352,211,960,540 relStatic=24/71/24/71 inside=True centered=True visible=960x540(100%) | GTBox#23712:responding=True,cpu=6.59,ws=259.8MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB
+13:06:02.000   OCR-host en(len=99)=5 % Ffi > 85 LUCK CH ARM *fti5 NEGOTIAT pussy 10007 SAWATARI OKINA 136cm 44k" STR NGER ZER 20 100 % | zh(len=143)=0 变 蔸 頭 巾 目 的 地 ä 「 才 午 士 、 已 酐 丿 ： 父 二 0x0E035 聞 地 力 器 用 幸 蓮 1 OO 斷 《 SAWATARI OK 《 N 氵 尺 渡 冲 戆 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 化 。
+13:06:02.002   OCR-game zh(len=110)=目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 1 OU 斷 《 SAWATARI OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。
+13:06:02.004   pixels host mean=101.81/std=101.73/colors=857
+13:06:02.255 ACTION shrink-900x650：请求 900x650 dispatched=True
+13:06:07.266 STAGE[shrink-900x650] hostRect=320,110,900,650 static=328,140,924,612 | game=0x590BF4 rect=310,176,960,540 relStatic=-18/36/-18/36 inside=False centered=True visible=924x540(96.2%) | GTBox#23712:responding=True,cpu=6.86,ws=262.5MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB
+13:06:07.270   OCR-host en(len=43)=LEG-STR 5 % Ffi LUCK CH ARM pussy 20/ 100 % | zh(len=91)=0 变 蔸 頭 巾 」 的 地 ä 「 才 午 士 、 力 力 5 器 用 密 5 幸 蓮 已 酐 丿 ： 父 二 0x0E035 地 話 5 刂 八 刂 一 信 用 商 壳 化 。
+13:06:07.271   OCR-game zh(len=54)=18 」 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 刂 八 刂 一 信 用 商 壳 。
+13:06:07.273   pixels host mean=82.31/std=93.37/colors=912
+13:06:07.507 ACTION shrink-760x560：请求 760x560 dispatched=True
+13:06:12.504 STAGE[shrink-760x560] hostRect=320,110,760,560 static=328,140,924,562 | game=0x590BF4 rect=310,151,960,540 relStatic=-18/11/-18/11 inside=False centered=True visible=924x540(96.2%) | GTBox#23712:responding=True,cpu=6.89,ws=262.4MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB
+13:06:12.506   OCR-host en(len=22)=5 % Ffi CH ARM LEG-STR | zh(len=53)=0 变 蔸 頭 巾 」 的 地 力 力 5 器 用 密 5 睾 蓮 已 酐 丿 ： 父 二 聞 地 話 5
+13:06:12.507   OCR-game zh(len=50)=18 」 的 地 已 i 丝 页 目 聞 地 。 ． 囗 显 示 已 收 新 卉 力 憷 力 器 用
+13:06:12.508   pixels host mean=54.83/std=75.14/colors=974
+13:06:12.772 ACTION restore-size：请求 1280x860
+13:06:18.005 STAGE[restored-size] hostRect=320,110,1280,860 static=328,140,1264,822 | game=0x590BF4 rect=480,281,960,540 relStatic=152/141/152/141 inside=True centered=True visible=960x540(100%) | GTBox#23712:responding=True,cpu=7.05,ws=261.5MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB
+13:06:18.007   OCR-host en(len=72)='*135 5 % Ffi > 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k" NGER 20' 100 % | zh(len=164)=0 变 蔸 頭 巾 目 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0x0E035 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100
+13:06:18.010   OCR-game zh(len=121)=目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。
+13:06:18.012   pixels host mean=147.82/std=105.2/colors=708
+13:06:18.613 关闭宿主：CloseWindow(0x1C0CFC) sent=True
+13:06:19.516 关闭观察：gameGoneMs=730 hostGoneMs=889 mainForegroundMs=903
+13:06:20.799 关闭后最终：appAlive=True residualGamePids=[] mainAfter.visible=True mainAfter.isForeground= mainAfter.rect=320,110,1280,860 fg=GTBox#23712 'GTBox — 游戏翻译工作台'
+13:06:21.784 finally：本次 GTBox 仍存活，结束之
+13:06:22.118 finally 清理完成：本会话 PID app=23712 game=[6132]；当前任意 GTBox/Game 进程=[]

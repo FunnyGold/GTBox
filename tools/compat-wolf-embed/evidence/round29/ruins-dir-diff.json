@@ -1,0 +1,22 @@
+﻿{
+    "beforeCount":  5769,
+    "afterCount":  5769,
+    "addedCount":  0,
+    "changedCount":  1,
+    "removedCount":  0,
+    "added":  [
+
+              ],
+    "changed":  [
+                    {
+                        "rel":  "Game.ini",
+                        "oldLen":  152,
+                        "newLen":  152,
+                        "oldTicks":  639334277420154545,
+                        "newTicks":  639335989950967193
+                    }
+                ],
+    "removed":  [
+
+                ]
+}

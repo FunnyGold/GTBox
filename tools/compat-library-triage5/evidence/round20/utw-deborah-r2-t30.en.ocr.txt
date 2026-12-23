@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=UTW Deborah's Room 0.1 (Unreal Shipping) Language English
+BOX	35	8	281	11	UTW Deborah's Room 0.1 (Unreal Shipping)
+BOX	384	364	84	19	Language
+BOX	388	399	52	16	English

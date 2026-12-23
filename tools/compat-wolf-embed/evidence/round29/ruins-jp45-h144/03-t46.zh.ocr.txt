@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 The Ruins Ot Mist and Lone Swordsman 已 酐 丿 ： 父 二 0x10 日 D2
+BOX	10	5	16	16	0
+BOX	34	8	271	9	The Ruins Ot Mist and Lone Swordsman
+BOX	1001	8	125	11	已 酐 丿 ： 父 二 0x10 日 D2

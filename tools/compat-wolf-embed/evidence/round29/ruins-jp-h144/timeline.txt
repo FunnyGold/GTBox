@@ -1,0 +1,33 @@
+13:08:44.927 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6 | FileVersion=1.87.44.0 | SHA256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B
+13:08:46.627 实际启动进程 PID=25304 path='H:\Game\Other\GTBox\GTBox.exe' sha256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B pathIsHInstall=True data=H:\File\DeepSeek\gtbox-audit-20261223\data\ruins-h18740-wolf29-ruins-jp APPDATA=H:\File\DeepSeek\gtbox-audit-20261223\home\ruins-h18740-wolf29-ruins-jp\AppData\Roaming TEMP=H:\File\DeepSeek\gtbox-audit-20261223\home\ruins-h18740-wolf29-ruins-jp\Temp
+13:08:47.920 主窗出现 t+1.3s：hwnd=0x210E2A pid=25304(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;87a553eb-4fc9-4209-8d5b-584495358e9a]' title='GTBox — 游戏翻译工作台' parent=0x0
+13:08:51.365 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+13:08:52.184 UIA 点击「注入运行」=True
+13:08:52.773 t+0.01s GTBox 宿主顶层窗口：hwnd=0x3D0B7C pid=25304(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;59d26082-9d0a-40a7-a3e1-62b3bea612d1]' title='GTBox · The Ruins of Mist and a Lone Swordsman' parent=0x0
+13:08:52.775 宿主窗口出现 t+0.01s hwnd=0x3D0B7C
+13:08:53.276 t+0.76s 游戏/启动器进程出现：PID=19604 parent=25304 name='Game.exe' path='E:\Other\Game\F95Zon\RPG\[RPG] The Ruins of Mist and a Lone Swordsman\Game.exe' cmd='"E:\Other\Game\F95Zon\RPG\[RPG] The Ruins of Mist and a Lone Swordsman\Game.exe"'
+13:08:53.502 t+0.76s 覆盖层：hwnd=0x4D0ACC pid=25304(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;254c1793-7e1d-4c4c-b39d-eb3c42270c5d]' title='GTBox 覆盖层' parent=0x0
+13:08:53.640 t+0.76s 游戏 PID=19604 窗口树变化：
+13:08:53.642     TOP hwnd=0x6F0B40 pid=19604 tid=21604 cls='婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡' title='婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x6F0B40 style=0x94CA0000 ex=0x00000300 rect=550,195,810,633 client=800x600 clientOrigin=555,223
+13:08:54.507 t+1.58s 游戏 PID=19604 窗口树变化：
+13:08:54.509     TOP hwnd=0x6F0B40 pid=19604 tid=21604 cls='婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡' title='婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x10010 owner=0x0 rootOwner=0x10010 style=0x56000000 ex=0x00000200 rect=550,195,804,604 client=800x600 clientOrigin=552,197
+13:08:56.503 t+3.36s 游戏 PID=19604 窗口树变化：
+13:08:56.504     TOP hwnd=0x6F0B40 pid=19604 tid=21604 cls='婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡' title='婲摦拞偱偡丄弶婜壔張棟傪峴偭偰偄傑偡' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x10010 owner=0x0 rootOwner=0x10010 style=0x56000000 ex=0x00000200 rect=550,195,804,604 client=800x600 clientOrigin=552,197
+13:08:58.883 t+6.10s 游戏 PID=19604 窗口树变化：
+13:08:58.895 t+6.10s 宿主内出现游戏子窗口：    SUB hwnd=0x6F0B40 pid=19604 tid=21604 cls='婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡' title='婲摦拞偱偡丄弶婜壔張棟傪峴偭偰偄傑偡' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x480E3E owner=0x0 rootOwner=0x3D0B7C style=0x56000000 ex=0x00000200 rect=984,420,804,604 client=800x600 clientOrigin=986,422
+13:09:19.653   [t26] procStats=GTBox#25304:responding=True,cpu=4.14s,ws=255.2MB,priv=135.8MB,threads=20 | Game#19604:responding=True,cpu=1.56s,ws=229.5MB,priv=222.7MB,threads=86 fgStage=Game#19604 foreignGtbox=0
+13:09:22.186 [t26] t+29.98s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=130.39 stdLuma=117.86 darkRatio=0.434 nearWhite=0 colors=50
+13:09:22.203 [t26] OCR-zh(len=58)=0 The Ruins Ot Mist and Lone Swordsman 已 酐 丿 ： 父 二 48 3E 〕
+13:09:22.210 [t26] OCR-en(len=38)=The Ruins ot Mist and a Lone Swordsman
+13:09:22.944 [t26] 子窗 0x6F0B40 cls=婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡 title='柖偺堚愓 丂丂丂丂 F4:夋柺曄峏 / F8:忣曬曄峏' rect=558,249,804,604 client=800x600 winAspect=1.3311 relL/T/R/B=238/139/238/117 px meanLuma=2.57 stdLuma=20.11 dark=0.9839 white=0 colors=2
+13:09:22.946 [t26] 子窗OCR(len=0)=
+13:09:22.949   [t26] hostdesc   SUB hwnd=0x480E3E pid=25304 tid=17780 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x3D0B7C owner=0x0 rootOwner=0x3D0B7C style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+13:09:23.139 GTBox 日志关键行（关闭前）：
+[13:08:52] INFO  [接管检查] 扫描 287 个进程，可读路径 270，同名 0，未命中 Game.exe
+[13:08:52] INFO  [启动器追踪] 启动前快照：可见进程 287 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[13:08:53] INFO  嵌入宽高比：客户区 1.333，窗口 1.280，启动 1.778 → 按原生比例等比
+[13:08:59] INFO  嵌入尺寸回退：请求 1096×822 未被采纳（实际 804×604，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (230,109)，仅 SWP_NOSIZE 定位（结果=True）
+13:09:24.334 关闭测试：host-UIA-关闭 0x3D0B7C sent=True；隔离游戏进程=19604
+13:09:28.165 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=25304
+13:09:28.167 关闭观察毫秒：gameGoneMs=1099 hostGoneMs=1099 mainForegroundMs=1099
+13:09:28.546 finally 清理本次验收 GTBox PID=25304

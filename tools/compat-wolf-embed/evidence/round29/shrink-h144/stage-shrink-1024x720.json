@@ -1,0 +1,156 @@
+{
+    "name":  "shrink-1024x720",
+    "at":  "2026-12-23T13:05:59.3728782+08:00",
+    "host":  {
+                 "hwnd":  "0x1C0CFC",
+                 "rect":  [
+                              320,
+                              110,
+                              1024,
+                              720
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1024,
+                                720
+                            ],
+                 "title":  "GTBox · 変態兎頭巾"
+             },
+    "procStats":  [
+                      {
+                          "pid":  23712,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  6.59,
+                          "wsMB":  259.8,
+                          "threads":  22
+                      },
+                      {
+                          "pid":  6132,
+                          "name":  "Game",
+                          "responding":  true,
+                          "cpuSec":  10.03,
+                          "wsMB":  230.8,
+                          "threads":  47
+                      }
+                  ],
+    "embedded":  {
+                     "hwnd":  "0x590BF4",
+                     "pid":  6132,
+                     "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                     "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                     "rect":  [
+                                  352,
+                                  211,
+                                  960,
+                                  540
+                              ],
+                     "client":  [
+                                    960,
+                                    540
+                                ],
+                     "relLeft":  24,
+                     "relTop":  71,
+                     "relRight":  24,
+                     "relBottom":  71,
+                     "insideStatic":  true,
+                     "centeredInStatic":  true,
+                     "winAspect":  1.7778,
+                     "visibleWidth":  960,
+                     "visibleHeight":  540,
+                     "visibleAreaPct":  100
+                 },
+    "static":  {
+                   "hwnd":  "0xDE0B5A",
+                   "rect":  [
+                                328,
+                                140,
+                                1008,
+                                682
+                            ],
+                   "client":  [
+                                  1008,
+                                  682
+                              ]
+               },
+    "hostPixels":  {
+                       "width":  1024,
+                       "height":  720,
+                       "meanLuma":  101.81,
+                       "stdLuma":  101.73,
+                       "darkRatio":  0.3076,
+                       "nearWhiteRatio":  0.0237,
+                       "distinctColors":  857,
+                       "aspect":  1.4222
+                   },
+    "hostOcr":  {
+                    "zh":  {
+                               "text":  "0 变 蔸 頭 巾 目 的 地 ä 「 才 午 士 、 已 酐 丿 ： 父 二 0x0E035 聞 地 力 器 用 幸 蓮 1 OO 斷 《 SAWATARI OK 《 N 氵 尺 渡 冲 戆 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 化 。"
+                           },
+                    "en":  {
+                               "text":  "5 % Ffi \u003e 85 LUCK CH ARM *fti5 NEGOTIAT pussy 10007 SAWATARI OKINA 136cm 44k\" STR NGER ZER 20 100 %"
+                           }
+                },
+    "gamePixels":  {
+                       "width":  960,
+                       "height":  540,
+                       "meanLuma":  52.34,
+                       "stdLuma":  71.26,
+                       "darkRatio":  0.4455,
+                       "nearWhiteRatio":  0.0326,
+                       "distinctColors":  971,
+                       "aspect":  1.7778
+                   },
+    "gameOcr":  {
+                    "lang":  "zh-Hans-CN",
+                    "text":  "目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 1 OU 斷 《 SAWATARI OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。",
+                    "boxes":  [
+                                  {
+                                      "text":  "目 的 地"
+                                  },
+                                  {
+                                      "text":  "「 才 午 士 、"
+                                  },
+                                  {
+                                      "text":  "聞 地"
+                                  },
+                                  {
+                                      "text":  "力"
+                                  },
+                                  {
+                                      "text":  "憷 力"
+                                  },
+                                  {
+                                      "text":  "器 用"
+                                  },
+                                  {
+                                      "text":  "幸 蓮"
+                                  },
+                                  {
+                                      "text":  "1 OU 斷 《"
+                                  },
+                                  {
+                                      "text":  "SAWATARI OKINA"
+                                  },
+                                  {
+                                      "text":  "氵 尺 渡 冲 ="
+                                  },
+                                  {
+                                      "text":  "1 3 6 C m 彗"
+                                  },
+                                  {
+                                      "text":  "STR"
+                                  },
+                                  {
+                                      "text":  "NGER"
+                                  },
+                                  {
+                                      "text":  "ZER"
+                                  },
+                                  {
+                                      "text":  "刂 八 刂 一 信 用 商 壳 。"
+                                  }
+                              ]
+                }
+}

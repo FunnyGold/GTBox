@@ -1,0 +1,6 @@
+ENGINE=en-US
+TEXT=The Ruins ot Mist and a Lone Swordsman /Fgszon/F.pg/ [F.pg] The Ruins of Hist and e vordsman/Data/System e
+BOX	34	8	271	9	The Ruins ot Mist and a Lone Swordsman
+BOX	394	341	99	10	/Fgszon/F.pg/ [F.pg]
+BOX	502	342	126	8	The Ruins of Hist and
+BOX	665	341	160	10	e vordsman/Data/System e

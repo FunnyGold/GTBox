@@ -1,0 +1,17 @@
+ENGINE=zh-Hans-CN
+TEXT=目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 1 OU 斷 《 SAWATARI OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。
+BOX	14	218	41	13	目 的 地
+BOX	19	520	63	15	「 才 午 士 、
+BOX	680	193	87	42	聞 地
+BOX	586	461	9	10	力
+BOX	573	485	22	11	憷 力
+BOX	633	461	23	11	器 用
+BOX	633	508	23	12	幸 蓮
+BOX	886	23	60	16	1 OU 斷 《
+BOX	844	43	110	8	SAWATARI OKINA
+BOX	871	53	76	15	氵 尺 渡 冲 =
+BOX	884	70	69	10	1 3 6 C m 彗
+BOX	896	491	21	7	STR
+BOX	897	501	30	7	NGER
+BOX	896	511	21	7	ZER
+BOX	115	520	189	15	刂 八 刂 一 信 用 商 壳 。

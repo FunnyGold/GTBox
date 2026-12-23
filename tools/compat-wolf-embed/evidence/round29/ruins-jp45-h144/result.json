@@ -1,0 +1,1207 @@
+{
+    "verifier":  "library-triage5-h18727",
+    "key":  "ruins",
+    "title":  "The Ruins of Mist and a Lone Swordsman",
+    "engine":  "wolf",
+    "at":  "2026-12-23T13:12:21.6807416+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\F95Zon\\RPG\\[RPG] The Ruins of Mist and a Lone Swordsman\\Game.exe",
+    "gameRoot":  "E:\\Other\\Game\\F95Zon\\RPG\\[RPG] The Ruins of Mist and a Lone Swordsman",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\ruins-h18740-wolf29-ruins-jp45",
+    "homeDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\ruins-h18740-wolf29-ruins-jp45",
+    "observeAfterHostSec":  46,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72142168,
+                    "lastWriteTime":  "2026-12-23T12:12:32.0000000+08:00",
+                    "fileVersion":  "1.87.44.0",
+                    "productVersion":  "1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6",
+                    "sha256":  "C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B"
+                },
+    "runtimeProcess":  {
+                           "pid":  17032,
+                           "ppid":  27756,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  17032,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x40DA4",
+                 "hwndValue":  265636,
+                 "pid":  17032,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;81ca6771-79c8-4925-ab63-480d1b0f0bd9]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "electronMode":  false,
+    "electronOverlay":  [
+
+                        ],
+    "electronOverlayPanel":  null,
+    "electronGameWindow":  null,
+    "preexistingGame":  [
+
+                        ],
+    "stages":  {
+                   "tree-996ef6":  {
+                                       "atSec":  1.42,
+                                       "pid":  18304,
+                                       "lines":  [
+                                                     "TOP hwnd=0xB4076C pid=18304 tid=2632 cls=\u0027婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡\u0027 title=\u0027婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x10010 owner=0x0 rootOwner=0x10010 style=0x56000000 ex=0x00000200 rect=550,195,804,604 client=800x600 clientOrigin=552,197"
+                                                 ]
+                                   },
+                   "tree-134ab1":  {
+                                       "atSec":  3.07,
+                                       "pid":  18304,
+                                       "lines":  [
+                                                     "TOP hwnd=0xB4076C pid=18304 tid=2632 cls=\u0027婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡\u0027 title=\u0027婲摦拞偱偡丄弶婜壔張棟傪峴偭偰偄傑偡\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x10010 owner=0x0 rootOwner=0x10010 style=0x56000000 ex=0x00000200 rect=550,195,804,604 client=800x600 clientOrigin=552,197"
+                                                 ]
+                                   },
+                   "tree-e7b976":  {
+                                       "atSec":  5.29,
+                                       "pid":  18304,
+                                       "lines":  [
+
+                                                 ]
+                                   },
+                   "t46":  {
+                               "atSec":  46.1,
+                               "record":  {
+                                              "stage":  "t46",
+                                              "at":  "2026-12-23T13:13:17.8834421+08:00",
+                                              "elapsedSec":  47.26,
+                                              "mode":  "host-embedded",
+                                              "host":  {
+                                                           "hwnd":  "0x40085C",
+                                                           "hwndValue":  4196444,
+                                                           "pid":  17032,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · The Ruins of Mist and a Lone Swordsman",
+                                                           "cls":  "HwndWrapper[GTBox;;1c7fa866-1564-4569-afe4-585c233e8b54]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x40DA4",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  1051944,
+                                                                          "hwnd":  "0x100D28",
+                                                                          "pid":  17032,
+                                                                          "tid":  26520,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x40085C",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x40085C",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  11798380,
+                                                                          "hwnd":  "0xB4076C",
+                                                                          "pid":  18304,
+                                                                          "tid":  2632,
+                                                                          "cls":  "婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡",
+                                                                          "title":  "柖偺堚愓 丂丂丂丂 F4:夋柺曄峏 / F8:忣曬曄峏",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x100D28",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x40085C",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000200",
+                                                                          "rect":  [
+                                                                                       558,
+                                                                                       249,
+                                                                                       804,
+                                                                                       604
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         800,
+                                                                                         600
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               560,
+                                                                                               251
+                                                                                           ],
+                                                                          "aspect":  1.3311258278145695,
+                                                                          "clientAspect":  1.3333333333333333
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+                                                                   18304
+                                                               ],
+                                              "electronGameWindow":  null,
+                                              "electronOverlay":  null,
+                                              "embedded":  null,
+                                              "gameWindows":  [
+                                                                  {
+                                                                      "pid":  18304,
+                                                                      "tree":  [
+                                                                                   {
+                                                                                       "hwnd":  "0xAE0C12",
+                                                                                       "hwndValue":  11406354,
+                                                                                       "pid":  18304,
+                                                                                       "cls":  "Static",
+                                                                                       "title":  "GroupyListen18304",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x0",
+                                                                                       "owner":  "0x0",
+                                                                                       "style":  "0x84000001",
+                                                                                       "rect":  [
+                                                                                                    -16000,
+                                                                                                    -16000,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            -16000,
+                                                                                                            -16000
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x9508A0",
+                                                                                       "hwndValue":  9767072,
+                                                                                       "pid":  18304,
+                                                                                       "cls":  "MSCTFIME UI",
+                                                                                       "title":  "MSCTFIME UI",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x790C60",
+                                                                                       "owner":  "0x790C60",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x790C60",
+                                                                                       "hwndValue":  7933024,
+                                                                                       "pid":  18304,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xB4076C",
+                                                                                       "owner":  "0xB4076C",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0xF0E4E",
+                                                                                       "hwndValue":  986702,
+                                                                                       "pid":  18304,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0xAE0C12",
+                                                                                       "owner":  "0xAE0C12",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   }
+                                                                               ]
+                                                                  }
+                                                              ],
+                                              "foreground":  "0xB4076C",
+                                              "screenshot":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\ruins-h18740-wolf29-ruins-jp45\\03-t46.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  130.36,
+                                                             "stdLuma":  117.85,
+                                                             "darkRatio":  0.434,
+                                                             "nearWhiteRatio":  0,
+                                                             "distinctColors":  55,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "0 The Ruins Ot Mist and Lone Swordsman 已 酐 丿 ： 父 二 0x10 日 D2",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  10,
+                                                                                       "y":  5,
+                                                                                       "w":  16,
+                                                                                       "h":  16,
+                                                                                       "text":  "0"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  34,
+                                                                                       "y":  8,
+                                                                                       "w":  271,
+                                                                                       "h":  9,
+                                                                                       "text":  "The Ruins Ot Mist and Lone Swordsman"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1001,
+                                                                                       "y":  8,
+                                                                                       "w":  125,
+                                                                                       "h":  11,
+                                                                                       "text":  "已 酐 丿 ： 父 二 0x10 日 D2"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "The Ruins ot Mist and a Lone Swordsman",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  34,
+                                                                                       "y":  8,
+                                                                                       "w":  271,
+                                                                                       "h":  9,
+                                                                                       "text":  "The Ruins ot Mist and a Lone Swordsman"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "procStats":  [
+                                                                {
+                                                                    "pid":  17032,
+                                                                    "name":  "GTBox",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  4.59,
+                                                                    "workingSetMB":  252.6,
+                                                                    "privateMB":  134.5,
+                                                                    "threads":  18,
+                                                                    "handles":  591
+                                                                },
+                                                                {
+                                                                    "pid":  18304,
+                                                                    "name":  "Game",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  2.14,
+                                                                    "workingSetMB":  229.3,
+                                                                    "privateMB":  222.5,
+                                                                    "threads":  86,
+                                                                    "handles":  4660
+                                                                }
+                                                            ],
+                                              "foreignGtbox":  [
+
+                                                               ],
+                                              "foregroundAtStage":  {
+                                                                        "pid":  18304,
+                                                                        "process":  "Game",
+                                                                        "title":  "柖偺堚愓 丂丂丂丂 F4:夋柺曄峏 / F8:忣曬曄峏"
+                                                                    },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0xB4076C",
+                                                                   "pid":  18304,
+                                                                   "cls":  "婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡",
+                                                                   "title":  "柖偺堚愓 丂丂丂丂 F4:夋柺曄峏 / F8:忣曬曄峏",
+                                                                   "rect":  [
+                                                                                558,
+                                                                                249,
+                                                                                804,
+                                                                                604
+                                                                            ],
+                                                                   "client":  [
+                                                                                  800,
+                                                                                  600
+                                                                              ],
+                                                                   "relLeft":  238,
+                                                                   "relTop":  139,
+                                                                   "relRight":  238,
+                                                                   "relBottom":  117,
+                                                                   "winAspect":  1.3311,
+                                                                   "clientAspect":  1.3333
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  804,
+                                                                 "height":  604,
+                                                                 "meanLuma":  2.57,
+                                                                 "stdLuma":  20.11,
+                                                                 "darkRatio":  0.9839,
+                                                                 "nearWhiteRatio":  0,
+                                                                 "distinctColors":  2,
+                                                                 "aspect":  1.3311
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=\r\n",
+                                                              "text":  ""
+                                                          }
+                                          }
+                           }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.01,
+                                "window":  {
+                                               "hwnd":  "0x40085C",
+                                               "hwndValue":  4196444,
+                                               "pid":  17032,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · The Ruins of Mist and a Lone Swordsman",
+                                               "cls":  "HwndWrapper[GTBox;;1c7fa866-1564-4569-afe4-585c233e8b54]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x40DA4",
+                                               "style":  "0x160F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.74,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0xFA0E1C",
+                                                "hwndValue":  16387612,
+                                                "pid":  17032,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;38a5ed6e-d3cc-496a-8f62-6d00ba917fe6]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x40085C",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+                      {
+                          "pid":  18304,
+                          "ppid":  17032,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Other\\Game\\F95Zon\\RPG\\[RPG] The Ruins of Mist and a Lone Swordsman\\Game.exe",
+                          "cmd":  "\"E:\\Other\\Game\\F95Zon\\RPG\\[RPG] The Ruins of Mist and a Lone Swordsman\\Game.exe\"",
+                          "created":  "12/23/2026 13:12:31",
+                          "firstSeenSec":  0.74,
+                          "lastSeenSec":  46.1
+                      }
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.74,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  1.42,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  2.29,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  3.07,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  3.82,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  4.56,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  5.29,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  6.01,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  6.75,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  7.47,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  8.18,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  8.88,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  9.59,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  10.31,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  11.04,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  11.73,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  12.45,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  13.17,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  13.84,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  14.52,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  15.21,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  15.94,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  16.68,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  17.49,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  18.2,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  18.89,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  19.57,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  20.3,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  21.02,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  21.72,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  22.4,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  23.1,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  23.79,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  24.48,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  25.18,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  25.88,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  26.55,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  27.24,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  27.92,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  28.6,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  29.29,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  29.97,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  30.67,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  31.35,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  32.02,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  32.72,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  33.4,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  34.08,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  34.76,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  35.48,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  36.21,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  36.93,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  37.63,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  38.35,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  39.03,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  39.76,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  40.46,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  41.17,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  41.86,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  42.6,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  43.28,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  44,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  44.69,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  45.43,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              },
+                              {
+                                  "t":  46.1,
+                                  "pids":  [
+                                               18304
+                                           ]
+                              }
+                          ],
+    "embedded":  {
+                     "atSec":  5.29,
+                     "window":  {
+                                    "hwndValue":  11798380,
+                                    "hwnd":  "0xB4076C",
+                                    "pid":  18304,
+                                    "tid":  2632,
+                                    "cls":  "婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡",
+                                    "title":  "婲摦拞偱偡丄弶婜壔張棟傪峴偭偰偄傑偡",
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "zoomed":  false,
+                                    "enabled":  true,
+                                    "topLevel":  false,
+                                    "depth":  2,
+                                    "parent":  "0x100D28",
+                                    "owner":  "0x0",
+                                    "rootOwner":  "0x40085C",
+                                    "style":  "0x56000000",
+                                    "exStyle":  "0x00000200",
+                                    "rect":  [
+                                                 984,
+                                                 420,
+                                                 804,
+                                                 604
+                                             ],
+                                    "client":  [
+                                                   800,
+                                                   600
+                                               ],
+                                    "clientOrigin":  [
+                                                         986,
+                                                         422
+                                                     ],
+                                    "aspect":  1.3311258278145695,
+                                    "clientAspect":  1.3333333333333333
+                                }
+                 },
+    "timeline":  [
+                     "13:12:23.304 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6 | FileVersion=1.87.44.0 | SHA256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B",
+                     "13:12:25.023 实际启动进程 PID=17032 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B pathIsHInstall=True data=H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\ruins-h18740-wolf29-ruins-jp45 APPDATA=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\ruins-h18740-wolf29-ruins-jp45\\AppData\\Roaming TEMP=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\ruins-h18740-wolf29-ruins-jp45\\Temp",
+                     "13:12:26.340 主窗出现 t+1.3s：hwnd=0x40DA4 pid=17032(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;81ca6771-79c8-4925-ab63-480d1b0f0bd9]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "13:12:29.809 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "13:12:30.621 UIA 点击「注入运行」=True",
+                     "13:12:31.199 t+0.01s GTBox 宿主顶层窗口：hwnd=0x40085C pid=17032(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;1c7fa866-1564-4569-afe4-585c233e8b54]\u0027 title=\u0027GTBox · The Ruins of Mist and a Lone Swordsman\u0027 parent=0x0",
+                     "13:12:31.202 宿主窗口出现 t+0.01s hwnd=0x40085C",
+                     "13:12:31.705 t+0.74s 游戏/启动器进程出现：PID=18304 parent=17032 name=\u0027Game.exe\u0027 path=\u0027E:\\Other\\Game\\F95Zon\\RPG\\[RPG] The Ruins of Mist and a Lone Swordsman\\Game.exe\u0027 cmd=\u0027\"E:\\Other\\Game\\F95Zon\\RPG\\[RPG] The Ruins of Mist and a Lone Swordsman\\Game.exe\"\u0027",
+                     "13:12:31.915 t+0.74s 覆盖层：hwnd=0xFA0E1C pid=17032(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;38a5ed6e-d3cc-496a-8f62-6d00ba917fe6]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "13:12:32.785 t+1.42s 游戏 PID=18304 窗口树变化：",
+                     "13:12:32.787     TOP hwnd=0xB4076C pid=18304 tid=2632 cls=\u0027婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡\u0027 title=\u0027婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x10010 owner=0x0 rootOwner=0x10010 style=0x56000000 ex=0x00000200 rect=550,195,804,604 client=800x600 clientOrigin=552,197",
+                     "13:12:34.309 t+3.07s 游戏 PID=18304 窗口树变化：",
+                     "13:12:34.311     TOP hwnd=0xB4076C pid=18304 tid=2632 cls=\u0027婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡\u0027 title=\u0027婲摦拞偱偡丄弶婜壔張棟傪峴偭偰偄傑偡\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x10010 owner=0x0 rootOwner=0x10010 style=0x56000000 ex=0x00000200 rect=550,195,804,604 client=800x600 clientOrigin=552,197",
+                     "13:12:36.495 t+5.29s 游戏 PID=18304 窗口树变化：",
+                     "13:12:36.507 t+5.29s 宿主内出现游戏子窗口：    SUB hwnd=0xB4076C pid=18304 tid=2632 cls=\u0027婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡\u0027 title=\u0027婲摦拞偱偡丄弶婜壔張棟傪峴偭偰偄傑偡\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x100D28 owner=0x0 rootOwner=0x40085C style=0x56000000 ex=0x00000200 rect=984,420,804,604 client=800x600 clientOrigin=986,422",
+                     "13:13:18.058   [t46] procStats=GTBox#17032:responding=True,cpu=4.59s,ws=252.6MB,priv=134.5MB,threads=18 | Game#18304:responding=True,cpu=2.14s,ws=229.3MB,priv=222.5MB,threads=86 fgStage=Game#18304 foreignGtbox=0",
+                     "13:13:20.145 [t46] t+49.50s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=130.36 stdLuma=117.85 darkRatio=0.434 nearWhite=0 colors=55",
+                     "13:13:20.155 [t46] OCR-zh(len=60)=0 The Ruins Ot Mist and Lone Swordsman 已 酐 丿 ： 父 二 0x10 日 D2",
+                     "13:13:20.160 [t46] OCR-en(len=38)=The Ruins ot Mist and a Lone Swordsman",
+                     "13:13:20.684 [t46] 子窗 0xB4076C cls=婲摦拞偱偡丄偙偺張棟偵偼偟偽傜偔帪娫偑偐偐傞偙偲偑偁傝傑偡 title=\u0027柖偺堚愓 丂丂丂丂 F4:夋柺曄峏 / F8:忣曬曄峏\u0027 rect=558,249,804,604 client=800x600 winAspect=1.3311 relL/T/R/B=238/139/238/117 px meanLuma=2.57 stdLuma=20.11 dark=0.9839 white=0 colors=2",
+                     "13:13:20.686 [t46] 子窗OCR(len=0)=",
+                     "13:13:20.689   [t46] hostdesc   SUB hwnd=0x100D28 pid=17032 tid=26520 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x40085C owner=0x0 rootOwner=0x40085C style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "13:13:20.850 GTBox 日志关键行（关闭前）：\n[13:12:31] INFO  [接管检查] 扫描 293 个进程，可读路径 276，同名 0，未命中 Game.exe\n[13:12:31] INFO  [启动器追踪] 启动前快照：可见进程 293 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[13:12:32] INFO  嵌入宽高比：客户区 1.333，窗口 1.280，启动 1.778 → 按原生比例等比\n[13:12:36] INFO  嵌入尺寸回退：请求 1096×822 未被采纳（实际 804×604，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (230,109)，仅 SWP_NOSIZE 定位（结果=True）",
+                     "13:13:21.775 关闭测试：host-UIA-关闭 0x40085C sent=True；隔离游戏进程=18304",
+                     "13:13:25.572 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=17032",
+                     "13:13:25.573 关闭观察毫秒：gameGoneMs=1040 hostGoneMs=1040 mainForegroundMs=1040",
+                     "13:13:25.935 finally 清理本次验收 GTBox PID=17032"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x40085C",
+                  "hostHwnds":  [
+                                    4196444
+                                ],
+                  "gamePidsBeforeClose":  [
+                                              18304
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x40085C",
+                  "sent":  true,
+                  "actionAt":  "2026-12-23T13:13:21.7747424+08:00",
+                  "observeMs":  1929,
+                  "gameGoneMs":  1040,
+                  "hostGoneMs":  1040,
+                  "mainForegroundMs":  1040,
+                  "observeTargetSec":  18,
+                  "samples":  [
+                                  {
+                                      "ms":  384,
+                                      "liveGamePids":  [
+                                                           18304
+                                                       ],
+                                      "hostAlive":  true,
+                                      "hostVisibleTitles":  [
+                                                                "GTBox · The Ruins of Mist and a Lone Swordsman"
+                                                            ],
+                                      "mainIsForeground":  false,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x40085C"
+                                  },
+                                  {
+                                      "ms":  1045,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x40DA4"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x40DA4",
+                                          "pid":  17032,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "foregroundAfterIsOwnPid":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-23T13:13:24.0896199+08:00",
+                  "appAlive":  true,
+                  "appPid":  17032,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-23T13:13:25.5756712+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  17032
+                },
+    "error":  "",
+    "status":  "observed",
+    "waitedForFreeSec":  0,
+    "otherVisibleAppsBefore":  [
+                                   {
+                                       "ProcessId":  2004,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  2172,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  16540,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3316,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3640,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  5064,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   }
+                               ],
+    "host":  {
+                 "hwnd":  "0x40085C",
+                 "hwndValue":  4196444,
+                 "pid":  17032,
+                 "process":  "GTBox",
+                 "title":  "GTBox · The Ruins of Mist and a Lone Swordsman",
+                 "cls":  "HwndWrapper[GTBox;;1c7fa866-1564-4569-afe4-585c233e8b54]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x40DA4",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  46.1,
+    "actions":  [
+
+                ],
+    "wait":  {
+                 "elapsedSec":  50.2,
+                 "hostAtSec":  0.01,
+                 "electronGameAtSec":  -1,
+                 "observedAtSec":  46.1,
+                 "observed":  true,
+                 "electronPanelDone":  false
+             },
+    "logKeyLines":  [
+                        "[13:12:31] INFO  [接管检查] 扫描 293 个进程，可读路径 276，同名 0，未命中 Game.exe",
+                        "[13:12:31] INFO  [启动器追踪] 启动前快照：可见进程 293 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                        "[13:12:32] INFO  嵌入宽高比：客户区 1.333，窗口 1.280，启动 1.778 → 按原生比例等比",
+                        "[13:12:36] INFO  嵌入尺寸回退：请求 1096×822 未被采纳（实际 804×604，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (230,109)，仅 SWP_NOSIZE 定位（结果=True）"
+                    ],
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-23T13:13:27.0767967+08:00"
+}

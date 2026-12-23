@@ -1,0 +1,2183 @@
+{
+  "H18744": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "productVersion": "1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6",
+    "sha256": "C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B"
+  },
+  "tool": "run-actual-generic19.ps1 (independent new file h18744; no copy/backup; existing host/generic18 scripts untouched)",
+  "samples": {
+    "unisoncode_qt": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\unisoncode-h18744-r1",
+      "note": "valid clean pass; Light.vn/SDL_app child1264x711 aspect1.7778 embedded t+13.24s; menu NewGame/Continue/Load/Config/Extra/Exit; luma184.32 colors769; close382/383/383ms residual0",
+      "status": "observed",
+      "appPid": 19932,
+      "gameExe": "E:\\Other\\Game\\合集\\New\\ユニゾンコード試作体験版\\ユニゾンコード.exe",
+      "embedded": {
+        "atSec": 13.24,
+        "window": {
+          "hwndValue": 3607786,
+          "hwnd": "0x370CEA",
+          "pid": 24696,
+          "tid": 2448,
+          "cls": "SDL_app",
+          "title": "ユニゾンコード - Light.vn (Soul Engine)  (fps render: 0 update:0)",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0xB70AB6",
+          "owner": "0x0",
+          "rootOwner": "0x2D07B2",
+          "style": "0x56000000",
+          "exStyle": "0x00000010",
+          "rect": [
+            328,
+            195,
+            1264,
+            711
+          ],
+          "client": [
+            1264,
+            711
+          ],
+          "clientOrigin": [
+            328,
+            195
+          ],
+          "aspect": 1.7777777777777777,
+          "clientAspect": 1.7777777777777777
+        }
+      },
+      "preexistingGtbox": [],
+      "stages": {
+        "t8": {
+          "atSec": 8.34,
+          "hostDescendants": [
+            {
+              "hwnd": "0xB70AB6",
+              "pid": 19932,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 19932,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 19932,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.62,
+              "workingSetMB": 251.9,
+              "privateMB": 132.5,
+              "threads": 21
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.62,
+            "stdLuma": 29.4,
+            "darkRatio": 0,
+            "distinctColors": 53
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 二 冫 口 一 卜 試 作 扳 (Qt) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "äfEE*kä (Qt)",
+          "childOCR": ""
+        },
+        "t16": {
+          "atSec": 16.2,
+          "hostDescendants": [
+            {
+              "hwnd": "0xB70AB6",
+              "pid": 19932,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x370CEA",
+              "pid": 24696,
+              "cls": "SDL_app",
+              "title": "ユニゾンコード - Light.vn (Soul Engine)  (fps render: 102 update:368)",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24696,
+            "process": "ユニゾンコード",
+            "title": "ユニゾンコード - Light.vn (Soul Engine)  (fps render: 102 update:368)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 19932,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.42,
+              "workingSetMB": 252.6,
+              "privateMB": 132.5,
+              "threads": 22
+            },
+            {
+              "pid": 24696,
+              "name": "ユニゾンコード",
+              "responding": true,
+              "cpuSec": 2.33,
+              "workingSetMB": 169.7,
+              "privateMB": 133.7,
+              "threads": 28
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 189.65,
+            "stdLuma": 71.92,
+            "darkRatio": 0.0189,
+            "distinctColors": 748
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 184.32,
+            "stdLuma": 73.11,
+            "darkRatio": 0.0269,
+            "whiteRatio": null,
+            "distinctColors": 769
+          },
+          "hostOCR_zh": "0 二 冫 口 一 卜 試 作 扳 (Qt) 0 已 酐 丿 ： 父 二 0 7 8S 〕 彐 二 少 冫 彐 一 卜 0 NewGame continue Load Confi Extra Exit",
+          "hostOCR_en": "äfEE*kä (Qt) 0 NewGame Continue Load Confi Extra Exit",
+          "childOCR": "二 冫 口 一 卜 0 0 NewGame continue Load Confi Extra Exit"
+        },
+        "t24": {
+          "atSec": 24.22,
+          "hostDescendants": [
+            {
+              "hwnd": "0xB70AB6",
+              "pid": 19932,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x370CEA",
+              "pid": 24696,
+              "cls": "SDL_app",
+              "title": "ユニゾンコード - Light.vn (Soul Engine)  (fps render: 103 update:378)",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 19932,
+            "process": "GTBox",
+            "title": "GTBox · ユニゾンコード 試作体験版 (Qt)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 19932,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.44,
+              "workingSetMB": 252.6,
+              "privateMB": 132.4,
+              "threads": 20
+            },
+            {
+              "pid": 24696,
+              "name": "ユニゾンコード",
+              "responding": true,
+              "cpuSec": 5.77,
+              "workingSetMB": 152.2,
+              "privateMB": 115.9,
+              "threads": 14
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 189.65,
+            "stdLuma": 71.92,
+            "darkRatio": 0.0189,
+            "distinctColors": 748
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 184.32,
+            "stdLuma": 73.11,
+            "darkRatio": 0.0269,
+            "whiteRatio": null,
+            "distinctColors": 769
+          },
+          "hostOCR_zh": "0 二 冫 口 一 卜 試 作 扳 (Qt) 0 已 酐 丿 ： 父 二 0 7 8S 〕 彐 二 少 冫 彐 一 卜 0 NewGame continue Load Confi Extra Exit",
+          "hostOCR_en": "äfEE*kä (Qt) 0 NewGame Continue Load Confi Extra Exit",
+          "childOCR": "二 冫 口 一 卜 0 0 NewGame continue Load Confi Extra Exit"
+        },
+        "t32": {
+          "atSec": 32.41,
+          "hostDescendants": [
+            {
+              "hwnd": "0xB70AB6",
+              "pid": 19932,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x370CEA",
+              "pid": 24696,
+              "cls": "SDL_app",
+              "title": "ユニゾンコード - Light.vn (Soul Engine)  (fps render: 102 update:368)",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 19932,
+            "process": "GTBox",
+            "title": "GTBox · ユニゾンコード 試作体験版 (Qt)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 19932,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.44,
+              "workingSetMB": 252.6,
+              "privateMB": 132.4,
+              "threads": 20
+            },
+            {
+              "pid": 24696,
+              "name": "ユニゾンコード",
+              "responding": true,
+              "cpuSec": 8.39,
+              "workingSetMB": 152.2,
+              "privateMB": 115.9,
+              "threads": 14
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 189.65,
+            "stdLuma": 71.92,
+            "darkRatio": 0.0189,
+            "distinctColors": 748
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 184.32,
+            "stdLuma": 73.11,
+            "darkRatio": 0.0269,
+            "whiteRatio": null,
+            "distinctColors": 769
+          },
+          "hostOCR_zh": "0 二 冫 口 一 卜 試 作 扳 (Qt) 0 已 酐 丿 ： 父 二 0 7 8S 〕 彐 二 少 冫 彐 一 卜 0 NewGame continue Load Confi Extra Exit",
+          "hostOCR_en": "äfEE*kä (Qt) 0 NewGame Continue Load Confi Extra Exit",
+          "childOCR": "二 冫 口 一 卜 0 0 NewGame continue Load Confi Extra Exit"
+        },
+        "t45": {
+          "atSec": 45.06,
+          "hostDescendants": [
+            {
+              "hwnd": "0xB70AB6",
+              "pid": 19932,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x370CEA",
+              "pid": 24696,
+              "cls": "SDL_app",
+              "title": "ユニゾンコード - Light.vn (Soul Engine)  (fps render: 103 update:385)",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 19932,
+            "process": "GTBox",
+            "title": "GTBox · ユニゾンコード 試作体験版 (Qt)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 19932,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.45,
+              "workingSetMB": 250.7,
+              "privateMB": 130.4,
+              "threads": 18
+            },
+            {
+              "pid": 24696,
+              "name": "ユニゾンコード",
+              "responding": true,
+              "cpuSec": 12.66,
+              "workingSetMB": 152.3,
+              "privateMB": 116,
+              "threads": 16
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 189.65,
+            "stdLuma": 71.92,
+            "darkRatio": 0.0189,
+            "distinctColors": 748
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 184.32,
+            "stdLuma": 73.11,
+            "darkRatio": 0.0269,
+            "whiteRatio": null,
+            "distinctColors": 769
+          },
+          "hostOCR_zh": "0 二 冫 口 一 卜 試 作 扳 (Qt) 0 已 酐 丿 ： 父 二 0 7 8S 〕 彐 二 少 冫 彐 一 卜 0 NewGame continue Load Confi Extra Exit",
+          "hostOCR_en": "äfEE*kä (Qt) 0 NewGame Continue Load Confi Extra Exit",
+          "childOCR": "二 冫 口 一 卜 0 0 NewGame continue Load Confi Extra Exit"
+        },
+        "t60": {
+          "atSec": 60.07,
+          "hostDescendants": [
+            {
+              "hwnd": "0xB70AB6",
+              "pid": 19932,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x370CEA",
+              "pid": 24696,
+              "cls": "SDL_app",
+              "title": "ユニゾンコード - Light.vn (Soul Engine)  (fps render: 101 update:344)",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 19932,
+            "process": "GTBox",
+            "title": "GTBox · ユニゾンコード 試作体験版 (Qt)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 19932,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.45,
+              "workingSetMB": 249.2,
+              "privateMB": 128.8,
+              "threads": 17
+            },
+            {
+              "pid": 24696,
+              "name": "ユニゾンコード",
+              "responding": true,
+              "cpuSec": 18.91,
+              "workingSetMB": 152.3,
+              "privateMB": 116,
+              "threads": 16
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 189.65,
+            "stdLuma": 71.92,
+            "darkRatio": 0.0189,
+            "distinctColors": 748
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 184.32,
+            "stdLuma": 73.11,
+            "darkRatio": 0.0269,
+            "whiteRatio": null,
+            "distinctColors": 769
+          },
+          "hostOCR_zh": "0 二 冫 口 一 卜 試 作 扳 (Qt) 0 已 酐 丿 ： 父 二 0 7 8S 〕 彐 二 少 冫 彐 一 卜 0 NewGame continue Load Confi Extra Exit",
+          "hostOCR_en": "äfEE*kä (Qt) 0 NewGame Continue Load Confi Extra Exit",
+          "childOCR": "二 冫 口 一 卜 0 0 NewGame continue Load Confi Extra Exit"
+        }
+      },
+      "close": {
+        "gameGoneMs": 382,
+        "hostGoneMs": 383,
+        "mainForegroundMs": 383,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x560D62",
+          "pid": 19932,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "residual": [],
+      "finally": {
+        "at": "2026-12-23T13:04:40.1060912+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 19932
+      }
+    },
+    "utw_deborah_r2_warm": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\utw_deborah-h18744-r2",
+      "note": "valid clean warm pass; UnrealWindow UTW_Gothic 1264x686 aspect1.8426 embedded t+7.98s; t10~t135 stable dark Language English screen luma2.63/colors27; close forced-killed unresponsive game tree, returned main residual0",
+      "status": "observed",
+      "appPid": 25364,
+      "gameExe": "E:\\Other\\Game\\魔女的侵袭\\黛博拉的房间\\Deborah's Room 0.1\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+      "embedded": {
+        "atSec": 7.98,
+        "window": {
+          "hwndValue": 11144210,
+          "hwnd": "0xAA0C12",
+          "pid": 9176,
+          "tid": 6212,
+          "cls": "UnrealWindow",
+          "title": "UTW_Gothic  ",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0x1E082A",
+          "owner": "0x0",
+          "rootOwner": "0x2E0DFE",
+          "style": "0x56000000",
+          "exStyle": "0x00040000",
+          "rect": [
+            328,
+            140,
+            1264,
+            686
+          ],
+          "client": [
+            1264,
+            686
+          ],
+          "clientOrigin": [
+            328,
+            140
+          ],
+          "aspect": 1.8425655976676385,
+          "clientAspect": 1.8425655976676385
+        }
+      },
+      "preexistingGtbox": [],
+      "stages": {
+        "t10": {
+          "atSec": 10.55,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9176,
+            "process": "UTW_Gothic-Win64-Shipping",
+            "title": "UTW_Gothic  "
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.27,
+              "workingSetMB": 253,
+              "privateMB": 133.1,
+              "threads": 22
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 122.22,
+              "workingSetMB": 1310.8,
+              "privateMB": 3746.9,
+              "threads": 76
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t20": {
+          "atSec": 20.28,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.34,
+              "workingSetMB": 253.1,
+              "privateMB": 132.9,
+              "threads": 20
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 123.58,
+              "workingSetMB": 842.3,
+              "privateMB": 3278.5,
+              "threads": 77
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t30": {
+          "atSec": 30.51,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.34,
+              "workingSetMB": 253.1,
+              "privateMB": 132.9,
+              "threads": 20
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 125.73,
+              "workingSetMB": 843.2,
+              "privateMB": 3279.5,
+              "threads": 76
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t45": {
+          "atSec": 45.49,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.36,
+              "workingSetMB": 253.1,
+              "privateMB": 132.9,
+              "threads": 20
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 129.19,
+              "workingSetMB": 844.3,
+              "privateMB": 3280.6,
+              "threads": 76
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t60": {
+          "atSec": 60.27,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.36,
+              "workingSetMB": 253,
+              "privateMB": 132.8,
+              "threads": 17
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 132.02,
+              "workingSetMB": 845.1,
+              "privateMB": 3281.2,
+              "threads": 73
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t75": {
+          "atSec": 75.47,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.36,
+              "workingSetMB": 253,
+              "privateMB": 132.7,
+              "threads": 14
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 135.28,
+              "workingSetMB": 827.9,
+              "privateMB": 3257.3,
+              "threads": 73
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t90": {
+          "atSec": 90.24,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.36,
+              "workingSetMB": 253,
+              "privateMB": 132.7,
+              "threads": 14
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 138.28,
+              "workingSetMB": 828.7,
+              "privateMB": 3258.4,
+              "threads": 73
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t105": {
+          "atSec": 105.15,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.38,
+              "workingSetMB": 253,
+              "privateMB": 132.7,
+              "threads": 15
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 142.06,
+              "workingSetMB": 829.7,
+              "privateMB": 3259.2,
+              "threads": 73
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t120": {
+          "atSec": 120.73,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.38,
+              "workingSetMB": 253,
+              "privateMB": 132.6,
+              "threads": 13
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 145.44,
+              "workingSetMB": 829.9,
+              "privateMB": 3259.4,
+              "threads": 73
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        },
+        "t135": {
+          "atSec": 135.73,
+          "hostDescendants": [
+            {
+              "hwnd": "0x1E082A",
+              "pid": 25364,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0xAA0C12",
+              "pid": 9176,
+              "cls": "UnrealWindow",
+              "title": "UTW_Gothic  ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 25364,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 25364,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.38,
+              "workingSetMB": 253,
+              "privateMB": 132.6,
+              "threads": 12
+            },
+            {
+              "pid": 9176,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 148.89,
+              "workingSetMB": 828.7,
+              "privateMB": 3258.2,
+              "threads": 72
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 50.49,
+            "stdLuma": 93.76,
+            "darkRatio": 0.6841,
+            "distinctColors": 62
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 2.63,
+            "stdLuma": 8.68,
+            "darkRatio": 0.8836,
+            "whiteRatio": null,
+            "distinctColors": 27
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping) Language English",
+          "childOCR": "Language English"
+        }
+      },
+      "close": {
+        "gameGoneMs": 2963,
+        "hostGoneMs": 2964,
+        "mainForegroundMs": 2964,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x2303BA",
+          "pid": 25364,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "residual": [],
+      "finally": {
+        "at": "2026-12-23T13:12:16.6447537+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 25364
+      }
+    },
+    "utw_deborah_r1_cold": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\utw_deborah-h18744",
+      "note": "cold first attempt: game process first tracked t+63.29s, H log13:07:55 downgraded fullscreen1536x864+embed ratio; close emitted before child window sampled (no embedded record), host at t80 dark foreground game; forced killed PID17156, returned main residual0",
+      "status": "observed",
+      "appPid": 26024,
+      "gameExe": "E:\\Other\\Game\\魔女的侵袭\\黛博拉的房间\\Deborah's Room 0.1\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+      "embedded": null,
+      "preexistingGtbox": [],
+      "stages": {
+        "t10": {
+          "atSec": 10.47,
+          "hostDescendants": [
+            {
+              "hwnd": "0x110DEA",
+              "pid": 26024,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 26024,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 26024,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.8,
+              "workingSetMB": 250.1,
+              "privateMB": 131.6,
+              "threads": 21
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.42,
+            "stdLuma": 30.06,
+            "darkRatio": 0,
+            "distinctColors": 56
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t20": {
+          "atSec": 20.12,
+          "hostDescendants": [
+            {
+              "hwnd": "0x110DEA",
+              "pid": 26024,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 26024,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 26024,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.91,
+              "workingSetMB": 250.2,
+              "privateMB": 131.5,
+              "threads": 18
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.42,
+            "stdLuma": 30.06,
+            "darkRatio": 0,
+            "distinctColors": 56
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t30": {
+          "atSec": 30.33,
+          "hostDescendants": [
+            {
+              "hwnd": "0x110DEA",
+              "pid": 26024,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 26024,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 26024,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.92,
+              "workingSetMB": 250.2,
+              "privateMB": 131.5,
+              "threads": 18
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.42,
+            "stdLuma": 30.06,
+            "darkRatio": 0,
+            "distinctColors": 56
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t45": {
+          "atSec": 45.49,
+          "hostDescendants": [
+            {
+              "hwnd": "0x110DEA",
+              "pid": 26024,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 26024,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 26024,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.81,
+              "workingSetMB": 250.4,
+              "privateMB": 131.5,
+              "threads": 19
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.42,
+            "stdLuma": 30.06,
+            "darkRatio": 0,
+            "distinctColors": 56
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t60": {
+          "atSec": 60.32,
+          "hostDescendants": [
+            {
+              "hwnd": "0x110DEA",
+              "pid": 26024,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 26024,
+            "process": "GTBox",
+            "title": "GTBox · UTW Deborah's Room 0.1 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 26024,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.64,
+              "workingSetMB": 248.6,
+              "privateMB": 129.1,
+              "threads": 16
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.42,
+            "stdLuma": 30.06,
+            "darkRatio": 0,
+            "distinctColors": 56
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t80": {
+          "atSec": 80.43,
+          "hostDescendants": [
+            {
+              "hwnd": "0x110DEA",
+              "pid": 26024,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 17156,
+            "process": "UTW_Gothic-Win64-Shipping",
+            "title": "UTW_Gothic  "
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 26024,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 8.36,
+              "workingSetMB": 249.9,
+              "privateMB": 131,
+              "threads": 16
+            },
+            {
+              "pid": 17156,
+              "name": "UTW_Gothic-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 64.77,
+              "workingSetMB": 859.6,
+              "privateMB": 1064.3,
+              "threads": 72
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 48.52,
+            "stdLuma": 94.53,
+            "darkRatio": 0.7758,
+            "distinctColors": 49
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) 已 酐 丿 ： 父 二 0x11 ODEA)",
+          "hostOCR_en": "UTW Deborah's Room 0.1 (Unreal Shipping)",
+          "childOCR": ""
+        }
+      },
+      "close": {
+        "gameGoneMs": 3033,
+        "hostGoneMs": 3033,
+        "mainForegroundMs": 3033,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x1330AAC",
+          "pid": 26024,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "residual": [],
+      "finally": {
+        "at": "2026-12-23T13:08:09.9438924+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 26024
+      }
+    },
+    "utw_beginnings_attempt": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\utw_begin-h18744",
+      "note": "sample asset/game crash: UE shipping exe logged LogPakFile/LogCompression Z_DATA_ERROR corrupted/incomplete pak entry offset5870422954 size7783113, TaskGraphThreadBP35 crashed/fatal Retry not successful; game Responding=False t45, H remained placeholder, no embed; H close353/354/354ms returned main residual0; NOT H bug/P0",
+      "status": "observed",
+      "appPid": 24828,
+      "gameExe": "E:\\Other\\Game\\魔女的侵袭\\女巫之下\\UTW_Beginnings_Ver1_8\\UTW_Beginnings\\Binaries\\Win64\\UTW_Beginnings-Win64-Shipping.exe",
+      "embedded": null,
+      "preexistingGtbox": [],
+      "stages": {
+        "t10": {
+          "atSec": 10.16,
+          "hostDescendants": [
+            {
+              "hwnd": "0x500836",
+              "pid": 24828,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24828,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24828,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.11,
+              "workingSetMB": 249.9,
+              "privateMB": 131.6,
+              "threads": 21
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.46,
+            "stdLuma": 29.98,
+            "darkRatio": 0,
+            "distinctColors": 55
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW_Beginnings_VerI_8 (UnreaI Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW_Beginnings_Ver1_8 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t20": {
+          "atSec": 20.51,
+          "hostDescendants": [
+            {
+              "hwnd": "0x500836",
+              "pid": 24828,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24828,
+            "process": "GTBox",
+            "title": "GTBox · UTW_Beginnings_Ver1_8 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24828,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.42,
+              "workingSetMB": 249.8,
+              "privateMB": 130.7,
+              "threads": 19
+            },
+            {
+              "pid": 11612,
+              "name": "UTW_Beginnings-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 0.17,
+              "workingSetMB": 86.1,
+              "privateMB": 64.9,
+              "threads": 64
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.46,
+            "stdLuma": 29.98,
+            "darkRatio": 0,
+            "distinctColors": 55
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW_Beginnings_VerI_8 (UnreaI Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW_Beginnings_Ver1_8 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t30": {
+          "atSec": 30.08,
+          "hostDescendants": [
+            {
+              "hwnd": "0x500836",
+              "pid": 24828,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24828,
+            "process": "GTBox",
+            "title": "GTBox · UTW_Beginnings_Ver1_8 (Unreal Shipping)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24828,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.92,
+              "workingSetMB": 250.1,
+              "privateMB": 130.8,
+              "threads": 19
+            },
+            {
+              "pid": 11612,
+              "name": "UTW_Beginnings-Win64-Shipping",
+              "responding": true,
+              "cpuSec": 0.61,
+              "workingSetMB": 103.3,
+              "privateMB": 113.8,
+              "threads": 73
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.46,
+            "stdLuma": 29.98,
+            "darkRatio": 0,
+            "distinctColors": 55
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW_Beginnings_VerI_8 (UnreaI Shipping) 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "UTW_Beginnings_Ver1_8 (Unreal Shipping)",
+          "childOCR": ""
+        },
+        "t45": {
+          "atSec": 45.56,
+          "hostDescendants": [
+            {
+              "hwnd": "0x500836",
+              "pid": 24828,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 11612,
+            "process": "UTW_Beginnings-Win64-Shipping",
+            "title": "UTW_Beginnings  "
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24828,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.52,
+              "workingSetMB": 253.4,
+              "privateMB": 133.6,
+              "threads": 21
+            },
+            {
+              "pid": 11612,
+              "name": "UTW_Beginnings-Win64-Shipping",
+              "responding": false,
+              "cpuSec": 5.2,
+              "workingSetMB": 973.2,
+              "privateMB": 1365.2,
+              "threads": 110
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.58,
+            "stdLuma": 29.76,
+            "darkRatio": 0,
+            "distinctColors": 47
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "whiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 UTW_Beginnings_VerI_8 (UnreaI Shipping)",
+          "hostOCR_en": "UTW_Beginnings_Ver1_8 (Unreal Shipping)",
+          "childOCR": ""
+        }
+      },
+      "close": {
+        "gameGoneMs": 353,
+        "hostGoneMs": 354,
+        "mainForegroundMs": 354,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x320CEA",
+          "pid": 24828,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "residual": [],
+      "finally": {
+        "at": "2026-12-23T13:01:46.9477001+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 24828
+      }
+    }
+  },
+  "skipped_static": {
+    "Taimanin_Yukikaze_Chinese": "SKIPPED: directory contains LocaleEmulator.dll, LELoaderDll.dll, plugin/, MToolData_/, krflash.dll, Taimanin_Yukikaze.exe.bak, patch.xp3 1.9GB -> cracked/hooked locale+MTool translation loader repack; unknown DLL injection risk; not executed.",
+    "Taimanin_Yukikaze2_AnimationDL": "SKIPPED: VinosPlayer.exe + CefSharp/widevinecdmadapter + data.pkg1.34GB + VinosPlayer.application/manifest + 严禁商业仅供日语学习 folder -> CEF/online-player/DRM-like installer repack, unclear network requirement; not executed.",
+    "OkazuMaker_Hachisei": "Previously skipped in Round19 (DLL injection warning/version.dll/MelonLoader; cracked winmm flagged) not retested."
+  },
+  "side_effects": {
+    "UnisonCode_recent_modified_files_since_1300": [
+      "Config\\settings.xml 2626B 13:04:36",
+      "SaveData\\global0.mcdat 5464B 13:04:36"
+    ],
+    "UTW_Deborah_recent_modified_files_since_1300": [
+      "Deborah's Room 0.1\\UTW_Gothic\\.sentry-native\\settings.dat 40B 13:09:55",
+      "...\\.sentry-native\\8d077d07-...run\\__sentry-breadcrumb1 0B 13:09:55",
+      "...\\__sentry-breadcrumb2 0B 13:09:55",
+      "...\\__sentry-event 306B 13:09:55"
+    ],
+    "UTW_Beginnings_recent_modified_files_since_1300": [],
+    "note": "Files written by games themselves (settings/save/sentry telemetry local files); user rule allows direct real game changes; no backup/revert/edit; no game copies."
+  }
+}

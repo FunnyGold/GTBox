@@ -1,0 +1,8 @@
+ENGINE=zh-Hans-CN
+TEXT=The Ruins Ot Mist and Lone Swordsman 已 酐 丿 ： 父 二 0 巧 3 34j 仞 胛 E ： th “ 在 乍 95z 。 n,' g / [ g ] “ t / systemF1 性 / 一 霈 僂 钵 嵇 僂 一 9 1 The 胛 睾 霈
+BOX	34	8	271	9	The Ruins Ot Mist and Lone Swordsman
+BOX	1003	8	133	11	已 酐 丿 ： 父 二 0 巧 3 34j
+BOX	250	341	243	10	仞 胛 E ： th “ 在 乍 95z 。 n,' g / [ g ]
+BOX	718	341	286	11	“ t / systemF1 性 / 一 霈 僂 钵 嵇 僂 一 9 1
+BOX	502	342	17	8	The
+BOX	275	375	105	10	胛 睾 霈

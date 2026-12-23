@@ -1,0 +1,921 @@
+{
+    "verifier":  "wolf-shrink-boundary-round29",
+    "at":  "2026-12-23T13:05:37.4032733+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\hentaiusagi-h18740-wolf29-shrink",
+    "homeDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\hentaiusagi-h18740-wolf29-shrink",
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72142168,
+                    "lastWriteTime":  "2026-12-23T12:12:32.0000000+08:00",
+                    "fileVersion":  "1.87.44.0",
+                    "productVersion":  "1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6",
+                    "sha256":  "C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B"
+                },
+    "runtimeProcess":  {
+                           "pid":  23712,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "sha256":  "C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B",
+                           "pathMatchesRequested":  true,
+                           "hashMatches":  true
+                       },
+    "appPid":  23712,
+    "main":  {
+                 "hwnd":  "0xD90AFC",
+                 "hwndValue":  14224124,
+                 "pid":  23712,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;b54ea403-cc5f-434e-bddd-fbb7e01c2c72]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "initial":  {
+                                   "name":  "initial",
+                                   "at":  "2026-12-23T13:05:53.0965090+08:00",
+                                   "host":  {
+                                                "hwnd":  "0x1C0CFC",
+                                                "rect":  [
+                                                             320,
+                                                             110,
+                                                             1280,
+                                                             860
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               1280,
+                                                               860
+                                                           ],
+                                                "title":  "GTBox · 変態兎頭巾"
+                                            },
+                                   "procStats":  [
+                                                     {
+                                                         "pid":  23712,
+                                                         "name":  "GTBox",
+                                                         "responding":  true,
+                                                         "cpuSec":  6.08,
+                                                         "wsMB":  252.6,
+                                                         "threads":  22
+                                                     },
+                                                     {
+                                                         "pid":  6132,
+                                                         "name":  "Game",
+                                                         "responding":  true,
+                                                         "cpuSec":  10.03,
+                                                         "wsMB":  228.9,
+                                                         "threads":  62
+                                                     }
+                                                 ],
+                                   "embedded":  {
+                                                    "hwnd":  "0x590BF4",
+                                                    "pid":  6132,
+                                                    "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                    "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                    "rect":  [
+                                                                 480,
+                                                                 281,
+                                                                 960,
+                                                                 540
+                                                             ],
+                                                    "client":  [
+                                                                   960,
+                                                                   540
+                                                               ],
+                                                    "relLeft":  152,
+                                                    "relTop":  141,
+                                                    "relRight":  152,
+                                                    "relBottom":  141,
+                                                    "insideStatic":  true,
+                                                    "centeredInStatic":  true,
+                                                    "winAspect":  1.7778,
+                                                    "visibleWidth":  960,
+                                                    "visibleHeight":  540,
+                                                    "visibleAreaPct":  100
+                                                },
+                                   "static":  {
+                                                  "hwnd":  "0xDE0B5A",
+                                                  "rect":  [
+                                                               328,
+                                                               140,
+                                                               1264,
+                                                               822
+                                                           ],
+                                                  "client":  [
+                                                                 1264,
+                                                                 822
+                                                             ]
+                                              },
+                                   "hostPixels":  {
+                                                      "width":  1280,
+                                                      "height":  860,
+                                                      "meanLuma":  147.82,
+                                                      "stdLuma":  105.2,
+                                                      "darkRatio":  0.2064,
+                                                      "nearWhiteRatio":  0.0178,
+                                                      "distinctColors":  708,
+                                                      "aspect":  1.4884
+                                                  },
+                                   "hostOcr":  {
+                                                   "zh":  {
+                                                              "text":  "0 变 蔸 頭 巾 目 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0x0E035 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100"
+                                                          },
+                                                   "en":  {
+                                                              "text":  "\u0027*135 5 % Ffi \u003e 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k\" NGER 20\u0027 100 %"
+                                                          }
+                                               },
+                                   "gamePixels":  {
+                                                      "width":  960,
+                                                      "height":  540,
+                                                      "meanLuma":  51.92,
+                                                      "stdLuma":  71.15,
+                                                      "darkRatio":  0.4484,
+                                                      "nearWhiteRatio":  0.0326,
+                                                      "distinctColors":  971,
+                                                      "aspect":  1.7778
+                                                  },
+                                   "gameOcr":  {
+                                                   "lang":  "zh-Hans-CN",
+                                                   "text":  "目 的 地 「 才 午 士 、 聞 地 丶 、 《 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                                                   "boxes":  [
+                                                                 {
+                                                                     "text":  "目 的 地"
+                                                                 },
+                                                                 {
+                                                                     "text":  "「 才 午 士 、"
+                                                                 },
+                                                                 {
+                                                                     "text":  "聞 地"
+                                                                 },
+                                                                 {
+                                                                     "text":  "丶 、 《 2 5"
+                                                                 },
+                                                                 {
+                                                                     "text":  "力"
+                                                                 },
+                                                                 {
+                                                                     "text":  "憷 力"
+                                                                 },
+                                                                 {
+                                                                     "text":  "器 用"
+                                                                 },
+                                                                 {
+                                                                     "text":  "幸 蓮"
+                                                                 },
+                                                                 {
+                                                                     "text":  "所 持 金"
+                                                                 },
+                                                                 {
+                                                                     "text":  "1000 四"
+                                                                 },
+                                                                 {
+                                                                     "text":  "S 众 、 众 T 众 R 《 OKINA"
+                                                                 },
+                                                                 {
+                                                                     "text":  "氵 尺 渡 冲 ="
+                                                                 },
+                                                                 {
+                                                                     "text":  "1 3 6 C m 彗"
+                                                                 },
+                                                                 {
+                                                                     "text":  "STR"
+                                                                 },
+                                                                 {
+                                                                     "text":  "NGER"
+                                                                 },
+                                                                 {
+                                                                     "text":  "ZER"
+                                                                 },
+                                                                 {
+                                                                     "text":  "亍 刂 八 刂 一 信 用 商 壳 跹 。"
+                                                                 }
+                                                             ]
+                                               }
+                               },
+                   "shrink-1024x720":  {
+                                           "name":  "shrink-1024x720",
+                                           "at":  "2026-12-23T13:05:59.3728782+08:00",
+                                           "host":  {
+                                                        "hwnd":  "0x1C0CFC",
+                                                        "rect":  [
+                                                                     320,
+                                                                     110,
+                                                                     1024,
+                                                                     720
+                                                                 ],
+                                                        "client":  [
+                                                                       0,
+                                                                       0,
+                                                                       1024,
+                                                                       720
+                                                                   ],
+                                                        "title":  "GTBox · 変態兎頭巾"
+                                                    },
+                                           "procStats":  [
+                                                             {
+                                                                 "pid":  23712,
+                                                                 "name":  "GTBox",
+                                                                 "responding":  true,
+                                                                 "cpuSec":  6.59,
+                                                                 "wsMB":  259.8,
+                                                                 "threads":  22
+                                                             },
+                                                             {
+                                                                 "pid":  6132,
+                                                                 "name":  "Game",
+                                                                 "responding":  true,
+                                                                 "cpuSec":  10.03,
+                                                                 "wsMB":  230.8,
+                                                                 "threads":  47
+                                                             }
+                                                         ],
+                                           "embedded":  {
+                                                            "hwnd":  "0x590BF4",
+                                                            "pid":  6132,
+                                                            "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                            "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                            "rect":  [
+                                                                         352,
+                                                                         211,
+                                                                         960,
+                                                                         540
+                                                                     ],
+                                                            "client":  [
+                                                                           960,
+                                                                           540
+                                                                       ],
+                                                            "relLeft":  24,
+                                                            "relTop":  71,
+                                                            "relRight":  24,
+                                                            "relBottom":  71,
+                                                            "insideStatic":  true,
+                                                            "centeredInStatic":  true,
+                                                            "winAspect":  1.7778,
+                                                            "visibleWidth":  960,
+                                                            "visibleHeight":  540,
+                                                            "visibleAreaPct":  100
+                                                        },
+                                           "static":  {
+                                                          "hwnd":  "0xDE0B5A",
+                                                          "rect":  [
+                                                                       328,
+                                                                       140,
+                                                                       1008,
+                                                                       682
+                                                                   ],
+                                                          "client":  [
+                                                                         1008,
+                                                                         682
+                                                                     ]
+                                                      },
+                                           "hostPixels":  {
+                                                              "width":  1024,
+                                                              "height":  720,
+                                                              "meanLuma":  101.81,
+                                                              "stdLuma":  101.73,
+                                                              "darkRatio":  0.3076,
+                                                              "nearWhiteRatio":  0.0237,
+                                                              "distinctColors":  857,
+                                                              "aspect":  1.4222
+                                                          },
+                                           "hostOcr":  {
+                                                           "zh":  {
+                                                                      "text":  "0 变 蔸 頭 巾 目 的 地 ä 「 才 午 士 、 已 酐 丿 ： 父 二 0x0E035 聞 地 力 器 用 幸 蓮 1 OO 斷 《 SAWATARI OK 《 N 氵 尺 渡 冲 戆 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 化 。"
+                                                                  },
+                                                           "en":  {
+                                                                      "text":  "5 % Ffi \u003e 85 LUCK CH ARM *fti5 NEGOTIAT pussy 10007 SAWATARI OKINA 136cm 44k\" STR NGER ZER 20 100 %"
+                                                                  }
+                                                       },
+                                           "gamePixels":  {
+                                                              "width":  960,
+                                                              "height":  540,
+                                                              "meanLuma":  52.34,
+                                                              "stdLuma":  71.26,
+                                                              "darkRatio":  0.4455,
+                                                              "nearWhiteRatio":  0.0326,
+                                                              "distinctColors":  971,
+                                                              "aspect":  1.7778
+                                                          },
+                                           "gameOcr":  {
+                                                           "lang":  "zh-Hans-CN",
+                                                           "text":  "目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 1 OU 斷 《 SAWATARI OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。",
+                                                           "boxes":  [
+                                                                         {
+                                                                             "text":  "目 的 地"
+                                                                         },
+                                                                         {
+                                                                             "text":  "「 才 午 士 、"
+                                                                         },
+                                                                         {
+                                                                             "text":  "聞 地"
+                                                                         },
+                                                                         {
+                                                                             "text":  "力"
+                                                                         },
+                                                                         {
+                                                                             "text":  "憷 力"
+                                                                         },
+                                                                         {
+                                                                             "text":  "器 用"
+                                                                         },
+                                                                         {
+                                                                             "text":  "幸 蓮"
+                                                                         },
+                                                                         {
+                                                                             "text":  "1 OU 斷 《"
+                                                                         },
+                                                                         {
+                                                                             "text":  "SAWATARI OKINA"
+                                                                         },
+                                                                         {
+                                                                             "text":  "氵 尺 渡 冲 ="
+                                                                         },
+                                                                         {
+                                                                             "text":  "1 3 6 C m 彗"
+                                                                         },
+                                                                         {
+                                                                             "text":  "STR"
+                                                                         },
+                                                                         {
+                                                                             "text":  "NGER"
+                                                                         },
+                                                                         {
+                                                                             "text":  "ZER"
+                                                                         },
+                                                                         {
+                                                                             "text":  "刂 八 刂 一 信 用 商 壳 。"
+                                                                         }
+                                                                     ]
+                                                       }
+                                       },
+                   "shrink-900x650":  {
+                                          "name":  "shrink-900x650",
+                                          "at":  "2026-12-23T13:06:04.6883119+08:00",
+                                          "host":  {
+                                                       "hwnd":  "0x1C0CFC",
+                                                       "rect":  [
+                                                                    320,
+                                                                    110,
+                                                                    900,
+                                                                    650
+                                                                ],
+                                                       "client":  [
+                                                                      0,
+                                                                      0,
+                                                                      900,
+                                                                      650
+                                                                  ],
+                                                       "title":  "GTBox · 変態兎頭巾"
+                                                   },
+                                          "procStats":  [
+                                                            {
+                                                                "pid":  23712,
+                                                                "name":  "GTBox",
+                                                                "responding":  true,
+                                                                "cpuSec":  6.86,
+                                                                "wsMB":  262.5,
+                                                                "threads":  20
+                                                            },
+                                                            {
+                                                                "pid":  6132,
+                                                                "name":  "Game",
+                                                                "responding":  true,
+                                                                "cpuSec":  10.03,
+                                                                "wsMB":  230.8,
+                                                                "threads":  47
+                                                            }
+                                                        ],
+                                          "embedded":  {
+                                                           "hwnd":  "0x590BF4",
+                                                           "pid":  6132,
+                                                           "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                           "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                           "rect":  [
+                                                                        310,
+                                                                        176,
+                                                                        960,
+                                                                        540
+                                                                    ],
+                                                           "client":  [
+                                                                          960,
+                                                                          540
+                                                                      ],
+                                                           "relLeft":  -18,
+                                                           "relTop":  36,
+                                                           "relRight":  -18,
+                                                           "relBottom":  36,
+                                                           "insideStatic":  false,
+                                                           "centeredInStatic":  true,
+                                                           "winAspect":  1.7778,
+                                                           "visibleWidth":  924,
+                                                           "visibleHeight":  540,
+                                                           "visibleAreaPct":  96.2
+                                                       },
+                                          "static":  {
+                                                         "hwnd":  "0xDE0B5A",
+                                                         "rect":  [
+                                                                      328,
+                                                                      140,
+                                                                      924,
+                                                                      612
+                                                                  ],
+                                                         "client":  [
+                                                                        924,
+                                                                        612
+                                                                    ]
+                                                     },
+                                          "hostPixels":  {
+                                                             "width":  900,
+                                                             "height":  650,
+                                                             "meanLuma":  82.31,
+                                                             "stdLuma":  93.37,
+                                                             "darkRatio":  0.3557,
+                                                             "nearWhiteRatio":  0.0272,
+                                                             "distinctColors":  912,
+                                                             "aspect":  1.3846
+                                                         },
+                                          "hostOcr":  {
+                                                          "zh":  {
+                                                                     "text":  "0 变 蔸 頭 巾 」 的 地 ä 「 才 午 士 、 力 力 5 器 用 密 5 幸 蓮 已 酐 丿 ： 父 二 0x0E035 地 話 5 刂 八 刂 一 信 用 商 壳 化 。"
+                                                                 },
+                                                          "en":  {
+                                                                     "text":  "LEG-STR 5 % Ffi LUCK CH ARM pussy 20/ 100 %"
+                                                                 }
+                                                      },
+                                          "gamePixels":  {
+                                                             "width":  960,
+                                                             "height":  540,
+                                                             "meanLuma":  60.8,
+                                                             "stdLuma":  77.6,
+                                                             "darkRatio":  0.404,
+                                                             "nearWhiteRatio":  0.0306,
+                                                             "distinctColors":  955,
+                                                             "aspect":  1.7778
+                                                         },
+                                          "gameOcr":  {
+                                                          "lang":  "zh-Hans-CN",
+                                                          "text":  "18 」 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 刂 八 刂 一 信 用 商 壳 。",
+                                                          "boxes":  [
+                                                                        {
+                                                                            "text":  "18"
+                                                                        },
+                                                                        {
+                                                                            "text":  "」 的 地"
+                                                                        },
+                                                                        {
+                                                                            "text":  "「 才 午 士 、"
+                                                                        },
+                                                                        {
+                                                                            "text":  "聞 地"
+                                                                        },
+                                                                        {
+                                                                            "text":  "力"
+                                                                        },
+                                                                        {
+                                                                            "text":  "憷 力"
+                                                                        },
+                                                                        {
+                                                                            "text":  "器 用"
+                                                                        },
+                                                                        {
+                                                                            "text":  "幸 蓮"
+                                                                        },
+                                                                        {
+                                                                            "text":  "刂 八 刂 一 信 用 商 壳 。"
+                                                                        }
+                                                                    ]
+                                                      }
+                                      },
+                   "shrink-760x560":  {
+                                          "name":  "shrink-760x560",
+                                          "at":  "2026-12-23T13:06:09.9250441+08:00",
+                                          "host":  {
+                                                       "hwnd":  "0x1C0CFC",
+                                                       "rect":  [
+                                                                    320,
+                                                                    110,
+                                                                    760,
+                                                                    560
+                                                                ],
+                                                       "client":  [
+                                                                      0,
+                                                                      0,
+                                                                      760,
+                                                                      560
+                                                                  ],
+                                                       "title":  "GTBox · 変態兎頭巾"
+                                                   },
+                                          "procStats":  [
+                                                            {
+                                                                "pid":  23712,
+                                                                "name":  "GTBox",
+                                                                "responding":  true,
+                                                                "cpuSec":  6.89,
+                                                                "wsMB":  262.4,
+                                                                "threads":  20
+                                                            },
+                                                            {
+                                                                "pid":  6132,
+                                                                "name":  "Game",
+                                                                "responding":  true,
+                                                                "cpuSec":  10.03,
+                                                                "wsMB":  230.8,
+                                                                "threads":  47
+                                                            }
+                                                        ],
+                                          "embedded":  {
+                                                           "hwnd":  "0x590BF4",
+                                                           "pid":  6132,
+                                                           "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                           "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                           "rect":  [
+                                                                        310,
+                                                                        151,
+                                                                        960,
+                                                                        540
+                                                                    ],
+                                                           "client":  [
+                                                                          960,
+                                                                          540
+                                                                      ],
+                                                           "relLeft":  -18,
+                                                           "relTop":  11,
+                                                           "relRight":  -18,
+                                                           "relBottom":  11,
+                                                           "insideStatic":  false,
+                                                           "centeredInStatic":  true,
+                                                           "winAspect":  1.7778,
+                                                           "visibleWidth":  924,
+                                                           "visibleHeight":  540,
+                                                           "visibleAreaPct":  96.2
+                                                       },
+                                          "static":  {
+                                                         "hwnd":  "0xDE0B5A",
+                                                         "rect":  [
+                                                                      328,
+                                                                      140,
+                                                                      924,
+                                                                      562
+                                                                  ],
+                                                         "client":  [
+                                                                        924,
+                                                                        562
+                                                                    ]
+                                                     },
+                                          "hostPixels":  {
+                                                             "width":  760,
+                                                             "height":  560,
+                                                             "meanLuma":  54.83,
+                                                             "stdLuma":  75.14,
+                                                             "darkRatio":  0.4172,
+                                                             "nearWhiteRatio":  0.0115,
+                                                             "distinctColors":  974,
+                                                             "aspect":  1.3571
+                                                         },
+                                          "hostOcr":  {
+                                                          "zh":  {
+                                                                     "text":  "0 变 蔸 頭 巾 」 的 地 力 力 5 器 用 密 5 睾 蓮 已 酐 丿 ： 父 二 聞 地 話 5"
+                                                                 },
+                                                          "en":  {
+                                                                     "text":  "5 % Ffi CH ARM LEG-STR"
+                                                                 }
+                                                      },
+                                          "gamePixels":  {
+                                                             "width":  960,
+                                                             "height":  540,
+                                                             "meanLuma":  76.07,
+                                                             "stdLuma":  88.71,
+                                                             "darkRatio":  0.3545,
+                                                             "nearWhiteRatio":  0.0097,
+                                                             "distinctColors":  912,
+                                                             "aspect":  1.7778
+                                                         },
+                                          "gameOcr":  {
+                                                          "lang":  "zh-Hans-CN",
+                                                          "text":  "18 」 的 地 已 i 丝 页 目 聞 地 。 ． 囗 显 示 已 收 新 卉 力 憷 力 器 用",
+                                                          "boxes":  [
+                                                                        {
+                                                                            "text":  "18"
+                                                                        },
+                                                                        {
+                                                                            "text":  "」 的 地"
+                                                                        },
+                                                                        {
+                                                                            "text":  "已 i 丝 页 目"
+                                                                        },
+                                                                        {
+                                                                            "text":  "聞 地 。 ．"
+                                                                        },
+                                                                        {
+                                                                            "text":  "囗 显 示 已"
+                                                                        },
+                                                                        {
+                                                                            "text":  "收 新 卉"
+                                                                        },
+                                                                        {
+                                                                            "text":  "力"
+                                                                        },
+                                                                        {
+                                                                            "text":  "憷 力"
+                                                                        },
+                                                                        {
+                                                                            "text":  "器 用"
+                                                                        }
+                                                                    ]
+                                                      }
+                                      },
+                   "restored-size":  {
+                                         "name":  "restored-size",
+                                         "at":  "2026-12-23T13:06:15.2215318+08:00",
+                                         "host":  {
+                                                      "hwnd":  "0x1C0CFC",
+                                                      "rect":  [
+                                                                   320,
+                                                                   110,
+                                                                   1280,
+                                                                   860
+                                                               ],
+                                                      "client":  [
+                                                                     0,
+                                                                     0,
+                                                                     1280,
+                                                                     860
+                                                                 ],
+                                                      "title":  "GTBox · 変態兎頭巾"
+                                                  },
+                                         "procStats":  [
+                                                           {
+                                                               "pid":  23712,
+                                                               "name":  "GTBox",
+                                                               "responding":  true,
+                                                               "cpuSec":  7.05,
+                                                               "wsMB":  261.5,
+                                                               "threads":  18
+                                                           },
+                                                           {
+                                                               "pid":  6132,
+                                                               "name":  "Game",
+                                                               "responding":  true,
+                                                               "cpuSec":  10.03,
+                                                               "wsMB":  230.8,
+                                                               "threads":  49
+                                                           }
+                                                       ],
+                                         "embedded":  {
+                                                          "hwnd":  "0x590BF4",
+                                                          "pid":  6132,
+                                                          "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                          "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                          "rect":  [
+                                                                       480,
+                                                                       281,
+                                                                       960,
+                                                                       540
+                                                                   ],
+                                                          "client":  [
+                                                                         960,
+                                                                         540
+                                                                     ],
+                                                          "relLeft":  152,
+                                                          "relTop":  141,
+                                                          "relRight":  152,
+                                                          "relBottom":  141,
+                                                          "insideStatic":  true,
+                                                          "centeredInStatic":  true,
+                                                          "winAspect":  1.7778,
+                                                          "visibleWidth":  960,
+                                                          "visibleHeight":  540,
+                                                          "visibleAreaPct":  100
+                                                      },
+                                         "static":  {
+                                                        "hwnd":  "0xDE0B5A",
+                                                        "rect":  [
+                                                                     328,
+                                                                     140,
+                                                                     1264,
+                                                                     822
+                                                                 ],
+                                                        "client":  [
+                                                                       1264,
+                                                                       822
+                                                                   ]
+                                                    },
+                                         "hostPixels":  {
+                                                            "width":  1280,
+                                                            "height":  860,
+                                                            "meanLuma":  147.82,
+                                                            "stdLuma":  105.2,
+                                                            "darkRatio":  0.2064,
+                                                            "nearWhiteRatio":  0.0178,
+                                                            "distinctColors":  708,
+                                                            "aspect":  1.4884
+                                                        },
+                                         "hostOcr":  {
+                                                         "zh":  {
+                                                                    "text":  "0 变 蔸 頭 巾 目 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0x0E035 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100"
+                                                                },
+                                                         "en":  {
+                                                                    "text":  "\u0027*135 5 % Ffi \u003e 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k\" NGER 20\u0027 100 %"
+                                                                }
+                                                     },
+                                         "gamePixels":  {
+                                                            "width":  960,
+                                                            "height":  540,
+                                                            "meanLuma":  52.24,
+                                                            "stdLuma":  71.34,
+                                                            "darkRatio":  0.4479,
+                                                            "nearWhiteRatio":  0.0326,
+                                                            "distinctColors":  966,
+                                                            "aspect":  1.7778
+                                                        },
+                                         "gameOcr":  {
+                                                         "lang":  "zh-Hans-CN",
+                                                         "text":  "目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。",
+                                                         "boxes":  [
+                                                                       {
+                                                                           "text":  "目 的 地"
+                                                                       },
+                                                                       {
+                                                                           "text":  "「 才 午 士 、"
+                                                                       },
+                                                                       {
+                                                                           "text":  "聞 地"
+                                                                       },
+                                                                       {
+                                                                           "text":  "力"
+                                                                       },
+                                                                       {
+                                                                           "text":  "憷 力"
+                                                                       },
+                                                                       {
+                                                                           "text":  "器 用"
+                                                                       },
+                                                                       {
+                                                                           "text":  "幸 蓮"
+                                                                       },
+                                                                       {
+                                                                           "text":  "所 持 金"
+                                                                       },
+                                                                       {
+                                                                           "text":  "1000 四"
+                                                                       },
+                                                                       {
+                                                                           "text":  "S 众 、 众 T 众 R 《 OKINA"
+                                                                       },
+                                                                       {
+                                                                           "text":  "氵 尺 渡 冲 ="
+                                                                       },
+                                                                       {
+                                                                           "text":  "1 3 6 C m 彗"
+                                                                       },
+                                                                       {
+                                                                           "text":  "STR"
+                                                                       },
+                                                                       {
+                                                                           "text":  "NGER"
+                                                                       },
+                                                                       {
+                                                                           "text":  "ZER"
+                                                                       },
+                                                                       {
+                                                                           "text":  "刂 八 刂 一 信 用 商 壳 。"
+                                                                       }
+                                                                   ]
+                                                     }
+                                     }
+               },
+    "actions":  [
+                    {
+                        "name":  "shrink-1024x720",
+                        "api":  "SetWindowPos(host, 320,110, 1024,720, NOZORDER|NOACTIVATE)",
+                        "requested":  "1024x720",
+                        "dispatched":  true
+                    },
+                    {
+                        "name":  "shrink-900x650",
+                        "api":  "SetWindowPos(host, 320,110, 900,650, NOZORDER|NOACTIVATE)",
+                        "requested":  "900x650",
+                        "dispatched":  true
+                    },
+                    {
+                        "name":  "shrink-760x560",
+                        "api":  "SetWindowPos(host, 320,110, 760,560, NOZORDER|NOACTIVATE)",
+                        "requested":  "760x560",
+                        "dispatched":  true
+                    },
+                    {
+                        "name":  "restore-size",
+                        "api":  "SetWindowPos(host, 320,110, 1280,860, NOZORDER|NOACTIVATE)",
+                        "dispatched":  true
+                    }
+                ],
+    "close":  {
+                  "mode":  "host-WM_CLOSE",
+                  "sent":  true,
+                  "gameGoneMs":  730,
+                  "hostGoneMs":  889,
+                  "mainForegroundMs":  903
+              },
+    "after":  {
+                  "observedAt":  "2026-12-23T13:06:20.7703254+08:00",
+                  "appAlive":  true,
+                  "residualGamePids":  [
+
+                                       ],
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ],
+                                    "title":  "GTBox — 游戏翻译工作台"
+                                },
+                  "foregroundAfter":  {
+                                          "pid":  23712,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      }
+              },
+    "status":  "observed",
+    "error":  "",
+    "waitedForFreeSec":  0,
+    "origHostRect":  [
+                         320,
+                         110,
+                         1280,
+                         860
+                     ],
+    "finally":  {
+                    "cleanedAt":  "2026-12-23T13:06:22.1152115+08:00",
+                    "leftoverGtboxGameAny":  [
+
+                                             ]
+                },
+    "timeline":  [
+                     "13:05:38.557 验收 H：H:\\Game\\Other\\GTBox\\GTBox.exe FileVersion=1.87.44.0 ProductVersion=1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6 SHA256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B",
+                     "13:05:40.548 实际启动进程 PID=23712 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 SHA256=C3651E6ED93F11B58DC8525B2FDA0AAB365191B578031CAB9FF3E49D53CC1D7B data=H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\hentaiusagi-h18740-wolf29-shrink",
+                     "13:05:41.795 主窗 hwnd=0xD90AFC rect=320,110,1280,860 title=\u0027GTBox — 游戏翻译工作台\u0027",
+                     "13:05:42.270 UIA 点击「注入运行」=True",
+                     "13:05:56.422 STAGE[initial] hostRect=320,110,1280,860 static=328,140,1264,822 | game=0x590BF4 rect=480,281,960,540 relStatic=152/141/152/141 inside=True centered=True visible=960x540(100%) | GTBox#23712:responding=True,cpu=6.08,ws=252.6MB | Game#6132:responding=True,cpu=10.03,ws=228.9MB",
+                     "13:05:56.436   OCR-host en(len=72)=\u0027*135 5 % Ffi \u003e 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k\" NGER 20\u0027 100 % | zh(len=164)=0 变 蔸 頭 巾 目 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0x0E035 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100",
+                     "13:05:56.440   OCR-game zh(len=135)=目 的 地 「 才 午 士 、 聞 地 丶 、 《 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                     "13:05:56.452   pixels host mean=147.82/std=105.2/colors=708",
+                     "13:05:56.939 ACTION shrink-1024x720：请求 1024x720 dispatched=True",
+                     "13:06:01.998 STAGE[shrink-1024x720] hostRect=320,110,1024,720 static=328,140,1008,682 | game=0x590BF4 rect=352,211,960,540 relStatic=24/71/24/71 inside=True centered=True visible=960x540(100%) | GTBox#23712:responding=True,cpu=6.59,ws=259.8MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB",
+                     "13:06:02.000   OCR-host en(len=99)=5 % Ffi \u003e 85 LUCK CH ARM *fti5 NEGOTIAT pussy 10007 SAWATARI OKINA 136cm 44k\" STR NGER ZER 20 100 % | zh(len=143)=0 变 蔸 頭 巾 目 的 地 ä 「 才 午 士 、 已 酐 丿 ： 父 二 0x0E035 聞 地 力 器 用 幸 蓮 1 OO 斷 《 SAWATARI OK 《 N 氵 尺 渡 冲 戆 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 化 。",
+                     "13:06:02.002   OCR-game zh(len=110)=目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 1 OU 斷 《 SAWATARI OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。",
+                     "13:06:02.004   pixels host mean=101.81/std=101.73/colors=857",
+                     "13:06:02.255 ACTION shrink-900x650：请求 900x650 dispatched=True",
+                     "13:06:07.266 STAGE[shrink-900x650] hostRect=320,110,900,650 static=328,140,924,612 | game=0x590BF4 rect=310,176,960,540 relStatic=-18/36/-18/36 inside=False centered=True visible=924x540(96.2%) | GTBox#23712:responding=True,cpu=6.86,ws=262.5MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB",
+                     "13:06:07.270   OCR-host en(len=43)=LEG-STR 5 % Ffi LUCK CH ARM pussy 20/ 100 % | zh(len=91)=0 变 蔸 頭 巾 」 的 地 ä 「 才 午 士 、 力 力 5 器 用 密 5 幸 蓮 已 酐 丿 ： 父 二 0x0E035 地 話 5 刂 八 刂 一 信 用 商 壳 化 。",
+                     "13:06:07.271   OCR-game zh(len=54)=18 」 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 刂 八 刂 一 信 用 商 壳 。",
+                     "13:06:07.273   pixels host mean=82.31/std=93.37/colors=912",
+                     "13:06:07.507 ACTION shrink-760x560：请求 760x560 dispatched=True",
+                     "13:06:12.504 STAGE[shrink-760x560] hostRect=320,110,760,560 static=328,140,924,562 | game=0x590BF4 rect=310,151,960,540 relStatic=-18/11/-18/11 inside=False centered=True visible=924x540(96.2%) | GTBox#23712:responding=True,cpu=6.89,ws=262.4MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB",
+                     "13:06:12.506   OCR-host en(len=22)=5 % Ffi CH ARM LEG-STR | zh(len=53)=0 变 蔸 頭 巾 」 的 地 力 力 5 器 用 密 5 睾 蓮 已 酐 丿 ： 父 二 聞 地 話 5",
+                     "13:06:12.507   OCR-game zh(len=50)=18 」 的 地 已 i 丝 页 目 聞 地 。 ． 囗 显 示 已 收 新 卉 力 憷 力 器 用",
+                     "13:06:12.508   pixels host mean=54.83/std=75.14/colors=974",
+                     "13:06:12.772 ACTION restore-size：请求 1280x860",
+                     "13:06:18.005 STAGE[restored-size] hostRect=320,110,1280,860 static=328,140,1264,822 | game=0x590BF4 rect=480,281,960,540 relStatic=152/141/152/141 inside=True centered=True visible=960x540(100%) | GTBox#23712:responding=True,cpu=7.05,ws=261.5MB | Game#6132:responding=True,cpu=10.03,ws=230.8MB",
+                     "13:06:18.007   OCR-host en(len=72)=\u0027*135 5 % Ffi \u003e 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k\" NGER 20\u0027 100 % | zh(len=164)=0 变 蔸 頭 巾 目 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0x0E035 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100",
+                     "13:06:18.010   OCR-game zh(len=121)=目 的 地 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 八 刂 一 信 用 商 壳 。",
+                     "13:06:18.012   pixels host mean=147.82/std=105.2/colors=708",
+                     "13:06:18.613 关闭宿主：CloseWindow(0x1C0CFC) sent=True",
+                     "13:06:19.516 关闭观察：gameGoneMs=730 hostGoneMs=889 mainForegroundMs=903",
+                     "13:06:20.799 关闭后最终：appAlive=True residualGamePids=[] mainAfter.visible=True mainAfter.isForeground= mainAfter.rect=320,110,1280,860 fg=GTBox#23712 \u0027GTBox — 游戏翻译工作台\u0027",
+                     "13:06:21.784 finally：本次 GTBox 仍存活，结束之",
+                     "13:06:22.118 finally 清理完成：本会话 PID app=23712 game=[6132]；当前任意 GTBox/Game 进程=[]"
+                 ]
+}

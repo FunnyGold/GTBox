@@ -1,0 +1,6 @@
+ENGINE=zh-Hans-CN
+TEXT=0 UTW Deborah'S Room 0 · 1 (Unreal Shipping) Language English 已 酐 丿 ： 父 二 0x1 E032 短
+BOX	10	5	306	16	0 UTW Deborah'S Room 0 · 1 (Unreal Shipping)
+BOX	384	364	84	19	Language
+BOX	388	399	52	16	English
+BOX	1002	8	135	11	已 酐 丿 ： 父 二 0x1 E032 短

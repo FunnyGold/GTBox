@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=仞 胛 E ： th “ 乍 95z 。 n,' g / [ g ] The № 1 胛 睾 霈 m “ t / syst “ FI 性 / 一 霈 僂 钵 嵇 僂 一 ll
+BOX	12	202	292	10	仞 胛 E ： th “ 乍 95z 。 n,' g / [ g ] The № 1
+BOX	37	236	105	10	胛 睾 霈
+BOX	474	202	298	11	m “ t / syst “ FI 性 / 一 霈 僂 钵 嵇 僂 一 ll

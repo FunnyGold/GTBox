@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=0 二 冫 口 一 卜 試 作 扳 (Qt) 0 已 酐 丿 ： 父 二 0 7 8S 〕 彐 二 少 冫 彐 一 卜 0 NewGame continue Load Confi Extra Exit
+BOX	10	5	16	16	0
+BOX	47	7	163	12	二 冫 口 一 卜 試 作 扳 (Qt)
+BOX	823	242	24	54	0
+BOX	1001	8	136	11	已 酐 丿 ： 父 二 0 7 8S 〕
+BOX	1070	177	153	24	彐 二 少 冫 彐 一 卜
+BOX	1033	242	25	54	0
+BOX	962	463	156	24	NewGame
+BOX	970	515	140	27	continue
+BOX	1003	568	74	27	Load
+BOX	987	621	82	27	Confi
+BOX	1001	673	83	25	Extra
+BOX	1006	726	62	27	Exit
