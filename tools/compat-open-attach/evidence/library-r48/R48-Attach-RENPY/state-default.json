@@ -1,18 +1,18 @@
 {
     "label":  "default",
-    "at":  "2026-12-24T06:47:20.647+08:00",
-    "stageAt":  "2026-12-24T06:47:20.655+08:00",
+    "at":  "2026-12-24T06:50:03.140+08:00",
+    "stageAt":  "2026-12-24T06:50:03.147+08:00",
     "error":  "",
     "host":  {
                  "label":  "host",
                  "title":  "GTBox · TheHeroine-0.1.6.5-pc",
-                 "cls":  "HwndWrapper[GTBox;;87bc75c9-73c4-4e8f-94b3-85c8d9afada2]",
-                 "pid":  14976,
+                 "cls":  "HwndWrapper[GTBox;;8d61da5a-336f-454c-a037-45c73560af10]",
+                 "pid":  17972,
                  "topLevel":  false,
                  "parent":  "",
                  "style":  "",
-                 "hwnd":  "0x87097A",
-                 "hwndValue":  8849786,
+                 "hwnd":  "0x6105A0",
+                 "hwndValue":  6358432,
                  "okRect":  true,
                  "okClient":  true,
                  "leftPx":  320,
@@ -61,8 +61,8 @@
                  "topLevel":  false,
                  "parent":  "",
                  "style":  "",
-                 "hwnd":  "0x9A08AC",
-                 "hwndValue":  10094764,
+                 "hwnd":  "0x770976",
+                 "hwndValue":  7801206,
                  "okRect":  true,
                  "okClient":  true,
                  "leftPx":  320,
@@ -90,7 +90,7 @@
                  "foreground":  false
              },
     "overlay":  {
-                    "hwnd":  "0x8E09D2",
+                    "hwnd":  "0x160A22",
                     "rect":  [
                                  1148,
                                  194,
@@ -101,7 +101,7 @@
                 },
     "hostArea":  {
                      "source":  "Win32Static",
-                     "hwnd":  "0x490716",
+                     "hwnd":  "0x2B0AFE",
                      "cls":  "Static",
                      "rect":  [
                                   328,
@@ -125,12 +125,12 @@
                  "label":  "game",
                  "title":  "The Heroine\u0027s Vendetta",
                  "cls":  "SDL_app",
-                 "pid":  16780,
+                 "pid":  19848,
                  "topLevel":  false,
-                 "parent":  "0x490716",
+                 "parent":  "0x2B0AFE",
                  "style":  "0x56000000",
-                 "hwnd":  "0x330A66",
-                 "hwndValue":  3344998,
+                 "hwnd":  "0x3C0A84",
+                 "hwndValue":  3934852,
                  "okRect":  true,
                  "okClient":  true,
                  "leftPx":  328,
@@ -178,19 +178,19 @@
              },
     "procStats":  [
                       {
-                          "pid":  14976,
+                          "pid":  17972,
                           "name":  "GTBox",
                           "responding":  true,
-                          "cpuSec":  6.08,
-                          "wsMB":  274.9,
+                          "cpuSec":  7.62,
+                          "wsMB":  274.3,
                           "threads":  22
                       },
                       {
-                          "pid":  16780,
+                          "pid":  19848,
                           "name":  "TheHeroine",
                           "responding":  true,
-                          "cpuSec":  6.19,
-                          "wsMB":  736.4,
+                          "cpuSec":  6.23,
+                          "wsMB":  716.6,
                           "threads":  22
                       }
                   ],
