@@ -1,12 +1,12 @@
 # Round48 R44 adoptOnly 显式附加 × 预启动 Ren'Py/Unity/VX Ace/Godot 风险小分析（2026-12-24）
 
 - 工作根 `H:\File\DeepSeek\GTBox` HEAD `ff03c25a`（1.87.61，R44 adoptOnly 代码自 `d89496c2` 未改）。**只读小分析，不改产品**；唯一写入本报告。library 正做预启动真实游戏实测；未拿到其本轮新结果前本报告为静态清单。
-- **task228 方案B静态复核已完成（06:29，diff 2文件 NativeHost +64/-15、SelfTest +38）：无must-fix，文案/能力诚实修复正确，不改注入行为。** `RgssAdoptHonesty` 纯helper（Host.cs尾部 :2001+）：
+- **task228/R48b 方案B最终复核（06:36，产品提交 `9cfd9c35` 1.87.62；仅2函数文件+87/-15+版本号）：无must-fix，文案/能力诚实修复正确，不改注入行为；真机VX Ace sayoko证据已复制repo并核对。** `RgssAdoptHonesty` 纯helper（Host.cs尾部 :2001+）：
   - `CheatHint(isVxAce,installed,adoptOnly)`：installed优先→已装F8原文（不误伤）；adoptOnly&&vxace&&!installed→`AdoptCheatHint`明确“显式附加仅接管…不启用RGSS运行时注入，需注入运行/装脚本重启；若游戏仍在启动，请等进入标题/主菜单后再附加”；普通vxace仍原文“默认关闭…env”；非vxace RGSS仍原“可装脚本”。
   - `OverlayCapabilities(...)`：supportsRgss false→—；adoptOnly&&vxace&&!installed→“显式附加不启用RGSS运行时注入（需注入运行/装脚本）”“显式附加不启用RGSS运行时注入”；其余保留原注入/补丁/需安装分支（`rgssWillInject`多`&&!injected`但injected分支优先，普通行为不变）。`OverlayDetails`传参正确（`_adoptOnly`/CheatInstallButton可见性）。
   - `OverlayCheatTextVxAce(...)`：installed→null交回原已装路径；adoptOnly→`AdoptOverlayCheatText`明确不启用/不加载探针/不启用F8或地图（不含等待/30秒/启用承诺）；普通自启 injected/optIn/默认关闭原文案逐字保留。`OverlayCheatText`/`SetupCheatPanel`已接线helper。
   - `InitRgssInjectionAsync`/`StartAdoptOnlyAsync`/`StartAsync`未改，普通自启/已装脚本/无env/已注入均原行为；仅UI文案分流。
-  - 新自检4条（total **1549/1549 PASS**，外部 `r48-rgss-adopt-honesty\chona\build-debug\selftest.log` 06:27:21已读；校验adopt不承诺等待/30秒/F8、已装照常、普通opt-in原文、无opt-in/已注入原文）。残余：一般附加确认框尚未统一加“等进入标题/主菜单再附加”（VXAce仅在作弊面板hint中提醒；Unity NTRMAN早附加风险仍靠用户/后续文案；非阻断）；chona尚未把fresh日志/报告复制到repo tools/docs（以lead归档为准）。**本条必须修已闭环。**
+  - 新自检4条（total **1549/1549 PASS**，repo轻证据 `tools\compat-open-attach\evidence\chona-r48\selftest-r48-debug.log` 06:27:21已读；校验adopt不承诺等待/30秒/F8、已装照常、普通opt-in原文、无opt-in/已注入原文）。**R48b真机sayoko（预启动+隔离data/env GTBOX_RGSS_INJECT=1未装脚本；`chona-r48\sayoko-r48-summary.json` completed checks 5/5 True，UIA文案已读）**：预启动PID9204/hwnd0x3909DA→显式附加host0x1E0AC4 child同PID/HWND；作弊页实读仅“显式附加模式仅接管窗口/悬浮栏，不启用RGSS运行时注入；F8/地图需注入运行自启(opt-in)或装脚本重启…不会加载运行时探针，也不会启用F8或实时地图。”；状态详情`作弊 显式附加不启用RGSS运行时注入（需注入运行/装脚本）·实时地图 显式附加不启用RGSS运行时注入`；无“正在等待/约需30秒/等待注入就绪/已启用运行时”；断开后原sayoko aliveTrue。**同env普通自启（清理预启动后点注入运行）**：作弊页原文`已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）…`，详情`运行时注入（等待游戏就绪）/等待注入就绪`，显式附加不启用=False→原样保留；首轮06:32 normal False是脚本5s查太早（host尚在离屏加载），06:33重跑全绿。报告 `docs\evidence\open-then-attach-rgss-honesty-2026-12-24.md` 11.3KB 已落盘。残余未验：真实安装作弊脚本后的已装F8路径仅selftest（未真实安装）、鲁克斯利亚/普通自启30s后实际注入F8、H1.87.62安装/library多引擎；一般附加确认框尚未加“等进入标题/主菜单再附加”（仅VX Ace作弊hint有），非阻断。**本条必须修已闭环，无剩余must-fix。**
 - 对照：`NativeEmbedSession.FindRunningCandidates/AttachExistingAsync`（:905-998）、`NativeHostWindow.StartAdoptOnlyAsync`（:约795-840）、`MainViewModel.AttachRunningGameAsync`（:62-121）、`EmbedDisplay.IsTrustworthyAspect`、`RuntimeTranslationPrep`（Unity/Godot/RenPy）、RGSS `InitRgssInjectionAsync`/`OverlayDetails`/`OverlayCheatText`/`SetupCheatPanel`、R44审查/可行报告。
 
 ## 结论

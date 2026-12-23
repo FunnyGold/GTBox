@@ -1,0 +1,11 @@
+06:48:24.552 [R48-Unsupported-MZ] H=1.87.62+9cfd9c359638e3319c5913a49fe3335173fcb2c3 sha=3A731BDE43CBC18802FB971E78C0832C5F087D77314E604239F9FBE9E5526692
+06:48:27.451 [R48-Unsupported-MZ] H PID=5376 main=0x290ABA title=GTBox — 游戏翻译工作台
+06:48:29.984 [R48-Unsupported-MZ] 不支持引擎点附加 texts=[GTBOX /  · 通知 / GTBox / 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。
+
+请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。
+普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。
+
+原因：MV/MZ 用本地静态服务加载 / 知道了] buttons=[知道了,知道了]
+06:48:30.001 CHECK unsupported-info-says-not-supported-and-alternatives=True :: texts=[GTBOX /  · 通知 / GTBox / 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。 /  / 请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。 / 普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。 /  / 原因：MV/MZ 用本地静态服务加载 / 知道了] buttons=[知道了,知道了]
+06:48:30.010 CHECK unsupported-info-no-confirm-only-ack=True :: buttons=[知道了,知道了]
+06:48:35.689 CHECK unsupported-no-target-process-launched-no-host=True :: rootPidsCounts=[500=0; 1000=0; 1500=0; 2000=0; 2500=0; 3000=0] maxCount=0 hostSeen=False mainAlive=True

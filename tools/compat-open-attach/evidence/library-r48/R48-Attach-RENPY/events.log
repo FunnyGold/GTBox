@@ -1,0 +1,23 @@
+06:47:03.370 [R48-Attach-RENPY] 预启动真实exe PID=16780 exe=E:\Other\Game\F95Zon\未玩\TheHeroine-0.1.6.5-pc\TheHeroine.exe
+06:47:08.556 [R48-Attach-RENPY] 预启动窗口 PID=16780 hwnd=0x330A66 title='The Heroine's Vendetta' cls=SDL_app rect=82,20,1755,1017 waitMs=5149 rootPids=[16780]
+06:47:08.592 CHECK prelaunch-real-exe-window-alive=True :: pid=16780 hwnd=0x330A66 title='The Heroine's Vendetta' cls=SDL_app rect=82,20,1755,1017 rootPids=[16780] waitMs=5173
+06:47:09.718 [R48-Attach-RENPY] H=1.87.62+9cfd9c359638e3319c5913a49fe3335173fcb2c3 sha=3A731BDE43CBC18802FB971E78C0832C5F087D77314E604239F9FBE9E5526692
+06:47:12.779 [R48-Attach-RENPY] H PID=14976 main=0x9A08AC title=GTBox — 游戏翻译工作台
+06:47:15.578 [R48-Attach-RENPY] 附加确认框 cls='HwndWrapper[GTBox;;a87d72c4-9ef9-4d4b-b82d-b246e82fa990]' texts=[GTBOX /  · 通知 / 确认 / 检测到正在运行的游戏（将附加第一个候选，其余保持运行）：
+1. PID 16780 · The Heroine's Vendetta · 启动于 06:47:03
+
+只会接管现有窗口和悬浮工具栏，不会重写游戏文件；
+该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。
+运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。
+取消或关闭只解除附加，不结束你已经打开的游戏。
+
+继续附加…？ / 取消 / 确定] buttons=[取消,取消,确定,确定]
+06:47:15.590 CHECK capability-confirm-lists-pid-and-only-takeover-no-runtime-guarantee-no-kill=True :: hasPid=True hasOnly=True hasNoRuntime=True hasNoKill=True buttons=[取消,取消,确定,确定] texts=[GTBOX /  · 通知 / 确认 / 检测到正在运行的游戏（将附加第一个候选，其余保持运行）： / 1. PID 16780 · The Heroine's Vendetta · 启动于 06:47:03 /  / 只会接管现有窗口和悬浮工具栏，不会重写游戏文件； / 该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。 / 运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。 / 取消或关闭只解除附加，不结束你已经打开的游戏。 /  / 继续附加…？ / 取消 / 确定]
+06:47:15.757 [R48-Attach-RENPY] 已点确定(InvokePattern)，等待接管嵌入(adoptOnly，无加载窗)
+06:47:16.744 [R48-Attach-RENPY] host出现 t+985ms hwnd=0x87097A title='GTBox · TheHeroine-0.1.6.5-pc' rect=320,110,1280,860
+06:47:16.765 [R48-Attach-RENPY] 嵌入完成 t+1006ms child hwnd=0x330A66 pid=16780 cls=SDL_app title='The Heroine's Vendetta' rect=328,195,1264,711
+06:47:17.116 CHECK no-loading-window-during-explicit-attach=True :: loadingEverSeen=False titles=[]
+06:47:17.119 CHECK adopted-existing-same-pid-same-hwnd-embedded-no-new-game=True :: prePid=16780 preHwnd=0x330A66 childPid=16780 childHwnd=0x330A66 rootPidsPre=[16780] after=[16780] new=[] hostAt=985 embedAt=1006
+06:47:20.596 CHECK overlay-visible-has-disconnect-no-endgame=True :: overlayVisible=True hasDisconnect=True hasEndGame=False names=[GTBOX · 运行覆盖层 | TheHeroine-0.1.6.5-pc | 原生嵌入 · Ren'Py | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 断开附加 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+06:47:21.549 CHECK default-follow-geometry-reasonable-responding-and-hostlog-attach=True :: geomOK=True host=1280x860 area=1264x822 gamePid=16780/pre=16780 game=1264x711 inside=True centered=True gameResp=True hostResp=True logHit=True line=[[06:47:15] INFO  显式附加宿主已接管：TheHeroine-0.1.6.5-pc（PID 16780，HWND 0x330A66，renpy）；仅接管窗口，不写回、不新启动、不结束原游戏。]
+06:47:24.575 CHECK disconnect-MessageBox-Yes-original-alive-visible-top-level-not-orphan-no-new-game-host-gone-main-foreground=True :: clicked=True dlgCls=#32770 buttons=[是(Y),否(N)] yesClicked=True/是(Y)/RealClick text=[是(Y) / 否(N) / 只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？] originalAlive=True topWin=0x330A66 visible=True topLevel=True iconic=False rect=80,80,1264,711 newRoot=[] hostGoneMs=368 mainFgMs=368 visibleFoundMs=164 appAlive=True

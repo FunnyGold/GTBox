@@ -1,0 +1,23 @@
+06:44:20.576 [R48-Attach-UNITY] 预启动真实exe PID=2460 exe=E:\Other\Game\合集\NTRMAN合集\Adelaide_Inn_v1.0\Adelaide Inn.exe
+06:44:23.624 [R48-Attach-UNITY] 预启动窗口 PID=2460 hwnd=0x51092C title='Adelaide Inn' cls=UnityWndClass rect=320,165,1280,750 waitMs=3004 rootPids=[2460,5776]
+06:44:23.664 CHECK prelaunch-real-exe-window-alive=True :: pid=2460 hwnd=0x51092C title='Adelaide Inn' cls=UnityWndClass rect=320,165,1280,750 rootPids=[2460,5776] waitMs=3031
+06:44:24.915 [R48-Attach-UNITY] H=1.87.62+9cfd9c359638e3319c5913a49fe3335173fcb2c3 sha=3A731BDE43CBC18802FB971E78C0832C5F087D77314E604239F9FBE9E5526692
+06:44:28.662 [R48-Attach-UNITY] H PID=388 main=0x660904 title=GTBox — 游戏翻译工作台
+06:44:31.756 [R48-Attach-UNITY] 附加确认框 cls='HwndWrapper[GTBox;;db0155e5-a456-40d9-bee5-fc64cc793d1e]' texts=[GTBOX /  · 通知 / 确认 / 检测到正在运行的游戏（将附加第一个候选，其余保持运行）：
+1. PID 2460 · Adelaide Inn · 启动于 06:44:20
+
+只会接管现有窗口和悬浮工具栏，不会重写游戏文件；
+该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。
+运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。
+取消或关闭只解除附加，不结束你已经打开的游戏。
+
+继续附加…？ / 取消 / 确定] buttons=[取消,取消,确定,确定]
+06:44:31.774 CHECK capability-confirm-lists-pid-and-only-takeover-no-runtime-guarantee-no-kill=True :: hasPid=True hasOnly=True hasNoRuntime=True hasNoKill=True buttons=[取消,取消,确定,确定] texts=[GTBOX /  · 通知 / 确认 / 检测到正在运行的游戏（将附加第一个候选，其余保持运行）： / 1. PID 2460 · Adelaide Inn · 启动于 06:44:20 /  / 只会接管现有窗口和悬浮工具栏，不会重写游戏文件； / 该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。 / 运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。 / 取消或关闭只解除附加，不结束你已经打开的游戏。 /  / 继续附加…？ / 取消 / 确定]
+06:44:32.019 [R48-Attach-UNITY] 已点确定(InvokePattern)，等待接管嵌入(adoptOnly，无加载窗)
+06:44:33.036 [R48-Attach-UNITY] host出现 t+1015ms hwnd=0x7E06A8 title='GTBox · Adelaide_Inn_v1.0' rect=320,110,1280,860
+06:44:33.059 [R48-Attach-UNITY] 嵌入完成 t+1037ms child hwnd=0x51092C pid=2460 cls=UnityWndClass title='Adelaide Inn' rect=328,195,1264,711
+06:44:33.332 CHECK no-loading-window-during-explicit-attach=True :: loadingEverSeen=False titles=[]
+06:44:33.334 CHECK adopted-existing-same-pid-same-hwnd-embedded-no-new-game=True :: prePid=2460 preHwnd=0x51092C childPid=2460 childHwnd=0x51092C rootPidsPre=[2460,5776] after=[2460,5776] new=[] hostAt=1015 embedAt=1037
+06:44:38.013 CHECK overlay-visible-has-disconnect-no-endgame=True :: overlayVisible=True hasDisconnect=True hasEndGame=False names=[GTBOX · 运行覆盖层 | Adelaide_Inn_v1.0 | 原生嵌入 · Unity | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 断开附加 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+06:44:39.625 CHECK default-follow-geometry-reasonable-responding-and-hostlog-attach=True :: geomOK=True host=1280x860 area=1264x822 gamePid=2460/pre=2460 game=1264x711 inside=True centered=True gameResp=True hostResp=True logHit=True line=[[06:44:32] INFO  显式附加宿主已接管：Adelaide_Inn_v1.0（PID 2460，HWND 0x51092C，unity）；仅接管窗口，不写回、不新启动、不结束原游戏。]
+06:44:43.542 CHECK disconnect-MessageBox-Yes-original-alive-visible-top-level-not-orphan-no-new-game-host-gone-main-foreground=True :: clicked=True dlgCls=#32770 buttons=[是(Y),否(N)] yesClicked=True/是(Y)/RealClick text=[是(Y) / 否(N) / 只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？] originalAlive=True topWin=0x51092C visible=True topLevel=True iconic=False rect=80,80,1264,711 newRoot=[] hostGoneMs=536 mainFgMs=236 visibleFoundMs=242 appAlive=True

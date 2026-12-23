@@ -1,0 +1,24 @@
+verifier=r48-attach-multiengine
+mode=Unsupported
+engine=MZ
+status=completed
+error=
+startedAt=2026-12-24T06:48:23.4892577+08:00
+finishedAt=2026-12-24T06:48:36.6341504+08:00
+H.productVersion=1.87.62+9cfd9c359638e3319c5913a49fe3335173fcb2c3
+H.sha256=3A731BDE43CBC18802FB971E78C0832C5F087D77314E604239F9FBE9E5526692
+loadingEverSeen=
+cleanup.gtboxPids=[];rootPids=[]
+unsupported.title=[RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0;exe=E:\Other\Game\RPG\[RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0\Game.exe
+unsupportedDialogTexts=GTBOX /  · 通知 / GTBox / 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。
+
+请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。
+普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。
+
+原因：MV/MZ 用本地静态服务加载 / 知道了
+unsupportedDialogButtons=知道了,知道了
+unsupportedHostSeen=False
+unsupportedProcessCounts=500=0; 1000=0; 1500=0; 2000=0; 2500=0; 3000=0
+CHECK unsupported-info-says-not-supported-and-alternatives=True :: texts=[GTBOX /  · 通知 / GTBox / 该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。 /  / 请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。 / 普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。 /  / 原因：MV/MZ 用本地静态服务加载 / 知道了] buttons=[知道了,知道了]
+CHECK unsupported-info-no-confirm-only-ack=True :: buttons=[知道了,知道了]
+CHECK unsupported-no-target-process-launched-no-host=True :: rootPidsCounts=[500=0; 1000=0; 1500=0; 2000=0; 2500=0; 3000=0] maxCount=0 hostSeen=False mainAlive=True

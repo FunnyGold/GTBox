@@ -1,0 +1,3 @@
+[06:44:57] INFO  显式附加：命中已确认的运行中游戏 PID=14188 hwnd=0x4F095A title='Sayoko ~ The Summer we Wished Upon the Stars ~'（仅接管现有窗口，不启动新进程）
+[06:44:57] INFO  显式附加宿主已接管：sayoko（PID 14188，HWND 0x4F095A，vxace）；仅接管窗口，不写回、不新启动、不结束原游戏。
+[06:44:57] INFO  嵌入宽高比：客户区 1.308，窗口 1.236，启动 1.778 → 按原生比例等比
