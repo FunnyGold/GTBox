@@ -85,6 +85,12 @@ public partial class NativeHostWindow : Window
             ShowInTaskbar = false;
             ShowActivated = false;
             _loadingWindow!.CancelRequested += OnLoadingCancelRequested;
+            _loadingWindow.Topmost = true; // 加载期间压在Unity门控/顶层游戏之上；reveal/错误/取消时复位
+            DpiChanged += (_, _) =>
+            {
+                if (_hostClosed || !_deferReveal || !_startupReady) return;
+                try { Dispatcher.BeginInvoke(new Action(() => { if (!_hostClosed && _startupReady) ResizeSessionToHost(); }), System.Windows.Threading.DispatcherPriority.Background); } catch { }
+            };
         }
         var ticks = 0;
         FitTimer.Tick += (_, _) =>
@@ -861,6 +867,7 @@ public partial class NativeHostWindow : Window
         {
             try { await Task.Run(() => s.Stop(!s.AdoptedExisting)); } catch { }
         }
+        try { if (_loadingWindow is not null) _loadingWindow.Topmost = false; } catch { }
         try { _loadingWindow?.CompleteAndClose(); } catch { }
         if (!_hostClosed) { try { Close(); } catch { } }
     }
@@ -869,6 +876,7 @@ public partial class NativeHostWindow : Window
     {
         if (_startupFailureHandled) return;
         _session = null;
+        try { if (_loadingWindow is not null) _loadingWindow.Topmost = false; } catch { }
         try { _loadingWindow?.CompleteAndClose(); } catch { }
         if (!_hostClosed) { try { Close(); } catch { } }
     }
@@ -889,6 +897,7 @@ public partial class NativeHostWindow : Window
         }
         try { _loadingWindow?.CancelRequested -= OnLoadingCancelRequested; } catch { }
         try { _loadingWindow?.ShowError(msg + "。"); } catch { }
+        try { if (_loadingWindow is not null) { _loadingWindow.Topmost = false; _loadingWindow.Show(); _loadingWindow.Activate(); } } catch { }
         if (!_hostClosed) { try { Close(); } catch { } } // 离屏宿主关闭→ReturnToOwnerShell；加载窗保留错误直到用户关闭
     }
 
@@ -1014,6 +1023,7 @@ public partial class NativeHostWindow : Window
             {
                 var lh = _loadingWindow is null ? IntPtr.Zero : new System.Windows.Interop.WindowInteropHelper(_loadingWindow).Handle;
                 if (lh != IntPtr.Zero) ShowWindow(lh, 0); // SW_HIDE：Win32 同步隐藏，立即对窗口枚举不可见
+                if (_loadingWindow is not null) _loadingWindow.Topmost = false;
                 _loadingWindow?.Hide();
             }
             catch { }
@@ -1026,6 +1036,9 @@ public partial class NativeHostWindow : Window
             UpdateLayout();
             _startupReady = true;
             EnsureOverlay();
+            // 已移到owner所在显示器：立即+消息泵Background一次按新显示器DPI重算嵌入尺寸（加载期仍不Resize/Align上屏；非defer不变）。
+            try { ResizeSessionToHost(); } catch { }
+            try { Dispatcher.BeginInvoke(new Action(() => { if (!_hostClosed && _startupReady) { try { ResizeSessionToHost(); } catch { } } }), System.Windows.Threading.DispatcherPriority.Background); } catch { }
             try { GTBox.Core.Log.Info($"启动加载完成：宿主已显示（{_game.DisplayTitle}，窗口 {ActualWidth:0}×{ActualHeight:0} DIP，位置 {Left:0},{Top:0}）。"); } catch { }
         }
         catch (Exception ex)
@@ -1033,7 +1046,7 @@ public partial class NativeHostWindow : Window
             _startupReady = false;
             try
             {
-                _loadingWindow?.Show();
+                if (_loadingWindow is not null) { _loadingWindow.Topmost = false; _loadingWindow.Show(); }
                 var lh = _loadingWindow is null ? IntPtr.Zero : new System.Windows.Interop.WindowInteropHelper(_loadingWindow).Handle;
                 if (lh != IntPtr.Zero) ShowWindow(lh, 5); // SW_SHOW
             }
@@ -1055,6 +1068,11 @@ public partial class NativeHostWindow : Window
                 return;
             }
             if (_deferReveal) _loadingWindow?.Report("准备运行时…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Preparing));
+            if (_deferReveal)
+            {
+                try { Log($"启动加载窗：Topmost={_loadingWindow?.Topmost}，全局Esc热键注册={_loadingWindow?.IsEscHotKeyRegistered}"); } catch { }
+                try { GTBox.Core.Log.Info($"启动加载窗已启用：Topmost={_loadingWindow?.Topmost}，全局Esc热键注册={_loadingWindow?.IsEscHotKeyRegistered}"); } catch { }
+            }
             if (RgssCheats.Supports(_game))
             {
                 try { if (File.Exists(RgssMapProbe.OutputPath(_game))) File.Delete(RgssMapProbe.OutputPath(_game)); } catch { }
@@ -1226,6 +1244,11 @@ public partial class NativeHostWindow : Window
                 var exitedEarly = false;
                 try { exitedEarly = NativeEmbedSession.HasActuallyExited(startedSession.Process, out _); } catch { }
                 throw new InvalidOperationException(exitedEarly ? "游戏在启动完成前退出" : "嵌入游戏窗口失败");
+            }
+            if (_deferReveal && !_startupReady)
+            {
+                // 嵌入末尾 SetForegroundWindow(GameHwnd)/Unity 门控可能把焦点还给游戏：只恢复一次加载窗键盘焦点；不改/不拦 Unity 门控前台逻辑，靠 Topmost+全局 Esc 仍可取消。
+                try { _loadingWindow?.Activate(); _loadingWindow?.Focus(); _loadingWindow?.FocusCancelButton(); } catch { }
             }
             if (startedSession.IsEmbedded)
             {

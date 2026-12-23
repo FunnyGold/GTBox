@@ -1,0 +1,79 @@
+{
+    "verifier":  "chona-r46b-focus-dpi",
+    "kind":  "x",
+    "round":  1,
+    "hostExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r46-loading-focus-dpi\\chona\\build-debug\\GTBox.exe",
+    "stableMs":  3000,
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r46-loading-focus-dpi\\chona\\work\\WOLF-x-r1\\data",
+    "startedAt":  "2026-12-24T05:36:42.292+08:00",
+    "checks":  {
+                   "loading-topmost-in-waiting":  true,
+                   "host-still-offscreen-in-waiting":  true,
+                   "cancel-clicked":  true,
+                   "loading-closed":  true,
+                   "host-never-revealed":  true,
+                   "self-game-cleaned":  true,
+                   "main-alive-visible":  true,
+                   "loading-topmost-hotkey-logged":  true
+               },
+    "events":  [
+                   "05:36:46.468 H PID=3960 主窗=0x6509B6",
+                   "05:36:46.894 点击注入运行；等待嵌入后等待阶段",
+                   "05:36:52.961 等待阶段 stage=\u0027等待游戏启动就绪…\u0027 topmost=True loadingRect=720,416,480,248 hostRect=-32000,-32000,1280,860 hostOnScreen=False",
+                   "05:36:52.980 点击加载窗×=True",
+                   "05:36:54.643 cancel后 loadingGoneMs=986 hostGoneMs=987 gameGoneMs=987 hostOnscreenAfter=False appAlive=True mainVisible=True residual=[]",
+                   "05:36:54.681 [05:36:47] INFO  启动加载窗已启用：Topmost=True，全局Esc热键注册=True",
+                   "05:36:54.706 cleanup H PID=3960"
+               ],
+    "appPid":  3960,
+    "mainHwnd":  "0x6509B6",
+    "loading":  {
+                    "seen":  true,
+                    "stage":  "等待游戏启动就绪…",
+                    "stageSeq":  [
+                                     "启动游戏并等待主窗口…",
+                                     "嵌入游戏窗口…",
+                                     "等待游戏启动就绪…"
+                                 ],
+                    "topmost":  true,
+                    "rect":  [
+                                 720,
+                                 416,
+                                 480,
+                                 248
+                             ],
+                    "hostRect":  [
+                                     -32000,
+                                     -32000,
+                                     1280,
+                                     860
+                                 ],
+                    "hostOnScreenWhileLoading":  false
+                },
+    "xClicked":  true,
+    "afterCancel":  {
+                        "loadingGoneMs":  986,
+                        "hostGoneMs":  987,
+                        "gameGoneMs":  987,
+                        "hostOnscreenAfter":  false,
+                        "appAlive":  true,
+                        "mainVisible":  true,
+                        "mainForeground":  true,
+                        "residual":  [
+
+                                     ]
+                    },
+    "hostLogKey":  [
+                       "[05:36:47] INFO  启动加载窗已启用：Topmost=True，全局Esc热键注册=True"
+                   ],
+    "status":  "completed",
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalGame":  [
+
+                                  ]
+                },
+    "finishedAt":  "2026-12-24T05:36:54.977+08:00"
+}

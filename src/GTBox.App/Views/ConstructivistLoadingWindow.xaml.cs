@@ -1,6 +1,8 @@
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 
 namespace GTBox.App;
@@ -12,9 +14,78 @@ public partial class ConstructivistLoadingWindow : Window
     private bool _cancelRequested;
     private bool _allowClose;
     private bool _isError;
+    private HwndSource? _hotKeySource;
+    private bool _hotKeyRegistered;
+    private const int HotKeyId = 0x4754; // "GT"
+    private const int WmHotKey = 0x0312;
+    private const uint ModNoRepeat = 0x4000;
+    private const uint VkEscape = 0x1B;
 
     public bool IsCancelled => _cancelRequested;
     public bool IsErrorState => _isError;
+    /// <summary>全局 Esc 热键是否注册成功（失败时仍有 PreviewKeyDown+按钮/Topmost 兜底）。</summary>
+    public bool IsEscHotKeyRegistered => _hotKeyRegistered;
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool RegisterHotKey(IntPtr hWnd, int id, uint fsModifiers, uint vk);
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool UnregisterHotKey(IntPtr hWnd, int id);
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        try
+        {
+            var h = new WindowInteropHelper(this).Handle;
+            if (h == IntPtr.Zero) return;
+            _hotKeySource = HwndSource.FromHwnd(h);
+            if (_hotKeySource is null) return;
+            _hotKeySource.AddHook(WndProc);
+            _hotKeyRegistered = RegisterHotKey(h, HotKeyId, ModNoRepeat, VkEscape);
+        }
+        catch { _hotKeyRegistered = false; }
+    }
+
+    private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == WmHotKey && wParam.ToInt32() == HotKeyId)
+        {
+            handled = true;
+            try
+            {
+                if (Dispatcher.CheckAccess()) HandleGlobalEscape();
+                else Dispatcher.BeginInvoke(new Action(HandleGlobalEscape));
+            }
+            catch { }
+        }
+        return IntPtr.Zero;
+    }
+
+    private void HandleGlobalEscape()
+    {
+        if (_isError || _allowClose)
+        {
+            _allowClose = true;
+            try { Close(); } catch { }
+            return;
+        }
+        RequestCancel();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        try
+        {
+            if (_hotKeySource is not null)
+            {
+                if (_hotKeyRegistered) { try { UnregisterHotKey(_hotKeySource.Handle, HotKeyId); } catch { } _hotKeyRegistered = false; }
+                try { _hotKeySource.RemoveHook(WndProc); } catch { }
+                _hotKeySource = null;
+            }
+        }
+        catch { }
+        base.OnClosed(e);
+    }
 
     public ConstructivistLoadingWindow(string gameTitle)
     {
@@ -77,6 +148,11 @@ public partial class ConstructivistLoadingWindow : Window
             _allowClose = true;
             try { Close(); } catch { }
         });
+    }
+
+    public void FocusCancelButton()
+    {
+        OnUi(() => { try { CancelButton.Focus(); } catch { } });
     }
 
     private static void AutomationPropertiesName(FrameworkElement element, string name)

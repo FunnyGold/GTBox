@@ -1,0 +1,163 @@
+{
+  "verifier": "chona-r46b-focus-dpi",
+  "hostExe": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r46-loading-focus-dpi\\chona\\build-debug\\GTBox.exe (external audit build; no repo build)",
+  "runs": {
+    "esc-r1": {
+      "status": "completed",
+      "checks": {
+        "loading-topmost-in-waiting": true,
+        "host-still-offscreen-in-waiting": true,
+        "cancel-clicked": true,
+        "loading-closed": true,
+        "host-never-revealed": true,
+        "self-game-cleaned": true,
+        "main-alive-visible": true,
+        "loading-topmost-hotkey-logged": true
+      },
+      "loading": {
+        "seen": true,
+        "stage": "等待游戏启动就绪…",
+        "stageSeq": [
+          "启动游戏并等待主窗口…",
+          "等待游戏启动就绪…"
+        ],
+        "topmost": true,
+        "rect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "hostRect": [
+          -32000,
+          -32000,
+          1280,
+          860
+        ],
+        "hostOnScreenWhileLoading": false
+      },
+      "foregroundWasMain": true,
+      "focusBeforeEsc": "0x5608CE",
+      "afterCancel": {
+        "loadingGoneMs": 755,
+        "hostGoneMs": 756,
+        "gameGoneMs": 756,
+        "hostOnscreenAfter": false,
+        "appAlive": true,
+        "mainVisible": true,
+        "mainForeground": true,
+        "residual": []
+      },
+      "hostLogKey": [
+        "[05:36:13] INFO  启动加载窗已启用：Topmost=True，全局Esc热键注册=True"
+      ]
+    },
+    "x-r1": {
+      "status": "completed",
+      "checks": {
+        "loading-topmost-in-waiting": true,
+        "host-still-offscreen-in-waiting": true,
+        "cancel-clicked": true,
+        "loading-closed": true,
+        "host-never-revealed": true,
+        "self-game-cleaned": true,
+        "main-alive-visible": true,
+        "loading-topmost-hotkey-logged": true
+      },
+      "loading": {
+        "seen": true,
+        "stage": "等待游戏启动就绪…",
+        "stageSeq": [
+          "启动游戏并等待主窗口…",
+          "嵌入游戏窗口…",
+          "等待游戏启动就绪…"
+        ],
+        "topmost": true,
+        "rect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "hostRect": [
+          -32000,
+          -32000,
+          1280,
+          860
+        ],
+        "hostOnScreenWhileLoading": false
+      },
+      "afterCancel": {
+        "loadingGoneMs": 986,
+        "hostGoneMs": 987,
+        "gameGoneMs": 987,
+        "hostOnscreenAfter": false,
+        "appAlive": true,
+        "mainVisible": true,
+        "mainForeground": true,
+        "residual": []
+      },
+      "xClicked": true,
+      "hostLogKey": [
+        "[05:36:47] INFO  启动加载窗已启用：Topmost=True，全局Esc热键注册=True"
+      ]
+    },
+    "success-r1": {
+      "status": "completed",
+      "checks": {
+        "loading-window-seen": true,
+        "stage-progress-seen": true,
+        "host-never-onscreen-while-loading": true,
+        "overlay-not-created-while-loading": true,
+        "ready-host-shown-loading-closed": true,
+        "loading-closed-after-ready": true,
+        "overlay-gt-visible-after-ready": true,
+        "overlay-normal-buttons": true,
+        "host-default-geometry": true,
+        "close-cleans-own-game-and-returns-main": true
+      },
+      "stageSeq": [
+        "嵌入游戏窗口…",
+        "等待游戏启动就绪…",
+        "等待游戏画面稳定…"
+      ],
+      "ready": {
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "loadingPresent": false,
+        "overlayGtVisible": true,
+        "overlayGtRect": [
+          1514,
+          194,
+          64,
+          44
+        ],
+        "hostArea": [
+          1264,
+          822
+        ],
+        "game": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "gamePid": 4268,
+        "inside": true,
+        "samePx": false
+      },
+      "close": {
+        "hostGoneMs": 796,
+        "gameGoneMs": 798,
+        "mainForegroundMs": 799,
+        "appAlive": true,
+        "residual": [],
+        "mainVisible": true
+      }
+    }
+  }
+}
