@@ -1,0 +1,83 @@
+{
+    "tool":  "tools/compat-ui-transfer/e2e-r38/run-import-e2e.ps1",
+    "phase":  "B-import",
+    "startedStamp":  "20261223-201715",
+    "finishedAt":  "2026-12-23T20:17:35.8354607+08:00",
+    "hexe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "hVersion":  "1.87.54.0",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-B-fixture",
+    "evidenceDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\evidence-import-patch",
+    "cases":  [
+                  "gamepatch"
+              ],
+    "results":  [
+                    {
+                        "case":  "gamepatch",
+                        "startedAt":  "2026-12-23T20:17:26.7803435+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtboxpatch",
+                        "transferHwnd":  "0x920F5A",
+                        "transferButtons":  [
+                                                "导入汉化补丁 .gtboxpatch 译文|ImportConfirmSuggested",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "检测到【汉化补丁 .gtboxpatch】格式译文，是否按 汉化补丁 .gtboxpatch 格式导入当前项目？",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtboxpatch",
+                                              "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                              "导入汉化补丁 .gtboxpatch 译文",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "[string]导入汉化补丁 .gtboxpatch 译文|ImportConfirmSuggested",
+                        "manualFormatIds":  [
+
+                                            ],
+                        "dialog1Title":  "GTBOX  · 通知 导入汉化补丁包 补丁包已通过完整性校验（来源：Ashfall RPG v0.6.4，ja → zh-CN）。\n\n预检结果：\n· 补丁共 48 行，匹配当前项目 48 行；未匹配忽略 0 行\n· 行匹配分项：精确匹配（File+Locator）48 行 / 按原文回填 0 行\n· 未译将被填充：8 条\n· 已有译文不同、将被保留（默认 skipExisting）：2 条\n· 已有译文与补丁相同（无需改动）：38 条\n\n导入只合并到当前项目并保存项目文件（失败会自动回滚）；不会修改游戏文件、不会调用翻译服务或消耗额度。\n确认导入吗？（如需覆盖已有译文，请使用 overwriteExisting 策略） 取消",
+                        "dialog1Buttons":  [
+                                               "取消|CancelButton",
+                                               "确定|OkButton"
+                                           ],
+                        "dialog1Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "导入汉化补丁包",
+                                             "补丁包已通过完整性校验（来源：Ashfall RPG v0.6.4，ja → zh-CN）。\n\n预检结果：\n· 补丁共 48 行，匹配当前项目 48 行；未匹配忽略 0 行\n· 行匹配分项：精确匹配（File+Locator）48 行 / 按原文回填 0 行\n· 未译将被填充：8 条\n· 已有译文不同、将被保留（默认 skipExisting）：2 条\n· 已有译文与补丁相同（无需改动）：38 条\n\n导入只合并到当前项目并保存项目文件（失败会自动回滚）；不会修改游戏文件、不会调用翻译服务或消耗额度。\n确认导入吗？（如需覆盖已有译文，请使用 overwriteExisting 策略）",
+                                             "取消",
+                                             "确定"
+                                         ],
+                        "dialog2Buttons":  [
+                                               "知道了|OkButton"
+                                           ],
+                        "dialog2Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "GTBox",
+                                             "已导入汉化补丁：补丁匹配 48/48 行，未匹配忽略 0 行；新填充 8 条、覆盖 0 条、保留已有 2 条、已相同 38 条（已有译文不同共 2 条）；行匹配分项：精确匹配(File+Locator) 48 行 / 按原文回填 0 行；已保存到项目文件（未修改游戏文件）\n\n已保存到当前项目；需要时请点「写回游戏文件…」将译文应用到游戏。",
+                                             "知道了"
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "second-confirm-dialog",
+                                           "ok":  true,
+                                           "detail":  "hasConfirmText=True; buttons=取消|CancelButton,确定|OkButton"
+                                       },
+                                       {
+                                           "id":  "patch-fills-cleared-segments",
+                                           "ok":  true,
+                                           "detail":  "restored=tw-pg-85-0:ok=True; tw-pg-86-0:ok=True; tw-pg-90-0:ok=True; tw-pg-91-0:ok=True; tw-pg-92-0:ok=True; tw-pg-94-0:ok=True; tw-pg-96-0:ok=True; tw-pg-97-0:ok=True"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\export"
+                                  ],
+                        "projectHashBefore":  "5a60c3f48df03cc4109bcf594323f38dbce3af5329018cb6748bd0a825c7882a",
+                        "projectHashAfter":  "b583573195e9f151626e14d8c207da31a015c9b1991dc6076a9c593ce3173896",
+                        "elapsedMs":  8846
+                    }
+                ],
+    "fatal":  null
+}

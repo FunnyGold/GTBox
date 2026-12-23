@@ -1,0 +1,556 @@
+{
+    "tool":  "tools/compat-ui-transfer/e2e-r38/run-import-e2e.ps1",
+    "phase":  "B-import",
+    "startedStamp":  "20261223-201253",
+    "finishedAt":  "2026-12-23T20:14:00.0449899+08:00",
+    "hexe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "hVersion":  "1.87.54.0",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-B-fixture",
+    "evidenceDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\evidence-import-b1",
+    "cases":  [
+                  "csv",
+                  "jsonl",
+                  "json",
+                  "splitWhole",
+                  "splitSingle",
+                  "corruptZip",
+                  "unknownZip",
+                  "assetpack"
+              ],
+    "results":  [
+                    {
+                        "case":  "csv",
+                        "startedAt":  "2026-12-23T20:13:05.8705777+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.csv",
+                        "transferHwnd":  "0xD10EC6",
+                        "transferButtons":  [
+                                                "导入CSV 表格 译文|ImportConfirmSuggested",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "检测到【CSV 表格】格式译文，是否按 CSV 表格 格式导入当前项目？",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.csv",
+                                              "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                              "导入CSV 表格 译文",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "[string]导入CSV 表格 译文|ImportConfirmSuggested",
+                        "manualFormatIds":  [
+
+                                            ],
+                        "dialog1Title":  "GTBOX  · 通知 GTBox 导入完成。更新 1 条，47 条内容没变 知道了",
+                        "dialog1Buttons":  [
+                                               "知道了|OkButton"
+                                           ],
+                        "dialog1Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "GTBox",
+                                             "导入完成。更新 1 条，47 条内容没变",
+                                             "知道了"
+                                         ],
+                        "dialog2Buttons":  [
+
+                                           ],
+                        "dialog2Texts":  [
+
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "result-info-dialog",
+                                           "ok":  true,
+                                           "detail":  "buttons=知道了|OkButton"
+                                       },
+                                       {
+                                           "id":  "project-translated-updated",
+                                           "ok":  true,
+                                           "detail":  "id=tw-pg-1-0 new=\u0027CSV回填_理发店\u0027 saved=True"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2"
+                                  ],
+                        "projectHashBefore":  "5b5ba5368394ccf2bd5531bfc2f2bec1572f74a43f49c2db80a663fb0c220163",
+                        "projectHashAfter":  "ccbc3f29914ba71d5deddc0e35cf9456367954d872edb536896d4c02ede693d5",
+                        "elapsedMs":  8377
+                    },
+                    {
+                        "case":  "jsonl",
+                        "startedAt":  "2026-12-23T20:13:14.2753642+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.jsonl",
+                        "transferHwnd":  "0x1470A4C",
+                        "transferButtons":  [
+                                                "导入JSONL 行式 译文|ImportConfirmSuggested",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "检测到【JSONL 行式】格式译文，是否按 JSONL 行式 格式导入当前项目？",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.jsonl",
+                                              "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                              "导入JSONL 行式 译文",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "[string]导入JSONL 行式 译文|ImportConfirmSuggested",
+                        "manualFormatIds":  [
+
+                                            ],
+                        "dialog1Title":  "GTBOX  · 通知 GTBox 导入完成。更新 2 条，46 条内容没变 知道了",
+                        "dialog1Buttons":  [
+                                               "知道了|OkButton"
+                                           ],
+                        "dialog1Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "GTBox",
+                                             "导入完成。更新 2 条，46 条内容没变",
+                                             "知道了"
+                                         ],
+                        "dialog2Buttons":  [
+
+                                           ],
+                        "dialog2Texts":  [
+
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "result-info-dialog",
+                                           "ok":  true,
+                                           "detail":  "buttons=知道了|OkButton"
+                                       },
+                                       {
+                                           "id":  "project-translated-updated",
+                                           "ok":  true,
+                                           "detail":  "id=tw-pg-7-0 new=\u0027JSONL回填_谁活下来了？\u0027 saved=True"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inp"
+                                  ],
+                        "projectHashBefore":  "ccbc3f29914ba71d5deddc0e35cf9456367954d872edb536896d4c02ede693d5",
+                        "projectHashAfter":  "4b41fab39e55ee636db903615bb1acdc3a98f7f5c9e940511673dc9e19fa49ee",
+                        "elapsedMs":  7164
+                    },
+                    {
+                        "case":  "json",
+                        "startedAt":  "2026-12-23T20:13:21.4435160+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.json",
+                        "transferHwnd":  "0x13C0DBC",
+                        "transferButtons":  [
+                                                "导入 JSON 交换译文|ImportConfirmSuggested",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "检测到【JSON 交换】格式译文，是否按 JSON 交换 格式导入当前项目？",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.json",
+                                              "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                              "导入 JSON 交换译文",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "[string]导入 JSON 交换译文|ImportConfirmSuggested",
+                        "manualFormatIds":  [
+
+                                            ],
+                        "dialog1Title":  "GTBOX  · 通知 GTBox 导入完成。更新 2 条，46 条内容没变 知道了",
+                        "dialog1Buttons":  [
+                                               "知道了|OkButton"
+                                           ],
+                        "dialog1Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "GTBox",
+                                             "导入完成。更新 2 条，46 条内容没变",
+                                             "知道了"
+                                         ],
+                        "dialog2Buttons":  [
+
+                                           ],
+                        "dialog2Texts":  [
+
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "result-info-dialog",
+                                           "ok":  true,
+                                           "detail":  "buttons=知道了|OkButton"
+                                       },
+                                       {
+                                           "id":  "project-translated-updated",
+                                           "ok":  true,
+                                           "detail":  "id=tw-pg-7-1 new=\u0027JSON回填_建造那个即将继承世界残余的人。\u0027 saved=True"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-t"
+                                  ],
+                        "projectHashBefore":  "4b41fab39e55ee636db903615bb1acdc3a98f7f5c9e940511673dc9e19fa49ee",
+                        "projectHashAfter":  "853fe60506d03c17334228b5fb558b42f734e2116a33cbd12ac27204114538bf",
+                        "elapsedMs":  6961
+                    },
+                    {
+                        "case":  "splitWhole",
+                        "startedAt":  "2026-12-23T20:13:28.4077814+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-whole\\_index.csv",
+                        "transferHwnd":  "0x1390A78",
+                        "transferButtons":  [
+                                                "导入全部分片 CSV 译文|ImportConfirmSuggested",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "检测到【分片 CSV】整套索引 _index.csv，是否按分片 CSV 格式导入全部分片到当前项目？",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-whole\\_index.csv",
+                                              "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                              "导入全部分片 CSV 译文",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "[string]导入全部分片 CSV 译文|ImportConfirmSuggested",
+                        "manualFormatIds":  [
+
+                                            ],
+                        "dialog1Title":  "GTBOX  · 通知 GTBox 分片导入完成。更新 3 条，45 条内容没变，分片文件 4 个\n\n各分片：\nchapter01.csv：更新 1 条，11 条内容没变\nchapter02.csv：更新 1 条，11 条内容没变\nchapter03.csv：更新 1 条，11 条内容没变\nchapter04.csv：更新 0 条，12 条内容没变 知道了",
+                        "dialog1Buttons":  [
+                                               "知道了|OkButton"
+                                           ],
+                        "dialog1Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "GTBox",
+                                             "分片导入完成。更新 3 条，45 条内容没变，分片文件 4 个\n\n各分片：\nchapter01.csv：更新 1 条，11 条内容没变\nchapter02.csv：更新 1 条，11 条内容没变\nchapter03.csv：更新 1 条，11 条内容没变\nchapter04.csv：更新 0 条，12 条内容没变",
+                                             "知道了"
+                                         ],
+                        "dialog2Buttons":  [
+
+                                           ],
+                        "dialog2Texts":  [
+
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "result-info-dialog",
+                                           "ok":  true,
+                                           "detail":  "buttons=知道了|OkButton"
+                                       },
+                                       {
+                                           "id":  "split-whole-updates-all-shards",
+                                           "ok":  true,
+                                           "detail":  "chapter02 marker=True (id=tw-pg-29-0); chapter03 marker=True (id=tw-pg-68-0)"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\input"
+                                  ],
+                        "projectHashBefore":  "853fe60506d03c17334228b5fb558b42f734e2116a33cbd12ac27204114538bf",
+                        "projectHashAfter":  "89ffdefa7970dc447b38f8b68de0c1ac8c18c1ec1842ed654f122c750a688847",
+                        "elapsedMs":  5769
+                    },
+                    {
+                        "case":  "splitSingle",
+                        "startedAt":  "2026-12-23T20:13:34.1807614+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-single\\chapter03.csv",
+                        "transferHwnd":  "0x5D0826",
+                        "transferButtons":  [
+                                                "导入CSV 表格 译文|ImportConfirmSuggested",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "检测到【CSV 表格】格式译文，是否按 CSV 表格 格式导入当前项目？",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-single\\chapter03.csv",
+                                              "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                              "导入CSV 表格 译文",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "[string]导入CSV 表格 译文|ImportConfirmSuggested",
+                        "manualFormatIds":  [
+
+                                            ],
+                        "dialog1Title":  "GTBOX  · 通知 GTBox 导入完成。更新 2 条，10 条内容没变 知道了",
+                        "dialog1Buttons":  [
+                                               "知道了|OkButton"
+                                           ],
+                        "dialog1Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "GTBox",
+                                             "导入完成。更新 2 条，10 条内容没变",
+                                             "知道了"
+                                         ],
+                        "dialog2Buttons":  [
+
+                                           ],
+                        "dialog2Texts":  [
+
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "result-info-dialog",
+                                           "ok":  true,
+                                           "detail":  "buttons=知道了|OkButton"
+                                       },
+                                       {
+                                           "id":  "split-single-only-selected-shard",
+                                           "ok":  true,
+                                           "detail":  "chapter03 marker applied=True; chapter04 other-shard marker NOT imported=True (still \u0027工业区\u0027)"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\input"
+                                  ],
+                        "projectHashBefore":  "89ffdefa7970dc447b38f8b68de0c1ac8c18c1ec1842ed654f122c750a688847",
+                        "projectHashAfter":  "697b62e94cce3b5243d245182c5c26c47d93b1ee3d09b8c7f50adfebbedf09a3",
+                        "elapsedMs":  5882
+                    },
+                    {
+                        "case":  "corruptZip",
+                        "startedAt":  "2026-12-23T20:13:40.0670286+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\corrupt_unknown.zip",
+                        "transferHwnd":  "0xB50F36",
+                        "transferButtons":  [
+                                                "导入 CSV 表格 译文|ImportFormatCsv",
+                                                "导入 JSONL 行式 译文|ImportFormatJsonl",
+                                                "导入 分片 CSV 索引 译文|ImportFormatSplit",
+                                                "导入 JSON 交换 译文|ImportFormatJson",
+                                                "导入 资产包 .gtbpack 译文|ImportFormatAssetPack",
+                                                "导入 汉化补丁 .gtboxpatch 译文|ImportFormatGamePatch",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "无法自动识别该文件的译文格式，请手动选择按哪种格式导入当前项目：",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\corrupt_unknown.zip",
+                                              "若文件损坏或格式不符，对应导入流程会校验并报错（不会修改数据）。",
+                                              "CSV 表格",
+                                              "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                              "JSONL 行式",
+                                              "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                              "分片 CSV 索引",
+                                              "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                              "JSON 交换",
+                                              "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                              "资产包 .gtbpack",
+                                              "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                              "汉化补丁 .gtboxpatch",
+                                              "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "",
+                        "manualFormatIds":  [
+                                                "ImportFormatCsv",
+                                                "ImportFormatJsonl",
+                                                "ImportFormatSplit",
+                                                "ImportFormatJson",
+                                                "ImportFormatAssetPack",
+                                                "ImportFormatGamePatch"
+                                            ],
+                        "dialog1Title":  "",
+                        "dialog1Buttons":  [
+
+                                           ],
+                        "dialog1Texts":  [
+
+                                         ],
+                        "dialog2Buttons":  [
+
+                                           ],
+                        "dialog2Texts":  [
+
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "manual-six-options-no-auto-confirm",
+                                           "ok":  true,
+                                           "detail":  "confirmSuggested=False; manualIds=ImportFormatCsv,ImportFormatJsonl,ImportFormatSplit,ImportFormatJson,ImportFormatAssetPack,ImportFormatGamePatch"
+                                       },
+                                       {
+                                           "id":  "cancel-closes-no-data-change",
+                                           "ok":  true,
+                                           "detail":  "closed=True noInfoDialog=True projectHashUnchanged=True"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\"
+                                  ],
+                        "projectHashBefore":  "697b62e94cce3b5243d245182c5c26c47d93b1ee3d09b8c7f50adfebbedf09a3",
+                        "projectHashAfter":  "697b62e94cce3b5243d245182c5c26c47d93b1ee3d09b8c7f50adfebbedf09a3",
+                        "elapsedMs":  6239
+                    },
+                    {
+                        "case":  "unknownZip",
+                        "startedAt":  "2026-12-23T20:13:46.3100804+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\valid_unknown_format.zip",
+                        "transferHwnd":  "0x860816",
+                        "transferButtons":  [
+                                                "导入 CSV 表格 译文|ImportFormatCsv",
+                                                "导入 JSONL 行式 译文|ImportFormatJsonl",
+                                                "导入 分片 CSV 索引 译文|ImportFormatSplit",
+                                                "导入 JSON 交换 译文|ImportFormatJson",
+                                                "导入 资产包 .gtbpack 译文|ImportFormatAssetPack",
+                                                "导入 汉化补丁 .gtboxpatch 译文|ImportFormatGamePatch",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "无法自动识别该文件的译文格式，请手动选择按哪种格式导入当前项目：",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\valid_unknown_format.zip",
+                                              "若文件损坏或格式不符，对应导入流程会校验并报错（不会修改数据）。",
+                                              "CSV 表格",
+                                              "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                              "JSONL 行式",
+                                              "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                              "分片 CSV 索引",
+                                              "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                              "JSON 交换",
+                                              "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                              "资产包 .gtbpack",
+                                              "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                              "汉化补丁 .gtboxpatch",
+                                              "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "",
+                        "manualFormatIds":  [
+                                                "ImportFormatCsv",
+                                                "ImportFormatJsonl",
+                                                "ImportFormatSplit",
+                                                "ImportFormatJson",
+                                                "ImportFormatAssetPack",
+                                                "ImportFormatGamePatch"
+                                            ],
+                        "dialog1Title":  "",
+                        "dialog1Buttons":  [
+
+                                           ],
+                        "dialog1Texts":  [
+
+                                         ],
+                        "dialog2Buttons":  [
+
+                                           ],
+                        "dialog2Texts":  [
+
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "manual-six-options-no-auto-confirm",
+                                           "ok":  true,
+                                           "detail":  "confirmSuggested=False; manualIds=ImportFormatCsv,ImportFormatJsonl,ImportFormatSplit,ImportFormatJson,ImportFormatAssetPack,ImportFormatGamePatch"
+                                       },
+                                       {
+                                           "id":  "cancel-closes-no-data-change",
+                                           "ok":  true,
+                                           "detail":  "closed=True noInfoDialog=True projectHashUnchanged=True"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e"
+                                  ],
+                        "projectHashBefore":  "697b62e94cce3b5243d245182c5c26c47d93b1ee3d09b8c7f50adfebbedf09a3",
+                        "projectHashAfter":  "697b62e94cce3b5243d245182c5c26c47d93b1ee3d09b8c7f50adfebbedf09a3",
+                        "elapsedMs":  6059
+                    },
+                    {
+                        "case":  "assetpack",
+                        "startedAt":  "2026-12-23T20:13:52.3727199+08:00",
+                        "verdict":  "PASS",
+                        "inputPath":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtbpack",
+                        "transferHwnd":  "0xFC0F60",
+                        "transferButtons":  [
+                                                "导入资产包 .gtbpack 译文|ImportConfirmSuggested",
+                                                "取消|TransferCancel"
+                                            ],
+                        "transferTexts":  [
+                                              "GTBOX",
+                                              " · 译文交换",
+                                              "导入译文",
+                                              "检测到【资产包 .gtbpack】格式译文，是否按 资产包 .gtbpack 格式导入当前项目？",
+                                              "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtbpack",
+                                              "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                              "导入资产包 .gtbpack 译文",
+                                              "取消"
+                                          ],
+                        "confirmButton":  "[string]导入资产包 .gtbpack 译文|ImportConfirmSuggested",
+                        "manualFormatIds":  [
+
+                                            ],
+                        "dialog1Title":  "GTBOX  · 通知 导入资产包 资产包格式 v1，已通过完整性校验。\n来源游戏：Ashfall RPG v0.6.4\n包内术语 3 条；翻译记忆 48 条。\n\n导入方式（遵循术语表页当前的“导入仅新增 / 导入范围”设置）：\n· 术语范围：全部（全局术语保持全局 + 项目级术语映射到当前选中游戏）；\n· 术语冲突：覆盖未锁定条目（已有且不同的非锁定条目会被更新；已锁定条目始终保护）；\n· 按当前策略预计：预检资产包：术语 新增 1、更新 0、无变化 2、跳过冲突 0、锁定跳过 0（术语策略：覆盖未锁定条目；范围：全部）；翻译记忆 新增 48、替换 0、无变化 0、保留较新/跳过旧译 0\n· 翻译记忆：存入独立人工记忆库（不写入机翻缓存），绑定到当前选中游戏；\n· 不会调用翻译服务、不消耗额度、不改动已有机翻缓存。\n\n确认导入吗？ 取消",
+                        "dialog1Buttons":  [
+                                               "取消|CancelButton",
+                                               "确定|OkButton"
+                                           ],
+                        "dialog1Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "导入资产包",
+                                             "资产包格式 v1，已通过完整性校验。\n来源游戏：Ashfall RPG v0.6.4\n包内术语 3 条；翻译记忆 48 条。\n\n导入方式（遵循术语表页当前的“导入仅新增 / 导入范围”设置）：\n· 术语范围：全部（全局术语保持全局 + 项目级术语映射到当前选中游戏）；\n· 术语冲突：覆盖未锁定条目（已有且不同的非锁定条目会被更新；已锁定条目始终保护）；\n· 按当前策略预计：预检资产包：术语 新增 1、更新 0、无变化 2、跳过冲突 0、锁定跳过 0（术语策略：覆盖未锁定条目；范围：全部）；翻译记忆 新增 48、替换 0、无变化 0、保留较新/跳过旧译 0\n· 翻译记忆：存入独立人工记忆库（不写入机翻缓存），绑定到当前选中游戏；\n· 不会调用翻译服务、不消耗额度、不改动已有机翻缓存。\n\n确认导入吗？",
+                                             "取消",
+                                             "确定"
+                                         ],
+                        "dialog2Buttons":  [
+                                               "知道了|OkButton"
+                                           ],
+                        "dialog2Texts":  [
+                                             "GTBOX",
+                                             " · 通知",
+                                             "GTBox",
+                                             "已导入资产包：术语 新增 1、更新 0、无变化 2、跳过冲突 0、锁定跳过 0（术语策略：覆盖未锁定条目；范围：全部）；翻译记忆 新增 48、替换 0、无变化 0、保留较新/跳过旧译 0\n\n已导入的翻译记忆只在「翻译记忆」开启时生效（默认开启）；翻译时按当前项目 + 源/目标语言对 + 原文精确匹配，命中后不再请求翻译引擎。",
+                                             "知道了"
+                                         ],
+                        "checks":  [
+                                       {
+                                           "id":  "second-confirm-dialog",
+                                           "ok":  true,
+                                           "detail":  "hasConfirmText=True; buttons=取消|CancelButton,确定|OkButton"
+                                       },
+                                       {
+                                           "id":  "glossary-and-tm-updated",
+                                           "ok":  true,
+                                           "detail":  "glossary extra entry re-added=True; translation-memory exists=True bytes=11142"
+                                       },
+                                       {
+                                           "id":  "assetpack-does-not-change-project",
+                                           "ok":  true,
+                                           "detail":  "project hash unchanged=True"
+                                       }
+                                   ],
+                        "notes":  [
+                                      "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+                                      "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\expo"
+                                  ],
+                        "projectHashBefore":  "697b62e94cce3b5243d245182c5c26c47d93b1ee3d09b8c7f50adfebbedf09a3",
+                        "projectHashAfter":  "697b62e94cce3b5243d245182c5c26c47d93b1ee3d09b8c7f50adfebbedf09a3",
+                        "elapsedMs":  7458
+                    }
+                ],
+    "fatal":  null
+}

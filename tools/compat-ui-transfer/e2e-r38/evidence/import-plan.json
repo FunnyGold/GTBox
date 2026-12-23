@@ -1,0 +1,1171 @@
+{
+  "dataDir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-B-fixture",
+  "fixtureInfo": {
+    "gameId": "6491e4d96d1e22c555b4f48249b057c3",
+    "gameTitle": "Ashfall RPG v0.6.4",
+    "engine": "twine",
+    "sourceLang": "ja",
+    "targetLang": "zh-CN",
+    "files": [
+      "chapter01.txt",
+      "chapter02.txt",
+      "chapter03.txt",
+      "chapter04.txt"
+    ],
+    "segments": [
+      {
+        "Id": "tw-pg-1-0",
+        "Speaker": "Barber",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:1:0",
+        "Original": "Barber's Corner",
+        "Translated": "理发店",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-7-0",
+        "Speaker": "CharCreate",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:7:0",
+        "Original": "Who survived?",
+        "Translated": "谁活下来了？",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-7-1",
+        "Speaker": "CharCreate",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:7:1",
+        "Original": "Build the man who is about to inherit whatever is left of the world.",
+        "Translated": "建造那个即将继承世界残余的人。",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-8-0",
+        "Speaker": "Backstory1",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:8:0",
+        "Original": "Nobody agreed on where it started. A lab, a bat, a soldier, a sin. By the time it mattered, it didn't matter anymore.",
+        "Translated": "没人能说清楚它从哪里开始。一个实验室，一只蝙蝠，一名士兵，一种罪过。到后来，它已经不重要了，而重要也变得无所谓了。",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-9-0",
+        "Speaker": "Backstory2",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:9:0",
+        "Original": "You survived. You are still not entirely sure how.",
+        "Translated": "你活下来了，但还不完全确定是怎么活下来的。",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-9-2",
+        "Speaker": "Backstory2",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:9:2",
+        "Original": "You do not talk about most of it, even to yourself.",
+        "Translated": "你很少提起这些事，甚至对自己也不多说。",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-18-0",
+        "Speaker": "RadioRoom",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:18:0",
+        "Original": "Radio Tower",
+        "Translated": "广播塔",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-19-0",
+        "Speaker": "World",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:19:0",
+        "Original": "The map",
+        "Translated": "地图",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-20-0",
+        "Speaker": "Journey",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:20:0",
+        "Original": "On the road",
+        "Translated": "在路上",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-23-0",
+        "Speaker": "Debug",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:23:0",
+        "Original": "Debug tools",
+        "Translated": "调试工具",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-24-0",
+        "Speaker": "DebugNpc",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:24:0",
+        "Original": "Generated person",
+        "Translated": "生成人物",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-25-0",
+        "Speaker": "DebugGen",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:25:0",
+        "Original": "Random people",
+        "Translated": "随机人物",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-25-1",
+        "Speaker": "DebugGen",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:25:1",
+        "Original": "Each click generates a new batch. Image tags shown are what a matching portrait filename would need to contain.",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-26-0",
+        "Speaker": "NpcMaker",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:26:0",
+        "Original": "Survivor maker",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-26-1",
+        "Speaker": "NpcMaker",
+        "Kind": "message",
+        "File": "chapter01.txt",
+        "Locator": "pg:26:1",
+        "Original": "Debug: pick how they look, give them a name, and bring them in. Or remake someone who already lives here.",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-28-0",
+        "Speaker": "Forest",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:28:0",
+        "Original": "The Forest",
+        "Translated": "森林",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-29-0",
+        "Speaker": "ForestWoods",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:29:0",
+        "Original": "Dense Woods",
+        "Translated": "密林",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-30-0",
+        "Speaker": "ForestStone",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:30:0",
+        "Original": "Rocky Outcrop",
+        "Translated": "岩石出露地",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-32-0",
+        "Speaker": "ForestBerries",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:32:0",
+        "Original": "Berry Thicket",
+        "Translated": "浆果灌木丛",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-33-0",
+        "Speaker": "ForestHunt",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:33:0",
+        "Original": "Hunting Grounds",
+        "Translated": "狩猎场地",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-34-0",
+        "Speaker": "ForestCamp",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:34:0",
+        "Original": "Abandoned Campsite",
+        "Translated": "废弃营地",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-44-1",
+        "Speaker": "Campfire",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:44:1",
+        "Original": "The cooking moved indoors, onto the old range in the kitchen.",
+        "Translated": "烹饪搬进了室内，放在厨房的老灶台上了",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-46-1",
+        "Speaker": "Garden",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:46:1",
+        "Original": "Turned earth behind the building, fenced against animals. Watering and seed come out of your storeroom or pack.",
+        "Translated": "建筑后方翻耕的土地，用栅栏围住防止动物侵扰。浇水和播种来自你的储物室或背包。",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-47-0",
+        "Speaker": "HuntersHut",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:47:0",
+        "Original": "Hunter's Hut",
+        "Translated": "猎人小屋",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-49-0",
+        "Speaker": "Quarry",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:49:0",
+        "Original": "Quarry Pit",
+        "Translated": "采石坑",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-52-0",
+        "Speaker": "Bastion",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:52:0",
+        "Original": "Bastion Perimeter",
+        "Translated": "堡垒周边",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-53-0",
+        "Speaker": "GrowthLab",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:53:0",
+        "Original": "Growth Lab",
+        "Translated": "生长实验室",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-61-0",
+        "Speaker": "NameBaby",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:61:0",
+        "Original": "A New Arrival",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-64-0",
+        "Speaker": "NightChoose",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:64:0",
+        "Original": "Rei or Hana?",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-65-0",
+        "Speaker": "FamilyTree",
+        "Kind": "message",
+        "File": "chapter02.txt",
+        "Locator": "pg:65:0",
+        "Original": "Family tree",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-66-0",
+        "Speaker": "FamilyHouse",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:66:0",
+        "Original": "The Family House",
+        "Translated": "家族住宅",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-68-0",
+        "Speaker": "Village",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:68:0",
+        "Original": "The Village",
+        "Translated": "村庄",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-69-0",
+        "Speaker": "VillageHouses",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:69:0",
+        "Original": "Abandoned Houses",
+        "Translated": "废弃的房屋",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-70-0",
+        "Speaker": "VillageFarmfields",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:70:0",
+        "Original": "Farm Fields",
+        "Translated": "农田",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-73-0",
+        "Speaker": "VillageGeneralstore",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:73:0",
+        "Original": "General Store",
+        "Translated": "杂货店",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-74-0",
+        "Speaker": "VillageChurch",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:74:0",
+        "Original": "The Church",
+        "Translated": "教堂",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-75-0",
+        "Speaker": "VillageWatertower",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:75:0",
+        "Original": "Water Tower",
+        "Translated": "水塔",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-76-0",
+        "Speaker": "VillageBarn",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:76:0",
+        "Original": "Old Barn",
+        "Translated": "老农舍",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-77-0",
+        "Speaker": "VillageWorkshop",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:77:0",
+        "Original": "The Workshop",
+        "Translated": "工坊",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-78-0",
+        "Speaker": "City",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:78:0",
+        "Original": "The City",
+        "Translated": "城市",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-79-0",
+        "Speaker": "CitySchool",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:79:0",
+        "Original": "High School",
+        "Translated": "高中",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-80-0",
+        "Speaker": "CityMall",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:80:0",
+        "Original": "Shopping Mall",
+        "Translated": "购物中心",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-81-0",
+        "Speaker": "CityPolice",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:81:0",
+        "Original": "Police Precinct",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-82-0",
+        "Speaker": "CityApartments",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:82:0",
+        "Original": "Apartment Block",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-83-0",
+        "Speaker": "CityGasstation",
+        "Kind": "message",
+        "File": "chapter03.txt",
+        "Locator": "pg:83:0",
+        "Original": "Gas Station",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-84-0",
+        "Speaker": "CityLibrary",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:84:0",
+        "Original": "Public Library",
+        "Translated": "公共图书馆",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-85-0",
+        "Speaker": "CitySubway",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:85:0",
+        "Original": "Subway Tunnels",
+        "Translated": "地铁隧道",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-86-0",
+        "Speaker": "CityIndustrial",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:86:0",
+        "Original": "Industrial District",
+        "Translated": "工业区",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-90-0",
+        "Speaker": "Hospital",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:90:0",
+        "Original": "The Hospital",
+        "Translated": "医院",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-91-0",
+        "Speaker": "HospitalER",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:91:0",
+        "Original": "Emergency Room",
+        "Translated": "急诊室",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-92-0",
+        "Speaker": "HospitalSurgery",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:92:0",
+        "Original": "Surgery Ward",
+        "Translated": "手术室",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-94-0",
+        "Speaker": "HospitalICU",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:94:0",
+        "Original": "Intensive Care",
+        "Translated": "重症监护室",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-96-0",
+        "Speaker": "HospitalLabs",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:96:0",
+        "Original": "The Basement",
+        "Translated": "地下室",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-97-0",
+        "Speaker": "MedicalBay",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:97:0",
+        "Original": "Medical Bay",
+        "Translated": "医疗舱",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-98-0",
+        "Speaker": "Army",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:98:0",
+        "Original": "The Army Base",
+        "Translated": "陆军基地",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-101-0",
+        "Speaker": "ArmyArmoryRuins",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:101:0",
+        "Original": "Armory Ruins",
+        "Translated": "军械废墟",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-102-0",
+        "Speaker": "ArmyMotorpool",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:102:0",
+        "Original": "Motor Pool",
+        "Translated": "车库",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-103-0",
+        "Speaker": "ArmyCommandcenter",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:103:0",
+        "Original": "Command Center",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-104-0",
+        "Speaker": "ArmyBunker",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:104:0",
+        "Original": "The Bunker",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      },
+      {
+        "Id": "tw-pg-105-0",
+        "Speaker": "Lab",
+        "Kind": "message",
+        "File": "chapter04.txt",
+        "Locator": "pg:105:0",
+        "Original": "The Research Lab",
+        "Translated": "",
+        "Excluded": false,
+        "Failed": false,
+        "Error": ""
+      }
+    ],
+    "translatedMeta": [
+      {
+        "id": "tw-pg-1-0",
+        "file": "chapter01.txt",
+        "original": "Barber's Corner",
+        "translated": "理发店"
+      },
+      {
+        "id": "tw-pg-7-0",
+        "file": "chapter01.txt",
+        "original": "Who survived?",
+        "translated": "谁活下来了？"
+      },
+      {
+        "id": "tw-pg-7-1",
+        "file": "chapter01.txt",
+        "original": "Build the man who is about to inherit whatever is left of the world.",
+        "translated": "建造那个即将继承世界残余的人。"
+      },
+      {
+        "id": "tw-pg-8-0",
+        "file": "chapter01.txt",
+        "original": "Nobody agreed on where it started. A lab, a bat, a soldier, a sin. By the time it mattered, it didn't matter anymore.",
+        "translated": "没人能说清楚它从哪里开始。一个实验室，一只蝙蝠，一名士兵，一种罪过。到后来，它已经不重要了，而重要也变得无所谓了。"
+      },
+      {
+        "id": "tw-pg-9-0",
+        "file": "chapter01.txt",
+        "original": "You survived. You are still not entirely sure how.",
+        "translated": "你活下来了，但还不完全确定是怎么活下来的。"
+      },
+      {
+        "id": "tw-pg-9-2",
+        "file": "chapter01.txt",
+        "original": "You do not talk about most of it, even to yourself.",
+        "translated": "你很少提起这些事，甚至对自己也不多说。"
+      },
+      {
+        "id": "tw-pg-18-0",
+        "file": "chapter01.txt",
+        "original": "Radio Tower",
+        "translated": "广播塔"
+      },
+      {
+        "id": "tw-pg-19-0",
+        "file": "chapter01.txt",
+        "original": "The map",
+        "translated": "地图"
+      },
+      {
+        "id": "tw-pg-20-0",
+        "file": "chapter01.txt",
+        "original": "On the road",
+        "translated": "在路上"
+      },
+      {
+        "id": "tw-pg-23-0",
+        "file": "chapter01.txt",
+        "original": "Debug tools",
+        "translated": "调试工具"
+      },
+      {
+        "id": "tw-pg-24-0",
+        "file": "chapter01.txt",
+        "original": "Generated person",
+        "translated": "生成人物"
+      },
+      {
+        "id": "tw-pg-25-0",
+        "file": "chapter01.txt",
+        "original": "Random people",
+        "translated": "随机人物"
+      },
+      {
+        "id": "tw-pg-28-0",
+        "file": "chapter02.txt",
+        "original": "The Forest",
+        "translated": "森林"
+      },
+      {
+        "id": "tw-pg-29-0",
+        "file": "chapter02.txt",
+        "original": "Dense Woods",
+        "translated": "密林"
+      },
+      {
+        "id": "tw-pg-30-0",
+        "file": "chapter02.txt",
+        "original": "Rocky Outcrop",
+        "translated": "岩石出露地"
+      },
+      {
+        "id": "tw-pg-32-0",
+        "file": "chapter02.txt",
+        "original": "Berry Thicket",
+        "translated": "浆果灌木丛"
+      },
+      {
+        "id": "tw-pg-33-0",
+        "file": "chapter02.txt",
+        "original": "Hunting Grounds",
+        "translated": "狩猎场地"
+      },
+      {
+        "id": "tw-pg-34-0",
+        "file": "chapter02.txt",
+        "original": "Abandoned Campsite",
+        "translated": "废弃营地"
+      },
+      {
+        "id": "tw-pg-44-1",
+        "file": "chapter02.txt",
+        "original": "The cooking moved indoors, onto the old range in the kitchen.",
+        "translated": "烹饪搬进了室内，放在厨房的老灶台上了"
+      },
+      {
+        "id": "tw-pg-46-1",
+        "file": "chapter02.txt",
+        "original": "Turned earth behind the building, fenced against animals. Watering and seed come out of your storeroom or pack.",
+        "translated": "建筑后方翻耕的土地，用栅栏围住防止动物侵扰。浇水和播种来自你的储物室或背包。"
+      },
+      {
+        "id": "tw-pg-47-0",
+        "file": "chapter02.txt",
+        "original": "Hunter's Hut",
+        "translated": "猎人小屋"
+      },
+      {
+        "id": "tw-pg-49-0",
+        "file": "chapter02.txt",
+        "original": "Quarry Pit",
+        "translated": "采石坑"
+      },
+      {
+        "id": "tw-pg-52-0",
+        "file": "chapter02.txt",
+        "original": "Bastion Perimeter",
+        "translated": "堡垒周边"
+      },
+      {
+        "id": "tw-pg-53-0",
+        "file": "chapter02.txt",
+        "original": "Growth Lab",
+        "translated": "生长实验室"
+      },
+      {
+        "id": "tw-pg-66-0",
+        "file": "chapter03.txt",
+        "original": "The Family House",
+        "translated": "家族住宅"
+      },
+      {
+        "id": "tw-pg-68-0",
+        "file": "chapter03.txt",
+        "original": "The Village",
+        "translated": "村庄"
+      },
+      {
+        "id": "tw-pg-69-0",
+        "file": "chapter03.txt",
+        "original": "Abandoned Houses",
+        "translated": "废弃的房屋"
+      },
+      {
+        "id": "tw-pg-70-0",
+        "file": "chapter03.txt",
+        "original": "Farm Fields",
+        "translated": "农田"
+      },
+      {
+        "id": "tw-pg-73-0",
+        "file": "chapter03.txt",
+        "original": "General Store",
+        "translated": "杂货店"
+      },
+      {
+        "id": "tw-pg-74-0",
+        "file": "chapter03.txt",
+        "original": "The Church",
+        "translated": "教堂"
+      },
+      {
+        "id": "tw-pg-75-0",
+        "file": "chapter03.txt",
+        "original": "Water Tower",
+        "translated": "水塔"
+      },
+      {
+        "id": "tw-pg-76-0",
+        "file": "chapter03.txt",
+        "original": "Old Barn",
+        "translated": "老农舍"
+      },
+      {
+        "id": "tw-pg-77-0",
+        "file": "chapter03.txt",
+        "original": "The Workshop",
+        "translated": "工坊"
+      },
+      {
+        "id": "tw-pg-78-0",
+        "file": "chapter03.txt",
+        "original": "The City",
+        "translated": "城市"
+      },
+      {
+        "id": "tw-pg-79-0",
+        "file": "chapter03.txt",
+        "original": "High School",
+        "translated": "高中"
+      },
+      {
+        "id": "tw-pg-80-0",
+        "file": "chapter03.txt",
+        "original": "Shopping Mall",
+        "translated": "购物中心"
+      },
+      {
+        "id": "tw-pg-84-0",
+        "file": "chapter04.txt",
+        "original": "Public Library",
+        "translated": "公共图书馆"
+      },
+      {
+        "id": "tw-pg-85-0",
+        "file": "chapter04.txt",
+        "original": "Subway Tunnels",
+        "translated": "地铁隧道"
+      },
+      {
+        "id": "tw-pg-86-0",
+        "file": "chapter04.txt",
+        "original": "Industrial District",
+        "translated": "工业区"
+      },
+      {
+        "id": "tw-pg-90-0",
+        "file": "chapter04.txt",
+        "original": "The Hospital",
+        "translated": "医院"
+      },
+      {
+        "id": "tw-pg-91-0",
+        "file": "chapter04.txt",
+        "original": "Emergency Room",
+        "translated": "急诊室"
+      },
+      {
+        "id": "tw-pg-92-0",
+        "file": "chapter04.txt",
+        "original": "Surgery Ward",
+        "translated": "手术室"
+      },
+      {
+        "id": "tw-pg-94-0",
+        "file": "chapter04.txt",
+        "original": "Intensive Care",
+        "translated": "重症监护室"
+      },
+      {
+        "id": "tw-pg-96-0",
+        "file": "chapter04.txt",
+        "original": "The Basement",
+        "translated": "地下室"
+      },
+      {
+        "id": "tw-pg-97-0",
+        "file": "chapter04.txt",
+        "original": "Medical Bay",
+        "translated": "医疗舱"
+      },
+      {
+        "id": "tw-pg-98-0",
+        "file": "chapter04.txt",
+        "original": "The Army Base",
+        "translated": "陆军基地"
+      },
+      {
+        "id": "tw-pg-101-0",
+        "file": "chapter04.txt",
+        "original": "Armory Ruins",
+        "translated": "军械废墟"
+      },
+      {
+        "id": "tw-pg-102-0",
+        "file": "chapter04.txt",
+        "original": "Motor Pool",
+        "translated": "车库"
+      }
+    ],
+    "translatedCount": 48,
+    "emptyCount": 12,
+    "extraGlossary": {
+      "source": "龙焰",
+      "target": "龙之焰"
+    },
+    "dataDir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-B-fixture",
+    "generatedAt": "2026-12-23 19:58:28"
+  },
+  "marks": {
+    "csv": {
+      "id": "tw-pg-1-0",
+      "original": "Barber's Corner",
+      "old": "理发店",
+      "new": "CSV回填_理发店"
+    },
+    "jsonl": {
+      "id": "tw-pg-7-0",
+      "original": "Who survived?",
+      "old": "谁活下来了？",
+      "new": "JSONL回填_谁活下来了？"
+    },
+    "json": {
+      "id": "tw-pg-7-1",
+      "original": "Build the man who is about to inherit whatever is left of the world.",
+      "old": "建造那个即将继承世界残余的人。",
+      "new": "JSON回填_建造那个即将继承世界残余的人。"
+    },
+    "whole_a": {
+      "id": "tw-pg-29-0",
+      "original": "Dense Woods",
+      "old": "密林",
+      "new": "WHOLE_A_分片整套_密林"
+    },
+    "whole_b": {
+      "id": "tw-pg-68-0",
+      "original": "The Village",
+      "old": "村庄",
+      "new": "WHOLE_B_分片整套_村庄"
+    },
+    "single_ok": {
+      "id": "tw-pg-69-0",
+      "original": "Abandoned Houses",
+      "old": "废弃的房屋",
+      "new": "SINGLE_OK_仅本片_废弃的房屋"
+    },
+    "single_no": {
+      "id": "tw-pg-86-0",
+      "original": "Industrial District",
+      "old": "工业区",
+      "new": "SINGLE_SHOULD_NOT_IMPORT_工业区"
+    }
+  },
+  "paths": {
+    "csv": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.csv",
+    "jsonl": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.jsonl",
+    "json": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\import_modified.json",
+    "splitWholeIndex": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-whole\\_index.csv",
+    "splitWholeDir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-whole",
+    "splitSingleFile": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-single\\chapter03.csv",
+    "splitSingleDir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\split-single",
+    "fixtureCsv": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.csv",
+    "fixtureJsonl": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.jsonl",
+    "fixtureJson": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.json",
+    "fixtureSplitDir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\split-parent\\Ashfall RPG v0.6.4_分片_20261223-195950",
+    "filemap": {
+      "chapter01.txt": "chapter01.csv",
+      "chapter02.txt": "chapter02.csv",
+      "chapter03.txt": "chapter03.csv",
+      "chapter04.txt": "chapter04.csv"
+    },
+    "assetpack": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtbpack",
+    "gamepatch": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtboxpatch",
+    "corruptZip": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\corrupt_unknown.zip",
+    "validUnknownZip": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\inputs\\valid_unknown_format.zip",
+    "project": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-B-fixture\\projects\\6491e4d96d1e22c555b4f48249b057c3.project.json",
+    "glossary": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-B-fixture\\glossary.json",
+    "tm": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\data-B-fixture\\translation-memory.json"
+  },
+  "tmExistedBefore": false,
+  "glossaryAfterRemoveExtraCount": 2,
+  "extraGlossary": {
+    "source": "龙焰",
+    "target": "龙之焰"
+  },
+  "glossarySourceRemoved": true,
+  "patchTargets": [
+    {
+      "index": 37,
+      "id": "tw-pg-85-0",
+      "original": "Subway Tunnels",
+      "translated": "地铁隧道",
+      "file": "chapter04.txt"
+    },
+    {
+      "index": 38,
+      "id": "tw-pg-86-0",
+      "original": "Industrial District",
+      "translated": "工业区",
+      "file": "chapter04.txt"
+    },
+    {
+      "index": 39,
+      "id": "tw-pg-90-0",
+      "original": "The Hospital",
+      "translated": "医院",
+      "file": "chapter04.txt"
+    },
+    {
+      "index": 40,
+      "id": "tw-pg-91-0",
+      "original": "Emergency Room",
+      "translated": "急诊室",
+      "file": "chapter04.txt"
+    },
+    {
+      "index": 41,
+      "id": "tw-pg-92-0",
+      "original": "Surgery Ward",
+      "translated": "手术室",
+      "file": "chapter04.txt"
+    },
+    {
+      "index": 42,
+      "id": "tw-pg-94-0",
+      "original": "Intensive Care",
+      "translated": "重症监护室",
+      "file": "chapter04.txt"
+    },
+    {
+      "index": 43,
+      "id": "tw-pg-96-0",
+      "original": "The Basement",
+      "translated": "地下室",
+      "file": "chapter04.txt"
+    },
+    {
+      "index": 44,
+      "id": "tw-pg-97-0",
+      "original": "Medical Bay",
+      "translated": "医疗舱",
+      "file": "chapter04.txt"
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "generatedAt": "2026-12-23 20:17:56",
+  "pass": 42,
+  "total": 42,
+  "failed": [],
+  "checks": [
+    {
+      "id": "A_csv_file_nonempty",
+      "ok": true,
+      "detail": "2487539 bytes"
+    },
+    {
+      "id": "A_csv_utf8_bom",
+      "ok": true,
+      "detail": "b'\\xef\\xbb\\xbf'"
+    },
+    {
+      "id": "A_csv_header",
+      "ok": true,
+      "detail": "['id', '原文', '译文', '文件', '定位', '类型']"
+    },
+    {
+      "id": "A_csv_rows",
+      "ok": true,
+      "detail": "dataRows=16838"
+    },
+    {
+      "id": "A_csv_all_6cols",
+      "ok": true,
+      "detail": "consistent"
+    },
+    {
+      "id": "A_csv_firstrow",
+      "ok": true,
+      "detail": "['tw-pg-1-0', \"Barber's Corner\", '理发店']"
+    },
+    {
+      "id": "A_jsonl_lines",
+      "ok": true,
+      "detail": "lines=16839 items=16838"
+    },
+    {
+      "id": "A_jsonl_meta",
+      "ok": true,
+      "detail": "{'tool': 'GTBox', 'version': 2, 'game': 'Ashfall RPG v0.6.4', 'source': 'ja', 'target': 'zh-CN', 'count': 16838, 'protectControlCodes': False, 'format': 'jsonl'"
+    },
+    {
+      "id": "A_jsonl_item_keys",
+      "ok": true,
+      "detail": "['id', 'src', 'dst', 'file', 'loc', 'kind']"
+    },
+    {
+      "id": "A_json_meta",
+      "ok": true,
+      "detail": "{'tool': 'GTBox', 'version': 2, 'game': 'Ashfall RPG v0.6.4', 'engine': 'twine', 'source': 'ja', 'target': 'zh-CN', 'count': 16838, 'protectControlCodes': False"
+    },
+    {
+      "id": "A_json_entries",
+      "ok": true,
+      "detail": "entries=16838 sample=理发店"
+    },
+    {
+      "id": "A_assetpack_entries",
+      "ok": true,
+      "detail": "['manifest.json', 'glossary.json', 'tm.jsonl']"
+    },
+    {
+      "id": "A_assetpack_manifest",
+      "ok": true,
+      "detail": "{'format': 'gtbox-asset-pack', 'formatVersion': 1, 'glossaryCount': 2, 'tmCount': 16838, 'gameTitle': 'Ashfall RPG v0.6.4'}"
+    },
+    {
+      "id": "A_assetpack_files_valid",
+      "ok": true,
+      "detail": "glossary.json:size=288 shaOK=True; tm.jsonl:size=4188643 shaOK=True"
+    },
+    {
+      "id": "A_assetpack_glossary",
+      "ok": true,
+      "detail": "glossary=2"
+    },
+    {
+      "id": "A_assetpack_tm",
+      "ok": true,
+      "detail": "tm=16838 first=Barber's Corner"
+    },
+    {
+      "id": "A_gamepatch_entries",
+      "ok": true,
+      "detail": "['manifest.json', 'translations.jsonl']"
+    },
+    {
+      "id": "A_gamepatch_manifest",
+      "ok": true,
+      "detail": "{'format': 'gtbox-patch', 'formatVersion': 1, 'entryCount': 16808, 'gameTitle': 'Ashfall RPG v0.6.4', 'engine': 'twine', 'sourceLang': 'ja', 'targetLang': 'zh-CN'}"
+    },
+    {
+      "id": "A_gamepatch_files_valid",
+      "ok": true,
+      "detail": "translations.jsonl:size=3219537 shaOK=True"
+    },
+    {
+      "id": "A_gamepatch_rows_nonempty_translated",
+      "ok": true,
+      "detail": "rows=16808 first=Ashfall RPG->Ashfall RPG"
+    },
+    {
+      "id": "A_split_index",
+      "ok": true,
+      "detail": "['源文件', '条数', '导出文件']"
+    },
+    {
+      "id": "A_split_shards",
+      "ok": true,
+      "detail": "[{'source': 'Ashfall RPG v0.6.4.html', 'count': 16838, 'export': 'Ashfall RPG v0.6.4.csv', 'actualRows': 16838, 'header': ['id', '原文', '译文', '文件', '定位', '类型'], 'bytes': 2487539, 'exists': True}]"
+    },
+    {
+      "id": "fixture_export_all_six_pass",
+      "ok": true,
+      "detail": "csv=PASS,jsonl=PASS,json=PASS,assetpack=PASS,gamepatch=PASS,split=PASS"
+    },
+    {
+      "id": "fixture_assetpack_manifest",
+      "ok": true,
+      "detail": "{'format': 'gtbox-asset-pack', 'glossaryCount': 3, 'tmCount': 48}"
+    },
+    {
+      "id": "fixture_assetpack_glossary_extra",
+      "ok": true,
+      "detail": "[('勇者', '勇士'), ('You', ''), ('龙焰', '龙之焰')]"
+    },
+    {
+      "id": "fixture_assetpack_tm48",
+      "ok": true,
+      "detail": "tm=48"
+    },
+    {
+      "id": "fixture_gamepatch_48",
+      "ok": true,
+      "detail": "entryCount=48 rows=48"
+    },
+    {
+      "id": "B1_csv_pass",
+      "ok": true,
+      "detail": "PASS :: result-info-dialog=True; project-translated-updated=True"
+    },
+    {
+      "id": "B1_jsonl_pass",
+      "ok": true,
+      "detail": "PASS :: result-info-dialog=True; project-translated-updated=True"
+    },
+    {
+      "id": "B1_json_pass",
+      "ok": true,
+      "detail": "PASS :: result-info-dialog=True; project-translated-updated=True"
+    },
+    {
+      "id": "B1_splitWhole_pass",
+      "ok": true,
+      "detail": "PASS :: result-info-dialog=True; split-whole-updates-all-shards=True"
+    },
+    {
+      "id": "B1_splitSingle_pass",
+      "ok": true,
+      "detail": "PASS :: result-info-dialog=True; split-single-only-selected-shard=True"
+    },
+    {
+      "id": "B1_corruptZip_pass",
+      "ok": true,
+      "detail": "PASS :: manual-six-options-no-auto-confirm=True; cancel-closes-no-data-change=True"
+    },
+    {
+      "id": "B1_unknownZip_pass",
+      "ok": true,
+      "detail": "PASS :: manual-six-options-no-auto-confirm=True; cancel-closes-no-data-change=True"
+    },
+    {
+      "id": "B1_assetpack_pass",
+      "ok": true,
+      "detail": "PASS :: second-confirm-dialog=True; glossary-and-tm-updated=True; assetpack-does-not-change-project=True"
+    },
+    {
+      "id": "tm_store_created_nonempty",
+      "ok": true,
+      "detail": "exists=True bytes=11142 type=dict keys=['Version', 'Enabled', 'UpdatedAt', 'Entries']"
+    },
+    {
+      "id": "glossary_extra_readded",
+      "ok": true,
+      "detail": "sources=['勇者', 'You', '龙焰']"
+    },
+    {
+      "id": "project_wholeA_marker_persisted_after_later_imports",
+      "ok": true,
+      "detail": "WHOLE_A_分片整套_密林"
+    },
+    {
+      "id": "project_single_ok_marker_persisted",
+      "ok": true,
+      "detail": "SINGLE_OK_仅本片_废弃的房屋"
+    },
+    {
+      "id": "project_single_other_shard_not_imported",
+      "ok": true,
+      "detail": "工业区"
+    },
+    {
+      "id": "B_patch_case_pass",
+      "ok": true,
+      "detail": "PASS :: second-confirm-dialog=True; patch-fills-cleared-segments=True"
+    },
+    {
+      "id": "patch_second_confirm_text",
+      "ok": true,
+      "detail": "GTBOX\n · 通知\n导入汉化补丁包\n补丁包已通过完整性校验（来源：Ashfall RPG v0.6.4，ja → zh-CN）。\n\n预检结果：\n· 补丁共 48 行，匹配当前项目 48 行；未匹配忽略 0 行\n· 行匹配分项：精确匹配（File+Locator）48 行 / 按原文回填 0 行\n· 未译将被填充：8 条\n· 已有译文不同、将被保留（默认 skipExisting）：2 条\n· 已有译文与补丁相同（无需改动）：38 条\n\n导入只合并到当前项目并保存项目文件（失败会自动回滚）；不会修改游戏文件、不会调用翻译服务或消耗额度。\n确认导入吗？（如需覆盖已有译文，请使用 overwriteExisting 策略）\n取消\n确定"
+    }
+  ],
+  "data": {
+    "A_full_exports": {
+      "csv": {
+        "bytes": 2487539,
+        "rows": 16838,
+        "header": [
+          "id",
+          "原文",
+          "译文",
+          "文件",
+          "定位",
+          "类型"
+        ],
+        "first": [
+          "tw-pg-1-0",
+          "Barber's Corner",
+          "理发店"
+        ],
+        "sha256": "643383f2bd1da9008c9d20faa67135ca7d6c2aeea761c54df5652d92e885e192"
+      },
+      "jsonl": {
+        "bytes": 3330026,
+        "items": 16838,
+        "meta": {
+          "tool": "GTBox",
+          "version": 2,
+          "game": "Ashfall RPG v0.6.4",
+          "source": "ja",
+          "target": "zh-CN",
+          "count": 16838,
+          "protectControlCodes": false,
+          "format": "jsonl",
+          "note": "每行一条；填好 dst 后导入。src 不要改。"
+        },
+        "sha256": "dac8a633275e9b74c638c57fbc213a2a24a90ce88a101a56d326cc1da7e3505e"
+      },
+      "json": {
+        "bytes": 1596011,
+        "entries": 16838,
+        "meta": {
+          "tool": "GTBox",
+          "version": 2,
+          "game": "Ashfall RPG v0.6.4",
+          "engine": "twine",
+          "source": "ja",
+          "target": "zh-CN",
+          "count": 16838,
+          "protectControlCodes": false,
+          "exportedAt": "2026-12-23 19:52:29",
+          "note": "左侧原文不要改；右侧填译文后回到软件点“导入译文”。要保护控制码请用 CSV 或 JSONL。"
+        },
+        "sha256": "a3810fb3009f34dfbbca74fb556d324209ceeb8c3cc34745b1b2b695a055109b"
+      },
+      "assetpack": {
+        "bytes": 734293,
+        "manifest": {
+          "format": "gtbox-asset-pack",
+          "formatVersion": 1,
+          "minReaderVersion": 1,
+          "createdAt": 1798026756017,
+          "app": "GTBox",
+          "gameTitle": "Ashfall RPG v0.6.4",
+          "glossaryCount": 2,
+          "tmCount": 16838,
+          "files": [
+            {
+              "path": "glossary.json",
+              "size": 288,
+              "sha256": "a5d1324598073f6d4a93f3d08c09d47e666b1dfafa410fb3ff1999d89ebc5cc4"
+            },
+            {
+              "path": "tm.jsonl",
+              "size": 4188643,
+              "sha256": "705e395186f89f94fd6837ab4935565540a16841848408353b16aeba2fac690d"
+            }
+          ]
+        },
+        "entries": [
+          "manifest.json",
+          "glossary.json",
+          "tm.jsonl"
+        ],
+        "glossary": 2,
+        "tm": 16838,
+        "sha256": "47414b3bc26fe25a77f2ca14d1a52e1dabccc4c99c3bdae03a3a36767b1e1153"
+      },
+      "gamepatch": {
+        "bytes": 822630,
+        "manifest": {
+          "format": "gtbox-patch",
+          "formatVersion": 1,
+          "minReaderVersion": 1,
+          "createdAt": 1798026762767,
+          "app": "GTBox",
+          "gameTitle": "Ashfall RPG v0.6.4",
+          "gameId": "6491e4d96d1e22c555b4f48249b057c3",
+          "engine": "twine",
+          "sourceLang": "ja",
+          "targetLang": "zh-CN",
+          "entryCount": 16808,
+          "files": [
+            {
+              "path": "translations.jsonl",
+              "size": 3219537,
+              "sha256": "dadb498ee5e200afe1ee123167d06bdf3a356dc8dea89c9281dbb5e79b3aa556"
+            }
+          ]
+        },
+        "rows": 16808,
+        "sha256": "5de2164d97b64af272b971292a087a1f7daf152379b46ec2eba9401e0c9fd3f2"
+      },
+      "split": {
+        "dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\full\\split-parent\\Ashfall RPG v0.6.4_分片_20261223-195248",
+        "dirs": [
+          "Ashfall RPG v0.6.4.csv",
+          "_index.csv",
+          "_index.glossary.tsv"
+        ],
+        "indexHeader": [
+          "源文件",
+          "条数",
+          "导出文件"
+        ],
+        "shards": [
+          {
+            "source": "Ashfall RPG v0.6.4.html",
+            "count": 16838,
+            "export": "Ashfall RPG v0.6.4.csv",
+            "actualRows": 16838,
+            "header": [
+              "id",
+              "原文",
+              "译文",
+              "文件",
+              "定位",
+              "类型"
+            ],
+            "bytes": 2487539,
+            "exists": true
+          }
+        ]
+      }
+    },
+    "fixture_exports": {
+      "assetpack_glossary": [
+        [
+          "勇者",
+          "勇士"
+        ],
+        [
+          "You",
+          ""
+        ],
+        [
+          "龙焰",
+          "龙之焰"
+        ]
+      ],
+      "tm_count": 48,
+      "patch_rows": 48
+    },
+    "B1": {
+      "summary_cases": {
+        "csv": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "result-info-dialog",
+              "ok": true,
+              "detail": "buttons=知道了|OkButton"
+            },
+            {
+              "id": "project-translated-updated",
+              "ok": true,
+              "detail": "id=tw-pg-1-0 new='CSV回填_理发店' saved=True"
+            }
+          ],
+          "transferButtons": [
+            "导入CSV 表格 译文|ImportConfirmSuggested",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [
+            "GTBOX",
+            " · 通知",
+            "GTBox",
+            "导入完成。更新 1 条，47 条内容没变",
+            "知道了"
+          ],
+          "dialog2Texts": []
+        },
+        "jsonl": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "result-info-dialog",
+              "ok": true,
+              "detail": "buttons=知道了|OkButton"
+            },
+            {
+              "id": "project-translated-updated",
+              "ok": true,
+              "detail": "id=tw-pg-7-0 new='JSONL回填_谁活下来了？' saved=True"
+            }
+          ],
+          "transferButtons": [
+            "导入JSONL 行式 译文|ImportConfirmSuggested",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [
+            "GTBOX",
+            " · 通知",
+            "GTBox",
+            "导入完成。更新 2 条，46 条内容没变",
+            "知道了"
+          ],
+          "dialog2Texts": []
+        },
+        "json": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "result-info-dialog",
+              "ok": true,
+              "detail": "buttons=知道了|OkButton"
+            },
+            {
+              "id": "project-translated-updated",
+              "ok": true,
+              "detail": "id=tw-pg-7-1 new='JSON回填_建造那个即将继承世界残余的人。' saved=True"
+            }
+          ],
+          "transferButtons": [
+            "导入 JSON 交换译文|ImportConfirmSuggested",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [
+            "GTBOX",
+            " · 通知",
+            "GTBox",
+            "导入完成。更新 2 条，46 条内容没变",
+            "知道了"
+          ],
+          "dialog2Texts": []
+        },
+        "splitWhole": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "result-info-dialog",
+              "ok": true,
+              "detail": "buttons=知道了|OkButton"
+            },
+            {
+              "id": "split-whole-updates-all-shards",
+              "ok": true,
+              "detail": "chapter02 marker=True (id=tw-pg-29-0); chapter03 marker=True (id=tw-pg-68-0)"
+            }
+          ],
+          "transferButtons": [
+            "导入全部分片 CSV 译文|ImportConfirmSuggested",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [
+            "GTBOX",
+            " · 通知",
+            "GTBox",
+            "分片导入完成。更新 3 条，45 条内容没变，分片文件 4 个\n\n各分片：\nchapter01.csv：更新 1 条，11 条内容没变\nchapter02.csv：更新 1 条，11 条内容没变\nchapter03.csv：更新 1 条，11 条内容没变\nchapter04.csv：更新 0 条，12 条内容没变",
+            "知道了"
+          ],
+          "dialog2Texts": []
+        },
+        "splitSingle": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "result-info-dialog",
+              "ok": true,
+              "detail": "buttons=知道了|OkButton"
+            },
+            {
+              "id": "split-single-only-selected-shard",
+              "ok": true,
+              "detail": "chapter03 marker applied=True; chapter04 other-shard marker NOT imported=True (still '工业区')"
+            }
+          ],
+          "transferButtons": [
+            "导入CSV 表格 译文|ImportConfirmSuggested",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [
+            "GTBOX",
+            " · 通知",
+            "GTBox",
+            "导入完成。更新 2 条，10 条内容没变",
+            "知道了"
+          ],
+          "dialog2Texts": []
+        },
+        "corruptZip": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "manual-six-options-no-auto-confirm",
+              "ok": true,
+              "detail": "confirmSuggested=False; manualIds=ImportFormatCsv,ImportFormatJsonl,ImportFormatSplit,ImportFormatJson,ImportFormatAssetPack,ImportFormatGamePatch"
+            },
+            {
+              "id": "cancel-closes-no-data-change",
+              "ok": true,
+              "detail": "closed=True noInfoDialog=True projectHashUnchanged=True"
+            }
+          ],
+          "transferButtons": [
+            "导入 CSV 表格 译文|ImportFormatCsv",
+            "导入 JSONL 行式 译文|ImportFormatJsonl",
+            "导入 分片 CSV 索引 译文|ImportFormatSplit",
+            "导入 JSON 交换 译文|ImportFormatJson",
+            "导入 资产包 .gtbpack 译文|ImportFormatAssetPack",
+            "导入 汉化补丁 .gtboxpatch 译文|ImportFormatGamePatch",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [],
+          "dialog2Texts": []
+        },
+        "unknownZip": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "manual-six-options-no-auto-confirm",
+              "ok": true,
+              "detail": "confirmSuggested=False; manualIds=ImportFormatCsv,ImportFormatJsonl,ImportFormatSplit,ImportFormatJson,ImportFormatAssetPack,ImportFormatGamePatch"
+            },
+            {
+              "id": "cancel-closes-no-data-change",
+              "ok": true,
+              "detail": "closed=True noInfoDialog=True projectHashUnchanged=True"
+            }
+          ],
+          "transferButtons": [
+            "导入 CSV 表格 译文|ImportFormatCsv",
+            "导入 JSONL 行式 译文|ImportFormatJsonl",
+            "导入 分片 CSV 索引 译文|ImportFormatSplit",
+            "导入 JSON 交换 译文|ImportFormatJson",
+            "导入 资产包 .gtbpack 译文|ImportFormatAssetPack",
+            "导入 汉化补丁 .gtboxpatch 译文|ImportFormatGamePatch",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [],
+          "dialog2Texts": []
+        },
+        "assetpack": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "id": "second-confirm-dialog",
+              "ok": true,
+              "detail": "hasConfirmText=True; buttons=取消|CancelButton,确定|OkButton"
+            },
+            {
+              "id": "glossary-and-tm-updated",
+              "ok": true,
+              "detail": "glossary extra entry re-added=True; translation-memory exists=True bytes=11142"
+            },
+            {
+              "id": "assetpack-does-not-change-project",
+              "ok": true,
+              "detail": "project hash unchanged=True"
+            }
+          ],
+          "transferButtons": [
+            "导入资产包 .gtbpack 译文|ImportConfirmSuggested",
+            "取消|TransferCancel"
+          ],
+          "dialog1Texts": [
+            "GTBOX",
+            " · 通知",
+            "导入资产包",
+            "资产包格式 v1，已通过完整性校验。\n来源游戏：Ashfall RPG v0.6.4\n包内术语 3 条；翻译记忆 48 条。\n\n导入方式（遵循术语表页当前的“导入仅新增 / 导入范围”设置）：\n· 术语范围：全部（全局术语保持全局 + 项目级术语映射到当前选中游戏）；\n· 术语冲突：覆盖未锁定条目（已有且不同的非锁定条目会被更新；已锁定条目始终保护）；\n· 按当前策略预计：预检资产包：术语 新增 1、更新 0、无变化 2、跳过冲突 0、锁定跳过 0（术语策略：覆盖未锁定条目；范围：全部）；翻译记忆 新增 48、替换 0、无变化 0、保留较新/跳过旧译 0\n· 翻译记忆：存入独立人工记忆库（不写入机翻缓存），绑定到当前选中游戏；\n· 不会调用翻译服务、不消耗额度、不改动已有机翻缓存。\n\n确认导入吗？",
+            "取消",
+            "确定"
+          ],
+          "dialog2Texts": [
+            "GTBOX",
+            " · 通知",
+            "GTBox",
+            "已导入资产包：术语 新增 1、更新 0、无变化 2、跳过冲突 0、锁定跳过 0（术语策略：覆盖未锁定条目；范围：全部）；翻译记忆 新增 48、替换 0、无变化 0、保留较新/跳过旧译 0\n\n已导入的翻译记忆只在「翻译记忆」开启时生效（默认开启）；翻译时按当前项目 + 源/目标语言对 + 原文精确匹配，命中后不再请求翻译引擎。",
+            "知道了"
+          ]
+        }
+      },
+      "tm_bytes": 11142,
+      "glossary_sources": [
+        "勇者",
+        "You",
+        "龙焰"
+      ],
+      "project_nonempty": 48
+    },
+    "patch": {
+      "summary_case": {
+        "case": "gamepatch",
+        "startedAt": "2026-12-23T20:17:26.7803435+08:00",
+        "verdict": "PASS",
+        "inputPath": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtboxpatch",
+        "transferHwnd": "0x920F5A",
+        "transferButtons": [
+          "导入汉化补丁 .gtboxpatch 译文|ImportConfirmSuggested",
+          "取消|TransferCancel"
+        ],
+        "transferTexts": [
+          "GTBOX",
+          " · 译文交换",
+          "导入译文",
+          "检测到【汉化补丁 .gtboxpatch】格式译文，是否按 汉化补丁 .gtboxpatch 格式导入当前项目？",
+          "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\exports\\fixture\\Ashfall_full.gtboxpatch",
+          "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+          "导入汉化补丁 .gtboxpatch 译文",
+          "取消"
+        ],
+        "confirmButton": "[string]导入汉化补丁 .gtboxpatch 译文|ImportConfirmSuggested",
+        "manualFormatIds": [],
+        "dialog1Title": "GTBOX  · 通知 导入汉化补丁包 补丁包已通过完整性校验（来源：Ashfall RPG v0.6.4，ja → zh-CN）。\n\n预检结果：\n· 补丁共 48 行，匹配当前项目 48 行；未匹配忽略 0 行\n· 行匹配分项：精确匹配（File+Locator）48 行 / 按原文回填 0 行\n· 未译将被填充：8 条\n· 已有译文不同、将被保留（默认 skipExisting）：2 条\n· 已有译文与补丁相同（无需改动）：38 条\n\n导入只合并到当前项目并保存项目文件（失败会自动回滚）；不会修改游戏文件、不会调用翻译服务或消耗额度。\n确认导入吗？（如需覆盖已有译文，请使用 overwriteExisting 策略） 取消",
+        "dialog1Buttons": [
+          "取消|CancelButton",
+          "确定|OkButton"
+        ],
+        "dialog1Texts": [
+          "GTBOX",
+          " · 通知",
+          "导入汉化补丁包",
+          "补丁包已通过完整性校验（来源：Ashfall RPG v0.6.4，ja → zh-CN）。\n\n预检结果：\n· 补丁共 48 行，匹配当前项目 48 行；未匹配忽略 0 行\n· 行匹配分项：精确匹配（File+Locator）48 行 / 按原文回填 0 行\n· 未译将被填充：8 条\n· 已有译文不同、将被保留（默认 skipExisting）：2 条\n· 已有译文与补丁相同（无需改动）：38 条\n\n导入只合并到当前项目并保存项目文件（失败会自动回滚）；不会修改游戏文件、不会调用翻译服务或消耗额度。\n确认导入吗？（如需覆盖已有译文，请使用 overwriteExisting 策略）",
+          "取消",
+          "确定"
+        ],
+        "dialog2Buttons": [
+          "知道了|OkButton"
+        ],
+        "dialog2Texts": [
+          "GTBOX",
+          " · 通知",
+          "GTBox",
+          "已导入汉化补丁：补丁匹配 48/48 行，未匹配忽略 0 行；新填充 8 条、覆盖 0 条、保留已有 2 条、已相同 38 条（已有译文不同共 2 条）；行匹配分项：精确匹配(File+Locator) 48 行 / 按原文回填 0 行；已保存到项目文件（未修改游戏文件）\n\n已保存到当前项目；需要时请点「写回游戏文件…」将译文应用到游戏。",
+          "知道了"
+        ],
+        "checks": [
+          {
+            "id": "second-confirm-dialog",
+            "ok": true,
+            "detail": "hasConfirmText=True; buttons=取消|CancelButton,确定|OkButton"
+          },
+          {
+            "id": "patch-fills-cleared-segments",
+            "ok": true,
+            "detail": "restored=tw-pg-85-0:ok=True; tw-pg-86-0:ok=True; tw-pg-90-0:ok=True; tw-pg-91-0:ok=True; tw-pg-92-0:ok=True; tw-pg-94-0:ok=True; tw-pg-96-0:ok=True; tw-pg-97-0:ok=True"
+          }
+        ],
+        "notes": [
+          "openDialogTitle=选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）",
+          "filenameAfterTyping=editAid=1148 editClass=Edit name=H:\\File\\DeepSeek\\gtbox-audit-20261223\\r38-transfer-e2e\\export"
+        ],
+        "projectHashBefore": "5a60c3f48df03cc4109bcf594323f38dbce3af5329018cb6748bd0a825c7882a",
+        "projectHashAfter": "b583573195e9f151626e14d8c207da31a015c9b1991dc6076a9c593ce3173896",
+        "elapsedMs": 8846
+      }
+    }
+  }
+}
