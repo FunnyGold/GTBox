@@ -1,0 +1,30 @@
+10:45:50.542 验收 H 安装版：H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe | ProductVersion=1.87.42+3d1afe41d78dd46554a2a03b7c9751822b9e1da8 | FileVersion=1.87.42.0 | SHA256=2B457FC301044A00DAD15FD87AFD1DD886148D91CDF13BA88F481570D240643F
+10:45:51.291 实际启动进程 PID=12000 path='H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe' sha256=2B457FC301044A00DAD15FD87AFD1DD886148D91CDF13BA88F481570D240643F pathIsHInstall=True data=H:\File\DeepSeek\gtbox-audit-20261223\data\monstergirls-h18740-wolf27-reg-final APPDATA=H:\File\DeepSeek\gtbox-audit-20261223\home\monstergirls-h18740-wolf27-reg-final\AppData\Roaming TEMP=H:\File\DeepSeek\gtbox-audit-20261223\home\monstergirls-h18740-wolf27-reg-final\Temp
+10:45:53.293 主窗出现 t+2.0s：hwnd=0xA20C9A pid=12000(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;6acc656c-eccb-413f-b170-13d88ec449d7]' title='GTBox — 游戏翻译工作台' parent=0x0
+10:45:56.760 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+10:45:57.556 UIA 点击「注入运行」=True
+10:45:58.184 t+0.01s GTBox 宿主顶层窗口：hwnd=0x1B08AE pid=12000(GTBox) vis=False icon=False zoomed=False rect=320,110,1280,860 client=1266x846 clientScreen=327,117,1266,846 class='HwndWrapper[GTBox;;665b2ea4-4b7f-49b4-bde9-a97597fca75e]' title='GTBox · Magical Monstergirls Academy' parent=0x0
+10:45:58.630 t+0.76s 游戏/启动器进程出现：PID=26872 parent=12000 name='Magical Monstergirls Academy.exe' path='E:\Other\Game\SLG\[SLG.官中] 魔法兽娘学院 - Magical Monstergirls Academy\Ma3.0.2\Magical Monstergirls Academy.exe' cmd='"E:\Other\Game\SLG\[SLG.官中] 魔法兽娘学院 - Magical Monstergirls Academy\Ma3.0.2\Magical Monstergirls Academy.exe"'
+10:45:58.846 t+0.76s 覆盖层：hwnd=0x680B1E pid=12000(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;4f1b07fa-32d8-4204-91e7-aacd1867b966]' title='GTBox 覆盖层' parent=0x0
+10:45:58.849 宿主窗口出现 t+0.76s hwnd=0x1B08AE
+10:45:58.987 t+0.76s 游戏 PID=26872 窗口树变化：
+10:45:58.990     TOP hwnd=0x420DEC pid=26872 tid=10816 cls='YYGameMakerYY' title='Magical Monstergirls Academy ' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x420DEC style=0x94000000 ex=0x00000000 rect=604,340,712,400 client=712x400 clientOrigin=604,340
+10:45:59.768 t+1.62s 游戏 PID=26872 窗口树变化：
+10:45:59.770     TOP hwnd=0x420DEC pid=26872 tid=10816 cls='YYGameMakerYY' title='Magical Monstergirls Academy ' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x420DEC style=0x14CF0000 ex=0x00000108 rect=192,108,1536,864 client=1520x825 clientOrigin=200,139
+10:46:05.893 t+7.76s 游戏 PID=26872 窗口树变化：
+10:46:05.907 t+7.76s 宿主内出现游戏子窗口：    SUB hwnd=0x420DEC pid=26872 tid=10816 cls='YYGameMakerYY' title='Magical Monstergirls Academy ' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0xDC0A2A owner=0x0 rootOwner=0x1B08AE style=0x56000000 ex=0x00000008 rect=328,208,1264,686 client=1264x686 clientOrigin=328,208
+10:46:21.240   [t22] procStats=GTBox#12000:responding=True,cpu=3.94s,ws=147.7MB,priv=66.3MB,threads=20 | Magical Monstergirls Academy#26872:responding=True,cpu=6.38s,ws=914.7MB,priv=886.1MB,threads=34 fgStage=Magical Monstergirls Academy#26872 foreignGtbox=0
+10:46:23.326 [t22] t+25.75s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=234.38 stdLuma=29.84 darkRatio=0 nearWhite=0 colors=76
+10:46:23.334 [t22] OCR-zh(len=75)=0 MagicaI MonstergirIs Academy agical Monstergirls 众 匚 “ 已 酐 丿 ： 父 二 00A2 翎
+10:46:23.340 [t22] OCR-en(len=52)=Magical Monstergirls Academy agical Monstergirls Acm
+10:46:23.889 [t22] 子窗 0x420DEC cls=YYGameMakerYY title='Magical Monstergirls Academy ' rect=328,208,1264,686 client=1264x686 winAspect=1.8426 relL/T/R/B=8/98/8/76 px meanLuma=239.36 stdLuma=8.79 dark=0 white=0 colors=15
+10:46:23.893 [t22] 子窗OCR(len=0)=
+10:46:23.896   [t22] hostdesc   SUB hwnd=0xDC0A2A pid=12000 tid=28008 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1B08AE owner=0x0 rootOwner=0x1B08AE style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+10:46:24.057 GTBox 日志关键行（关闭前）：
+[10:45:58] INFO  [接管检查] 扫描 266 个进程，可读路径 249，同名 0，未命中 Magical Monstergirls Academy.exe
+[10:45:58] INFO  [启动器追踪] 启动前快照：可见进程 266 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[10:45:59] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比
+10:46:24.839 关闭测试：host-UIA-关闭 0x1B08AE sent=True；隔离游戏进程=26872
+10:46:28.513 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=12000
+10:46:28.515 关闭观察毫秒：gameGoneMs=353 hostGoneMs=919 mainForegroundMs=919
+10:46:28.826 finally 清理本次验收 GTBox PID=12000

@@ -1,0 +1,432 @@
+{
+    "stage":  "t22",
+    "at":  "2026-12-23T10:46:21.0667008+08:00",
+    "elapsedSec":  23.51,
+    "mode":  "host-embedded",
+    "host":  {
+                 "hwnd":  "0x1B08AE",
+                 "hwndValue":  1771694,
+                 "pid":  12000,
+                 "process":  "GTBox",
+                 "title":  "GTBox · Magical Monstergirls Academy",
+                 "cls":  "HwndWrapper[GTBox;;665b2ea4-4b7f-49b4-bde9-a97597fca75e]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0xA20C9A",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  14420522,
+                                "hwnd":  "0xDC0A2A",
+                                "pid":  12000,
+                                "tid":  28008,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0x1B08AE",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x1B08AE",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  4328940,
+                                "hwnd":  "0x420DEC",
+                                "pid":  26872,
+                                "tid":  10816,
+                                "cls":  "YYGameMakerYY",
+                                "title":  "Magical Monstergirls Academy ",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0xDC0A2A",
+                                "owner":  "0x0",
+                                "rootOwner":  "0x1B08AE",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000008",
+                                "rect":  [
+                                             328,
+                                             208,
+                                             1264,
+                                             686
+                                         ],
+                                "client":  [
+                                               1264,
+                                               686
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     208
+                                                 ],
+                                "aspect":  1.8425655976676385,
+                                "clientAspect":  1.8425655976676385
+                            }
+                        ],
+    "liveGamePids":  [
+                         26872
+                     ],
+    "electronGameWindow":  null,
+    "electronOverlay":  null,
+    "embedded":  null,
+    "gameWindows":  [
+                        {
+                            "pid":  26872,
+                            "tree":  [
+                                         {
+                                             "hwnd":  "0x2E0D84",
+                                             "hwndValue":  3018116,
+                                             "pid":  26872,
+                                             "cls":  "Static",
+                                             "title":  "GroupyListen26872",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000001",
+                                             "rect":  [
+                                                          -16000,
+                                                          -16000,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  -16000,
+                                                                  -16000
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x310B7C",
+                                             "hwndValue":  3214204,
+                                             "pid":  26872,
+                                             "cls":  "D3DProxyWindow",
+                                             "title":  "D3DProxyWindow",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          1920,
+                                                          1080
+                                                      ],
+                                             "client":  [
+                                                            1920,
+                                                            1080
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x4607C4",
+                                             "hwndValue":  4589508,
+                                             "pid":  26872,
+                                             "cls":  "DXGIWatchdogThreadWindow",
+                                             "title":  "DXGIWatchdogThreadWindow",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          10,
+                                                          10
+                                                      ],
+                                             "client":  [
+                                                            10,
+                                                            10
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x1E0BAA",
+                                             "hwndValue":  1969066,
+                                             "pid":  26872,
+                                             "cls":  "GDI+ Hook Window Class",
+                                             "title":  "GDI+ Window (Magical Monstergirls Academy.exe)",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          1,
+                                                          1
+                                                      ],
+                                             "client":  [
+                                                            1,
+                                                            1
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x160D78",
+                                             "hwndValue":  1445240,
+                                             "pid":  26872,
+                                             "cls":  "MSCTFIME UI",
+                                             "title":  "MSCTFIME UI",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x610D30",
+                                             "owner":  "0x610D30",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x610D30",
+                                             "hwndValue":  6360368,
+                                             "pid":  26872,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x420DEC",
+                                             "owner":  "0x420DEC",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x4A0B58",
+                                             "hwndValue":  4852568,
+                                             "pid":  26872,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x2E0D84",
+                                             "owner":  "0x2E0D84",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x80D8A",
+                                             "hwndValue":  527754,
+                                             "pid":  26872,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x310B7C",
+                                             "owner":  "0x310B7C",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x240C42",
+                                             "hwndValue":  2362434,
+                                             "pid":  26872,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x4607C4",
+                                             "owner":  "0x4607C4",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x390AF2",
+                                             "hwndValue":  3738354,
+                                             "pid":  26872,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x1E0BAA",
+                                             "owner":  "0x1E0BAA",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         }
+                                     ]
+                        }
+                    ],
+    "foreground":  "0x420DEC",
+    "screenshot":  "",
+    "pixels":  null,
+    "ocr":  {
+
+            },
+    "procStats":  [
+                      {
+                          "pid":  12000,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  3.94,
+                          "workingSetMB":  147.7,
+                          "privateMB":  66.3,
+                          "threads":  20,
+                          "handles":  532
+                      },
+                      {
+                          "pid":  26872,
+                          "name":  "Magical Monstergirls Academy",
+                          "responding":  true,
+                          "cpuSec":  6.38,
+                          "workingSetMB":  914.7,
+                          "privateMB":  886.1,
+                          "threads":  34,
+                          "handles":  584
+                      }
+                  ],
+    "foreignGtbox":  [
+
+                     ],
+    "foregroundAtStage":  {
+                              "pid":  26872,
+                              "process":  "Magical Monstergirls Academy",
+                              "title":  "Magical Monstergirls Academy "
+                          }
+}

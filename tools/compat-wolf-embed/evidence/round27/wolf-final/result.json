@@ -1,0 +1,1367 @@
+{
+    "verifier":  "library-triage5-h18727",
+    "key":  "hentaiusagi",
+    "title":  "変態兎頭巾",
+    "engine":  "generic",
+    "at":  "2026-12-23T10:44:36.9395692+08:00",
+    "requestedExe":  "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "appExe":  "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+    "gameRoot":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\hentaiusagi-h18740-wolf27-final",
+    "homeDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\hentaiusagi-h18740-wolf27-final",
+    "observeAfterHostSec":  24,
+    "hBefore":  {
+                    "path":  "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+                    "length":  195072,
+                    "lastWriteTime":  "2026-12-23T10:43:06.6288759+08:00",
+                    "fileVersion":  "1.87.42.0",
+                    "productVersion":  "1.87.42+3d1afe41d78dd46554a2a03b7c9751822b9e1da8",
+                    "sha256":  "2B457FC301044A00DAD15FD87AFD1DD886148D91CDF13BA88F481570D240643F"
+                },
+    "runtimeProcess":  {
+                           "pid":  28092,
+                           "ppid":  20816,
+                           "path":  "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+                           "cmd":  "\"H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe\"",
+                           "sha256":  "2B457FC301044A00DAD15FD87AFD1DD886148D91CDF13BA88F481570D240643F",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  28092,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0x70DA8",
+                 "hwndValue":  462248,
+                 "pid":  28092,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;eae55d0a-42be-494b-95a6-bb9ff584cdab]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "electronMode":  false,
+    "electronOverlay":  [
+
+                        ],
+    "electronOverlayPanel":  null,
+    "electronGameWindow":  null,
+    "preexistingGame":  [
+
+                        ],
+    "stages":  {
+                   "tree-d86e4d":  {
+                                       "atSec":  0.62,
+                                       "pid":  19384,
+                                       "lines":  [
+                                                     "TOP hwnd=0x8B0A8C pid=19384 tid=23184 cls=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027 title=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x8B0A8C style=0x94CF0000 ex=0x00000100 rect=464,219,976,579 client=960x540 clientOrigin=472,250"
+                                                 ]
+                                   },
+                   "tree-789efa":  {
+                                       "atSec":  1.52,
+                                       "pid":  19384,
+                                       "lines":  [
+                                                     "TOP hwnd=0x8B0A8C pid=19384 tid=23184 cls=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027 title=\u0027Starting up, initializing system\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x8B0A8C style=0x94CF0000 ex=0x00000100 rect=464,219,976,579 client=960x540 clientOrigin=472,250"
+                                                 ]
+                                   },
+                   "tree-23f7ba":  {
+                                       "atSec":  4.72,
+                                       "pid":  19384,
+                                       "lines":  [
+
+                                                 ]
+                                   },
+                   "t24":  {
+                               "atSec":  24.22,
+                               "record":  {
+                                              "stage":  "t24",
+                                              "at":  "2026-12-23T10:45:09.3673023+08:00",
+                                              "elapsedSec":  25.2,
+                                              "mode":  "host-embedded",
+                                              "host":  {
+                                                           "hwnd":  "0x410A6C",
+                                                           "hwndValue":  4262508,
+                                                           "pid":  28092,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox · 変態兎頭巾",
+                                                           "cls":  "HwndWrapper[GTBox;;1da7de9c-e0cf-4ae0-a376-0fa76a37826a]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0x70DA8",
+                                                           "style":  "0x160F0000",
+                                                           "exStyle":  "0x00040100",
+                                                           "rect":  [
+                                                                        320,
+                                                                        110,
+                                                                        1280,
+                                                                        860
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                320,
+                                                                                110,
+                                                                                1280,
+                                                                                860
+                                                                            ]
+                                                       },
+                                              "hostDescendants":  [
+                                                                      {
+                                                                          "hwndValue":  3801386,
+                                                                          "hwnd":  "0x3A012A",
+                                                                          "pid":  28092,
+                                                                          "tid":  2448,
+                                                                          "cls":  "Static",
+                                                                          "title":  "",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  1,
+                                                                          "parent":  "0x410A6C",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x410A6C",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       328,
+                                                                                       140,
+                                                                                       1264,
+                                                                                       822
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         1264,
+                                                                                         822
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               328,
+                                                                                               140
+                                                                                           ],
+                                                                          "aspect":  1.5377128953771289,
+                                                                          "clientAspect":  1.5377128953771289
+                                                                      },
+                                                                      {
+                                                                          "hwndValue":  9112204,
+                                                                          "hwnd":  "0x8B0A8C",
+                                                                          "pid":  19384,
+                                                                          "tid":  23184,
+                                                                          "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                                          "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                                          "visible":  true,
+                                                                          "iconic":  false,
+                                                                          "zoomed":  false,
+                                                                          "enabled":  true,
+                                                                          "topLevel":  false,
+                                                                          "depth":  2,
+                                                                          "parent":  "0x3A012A",
+                                                                          "owner":  "0x0",
+                                                                          "rootOwner":  "0x410A6C",
+                                                                          "style":  "0x56000000",
+                                                                          "exStyle":  "0x00000000",
+                                                                          "rect":  [
+                                                                                       480,
+                                                                                       281,
+                                                                                       960,
+                                                                                       540
+                                                                                   ],
+                                                                          "client":  [
+                                                                                         960,
+                                                                                         540
+                                                                                     ],
+                                                                          "clientOrigin":  [
+                                                                                               480,
+                                                                                               281
+                                                                                           ],
+                                                                          "aspect":  1.7777777777777777,
+                                                                          "clientAspect":  1.7777777777777777
+                                                                      }
+                                                                  ],
+                                              "liveGamePids":  [
+                                                                   19384
+                                                               ],
+                                              "electronGameWindow":  null,
+                                              "electronOverlay":  null,
+                                              "embedded":  null,
+                                              "gameWindows":  [
+                                                                  {
+                                                                      "pid":  19384,
+                                                                      "tree":  [
+                                                                                   {
+                                                                                       "hwnd":  "0x1908C6",
+                                                                                       "hwndValue":  1640646,
+                                                                                       "pid":  19384,
+                                                                                       "cls":  "DIEmWin",
+                                                                                       "title":  "DIEmWin",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x0",
+                                                                                       "owner":  "0x0",
+                                                                                       "style":  "0x04CF0000",
+                                                                                       "rect":  [
+                                                                                                    -1,
+                                                                                                    -1,
+                                                                                                    136,
+                                                                                                    39
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      120,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            7,
+                                                                                                            30
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x1F02E0",
+                                                                                       "hwndValue":  2032352,
+                                                                                       "pid":  19384,
+                                                                                       "cls":  "Static",
+                                                                                       "title":  "GroupyListen19384",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x0",
+                                                                                       "owner":  "0x0",
+                                                                                       "style":  "0x84000001",
+                                                                                       "rect":  [
+                                                                                                    -16000,
+                                                                                                    -16000,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            -16000,
+                                                                                                            -16000
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x940762",
+                                                                                       "hwndValue":  9701218,
+                                                                                       "pid":  19384,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x1908C6",
+                                                                                       "owner":  "0x1908C6",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x190A60",
+                                                                                       "hwndValue":  1641056,
+                                                                                       "pid":  19384,
+                                                                                       "cls":  "MSCTFIME UI",
+                                                                                       "title":  "MSCTFIME UI",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x280D36",
+                                                                                       "owner":  "0x280D36",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x280D36",
+                                                                                       "hwndValue":  2624822,
+                                                                                       "pid":  19384,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x8B0A8C",
+                                                                                       "owner":  "0x8B0A8C",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   },
+                                                                                   {
+                                                                                       "hwnd":  "0x5707E2",
+                                                                                       "hwndValue":  5703650,
+                                                                                       "pid":  19384,
+                                                                                       "cls":  "IME",
+                                                                                       "title":  "Default IME",
+                                                                                       "visible":  false,
+                                                                                       "topLevel":  true,
+                                                                                       "depth":  0,
+                                                                                       "parent":  "0x1F02E0",
+                                                                                       "owner":  "0x1F02E0",
+                                                                                       "style":  "0x8C000000",
+                                                                                       "rect":  [
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0,
+                                                                                                    0
+                                                                                                ],
+                                                                                       "client":  [
+                                                                                                      0,
+                                                                                                      0
+                                                                                                  ],
+                                                                                       "clientOrigin":  [
+                                                                                                            0,
+                                                                                                            0
+                                                                                                        ]
+                                                                                   }
+                                                                               ]
+                                                                  }
+                                                              ],
+                                              "foreground":  "0x8B0A8C",
+                                              "screenshot":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\hentaiusagi-h18740-wolf27-final\\03-t24.png",
+                                              "pixels":  {
+                                                             "width":  1280,
+                                                             "height":  860,
+                                                             "meanLuma":  149.1,
+                                                             "stdLuma":  104.81,
+                                                             "darkRatio":  0.2063,
+                                                             "nearWhiteRatio":  0.0178,
+                                                             "distinctColors":  631,
+                                                             "aspect":  1.4884
+                                                         },
+                                              "ocr":  {
+                                                          "zh":  {
+                                                                     "lang":  "zh-Hans-CN",
+                                                                     "rc":  0,
+                                                                     "text":  "0 变 蔸 頭 巾 匕 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0 巧 A012 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  10,
+                                                                                       "y":  5,
+                                                                                       "w":  83,
+                                                                                       "h":  16,
+                                                                                       "text":  "0 变 蔸 頭 巾"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  174,
+                                                                                       "y":  389,
+                                                                                       "w":  53,
+                                                                                       "h":  13,
+                                                                                       "text":  "匕 的 地 3"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  179,
+                                                                                       "y":  691,
+                                                                                       "w":  63,
+                                                                                       "h":  15,
+                                                                                       "text":  "「 才 丰 士 、"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  746,
+                                                                                       "y":  632,
+                                                                                       "w":  9,
+                                                                                       "h":  10,
+                                                                                       "text":  "力"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  746,
+                                                                                       "y":  654,
+                                                                                       "w":  20,
+                                                                                       "h":  12,
+                                                                                       "text":  "力 5"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  793,
+                                                                                       "y":  632,
+                                                                                       "w":  23,
+                                                                                       "h":  11,
+                                                                                       "text":  "器 用"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  806,
+                                                                                       "y":  654,
+                                                                                       "w":  20,
+                                                                                       "h":  12,
+                                                                                       "text":  "密 5"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  793,
+                                                                                       "y":  679,
+                                                                                       "w":  23,
+                                                                                       "h":  12,
+                                                                                       "text":  "幸 蓮"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  840,
+                                                                                       "y":  364,
+                                                                                       "w":  87,
+                                                                                       "h":  42,
+                                                                                       "text":  "聞 地"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  854,
+                                                                                       "y":  654,
+                                                                                       "w":  32,
+                                                                                       "h":  13,
+                                                                                       "text":  "話 5"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  275,
+                                                                                       "y":  691,
+                                                                                       "w":  189,
+                                                                                       "h":  15,
+                                                                                       "text":  "刂 八 刂 一 信 用 商 壳 化 。"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1000,
+                                                                                       "y":  8,
+                                                                                       "w":  124,
+                                                                                       "h":  11,
+                                                                                       "text":  "已 酐 丿 ： 父 二 0 巧 A012"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1061,
+                                                                                       "y":  178,
+                                                                                       "w":  47,
+                                                                                       "h":  13,
+                                                                                       "text":  "所 持 金"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1046,
+                                                                                       "y":  194,
+                                                                                       "w":  60,
+                                                                                       "h":  16,
+                                                                                       "text":  "1000 四"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1004,
+                                                                                       "y":  214,
+                                                                                       "w":  110,
+                                                                                       "h":  8,
+                                                                                       "text":  "S 众 、 众 T R 《 OKINA"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1031,
+                                                                                       "y":  224,
+                                                                                       "w":  76,
+                                                                                       "h":  15,
+                                                                                       "text":  "氵 尺 渡 冲 还 ="
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1044,
+                                                                                       "y":  241,
+                                                                                       "w":  69,
+                                                                                       "h":  10,
+                                                                                       "text":  "1 3 6 C m 彗"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1057,
+                                                                                       "y":  672,
+                                                                                       "w":  30,
+                                                                                       "h":  7,
+                                                                                       "text":  "NGER"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  983,
+                                                                                       "y":  691,
+                                                                                       "w":  37,
+                                                                                       "h":  7,
+                                                                                       "text":  "20 ， 100"
+                                                                                   }
+                                                                               ]
+                                                                 },
+                                                          "en":  {
+                                                                     "lang":  "en-US",
+                                                                     "rc":  0,
+                                                                     "text":  "5 % Ffi \u003e 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k\" NGER 20\u0027 100 %",
+                                                                     "boxes":  [
+                                                                                   {
+                                                                                       "x":  817,
+                                                                                       "y":  630,
+                                                                                       "w":  9,
+                                                                                       "h":  12,
+                                                                                       "text":  "5"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  793,
+                                                                                       "y":  632,
+                                                                                       "w":  23,
+                                                                                       "h":  11,
+                                                                                       "text":  "% Ffi"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  794,
+                                                                                       "y":  654,
+                                                                                       "w":  32,
+                                                                                       "h":  13,
+                                                                                       "text":  "\u003e 85"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  793,
+                                                                                       "y":  692,
+                                                                                       "w":  24,
+                                                                                       "h":  6,
+                                                                                       "text":  "LUCK"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  853,
+                                                                                       "y":  692,
+                                                                                       "w":  31,
+                                                                                       "h":  6,
+                                                                                       "text":  "pussy"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1046,
+                                                                                       "y":  194,
+                                                                                       "w":  8,
+                                                                                       "h":  15,
+                                                                                       "text":  "1"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1004,
+                                                                                       "y":  214,
+                                                                                       "w":  110,
+                                                                                       "h":  8,
+                                                                                       "text":  "SAWATARI OKINA"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1044,
+                                                                                       "y":  241,
+                                                                                       "w":  69,
+                                                                                       "h":  10,
+                                                                                       "text":  "136cm 44k\""
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  1057,
+                                                                                       "y":  672,
+                                                                                       "w":  31,
+                                                                                       "h":  8,
+                                                                                       "text":  "NGER"
+                                                                                   },
+                                                                                   {
+                                                                                       "x":  983,
+                                                                                       "y":  691,
+                                                                                       "w":  49,
+                                                                                       "h":  7,
+                                                                                       "text":  "20\u0027 100 %"
+                                                                                   }
+                                                                               ]
+                                                                 }
+                                                      },
+                                              "procStats":  [
+                                                                {
+                                                                    "pid":  28092,
+                                                                    "name":  "GTBox",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  5.25,
+                                                                    "workingSetMB":  147.4,
+                                                                    "privateMB":  66.1,
+                                                                    "threads":  19,
+                                                                    "handles":  535
+                                                                },
+                                                                {
+                                                                    "pid":  19384,
+                                                                    "name":  "Game",
+                                                                    "responding":  true,
+                                                                    "cpuSec":  10.27,
+                                                                    "workingSetMB":  229,
+                                                                    "privateMB":  241.6,
+                                                                    "threads":  47,
+                                                                    "handles":  5121
+                                                                }
+                                                            ],
+                                              "foreignGtbox":  [
+
+                                                               ],
+                                              "foregroundAtStage":  {
+                                                                        "pid":  19384,
+                                                                        "process":  "Game",
+                                                                        "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info"
+                                                                    },
+                                              "embeddedGame":  {
+                                                                   "hwnd":  "0x8B0A8C",
+                                                                   "pid":  19384,
+                                                                   "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                                   "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                                   "rect":  [
+                                                                                480,
+                                                                                281,
+                                                                                960,
+                                                                                540
+                                                                            ],
+                                                                   "client":  [
+                                                                                  960,
+                                                                                  540
+                                                                              ],
+                                                                   "relLeft":  160,
+                                                                   "relTop":  171,
+                                                                   "relRight":  160,
+                                                                   "relBottom":  149,
+                                                                   "winAspect":  1.7778,
+                                                                   "clientAspect":  1.7778
+                                                               },
+                                              "gamePixels":  {
+                                                                 "width":  960,
+                                                                 "height":  540,
+                                                                 "meanLuma":  55.04,
+                                                                 "stdLuma":  73.79,
+                                                                 "darkRatio":  0.4475,
+                                                                 "nearWhiteRatio":  0.033,
+                                                                 "distinctColors":  896,
+                                                                 "aspect":  1.7778
+                                                             },
+                                              "gameOcr":  {
+                                                              "boxes":  [
+                                                                            {
+                                                                                "x":  14,
+                                                                                "y":  218,
+                                                                                "w":  53,
+                                                                                "h":  13,
+                                                                                "text":  "目 的 地 ä"
+                                                                            },
+                                                                            {
+                                                                                "x":  19,
+                                                                                "y":  520,
+                                                                                "w":  63,
+                                                                                "h":  15,
+                                                                                "text":  "「 才 午 士 、"
+                                                                            },
+                                                                            {
+                                                                                "x":  680,
+                                                                                "y":  193,
+                                                                                "w":  87,
+                                                                                "h":  42,
+                                                                                "text":  "聞 地"
+                                                                            },
+                                                                            {
+                                                                                "x":  586,
+                                                                                "y":  461,
+                                                                                "w":  9,
+                                                                                "h":  10,
+                                                                                "text":  "力"
+                                                                            },
+                                                                            {
+                                                                                "x":  573,
+                                                                                "y":  485,
+                                                                                "w":  22,
+                                                                                "h":  11,
+                                                                                "text":  "憷 力"
+                                                                            },
+                                                                            {
+                                                                                "x":  633,
+                                                                                "y":  461,
+                                                                                "w":  23,
+                                                                                "h":  11,
+                                                                                "text":  "器 用"
+                                                                            },
+                                                                            {
+                                                                                "x":  633,
+                                                                                "y":  508,
+                                                                                "w":  23,
+                                                                                "h":  12,
+                                                                                "text":  "幸 蓮"
+                                                                            },
+                                                                            {
+                                                                                "x":  901,
+                                                                                "y":  6,
+                                                                                "w":  47,
+                                                                                "h":  14,
+                                                                                "text":  "所 持 金"
+                                                                            },
+                                                                            {
+                                                                                "x":  886,
+                                                                                "y":  23,
+                                                                                "w":  60,
+                                                                                "h":  16,
+                                                                                "text":  "1000 四"
+                                                                            },
+                                                                            {
+                                                                                "x":  844,
+                                                                                "y":  43,
+                                                                                "w":  110,
+                                                                                "h":  8,
+                                                                                "text":  "S 众 、 众 T 众 R 《 OKINA"
+                                                                            },
+                                                                            {
+                                                                                "x":  871,
+                                                                                "y":  53,
+                                                                                "w":  76,
+                                                                                "h":  15,
+                                                                                "text":  "氵 尺 渡 冲 ="
+                                                                            },
+                                                                            {
+                                                                                "x":  884,
+                                                                                "y":  70,
+                                                                                "w":  69,
+                                                                                "h":  10,
+                                                                                "text":  "1 3 6 C m 彗"
+                                                                            },
+                                                                            {
+                                                                                "x":  896,
+                                                                                "y":  491,
+                                                                                "w":  21,
+                                                                                "h":  7,
+                                                                                "text":  "STR"
+                                                                            },
+                                                                            {
+                                                                                "x":  897,
+                                                                                "y":  501,
+                                                                                "w":  30,
+                                                                                "h":  7,
+                                                                                "text":  "NGER"
+                                                                            },
+                                                                            {
+                                                                                "x":  896,
+                                                                                "y":  511,
+                                                                                "w":  21,
+                                                                                "h":  7,
+                                                                                "text":  "ZER"
+                                                                            },
+                                                                            {
+                                                                                "x":  115,
+                                                                                "y":  520,
+                                                                                "w":  189,
+                                                                                "h":  20,
+                                                                                "text":  "刂 刂 一 0 用 商 壳 。"
+                                                                            }
+                                                                        ],
+                                                              "rc":  0,
+                                                              "raw":  "ENGINE=zh-Hans-CN\r\nTEXT=目 的 地 ä 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 刂 一 0 用 商 壳 。\r\nBOX\t14\t218\t53\t13\t目 的 地 ä\r\nBOX\t19\t520\t63\t15\t「 才 午 士 、\r\nBOX\t680\t193\t87\t42\t聞 地\r\nBOX\t586\t461\t9\t10\t力\r\nBOX\t573\t485\t22\t11\t憷 力\r\nBOX\t633\t461\t23\t11\t器 用\r\nBOX\t633\t508\t23\t12\t幸 蓮\r\nBOX\t901\t6\t47\t14\t所 持 金\r\nBOX\t886\t23\t60\t16\t1000 四\r\nBOX\t844\t43\t110\t8\tS 众 、 众 T 众 R 《 OKINA\r\nBOX\t871\t53\t76\t15\t氵 尺 渡 冲 =\r\nBOX\t884\t70\t69\t10\t1 3 6 C m 彗\r\nBOX\t896\t491\t21\t7\tSTR\r\nBOX\t897\t501\t30\t7\tNGER\r\nBOX\t896\t511\t21\t7\tZER\r\nBOX\t115\t520\t189\t20\t刂 刂 一 0 用 商 壳 。\r\n",
+                                                              "text":  "目 的 地 ä 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 刂 一 0 用 商 壳 。"
+                                                          }
+                                          }
+                           }
+               },
+    "hostWindowsSeen":  [
+                            {
+                                "atSec":  0.01,
+                                "window":  {
+                                               "hwnd":  "0x410A6C",
+                                               "hwndValue":  4262508,
+                                               "pid":  28092,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox · 変態兎頭巾",
+                                               "cls":  "HwndWrapper[GTBox;;1da7de9c-e0cf-4ae0-a376-0fa76a37826a]",
+                                               "visible":  false,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0x70DA8",
+                                               "style":  "0x060F0000",
+                                               "exStyle":  "0x00040100",
+                                               "rect":  [
+                                                            320,
+                                                            110,
+                                                            1280,
+                                                            860
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              1280,
+                                                              860
+                                                          ],
+                                               "clientScreen":  [
+                                                                    320,
+                                                                    110,
+                                                                    1280,
+                                                                    860
+                                                                ]
+                                           }
+                            }
+                        ],
+    "hiddenTopWindows":  [
+                             {
+                                 "t":  0.62,
+                                 "kind":  "overlay",
+                                 "window":  {
+                                                "hwnd":  "0x650774",
+                                                "hwndValue":  6621044,
+                                                "pid":  28092,
+                                                "process":  "GTBox",
+                                                "title":  "GTBox 覆盖层",
+                                                "cls":  "HwndWrapper[GTBox;;df4fe230-2a9c-4ba8-b78a-36f020645942]",
+                                                "visible":  true,
+                                                "enabled":  true,
+                                                "iconic":  false,
+                                                "zoomed":  false,
+                                                "isTopLevel":  true,
+                                                "parent":  "0x0",
+                                                "owner":  "0x410A6C",
+                                                "style":  "0x16080000",
+                                                "exStyle":  "0x00080000",
+                                                "rect":  [
+                                                             1514,
+                                                             194,
+                                                             64,
+                                                             44
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               64,
+                                                               44
+                                                           ],
+                                                "clientScreen":  [
+                                                                     1514,
+                                                                     194,
+                                                                     64,
+                                                                     44
+                                                                 ]
+                                            }
+                             }
+                         ],
+    "processes":  [
+                      {
+                          "pid":  19384,
+                          "ppid":  28092,
+                          "name":  "Game.exe",
+                          "path":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+                          "cmd":  "\"E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe\"",
+                          "created":  "12/23/2026 10:44:44",
+                          "firstSeenSec":  0.62,
+                          "lastSeenSec":  24.22
+                      }
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.62,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  1.52,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  2.58,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  3.62,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  4.72,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  5.75,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  6.49,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  7.18,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  7.83,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  8.53,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  9.2,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  9.83,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  10.48,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  11.1,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  11.72,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  12.34,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  12.98,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  13.62,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  14.24,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  14.87,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  15.48,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  16.11,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  16.73,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  17.39,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  18.01,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  18.64,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  19.29,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  19.92,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  20.57,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  21.2,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  21.84,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  22.43,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  23.05,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  23.63,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              },
+                              {
+                                  "t":  24.22,
+                                  "pids":  [
+                                               19384
+                                           ]
+                              }
+                          ],
+    "embedded":  {
+                     "atSec":  4.72,
+                     "window":  {
+                                    "hwndValue":  9112204,
+                                    "hwnd":  "0x8B0A8C",
+                                    "pid":  19384,
+                                    "tid":  23184,
+                                    "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                    "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "zoomed":  false,
+                                    "enabled":  true,
+                                    "topLevel":  false,
+                                    "depth":  2,
+                                    "parent":  "0x3A012A",
+                                    "owner":  "0x0",
+                                    "rootOwner":  "0x410A6C",
+                                    "style":  "0x56000000",
+                                    "exStyle":  "0x00000000",
+                                    "rect":  [
+                                                 480,
+                                                 281,
+                                                 960,
+                                                 540
+                                             ],
+                                    "client":  [
+                                                   960,
+                                                   540
+                                               ],
+                                    "clientOrigin":  [
+                                                         480,
+                                                         281
+                                                     ],
+                                    "aspect":  1.7777777777777777,
+                                    "clientAspect":  1.7777777777777777
+                                }
+                 },
+    "timeline":  [
+                     "10:44:37.756 验收 H 安装版：H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe | ProductVersion=1.87.42+3d1afe41d78dd46554a2a03b7c9751822b9e1da8 | FileVersion=1.87.42.0 | SHA256=2B457FC301044A00DAD15FD87AFD1DD886148D91CDF13BA88F481570D240643F",
+                     "10:44:38.463 实际启动进程 PID=28092 path=\u0027H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe\u0027 sha256=2B457FC301044A00DAD15FD87AFD1DD886148D91CDF13BA88F481570D240643F pathIsHInstall=True data=H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\hentaiusagi-h18740-wolf27-final APPDATA=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\hentaiusagi-h18740-wolf27-final\\AppData\\Roaming TEMP=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\hentaiusagi-h18740-wolf27-final\\Temp",
+                     "10:44:40.087 主窗出现 t+1.6s：hwnd=0x70DA8 pid=28092(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;eae55d0a-42be-494b-95a6-bb9ff584cdab]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "10:44:43.340 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "10:44:44.164 UIA 点击「注入运行」=True",
+                     "10:44:44.659 t+0.01s GTBox 宿主顶层窗口：hwnd=0x410A6C pid=28092(GTBox) vis=False icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;1da7de9c-e0cf-4ae0-a376-0fa76a37826a]\u0027 title=\u0027GTBox · 変態兎頭巾\u0027 parent=0x0",
+                     "10:44:45.104 t+0.62s 游戏/启动器进程出现：PID=19384 parent=28092 name=\u0027Game.exe\u0027 path=\u0027E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe\u0027 cmd=\u0027\"E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe\"\u0027",
+                     "10:44:45.444 t+0.62s 覆盖层：hwnd=0x650774 pid=28092(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class=\u0027HwndWrapper[GTBox;;df4fe230-2a9c-4ba8-b78a-36f020645942]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "10:44:45.449 宿主窗口出现 t+0.62s hwnd=0x410A6C",
+                     "10:44:45.527 t+0.62s 游戏 PID=19384 窗口树变化：",
+                     "10:44:45.529     TOP hwnd=0x8B0A8C pid=19384 tid=23184 cls=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027 title=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x8B0A8C style=0x94CF0000 ex=0x00000100 rect=464,219,976,579 client=960x540 clientOrigin=472,250",
+                     "10:44:46.616 t+1.52s 游戏 PID=19384 窗口树变化：",
+                     "10:44:46.618     TOP hwnd=0x8B0A8C pid=19384 tid=23184 cls=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027 title=\u0027Starting up, initializing system\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x8B0A8C style=0x94CF0000 ex=0x00000100 rect=464,219,976,579 client=960x540 clientOrigin=472,250",
+                     "10:44:49.769 t+4.72s 游戏 PID=19384 窗口树变化：",
+                     "10:44:49.783 t+4.72s 宿主内出现游戏子窗口：    SUB hwnd=0x8B0A8C pid=19384 tid=23184 cls=\u0027怴婯僎乕儉  System Start-up. This process could take a few moments.\u0027 title=\u0027怴婯僎乕儉          F4:Change Display / F8:Change Info\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0x3A012A owner=0x0 rootOwner=0x410A6C style=0x56000000 ex=0x00000000 rect=480,281,960,540 client=960x540 clientOrigin=480,281",
+                     "10:45:09.511   [t24] procStats=GTBox#28092:responding=True,cpu=5.25s,ws=147.4MB,priv=66.1MB,threads=19 | Game#19384:responding=True,cpu=10.27s,ws=229MB,priv=241.6MB,threads=47 fgStage=Game#19384 foreignGtbox=0",
+                     "10:45:11.706 [t24] t+27.52s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=149.1 stdLuma=104.81 darkRatio=0.2063 nearWhite=0.0178 colors=631",
+                     "10:45:11.715 [t24] OCR-zh(len=165)=0 变 蔸 頭 巾 匕 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0 巧 A012 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100",
+                     "10:45:11.719 [t24] OCR-en(len=66)=5 % Ffi \u003e 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k\" NGER 20\u0027 100 %",
+                     "10:45:12.400 [t24] 子窗 0x8B0A8C cls=怴婯僎乕儉  System Start-up. This process could take a few moments. title=\u0027怴婯僎乕儉          F4:Change Display / F8:Change Info\u0027 rect=480,281,960,540 client=960x540 winAspect=1.7778 relL/T/R/B=160/171/160/149 px meanLuma=55.04 stdLuma=73.79 dark=0.4475 white=0.033 colors=896",
+                     "10:45:12.402 [t24] 子窗OCR(len=121)=目 的 地 ä 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 刂 一 0 用 商 壳 。",
+                     "10:45:12.414   [t24] hostdesc   SUB hwnd=0x3A012A pid=28092 tid=2448 cls=\u0027Static\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x410A6C owner=0x0 rootOwner=0x410A6C style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+                     "10:45:12.571 GTBox 日志关键行（关闭前）：\n[10:44:44] INFO  [接管检查] 扫描 260 个进程，可读路径 243，同名 0，未命中 Game.exe\n[10:44:44] INFO  [启动器追踪] 启动前快照：可见进程 260 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[10:44:45] INFO  嵌入宽高比：客户区 1.778，窗口 1.686，启动 1.778 → 按设计比例等比处理\n[10:44:49] INFO  嵌入尺寸回退：请求 800×600 未被采纳（实际 960×540，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (152,141)，仅 SWP_NOSIZE 定位（结果=True）",
+                     "10:45:13.332 关闭测试：host-UIA-关闭 0x410A6C sent=True；隔离游戏进程=19384",
+                     "10:45:17.018 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=28092",
+                     "10:45:17.020 关闭观察毫秒：gameGoneMs=944 hostGoneMs=944 mainForegroundMs=944",
+                     "10:45:17.359 finally 清理本次验收 GTBox PID=28092"
+                 ],
+    "close":  {
+                  "hostHwnd":  "0x410A6C",
+                  "hostHwnds":  [
+                                    4262508
+                                ],
+                  "gamePidsBeforeClose":  [
+                                              19384
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "action":  "host-UIA-关闭 0x410A6C",
+                  "sent":  true,
+                  "actionAt":  "2026-12-23T10:45:13.3315132+08:00",
+                  "observeMs":  1826,
+                  "gameGoneMs":  944,
+                  "hostGoneMs":  944,
+                  "mainForegroundMs":  944,
+                  "observeTargetSec":  18,
+                  "samples":  [
+                                  {
+                                      "ms":  352,
+                                      "liveGamePids":  [
+                                                           19384
+                                                       ],
+                                      "hostAlive":  true,
+                                      "hostVisibleTitles":  [
+                                                                "GTBox · 変態兎頭巾"
+                                                            ],
+                                      "mainIsForeground":  false,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x410A6C"
+                                  },
+                                  {
+                                      "ms":  949,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0x70DA8"
+                                  }
+                              ],
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0x70DA8",
+                                          "pid":  28092,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "foregroundAfterIsOwnPid":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-23T10:45:15.5103523+08:00",
+                  "appAlive":  true,
+                  "appPid":  28092,
+                  "appPath":  "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-23T10:45:17.0219931+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  28092
+                },
+    "error":  "",
+    "status":  "observed",
+    "waitedForFreeSec":  0,
+    "otherVisibleAppsBefore":  [
+                                   {
+                                       "ProcessId":  2004,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  2172,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  16540,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3316,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3640,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  5064,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   }
+                               ],
+    "host":  {
+                 "hwnd":  "0x410A6C",
+                 "hwndValue":  4262508,
+                 "pid":  28092,
+                 "process":  "GTBox",
+                 "title":  "GTBox · 変態兎頭巾",
+                 "cls":  "HwndWrapper[GTBox;;1da7de9c-e0cf-4ae0-a376-0fa76a37826a]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x70DA8",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "observedAtSec":  24.22,
+    "actions":  [
+
+                ],
+    "wait":  {
+                 "elapsedSec":  28.38,
+                 "hostAtSec":  0.62,
+                 "electronGameAtSec":  -1,
+                 "observedAtSec":  24.22,
+                 "observed":  true,
+                 "electronPanelDone":  false
+             },
+    "logKeyLines":  [
+                        "[10:44:44] INFO  [接管检查] 扫描 260 个进程，可读路径 243，同名 0，未命中 Game.exe",
+                        "[10:44:44] INFO  [启动器追踪] 启动前快照：可见进程 260 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+                        "[10:44:45] INFO  嵌入宽高比：客户区 1.778，窗口 1.686，启动 1.778 → 按设计比例等比处理",
+                        "[10:44:49] INFO  嵌入尺寸回退：请求 800×600 未被采纳（实际 960×540，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (152,141)，仅 SWP_NOSIZE 定位（结果=True）"
+                    ],
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-23T10:45:18.4925466+08:00"
+}

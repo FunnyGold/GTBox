@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 MagicaI MonstergirIs Academy agical Monstergirls 众 匚 “ 已 酐 丿 ： 父 二 00A2 翎
+BOX	10	5	227	16	0 MagicaI MonstergirIs Academy
+BOX	25	832	139	13	agical Monstergirls 众 匚 “
+BOX	998	8	139	11	已 酐 丿 ： 父 二 00A2 翎

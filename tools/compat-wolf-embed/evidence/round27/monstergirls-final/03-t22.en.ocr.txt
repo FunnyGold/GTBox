@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=Magical Monstergirls Academy agical Monstergirls Acm
+BOX	35	8	202	11	Magical Monstergirls Academy
+BOX	25	832	139	13	agical Monstergirls Acm

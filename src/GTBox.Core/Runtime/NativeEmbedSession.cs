@@ -653,7 +653,7 @@ public sealed class NativeEmbedSession : IDisposable
             _lastX = (hostCr.Right - hostCr.Left - _lastWidth) / 2;
             _lastY = (hostCr.Bottom - hostCr.Top - _lastHeight) / 2;
         }
-        MoveWindow(GameHwnd, _lastX, _lastY, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
+        ApplyPlacement(_lastX, _lastY, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
         SetForegroundWindow(GameHwnd);
         return (true, "已嵌入游戏窗口");
     }
@@ -664,6 +664,72 @@ public sealed class NativeEmbedSession : IDisposable
     // P1-Kirikiri：画面不随窗口缩放的引擎 → 固定为嵌入前原生客户区尺寸，在宿主面板内居中。
     private bool _keepNativeClientSize;
     private int _nativeClientWidth, _nativeClientHeight;
+    // Round27：请求缩放后实际尺寸不符（如 WOLF 2.23 固定 960×540 并附带自己的位置偏移）→ 仅按实际原生尺寸居中、只发 SWP_NOSIZE。
+    private bool _nativeSizeOnly;
+
+    /// <summary>请求尺寸与实际窗口尺寸差超过该容差即视为窗口拒绝了缩放；4px 容纳取整/边框 1–2px。</summary>
+    public const int NativeSizeFallbackTolerance = 4;
+
+    /// <summary>纯判定：请求的宽或高与实际相差超过容差（实际/请求无效时为 false）。</summary>
+    public static bool ShouldUseNativeSizeFallback(int requestedWidth, int requestedHeight, int actualWidth, int actualHeight)
+        => requestedWidth > 0 && requestedHeight > 0 && actualWidth > 0 && actualHeight > 0 &&
+           (Math.Abs(actualWidth - requestedWidth) > NativeSizeFallbackTolerance ||
+            Math.Abs(actualHeight - requestedHeight) > NativeSizeFallbackTolerance);
+
+    /// <summary>纯计算：实际原生窗口在宿主客户区内居中；宿主/实际无效返回 (0,0)。大于宿主时允许负偏移（两侧裁切）。</summary>
+    public static (int x, int y) CenterNativeInHost(int hostWidth, int hostHeight, int actualWidth, int actualHeight)
+        => hostWidth <= 0 || hostHeight <= 0 || actualWidth <= 0 || actualHeight <= 0
+            ? (0, 0)
+            : ((hostWidth - actualWidth) / 2, (hostHeight - actualHeight) / 2);
+
+    private bool TryGetHostSize(out int width, out int height)
+    {
+        width = height = 0;
+        if (HostHwnd == IntPtr.Zero || !GetClientRect(HostHwnd, out var hc)) return false;
+        width = hc.Right - hc.Left;
+        height = hc.Bottom - hc.Top;
+        return width > 0 && height > 0;
+    }
+
+    /// <summary>
+    /// 固定尺寸窗口（请求缩放被引擎拒绝过）：不再请求改尺寸，按当前实际窗口尺寸在宿主客户区内居中，只发 SWP_NOSIZE 定位。
+    /// </summary>
+    private bool RepositionNativeActualSize()
+    {
+        if (!IsEmbedded || GameHwnd == IntPtr.Zero) return false;
+        if (!GetWindowRect(GameHwnd, out var actual) || actual.Right <= actual.Left || actual.Bottom <= actual.Top) return false;
+        if (!TryGetHostSize(out var hostW, out var hostH)) return false;
+        var aw = actual.Right - actual.Left;
+        var ah = actual.Bottom - actual.Top;
+        var (cx, cy) = CenterNativeInHost(hostW, hostH, aw, ah);
+        _lastWidth = aw;
+        _lastHeight = ah;
+        _lastX = cx;
+        _lastY = cy;
+        return SetWindowPos(GameHwnd, IntPtr.Zero, cx, cy, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+
+    /// <summary>
+    /// 统一摆放出口：先按请求尺寸 MoveWindow；读回实际窗口尺寸，若被拒绝（固定尺寸窗口，如 WOLF 2.23）则转为原生尺寸居中回退，
+    /// 只发 SWP_NOSIZE。其它引擎 resize 生效 → 不进回退、行为与原 MoveWindow 完全一致。
+    /// </summary>
+    private bool ApplyPlacement(int x, int y, int width, int height, bool repaint)
+    {
+        if (!IsEmbedded || GameHwnd == IntPtr.Zero) return false;
+        if (_nativeSizeOnly) return RepositionNativeActualSize();
+        var moved = MoveWindow(GameHwnd, x, y, width, height, repaint);
+        if (!GetWindowRect(GameHwnd, out var actual) || actual.Right <= actual.Left || actual.Bottom <= actual.Top)
+            return moved;
+        var actualW = actual.Right - actual.Left;
+        var actualH = actual.Bottom - actual.Top;
+        if (!ShouldUseNativeSizeFallback(width, height, actualW, actualH)) return moved;
+        _nativeSizeOnly = true;
+        var ok = RepositionNativeActualSize();
+        // shortcut: 4px 容差 + 不区分 DPI 虚拟化/多显示器；只在 1:1 实测（WOLF 2.23 960×540）验证，若高 DPI 下其它固定尺寸出现误判再按进程 DPI 换算容差。
+        Log.Info($"嵌入尺寸回退：请求 {width}×{height} 未被采纳（实际 {actualW}×{actualH}，固定尺寸窗口）→ " +
+                 $"按原生尺寸在宿主内居中 ({_lastX},{_lastY})，仅 SWP_NOSIZE 定位（结果={ok}）");
+        return ok;
+    }
 
     private static bool IsWindowClass(IntPtr hwnd, string expectedClassName)
     {
@@ -925,7 +991,7 @@ public sealed class NativeEmbedSession : IDisposable
             SetWindowLongPtr(GameHwnd, GWL_STYLE, new IntPtr(style));
             SetWindowPos(GameHwnd, IntPtr.Zero, 0, 0, 0, 0,
                 SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
-            MoveWindow(GameHwnd, _lastX, _lastY, _lastWidth, _lastHeight, true);
+            ApplyPlacement(_lastX, _lastY, _lastWidth, _lastHeight, true);
         }
         catch { }
     }
@@ -969,7 +1035,7 @@ public sealed class NativeEmbedSession : IDisposable
         _lastX = box.x;
         _lastY = box.y;
         if (!IsEmbedded) return;
-        try { MoveWindow(GameHwnd, _lastX, _lastY, box.width, box.height, true); } catch { }
+        try { ApplyPlacement(_lastX, _lastY, box.width, box.height, true); } catch { }
     }
 
     /// <summary>
@@ -982,6 +1048,8 @@ public sealed class NativeEmbedSession : IDisposable
     {
         var sent = new List<(int, int)>();
         if (!IsEmbedded) return sent;
+        // 固定尺寸窗口：抖尺寸只会被引擎改回并附带错位；直接重新居中一次，不做尺寸变化。
+        if (_nativeSizeOnly) { RepositionNativeActualSize(); return sent; }
         var targetW = Math.Max(64, _lastWidth);
         var targetH = Math.Max(64, _lastHeight);
         foreach (var (w, h) in RelayoutPlan(targetW, targetH, rounds))
@@ -995,7 +1063,7 @@ public sealed class NativeEmbedSession : IDisposable
             catch { break; }
         }
         // 最后一定落回目标尺寸
-        try { MoveWindow(GameHwnd, _lastX, _lastY, targetW, targetH, true); } catch { }
+        try { ApplyPlacement(_lastX, _lastY, targetW, targetH, true); } catch { }
         return sent;
     }
 
@@ -1006,6 +1074,7 @@ public sealed class NativeEmbedSession : IDisposable
     public void ApplyRelayoutStep(int width, int height)
     {
         if (!IsEmbedded) return;
+        if (_nativeSizeOnly) { RepositionNativeActualSize(); return; }
         try { MoveWindow(GameHwnd, _lastX, _lastY, Math.Max(64, width), Math.Max(64, height), true); } catch { }
     }
 
@@ -1730,7 +1799,7 @@ public sealed class NativeEmbedSession : IDisposable
         WS_BORDER = 0x00800000, WS_DLGFRAME = 0x00400000,
         WS_CHILD = 0x40000000, WS_VISIBLE = 0x10000000, WS_CLIPCHILDREN = 0x02000000, WS_CLIPSIBLINGS = 0x04000000;
     private const int SW_SHOW = 5;
-    private const uint SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_NOZORDER = 0x0004, SWP_FRAMECHANGED = 0x0020;
+    private const uint SWP_NOSIZE = 0x0001, SWP_NOMOVE = 0x0002, SWP_NOZORDER = 0x0004, SWP_NOACTIVATE = 0x0010, SWP_FRAMECHANGED = 0x0020;
     /// <summary>ShowWindow：还原被最大化的窗口。</summary>
     private const int SW_RESTORE = 9;
     /// <summary>标准带边框窗口样式（去掉 WS_POPUP 后用它恢复边框）。</summary>

@@ -96,6 +96,29 @@ public static partial class SelfTest
         Check("内嵌尺寸：离谱比例不可信",
             !EmbedDisplay.IsTrustworthyAspect(5.0, 1.0) && !EmbedDisplay.IsTrustworthyAspect(0, 1.0), "ok");
 
+        // ⑦c Round27：固定尺寸窗口回退纯判定/居中（真实 WOLF 2.23：带尺寸 MoveWindow 同步被改回 960×540 + 自身偏移；仅 SWP_NOSIZE 定位有效）
+        Check("内嵌尺寸：请求尺寸与实际不符才判为回退（1264×711→960×540、800×600→960×540 是；尺寸一致否）",
+            NativeEmbedSession.ShouldUseNativeSizeFallback(1264, 711, 960, 540)
+            && NativeEmbedSession.ShouldUseNativeSizeFallback(800, 600, 960, 540)
+            && !NativeEmbedSession.ShouldUseNativeSizeFallback(1264, 711, 1264, 711)
+            && !NativeEmbedSession.ShouldUseNativeSizeFallback(960, 540, 960, 540)
+            && !NativeEmbedSession.ShouldUseNativeSizeFallback(0, 711, 960, 540)
+            && !NativeEmbedSession.ShouldUseNativeSizeFallback(1264, 711, 0, 0), "ok");
+        Check("内嵌尺寸：回退判定容差 4px（差 4 不算拒绝；差 5 才回退）",
+            !NativeEmbedSession.ShouldUseNativeSizeFallback(1264, 711, 1260, 707)
+            && NativeEmbedSession.ShouldUseNativeSizeFallback(1264, 711, 1259, 711)
+            && NativeEmbedSession.ShouldUseNativeSizeFallback(1264, 711, 1264, 706), "4px ok / 5px fallback");
+        var wolfCenter = NativeEmbedSession.CenterNativeInHost(1264, 822, 960, 540);
+        var fitCenter = NativeEmbedSession.CenterNativeInHost(1264, 711, 1264, 711);
+        Check("内嵌尺寸：实际 960×540 在 H 容器 1264×822 内居中到 (152,141)；刚好铺满时 (0,0)",
+            wolfCenter.x == 152 && wolfCenter.y == 141 && fitCenter.x == 0 && fitCenter.y == 0,
+            $"({wolfCenter.x},{wolfCenter.y}) / ({fitCenter.x},{fitCenter.y})");
+        var bigCenter = NativeEmbedSession.CenterNativeInHost(1264, 822, 1300, 900);
+        var zeroCenter = NativeEmbedSession.CenterNativeInHost(0, 822, 960, 540);
+        Check("内嵌尺寸：实际大于宿主允许负偏移居中裁切；宿主/实际无效回 (0,0)",
+            bigCenter.x == -18 && bigCenter.y == -39 && zeroCenter.x == 0 && zeroCenter.y == 0
+            && NativeEmbedSession.CenterNativeInHost(1264, 822, 0, 540) == (0, 0), $"({bigCenter.x},{bigCenter.y})");
+
         // ⑧ 极窄面板不会算出 0 宽高
         var tiny = EmbedDisplay.Fit(1920, 1080, 500, 100, false);
         Check("内嵌尺寸：极端比例下宽高不为 0", tiny.width > 0 && tiny.height > 0,
