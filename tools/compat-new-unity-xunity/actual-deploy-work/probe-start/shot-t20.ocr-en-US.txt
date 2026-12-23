@@ -1,0 +1,16 @@
+ENGINE=en-US
+TEXT=New The looming shape of the Bastion is finally in sight. Two brothers stand ready to unlock its many doors and unseal the mysteries of this forgotten place... Gall Hig h Scores edits v6d uit DisWh'då1ede:
+BOX	176	66	59	22	New
+BOX	141	183	291	30	The looming shape of
+BOX	20	220	373	30	the Bastion is finally in sight.
+BOX	20	257	377	30	Two brothers stand ready to
+BOX	22	294	347	30	unlock its many doors and
+BOX	22	331	359	30	unseal the mysteries of this
+BOX	21	368	224	30	forgotten place...
+BOX	1372	58	47	24	Gall
+BOX	1615	59	43	29	Hig
+BOX	1521	95	110	24	h Scores
+BOX	1764	98	79	29	edits
+BOX	1820	174	60	30	v6d
+BOX	81	1008	32	23	uit
+BOX	228	997	169	29	DisWh'då1ede:

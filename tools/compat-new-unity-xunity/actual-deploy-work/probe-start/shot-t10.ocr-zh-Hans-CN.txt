@@ -1,0 +1,18 @@
+ENGINE=zh-Hans-CN
+TEXT=〖 GT 译 〗 N ew [GT 译 〗 The looming shape Of the Bastion is finally in sight. TWO brothers sta n d ready tO unlock its many doors and unseal the mysteries Of this fO rg Otte n place... [GT 译 〗 Gall 〖 GT 译 〗 Hig h Scores ()T 译 〗 C edits v6d [GT 译 〗 (dfi%üull DisWMdå1ede:
+BOX	68	64	167	27	〖 GT 译 〗 N ew
+BOX	36	183	396	30	[GT 译 〗 The looming shape Of
+BOX	20	220	373	30	the Bastion is finally in sight.
+BOX	20	257	377	30	TWO brothers sta n d ready tO
+BOX	22	294	347	30	unlock its many doors and
+BOX	22	331	359	30	unseal the mysteries Of this
+BOX	21	368	224	30	fO rg Otte n place...
+BOX	1266	58	153	27	[GT 译 〗 Gall
+BOX	1507	58	151	30	〖 GT 译 〗 Hig
+BOX	1521	95	110	24	h Scores
+BOX	1727	49	158	35	()T 译 〗 C
+BOX	1764	98	79	29	edits
+BOX	1820	174	60	30	v6d
+BOX	40	970	90	27	[GT 译 〗
+BOX	249	961	145	34	(dfi%üull
+BOX	228	997	169	29	DisWMdå1ede:

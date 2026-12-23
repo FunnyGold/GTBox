@@ -1,0 +1,14 @@
+ENGINE=zh-Hans-CN
+TEXT=〖 GT 译 〗 N ew [GT 译 〗 Gall 10 〖 GT 译 〗 Sta rt 〖 GT 译 〗 Hig h Scores ()T 译 〗 C edits v6d [GT 译 〗 (dfi%üull DisWMdå1ede:
+BOX	68	64	167	27	〖 GT 译 〗 N ew
+BOX	1266	58	153	27	[GT 译 〗 Gall
+BOX	1122	663	19	17	10
+BOX	991	820	168	27	〖 GT 译 〗 Sta rt
+BOX	1507	58	151	30	〖 GT 译 〗 Hig
+BOX	1521	95	110	24	h Scores
+BOX	1727	49	158	35	()T 译 〗 C
+BOX	1764	98	79	29	edits
+BOX	1820	174	60	30	v6d
+BOX	40	970	90	27	[GT 译 〗
+BOX	249	961	145	34	(dfi%üull
+BOX	228	997	169	29	DisWMdå1ede:

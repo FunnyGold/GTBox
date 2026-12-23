@@ -1,5 +1,5 @@
 ﻿#requires -Version 5.1
-# H1.87.39 真实库直接注入：H 安装版 + E:\Other\Game 真实 exe（不复制游戏）；data/home/evidence 仅在新 audit 目录。
+# H1.87.40 真实库直接注入：H 安装版 + E:\Other\Game 真实 exe（不复制游戏）；data/home/evidence 仅在新 audit 目录。
 # 支持多时点采样、子窗裁切 OCR、真实点击/按键/滚轮；只读 H 安装 exe，数据全部隔离。
 param(
     [Parameter(Mandatory = $true)][string]$Key,
@@ -73,6 +73,9 @@ $samples = @{
     'hadal'      = @{ relExe = 'Project Hadal V0.3141.exe'; engine = 'godot'; engineName = 'Godot'; title = 'Project Hadal V0.2.5'; observe = 22.0 }
     'erodungeons'= @{ absExe = 'E:\Other\Game\合集\老画风\EroDungeons\PC\EroDungeons.exe'; engine = 'godot'; engineName = 'Godot'; title = 'EroDungeons'; observe = 22.0 }
     'mazecave2'  = @{ absExe = 'E:\Other\Game\合集\New\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\RJ01432892\Maze Cave 2\Maze_Cave_2.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Maze Cave 2'; observe = 22.0 }
+    'coc2'       = @{ absExe = 'E:\Other\Game\合集\老画风\COC2 Package\CoC II.exe'; engine = 'electron'; engineName = 'Electron'; title = 'COC2 Package / CoC II'; observe = 22.0 }
+    'monstergirls'= @{ absExe = 'E:\Other\Game\SLG\[SLG.官中] 魔法兽娘学院 - Magical Monstergirls Academy\Ma3.0.2\Magical Monstergirls Academy.exe'; engine = 'generic'; engineName = '自定义/未识别引擎（通用文本）'; title = 'Magical Monstergirls Academy'; observe = 22.0 }
+    'hentaiusagi'= @{ absExe = 'E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12\Game.exe'; engine = 'generic'; engineName = '自定义/未识别引擎（通用文本）'; title = '変態兎頭巾'; observe = 22.0 }
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]
@@ -89,9 +92,9 @@ if ($s.ContainsKey('absExe')) {
 if (-not (Test-Path -LiteralPath $gameExe)) { throw "目标游戏 exe 不存在：$gameExe" }
 $gameRootSlash = [IO.Path]::GetFullPath($gameRoot).TrimEnd('\') + '\'
 $tagSuffix = if ($Tag) { "-$Tag" } else { '' }
-$dataDir = Join-Path $runnerRoot "data\$Key-h18739$tagSuffix"
-$homeDir = Join-Path $runnerRoot "home\$Key-h18739$tagSuffix"
-$evDir = Join-Path $runnerRoot "evidence\$Key-h18739$tagSuffix"
+$dataDir = Join-Path $runnerRoot "data\$Key-h18740$tagSuffix"
+$homeDir = Join-Path $runnerRoot "home\$Key-h18740$tagSuffix"
+$evDir = Join-Path $runnerRoot "evidence\$Key-h18740$tagSuffix"
 
 function Assert-OurPath([string]$p) {
     $full = [IO.Path]::GetFullPath($p)

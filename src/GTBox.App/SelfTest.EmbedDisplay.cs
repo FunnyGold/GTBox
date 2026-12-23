@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.IO;
+using System.Runtime.InteropServices;
 using GTBox.Core.Runtime;
 
 namespace GTBox.App;
@@ -142,5 +144,79 @@ public static partial class SelfTest
             && !NativeEmbedSession.ShouldKillPendingLaunch(true, 111, 0, 500, 500, true, false)
             && !NativeEmbedSession.ShouldKillPendingLaunch(false, 0, 123, 999, 500, false, false)
             && !NativeEmbedSession.ShouldKillPendingLaunch(true, 111, 222, 999, 500, true, true), "ok");
+
+        // ⑫ Win32 CREATE_SUSPENDED 挂起子进程（1 线程、CPU0，模拟卡创建态）：
+        //   A) ForceTerminateProcess 创建时间不符必须拒绝，匹配时用 OpenProcess/GetProcessTimes/TerminateProcess 终止；
+        //   B) KillOwnedProcessNow 包装（.NET Kill(true) 失败/超时后 fallback）同样能终止挂起子进程。
+        Process? suspendedA = null, suspendedB = null;
+        PROCESS_INFORMATION piA = default, piB = default;
+        try
+        {
+            var cmdExe = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+            suspendedA = StartSuspended(cmdExe, out piA);
+            Check("关闭清理：CREATE_SUSPENDED 创建挂起合成子进程（1 线程未运行）",
+                suspendedA is not null && piA.hThread != IntPtr.Zero && suspendedA.Threads.Count == 1 && suspendedA.HasExited == false,
+                suspendedA is null ? "创建失败" : $"pid={suspendedA.Id} threads={suspendedA.Threads.Count}");
+            if (suspendedA is not null)
+            {
+                var ftA = NativeEmbedSession.GetProcessStartFileTime(suspendedA.Id);
+                var rejected = NativeEmbedSession.ForceTerminateProcess(suspendedA, ftA + 1, out var badDetail);
+                Check("关闭清理：Win32 fallback 创建时间不符时拒绝终止挂起子进程（防 PID 复用）",
+                    ftA != 0 && !rejected && !suspendedA.HasExited, badDetail);
+                var forced = NativeEmbedSession.ForceTerminateProcess(suspendedA, ftA, out var forceDetail);
+                Check("关闭清理：Win32 fallback 终止挂起子进程并等待退出（TerminateProcess）",
+                    forced && (suspendedA.WaitForExit(2000) || suspendedA.HasExited), forceDetail);
+            }
+            suspendedB = StartSuspended(cmdExe, out piB);
+            if (suspendedB is not null)
+            {
+                var ftB = NativeEmbedSession.GetProcessStartFileTime(suspendedB.Id);
+                var killed = NativeEmbedSession.KillOwnedProcessNow(suspendedB, ftB, out var killDetail);
+                Check("关闭清理：KillOwnedProcessNow 终止挂起子进程（.NET Kill(true) 或 Win32 fallback）",
+                    killed && (suspendedB.WaitForExit(2000) || suspendedB.HasExited), killDetail);
+            }
+            else Check("关闭清理：KillOwnedProcessNow 终止挂起子进程（.NET Kill(true) 或 Win32 fallback）", false, "CREATE_SUSPENDED 失败");
+        }
+        catch (Exception ex) { Check("关闭清理：CREATE_SUSPENDED 合成自检", false, ex.Message); }
+        finally
+        {
+            try { suspendedA?.Dispose(); } catch { }
+            try { suspendedB?.Dispose(); } catch { }
+            if (piA.hThread != IntPtr.Zero) CloseHandle(piA.hThread);
+            if (piA.hProcess != IntPtr.Zero) { try { TerminateProcess(piA.hProcess, 1); } catch { } CloseHandle(piA.hProcess); }
+            if (piB.hThread != IntPtr.Zero) CloseHandle(piB.hThread);
+            if (piB.hProcess != IntPtr.Zero) { try { TerminateProcess(piB.hProcess, 1); } catch { } CloseHandle(piB.hProcess); }
+        }
     }
+
+    private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)
+    {
+        pi = default;
+        var si = new STARTUPINFOW { cb = Marshal.SizeOf<STARTUPINFOW>() };
+        var cmd = new System.Text.StringBuilder("\"" + exePath + "\" /c exit 0");
+        if (!CreateProcessW(null, cmd, IntPtr.Zero, IntPtr.Zero, false, TEST_CREATE_SUSPENDED, IntPtr.Zero, null, ref si, out pi))
+        {
+            pi = default;
+            return null;
+        }
+        return Process.GetProcessById(pi.dwProcessId);
+    }
+
+    private const uint TEST_CREATE_SUSPENDED = 0x00000004;
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct STARTUPINFOW
+    {
+        public int cb;
+        public IntPtr lpReserved, lpDesktop, lpTitle;
+        public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+        public short wShowWindow, cbReserved2;
+        public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PROCESS_INFORMATION { public IntPtr hProcess, hThread; public int dwProcessId, dwThreadId; }
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool CreateProcessW(string? lpApplicationName, System.Text.StringBuilder lpCommandLine, IntPtr lpProcessAttributes, IntPtr lpThreadAttributes,
+        bool bInheritHandles, uint dwCreationFlags, IntPtr lpEnvironment, string? lpCurrentDirectory, ref STARTUPINFOW lpStartupInfo, out PROCESS_INFORMATION lpProcessInformation);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern bool TerminateProcess(IntPtr hProcess, uint uExitCode);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern bool CloseHandle(IntPtr hObject);
 }

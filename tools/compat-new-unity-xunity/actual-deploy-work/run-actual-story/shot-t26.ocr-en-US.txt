@@ -1,0 +1,6 @@
+ENGINE=en-US
+TEXT=Ben: Oh. Well, there it is. (GTi*) Skip
+BOX	728	19	68	35	Ben:
+BOX	969	43	359	62	Oh. Well, there it is.
+BOX	1728	984	94	39	(GTi*)
+BOX	1742	1028	59	34	Skip

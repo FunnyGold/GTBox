@@ -1,0 +1,12 @@
+ENGINE=en-US
+TEXT=uit New DisWh'då1ede: Gall Hig h Scores edits v6d 10T/O Start
+BOX	81	1008	32	23	uit
+BOX	176	66	59	22	New
+BOX	228	997	169	29	DisWh'då1ede:
+BOX	1372	58	47	24	Gall
+BOX	1615	59	43	29	Hig
+BOX	1521	95	110	24	h Scores
+BOX	1764	98	79	29	edits
+BOX	1820	174	60	30	v6d
+BOX	1122	663	44	17	10T/O
+BOX	1098	821	61	23	Start

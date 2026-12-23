@@ -1,0 +1,459 @@
+{
+  "H18740": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "productVersion": "1.87.40+eef3b2737123237d72d5a81a62398c754d8d3e65",
+    "sha256": "48D28278289731DDD2E84439C2DB51A29A224D201EA8705E762B4C53A460FF60"
+  },
+  "tool": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-library-triage5\\run-actual-host.ps1 (h18740 direct absExe, no copies/backups)",
+  "samples": {
+    "coc2_r1": {
+      "external_evidence_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\coc2-h18740",
+      "quality": "observed_not_embedded_host_absent_residual_then_cleanup",
+      "hBefore": {
+        "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "length": 72138799,
+        "lastWriteTime": "2026-12-23T07:21:34.0000000+08:00",
+        "fileVersion": "1.87.40.0",
+        "productVersion": "1.87.40+eef3b2737123237d72d5a81a62398c754d8d3e65",
+        "sha256": "48D28278289731DDD2E84439C2DB51A29A224D201EA8705E762B4C53A460FF60"
+      },
+      "status": "not-observed",
+      "appPid": 26420,
+      "gameExe": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+      "main": {
+        "hwnd": "0xB3024A",
+        "hwndValue": 11731530,
+        "pid": 26420,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台",
+        "cls": "HwndWrapper[GTBox;;b2c107a4-1feb-4467-b8cc-d35d2848e6c5]",
+        "visible": true,
+        "enabled": true,
+        "iconic": false,
+        "zoomed": false,
+        "isTopLevel": true,
+        "parent": "0x0",
+        "owner": "0x0",
+        "style": "0x160F0000",
+        "exStyle": "0x00040100",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "client": [
+          0,
+          0,
+          1280,
+          860
+        ],
+        "clientScreen": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      },
+      "clickedInjectRun": true,
+      "hostWindowsSeen": [],
+      "hiddenTopWindows": [
+        {
+          "t": 1.12,
+          "kind": "overlay",
+          "window": {
+            "hwnd": "0x380D30",
+            "hwndValue": 3673392,
+            "pid": 26420,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层",
+            "cls": "HwndWrapper[GTBox;;1d6490f4-2664-4946-871e-95f7e9b6ac41]",
+            "visible": true,
+            "enabled": true,
+            "iconic": false,
+            "zoomed": false,
+            "isTopLevel": true,
+            "parent": "0x0",
+            "owner": "0xB3024A",
+            "style": "0x16080000",
+            "exStyle": "0x00080008",
+            "rect": [
+              1842,
+              54,
+              64,
+              44
+            ],
+            "client": [
+              0,
+              0,
+              64,
+              44
+            ],
+            "clientScreen": [
+              1842,
+              54,
+              64,
+              44
+            ]
+          }
+        }
+      ],
+      "embedded": null,
+      "stage_keys": [
+        "tree-5d772c"
+      ],
+      "processes": [
+        {
+          "pid": 11448,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1608 /prefetch:2",
+          "firstSeenSec": 63.01,
+          "lastSeenSec": 65.9
+        },
+        {
+          "pid": 26820,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54488",
+          "firstSeenSec": 61.82,
+          "lastSeenSec": 65.9
+        },
+        {
+          "pid": 20292,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=2004 /prefetch:8",
+          "firstSeenSec": 63.69,
+          "lastSeenSec": 65.9
+        },
+        {
+          "pid": 21264,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54488 --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2460 /prefetch:1",
+          "firstSeenSec": 63.69,
+          "lastSeenSec": 65.9
+        }
+      ],
+      "close": {
+        "sent": false,
+        "gameGoneMs": -1,
+        "hostGoneMs": 304,
+        "mainForegroundMs": -1,
+        "returnedToMain": false,
+        "foregroundAfterIsOwnPid": false,
+        "foregroundAfter": {
+          "hwnd": "0x2A02E2",
+          "pid": 26820,
+          "process": "CoC II",
+          "title": "CoC2"
+        }
+      },
+      "after_residualGameProcesses": [
+        {
+          "ProcessId": 26820,
+          "ParentProcessId": 26420,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54488"
+        },
+        {
+          "ProcessId": 11448,
+          "ParentProcessId": 26820,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1608 /prefetch:2"
+        },
+        {
+          "ProcessId": 20292,
+          "ParentProcessId": 26820,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=2004 /prefetch:8"
+        },
+        {
+          "ProcessId": 21264,
+          "ParentProcessId": 26820,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54488 --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2460 /prefetch:1"
+        }
+      ],
+      "finally": {
+        "at": "2026-12-23T07:47:35.2067038+08:00",
+        "killedGamePids": [
+          26820,
+          11448,
+          20292,
+          21264
+        ],
+        "killedAppPid": 26420
+      },
+      "finalResidual": [],
+      "timeline": [
+        "07:45:57.034 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.40+eef3b2737123237d72d5a81a62398c754d8d3e65 | FileVersion=1.87.40.0 | SHA256=48D28278289731DDD2E84439C2DB51A29A224D201EA8705E762B4C53A460FF60",
+        "07:45:58.706 实际启动进程 PID=26420 path='H:\\Game\\Other\\GTBox\\GTBox.exe' sha256=48D28278289731DDD2E84439C2DB51A29A224D201EA8705E762B4C53A460FF60 pathIsHInstall=True data=H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\coc2-h18740 APPDATA=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\coc2-h18740\\AppData\\Roaming TEMP=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\coc2-h18740\\Temp",
+        "07:45:59.957 主窗出现 t+1.2s：hwnd=0xB3024A pid=26420(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;b2c107a4-1feb-4467-b8cc-d35d2848e6c5]' title='GTBox — 游戏翻译工作台' parent=0x0",
+        "07:46:03.288 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+        "07:46:04.104 UIA 点击「注入运行」=True",
+        "07:46:05.744 t+1.12s 覆盖层：hwnd=0x380D30 pid=26420(GTBox) vis=True icon=False zoomed=False rect=1842,54,64,44 client=64x44 clientScreen=1842,54,64,44 class='HwndWrapper[GTBox;;1d6490f4-2664-4946-871e-95f7e9b6ac41]' title='GTBox 覆盖层' parent=0x0",
+        "07:47:06.240 t+61.82s 游戏/启动器进程出现：PID=26820 parent=26420 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54488'",
+        "07:47:07.455 t+63.01s 游戏/启动器进程出现：PID=11448 parent=26820 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1608 /prefetch:2'",
+        "07:47:07.674 t+63.01s 游戏 PID=26820 窗口树变化：",
+        "07:47:07.677     TOP hwnd=0x2A02E2 pid=26820 tid=2432 cls='Chrome_WidgetWin_1' title='coc2electron' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x2A02E2 style=0x16CF0000 ex=0x00000100 rect=0,0,1920,1080 client=1904x1041 clientOrigin=8,31",
+        "07:47:08.090 t+63.69s 游戏/启动器进程出现：PID=20292 parent=26820 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=2004 /prefetch:8'",
+        "07:47:08.093 t+63.69s 游戏/启动器进程出现：PID=21264 parent=26820 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54488 --field-trial-handle=1596,1214768445158926077,9251257644361532070,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2460 /prefetch:1'",
+        "07:47:11.243 关闭测试：宿主窗口已不存在",
+        "07:47:11.245 关闭测试：无宿主窗口可关 sent=False；隔离游戏进程=26820,11448,20292,21264",
+        "07:47:35.203 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[26820,11448,20292,21264] mainAfter.visible=True mainAfter.iconic=False mainFg=False fg='CoC2' pid=26820",
+        "07:47:35.205 关闭观察毫秒：gameGoneMs=-1 hostGoneMs=304 mainForegroundMs=-1",
+        "07:47:36.019 finally 清理隔离副本残留 PID=26820（仅测试副本）",
+        "07:47:36.039 finally 清理隔离副本残留 PID=11448（仅测试副本）",
+        "07:47:36.068 finally 清理隔离副本残留 PID=20292（仅测试副本）",
+        "07:47:36.116 finally 清理隔离副本残留 PID=21264（仅测试副本）",
+        "07:47:36.214 finally 清理本次验收 GTBox PID=26420"
+      ]
+    },
+    "coc2_r2": {
+      "external_evidence_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\coc2-h18740-r2",
+      "quality": "observed_not_embedded_host_absent_residual_then_cleanup",
+      "hBefore": {
+        "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+        "length": 72138799,
+        "lastWriteTime": "2026-12-23T07:21:34.0000000+08:00",
+        "fileVersion": "1.87.40.0",
+        "productVersion": "1.87.40+eef3b2737123237d72d5a81a62398c754d8d3e65",
+        "sha256": "48D28278289731DDD2E84439C2DB51A29A224D201EA8705E762B4C53A460FF60"
+      },
+      "status": "not-observed",
+      "appPid": 11564,
+      "gameExe": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+      "main": {
+        "hwnd": "0x590B1A",
+        "hwndValue": 5835546,
+        "pid": 11564,
+        "process": "GTBox",
+        "title": "GTBox — 游戏翻译工作台",
+        "cls": "HwndWrapper[GTBox;;b66be08b-a04c-4bb7-a053-ad6cd46e8f6b]",
+        "visible": true,
+        "enabled": true,
+        "iconic": false,
+        "zoomed": false,
+        "isTopLevel": true,
+        "parent": "0x0",
+        "owner": "0x0",
+        "style": "0x160F0000",
+        "exStyle": "0x00040100",
+        "rect": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "client": [
+          0,
+          0,
+          1280,
+          860
+        ],
+        "clientScreen": [
+          320,
+          110,
+          1280,
+          860
+        ]
+      },
+      "clickedInjectRun": true,
+      "hostWindowsSeen": [],
+      "hiddenTopWindows": [
+        {
+          "t": 0.61,
+          "kind": "overlay",
+          "window": {
+            "hwnd": "0xB40BF8",
+            "hwndValue": 11799544,
+            "pid": 11564,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层",
+            "cls": "HwndWrapper[GTBox;;510d836f-7277-4cf2-b19a-47c6f116f538]",
+            "visible": true,
+            "enabled": true,
+            "iconic": false,
+            "zoomed": false,
+            "isTopLevel": true,
+            "parent": "0x0",
+            "owner": "0x590B1A",
+            "style": "0x16080000",
+            "exStyle": "0x00080008",
+            "rect": [
+              78,
+              78,
+              64,
+              44
+            ],
+            "client": [
+              0,
+              0,
+              64,
+              44
+            ],
+            "clientScreen": [
+              78,
+              78,
+              64,
+              44
+            ]
+          }
+        }
+      ],
+      "embedded": null,
+      "stage_keys": [
+        "tree-ed346a",
+        "tree-cf0a09"
+      ],
+      "processes": [
+        {
+          "pid": 25196,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1972 /prefetch:8",
+          "firstSeenSec": 2.24,
+          "lastSeenSec": 149.62
+        },
+        {
+          "pid": 6888,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=62361 --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1",
+          "firstSeenSec": 2.24,
+          "lastSeenSec": 149.62
+        },
+        {
+          "pid": 25792,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1600 /prefetch:2",
+          "firstSeenSec": 2.24,
+          "lastSeenSec": 149.62
+        },
+        {
+          "pid": 20796,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --disable-gpu-sandbox --use-gl=disabled --gpu-vendor-id=32902 --gpu-device-id=16027 --gpu-sub-system-id=822876074 --gpu-revision=2 --gpu-driver-version=31.0.101.2140 --gpu-preferences=SAAAAAAAAADoAAAwAAAAAAAAAAAAAAAAAABgAAAQAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=2056 /prefetch:2",
+          "firstSeenSec": 122.17,
+          "lastSeenSec": 122.17
+        },
+        {
+          "pid": 28348,
+          "name": "CoC II.exe",
+          "path": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "cmd": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=62361",
+          "firstSeenSec": 1.34,
+          "lastSeenSec": 149.62
+        }
+      ],
+      "close": {
+        "sent": false,
+        "gameGoneMs": -1,
+        "hostGoneMs": 307,
+        "mainForegroundMs": -1,
+        "returnedToMain": false,
+        "foregroundAfterIsOwnPid": false,
+        "foregroundAfter": {
+          "hwnd": "0xB085C",
+          "pid": 28348,
+          "process": "CoC II",
+          "title": "CoC2"
+        }
+      },
+      "after_residualGameProcesses": [
+        {
+          "ProcessId": 28348,
+          "ParentProcessId": 11564,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=62361"
+        },
+        {
+          "ProcessId": 25792,
+          "ParentProcessId": 28348,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1600 /prefetch:2"
+        },
+        {
+          "ProcessId": 25196,
+          "ParentProcessId": 28348,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1972 /prefetch:8"
+        },
+        {
+          "ProcessId": 6888,
+          "ParentProcessId": 28348,
+          "Name": "CoC II.exe",
+          "ExecutablePath": "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+          "CommandLine": "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=62361 --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1"
+        }
+      ],
+      "finally": {
+        "at": "2026-12-23T07:54:26.0212369+08:00",
+        "killedGamePids": [
+          28348,
+          25792,
+          6888
+        ],
+        "killedAppPid": 11564
+      },
+      "finalResidual": [
+        {
+          "ProcessId": 11564,
+          "ParentProcessId": 27660,
+          "Name": "GTBox.exe",
+          "ExecutablePath": null
+        }
+      ],
+      "timeline": [
+        "07:51:26.223 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.40+eef3b2737123237d72d5a81a62398c754d8d3e65 | FileVersion=1.87.40.0 | SHA256=48D28278289731DDD2E84439C2DB51A29A224D201EA8705E762B4C53A460FF60",
+        "07:51:28.142 实际启动进程 PID=11564 path='H:\\Game\\Other\\GTBox\\GTBox.exe' sha256=48D28278289731DDD2E84439C2DB51A29A224D201EA8705E762B4C53A460FF60 pathIsHInstall=True data=H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\coc2-h18740-r2 APPDATA=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\coc2-h18740-r2\\AppData\\Roaming TEMP=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\coc2-h18740-r2\\Temp",
+        "07:51:30.016 主窗出现 t+1.8s：hwnd=0x590B1A pid=11564(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;b66be08b-a04c-4bb7-a053-ad6cd46e8f6b]' title='GTBox — 游戏翻译工作台' parent=0x0",
+        "07:51:33.577 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+        "07:51:34.405 UIA 点击「注入运行」=True",
+        "07:51:35.631 t+0.61s 覆盖层：hwnd=0xB40BF8 pid=11564(GTBox) vis=True icon=False zoomed=False rect=78,78,64,44 client=64x44 clientScreen=78,78,64,44 class='HwndWrapper[GTBox;;510d836f-7277-4cf2-b19a-47c6f116f538]' title='GTBox 覆盖层' parent=0x0",
+        "07:51:36.087 t+1.34s 游戏/启动器进程出现：PID=28348 parent=11564 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=62361'",
+        "07:51:36.524 t+1.34s 游戏 PID=28348 窗口树变化：",
+        "07:51:36.525     TOP hwnd=0xB085C pid=28348 tid=24984 cls='Chrome_WidgetWin_1' title='coc2electron' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0xB085C style=0x16CF0000 ex=0x00000100 rect=0,0,1920,1080 client=1904x1041 clientOrigin=8,31",
+        "07:51:36.994 t+2.24s 游戏/启动器进程出现：PID=25792 parent=28348 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1600 /prefetch:2'",
+        "07:51:36.996 t+2.24s 游戏/启动器进程出现：PID=25196 parent=28348 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1972 /prefetch:8'",
+        "07:51:36.999 t+2.24s 游戏/启动器进程出现：PID=6888 parent=28348 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=62361 --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1'",
+        "07:51:37.194 t+2.24s 游戏 PID=28348 窗口树变化：",
+        "07:51:37.196     TOP hwnd=0xB085C pid=28348 tid=24984 cls='Chrome_WidgetWin_1' title='CoC2' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0xB085C style=0x16CF0000 ex=0x00000100 rect=0,0,1920,1080 client=1904x1041 clientOrigin=8,31",
+        "07:51:37.198       SUB hwnd=0x40E72 pid=28348 tid=24984 cls='Chrome_RenderWidgetHostHWND' title='Chrome Legacy Window' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xB085C owner=0x0 rootOwner=0xB085C style=0x56300000 ex=0x00000020 rect=8,31,1904,1041 client=1904x1041 clientOrigin=8,31",
+        "07:51:37.199       SUB hwnd=0x40E74 pid=25792 tid=23868 cls='Intermediate D3D Window' title='' vis=True iconic=False zoomed=False enabled=False top=False depth=1 parent=0xB085C owner=0x0 rootOwner=0xB085C style=0x58000000 ex=0x00280024 rect=8,31,1904,1041 client=1904x1041 clientOrigin=8,31",
+        "07:53:36.870 t+122.17s 游戏/启动器进程出现：PID=20796 parent=28348 name='CoC II.exe' path='E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe' cmd='\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1584,1065221166862015343,17821885090026497703,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --disable-gpu-sandbox --use-gl=disabled --gpu-vendor-id=32902 --gpu-device-id=16027 --gpu-sub-system-id=822876074 --gpu-revision=2 --gpu-driver-version=31.0.101.2140 --gpu-preferences=SAAAAAAAAADoAAAwAAAAAAAAAAAAAAAAAABgAAAQAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=2056 /prefetch:2'",
+        "07:54:05.166 关闭测试：宿主窗口已不存在",
+        "07:54:05.168 关闭测试：无宿主窗口可关 sent=False；隔离游戏进程=28348,25792,25196,6888",
+        "07:54:26.017 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[28348,25792,25196,6888] mainAfter.visible=True mainAfter.iconic=False mainFg=False fg='CoC2' pid=28348",
+        "07:54:26.020 关闭观察毫秒：gameGoneMs=-1 hostGoneMs=307 mainForegroundMs=-1",
+        "07:54:26.315 finally 清理隔离副本残留 PID=28348（仅测试副本）",
+        "07:54:26.330 finally 清理隔离副本残留 PID=25792（仅测试副本）",
+        "07:54:26.359 finally 清理隔离副本残留 PID=6888（仅测试副本）",
+        "07:54:26.396 finally 清理本次验收 GTBox PID=11564"
+      ]
+    }
+  },
+  "not_run": {
+    "reason": "lead 07:55 ordered immediate stop/finish to release GUI for Chona; no second sample run; no rerun of COC2",
+    "backup_candidates_not_started": [
+      "Magical Monstergirls Academy (GameMaker)",
+      "変態兎頭巾 (WolfRPG)",
+      "SiNiSistar2 V1.2.1 (Unity IL2CPP; skipped as repack contains unknown baselib.dll/Mod/placeholder files - safety)"
+    ]
+  },
+  "side_effects": {
+    "COC2_Package_recent_modified_files_since_0745": 0,
+    "copies_or_backups_created": false
+  }
+}

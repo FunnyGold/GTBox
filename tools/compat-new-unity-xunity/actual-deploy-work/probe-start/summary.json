@@ -1,0 +1,180 @@
+{
+  "exe": "E:\\Other\\Game\\F95Zon\\未玩\\Bastion v6d - Win\\Bastion.exe",
+  "game": "E:\\Other\\Game\\F95Zon\\未玩\\Bastion v6d - Win",
+  "data": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-new-unity-xunity\\actual-deploy-work\\data-backend",
+  "port": 18821,
+  "startedAt": "2026-12-23 07:49:05",
+  "events": [
+    {
+      "t": 10.0,
+      "target": 10.0,
+      "alive": true,
+      "exitCode": null,
+      "windows": [
+        {
+          "cls": "UnityWndClass",
+          "title": "Bastion",
+          "visible": true
+        }
+      ],
+      "window": {
+        "hwnd": "0x2407aa",
+        "class": "UnityWndClass",
+        "title": "Bastion",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "foreground": true,
+      "foregroundTries": 1,
+      "shot": "shot-t10.png",
+      "pixels": {
+        "w": 1920,
+        "h": 1080,
+        "meanLuma": 21.2,
+        "stdLuma": 36.3,
+        "nonBlackRatio": 0.5225,
+        "brightRatio": 0.0501
+      },
+      "ocr_zh": {
+        "text": "〖 GT 译 〗 N ew [GT 译 〗 The looming shape Of the Bastion is finally in sight. TWO brothers sta n d ready tO unlock its many doors and unseal the mysteries Of this fO rg Otte n place... [GT 译 〗 Gall 〖 GT 译 〗 Hig h Scores ()T 译 〗 C edits v6d [GT 译 〗 (dfi%üull DisWMdå1ede:",
+        "ok": true,
+        "returncode": 0
+      },
+      "ocr_en": {
+        "text": "New The looming shape of the Bastion is finally in sight. Two brothers stand ready to unlock its many doors and unseal the mysteries of this forgotten place... Gall Hig h Scores edits v6d uit DisWh'då1ede:",
+        "ok": true,
+        "returncode": 0
+      }
+    },
+    {
+      "t": 15.0,
+      "target": 15.0,
+      "alive": true,
+      "exitCode": null,
+      "windows": [
+        {
+          "cls": "UnityWndClass",
+          "title": "Bastion",
+          "visible": true
+        }
+      ],
+      "window": {
+        "hwnd": "0x2407aa",
+        "class": "UnityWndClass",
+        "title": "Bastion",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "foreground": true,
+      "foregroundTries": 1,
+      "shot": "shot-t15.png",
+      "pixels": {
+        "w": 1920,
+        "h": 1080,
+        "meanLuma": 21.09,
+        "stdLuma": 36.55,
+        "nonBlackRatio": 0.5167,
+        "brightRatio": 0.0497
+      },
+      "ocr_zh": {
+        "text": "〖 GT 译 〗 N ew [GT 译 〗 The looming shape Of the Bastion is finally in sight. TWO brothers sta n d ready tO unlock its many doors and unseal the mysteries Of this fO rg Otte n place... [GT 译 〗 Gall 〖 GT 译 〗 Hig h Scores ()T 译 〗 C edits v6d [GT 译 〗 (dfi%üull DisWMdå1ede:",
+        "ok": true,
+        "returncode": 0
+      },
+      "ocr_en": {
+        "text": "New The looming shape of the Bastion is finally in sight. Two brothers stand ready to unlock its many doors and unseal the mysteries of this forgotten place... Gall Hig h Scores edits v6d uit DisWh'då1ede:",
+        "ok": true,
+        "returncode": 0
+      }
+    },
+    {
+      "t": 20.0,
+      "target": 20.0,
+      "alive": true,
+      "exitCode": null,
+      "windows": [
+        {
+          "cls": "UnityWndClass",
+          "title": "Bastion",
+          "visible": true
+        }
+      ],
+      "window": {
+        "hwnd": "0x2407aa",
+        "class": "UnityWndClass",
+        "title": "Bastion",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "foreground": true,
+      "foregroundTries": 1,
+      "shot": "shot-t20.png",
+      "pixels": {
+        "w": 1920,
+        "h": 1080,
+        "meanLuma": 21.09,
+        "stdLuma": 36.55,
+        "nonBlackRatio": 0.5167,
+        "brightRatio": 0.0497
+      },
+      "ocr_zh": {
+        "text": "〖 GT 译 〗 N ew [GT 译 〗 The looming shape Of the Bastion is finally in sight. TWO brothers sta n d ready tO unlock its many doors and unseal the mysteries Of this fO rg Otte n place... [GT 译 〗 Gall 〖 GT 译 〗 Hig h Scores ()T 译 〗 C edits v6d [GT 译 〗 (dfi%üull DisWMdå1ede:",
+        "ok": true,
+        "returncode": 0
+      },
+      "ocr_en": {
+        "text": "New The looming shape of the Bastion is finally in sight. Two brothers stand ready to unlock its many doors and unseal the mysteries of this forgotten place... Gall Hig h Scores edits v6d uit DisWh'då1ede:",
+        "ok": true,
+        "returncode": 0
+      }
+    }
+  ],
+  "backendPid": 28632,
+  "backendReady": true,
+  "pid": 27344,
+  "popenElapsedSeconds": 0.0,
+  "beforeClose": {
+    "alive": true,
+    "exitCode": null
+  },
+  "closeSent": true,
+  "afterClose": {
+    "alive": false,
+    "exitCode": 0,
+    "waitedSeconds": 0.4
+  },
+  "final": {
+    "gameAlive": false,
+    "gameExitCode": 0,
+    "backendAlive": false
+  },
+  "newCrashHandlerPids": [],
+  "stdoutTail": "[UnityMemory] Configuration Parameters - Can be set up in boot.config\r\n    \"memorysetup-bucket-allocator-granularity=16\"\r\n    \"memorysetup-bucket-allocator-bucket-count=8\"\r\n    \"memorysetup-bucket-allocator-block-size=4194304\"\r\n    \"memorysetup-bucket-allocator-block-count=1\"\r\n    \"memorysetup-main-allocator-block-size=16777216\"\r\n    \"memorysetup-thread-allocator-block-size=16777216\"\r\n    \"memorysetup-gfx-main-allocator-block-size=16777216\"\r\n    \"memorysetup-gfx-thread-allocator-block-size=16777216\"\r\n    \"memorysetup-cache-allocator-block-size=4194304\"\r\n    \"memorysetup-typetree-allocator-block-size=2097152\"\r\n    \"memorysetup-profiler-bucket-allocator-granularity=16\"\r\n    \"memorysetup-profiler-bucket-allocator-bucket-count=8\"\r\n    \"memorysetup-profiler-bucket-allocator-block-size=4194304\"\r\n    \"memorysetup-profiler-bucket-allocator-block-count=1\"\r\n    \"memorysetup-profiler-allocator-block-size=16777216\"\r\n    \"memorysetup-profiler-editor-allocator-block-size=1048576\"\r\n    \"memorysetup-temp-allocator-size-main=4194304\"\r\n    \"memorysetup-job-temp-allocator-block-size=2097152\"\r\n    \"memorysetup-job-temp-allocator-block-size-background=1048576\"\r\n    \"memorysetup-job-temp-allocator-reduction-small-platforms=262144\"\r\n    \"memorysetup-temp-allocator-size-background-worker=32768\"\r\n    \"memorysetup-temp-allocator-size-job-worker=262144\"\r\n    \"memorysetup-temp-allocator-size-preload-manager=262144\"\r\n    \"memorysetup-temp-allocator-size-nav-mesh-worker=65536\"\r\n    \"memorysetup-temp-allocator-size-audio-worker=65536\"\r\n    \"memorysetup-temp-allocator-size-cloud-worker=32768\"\r\n    \"memorysetup-temp-allocator-size-gfx=262144\"\r\n",
+  "stderrTail": "",
+  "backendStdoutTail": "项目：bastion-r4（234 条，可用译文 31 条）\r\n引擎：Unity（707a16b0）\r\n\r\nXUnity 后端已启动：http://127.0.0.1:18821/\r\n  AutoTranslatorConfig.ini 里设：[Service] Endpoint=CustomTranslate  [Custom] Url=http://127.0.0.1:18821/\r\n  命中返回译文；未命中返回原文（不会让 XUnity 停翻；用 xunity --import 可回填未命中的原文，--export 会清理其自缓存占位）\r\n  Ctrl+C 结束。\r\n\r\n  未命中累计 1\r\n  未命中 v6d\r\n  未命中累计 2\r\n",
+  "backendStderrTail": ""
+}

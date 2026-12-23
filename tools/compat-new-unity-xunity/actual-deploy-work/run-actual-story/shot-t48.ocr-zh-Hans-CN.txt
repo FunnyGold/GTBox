@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=〔 C3T 译 〕 Ben: Oh. Well, there it Skip
+BOX	592	7	204	47	〔 C3T 译 〕 Ben:
+BOX	969	43	309	57	Oh. Well, there it
+BOX	1742	1028	59	34	Skip

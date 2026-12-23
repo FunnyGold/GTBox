@@ -785,6 +785,7 @@ public sealed class NativeEmbedSession : IDisposable
                     var seenInSnapshot = snapshot.Pids.TryGetValue(pid, out var oldFt);
                     long curFt = 0;
                     try { curFt = p.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                    if (curFt == 0) { try { curFt = GetProcessStartFileTime(pid); } catch { } }
                     var parentPid = parentOf.TryGetValue(pid, out var ppid) ? ppid : 0;
                     var pathMatches = false;
                     try
@@ -797,13 +798,77 @@ public sealed class NativeEmbedSession : IDisposable
                     Log.Warn(requireSelfParent
                         ? $"启动中取消/超时（延迟重扫）：结束仍归属本次启动的子进程 PID={pid}（父 PID={self}）"
                         : $"启动中取消/超时：结束本次仍在创建的进程 PID={pid}");
-                    try { if (!p.HasExited) { p.Kill(true); p.WaitForExit(3000); } } catch { }
+                    var ended = KillOwnedProcessNow(p, curFt, out var killDetail);
+                    if (ended) Log.Warn($"{(requireSelfParent ? "延迟重扫" : "立即/超时清理")}：PID={pid} 已结束（{killDetail}）");
+                    else Log.Warn($"{(requireSelfParent ? "延迟重扫" : "立即/超时清理")}：PID={pid} 终止失败或超时（{killDetail}）");
                 }
                 catch { }
                 finally { try { p.Dispose(); } catch { } }
             }
         }
         catch { }
+    }
+
+    /// <summary>
+    /// 立即结束一个已确认归属（ShouldKillPendingLaunch 通过）的本次启动进程：先 .NET Kill(true)+WaitForExit(3000)，
+    /// 记录异常/超时；未退出则 fallback Win32 OpenProcess + GetProcessTimes 创建时间核对(==expectedStartFileTime) + TerminateProcess(1)
+    /// + WaitForSingleObject(5000)。返回是否退出；detail 写明 .NET 异常/超时与 Win32 结果，供调用方 WARN 日志。
+    /// </summary>
+    internal static bool KillOwnedProcessNow(Process p, long expectedStartFileTime, out string detail)
+    {
+        detail = "";
+        var pid = SafePid(p);
+        try { if (p.HasExited) { detail = "已退出"; return true; } }
+        catch (Exception ex) { detail = "读取 HasExited 异常：" + ex.Message; }
+        string first;
+        try
+        {
+            p.Kill(true);
+            if (p.WaitForExit(3000)) { detail = "Process.Kill(true) 成功"; return true; }
+            first = "Process.Kill(true) 后 WaitForExit(3000) 超时未退出";
+        }
+        catch (Exception ex) { first = $"Process.Kill(true) 异常（{ex.GetType().Name}: {ex.Message}）"; }
+        Log.Warn($"PID={pid} {first}，尝试 Win32 TerminateProcess fallback（需核验创建时间）");
+        var ok = ForceTerminateProcess(p, expectedStartFileTime, out var fd);
+        detail = first + "；" + fd;
+        if (ok) { try { p.WaitForExit(1000); } catch { } }
+        return ok;
+    }
+
+    /// <summary>
+    /// 仅对传入 Process 的 PID 用 Win32 强杀（不按名查找）：OpenProcess(TERMINATE|SYNCHRONIZE|QUERY_LIMITED) →
+    /// GetProcessTimes 核对创建时间严格等于 expectedStartFileTime（防 PID 复用；未知/不可读/不符即跳过并记录）→
+    /// TerminateProcess(h,1) → WaitForSingleObject(h,5000)。不抛异常。
+    /// </summary>
+    internal static bool ForceTerminateProcess(Process p, long expectedStartFileTime, out string detail)
+    {
+        detail = "";
+        var pid = SafePid(p);
+        if (pid <= 4) { detail = "PID 非法，跳过"; return false; }
+        if (expectedStartFileTime == 0) { detail = "创建时间未知，跳过 Win32 fallback（不按 PID 盲杀）"; return false; }
+        IntPtr h = IntPtr.Zero;
+        try
+        {
+            h = OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, false, (uint)pid);
+            if (h == IntPtr.Zero) { detail = $"OpenProcess 失败（win32={Marshal.GetLastWin32Error()}）"; return false; }
+            if (!GetProcessTimes(h, out var creation, out _, out _, out _))
+            {
+                detail = $"GetProcessTimes 失败（win32={Marshal.GetLastWin32Error()}）";
+                return false;
+            }
+            var actual = ((long)creation.dwHighDateTime << 32) | creation.dwLowDateTime;
+            if (actual != expectedStartFileTime)
+            {
+                detail = $"创建时间不符（预期 {expectedStartFileTime} 实际 {actual}），PID 可能已被复用，跳过";
+                return false;
+            }
+            if (!TerminateProcess(h, 1)) { detail = $"TerminateProcess 失败（win32={Marshal.GetLastWin32Error()}）"; return false; }
+            var wait = WaitForSingleObject(h, 5000);
+            detail = $"Win32 TerminateProcess(PID={pid}) 已调用，WaitForSingleObject=0x{wait:X}（0=已退出，0x102=超时）";
+            return wait == 0;
+        }
+        catch (Exception ex) { detail = "Win32 fallback 异常：" + ex.Message; return false; }
+        finally { if (h != IntPtr.Zero) CloseHandle(h); }
     }
 
     /// <summary>
@@ -1027,8 +1092,12 @@ public sealed class NativeEmbedSession : IDisposable
                 if (!process.HasExited)
                 {
                     Log.Info($"会话进程未响应关闭请求，强制结束进程树 PID={SafePid(process)}");
-                    process.Kill(true);
-                    process.WaitForExit(5000);
+                    long ft = 0;
+                    try { ft = GetProcessStartFileTime(SafePid(process)); } catch { }
+                    if (ft == 0) { try { ft = process.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { } }
+                    var ok = KillOwnedProcessNow(process, ft, out var detail);
+                    if (!ok) Log.Warn($"强制结束会话进程失败 PID={SafePid(process)}：{detail}");
+                    else if (detail.Contains("Win32")) Log.Warn($"PID={SafePid(process)} .NET Kill(true) 未完成，已用 Win32 fallback：{detail}");
                 }
                 return process.HasExited;
             }
@@ -1424,7 +1493,7 @@ public sealed class NativeEmbedSession : IDisposable
         catch { return false; }
     }
 
-    private static long GetProcessStartFileTime(int pid)
+    internal static long GetProcessStartFileTime(int pid)
     {
         if (pid <= 0) return 0;
         var h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, (uint)pid);
@@ -1530,7 +1599,11 @@ public sealed class NativeEmbedSession : IDisposable
     [DllImport("kernel32.dll", SetLastError = true)] private static extern bool CloseHandle(IntPtr hObject);
     [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, uint dwProcessId);
     [DllImport("kernel32.dll", SetLastError = true)] private static extern bool GetProcessTimes(IntPtr hProcess, out FILETIME lpCreationTime, out FILETIME lpExitTime, out FILETIME lpKernelTime, out FILETIME lpUserTime);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern bool TerminateProcess(IntPtr hProcess, uint uExitCode);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern uint WaitForSingleObject(IntPtr hHandle, uint dwMilliseconds);
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern bool QueryFullProcessImageNameW(IntPtr hProcess, uint dwFlags, StringBuilder lpExeName, ref uint lpdwSize);
+    private const uint PROCESS_TERMINATE = 0x0001;
+    private const uint SYNCHRONIZE = 0x00100000;
 
     // ── Win32 ──
 
