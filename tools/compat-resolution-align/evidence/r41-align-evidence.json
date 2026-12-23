@@ -1,0 +1,804 @@
+{
+  "allAlignedExpected": true,
+  "executable": {
+    "path": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-resolution-align\\build-debug\\GTBox.exe",
+    "length": 195072,
+    "lastWriteTime": "2026-12-24T00:46:20.8008507+08:00",
+    "fileVersion": "1.87.56.0",
+    "productVersion": "1.87.56+f3a2ba322412352abfd1c84fa60c20dea6e0ff91",
+    "sha256": "6E892B639CF380E786B15BCC9B88EB9DCA96969EBAEE5730A54D6D1BEA21496D"
+  },
+  "runs": [
+    {
+      "tag": "r41a1",
+      "appPid": 2232,
+      "actions": {
+        "maximize": null,
+        "restore": null,
+        "move-host": null,
+        "move-back": null,
+        "align-resolution": true,
+        "force-relayout": true,
+        "detach": true,
+        "reembed": true
+      },
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 152,
+          "relTop": 141,
+          "relRight": 152,
+          "relBottom": 141,
+          "inside": null,
+          "centered": null
+        },
+        "aligned": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "after-align-relayout": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "detached": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": null,
+          "gameClient": null,
+          "relLeft": null,
+          "relTop": null,
+          "relRight": null,
+          "relBottom": null,
+          "inside": null,
+          "centered": null
+        },
+        "reembedded": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        }
+      },
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 580,
+        "hostGoneMs": 885,
+        "mainForegroundMs": 900
+      },
+      "after": {
+        "residualBeforeCleanup": [
+          "GTBox#2232"
+        ],
+        "appAlive": false,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": false,
+          "iconic": false,
+          "isForeground": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "title": ""
+        },
+        "foregroundAfter": {
+          "pid": 38316,
+          "process": "DeepSeek Harness",
+          "title": "GTbox研发 — DeepSeek Harness"
+        }
+      },
+      "overlay": {
+        "opened": true
+      },
+      "error": ""
+    },
+    {
+      "tag": "r41a2",
+      "appPid": 29608,
+      "actions": {
+        "maximize": null,
+        "restore": null,
+        "move-host": null,
+        "move-back": null,
+        "align-resolution": true,
+        "force-relayout": true,
+        "detach": true,
+        "reembed": true
+      },
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 152,
+          "relTop": 141,
+          "relRight": 152,
+          "relBottom": 141,
+          "inside": null,
+          "centered": null
+        },
+        "aligned": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "after-align-relayout": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "detached": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": null,
+          "gameClient": null,
+          "relLeft": null,
+          "relTop": null,
+          "relRight": null,
+          "relBottom": null,
+          "inside": null,
+          "centered": null
+        },
+        "reembedded": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        }
+      },
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 591,
+        "hostGoneMs": 902,
+        "mainForegroundMs": 918
+      },
+      "after": {
+        "residualBeforeCleanup": [
+          "GTBox#29608"
+        ],
+        "appAlive": false,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": false,
+          "iconic": false,
+          "isForeground": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "title": ""
+        },
+        "foregroundAfter": {
+          "pid": 38316,
+          "process": "DeepSeek Harness",
+          "title": "GTbox研发 — DeepSeek Harness"
+        }
+      },
+      "overlay": {
+        "opened": true
+      },
+      "error": ""
+    },
+    {
+      "tag": "r41a3",
+      "appPid": 32288,
+      "actions": {
+        "maximize": null,
+        "restore": null,
+        "move-host": null,
+        "move-back": null,
+        "align-resolution": true,
+        "force-relayout": true,
+        "detach": true,
+        "reembed": true
+      },
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 152,
+          "relTop": 141,
+          "relRight": 152,
+          "relBottom": 141,
+          "inside": null,
+          "centered": null
+        },
+        "aligned": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "after-align-relayout": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "detached": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": null,
+          "gameClient": null,
+          "relLeft": null,
+          "relTop": null,
+          "relRight": null,
+          "relBottom": null,
+          "inside": null,
+          "centered": null
+        },
+        "reembedded": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        }
+      },
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 608,
+        "hostGoneMs": 910,
+        "mainForegroundMs": 932
+      },
+      "after": {
+        "residualBeforeCleanup": [
+          "GTBox#32288"
+        ],
+        "appAlive": false,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": false,
+          "iconic": false,
+          "isForeground": false,
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "title": ""
+        },
+        "foregroundAfter": {
+          "pid": 38316,
+          "process": "DeepSeek Harness",
+          "title": "GTbox研发 — DeepSeek Harness"
+        }
+      },
+      "overlay": {
+        "opened": true
+      },
+      "error": ""
+    },
+    {
+      "tag": "r41a4",
+      "appPid": 34688,
+      "actions": {
+        "maximize": null,
+        "restore": null,
+        "move-host": null,
+        "move-back": null,
+        "align-resolution": true,
+        "force-relayout": true,
+        "detach": true,
+        "reembed": true
+      },
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 152,
+          "relTop": 141,
+          "relRight": 152,
+          "relBottom": 141,
+          "inside": null,
+          "centered": null
+        },
+        "aligned": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "after-align-relayout": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        },
+        "detached": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": null,
+          "gameClient": null,
+          "relLeft": null,
+          "relTop": null,
+          "relRight": null,
+          "relBottom": null,
+          "inside": null,
+          "centered": null
+        },
+        "reembedded": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relLeft": 0,
+          "relTop": 0,
+          "relRight": 0,
+          "relBottom": 0,
+          "inside": null,
+          "centered": null
+        }
+      },
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 571,
+        "hostGoneMs": 881,
+        "mainForegroundMs": 898
+      },
+      "after": {
+        "residualBeforeCleanup": [],
+        "appAlive": true,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": true,
+          "iconic": false,
+          "isForeground": true,
+          "rect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foregroundAfter": {
+          "pid": 34688,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "overlay": {
+        "opened": true
+      },
+      "error": ""
+    }
+  ],
+  "runnerNote": "r41a1-a3 runner-bug killed appPid as residual after close (close section not used); r41a4 runner fixed (only Game residual) clean close: appAlive=true main visible/foreground residual0"
+}

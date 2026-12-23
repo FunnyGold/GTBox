@@ -359,6 +359,179 @@ public partial class NativeHostWindow : Window
         catch (Exception ex) { return Task.FromResult((false, ex.Message)); }
     }
 
+    // ── 对齐游戏分辨率（一键 1:1） ──
+    // NativeHostWindow.xaml 固定边框（DIP）：左右 6 margin + 内 Border 2+2 = 16；上下 标题栏 28 + 下 margin 6 + 内 Border 2+2 = 38。
+    internal const double AlignBorderWidthDip = 16;
+    internal const double AlignBorderHeightDip = 38;
+    private const double DefaultMinWindowWidth = 940;
+    private const double DefaultMinWindowHeight = 600;
+    internal readonly record struct ResolutionAlignLayout(double HostWidthDip, double HostHeightDip, double WindowWidthDip, double WindowHeightDip);
+
+    /// <summary>纯计算：游戏实际客户区 W×H → 宿主窗口/HostArea 的 DIP 尺寸。DPI 处理与 ResizeSessionToHost 一致（fixDpi & gameDpiUnaware 时客户区物理像素按1:1映射到 HostArea DIP；否则按 dpiScale 折算）。
+    /// 若整窗超出当前显示器工作区（DIP），等比缩小 HostArea（保持游戏宽高比），整窗不得超出工作区；非法输入返回 default(0)。</summary>
+    internal static ResolutionAlignLayout ComputeResolutionAlignedWindow(int gameW, int gameH, double dpiScale, bool gameDpiUnaware, bool fixDpi, double workWidthDip, double workHeightDip)
+    {
+        if (gameW < 64 || gameH < 64 || gameW > 7680 || gameH > 4320) return default;
+        if (double.IsNaN(dpiScale) || double.IsInfinity(dpiScale) || dpiScale <= 0) return default;
+        var usePixels = fixDpi && gameDpiUnaware;
+        var hostW = usePixels ? gameW : gameW / dpiScale;
+        var hostH = usePixels ? gameH : gameH / dpiScale;
+        var clamped = false;
+        if (!double.IsNaN(workWidthDip) && !double.IsInfinity(workWidthDip) && !double.IsNaN(workHeightDip) && !double.IsInfinity(workHeightDip) &&
+            workWidthDip > 0 && workHeightDip > 0)
+        {
+            var maxHostW = workWidthDip - AlignBorderWidthDip;
+            var maxHostH = workHeightDip - AlignBorderHeightDip;
+            if (maxHostW > 0 && maxHostH > 0)
+            {
+                var scale = Math.Min(1.0, Math.Min(maxHostW / hostW, maxHostH / hostH));
+                if (scale < 1.0) { hostW *= scale; hostH *= scale; clamped = true; }
+            }
+        }
+        // clamp 时向下取整确保整窗仍 ≤ 工作区；普通路径四舍五入到整数 DIP。
+        var hw = Math.Max(1, clamped ? Math.Floor(hostW) : Math.Round(hostW, MidpointRounding.AwayFromZero));
+        var hh = Math.Max(1, clamped ? Math.Floor(hostH) : Math.Round(hostH, MidpointRounding.AwayFromZero));
+        return new ResolutionAlignLayout(hw, hh, hw + AlignBorderWidthDip, hh + AlignBorderHeightDip);
+    }
+
+    private static bool TryGetMonitorWorkAreaDip(Window window, out double leftDip, out double topDip, out double widthDip, out double heightDip)
+    {
+        leftDip = topDip = widthDip = heightDip = 0;
+        try
+        {
+            var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(window);
+            var hwnd = new System.Windows.Interop.WindowInteropHelper(window).Handle;
+            if (hwnd != IntPtr.Zero)
+            {
+                var mon = MonitorFromWindow(hwnd, 2); // MONITOR_DEFAULTTONEAREST
+                if (mon != IntPtr.Zero)
+                {
+                    var mi = new ALIGNMONITORINFO { cbSize = Marshal.SizeOf<ALIGNMONITORINFO>() };
+                    if (GetMonitorInfo(mon, ref mi))
+                    {
+                        var w = mi.rcWork.Right - mi.rcWork.Left;
+                        var h = mi.rcWork.Bottom - mi.rcWork.Top;
+                        if (w > 0 && h > 0)
+                        {
+                            leftDip = mi.rcWork.Left / dpi.DpiScaleX;
+                            topDip = mi.rcWork.Top / dpi.DpiScaleY;
+                            widthDip = w / dpi.DpiScaleX;
+                            heightDip = h / dpi.DpiScaleY;
+                            return true;
+                        }
+                    }
+                }
+            }
+            var wa = SystemParameters.WorkArea;
+            if (wa.Width > 0 && wa.Height > 0) { leftDip = wa.Left; topDip = wa.Top; widthDip = wa.Width; heightDip = wa.Height; return true; }
+        }
+        catch { }
+        return false;
+    }
+
+    [StructLayout(LayoutKind.Sequential)] private struct ALIGNRECT { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)] private struct ALIGNMONITORINFO { public int cbSize; public ALIGNRECT rcMonitor; public ALIGNRECT rcWork; public int dwFlags; }
+    [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
+    [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr hMonitor, ref ALIGNMONITORINFO lpmi);
+
+    private async Task AlignHostToGameResolutionAsync()
+    {
+        if (_hostClosed || _actionBusy) return;
+        var s = _session;
+        if (s is not { IsEmbedded: true }) { Log("对齐游戏分辨率：游戏尚未嵌入，无法对齐。"); return; }
+        int gameW = s.InitialClientWidth, gameH = s.InitialClientHeight;
+        if (gameW < 64 || gameH < 64 || gameW > 7680 || gameH > 4320)
+        {
+            var actual = s.GetGameClientSize();
+            gameW = actual.width; gameH = actual.height;
+        }
+        if (gameW < 64 || gameH < 64 || gameW > 7680 || gameH > 4320)
+        {
+            Log($"对齐游戏分辨率失败：未读取到有效的游戏客户区尺寸（{gameW}×{gameH}），未改动宿主窗口。");
+            _overlay?.ShowToast("无法对齐游戏分辨率：未读取到有效的游戏尺寸", true);
+            return;
+        }
+        _actionBusy = true;
+        SetActionButtons(false);
+        try
+        {
+            // 默认侧栏已永久收起；仍显式收起，确保 HostArea 宽度=整块游戏区域。
+            OnCollapseLeft(this, new RoutedEventArgs());
+            OnCollapseRight(this, new RoutedEventArgs());
+            await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Loaded);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, s)) return;
+
+            var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+            var st = GTBox.Core.SettingsStore.Load();
+            var fix = st.EmbedFixDpiScaling && s.GameIsDpiUnaware;
+            var hadWork = TryGetMonitorWorkAreaDip(this, out var workLeft, out var workTop, out var workWidth, out var workHeight);
+            var layout = ComputeResolutionAlignedWindow(gameW, gameH, dpi.DpiScaleX, s.GameIsDpiUnaware, st.EmbedFixDpiScaling, workWidth, workHeight);
+            if (layout.WindowWidthDip <= 0 || layout.WindowHeightDip <= 0)
+            {
+                Log($"对齐游戏分辨率失败：分辨率 {gameW}×{gameH} 超出支持范围，未改动宿主窗口。");
+                _overlay?.ShowToast("无法对齐游戏分辨率：分辨率超出支持范围", true);
+                return;
+            }
+            var rawHostW = fix ? gameW : gameW / dpi.DpiScaleX;
+            var rawHostH = fix ? gameH : gameH / dpi.DpiScaleY;
+            var clamped = layout.HostWidthDip + 0.5 < rawHostW || layout.HostHeightDip + 0.5 < rawHostH;
+            var targetW = layout.WindowWidthDip;
+            var targetH = layout.WindowHeightDip;
+            var targetLeft = Left;
+            var targetTop = Top;
+            if (hadWork)
+            {
+                targetLeft = workLeft + Math.Max(0, (workWidth - targetW) / 2);
+                targetTop = workTop + Math.Max(0, (workHeight - targetH) / 2);
+            }
+            var already = Math.Abs(Width - targetW) <= 1 && Math.Abs(Height - targetH) <= 1 && WindowState == WindowState.Normal;
+            if (!already)
+            {
+                // WOLF 960×540 → 总窗 976×578 小于默认 MinHeight=600：按对齐目标临时调低 MinWidth/MinHeight，
+                // 否则 WPF 会强制把窗口撑到 600 高，HostArea/游戏被拉高，无法 1:1。
+                MinWidth = Math.Min(DefaultMinWindowWidth, targetW);
+                MinHeight = Math.Min(DefaultMinWindowHeight, targetH);
+                if (WindowState != WindowState.Normal) WindowState = WindowState.Normal;
+                Width = targetW;
+                Height = targetH;
+            }
+            // 即使窗口尺寸已在 1px 内对齐，也要按当前显示器工作区重新居中（用户可能把窗口拖到角落/另一显示器）。
+            if (hadWork) { Left = targetLeft; Top = targetTop; }
+            UpdateLayout();
+            ResizeSessionToHost();
+            var areaW = (int)Math.Round(HostArea.ActualWidth * dpi.DpiScaleX);
+            var areaH = (int)Math.Round(HostArea.ActualHeight * dpi.DpiScaleY);
+            if (already)
+            {
+                var same = $"已对齐游戏分辨率（已在 1px 内对齐）：游戏 {gameW}×{gameH} → 宿主窗口 {targetW:0}×{targetH:0} DIP，面板 {layout.HostWidthDip:0}×{layout.HostHeightDip:0} DIP（实际 {areaW}×{areaH}px）";
+                Log(same);
+                _overlay?.ShowToast("已对齐游戏分辨率（已在 1px 内对齐）：" + gameW + "×" + gameH);
+            }
+            else if (clamped)
+            {
+                var msg = $"已对齐游戏分辨率（工作区限制等比缩放）：游戏 {gameW}×{gameH} → 宿主窗口 {targetW:0}×{targetH:0} DIP，面板 {layout.HostWidthDip:0}×{layout.HostHeightDip:0} DIP（实际 {areaW}×{areaH}px）";
+                Log(msg);
+                _overlay?.ShowToast("已对齐游戏分辨率（受工作区限制等比缩放）：游戏 " + gameW + "×" + gameH);
+            }
+            else
+            {
+                var msg = $"已对齐游戏分辨率：游戏 {gameW}×{gameH} → 宿主窗口 {targetW:0}×{targetH:0} DIP，面板 {layout.HostWidthDip:0}×{layout.HostHeightDip:0} DIP（实际 {areaW}×{areaH}px，1:1）";
+                Log(msg);
+                _overlay?.ShowToast("已对齐游戏分辨率：" + gameW + "×" + gameH);
+            }
+        }
+        catch (Exception ex)
+        {
+            Log("对齐游戏分辨率失败：" + ex.Message);
+            try { _overlay?.ShowToast("对齐游戏分辨率失败：" + ex.Message, true); } catch { }
+        }
+        finally
+        {
+            _actionBusy = false;
+            if (!_hostClosed) SetActionButtons(true);
+        }
+    }
+
     private IReadOnlyList<HostOverlayAction> BuildOverlayActions()
     {
         var list = new List<HostOverlayAction>
@@ -378,6 +551,10 @@ public partial class NativeHostWindow : Window
             new() { Label = "重新嵌入", Category = "run", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
                     Execute = () => { OnReEmbedClick(this, new RoutedEventArgs()); return Task.CompletedTask; } },
+            new() { Label = "对齐游戏分辨率", Category = "run",
+                    Enabled = _session is { IsEmbedded: true } && !_actionBusy,
+                    DisabledReason = _session is not { IsEmbedded: true } ? "游戏尚未嵌入，无法对齐游戏分辨率" : "正在处理上一个操作",
+                    Execute = AlignHostToGameResolutionAsync },
             new() { Label = "脱离窗口", Category = "run", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
                     Execute = () => { OnDetachClick(this, new RoutedEventArgs()); return Task.CompletedTask; } },

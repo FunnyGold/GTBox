@@ -24,6 +24,9 @@ public sealed class NativeEmbedSession : IDisposable
     /// 这种时候窗口要按逻辑像素设，否则内容比面板大、点击会偏。
     /// </summary>
     public bool GameIsDpiUnaware { get; private set; }
+    /// <summary>游戏被嵌入宿主/被宿主 Resize 之前的真实客户区宽度（Embed 时、TryRecoverGameWindow 重嵌时更新）；用于「对齐游戏分辨率」。</summary>
+    public int InitialClientWidth { get; private set; }
+    public int InitialClientHeight { get; private set; }
 
     /// <summary>
     /// 游戏的**设计比例**（16:9 = 1.778 之类）。&gt;0 时缩放一律按它来：
@@ -666,6 +669,13 @@ public sealed class NativeEmbedSession : IDisposable
             // 而客户区 1280×720=1.778），拿外框比例去“等比”会把 16:9 画面塞成 1.707 的窗口，画面被轻微拉伸。
             var haveClient = GetClientRect(GameHwnd, out var cr) && cr.Right > cr.Left && cr.Bottom > cr.Top;
             var haveWindow = GetWindowRect(GameHwnd, out var wr) && wr.Right > wr.Left && wr.Bottom > wr.Top;
+            // 仅非已嵌入状态记录到宿主前的真实客户区：初次 Embed / TryRecover(先置 IsEmbedded=false) / Detach 后再嵌入会更新；
+            // 对同一已嵌入窗口的普通“重新嵌入”不覆盖（否则宿主当前适配尺寸会冒充原生尺寸，对齐后回不到游戏真实分辨率）。
+            if (haveClient && !IsEmbedded)
+            {
+                InitialClientWidth = cr.Right - cr.Left;
+                InitialClientHeight = cr.Bottom - cr.Top;
+            }
             // P1-Kirikiri：TTVPWindowForm 内的 1024×768 画面不随窗口尺寸缩放（放大窗口只会在右/下留空白，
             // 缩小窗口只会裁掉右下）。因此记住嵌入前的原生客户区尺寸，Resize 时保持 1:1 像素大小并居中，
             // 不再把它等比放大到宿主容器。其它引擎仍走下面的 FitAspect 等比放大。
@@ -724,6 +734,23 @@ public sealed class NativeEmbedSession : IDisposable
         ApplyPlacement(_lastX, _lastY, Math.Max(64, _lastWidth), Math.Max(64, _lastHeight), true);
         SetForegroundWindow(GameHwnd);
         return (true, "已嵌入游戏窗口");
+    }
+
+    /// <summary>只读探测当前游戏窗口客户区；客户区无效时退到窗口外框；都拿不到返回 (0,0)。「对齐游戏分辨率」在 InitialClientWidth/Height 为0时兜底使用。</summary>
+    public (int width, int height) GetGameClientSize()
+    {
+        try
+        {
+            if (GameHwnd != IntPtr.Zero && IsWindow(GameHwnd))
+            {
+                if (GetClientRect(GameHwnd, out var cr) && cr.Right > cr.Left && cr.Bottom > cr.Top)
+                    return (cr.Right - cr.Left, cr.Bottom - cr.Top);
+                if (GetWindowRect(GameHwnd, out var wr) && wr.Right > wr.Left && wr.Bottom > wr.Top)
+                    return (wr.Right - wr.Left, wr.Bottom - wr.Top);
+            }
+        }
+        catch { }
+        return (0, 0);
     }
 
     private int _lastWidth = 800, _lastHeight = 600;

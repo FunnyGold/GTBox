@@ -257,6 +257,38 @@ public static partial class SelfTest
             && !NativeEmbedSession.IsLaunchCleanupTerminal(true, true, true)
             && !NativeEmbedSession.IsLaunchCleanupTerminal(false, false, true)
             && !NativeEmbedSession.IsLaunchCleanupTerminal(true, false, true), "ok");
+
+        // ⑮ Round41：对齐游戏分辨率纯计算（固定边框 16×38 DIP / DPI 折算 / 工作区等比 clamp / 非法输入）
+        var alignWolf = NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, 1.0, false, true, 1920, 1040);
+        Check("对齐游戏分辨率：WOLF 960×540@100% → 宿主窗口 976×578 DIP（面板 960×540）",
+            Math.Abs(alignWolf.WindowWidthDip - 976) < 0.01 && Math.Abs(alignWolf.WindowHeightDip - 578) < 0.01
+            && Math.Abs(alignWolf.HostWidthDip - 960) < 0.01 && Math.Abs(alignWolf.HostHeightDip - 540) < 0.01, $"{alignWolf}");
+        var alignUtw = NativeHostWindow.ComputeResolutionAlignedWindow(1536, 864, 1.0, false, true, 2560, 1400);
+        Check("对齐游戏分辨率：UTW 1536×864@100% → 宿主窗口 1552×902 DIP（面板 1536×864）",
+            Math.Abs(alignUtw.WindowWidthDip - 1552) < 0.01 && Math.Abs(alignUtw.WindowHeightDip - 902) < 0.01
+            && Math.Abs(alignUtw.HostWidthDip - 1536) < 0.01 && Math.Abs(alignUtw.HostHeightDip - 864) < 0.01, $"{alignUtw}");
+        var alignUnaware = NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, 1.25, true, true, 1920, 1040);
+        var alignAware = NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, 1.25, false, true, 1920, 1040);
+        Check("对齐游戏分辨率：DPI1.25 fix+unaware → 面板960×540/窗976×578；aware → 面板768×432/窗784×470",
+            Math.Abs(alignUnaware.HostWidthDip - 960) < 0.01 && Math.Abs(alignUnaware.HostHeightDip - 540) < 0.01
+            && Math.Abs(alignUnaware.WindowWidthDip - 976) < 0.01 && Math.Abs(alignUnaware.WindowHeightDip - 578) < 0.01
+            && Math.Abs(alignAware.HostWidthDip - 768) < 0.01 && Math.Abs(alignAware.HostHeightDip - 432) < 0.01
+            && Math.Abs(alignAware.WindowWidthDip - 784) < 0.01 && Math.Abs(alignAware.WindowHeightDip - 470) < 0.01,
+            $"unaware={alignUnaware} aware={alignAware}");
+        var alignSmall = NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, 1.0, false, true, 800, 450);
+        Check("对齐游戏分辨率：工作区小于目标时等比 clamp 整窗放得下且保持游戏宽高比",
+            alignSmall.WindowWidthDip > 0 && alignSmall.WindowHeightDip > 0
+            && alignSmall.WindowWidthDip <= 800.01 && alignSmall.WindowHeightDip <= 450.01
+            && Math.Abs(alignSmall.WindowWidthDip - alignSmall.HostWidthDip - 16) < 0.01
+            && Math.Abs(alignSmall.WindowHeightDip - alignSmall.HostHeightDip - 38) < 0.01
+            && Math.Abs(alignSmall.HostWidthDip / alignSmall.HostHeightDip - 960.0 / 540) < 0.01, $"{alignSmall}");
+        Check("对齐游戏分辨率：非法输入（0/负/过大/dpi非法/NaN/Infinity）返回0且不崩溃",
+            NativeHostWindow.ComputeResolutionAlignedWindow(0, 540, 1.0, false, true, 1920, 1040).WindowWidthDip == 0
+            && NativeHostWindow.ComputeResolutionAlignedWindow(-10, 540, 1.0, false, true, 1920, 1040).WindowWidthDip == 0
+            && NativeHostWindow.ComputeResolutionAlignedWindow(8000, 540, 1.0, false, true, 1920, 1040).WindowWidthDip == 0
+            && NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, 0, false, true, 1920, 1040).WindowWidthDip == 0
+            && NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, double.NaN, false, true, 1920, 1040).WindowWidthDip == 0
+            && NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, double.PositiveInfinity, false, true, 1920, 1040).WindowWidthDip == 0, "zero");
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)
