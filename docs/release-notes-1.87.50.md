@@ -33,5 +33,9 @@
 - 当前Steam客户端进程数=0；按任务规则“明显需要Steam客户端登录/DRM且当前未运行→不启动Steam，报告安全跳过”，结论 **SKIPPED_STATIC_NO_LAUNCH**；**未实际启动验证离线行为，不冒称ONI绝对无法离线运行，不判H缺陷/P0/P1**。只读用户目录元数据：`Documents\Klei` 不存在；`AppData\LocalLow\Klei Entertainment`不存在；`AppData\Local\Klei\OxygenNotIncluded` EXISTS mtime2024-10-09，即时列举无条目；未打开/复制/修改任何存档。
 - **修正Round32只读扫描印象**：`cold-candidate-scan-2026-12-23.md`仅按目录无crack/baselib列为较干净Steam备选，深入静态发现完整Steamworks+账号登录接口/失败初始化串，故Steam未运行约束下不硬试；未碰其它Steam游戏（BG3/CivVI/Kenshi/Taiwu），若未来用户明确允许Steam在线/登录后可作为候选另测。此结果不填补“无未跑过UE Shipping冷候选”的结论。
 
-## 3. 最终交付（待构建补齐）
-- 版本1.87.50；**产品源码无改动**（仅版本号7文件+报告/工具证据：累计审计报告、ONI静态跳过报告+round22纯文本证据）。未改H真实库/未复制/未额外备份/未启动游戏或Steam/未push/Release/签名（上次授权已用，本轮无新授权）。待主代理构建/安装H/selftest/UIA/commit/镜像同步；**H工作根dist仅留1.87.50；镜像当前1.87.45–49五版满上限，新增1.87.50后必须删最旧1.87.45，保留1.87.46–1.87.50五版**。
+
+## 3. 最终交付记录（2026-12-23 16:04）
+- 提交 `5c387b122ecef63ff6d335071d449cbdd0313c13`（1.87.50；docs收尾提交后续补记）。**产品源码无改动**（仅版本号7文件 + 报告/证据：`utw-cold-cumulative-audit-2026-12-23.md`、`library-actual-triage22-2026-12-23.md`、round22纯文本证据；无产品/tools脚本改动）。
+- H安装版（Setup来自干净5c387b12）：GUI/CLI **1.87.50+5c387b122ecef63ff6d335071d449cbdd0313c13**；**H selftest 首次1519/1519 PASS exit0**（`H:\File\DeepSeek\gtbox-audit-20261223\h18750-selftest\logs\selftest-20261223-160224.log`，与1.87.49同产品源码/断言数）；H库**80条/失效0**；H发布UIA **95/95 PASS、6/6页、exit0**（`round54-uia-smoke-H18750`一次通过）。
+- 产物：GTBox-1.87.50-Setup.exe **95,874,482B（91.4MB）**；zip **105,160,599B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.49部件，只留1.87.50（1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 已删最旧1.87.45，保留 1.87.46 / 1.87.47 / 1.87.48 / 1.87.49 / 1.87.50 共5版（前5版上限）**，最新1.87.50包已复制；镜像git随后ff-only到H仓库docs收尾提交；**本轮未push GitHub/未Release/未签名**（上次授权已用，无新授权；GitHub公开最新仍v1.87.44、远端main仍c6a67c54；本地dist gtbox-update.json仍指向公开v1.87.44清单，1.87.50未对外发布）。
+- 本轮真实改动：无（仅只读目录/二进制字符串检查与静态代码审计）；未启动任何游戏/H/GTBox/Steam进程；未复制/无额外备份/未清缓存/未编辑游戏/未打开或修改用户存档；未联网；未改H真实库。H1.87.50最终仅H selftest/UIA/版本确认，未跑游戏（产品源码与1.87.49相同，本轮无产品改动）。**下轮优先按累计审计修 should-fix#1/#2：统一会话建立后残留 `.HasExited` 核验/ForceTerminate路径（CleanupOwnedRemaining/ForFailure/EndLaunchedProcess/Stop/Dispose/TryPick），并把 EndLaunchedProcess/RegisterRoot 的 expectedFt改为句柄身份StartTime、移除PID优先取值。**
