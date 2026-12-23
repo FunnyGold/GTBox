@@ -1,0 +1,247 @@
+{
+    "engine":  "WOLF",
+    "round":  2,
+    "status":  "completed",
+    "error":  "",
+    "preGame":  {
+                    "pid":  20424,
+                    "alive":  true,
+                    "window":  {
+                                   "hwnd":  "0x24094C",
+                                   "title":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                   "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                   "rect":  [
+                                                464,
+                                                219,
+                                                976,
+                                                579
+                                            ],
+                                   "client":  [
+                                                  960,
+                                                  540
+                                              ]
+                               },
+                    "measurement":  {
+                                        "label":  "preGame",
+                                        "title":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                        "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                        "pid":  20424,
+                                        "topLevel":  true,
+                                        "parent":  "",
+                                        "style":  "",
+                                        "hwnd":  "0x24094C",
+                                        "hwndValue":  2361676,
+                                        "okRect":  true,
+                                        "okClient":  true,
+                                        "leftPx":  464,
+                                        "topPx":  219,
+                                        "rightPx":  1440,
+                                        "bottomPx":  798,
+                                        "widthPx":  976,
+                                        "heightPx":  579,
+                                        "clientWidthPx":  960,
+                                        "clientHeightPx":  540,
+                                        "clientOriginPx":  [
+                                                               472,
+                                                               250
+                                                           ],
+                                        "dpi":  96,
+                                        "widthDip":  976,
+                                        "heightDip":  579,
+                                        "clientWidthDip":  960,
+                                        "clientHeightDip":  540,
+                                        "centerPx":  [
+                                                         952,
+                                                         508
+                                                     ],
+                                        "zoomed":  false,
+                                        "foreground":  true
+                                    },
+                    "processCount":  [
+                                         1
+                                     ],
+                    "pids":  [
+                                 20424
+                             ],
+                    "recordedAt":  "2026-12-24T02:53:44.189+08:00"
+                },
+    "hStart":  {
+                   "pid":  2448,
+                   "mainHwnd":  "0x16036C",
+                   "startedAt":  "2026-12-24T02:53:47.888+08:00"
+               },
+    "inject":  {
+                   "clicked":  true,
+                   "at":  "2026-12-24T02:53:49.944+08:00",
+                   "preGamePids":  [
+                                       20424
+                                   ],
+                   "preGameCount":  1
+               },
+    "attach":  {
+                   "existingPrePids":  [
+                                           20424
+                                       ],
+                   "currentPids":  [
+                                       20424
+                                   ],
+                   "newPids":  [
+
+                               ],
+                   "existingPidAlive":  true,
+                   "hostSeen":  true,
+                   "hostAppearedSec":  0.49,
+                   "embedded":  true,
+                   "embedSec":  0.63,
+                   "hostHwnd":  "0xB08A6",
+                   "embeddedGameChild":  {
+                                             "hwndValue":  2361676,
+                                             "hwnd":  "0x24094C",
+                                             "pid":  20424,
+                                             "tid":  20128,
+                                             "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                             "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                             "visible":  true,
+                                             "iconic":  false,
+                                             "zoomed":  false,
+                                             "enabled":  true,
+                                             "topLevel":  false,
+                                             "depth":  2,
+                                             "parent":  "0x210612",
+                                             "owner":  "0x0",
+                                             "rootOwner":  "0xB08A6",
+                                             "style":  "0x56000000",
+                                             "exStyle":  "0x00000000",
+                                             "rect":  [
+                                                          480,
+                                                          281,
+                                                          960,
+                                                          540
+                                                      ],
+                                             "client":  [
+                                                            960,
+                                                            540
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  480,
+                                                                  281
+                                                              ],
+                                             "aspect":  1.7777777777777777,
+                                             "clientAspect":  1.7777777777777777
+                                         },
+                   "pidSnapshots":  [
+                                        {
+                                            "ms":  9,
+                                            "pids":  [
+                                                         20424
+                                                     ]
+                                        }
+                                    ]
+               },
+    "overlay":  {
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "変態兎頭巾",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "buttonsFound":  [
+                                         "对齐游戏分辨率",
+                                         "强制重排",
+                                         "脱离窗口",
+                                         "重新嵌入"
+                                     ],
+                    "gtVisible":  true,
+                    "rectBefore":  [
+                                       1514,
+                                       194,
+                                       64,
+                                       44
+                                   ],
+                    "open":  true
+                },
+    "checks":  [
+                   {
+                       "id":  "no-second-game-process",
+                       "ok":  true,
+                       "detail":  "pre=[20424] current=[20424] new=[]"
+                   },
+                   {
+                       "id":  "existing-game-embedded-same-pid",
+                       "ok":  true,
+                       "detail":  "hostSeen=True embedded=True childPid=20424"
+                   },
+                   {
+                       "id":  "overlay-gt-expand-buttons-visible",
+                       "ok":  true,
+                       "detail":  "ov=True open=True found=[对齐游戏分辨率,强制重排,脱离窗口,重新嵌入] names=[GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]"
+                   },
+                   {
+                       "id":  "align-1to1",
+                       "ok":  true,
+                       "detail":  "host-total-border-plus-area-DIP=True; hostArea-equals-gameClient-1to1=True; gameClient-equals-nativeRef=True; game-inside-centered-hostArea=True; host-within-workarea=True"
+                   },
+                   {
+                       "id":  "host-close-does-not-kill-existing-game",
+                       "ok":  true,
+                       "detail":  "sent=True hostGoneMs=380 mainFgMs=380 gameStillAtMs=380 existingAlive=True pids=[20424] topWins=1 appAlive=True"
+                   },
+                   {
+                       "id":  "host-close-returns-main",
+                       "ok":  true,
+                       "detail":  "hostGoneMs=380 mainFgMs=380 appAlive=True"
+                   }
+               ],
+    "closeHost":  {
+                      "sent":  true,
+                      "at":  "2026-12-24T02:54:19.361+08:00",
+                      "hostHwnd":  "0xB08A6"
+                  },
+    "afterHostClose":  {
+                           "hostGoneMs":  380,
+                           "mainForegroundMs":  380,
+                           "existingPidAlive":  true,
+                           "existingPids":  [
+                                                20424
+                                            ],
+                           "existingTopWindows":  [
+                                                      {
+                                                          "hwnd":  "0x24094C",
+                                                          "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                          "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                          "rect":  [
+                                                                       80,
+                                                                       80,
+                                                                       960,
+                                                                       540
+                                                                   ]
+                                                      }
+                                                  ],
+                           "appAlive":  true
+                       },
+    "cleanup":  {
+                    "gameClosedByTest":  true,
+                    "finalOtherGtbox":  [
+
+                                        ],
+                    "finalOtherGame":  [
+
+                                       ],
+                    "at":  "2026-12-24T02:54:21.165+08:00"
+                }
+}

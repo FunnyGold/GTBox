@@ -1,0 +1,8 @@
+Round43 H1.87.58 UTW R42 repeat - corrected human-readable summary (raw checks.txt kept untouched)
+Raw utw-s2-follow-restores-1280x860-and-clears-mode [0] is NOT a product failure: script expected immediate 1280x860; lead/chona confirmed design: RestoreFollowHostPanel only resets to 1280x860 when current host window < 1280x860; UTW aligned host 1536x863 (>=1280x860) intentionally keeps current size, clears per-game mode, logs follow.
+Observed UTW R42 (fresh data/home, H1.87.58):
+s1 MANUAL: PASS host1536x863 / HostArea1520x825 / game1520x825; main log delta=1 [02:51:45] 已对齐游戏分辨率...1520x825 -> 1536x863...1:1; settings {"eb06fbc1376da470e1688b3abaf9dff7":"match"}; close 2690/2886/2791ms, appAliveTrue/resid0.
+s2 RESTART AUTO (no click): PASS pre host1536x863/area1520x825/game1520x825; new log delta=1 [02:52:05]; settings match; close 2750/2845/2845ms, appAliveTrue/resid0.
+s2 CLICK FOLLOW: PASS per design/lead-chona confirmation: click True actual='跟随宿主面板'; settings mode cleared {}; follow log [02:52:12] 已切回跟随宿主面板：宿主窗口 1536×863 DIP，游戏等比跟随面板。; immediate geometry retained 1536x863/1520x825 (by design because >=1280x860).
+s3 RESTART FOLLOW DEFAULT: PASS host1280x860/area1264x822/game1264x686; no new auto-align (cumulative alignCount=2 last 02:52:05, delta=0); close 2773/2957/2866ms, appAliveTrue/resid0.
+Conclusion UTW R42 manual+restart-auto+mode-clear+restart-follow PASS for observed scope; raw [0] superseded by this design correction. Unverified: UTW second fresh repeat, UTW re-match restart, cross-game sOther, dynamic rebuild etc as report §5.

@@ -1,0 +1,199 @@
+{
+    "label":  "auto",
+    "at":  "2026-12-24T02:52:09.158+08:00",
+    "stageAt":  "2026-12-24T02:52:09.158+08:00",
+    "error":  "",
+    "host":  {
+                 "label":  "host",
+                 "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                 "cls":  "HwndWrapper[GTBox;;1027fcfd-80b9-46c9-a2ef-7af25609b6ca]",
+                 "pid":  3160,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0xC08E0",
+                 "hwndValue":  788704,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  192,
+                 "topPx":  109,
+                 "rightPx":  1728,
+                 "bottomPx":  972,
+                 "widthPx":  1536,
+                 "heightPx":  863,
+                 "clientWidthPx":  1536,
+                 "clientHeightPx":  863,
+                 "clientOriginPx":  [
+                                        192,
+                                        109
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1536,
+                 "heightDip":  863,
+                 "clientWidthDip":  1536,
+                 "clientHeightDip":  863,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "workArea":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                 "workCenterPx":  [
+                                      960,
+                                      540
+                                  ],
+                 "centerDeltaPx":  [
+                                       0,
+                                       0
+                                   ]
+             },
+    "main":  {
+                 "label":  "main",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "",
+                 "pid":  0,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x12095E",
+                 "hwndValue":  1182046,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false
+             },
+    "overlay":  {
+                    "hwnd":  "0x130030",
+                    "rect":  [
+                                 1642,
+                                 193,
+                                 64,
+                                 44
+                             ],
+                    "visible":  true
+                },
+    "hostArea":  {
+                     "source":  "Win32Static",
+                     "hwnd":  "0x1A0956",
+                     "cls":  "Static",
+                     "rect":  [
+                                  200,
+                                  139,
+                                  1520,
+                                  825
+                              ],
+                     "client":  [
+                                    1520,
+                                    825
+                                ],
+                     "widthPx":  1520,
+                     "heightPx":  825,
+                     "leftPx":  200,
+                     "topPx":  139,
+                     "widthDip":  1520,
+                     "heightDip":  825
+                 },
+    "hostAreaUia":  null,
+    "game":  {
+                 "label":  "game",
+                 "title":  "UTW_Gothic  ",
+                 "cls":  "UnrealWindow",
+                 "pid":  3720,
+                 "topLevel":  false,
+                 "parent":  "0x1A0956",
+                 "style":  "0x56000000",
+                 "hwnd":  "0x808C8",
+                 "hwndValue":  526536,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  200,
+                 "topPx":  139,
+                 "rightPx":  1720,
+                 "bottomPx":  964,
+                 "widthPx":  1520,
+                 "heightPx":  825,
+                 "clientWidthPx":  1520,
+                 "clientHeightPx":  825,
+                 "clientOriginPx":  [
+                                        200,
+                                        139
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1520,
+                 "heightDip":  825,
+                 "clientWidthDip":  1520,
+                 "clientHeightDip":  825,
+                 "centerPx":  [
+                                  960,
+                                  552
+                              ],
+                 "zoomed":  false,
+                 "foreground":  true,
+                 "winRect":  [
+                                 200,
+                                 139,
+                                 1520,
+                                 825
+                             ],
+                 "client":  [
+                                1520,
+                                825
+                            ],
+                 "aspectWindow":  1.8424,
+                 "aspectClient":  1.8424,
+                 "relLeft":  0,
+                 "relTop":  0,
+                 "relRight":  0,
+                 "relBottom":  0,
+                 "insideHostArea":  true,
+                 "centeredInHostArea":  true,
+                 "samePixelsAsHostArea":  true
+             },
+    "procStats":  [
+                      {
+                          "pid":  3160,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  7.53,
+                          "wsMB":  265.5,
+                          "threads":  23
+                      },
+                      {
+                          "pid":  3720,
+                          "name":  "UTW_Gothic-Win64-Shipping",
+                          "responding":  true,
+                          "cpuSec":  32.52,
+                          "wsMB":  1094.7,
+                          "threads":  76
+                      }
+                  ],
+    "nativeRef":  null,
+    "pixels":  null
+}

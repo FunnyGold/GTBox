@@ -32,3 +32,11 @@
 - **仍未验/下一批**：需求②显式「附加运行中游戏…」/adoptOnly/能力提示/结束游戏改断开/去重未实现；需求③可取消加载条未开始；非100%DPI/多显示器真实clamp/Math.Round真机未验；UTW H1.87.58 v2自动/follow未跑完；_hwndWatch重建后自动对齐仅代码；另一未设置真实游戏默认follow未真机（仅自检A/B）；Settings写阻止时手动对齐成功偏好未存无Warn；默认自动重排下match启动约1.2s后跳对齐。反复测试继续，目标active Round42/80，整体Objective未完成。
 
 - **最终library报告已落盘**（2026-12-24 02:40）：`docs\evidence\resolution-align-follow-persist-library-2026-12-24.md`14,559B；轻证据`tools\compat-resolution-align\evidence\library-r42\`45文件/198KB + 脚本`run-v2-follow-persist-short.ps1`、`v2-helpers.ps1`；H1.87.58 WOLF s1–s5核心链全部通过，主日志5条align各对应真实操作（手动2+自动3），无失败/重复；s4脚本checks行[0]为累计历史日志误报已在报告更正非产品；**UTW H1.87.58手动/重启自动、sOther另一未设置游戏长链、动态重建自动/非100%DPI/多显示器/冷启动未验如实**。
+
+
+## 4. Round43 多遍重复测试补记（2026-12-24 03:08，H1.87.58无代码改动）
+- 用户“多测试几遍，更新目标”：目标rev42已记录。library报告`docs\evidence\repeat-tests-r43-2026-12-24.md`16.8KB/evidence repeat-r43 118文件563.7KB；chona独立报告`repeat-tests-r43-chona-2026-12-24.md`11.7KB/evidence repeat-r43-chona 11文件30KB。
+- **UTW R42 fresh data闭环**（H1.87.58）：手动对齐1536×863/1520×825/1520×825+日志Δ1→关宿主残0→重启同data无点击自动1536×863/1520×825/日志Δ1→点跟随清键{}、follow日志host1536×863（当前≥1280×860保留尺寸，设计；原脚本按1280判False已注明非产品bug）→再重启follow默认1280×860/1264×822/game1264×686无新增autoΔ0；三阶段关闭appAliveTrue/回主窗/残0。
+- **预启动接管重复**：library额外WOLF-r2（PID20424）与UTW-r2（PID15872）各1轮6/6 True；chona独立WOLF×2（PID18948/13168）+UTW×2（PID17824/13012）=4/4 completed、24/24 checks True；全部同PID/HWND/无新Game/悬浮GT可见四按钮/对齐1:1/强制重排再对齐/脱离原Game存活/重嵌/关闭宿主不杀原Game并恢复独立顶层窗口(WOLF80,80,960×540；UTW80,80,1520×825)/回主窗/残0。汇总H1.87.58预启动接管WOLF3轮+UTW3轮全过。
+- **WOLF R42闭环多遍**：library新data第二遍s1–s5全True；chona独立新data第二遍manual/auto-follow/follow-restart三阶段全过；主日志每次操作对应1条align/follow无失败，重启follow无新增auto，关闭均残0回主窗。
+- 无产品P0/P1。未验/下一步同前：需求②显式附加入口/adoptOnly/候选/能力提示/adopted结束游戏改断开/去重未实现；需求③加载条未开始；UTW R42第二遍/sOther跨游戏/非100%DPI多显示器真实clamp/Math.Round真机/动态重建/冷启动/其它引擎未验；未点结束游戏；无人工目视。整体Objective未完成。

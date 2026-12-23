@@ -1,0 +1,6 @@
+﻿[1] repeat2-s1-manual-match :: click=True actual='对齐游戏分辨率'  logDelta=1 mode={"f4fb2f3f77c06f7ac88dbc9969d388e2":"match"} alignLines=[[02:56:27] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1]
+[1] repeat2-s2-restart-auto-match ::  logDelta=1 mode={"f4fb2f3f77c06f7ac88dbc9969d388e2":"match"} newAlign=[[02:56:41] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1]
+[1] repeat2-s3-auto-then-follow-restores :: autoOK=True logDelta=1 click=True actual='跟随宿主面板' after=host=1280x860 area=1264x822 gameClient=960x540 inside=True centered=True samePx=False mode={} followLogs=[[02:57:01] INFO  已切回跟随宿主面板：宿主窗口 1280×860 DIP，游戏等比跟随面板。]
+[1] repeat2-s4-follow-restart-no-auto :: host=1280x860 area=1264x822 gameClient=960x540 inside=True centered=True samePx=False newAutoLogDelta=0 mode={}
+[1] repeat2-s4-click-realign-match :: click=True actual='对齐游戏分辨率'  cumulativeDelta=1 mode={"f4fb2f3f77c06f7ac88dbc9969d388e2":"match"} lastLog=[[02:57:23] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1]
+[1] repeat2-s5-match-restart-auto ::  logDelta=1 mode={"f4fb2f3f77c06f7ac88dbc9969d388e2":"match"} lastLog=[[02:57:37] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1]

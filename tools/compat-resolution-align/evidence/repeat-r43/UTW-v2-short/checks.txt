@@ -1,0 +1,5 @@
+﻿[1] utw-s1-manual-align-1536x863-1520x825 :: click=True actual='对齐游戏分辨率' host=1536x863 dip=1536x863 area=1520x825 gameClient=1520x825 inside=True centered=True samePx=True
+[1] utw-s1-manual-align-log-delta1 :: logDelta=1 allAlign=[[02:51:45] INFO  已对齐游戏分辨率：游戏 1520×825 → 宿主窗口 1536×863 DIP，面板 1520×825 DIP（实际 1520×825px），1:1]
+[1] utw-s2-restart-auto-1536x863-1520x825-no-click :: host=1536x863 dip=1536x863 area=1520x825 gameClient=1520x825 inside=True centered=True samePx=True logDelta=1 alignLines=[[02:51:45] INFO  已对齐游戏分辨率：游戏 1520×825 → 宿主窗口 1536×863 DIP，面板 1520×825 DIP（实际 1520×825px），1:1 || [02:52:05] INFO  已对齐游戏分辨率：游戏 1520×825 → 宿主窗口 1536×863 DIP，面板 1520×825 DIP（实际 1520×825px），1:1]
+[0] utw-s2-follow-restores-1280x860-and-clears-mode :: click=True actual='跟随宿主面板' host=1536x863 area=1520x825 gameClient=1520x825 followLogs=[[02:52:12] INFO  已切回跟随宿主面板：宿主窗口 1536×863 DIP，游戏等比跟随面板。] modeJson={}
+[1] utw-s3-restart-remains-follow-no-auto-align :: host=1280x860 area=1264x822 gameClient=1264x686 newAutoAlignDelta=0 allAlignCount=2 lastAlign=[[02:52:05] INFO  已对齐游戏分辨率：游戏 1520×825 → 宿主窗口 1536×863 DIP，面板 1520×825 DIP（实际 1520×825px），1:1]

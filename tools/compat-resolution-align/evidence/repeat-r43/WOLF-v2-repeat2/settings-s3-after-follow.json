@@ -1,0 +1,43 @@
+{
+  "Version": 1,
+  "SourceLang": "ja",
+  "TargetLang": "zh-CN",
+  "ProviderId": "echo",
+  "Concurrency": 1,
+  "BatchOverride": 1,
+  "TimeoutSeconds": 10,
+  "AutoCoverOnLaunch": false,
+  "UpdateFeedUrl": "",
+  "UpdateAutoCheck": false,
+  "AutoBackupBeforePatch": false,
+  "AllowIl2CppAutoInstall": false,
+  "EmbedLaunchMode": "follow",
+  "EmbedFixedWidth": 1280,
+  "EmbedFixedHeight": 720,
+  "EmbedDesignAspect": "auto",
+  "SettingsSchema": 1,
+  "EmbedAspect": "fit",
+  "EmbedAutoRelayout": true,
+  "HostOverlayAutoFade": false,
+  "HostOverlayGuideNeverShow": true,
+  "EmbedHideSystemCursor": true,
+  "EmbedFixDpiScaling": true,
+  "EmbedCalibrationOffsetX": 0,
+  "EmbedCalibrationOffsetY": 0,
+  "EmbedCalibrationScalePercent": 100,
+  "EmbedResolutionModePerGame": {},
+  "LastGameId": "f4fb2f3f77c06f7ac88dbc9969d388e2",
+  "LastHostGameId": "f4fb2f3f77c06f7ac88dbc9969d388e2",
+  "Providers": [
+    {
+      "Id": "echo",
+      "Enabled": true,
+      "BaseUrl": "",
+      "MaxCharsPerRequest": 5000,
+      "RequestsPerSecond": 100
+    }
+  ],
+  "WindowWidth": 1320,
+  "WindowHeight": 840,
+  "InstallRuntimePlugin": false
+}

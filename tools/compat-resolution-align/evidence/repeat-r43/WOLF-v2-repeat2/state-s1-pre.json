@@ -1,0 +1,199 @@
+{
+    "label":  "pre",
+    "at":  "2026-12-24T02:56:21.891+08:00",
+    "stageAt":  "2026-12-24T02:56:21.891+08:00",
+    "error":  "",
+    "host":  {
+                 "label":  "host",
+                 "title":  "GTBox · 変態兎頭巾",
+                 "cls":  "HwndWrapper[GTBox;;f03a9347-e3e5-4317-b448-e7c2fdedf8d8]",
+                 "pid":  19636,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x14099C",
+                 "hwndValue":  1313180,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "workArea":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                 "workCenterPx":  [
+                                      960,
+                                      540
+                                  ],
+                 "centerDeltaPx":  [
+                                       0,
+                                       0
+                                   ]
+             },
+    "main":  {
+                 "label":  "main",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "",
+                 "pid":  0,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x250926",
+                 "hwndValue":  2427174,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false
+             },
+    "overlay":  {
+                    "hwnd":  "0x18036C",
+                    "rect":  [
+                                 1514,
+                                 194,
+                                 64,
+                                 44
+                             ],
+                    "visible":  true
+                },
+    "hostArea":  {
+                     "source":  "Win32Static",
+                     "hwnd":  "0x31078C",
+                     "cls":  "Static",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    1264,
+                                    822
+                                ],
+                     "widthPx":  1264,
+                     "heightPx":  822,
+                     "leftPx":  328,
+                     "topPx":  140,
+                     "widthDip":  1264,
+                     "heightDip":  822
+                 },
+    "hostAreaUia":  null,
+    "game":  {
+                 "label":  "game",
+                 "title":  "Starting up, initializing system",
+                 "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                 "pid":  12972,
+                 "topLevel":  false,
+                 "parent":  "0x31078C",
+                 "style":  "0x56000000",
+                 "hwnd":  "0xC08AC",
+                 "hwndValue":  788652,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  480,
+                 "topPx":  281,
+                 "rightPx":  1440,
+                 "bottomPx":  821,
+                 "widthPx":  960,
+                 "heightPx":  540,
+                 "clientWidthPx":  960,
+                 "clientHeightPx":  540,
+                 "clientOriginPx":  [
+                                        480,
+                                        281
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  960,
+                 "heightDip":  540,
+                 "clientWidthDip":  960,
+                 "clientHeightDip":  540,
+                 "centerPx":  [
+                                  960,
+                                  551
+                              ],
+                 "zoomed":  false,
+                 "foreground":  true,
+                 "winRect":  [
+                                 984,
+                                 420,
+                                 960,
+                                 540
+                             ],
+                 "client":  [
+                                960,
+                                540
+                            ],
+                 "aspectWindow":  1.7778,
+                 "aspectClient":  1.7778,
+                 "relLeft":  656,
+                 "relTop":  280,
+                 "relRight":  -352,
+                 "relBottom":  2,
+                 "insideHostArea":  false,
+                 "centeredInHostArea":  false,
+                 "samePixelsAsHostArea":  false
+             },
+    "procStats":  [
+                      {
+                          "pid":  19636,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  6.48,
+                          "wsMB":  263.6,
+                          "threads":  23
+                      },
+                      {
+                          "pid":  12972,
+                          "name":  "Game",
+                          "responding":  true,
+                          "cpuSec":  10.42,
+                          "wsMB":  222.3,
+                          "threads":  61
+                      }
+                  ],
+    "nativeRef":  null,
+    "pixels":  null
+}

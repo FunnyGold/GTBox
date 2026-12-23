@@ -1,0 +1,554 @@
+{
+  "verifier": "chona-r43-prelaunch-H1.87.58",
+  "hostExe": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+  "rounds": [
+    {
+      "engine": "WOLF",
+      "round": 1,
+      "status": "completed",
+      "error": "",
+      "checks": {
+        "no-second-game-process": true,
+        "existing-game-embedded-same-pid": true,
+        "overlay-gt-expand-buttons-visible": true,
+        "align-1to1": true,
+        "host-close-does-not-kill-existing-game": true,
+        "host-close-returns-main": true
+      },
+      "preGame": {
+        "pid": 18948,
+        "alive": true,
+        "window": {
+          "hwnd": "0xB09D0",
+          "title": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+          "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+          "rect": [
+            464,
+            219,
+            976,
+            579
+          ],
+          "client": [
+            960,
+            540
+          ]
+        }
+      },
+      "hStart": {
+        "pid": 17504,
+        "mainHwnd": "0x150936",
+        "startedAt": "2026-12-24T02:59:04.388+08:00"
+      },
+      "inject": {
+        "clicked": true,
+        "at": "2026-12-24T02:59:06.424+08:00",
+        "preGamePids": [
+          18948
+        ],
+        "preGameCount": 1
+      },
+      "attach": {
+        "existingPrePids": [
+          18948
+        ],
+        "currentPids": [
+          18948
+        ],
+        "newPids": [],
+        "existingPidAlive": true
+      },
+      "embeddedChild": {
+        "hwnd": "0xB09D0",
+        "pid": 18948,
+        "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+        "rect": [
+          480,
+          281,
+          960,
+          540
+        ],
+        "client": [
+          960,
+          540
+        ]
+      },
+      "overlay": {
+        "gtVisible": true,
+        "open": true,
+        "buttonsFound": [
+          "对齐游戏分辨率",
+          "强制重排",
+          "脱离窗口",
+          "重新嵌入"
+        ],
+        "rectBefore": [
+          1514,
+          194,
+          64,
+          44
+        ]
+      },
+      "closeHost": {
+        "sent": true,
+        "at": "2026-12-24T02:59:33.950+08:00",
+        "hostHwnd": "0x190918"
+      },
+      "afterHostClose": {
+        "hostGoneMs": 491,
+        "mainForegroundMs": 392,
+        "existingPidAlive": true,
+        "existingPids": [
+          18948
+        ],
+        "existingTopWindows": [
+          {
+            "hwnd": "0xB09D0",
+            "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+            "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+            "rect": [
+              80,
+              80,
+              960,
+              540
+            ]
+          }
+        ],
+        "appAlive": true
+      },
+      "cleanup": {
+        "gameClosedByTest": true,
+        "finalOtherGtbox": [],
+        "finalOtherGame": [],
+        "at": "2026-12-24T02:59:35.860+08:00"
+      },
+      "keyEvents": [
+        "02:58:59.630 [WOLF-r1] 预启动真实游戏 PID=18948 exe=E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+        "02:59:04.390 [WOLF-r1] H PID=17504 主窗=0x150936",
+        "02:59:06.427 [WOLF-r1] UIA点击注入运行=True 当前游戏进程=18948",
+        "02:59:06.911 [WOLF-r1] 宿主出现 t+0.48s hwnd=0x190918 title=GTBox · 変態兎頭巾",
+        "02:59:07.118 [WOLF-r1] 接管嵌入完成 t+0.63s host=0x190918 child=0xB09D0 pid=18948 rect=480,281,960,540",
+        "02:59:07.341 [WOLF-r1] 悬浮GT可见=True rect=1514,194,64,44",
+        "02:59:10.201 [WOLF-r1] 悬浮栏展开=True 按钮=[对齐游戏分辨率,强制重排,脱离窗口,重新嵌入]",
+        "02:59:11.381 [WOLF-r1] pre host=1280x860 area=1264x822 game=960x540",
+        "02:59:15.256 [WOLF-r1] aligned host=976x578 area=960x540 game=960x540 inside=True centered=True samePx=True",
+        "02:59:16.574 [WOLF-r1] 强制重排 clicked=True actual='强制重排'",
+        "02:59:23.942 [WOLF-r1] 脱离窗口 clicked=True actual='脱离窗口'",
+        "02:59:25.686 [WOLF-r1] 脱离后 游戏alive=True pids=[18948] topWindows=1",
+        "02:59:26.992 [WOLF-r1] 重新嵌入 clicked=True actual='重新嵌入'",
+        "02:59:33.955 [WOLF-r1] 关闭宿主 WM_CLOSE 0x190918 sent=True",
+        "02:59:35.182 [WOLF-r1] 关闭宿主后：hostGoneMs=491 mainFgMs=392 游戏alive=True pids=[18948] 顶层窗口=1 appAlive=True"
+      ]
+    },
+    {
+      "engine": "WOLF",
+      "round": 2,
+      "status": "completed",
+      "error": "",
+      "checks": {
+        "no-second-game-process": true,
+        "existing-game-embedded-same-pid": true,
+        "overlay-gt-expand-buttons-visible": true,
+        "align-1to1": true,
+        "host-close-does-not-kill-existing-game": true,
+        "host-close-returns-main": true
+      },
+      "preGame": {
+        "pid": 13168,
+        "alive": true,
+        "window": {
+          "hwnd": "0x1A09CA",
+          "title": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+          "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+          "rect": [
+            464,
+            219,
+            976,
+            579
+          ],
+          "client": [
+            960,
+            540
+          ]
+        }
+      },
+      "hStart": {
+        "pid": 6980,
+        "mainHwnd": "0x1C0908",
+        "startedAt": "2026-12-24T02:59:39.905+08:00"
+      },
+      "inject": {
+        "clicked": true,
+        "at": "2026-12-24T02:59:41.606+08:00",
+        "preGamePids": [
+          13168
+        ],
+        "preGameCount": 1
+      },
+      "attach": {
+        "existingPrePids": [
+          13168
+        ],
+        "currentPids": [
+          13168
+        ],
+        "newPids": [],
+        "existingPidAlive": true
+      },
+      "embeddedChild": {
+        "hwnd": "0x1A09CA",
+        "pid": 13168,
+        "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+        "rect": [
+          480,
+          281,
+          960,
+          540
+        ],
+        "client": [
+          960,
+          540
+        ]
+      },
+      "overlay": {
+        "gtVisible": true,
+        "open": true,
+        "buttonsFound": [
+          "对齐游戏分辨率",
+          "强制重排",
+          "脱离窗口",
+          "重新嵌入"
+        ],
+        "rectBefore": [
+          1514,
+          194,
+          64,
+          44
+        ]
+      },
+      "closeHost": {
+        "sent": true,
+        "at": "2026-12-24T03:00:08.627+08:00",
+        "hostHwnd": "0x1109D0"
+      },
+      "afterHostClose": {
+        "hostGoneMs": 476,
+        "mainForegroundMs": 387,
+        "existingPidAlive": true,
+        "existingPids": [
+          13168
+        ],
+        "existingTopWindows": [
+          {
+            "hwnd": "0x1A09CA",
+            "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+            "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+            "rect": [
+              80,
+              80,
+              960,
+              540
+            ]
+          }
+        ],
+        "appAlive": true
+      },
+      "cleanup": {
+        "gameClosedByTest": true,
+        "finalOtherGtbox": [],
+        "finalOtherGame": [],
+        "at": "2026-12-24T03:00:10.466+08:00"
+      },
+      "keyEvents": [
+        "02:59:36.121 [WOLF-r2] 预启动真实游戏 PID=13168 exe=E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+        "02:59:39.906 [WOLF-r2] H PID=6980 主窗=0x1C0908",
+        "02:59:41.607 [WOLF-r2] UIA点击注入运行=True 当前游戏进程=13168",
+        "02:59:41.951 [WOLF-r2] 宿主出现 t+0.34s hwnd=0x1109D0 title=GTBox · 変態兎頭巾",
+        "02:59:42.210 [WOLF-r2] 接管嵌入完成 t+0.6s host=0x1109D0 child=0x1A09CA pid=13168 rect=480,281,960,540",
+        "02:59:42.356 [WOLF-r2] 悬浮GT可见=True rect=1514,194,64,44",
+        "02:59:44.721 [WOLF-r2] 悬浮栏展开=True 按钮=[对齐游戏分辨率,强制重排,脱离窗口,重新嵌入]",
+        "02:59:45.515 [WOLF-r2] pre host=1280x860 area=1264x822 game=960x540",
+        "02:59:49.504 [WOLF-r2] aligned host=976x578 area=960x540 game=960x540 inside=True centered=True samePx=True",
+        "02:59:51.024 [WOLF-r2] 强制重排 clicked=True actual='强制重排'",
+        "02:59:58.226 [WOLF-r2] 脱离窗口 clicked=True actual='脱离窗口'",
+        "02:59:59.935 [WOLF-r2] 脱离后 游戏alive=True pids=[13168] topWindows=1",
+        "03:00:01.243 [WOLF-r2] 重新嵌入 clicked=True actual='重新嵌入'",
+        "03:00:08.627 [WOLF-r2] 关闭宿主 WM_CLOSE 0x1109D0 sent=True",
+        "03:00:09.787 [WOLF-r2] 关闭宿主后：hostGoneMs=476 mainFgMs=387 游戏alive=True pids=[13168] 顶层窗口=1 appAlive=True"
+      ]
+    },
+    {
+      "engine": "UTW",
+      "round": 1,
+      "status": "completed",
+      "error": "",
+      "checks": {
+        "no-second-game-process": true,
+        "existing-game-embedded-same-pid": true,
+        "overlay-gt-expand-buttons-visible": true,
+        "align-1to1": true,
+        "host-close-does-not-kill-existing-game": true,
+        "host-close-returns-main": true
+      },
+      "preGame": {
+        "pid": 17824,
+        "alive": true,
+        "window": {
+          "hwnd": "0xF088A",
+          "title": "UTW_Gothic  ",
+          "cls": "UnrealWindow",
+          "rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        }
+      },
+      "hStart": {
+        "pid": 5080,
+        "mainHwnd": "0x110902",
+        "startedAt": "2026-12-24T03:00:37.682+08:00"
+      },
+      "inject": {
+        "clicked": true,
+        "at": "2026-12-24T03:00:39.600+08:00",
+        "preGamePids": [
+          17824
+        ],
+        "preGameCount": 1
+      },
+      "attach": {
+        "existingPrePids": [
+          17824
+        ],
+        "currentPids": [
+          17824
+        ],
+        "newPids": [],
+        "existingPidAlive": true
+      },
+      "embeddedChild": {
+        "hwnd": "0xF088A",
+        "pid": 17824,
+        "cls": "UnrealWindow",
+        "rect": [
+          520,
+          248,
+          1536,
+          864
+        ],
+        "client": [
+          1536,
+          864
+        ]
+      },
+      "overlay": {
+        "gtVisible": true,
+        "open": true,
+        "buttonsFound": [
+          "对齐游戏分辨率",
+          "强制重排",
+          "脱离窗口",
+          "重新嵌入"
+        ],
+        "rectBefore": [
+          1514,
+          194,
+          64,
+          44
+        ]
+      },
+      "closeHost": {
+        "sent": true,
+        "at": "2026-12-24T03:01:12.579+08:00",
+        "hostHwnd": "0xF09FA"
+      },
+      "afterHostClose": {
+        "hostGoneMs": 321,
+        "mainForegroundMs": 217,
+        "existingPidAlive": true,
+        "existingPids": [
+          17824
+        ],
+        "existingTopWindows": [
+          {
+            "hwnd": "0xF088A",
+            "title": "UTW_Gothic  ",
+            "cls": "UnrealWindow",
+            "rect": [
+              80,
+              80,
+              1520,
+              825
+            ]
+          }
+        ],
+        "appAlive": true
+      },
+      "cleanup": {
+        "gameClosedByTest": true,
+        "finalOtherGtbox": [],
+        "finalOtherGame": [],
+        "at": "2026-12-24T03:01:15.707+08:00"
+      },
+      "keyEvents": [
+        "03:00:29.042 [UTW-r1] 预启动真实游戏 PID=17824 exe=E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+        "03:00:37.684 [UTW-r1] H PID=5080 主窗=0x110902",
+        "03:00:39.603 [UTW-r1] UIA点击注入运行=True 当前游戏进程=17824",
+        "03:00:40.238 [UTW-r1] 宿主出现 t+0.63s hwnd=0xF09FA title=GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+        "03:00:40.450 [UTW-r1] 接管嵌入完成 t+0.78s host=0xF09FA child=0xF088A pid=17824 rect=520,248,1536,864",
+        "03:00:40.755 [UTW-r1] 悬浮GT可见=True rect=1514,194,64,44",
+        "03:00:43.641 [UTW-r1] 悬浮栏展开=True 按钮=[对齐游戏分辨率,强制重排,脱离窗口,重新嵌入]",
+        "03:00:44.934 [UTW-r1] pre host=1280x860 area=1264x822 game=1264x686",
+        "03:00:51.225 [UTW-r1] aligned host=1536x863 area=1520x825 game=1520x825 inside=True centered=True samePx=True",
+        "03:00:52.761 [UTW-r1] 强制重排 clicked=True actual='强制重排'",
+        "03:01:01.002 [UTW-r1] 脱离窗口 clicked=True actual='脱离窗口'",
+        "03:01:02.736 [UTW-r1] 脱离后 游戏alive=True pids=[17824] topWindows=1",
+        "03:01:04.756 [UTW-r1] 重新嵌入 clicked=True actual='重新嵌入'",
+        "03:01:12.587 [UTW-r1] 关闭宿主 WM_CLOSE 0xF09FA sent=True",
+        "03:01:13.720 [UTW-r1] 关闭宿主后：hostGoneMs=321 mainFgMs=217 游戏alive=True pids=[17824] 顶层窗口=1 appAlive=True"
+      ]
+    },
+    {
+      "engine": "UTW",
+      "round": 2,
+      "status": "completed",
+      "error": "",
+      "checks": {
+        "no-second-game-process": true,
+        "existing-game-embedded-same-pid": true,
+        "overlay-gt-expand-buttons-visible": true,
+        "align-1to1": true,
+        "host-close-does-not-kill-existing-game": true,
+        "host-close-returns-main": true
+      },
+      "preGame": {
+        "pid": 13012,
+        "alive": true,
+        "window": {
+          "hwnd": "0xF0940",
+          "title": "UTW_Gothic  ",
+          "cls": "UnrealWindow",
+          "rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "client": [
+            1920,
+            1080
+          ]
+        }
+      },
+      "hStart": {
+        "pid": 5988,
+        "mainHwnd": "0x1A08FE",
+        "startedAt": "2026-12-24T03:01:24.249+08:00"
+      },
+      "inject": {
+        "clicked": true,
+        "at": "2026-12-24T03:01:26.107+08:00",
+        "preGamePids": [
+          13012
+        ],
+        "preGameCount": 1
+      },
+      "attach": {
+        "existingPrePids": [
+          13012
+        ],
+        "currentPids": [
+          13012
+        ],
+        "newPids": [],
+        "existingPidAlive": true
+      },
+      "embeddedChild": {
+        "hwnd": "0xF0940",
+        "pid": 13012,
+        "cls": "UnrealWindow",
+        "rect": [
+          520,
+          248,
+          1536,
+          864
+        ],
+        "client": [
+          1536,
+          864
+        ]
+      },
+      "overlay": {
+        "gtVisible": true,
+        "open": true,
+        "buttonsFound": [
+          "对齐游戏分辨率",
+          "强制重排",
+          "脱离窗口",
+          "重新嵌入"
+        ],
+        "rectBefore": [
+          1514,
+          194,
+          64,
+          44
+        ]
+      },
+      "closeHost": {
+        "sent": true,
+        "at": "2026-12-24T03:01:57.355+08:00",
+        "hostHwnd": "0xC0968"
+      },
+      "afterHostClose": {
+        "hostGoneMs": 296,
+        "mainForegroundMs": 204,
+        "existingPidAlive": true,
+        "existingPids": [
+          13012
+        ],
+        "existingTopWindows": [
+          {
+            "hwnd": "0xF0940",
+            "title": "UTW_Gothic  ",
+            "cls": "UnrealWindow",
+            "rect": [
+              80,
+              80,
+              1520,
+              825
+            ]
+          }
+        ],
+        "appAlive": true
+      },
+      "cleanup": {
+        "gameClosedByTest": true,
+        "finalOtherGtbox": [],
+        "finalOtherGame": [],
+        "at": "2026-12-24T03:02:00.294+08:00"
+      },
+      "keyEvents": [
+        "03:01:16.063 [UTW-r2] 预启动真实游戏 PID=13012 exe=E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+        "03:01:24.249 [UTW-r2] H PID=5988 主窗=0x1A08FE",
+        "03:01:26.108 [UTW-r2] UIA点击注入运行=True 当前游戏进程=13012",
+        "03:01:26.744 [UTW-r2] 宿主出现 t+0.64s hwnd=0xC0968 title=GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+        "03:01:27.007 [UTW-r2] 接管嵌入完成 t+0.9s host=0xC0968 child=0xF0940 pid=13012 rect=520,248,1536,864",
+        "03:01:27.285 [UTW-r2] 悬浮GT可见=True rect=1514,194,64,44",
+        "03:01:30.021 [UTW-r2] 悬浮栏展开=True 按钮=[对齐游戏分辨率,强制重排,脱离窗口,重新嵌入]",
+        "03:01:31.045 [UTW-r2] pre host=1280x860 area=1264x822 game=1264x686",
+        "03:01:35.390 [UTW-r2] aligned host=1536x863 area=1520x825 game=1520x825 inside=True centered=True samePx=True",
+        "03:01:37.558 [UTW-r2] 强制重排 clicked=True actual='强制重排'",
+        "03:01:45.970 [UTW-r2] 脱离窗口 clicked=True actual='脱离窗口'",
+        "03:01:47.682 [UTW-r2] 脱离后 游戏alive=True pids=[13012] topWindows=1",
+        "03:01:49.227 [UTW-r2] 重新嵌入 clicked=True actual='重新嵌入'",
+        "03:01:57.355 [UTW-r2] 关闭宿主 WM_CLOSE 0xC0968 sent=True",
+        "03:01:58.337 [UTW-r2] 关闭宿主后：hostGoneMs=296 mainFgMs=204 游戏alive=True pids=[13012] 顶层窗口=1 appAlive=True"
+      ]
+    }
+  ]
+}

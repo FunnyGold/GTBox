@@ -1,0 +1,351 @@
+{
+  "verifier": "chona-r43-follow-loop-H1.87.58-newdata",
+  "hostExe": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+  "game": "WOLF 2.23 real",
+  "dataDir": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r43-repeat-tests\\chona\\follow-work\\data\\wolf42-persist-r43",
+  "finalModeDict": {},
+  "totalLogLines": 15,
+  "alignLines": [
+    "[03:02:43] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1",
+    "[03:03:04] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1"
+  ],
+  "followLines": [
+    "[03:03:16] INFO  已切回跟随宿主面板：宿主窗口 1280×860 DIP，游戏等比跟随面板。"
+  ],
+  "alignFailureLines": [],
+  "phases": {
+    "manual": {
+      "actions": {
+        "align-resolution": true
+      },
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 719,
+        "hostGoneMs": 893,
+        "mainForegroundMs": 906
+      },
+      "after": {
+        "residualBeforeCleanup": [],
+        "appAlive": true,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": true,
+          "iconic": false,
+          "isForeground": true,
+          "rect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foregroundAfter": {
+          "pid": 6952,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "error": "",
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "aligned": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inside": true,
+          "centered": true
+        }
+      }
+    },
+    "auto-follow": {
+      "actions": {
+        "follow-host-panel": true
+      },
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 701,
+        "hostGoneMs": 848,
+        "mainForegroundMs": 861
+      },
+      "after": {
+        "residualBeforeCleanup": [],
+        "appAlive": true,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": true,
+          "iconic": false,
+          "isForeground": true,
+          "rect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foregroundAfter": {
+          "pid": 18476,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "error": "",
+      "stages": {
+        "initial": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "auto-aligned-observed": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "follow-restored": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        }
+      }
+    },
+    "follow-restart": {
+      "actions": {},
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 723,
+        "hostGoneMs": 869,
+        "mainForegroundMs": 884
+      },
+      "after": {
+        "residualBeforeCleanup": [],
+        "appAlive": true,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": true,
+          "iconic": false,
+          "isForeground": true,
+          "rect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foregroundAfter": {
+          "pid": 19984,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "error": "",
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "follow-default-observed": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        }
+      }
+    }
+  }
+}
