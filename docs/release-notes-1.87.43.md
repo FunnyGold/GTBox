@@ -19,5 +19,10 @@
 - **真实非WOLF回归（fresh Debug，真实GameMaker Magical Monstergirls Academy，同Round26路径；无复制/无备份）**：`run-monstergirls-debug-reg-final.log` 子窗 `YYGameMakerYY` rect328,208,1264×686 client1264×686 winAspect1.8426 **仍按请求尺寸/位置**、无“嵌入尺寸回退”日志；子窗/宿主响应正常；关闭gameGone353ms、hostGone/mainForeground919ms、回主窗残0；另r1之前回归 rect328,208,1264×686关949ms残0。证明其它引擎resize生效不进入fallback。
 - **边界/未验（如实）**：高DPI>100%/多显示器未真机验证（4px容差未按DPI换算，shortcut已注）；宿主拖拽/缩放/Detach/手动强制重排未逐一真机；仅WOLF2.23真实样本+GameMaker真实回归；未对其它固定尺寸未知引擎验证；真实WOLF目录仍仅WOLF自身退出写Game.ini（Round26已记156B）、本轮未编辑/未备份；真实WOLF截图子窗/整窗OCR含乱码噪声但角色UI关键字段可读、无人工目检；未点菜单/未验翻译；真实H1.87.43最终仅H selftest/UIA/版本确认，未用最终H重跑游戏（真实功能验证用fresh Debug，产品源码同提交）。
 
-## 2. 最终交付（待构建补齐）
-- 版本1.87.43；产品源码仅NativeEmbedSession.cs+SelfTest.EmbedDisplay.cs；探针/真机工具与日志在tools\compat-wolf-embed\；等待主代理构建/安装H/selftest/UIA/commit、同步镜像。**镜像当前有1.87.38–1.87.42五版（满上限），新增1.87.43后必须移除最旧1.87.38，保留1.87.39–1.87.43五版**；H工作根dist仅留1.87.43。
+
+## 2. 最终交付记录（2026-12-23 11:06）
+- 代码修复提交 `37aeeb13283dcd0dd1888eb549d31e85366097a4`；验收文档/构建提交 `7973c1b302b7b965369bd6bdfe5f60c9c6df0938`（1.87.43；docs收尾提交后续补记）。**产品源码仅2文件**：NativeEmbedSession.cs(+74/-5)、SelfTest.EmbedDisplay.cs(+23，4断言)；其它为探针/真机工具/证据/报告/版本号7文件。
+- fresh Debug（含本轮源码，未升版Debug exe）**1515/1515 PASS exit0**（`tools\compat-wolf-embed\evidence\selftest-r27-final.log`）。
+- H安装版（Setup来自干净7973c1b3）：GUI/CLI **1.87.43+7973c1b302b7b965369bd6bdfe5f60c9c6df0938**；**H selftest 首次1514/1514 PASS exit0**（`h18743-selftest\logs\selftest-20261223-110316.log`）；H库**80条/失效0**；H发布UIA **95/95 PASS、6/6页、exit0**（`round47-uia-smoke-H18743`一次通过）。
+- 产物：GTBox-1.87.43-Setup.exe **95,835,036B（91.4MB）**；zip **105,067,318B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.42部件，只留1.87.43（1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 已删最旧1.87.38，保留 1.87.39 / 1.87.40 / 1.87.41 / 1.87.42 / 1.87.43 共5版（前5版上限）**，最新1.87.43包已复制；镜像git随后ff-only到docs收尾；未push GitHub/未Release/未签名（公开最新仍v1.87.18）。
+- 本轮真实改动：直接真实WOLF fresh Debug验证（未复制/未额外备份；WOLF自身仍只写Game.ini）；真实GameMaker回归；真实H1.87.43最终仅H selftest首次/UIA/版本确认，未用最终H重跑游戏（真实功能验证基于含本轮源码的fresh Debug）。真实WOLF目录/其它非任务游戏未编辑；无额外备份/无副本。
