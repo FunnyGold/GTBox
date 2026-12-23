@@ -57,3 +57,31 @@
 | 脚本（repo副本） | `tools\compat-open-attach\r48-common.ps1`、`run-r48-attach.ps1`（外部同版；依赖外部`r42-follow-persist\v2-helpers.ps1`；Pre-launch ≤50s，附加/断开硬超时，finally仅强制清自有root/H） |
 | 相关报告 | `docs\evidence\open-then-attach-explicit-h18759-2026-12-24.md`（R44 WOLF/UTW显式附加）；`docs\evidence\open-then-attach-explicit-h18759-2026-12-24.md`及`docs\evidence\startup-loading-multiengine-2026-12-24.md`；`docs\evidence\startup-loading-edge-coverage-2026-12-24.md`（R47） |
 | H版本 | FileVersion1.87.62.0；ProductVersion1.87.62+9cfd9c359638e3319c5913a49fe3335173fcb2c3；SHA2563A731BDE43CBC18802FB971E78C0832C5F087D77314E604239F9FBE9E5526692；mtime2026-12-24 06:37:08 |
+
+---
+
+# Round49 补充实测（追加，仍为 H1.87.62 空档；不改源码）
+
+> 2026-12-24 06:58–07:08；真实安装 H1.87.62（prod1.87.62+9cfd9c359638e3319c5913a49fe3335173fcb2c3 / SHA256 3A731BDE43CBC18802FB971E78C0832C5F087D77314E604239F9FBE9E5526692）；独立 data/home、真实 exe 直接预启动、无副本/无备份/未改存档/无 Steam。新增轻证据 `tools\compat-open-attach\evidence\library-r49\`（24文件/136,813B，无PNG/work；`R49-Attach-GODOT`、`R49-Attach-VXACE-RGSSENV`、console、summary/checks/events/hostlog/state/UIA），脚本 `tools\compat-open-attach\r49-common.ps1`、`run-r49-attach.ps1`（外部 audit `gtbox-audit-20261224\r49-attach-supplement`）。
+
+## R49-① Godot `Going Flat` 显式附加：completed 7/7 PASS
+- 真实预启动 `Going Flat.exe` → 主窗口 **PID2380 / HWND0x48073C / title='Going Flat' / cls='Engine' / rect682,29,556×999**，wait10049ms，rootPids[2380]；H1.87.62点`附加运行…`→能力确认列出`PID 2380 · Going Flat`并含仅接管/不重写/`该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文`/不保证注入译文/不杀，按钮取消/确定；确定后**loadingEverSeen=False、无`GTBox · 启动加载`**；host`0x130B06` t+**966ms** 出现`GTBox · Going Flat`、嵌入t+**988ms** child hwnd **0x48073C** pid **2380**（**同PID/同原HWND**），newRootPids=[]；overlay `原生嵌入 · Godot`含**断开附加**、不含结束游戏；默认follow host320,110,1280×860 / area328,140,1264×822 / game328,195,1264×711 inside/centered，gamePid2380，game/host RespondingTrue；hostlog `显式附加宿主已接管：Going Flat（PID 2380，HWND 0x48073C，godot）；仅接管窗口，不写回、不新启动、不结束原游戏。`；点`断开附加`→MessageBox `#32770` 按钮`是(Y)/否(N)`，原文`只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？`→真实RealClick点`是(Y)`→**原Game2380 alive=True，恢复独立顶层0x48073C visible=True/topLevel=True/iconic=False rect80,80,1264×711（非隐藏孤儿）**；hostGone **662ms** / mainFg **432ms** / visibleFound **438ms**，rootPids[2380]/newRoot[]/appAliveTrue；测后GTBox=0/GoingFlat=0。
+
+## R49-② VX Ace `sayoko` + 隔离 env `GTBOX_RGSS_INJECT=1`（未装作弊脚本）显式附加：completed 8/8 PASS
+- 真实预启动 `Game.exe`（A环境变量仅本测试隔离进程，H1.87.62未装脚本）→主窗口 **PID3008 / HWND0x9503EA / title='Sayoko ~ The Summer we Wished Upon the Stars ~' / cls='RGSS Player' / rect685,317,550×445**，wait2562ms，rootPids[3008]；能力确认列出`PID 3008 · Sayoko...`及仅接管/不重写/运行时译文依赖启动前准备写回/不保证注入/不杀；确定后**loadingEverSeen=False**；host`0x20B5A` t+**646ms** `GTBox · sayoko`、嵌入t+**665ms** child`0x9503EA` pid**3008**（同PID/原HWND）rect422,140,1075×822，newRootPids=[]；overlay `原生嵌入 · RPG Maker VX Ace`含断开附加、不含结束游戏；默认follow host320,110,1280×860 / area328,140,1264×822 / game422,140,1075×822 inside/centered，gamePid3008，game/host RespondingTrue；hostlog `显式附加宿主已接管：sayoko（PID 3008，HWND 0x9503EA，vxace）；仅接管窗口，不写回、不新启动、不结束原游戏。`
+- **RGSS诚实文案检查True（修改tab/状态tab均真实点击读取）**：
+  - `修改` tab 原文：`修改器状态（只读摘要） / RGSS VX Ace：显式附加模式仅接管窗口/悬浮栏，不启用 RGSS 运行时注入；F8 修改器/实时地图需由 GTBox「注入运行」自启（GTBOX_RGSS_INJECT=1 opt-in 后）或先安装下方“作弊脚本”并重启游戏。 / 显式附加不会加载运行时探针，也不会启用 F8 或实时地图。`（页面有原生内存工具/安装更新作弊/卸载作弊按钮；未点击安装，不装脚本）。
+  - `状态` tab 详情：`能力：运行 ✓ · 翻译 不适用 · 作弊 显式附加不启用RGSS运行时注入（需注入运行/装脚本） · 实时地图 显式附加不启用RGSS运行时注入`；最后错误无、状态运行中·已嵌入。
+  - **forbiddenTextHit=False**：两页均无`已启用运行时注入/已启用RGSS/约需30秒/等待注入就绪/等待游戏启动稳定/正在等待游戏启动稳定/等待游戏就绪`等正在等待或已启用承诺；RGSS env=1 下显式附加仍诚实不启用运行时注入。
+- 点回`运行`tab→`断开附加`→MessageBox #32770 `是(Y)/否(N)`原文只解除嵌入不结束→**真实RealClick点是(Y) True**→**原Game3008 alive=True，恢复独立顶层0x9503EA visible=True/topLevel=True/iconic=False rect80,80,1075×822**；hostGone **476ms** / mainFg **245ms** / visibleFound **249ms**，newRoot[]、appAliveTrue。
+- **自动化问题如实记录（非产品bug）**：首轮07:00 RGSS检查后脚本停在`状态`tab，UIA只有21元素（复制诊断等），无`断开附加/关闭宿主`；`Click-OverlayAction`找不到→clicked=False/无MessageBox，当时H仍alive（appAlive=True、无Application错误/WER）；脚本finally强杀H导致已嵌入的自有Game20404成无主隐藏窗，随后由lead/本代理清理。查UIA文件证实无断开按钮因选页错误，非H崩溃/关闭路径bug；修脚本RGSS检查后点回`运行`tab再断开→上述重跑clean 8/8全部PASS。成功轮收尾时脚本路径过滤漏掉已解除嵌入的自有Game3008，本代理按PID/路径确认仅自有预启动Game并手工清理；原Gamealive/顶层恢复已在清理前真实验证，最终GTBox=0/Game=0。两处均脚本收尾问题，非产品异常。
+- 可选普通自启同env等待原文1轮未跑（如实未验）；未点击作弊面板安装/未验证RGSS运行时实际注入（按设计显式附加不启用）；未测真实脚本已安装状态/其它VX Ace样本/冷启动；Godot/默认VXAce/RenPy/Unity H1.87.62附加结果见前文Round48（library-r48 44文件/207,158B）继续有效。
+
+## R49 证据索引
+| 项目 | 路径 |
+|---|---|
+| 本报告（已追加） | `H:\File\DeepSeek\GTBox\docs\evidence\open-then-attach-multiengine-2026-12-24.md`；外部`r49-attach-supplement\open-then-attach-multiengine-2026-12-24.md`同副本 |
+| 轻证据 R49（repo，24文件/136,813B） | `tools\compat-open-attach\evidence\library-r49\`：`R49-Attach-GODOT`（7/7：summary.txt/checks.txt/events.log/hostlog.txt/state-default/UIA）；`R49-Attach-VXACE-RGSSENV`（8/8：同上+`rgss-overlay-cheat-tab.txt`/`rgss-overlay-state-tab.txt`）；根`run-r49-godot-console.txt`、`run-r49-vxace-rgssenv-console.txt`；无work/大PNG |
+| 外部audit | `H:\File\DeepSeek\gtbox-audit-20261224\r49-attach-supplement\`（脚本/证据/console，最终clean证据在工作目录work已清） |
+| 脚本 | `tools\compat-open-attach\r49-common.ps1`、`run-r49-attach.ps1`（外部同版；-Engine GODOT / VXACE -RgssEnv；RGSS检查后切回运行tab） |
+
