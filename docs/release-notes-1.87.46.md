@@ -21,5 +21,9 @@
   - host luma183.35/183.49/183.31/183.72/183.69/183.58 std75.7~76.0 dark≈0.0097 colors200~204；子窗 **luma177.65/177.72/177.89/177.72/177.82/177.65 std76.69~76.87 dark0.0109 white0.3354 colors191~193**；host+子窗OCR读到 `HeNTeRia Chronicles Chap.1`、Patreon文字、`Game Continue Henteria Chronicles Chapter 1`（**Continue可读**；Patreon仅画面未联网）。游戏RespondingTrue CPU1.83→3.27s WS49.1→49.3MB轻量；H RespondingTrue。关闭 **391/392/392ms** 回原ownPidTrue、残留0、finally只杀H9420。真实目录新改文件 **1：`Game.ini`255B mtime13:38:55**（RGSS自身写，未编辑/未备份/未回滚）；无其它变化；仅Title/Continue未点击/未验翻译存档缩放长稳。
 - **未验**：两样本仅首屏，未点Continue/菜单进正文、未验翻译/存档/缩放/输入法/长稳；Ren'Py首次启动小窗切换虽自动重嵌入成功，但未测其它Ren'Py多窗口/慢启；Patreon仅画面文字未联网；无人工目视；无副本/无额外备份。
 
-## 3. 最终交付（待构建补齐）
-- 版本1.87.46；**产品源码无改动**（仅版本号7文件 + tools/报告/证据）。未改H真实库/未复制/未额外备份/未push/未Release/未签名（上次GitHub授权已用，本轮无新授权）。待主代理构建/安装H/selftest/UIA/commit/镜像同步；**H工作根dist仅留1.87.46；镜像当前1.87.41–45五版满上限，新增1.87.46后必须删最旧1.87.41，保留1.87.42–1.87.46五版**。
+
+## 3. 最终交付记录（2026-12-23 14:04）
+- 提交 `10e33eab7cbf8460fc417478d7522f4542139977`（1.87.46；docs收尾提交后续补记）。**产品源码无改动**（仅7个版本号文件 + tools/报告/证据：`tools/compat-utw-coldclose\`全部脚本/证据、`run-actual-generic20.ps1`、round21证据、三份报告与发布说明）。
+- H安装版（Setup来自干净10e33eab）：GUI/CLI **1.87.46+10e33eab7cbf8460fc417478d7522f4542139977**；**H selftest 首次1514/1514 PASS exit0**（`H:\File\DeepSeek\gtbox-audit-20261224\h18746-selftest\logs\selftest-20261223-140215.log`，与1.87.43–45同产品源码）；H库**80条/失效0**；H发布UIA **95/95 PASS、6/6页、exit0**（`round50-uia-smoke-H18746`一次通过）。
+- 产物：GTBox-1.87.46-Setup.exe **95,854,884B（91.4MB）**；zip **105,109,501B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.45部件，只留1.87.46（1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 已删最旧1.87.41，保留 1.87.42 / 1.87.43 / 1.87.44 / 1.87.45 / 1.87.46 共5版（前5版上限）**，最新1.87.46包已复制；镜像git随后ff-only到H仓库docs收尾提交；**本轮未push GitHub/未Release/未签名**（上次授权已用，无新授权；GitHub公开最新仍v1.87.44、远端main仍c6a67c54；本地dist gtbox-update.json仍指向公开v1.87.44清单，1.87.46未对外发布）。
+- 本轮真实改动：UTW库洛r30a目录44文件改动0；r30b UTW自身`.sentry-native`4改3删；FromWifetoWench自写148 Ren'Py缓存/日志/persistent；HeNTeRia自写Game.ini255B；均按规则未备份/未回滚/未编辑；无副本/无额外备份；未改H真实库。H1.87.46最终仅H selftest首次/UIA/版本确认，未用最终H重跑游戏；真实H1.87.45已实际验证取消/清理与新样本（产品源码同）。
