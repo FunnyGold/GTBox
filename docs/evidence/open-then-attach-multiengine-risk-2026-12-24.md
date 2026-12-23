@@ -7,6 +7,13 @@
   - `OverlayCheatTextVxAce(...)`：installed→null交回原已装路径；adoptOnly→`AdoptOverlayCheatText`明确不启用/不加载探针/不启用F8或地图（不含等待/30秒/启用承诺）；普通自启 injected/optIn/默认关闭原文案逐字保留。`OverlayCheatText`/`SetupCheatPanel`已接线helper。
   - `InitRgssInjectionAsync`/`StartAdoptOnlyAsync`/`StartAsync`未改，普通自启/已装脚本/无env/已注入均原行为；仅UI文案分流。
   - 新自检4条（total **1549/1549 PASS**，repo轻证据 `tools\compat-open-attach\evidence\chona-r48\selftest-r48-debug.log` 06:27:21已读；校验adopt不承诺等待/30秒/F8、已装照常、普通opt-in原文、无opt-in/已注入原文）。**R48b真机sayoko（预启动+隔离data/env GTBOX_RGSS_INJECT=1未装脚本；`chona-r48\sayoko-r48-summary.json` completed checks 5/5 True，UIA文案已读）**：预启动PID9204/hwnd0x3909DA→显式附加host0x1E0AC4 child同PID/HWND；作弊页实读仅“显式附加模式仅接管窗口/悬浮栏，不启用RGSS运行时注入；F8/地图需注入运行自启(opt-in)或装脚本重启…不会加载运行时探针，也不会启用F8或实时地图。”；状态详情`作弊 显式附加不启用RGSS运行时注入（需注入运行/装脚本）·实时地图 显式附加不启用RGSS运行时注入`；无“正在等待/约需30秒/等待注入就绪/已启用运行时”；断开后原sayoko aliveTrue。**同env普通自启（清理预启动后点注入运行）**：作弊页原文`已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）…`，详情`运行时注入（等待游戏就绪）/等待注入就绪`，显式附加不启用=False→原样保留；首轮06:32 normal False是脚本5s查太早（host尚在离屏加载），06:33重跑全绿。报告 `docs\evidence\open-then-attach-rgss-honesty-2026-12-24.md` 11.3KB 已落盘。残余未验：真实安装作弊脚本后的已装F8路径仅selftest（未真实安装）、鲁克斯利亚/普通自启30s后实际注入F8、H1.87.62安装/library多引擎；一般附加确认框尚未加“等进入标题/主菜单再附加”（仅VX Ace作弊hint有），非阻断。**本条必须修已闭环，无剩余must-fix。**
+
+## Round49 追加只读复核（06:59，diff未提交）：通用确认框统一“先等标题/主菜单”提示 — **Ship，无must-fix**
+
+- diff仅 `MainViewModel.Runtime.cs +19/-5`、`SelfTest.EmbedDisplay.cs +18`（另未跟踪临时 `GTBox.App_ljulrdfa_wpftmp.csproj` 为构建临时文件，提交前应清理）；**未改 `AttachRunningGameAsync` 候选/确认/取消/去重/建Host任何行为**。
+- 新增 `AttachConfirmCopy.Build(candidateList,runtimeNote)`：原完整文案保留——头部“检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n{候选PID/标题/启动时间}”、新增 `StartupWaitHint`（“若游戏仍停在启动/Loading/黑屏阶段，请先等它进入标题或主菜单后再附加，避免接管到尚未就绪的窗口。”）、原“只会接管现有窗口和悬浮工具栏，不会重写游戏文件”、{按引擎runtimeNote}、原“运行时翻译仅在…不保证注入译文”、原“取消或关闭只解除附加，不结束你已经打开的游戏”、原“继续附加…？”。新提示位于候选后、只接管句前，**统一覆盖所有走确认框的 Embed 引擎（WOLF/UTW/Unity/Ren'Py/VX Ace/Godot/通用）；非Embed（MZ/Twine/Electron）走更早的Ui.Info不支持提示，不弹此框也无歧义**；日区附加备注仍由 runtimeNote 追加，保留。
+- 调用处：`var ok = Ui.Confirm(AttachConfirmCopy.Build(list, runtimeNote)); if (!ok || !ReferenceEquals(SelectedGame, game)) return;` 与旧逻辑一致；取消不扫描/不改进程/不建host；候选列表/确认后PID/HWND绑定/去重不变。纯文案helper无副作用。
+- SelfTest新增1条断言（预期Debug1549→1550；chona fresh日志待）：含StartupWaitHint/标题或主菜单/启动Loading黑屏，且原候选PID标题启动时间/仅接管/不重写/运行时说明/不保证译文/取消不杀/继续附加全保留；覆盖单一样例；无逻辑测试需要。**静态Ship，无must-fix；只需提交前清掉临时wpftmp并给fresh selftest计数。**
 - 对照：`NativeEmbedSession.FindRunningCandidates/AttachExistingAsync`（:905-998）、`NativeHostWindow.StartAdoptOnlyAsync`（:约795-840）、`MainViewModel.AttachRunningGameAsync`（:62-121）、`EmbedDisplay.IsTrustworthyAspect`、`RuntimeTranslationPrep`（Unity/Godot/RenPy）、RGSS `InitRgssInjectionAsync`/`OverlayDetails`/`OverlayCheatText`/`SetupCheatPanel`、R44审查/可行报告。
 
 ## 结论

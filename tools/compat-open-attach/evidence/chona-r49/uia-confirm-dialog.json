@@ -1,0 +1,110 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  701,
+        "top":  310,
+        "width":  58,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  " · 通知",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  764,
+        "top":  312,
+        "width":  41,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "确认",
+        "aid":  "TitleText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  821,
+        "top":  310,
+        "width":  26,
+        "height":  17
+    },
+    {
+        "type":  "Pane",
+        "name":  "检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 13212 · 怴婯僎乕儉          F4:Change Display / F8:Change Info · 启动于 07:04:51\n\n提示：若游戏仍停在启动/Loading/黑屏阶段，请先等它进入标题或主菜单后再附加，避免接管到尚未就绪的窗口。\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？",
+        "aid":  "MessageScroll",
+        "cls":  "ScrollViewer",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  358,
+        "width":  510,
+        "height":  308
+    },
+    {
+        "type":  "Text",
+        "name":  "检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n1. PID 13212 · 怴婯僎乕儉          F4:Change Display / F8:Change Info · 启动于 07:04:51\n\n提示：若游戏仍停在启动/Loading/黑屏阶段，请先等它进入标题或主菜单后再附加，避免接管到尚未就绪的窗口。\n\n只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n如译文尚未写回，运行中的游戏不会因附加而自动出现译文。\n运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？",
+        "aid":  "MessageText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  358,
+        "width":  510,
+        "height":  308
+    },
+    {
+        "type":  "Button",
+        "name":  "取消",
+        "aid":  "CancelButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1035,
+        "top":  688,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "取消",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1066,
+        "top":  699,
+        "width":  24,
+        "height":  15
+    },
+    {
+        "type":  "Button",
+        "name":  "确定",
+        "aid":  "OkButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1129,
+        "top":  688,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "确定",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1160,
+        "top":  699,
+        "width":  24,
+        "height":  15
+    }
+]

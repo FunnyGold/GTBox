@@ -101,11 +101,7 @@ public sealed partial class MainViewModel
             : "如译文尚未写回，运行中的游戏不会因附加而自动出现译文。";
         if (game.RunInJapanese)
             runtimeNote += "\n日区启动只对 GTBox 新建的进程生效，附加已运行实例不适用日区启动。";
-        var ok = Ui.Confirm(
-            $"检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n{list}\n\n" +
-            "只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n" + runtimeNote + "\n" +
-            "运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n" +
-            "取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？");
+        var ok = Ui.Confirm(AttachConfirmCopy.Build(list, runtimeNote));
         if (!ok || !ReferenceEquals(SelectedGame, game)) return;
         if (NativeHostWindow.TryActivateOpenHost(game.Id))
         {
@@ -353,4 +349,17 @@ public sealed partial class MainViewModel
         RefreshBackupList();
         return (ok, msg);
     }
+}
+
+/// <summary>Round49：显式附加统一确认文案（纯文案；不改候选/确认/取消行为）。</summary>
+internal static class AttachConfirmCopy
+{
+    public const string StartupWaitHint = "提示：若游戏仍停在启动/Loading/黑屏阶段，请先等它进入标题或主菜单后再附加，避免接管到尚未就绪的窗口。";
+
+    public static string Build(string candidateList, string runtimeNote)
+        => $"检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n{candidateList}\n\n" +
+           StartupWaitHint + "\n\n" +
+           "只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n" + runtimeNote + "\n" +
+           "运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n" +
+           "取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？";
 }

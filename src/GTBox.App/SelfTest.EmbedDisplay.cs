@@ -448,6 +448,24 @@ public static partial class SelfTest
                 && injectedCap.Map.Contains("✓ RGSS 运行时注入"), $"{noOptCap} / {injectedCap}");
         }
         catch (Exception ex) { Check("RGSS显式附加诚实：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // ⑳ Round49：显式附加确认框统一提醒（仍处启动/Loading/黑屏先等标题/主菜单再附加；原全部文案保留）
+        try
+        {
+            var sampleNote = "该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。";
+            var sample = AttachConfirmCopy.Build("1. PID 1234 · テストゲーム · 启动于 06:00:00", sampleNote);
+            Check("显式附加确认框：含启动/Loading/黑屏先等标题或主菜单再附加提示，且原候选PID/标题/启动时间/仅接管/不重写/运行时说明/不保证译文/取消不杀/继续附加全保留",
+                sample.Contains(AttachConfirmCopy.StartupWaitHint)
+                && sample.Contains("标题或主菜单后再附加") && sample.Contains("启动/Loading/黑屏阶段")
+                && sample.Contains("检测到正在运行的游戏（将附加第一个候选，其余保持运行）")
+                && sample.Contains("1. PID 1234 · テストゲーム · 启动于 06:00:00")
+                && sample.Contains("只会接管现有窗口和悬浮工具栏，不会重写游戏文件")
+                && sample.Contains(sampleNote)
+                && sample.Contains("单纯附加不保证注入译文")
+                && sample.Contains("取消或关闭只解除附加，不结束你已经打开的游戏")
+                && sample.Contains("继续附加…？"), sample.Replace("\n", " | "));
+        }
+        catch (Exception ex) { Check("显式附加确认框：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)
