@@ -1,0 +1,17 @@
+14:19:57.056 验收 H 安装版：H:\File\DeepSeek\GTBox\tools\compat-utw-coldclose\build-debug\GTBox.exe | ProductVersion=1.87.46+a81d6aee3040def6ed8dc563577b0c6114f7684c | FileVersion=1.87.46.0 | SHA256=D7737BE72DB64E174D333A5307C15B5F243B04FE9D34FEDE77C141D846664DF3
+14:19:57.803 实际启动进程 PID=21732 path='H:\File\DeepSeek\GTBox\tools\compat-utw-coldclose\build-debug\GTBox.exe' sha256=D7737BE72DB64E174D333A5307C15B5F243B04FE9D34FEDE77C141D846664DF3 pathIsHInstall=True data=H:\File\DeepSeek\gtbox-audit-20261223\data\utw_zein-h18745-r31zein APPDATA=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_zein-h18745-r31zein\AppData\Roaming TEMP=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_zein-h18745-r31zein\Temp
+14:20:00.077 主窗出现 t+2.2s：hwnd=0x64083C pid=21732(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;b6cced81-5153-4fbc-88ae-0bb38cca9d9e]' title='GTBox — 游戏翻译工作台' parent=0x0
+14:20:03.490 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+14:20:04.316 UIA 点击「注入运行」=True
+14:20:05.636 t+0.69s 覆盖层：hwnd=0x600894 pid=21732(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;f13038f4-d180-471b-9412-ac8929b9b4b6]' title='GTBox 覆盖层' parent=0x0
+14:20:05.642 t+0.69s GTBox 宿主顶层窗口：hwnd=0x1700B6C pid=21732(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;a8947c37-1cc7-4c40-853e-969f80d7c059]' title='GTBox · UTW Zein Room (Unreal Shipping)' parent=0x0
+14:20:05.646 宿主窗口出现 t+0.69s hwnd=0x1700B6C
+14:20:15.295 关闭计划：到达 t+10.42s 关闭宿主（加载期）
+14:20:15.459 GTBox 日志关键行（关闭前）：
+[14:20:05] INFO  [接管检查] 扫描 286 个进程，可读路径 270，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe
+[14:20:05] INFO  [启动器追踪] 启动前快照：可见进程 286 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+14:20:16.527 关闭测试：host-UIA-关闭 0x1700B6C sent=True；隔离游戏进程=
+14:22:34.305 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=21732
+14:22:34.308 关闭观察毫秒：gameGoneMs=531 hostGoneMs=533 mainForegroundMs=533
+14:22:34.310 UTW观测：limit=135s 样本=87 utw首见ms=533 末见ms=49150 afterUTW=[]
+14:22:34.711 finally 清理本次验收 GTBox PID=21732

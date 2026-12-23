@@ -1,0 +1,18 @@
+14:27:39.822 验收 H 安装版：H:\File\DeepSeek\GTBox\tools\compat-utw-coldclose\build-debug\GTBox.exe | ProductVersion=1.87.46+a81d6aee3040def6ed8dc563577b0c6114f7684c | FileVersion=1.87.46.0 | SHA256=D7737BE72DB64E174D333A5307C15B5F243B04FE9D34FEDE77C141D846664DF3
+14:27:40.600 实际启动进程 PID=8804 path='H:\File\DeepSeek\GTBox\tools\compat-utw-coldclose\build-debug\GTBox.exe' sha256=D7737BE72DB64E174D333A5307C15B5F243B04FE9D34FEDE77C141D846664DF3 pathIsHInstall=True data=H:\File\DeepSeek\gtbox-audit-20261223\data\utw_zein-h18745-r31zein2 APPDATA=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_zein-h18745-r31zein2\AppData\Roaming TEMP=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_zein-h18745-r31zein2\Temp
+14:27:42.380 主窗出现 t+1.8s：hwnd=0x68083C pid=8804(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;c6ede0f5-32c6-446d-b789-64a72feeda4e]' title='GTBox — 游戏翻译工作台' parent=0x0
+14:27:45.794 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+14:27:46.637 UIA 点击「注入运行」=True
+14:27:47.246 t+0.01s GTBox 宿主顶层窗口：hwnd=0x11B0AEC pid=8804(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;291d1f00-fbad-4f3c-b906-b2f0405b14d9]' title='GTBox · UTW Zein Room (Unreal Shipping)' parent=0x0
+14:27:47.249 宿主窗口出现 t+0.01s hwnd=0x11B0AEC
+14:27:47.763 t+0.77s 游戏/启动器进程出现：PID=5172 parent=8804 name='UTW_Gothic-Win64-Shipping.exe' path='E:\Other\Game\魔女的侵袭\泽恩的房间\UTW_Gothic\Binaries\Win64\UTW_Gothic-Win64-Shipping.exe' cmd='"E:\Other\Game\魔女的侵袭\泽恩的房间\UTW_Gothic\Binaries\Win64\UTW_Gothic-Win64-Shipping.exe"'
+14:27:48.072 t+0.77s 覆盖层：hwnd=0x14A0AAC pid=8804(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;2ec7a918-30b8-460e-b5ae-39454761bb90]' title='GTBox 覆盖层' parent=0x0
+14:27:56.531 关闭计划：到达 t+8.76s 关闭宿主（加载期）
+14:27:56.717 GTBox 日志关键行（关闭前）：
+[14:27:47] INFO  [接管检查] 扫描 286 个进程，可读路径 270，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe
+[14:27:47] INFO  [启动器追踪] 启动前快照：可见进程 286 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+14:27:57.840 关闭测试：host-UIA-关闭 0x11B0AEC sent=True；隔离游戏进程=5172
+14:30:15.410 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=8804
+14:30:15.412 关闭观察毫秒：gameGoneMs=1594 hostGoneMs=555 mainForegroundMs=556
+14:30:15.414 UTW观测：limit=135s 样本=84 utw首见ms=556 末见ms=556 afterUTW=[]
+14:30:15.786 finally 清理本次验收 GTBox PID=8804

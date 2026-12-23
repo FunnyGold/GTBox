@@ -153,6 +153,12 @@ public static partial class SelfTest
             Check("关闭清理：已正常退出的合成子进程不被改动（exit=7）",
                 normal is not null && untouched && normal.HasExited && normal.ExitCode == 7,
                 normal is null ? "启动失败" : $"exit={normal.ExitCode}");
+            if (normal is not null)
+            {
+                var normalConfirmed = NativeEmbedSession.HasActuallyExited(normal, out var normalExitDetail);
+                Check("关闭清理：已正常退出的合成子进程 HasActuallyExited 为 true（Win32核验）", normalConfirmed, normalExitDetail);
+            }
+            else Check("关闭清理：已正常退出的合成子进程 HasActuallyExited 为 true（Win32核验）", false, "启动失败");
         }
         catch (Exception ex) { Check("关闭清理：合成子进程自检", false, ex.Message); }
         finally { try { stubborn?.Dispose(); normal?.Dispose(); } catch { } }
@@ -193,6 +199,8 @@ public static partial class SelfTest
             suspendedB = StartSuspended(cmdExe, out piB);
             if (suspendedB is not null)
             {
+                var stillRunning = !NativeEmbedSession.HasActuallyExited(suspendedB, out var suspendedDetail);
+                Check("关闭清理：仍挂起运行的合成子进程 HasActuallyExited 为 false", stillRunning, suspendedDetail);
                 var ftB = NativeEmbedSession.GetProcessStartFileTime(suspendedB.Id);
                 var killed = NativeEmbedSession.KillOwnedProcessNow(suspendedB, ftB, out var killDetail);
                 Check("关闭清理：KillOwnedProcessNow 终止挂起子进程（.NET Kill(true) 或 Win32 fallback）",
@@ -210,6 +218,20 @@ public static partial class SelfTest
             if (piB.hThread != IntPtr.Zero) CloseHandle(piB.hThread);
             if (piB.hProcess != IntPtr.Zero) { try { TerminateProcess(piB.hProcess, 1); } catch { } CloseHandle(piB.hProcess); }
         }
+
+        // ⑬ Round31 取消后周期重扫的继续判定（startTask 未完成 / generation 未变 / 未到 120s deadline）
+        Check("关闭清理：取消周期重扫仅在 startTask 未完成、generation 未变且未到 deadline 时继续",
+            NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, 0, 120000)
+            && NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, 119999, 120000)
+            && !NativeEmbedSession.ShouldContinueCancelCleanup(true, 7, 7, 500, 120000)
+            && !NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 8, 500, 120000), "ok");
+        Check("关闭清理：取消周期重扫在到 deadline、非法 generation 或非法 elapsed 时停止",
+            !NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, 120000, 120000)
+            && !NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, 120001, 120000)
+            && !NativeEmbedSession.ShouldContinueCancelCleanup(false, 0, 0, 500, 120000)
+            && !NativeEmbedSession.ShouldContinueCancelCleanup(false, -1, -1, 500, 120000)
+            && !NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, -1, 120000)
+            && !NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, 0, 0), "ok");
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

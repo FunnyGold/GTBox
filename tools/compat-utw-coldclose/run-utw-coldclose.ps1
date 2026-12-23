@@ -85,6 +85,7 @@ $samples = @{
     'sachiko'    = @{ relExe = 'SachikoNoKoufukuron.exe'; engine = 'godot'; engineName = 'Godot'; title = "Sachiko's Theory of Happiness"; observe = 22.0 }
     'corruptingcold' = @{ relExe = 'Corrupting_your_Guild_Demo_0.3.exe'; engine = 'godot'; engineName = 'Godot'; title = 'Corrupting_your_Guild_Demo_0.3'; observe = 22.0 }
     'utw_kuro'   = @{ relExe = 'UTW_Gothic-Win64-Shipping.exe'; engine = 'generic'; engineName = '自定义/未识别引擎（通用文本）'; title = 'UTW Kuros Room 0.5.2 (Unreal Shipping)'; observe = 22.0 }
+    'utw_zein'   = @{ relExe = 'UTW_Gothic-Win64-Shipping.exe'; engine = 'generic'; engineName = '自定义/未识别引擎（通用文本）'; title = 'UTW Zein Room (Unreal Shipping)'; observe = 22.0 }
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]

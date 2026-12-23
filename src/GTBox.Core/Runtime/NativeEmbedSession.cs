@@ -77,6 +77,8 @@ public sealed class NativeEmbedSession : IDisposable
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
 
+        // 每次 StartAsync（含 adopt/日区/普通启动）递增；旧取消清理循环遇到新 launch generation 必须停止，避免误杀新会话接管的旧进程。
+        var launchGeneration = Interlocked.Increment(ref _launchGeneration);
         // 嵌入的前提是"窗口模式"：Unity/Godot 默认可能是独占全屏，SetParent 进去会显示异常。
         // 这两个引擎都认命令行窗口化参数，启动时带上就不会以全屏跑。
         var embedArgs = EmbedDisplay.UnitArgs(game.EngineId,
@@ -197,14 +199,15 @@ public sealed class NativeEmbedSession : IDisposable
                             {
                                 if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
                                 {
+                                    var latePid = SafePid(late);
                                     try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
                                     try { late.Dispose(); } catch { }
-                                    Log.Warn("启动任务迟到返回：已结束该迟到进程，避免留下孤儿（PID=" + SafePid(late) + "）");
+                                    Log.Warn("启动任务迟到返回：已结束该迟到进程，避免留下孤儿（PID=" + latePid + "）");
                                 }
                             }
                             catch { }
                         }, TaskScheduler.Default);
-                        KillNewLaunchedProcess(game, exeName, snapshot);
+                        KillNewLaunchedProcess(game, exeName, snapshot, expectedGeneration: launchGeneration);
                         throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
                     }
                 }
@@ -219,16 +222,32 @@ public sealed class NativeEmbedSession : IDisposable
                     {
                         if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
                         {
+                            var latePid = SafePid(late);
                             try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
                             try { late.Dispose(); } catch { }
-                            Log.Warn("启动被取消后启动任务迟到返回：已结束该迟到进程（PID=" + SafePid(late) + "）");
+                            Log.Warn("启动被取消后启动任务迟到返回：已结束该迟到进程（PID=" + latePid + "）");
                         }
                     }
                     catch { }
                 }, TaskScheduler.Default);
-                KillNewLaunchedProcess(game, exeName, snapshot);
-                // 延迟重扫只认 PPID==本 GTBox 的新进程：取消后 ~0.8s 内用户从 explorer 手工重启同路径 exe 时，父 PID 不是本进程，不误杀。
-                _ = Task.Run(async () => { await Task.Delay(800); KillNewLaunchedProcess(game, exeName, snapshot, requireSelfParent: true); });
+                KillNewLaunchedProcess(game, exeName, snapshot, expectedGeneration: launchGeneration);
+                // 周期重扫只认 PPID==本 GTBox 的新进程（explorer 快速重启同路径 exe 不误杀）；startTask 完成/新 launch generation/120s 到点即退出。
+                var cancelCleanupSw = Stopwatch.StartNew();
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        while (true)
+                        {
+                            await Task.Delay(CancelRescanIntervalMs).ConfigureAwait(false);
+                            if (!ShouldContinueCancelCleanup(startTask.IsCompleted, launchGeneration, Volatile.Read(ref _launchGeneration),
+                                    cancelCleanupSw.ElapsedMilliseconds, CancelRescanMaxMs)) break;
+                            try { KillNewLaunchedProcess(game, exeName, snapshot, requireSelfParent: true, expectedGeneration: launchGeneration); }
+                            catch (Exception ex) { Log.Warn("取消清理周期重扫异常：" + ex.Message); }
+                        }
+                    }
+                    catch (Exception ex) { try { Log.Warn("取消清理周期重扫循环结束异常：" + ex.Message); } catch { } }
+                });
                 throw;
             }
         }
@@ -463,6 +482,12 @@ public sealed class NativeEmbedSession : IDisposable
     }
 
     private static readonly TimeSpan UnityStartupGateTimeout = TimeSpan.FromSeconds(45);
+    // 每次真实启动递增（adopt 除外，递增在 TryAdoptRunning 之前）；取消后的周期重扫只在 generation 未变时继续，防止用户快速重开同 exe 时旧循环误杀新会话。
+    private static long _launchGeneration;
+    private const int CancelRescanIntervalMs = 1000;
+    internal const long CancelRescanMaxMs = 120000;
+    // shortcut: 本轮不做 JobObject / CreateProcess(SUSPENDED) 生命周期改造；win32=5 的“创建卡住态”UTW 进程可能仍要等到迟到 startTask 返回/自行完成创建后才能终止；
+    // 何时升级：实测 Process.Start 长期不返回且幽灵子进程持续不退出，或旧 owner 死后仍残留并影响再次启动。
 
     /// <summary>
     /// Unity 启动门控的窄条件（避免让所有 Unity 都延迟启动）：只认 unity + NTRMAN 的 Chona / ChristaAndTonyo 两个已验证样本。
@@ -835,7 +860,7 @@ public sealed class NativeEmbedSession : IDisposable
     /// 启动中取消/超时的兜底：Process.Start 被安全软件卡住时进程可能已经创建但路径不可读（拿不到 Process 对象）。
     /// 只结束“不在启动前快照里 + 同名 + 父 PID 为本进程（或完整路径一致）”的新进程；绝不按名字清既有/别目录进程。
     /// </summary>
-    private static void KillNewLaunchedProcess(GameEntry game, string exeName, LaunchSnapshot snapshot, bool requireSelfParent = false)
+    private static void KillNewLaunchedProcess(GameEntry game, string exeName, LaunchSnapshot snapshot, bool requireSelfParent = false, long expectedGeneration = 0)
     {
         try
         {
@@ -847,6 +872,11 @@ public sealed class NativeEmbedSession : IDisposable
             {
                 try
                 {
+                    if (expectedGeneration != 0 && Volatile.Read(ref _launchGeneration) != expectedGeneration)
+                    {
+                        Log.Warn("取消清理：已有新的启动会话（launch generation 变化），停止旧 generation 清理");
+                        break;
+                    }
                     var pid = p.Id;
                     var seenInSnapshot = snapshot.Pids.TryGetValue(pid, out var oldFt);
                     long curFt = 0;
@@ -864,6 +894,7 @@ public sealed class NativeEmbedSession : IDisposable
                     Log.Warn(requireSelfParent
                         ? $"启动中取消/超时（延迟重扫）：结束仍归属本次启动的子进程 PID={pid}（父 PID={self}）"
                         : $"启动中取消/超时：结束本次仍在创建的进程 PID={pid}");
+                    if (expectedGeneration != 0 && Volatile.Read(ref _launchGeneration) != expectedGeneration) break;
                     var ended = KillOwnedProcessNow(p, curFt, out var killDetail);
                     if (ended) Log.Warn($"{(requireSelfParent ? "延迟重扫" : "立即/超时清理")}：PID={pid} 已结束（{killDetail}）");
                     else Log.Warn($"{(requireSelfParent ? "延迟重扫" : "立即/超时清理")}：PID={pid} 终止失败或超时（{killDetail}）");
@@ -884,8 +915,19 @@ public sealed class NativeEmbedSession : IDisposable
     {
         detail = "";
         var pid = SafePid(p);
-        try { if (p.HasExited) { detail = "已退出"; return true; } }
+        bool reportedExited = false;
+        try { reportedExited = p.HasExited; }
         catch (Exception ex) { detail = "读取 HasExited 异常：" + ex.Message; }
+        if (reportedExited)
+        {
+            if (HasActuallyExited(p, out var exDetail)) { detail = "已退出（Win32核验：" + exDetail + "）"; return true; }
+            // p.HasExited 报 True 但 Win32 核验未退出：.NET Kill/WaitForExit 基于同一误报句柄，不能信；直接走 Win32 fallback。
+            Log.Warn($"PID={pid} HasExited=True 但未确认退出（{exDetail}），改走 Win32 TerminateProcess fallback");
+            var okUntrustedExit = ForceTerminateProcess(p, expectedStartFileTime, out var untrustedFd);
+            detail = "HasExited=True但未确认退出（" + exDetail + "）；" + untrustedFd;
+            if (okUntrustedExit) { try { p.WaitForExit(1000); } catch { } }
+            return okUntrustedExit;
+        }
         string first;
         try
         {
@@ -899,6 +941,40 @@ public sealed class NativeEmbedSession : IDisposable
         detail = first + "；" + fd;
         if (ok) { try { p.WaitForExit(1000); } catch { } }
         return ok;
+    }
+
+    /// <summary>
+    /// 仅当 Process.HasExited 报 True 时才做 Win32 核验：OpenProcess(SYNCHRONIZE|QUERY_LIMITED)；
+    /// handle=0 且 win32=87(ERROR_INVALID_PARAMETER，进程已不存在)→确认退出；其它错误（如 5 Access Denied）无法确认→false；
+    /// handle 成功则 WaitForSingleObject(h,0)==0(WAIT_OBJECT_0)→确认退出，0x102 超时或其它→false。绝不因 HasExited 单独返回 true。
+    /// </summary>
+    internal static bool HasActuallyExited(Process p, out string detail)
+    {
+        detail = "";
+        try
+        {
+            if (!p.HasExited) { detail = "HasExited=False（仍在运行）"; return false; }
+        }
+        catch (Exception ex) { detail = "读取 HasExited 异常：" + ex.Message; return false; }
+        var pid = SafePid(p);
+        if (pid <= 4) { detail = "PID 非法，无法核验"; return false; }
+        var h = OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, false, (uint)pid);
+        if (h == IntPtr.Zero)
+        {
+            var err = Marshal.GetLastWin32Error();
+            if (err == 87) { detail = "OpenProcess win32=87(ERROR_INVALID_PARAMETER，进程已不存在)→确认已退出"; return true; }
+            detail = $"OpenProcess 失败 win32={err}，无法确认已退出";
+            return false;
+        }
+        try
+        {
+            var wait = WaitForSingleObject(h, 0);
+            if (wait == 0) { detail = "Win32 WaitForSingleObject(0)=WAIT_OBJECT_0→确认已退出"; return true; }
+            if (wait == 0x102) { detail = "HasExited=True 但 Win32 WaitForSingleObject(0)=WAIT_TIMEOUT（仍存活）→未确认退出"; return false; }
+            detail = $"Win32 WaitForSingleObject(0)=0x{wait:X}→未确认退出";
+            return false;
+        }
+        finally { CloseHandle(h); }
     }
 
     /// <summary>
@@ -951,6 +1027,17 @@ public sealed class NativeEmbedSession : IDisposable
         if (requireSelfParent) return false;
         return pathMatchesExe;
     }
+
+    /// <summary>
+    /// 启动取消后周期重扫的继续条件：startTask 仍未完成、本次 launch generation 未被新启动顶掉、未到总时限且参数合法。
+    /// 新 generation 意味着用户可能已从 H 主窗重新启动同一 exe，旧取消清理循环必须停止，不能把新会话的进程当旧幽灵误杀。
+    /// </summary>
+    internal static bool ShouldContinueCancelCleanup(bool startCompleted, long expectedGeneration, long currentGeneration, long elapsedMs, long maxMs)
+        => !startCompleted
+           && expectedGeneration > 0
+           && expectedGeneration == currentGeneration
+           && elapsedMs >= 0
+           && elapsedMs < maxMs;
 
     /// <summary>
     /// 读游戏进程的 DPI 感知级别（Win10 1703+ 的 GetProcessDpiAwareness）。
