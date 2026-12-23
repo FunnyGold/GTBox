@@ -1,4 +1,4 @@
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -24,6 +24,8 @@ public interface IUiService
     string? PickFile(string filter, string title);
     string? PickFolder(string title);
     string? SaveFile(string filter, string defaultName, string title);
+    /// <summary>导入/导出译文统一弹窗：mode="import"|"export"；suggested 为自动识别格式 key 或 null；detail 为文件路径/说明；返回格式 key 或 null=取消。默认 null，绝不自动确认。</summary>
+    string? ChooseTranslationTransferFormat(string mode, string? suggested, string? detail) => null;
     bool Confirm(string message, string title = "确认");
     bool ConfirmPatch(string scope, PatchResult preview, IReadOnlyList<string> skipped) =>
         Confirm(string.Join("\n", preview.ChangedPaths.Concat(preview.Warnings).Concat(skipped)), scope);
@@ -136,13 +138,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         RestoreLatestCommand = new AsyncRelayCommand(RestoreLatestAsync, () => SelectedGame != null && !Busy);
         InstallOverlayCommand = new AsyncRelayCommand(InstallOverlayAsync, () => Project != null && !Busy);
         UninstallOverlayCommand = new AsyncRelayCommand(UninstallOverlayAsync, () => SelectedGame != null && !Busy);
-        ExportJsonCommand = new AsyncRelayCommand(ExportJsonAsync, () => Project != null);
-        TranslateAndExportJsonCommand = new AsyncRelayCommand(TranslateAndExportJsonAsync, () => Project != null && !Busy);
-        ExportTranslatedJsonCommand = new AsyncRelayCommand(ExportAllTranslatedJsonAsync, () => Project != null);
-        ExportCsvCommand = new AsyncRelayCommand(ExportCsvAsync, () => Project != null);
-    ExportJsonLinesCommand = new AsyncRelayCommand(ExportJsonLinesAsync, () => Project != null);
-    ExportSplitCommand = new AsyncRelayCommand(ExportSplitAsync, () => Project != null);
-        ImportCommand = new AsyncRelayCommand(ImportAsync, () => Project != null);
+        ImportTranslationCommand = new AsyncRelayCommand(ImportTranslationAsync, () => !Busy);
+        ExportTranslationCommand = new AsyncRelayCommand(ExportTranslationAsync, () => Project != null && !Busy);
         BackupSaveCommand = new AsyncRelayCommand(BackupSaveAsync, () => SelectedGame != null && !Busy);
         RemoveGlossaryCommand = new RelayCommand(p => RemoveGlossary(p as GlossaryEntry));
         AddGlossaryCommand = new RelayCommand(AddGlossary);
@@ -587,13 +584,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
     public AsyncRelayCommand RestoreLatestCommand { get; }
     public AsyncRelayCommand InstallOverlayCommand { get; }
     public AsyncRelayCommand UninstallOverlayCommand { get; }
-    public AsyncRelayCommand ExportJsonCommand { get; }
-    public AsyncRelayCommand TranslateAndExportJsonCommand { get; private set; } = null!;
-    public AsyncRelayCommand ExportTranslatedJsonCommand { get; private set; } = null!;
-    public AsyncRelayCommand ExportCsvCommand { get; }
-    public AsyncRelayCommand ExportJsonLinesCommand { get; }
-    public AsyncRelayCommand ExportSplitCommand { get; }
-    public AsyncRelayCommand ImportCommand { get; }
+    public AsyncRelayCommand ImportTranslationCommand { get; }
+    public AsyncRelayCommand ExportTranslationCommand { get; }
     public AsyncRelayCommand BackupSaveCommand { get; }
     public RelayCommand RemoveGlossaryCommand { get; }
     public RelayCommand SaveGlossaryCommand { get; }
@@ -2294,7 +2286,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
     private async Task TranslateAsync()
     {
-        _lastTranslationCompleted = false;
         if (!PrepareTranslation()) return;
         await RunTranslationAsync(seg => IsPending(seg, RetryFailed), "全部未翻译");
     }
@@ -2728,7 +2719,6 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 () => service.RunAsync(project, Settings, Glossary, Cache, selector, progress, _cts.Token, checkpoint: RequestTranslationSave),
                 () => RecordRunTranslationUsage(service));
 
-            if (project.DoneCount > 0) _lastTranslationCompleted = true;
             RefreshStats();
             RefreshProjectProgress();
             // 每个请求的耗时：慢的排前面，方便看出是哪个文件把模型卡住了

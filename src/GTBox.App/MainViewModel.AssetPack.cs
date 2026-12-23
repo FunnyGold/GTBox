@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using GTBox.Core;
 using GTBox.Core.Assets;
 using GTBox.Core.Models;
@@ -13,19 +13,9 @@ namespace GTBox.App;
 /// </summary>
 public partial class MainViewModel
 {
-    private AsyncRelayCommand? _exportAssetPackCommand;
-    private AsyncRelayCommand? _importAssetPackCommand;
     private string _lastAssetPackSummary = "";
     private AssetPackExportResult? _lastAssetPackExport;
     private AssetPackImportResult? _lastAssetPackImport;
-
-    /// <summary>导出翻译记忆 + 术语资产包（交互式：选保存路径）。XAML 绑定用；纯 API 调 <see cref="ExportAssetPackAsync"/>。</summary>
-    public AsyncRelayCommand ExportAssetPackCommand =>
-        _exportAssetPackCommand ??= new AsyncRelayCommand(ExportAssetPackInteractiveAsync, () => Project is not null && !Busy);
-
-    /// <summary>导入翻译记忆 + 术语资产包（交互式：选文件 → 预检 → 确认 → 导入）。</summary>
-    public AsyncRelayCommand ImportAssetPackCommand =>
-        _importAssetPackCommand ??= new AsyncRelayCommand(ImportAssetPackInteractiveAsync, () => !Busy);
 
     /// <summary>人工 TM 累计命中段数（进程内统计；独立于机翻缓存命中）。</summary>
     public long TmHitCount => TranslationMemoryStore.Shared.HitCount;
@@ -181,10 +171,14 @@ public partial class MainViewModel
         }
     }
 
-    private async Task ImportAssetPackInteractiveAsync()
+    private async Task ImportAssetPackInteractiveAsync(string? existingPath = null)
     {
-        var path = Ui.PickFile("GTBox 资产包 (*.gtbpack;*.zip)|*.gtbpack;*.zip", "导入翻译记忆+术语资产包");
-        if (string.IsNullOrWhiteSpace(path)) return;
+        var path = existingPath;
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            path = Ui.PickFile("GTBox 资产包 (*.gtbpack;*.zip)|*.gtbpack;*.zip", "导入翻译记忆+术语资产包");
+            if (string.IsNullOrWhiteSpace(path)) return;
+        }
 
         AssetPackContents info;
         try { info = await Task.Run(() => AssetPack.ReadAndVerify(path)); }

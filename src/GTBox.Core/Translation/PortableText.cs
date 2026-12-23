@@ -1,7 +1,8 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.IO.Compression;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Translation;
@@ -28,12 +29,17 @@ public sealed class ImportResult
     /// <summary>译文里残留了没被还原的占位符（⟦G1⟧ 之类）的条数。</summary>
     public int StrayTokens { get; set; }
     public List<string> StraySamples { get; } = new();
+    public int Files { get; set; }
+    public List<string> FileSummaries { get; } = new();
+    public List<string> MissingShards { get; } = new();
     public int Total => Updated + Unmatched;
+    public string SplitDetail => string.Join("\n", FileSummaries.Concat(MissingShards.Select(m => "缺失/跳过分片：" + m)));
     public string Summary => $"更新 {Updated} 条" +
         (Matched > Updated ? $"，{Matched - Updated} 条内容没变" : "") +
         (Unmatched > 0 ? $"，{Unmatched} 行没匹配到（原文被改过？）" : "") +
         (RestoredCodes > 0 ? $"，还原控制码 {RestoredCodes} 处" : "") +
-        (StrayTokens > 0 ? $"，{StrayTokens} 条残留占位符（⟦G1⟧ 之类没被还原，会原样进游戏；检查是否手写了占位符，示例：{string.Join(" / ", StraySamples.Take(2))}）" : "");
+        (StrayTokens > 0 ? $"，{StrayTokens} 条残留占位符（⟦G1⟧ 之类没被还原，会原样进游戏；检查是否手写了占位符，示例：{string.Join(" / ", StraySamples.Take(2))}）" : "") +
+        (Files > 0 ? $"，分片文件 {Files} 个" : "");
 }
 
 /// <summary>
@@ -263,15 +269,160 @@ public static class PortableText
 
     // ───────────────────────── 导入 ─────────────────────────
 
-    public static ImportResult Import(TranslationProject project, string path)
+    public static ImportResult Import(TranslationProject project, string path, string? format = null)
     {
         var ext = Path.GetExtension(path).ToLowerInvariant();
+        var fmt = (format ?? "").ToLowerInvariant();
+        if (fmt is "csv") return ImportCsv(project, path);
+        if (fmt is "jsonl" or "ndjson") return ImportJsonLines(project, path);
+        if (fmt is "json") return ImportJson(project, path);
         return ext switch
         {
             ".csv" => ImportCsv(project, path),
             ".jsonl" or ".ndjson" => ImportJsonLines(project, path),
             _ => ImportJson(project, path)
         };
+    }
+
+    /// <summary>
+    /// 只读探测统一导入格式：csv/split/jsonl/json/assetpack/gamepatch；未知/损坏 zip 或不可读文件返回 null（由弹窗让用户手选或报错，绝不回退当成 JSON 译文导入）。
+    /// 仅读取（不执行、不解压到磁盘）；zip manifest 读取限制 512KB。
+    /// </summary>
+    public static string? DetectTranslationFormat(string path)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(path)) return null;
+            var full = Path.GetFullPath(path);
+            if (!File.Exists(full)) return null;
+            var ext = Path.GetExtension(full).ToLowerInvariant();
+            if (ext == ".csv")
+            {
+                var name = Path.GetFileName(full);
+                if (string.Equals(name, "_index.csv", StringComparison.OrdinalIgnoreCase)) return "split";
+                return "csv";
+            }
+            if (ext is ".jsonl" or ".ndjson") return "jsonl";
+            if (ext == ".json") return "json";
+            if (ext is ".gtbpack" or ".gtboxpatch" or ".zip")
+            {
+                var manifestFormat = ReadZipManifestFormat(full);
+                return manifestFormat switch
+                {
+                    "gtbox-asset-pack" => "assetpack",
+                    "gtbox-patch" => "gamepatch",
+                    _ => null
+                };
+            }
+            return null;
+        }
+        catch { return null; }
+    }
+
+    private static string? ReadZipManifestFormat(string path)
+    {
+        try
+        {
+            using var fs = File.OpenRead(path);
+            using var zip = new ZipArchive(fs, ZipArchiveMode.Read, leaveOpen: false);
+            ZipArchiveEntry? entry = null;
+            foreach (var e in zip.Entries)
+            {
+                if (e.FullName.Equals("manifest.json", StringComparison.OrdinalIgnoreCase) ||
+                    (e.FullName.EndsWith("/manifest.json", StringComparison.OrdinalIgnoreCase) && e.FullName.Count(ch => ch == '/') == 1))
+                { entry = e; break; }
+            }
+            if (entry is null || entry.Length <= 0 || entry.Length > 512 * 1024) return null;
+            using var s = entry.Open();
+            using var ms = new MemoryStream();
+            var buf = new byte[8192];
+            int read, total = 0;
+            while ((read = s.Read(buf, 0, buf.Length)) > 0)
+            {
+                total += read;
+                if (total > 512 * 1024) return null;
+                ms.Write(buf, 0, read);
+            }
+            using var doc = JsonDocument.Parse(ms.ToArray());
+            if (doc.RootElement.ValueKind != JsonValueKind.Object) return null;
+            if (!doc.RootElement.TryGetProperty("format", out var f) || f.ValueKind != JsonValueKind.String) return null;
+            return f.GetString();
+        }
+        catch { return null; }
+    }
+
+    /// <summary>
+    /// 选单个分片 CSV → 只导入该片；选 _index.csv（或分片目录）→ 以 _index.csv 的「导出文件」列为权威清单导入全部分片
+    ///（只接受纯文件名、拒绝路径穿越/缺失分片；绝不含 _index.csv）。每片走 ImportCsv（id 优先/原文兜底/控制码还原），汇总诊断；无索引时不回退枚举整个目录。
+    /// </summary>
+    public static ImportResult ImportSplit(TranslationProject project, string pathOrDirectory)
+    {
+        var result = new ImportResult();
+        string dir;
+        try
+        {
+            dir = Directory.Exists(pathOrDirectory) ? Path.GetFullPath(pathOrDirectory) : Path.GetDirectoryName(Path.GetFullPath(pathOrDirectory)) ?? "";
+        }
+        catch { return result; }
+        if (dir.Length == 0 || !Directory.Exists(dir)) return result;
+        // 用户选的是单个分片 CSV（不是 _index.csv）：只导入这一片，绝不枚举/覆盖同目录其它分片；整套导入请选 _index.csv。
+        if (File.Exists(pathOrDirectory))
+        {
+            var singlePath = Path.GetFullPath(pathOrDirectory);
+            if (!string.Equals(Path.GetFileName(singlePath), "_index.csv", StringComparison.OrdinalIgnoreCase))
+            {
+                var single = ImportCsv(project, singlePath);
+                single.Files = 1;
+                single.FileSummaries.Add($"{Path.GetFileName(singlePath)}：{single.Summary}");
+                return single;
+            }
+        }
+        var fullDir = Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        var index = Path.Combine(dir, "_index.csv");
+        var hasIndex = File.Exists(index);
+        var candidates = new List<string>();
+        if (hasIndex)
+        {
+            var (text, _) = Engines.EncodingHelper.ReadText(index);
+            var rows = ParseCsv(text);
+            if (rows.Count > 0)
+            {
+                var header = rows[0];
+                if (header.Count > 0) header[0] = header[0].TrimStart('\uFEFF');
+                var fileCol = IndexOf(header, "导出文件");
+                if (fileCol >= 0)
+                {
+                    foreach (var cells in rows.Skip(1))
+                    {
+                        if (cells.Count <= fileCol) continue;
+                        var name = (cells[fileCol] ?? "").Trim();
+                        if (name.Length == 0) continue;
+                        if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || !string.Equals(Path.GetFileName(name), name, StringComparison.Ordinal) ||
+                            name.IndexOfAny(new[] { '/', '\\' }) >= 0)
+                        { result.MissingShards.Add(name + "（非法路径已跳过）"); continue; }
+                        if (string.Equals(name, "_index.csv", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".glossary.tsv", StringComparison.OrdinalIgnoreCase)) continue;
+                        string full;
+                        try { full = Path.GetFullPath(Path.Combine(dir, name)); } catch { result.MissingShards.Add(name + "（非法路径已跳过）"); continue; }
+                        if (!full.StartsWith(fullDir, StringComparison.OrdinalIgnoreCase)) { result.MissingShards.Add(name + "（路径越界已跳过）"); continue; }
+                        if (!File.Exists(full)) { result.MissingShards.Add(name); continue; }
+                        if (!candidates.Contains(full, StringComparer.OrdinalIgnoreCase)) candidates.Add(full);
+                    }
+                }
+            }
+        }
+        foreach (var file in candidates)
+        {
+            var r = ImportCsv(project, file);
+            result.Files++;
+            result.FileSummaries.Add($"{Path.GetFileName(file)}：{r.Summary}");
+            result.Updated += r.Updated;
+            result.Matched += r.Matched;
+            result.Unmatched += r.Unmatched;
+            result.RestoredCodes += r.RestoredCodes;
+            result.StrayTokens += r.StrayTokens;
+            foreach (var s in r.StraySamples) if (result.StraySamples.Count < 5) result.StraySamples.Add(s);
+        }
+        return result;
     }
 
     /// <summary>只读预览：文件里有多少条、前几个 key（用于"没匹配到"时给用户可诊断的信息）。</summary>

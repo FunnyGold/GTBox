@@ -1,0 +1,18 @@
+translation-transfer-smoke verdict=FAIL exit=1
+exe=H:\File\DeepSeek\GTBox\tools\compat-ui-transfer\build-debug\GTBox.exe version=1.87.51.0
+checks=14 pass=13 fail=1
+out=H:\File\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261223-180443-translation-transfer-debug
+[PASS] preflight-exe :: H:\File\DeepSeek\GTBox\tools\compat-ui-transfer\build-debug\GTBox.exe FileVersion=1.87.51.0 ProductVersion=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c
+[PASS] preflight-data-template :: 只读模板 DataDir=H:\File\DeepSeek\gtbox-library-test\data-wiring-visual（实际使用独立临时副本）
+[PASS] isolated-data-copy :: copied temp 'C:\Users\Administrator\AppData\Local\Temp\gtbox-translation-transfer\20261223-180444-290\data' (robocopy exit 1); template 'H:\File\DeepSeek\gtbox-library-test\data-wiring-visual' never passed as GTBOX_DATA_DIR
+[PASS] isolated-fixture-prepared :: GTBOX_DATA_DIR=C:\Users\Administrator\AppData\Local\Temp\gtbox-translation-transfer\20261223-180444-290\data; updateAutoCheck forced false; updateFeed loopback port 9; window 1100x900
+[PASS] initial-import-button-enabled :: visible enabled Button '导入译文' count=1
+[PASS] initial-export-button-enabled :: visible enabled Button '导出译文' count=1; rect=x=1046,y=150,w=84,h=36
+[PASS] initial-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names
+[PASS] initial-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names
+[PASS] page1-rule-gate :: page1 checks=7 failed=[]
+[PASS] cancel-export-click-invoked :: real UIA InvokePattern on 导出译文 at 954,150 84x36
+[FAIL] export-dialog-opened :: no separate dialog window found within 5000ms
+[PASS] cleanup-owned-processes :: owned=1; stillRunning=[]
+[PASS] h-real-data-metadata-unchanged :: H data top-level metadata before==after: True (files=5; metadata only, never passed as data dir)
+[PASS] cleanup-temp-data :: removed isolated temp 'C:\Users\Administrator\AppData\Local\Temp\gtbox-translation-transfer\20261223-180444-290': True

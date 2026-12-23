@@ -1,0 +1,49 @@
+translation-transfer-smoke verdict=PASS exit=0
+exe=H:\File\DeepSeek\GTBox\tools\compat-ui-transfer\build-debug\GTBox.exe version=1.87.51.0
+checks=45 pass=45 fail=0
+out=H:\File\DeepSeek\GTBox\tools\release-ui-smoke\runs\20261223-180634-translation-transfer-debug2
+[PASS] preflight-exe :: H:\File\DeepSeek\GTBox\tools\compat-ui-transfer\build-debug\GTBox.exe FileVersion=1.87.51.0 ProductVersion=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c
+[PASS] preflight-data-template :: 只读模板 DataDir=H:\File\DeepSeek\gtbox-library-test\data-wiring-visual（实际使用独立临时副本）
+[PASS] isolated-data-copy :: copied temp 'C:\Users\Administrator\AppData\Local\Temp\gtbox-translation-transfer\20261223-180635-295\data' (robocopy exit 1); template 'H:\File\DeepSeek\gtbox-library-test\data-wiring-visual' never passed as GTBOX_DATA_DIR
+[PASS] isolated-fixture-prepared :: GTBOX_DATA_DIR=C:\Users\Administrator\AppData\Local\Temp\gtbox-translation-transfer\20261223-180635-295\data; updateAutoCheck forced false; updateFeed loopback port 9; window 1100x900
+[PASS] initial-import-button-enabled :: visible enabled Button '导入译文' count=1
+[PASS] initial-export-button-enabled :: visible enabled Button '导出译文' count=1; rect=x=1046,y=150,w=84,h=36
+[PASS] initial-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names
+[PASS] initial-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names
+[PASS] page1-rule-gate :: page1 checks=7 failed=[]
+[PASS] cancel-export-click-invoked :: real UIA InvokePattern on 导出译文 at 1046,150 84x36
+[PASS] export-dialog-opened :: separate top-level dialog hwnd=0x380E8A title='GTBox 译文交换' rect=720x468
+[PASS] export-dialog-title :: dialog title='GTBox 译文交换'; visible name containing 导出译文=True
+[PASS] export-open-option-csv-visible :: Button name='导出为 CSV 表格' aid='ExportFormatCsv' enabled=True rect=275,413 327x78
+[PASS] export-open-option-jsonl-visible :: Button name='导出为 JSONL 行式' aid='ExportFormatJsonl' enabled=True rect=610,413 327x78
+[PASS] export-open-option-split-visible :: Button name='导出为 分片 CSV 索引' aid='ExportFormatSplit' enabled=True rect=275,499 327x78
+[PASS] export-open-option-json-visible :: Button name='导出为 JSON 交换' aid='ExportFormatJson' enabled=True rect=610,499 327x78
+[PASS] export-open-option-assetpack-visible :: Button name='导出为 资产包 .gtbpack' aid='ExportFormatAssetPack' enabled=True rect=275,585 327x78
+[PASS] export-open-option-gamepatch-visible :: Button name='导出为 汉化补丁 .gtboxpatch' aid='ExportFormatGamePatch' enabled=True rect=610,585 327x78
+[PASS] export-dialog-cancel-button-visible :: UIA Button name='取消' aid='TransferCancel' enabled=True
+[PASS] export-dialog-cancel-click-invoked :: real UIA InvokePattern on 取消（不选择任何格式/不导出）
+[PASS] export-dialog-cancel-closes :: dialog closed after cancel=True
+[PASS] main-alive-after-cancel :: processAlive=True mainWindowVisible=True
+[PASS] after-cancel-import-button-enabled :: visible enabled Button '导入译文' count=1
+[PASS] after-cancel-export-button-enabled :: visible enabled Button '导出译文' count=1; rect=x=1046,y=150,w=84,h=36
+[PASS] after-cancel-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names
+[PASS] after-cancel-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names
+[PASS] esc-export-click-invoked :: real UIA InvokePattern on 导出译文 at 1046,150 84x36
+[PASS] export-dialog-reopened-for-esc :: dialog reopened hwnd=0xD30CA2
+[PASS] export-reopen-option-csv-visible :: Button name='导出为 CSV 表格' aid='ExportFormatCsv' enabled=True rect=275,413 327x78
+[PASS] export-reopen-option-jsonl-visible :: Button name='导出为 JSONL 行式' aid='ExportFormatJsonl' enabled=True rect=610,413 327x78
+[PASS] export-reopen-option-split-visible :: Button name='导出为 分片 CSV 索引' aid='ExportFormatSplit' enabled=True rect=275,499 327x78
+[PASS] export-reopen-option-json-visible :: Button name='导出为 JSON 交换' aid='ExportFormatJson' enabled=True rect=610,499 327x78
+[PASS] export-reopen-option-assetpack-visible :: Button name='导出为 资产包 .gtbpack' aid='ExportFormatAssetPack' enabled=True rect=275,585 327x78
+[PASS] export-reopen-option-gamepatch-visible :: Button name='导出为 汉化补丁 .gtboxpatch' aid='ExportFormatGamePatch' enabled=True rect=610,585 327x78
+[PASS] export-dialog-reopen-six-options :: all six options visible on reopen=True
+[PASS] export-dialog-esc-sent :: SendKeys-SendWait-ESC (foreground confirmed)
+[PASS] export-dialog-esc-closes :: dialog closed after Esc=True method=SendKeys-SendWait-ESC (foreground confirmed)
+[PASS] main-alive-after-esc :: processAlive=True mainWindowVisible=True
+[PASS] after-esc-import-button-enabled :: visible enabled Button '导入译文' count=1
+[PASS] after-esc-export-button-enabled :: visible enabled Button '导出译文' count=1; rect=x=1046,y=150,w=84,h=36
+[PASS] after-esc-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names
+[PASS] after-esc-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names
+[PASS] cleanup-owned-processes :: owned=1; stillRunning=[]
+[PASS] h-real-data-metadata-unchanged :: H data top-level metadata before==after: True (files=5; metadata only, never passed as data dir)
+[PASS] cleanup-temp-data :: removed isolated temp 'C:\Users\Administrator\AppData\Local\Temp\gtbox-translation-transfer\20261223-180635-295': True

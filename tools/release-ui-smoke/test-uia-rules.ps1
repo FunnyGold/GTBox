@@ -165,6 +165,44 @@ $p12 = Test-UiaPageGate -Snapshot $snap12 -Geometry $g12 -PageNumber 4 -Spec $sp
 $fails12 = @($p12.checks | Where-Object { -not $_.ok } | ForEach-Object { "$($_.id):$($_.detail)" })
 Add-Result 'complete-settings-page-accepted' ($p12.ok -and $g12.ok) ("visible={0} pageGateOk={1} fails={2}" -f $g12.visibleCount, $p12.ok, ($fails12 -join ' | '))
 
+# 13) 翻译中心新规则：统一导入译文/导出译文必需；旧格式快捷入口、四步流水线与翻译并导出 JSON 禁用。
+$basePage1 = @(Get-TitlebarElements)
+$basePage1 += New-SynthEl Text 'TRANSLATION · 翻译' '' 318 120 492 15
+$basePage1 += New-SynthEl Text '翻译中心' '' 318 139 492 15
+$basePage1 += New-SynthEl Button '提取文本' '' 318 218 84 36
+$basePage1 += New-SynthEl Button '开始翻译' '' 410 218 84 36
+$basePage1 += New-SynthEl Button '导入译文' '' 900 150 96 36
+$basePage1 += New-SynthEl Button '导出译文' '' 1004 150 96 36
+$basePage1 += New-SynthEl Edit '搜索原文或译文' '' 318 560 280 36
+$basePage1 += New-SynthEl ComboBox 'OCR语言' '' 700 560 180 36
+for ($li = 0; $li -lt 3; $li++) {
+    $ly = 779 + $li * 61
+    $basePage1 += New-SynthEl ListItem '原文' '' 319 $ly 490 61
+    $basePage1 += New-SynthEl Edit '' '' 550 ($ly + 6) 177 49
+}
+$snapP1 = New-SynthSnapshot -Page 1 -Elements $basePage1
+$gP1 = Get-UiaSnapshotGeometry -Snapshot $snapP1
+$pP1 = Test-UiaPageGate -Snapshot $snapP1 -Geometry $gP1 -PageNumber 1 -Spec $spec
+$failsP1 = @($pP1.checks | Where-Object { -not $_.ok } | ForEach-Object { "$($_.id):$($_.detail)" })
+Add-Result 'page1-unified-transfer-accepted' ($pP1.ok -and (@($pP1.checks | Where-Object { $_.id -eq 'legacy-export-entries-absent' }).Count -eq 1) -and (@($pP1.checks | Where-Object { $_.id -eq 'legacy-steps-and-translate-export-absent' }).Count -eq 1)) ("checks={0} visible={1} fails={2}" -f @($pP1.checks).Count, $gP1.visibleCount, ($failsP1 -join ' | '))
+
+$legacyEntriesEls = @($basePage1) + (New-SynthEl Button '导出CSV' '' 318 430 88 36) + (New-SynthEl Button '导出完整JSON' '' 410 430 110 36) + (New-SynthEl Button '导出翻译记忆术语资产包' '' 530 430 150 36) + (New-SynthEl Text '导出资产包…' '' 530 440 100 16) + (New-SynthEl Button '仅导出已译 JSON' '' 700 430 110 36) + (New-SynthEl Text '导入译文…' '' 700 470 96 16)
+$snapLegacyEntries = New-SynthSnapshot -Page 1 -Elements $legacyEntriesEls
+$pLegacyEntries = Test-UiaPageGate -Snapshot $snapLegacyEntries -Geometry (Get-UiaSnapshotGeometry -Snapshot $snapLegacyEntries) -PageNumber 1 -Spec $spec
+$entryCheck = @($pLegacyEntries.checks | Where-Object { $_.id -eq 'legacy-export-entries-absent' })[0]
+Add-Result 'page1-legacy-export-entries-rejected' ((-not $pLegacyEntries.ok) -and $null -ne $entryCheck -and (-not $entryCheck.ok) -and ($entryCheck.detail -match '导出CSV') -and ($entryCheck.detail -match '导出完整JSON') -and ($entryCheck.detail -match '导出资产包') -and ($entryCheck.detail -match '仅导出已译JSON') -and ($entryCheck.detail -match '导入译文…')) ("ok={0} detail={1}" -f $pLegacyEntries.ok, $(if ($entryCheck) { $entryCheck.detail } else { '<missing>' }))
+
+$legacyFlowEls = @($basePage1) + (New-SynthEl Button '翻译并导出 JSON' '' 994 150 136 36) + (New-SynthEl Text '01 提取' '' 332 466 167 21) + (New-SynthEl Text '02 翻译' '' 535 466 167 21) + (New-SynthEl Text '03 导出 JSON' '' 740 468 163 21) + (New-SynthEl Text '04 运行（注入）' '' 943 468 171 21)
+$snapLegacyFlow = New-SynthSnapshot -Page 1 -Elements $legacyFlowEls
+$pLegacyFlow = Test-UiaPageGate -Snapshot $snapLegacyFlow -Geometry (Get-UiaSnapshotGeometry -Snapshot $snapLegacyFlow) -PageNumber 1 -Spec $spec
+$flowCheck = @($pLegacyFlow.checks | Where-Object { $_.id -eq 'legacy-steps-and-translate-export-absent' })[0]
+Add-Result 'page1-legacy-flow-steps-rejected' ((-not $pLegacyFlow.ok) -and $null -ne $flowCheck -and (-not $flowCheck.ok) -and ($flowCheck.detail -match '翻译并导出JSON') -and ($flowCheck.detail -match '01提取') -and ($flowCheck.detail -match '02翻译') -and ($flowCheck.detail -match '03导出JSON') -and ($flowCheck.detail -match '04运行')) ("ok={0} detail={1}" -f $pLegacyFlow.ok, $(if ($flowCheck) { $flowCheck.detail } else { '<missing>' }))
+
+$oldPage1 = @(Get-TitlebarElements) + (New-SynthEl Button '提取文本' '' 318 218 84 36) + (New-SynthEl Button '开始翻译' '' 410 218 84 36) + (New-SynthEl Button '导入译文' '' 719 218 96 36) + (New-SynthEl Text '导入译文…' '' 735 228 64 16) + (New-SynthEl Button '导出CSV' '' 823 218 88 36) + (New-SynthEl Edit '搜索原文或译文' '' 318 560 280 36) + (New-SynthEl ComboBox 'OCR语言' '' 700 560 180 36) + (New-SynthEl ListItem '原文' '' 319 779 490 61) + (New-SynthEl Edit '' '' 550 785 177 49)
+$snapOldP1 = New-SynthSnapshot -Page 1 -Elements $oldPage1
+$pOldP1 = Test-UiaPageGate -Snapshot $snapOldP1 -Geometry (Get-UiaSnapshotGeometry -Snapshot $snapOldP1) -PageNumber 1 -Spec $spec
+Add-Result 'old-page1-without-export-translation-rejected' ((-not $pOldP1.ok) -and (Find-FailedId -Checks $pOldP1.checks -Id 'key-texts') -and (Find-FailedId -Checks $pOldP1.checks -Id 'legacy-export-entries-absent')) ("page1Ok={0} keyTextsFailed={1} legacyEntriesFailed={2}" -f $pOldP1.ok, (Find-FailedId -Checks $pOldP1.checks -Id 'key-texts'), (Find-FailedId -Checks $pOldP1.checks -Id 'legacy-export-entries-absent'))
+
 $failed = @($results | Where-Object { -not $_.ok })
 $total = $results.Count; $passed = $total - $failed.Count
 Write-Host ("SELFTEST RESULT: {0} ({1}/{2} passed)" -f $(if ($failed.Count -eq 0) { 'PASS' } else { 'FAIL' }), $passed, $total)

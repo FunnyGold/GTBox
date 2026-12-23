@@ -1,0 +1,426 @@
+{
+    "schemaVersion":  1,
+    "tool":  "tools/release-ui-smoke/translation-transfer-smoke.ps1",
+    "task":  "task-206",
+    "verdict":  "PASS",
+    "exitCode":  0,
+    "startedAt":  "2026-12-23T18:06:35.2951515+08:00",
+    "finishedAt":  "2026-12-23T18:06:55.1743551+08:00",
+    "durationSec":  19.9,
+    "powershell":  "5.1.22621.4249 Desktop",
+    "sta":  "STA",
+    "exe":  {
+                "path":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe",
+                "size":  195072,
+                "lastWriteUtc":  "2026-12-23T10:05:05.9604152Z",
+                "fileVersion":  "1.87.51.0",
+                "productVersion":  "1.87.51+1521171c732e967f834189f0ade8bd66a871824a",
+                "sha256":  "450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c"
+            },
+    "expectedVersion":  "",
+    "dataDirTemplate":  "H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual",
+    "isolatedDataDir":  "C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180635-295\\data",
+    "requestedWindow":  {
+                            "width":  1100,
+                            "height":  900
+                        },
+    "dialogOptions":  [
+                          {
+                              "key":  "csv",
+                              "expectedAid":  "ExportFormatCsv",
+                              "aliases":  [
+                                              "导出为 CSV 表格",
+                                              "CSV 表格"
+                                          ],
+                              "found":  true,
+                              "name":  "导出为 CSV 表格",
+                              "aid":  "ExportFormatCsv"
+                          },
+                          {
+                              "key":  "jsonl",
+                              "expectedAid":  "ExportFormatJsonl",
+                              "aliases":  [
+                                              "导出为 JSONL 行式",
+                                              "JSONL 行式"
+                                          ],
+                              "found":  true,
+                              "name":  "导出为 JSONL 行式",
+                              "aid":  "ExportFormatJsonl"
+                          },
+                          {
+                              "key":  "split",
+                              "expectedAid":  "ExportFormatSplit",
+                              "aliases":  [
+                                              "导出为 分片 CSV 索引",
+                                              "分片 CSV 索引",
+                                              "导出为分片 CSV",
+                                              "分片 CSV"
+                                          ],
+                              "found":  true,
+                              "name":  "导出为 分片 CSV 索引",
+                              "aid":  "ExportFormatSplit"
+                          },
+                          {
+                              "key":  "json",
+                              "expectedAid":  "ExportFormatJson",
+                              "aliases":  [
+                                              "导出为 JSON 交换",
+                                              "JSON 交换"
+                                          ],
+                              "found":  true,
+                              "name":  "导出为 JSON 交换",
+                              "aid":  "ExportFormatJson"
+                          },
+                          {
+                              "key":  "assetpack",
+                              "expectedAid":  "ExportFormatAssetPack",
+                              "aliases":  [
+                                              "导出为资产包 .gtbpack",
+                                              "资产包 .gtbpack"
+                                          ],
+                              "found":  true,
+                              "name":  "导出为 资产包 .gtbpack",
+                              "aid":  "ExportFormatAssetPack"
+                          },
+                          {
+                              "key":  "gamepatch",
+                              "expectedAid":  "ExportFormatGamePatch",
+                              "aliases":  [
+                                              "导出为汉化补丁 .gtboxpatch",
+                                              "汉化补丁 .gtboxpatch"
+                                          ],
+                              "found":  true,
+                              "name":  "导出为 汉化补丁 .gtboxpatch",
+                              "aid":  "ExportFormatGamePatch"
+                          }
+                      ],
+    "escMethod":  "SendKeys-SendWait-ESC (foreground confirmed)",
+    "checks":  [
+                   {
+                       "id":  "preflight-exe",
+                       "ok":  true,
+                       "detail":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe FileVersion=1.87.51.0 ProductVersion=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c",
+                       "at":  "2026-12-23T18:06:35.5554507+08:00"
+                   },
+                   {
+                       "id":  "preflight-data-template",
+                       "ok":  true,
+                       "detail":  "只读模板 DataDir=H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual（实际使用独立临时副本）",
+                       "at":  "2026-12-23T18:06:35.5860311+08:00"
+                   },
+                   {
+                       "id":  "isolated-data-copy",
+                       "ok":  true,
+                       "detail":  "copied temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180635-295\\data\u0027 (robocopy exit 1); template \u0027H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual\u0027 never passed as GTBOX_DATA_DIR",
+                       "at":  "2026-12-23T18:06:36.3930599+08:00"
+                   },
+                   {
+                       "id":  "isolated-fixture-prepared",
+                       "ok":  true,
+                       "detail":  "GTBOX_DATA_DIR=C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180635-295\\data; updateAutoCheck forced false; updateFeed loopback port 9; window 1100x900",
+                       "at":  "2026-12-23T18:06:36.5074930+08:00"
+                   },
+                   {
+                       "id":  "initial-import-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导入译文\u0027 count=1",
+                       "at":  "2026-12-23T18:06:46.9205888+08:00"
+                   },
+                   {
+                       "id":  "initial-export-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                       "at":  "2026-12-23T18:06:46.9322119+08:00"
+                   },
+                   {
+                       "id":  "initial-legacy-entry-texts-absent",
+                       "ok":  true,
+                       "detail":  "legacy import/export shortcut labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:06:47.1037459+08:00"
+                   },
+                   {
+                       "id":  "initial-legacy-flow-texts-absent",
+                       "ok":  true,
+                       "detail":  "01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:06:47.1933016+08:00"
+                   },
+                   {
+                       "id":  "page1-rule-gate",
+                       "ok":  true,
+                       "detail":  "page1 checks=7 failed=[]",
+                       "at":  "2026-12-23T18:06:47.9996357+08:00"
+                   },
+                   {
+                       "id":  "cancel-export-click-invoked",
+                       "ok":  true,
+                       "detail":  "real UIA InvokePattern on 导出译文 at 1046,150 84x36",
+                       "at":  "2026-12-23T18:06:48.6834642+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-opened",
+                       "ok":  true,
+                       "detail":  "separate top-level dialog hwnd=0x380E8A title=\u0027GTBox 译文交换\u0027 rect=720x468",
+                       "at":  "2026-12-23T18:06:49.0274260+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-title",
+                       "ok":  true,
+                       "detail":  "dialog title=\u0027GTBox 译文交换\u0027; visible name containing 导出译文=True",
+                       "at":  "2026-12-23T18:06:49.1892747+08:00"
+                   },
+                   {
+                       "id":  "export-open-option-csv-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 CSV 表格\u0027 aid=\u0027ExportFormatCsv\u0027 enabled=True rect=275,413 327x78",
+                       "at":  "2026-12-23T18:06:49.2258297+08:00"
+                   },
+                   {
+                       "id":  "export-open-option-jsonl-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 JSONL 行式\u0027 aid=\u0027ExportFormatJsonl\u0027 enabled=True rect=610,413 327x78",
+                       "at":  "2026-12-23T18:06:49.2351477+08:00"
+                   },
+                   {
+                       "id":  "export-open-option-split-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 分片 CSV 索引\u0027 aid=\u0027ExportFormatSplit\u0027 enabled=True rect=275,499 327x78",
+                       "at":  "2026-12-23T18:06:49.2392568+08:00"
+                   },
+                   {
+                       "id":  "export-open-option-json-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 JSON 交换\u0027 aid=\u0027ExportFormatJson\u0027 enabled=True rect=610,499 327x78",
+                       "at":  "2026-12-23T18:06:49.2459251+08:00"
+                   },
+                   {
+                       "id":  "export-open-option-assetpack-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 资产包 .gtbpack\u0027 aid=\u0027ExportFormatAssetPack\u0027 enabled=True rect=275,585 327x78",
+                       "at":  "2026-12-23T18:06:49.2523331+08:00"
+                   },
+                   {
+                       "id":  "export-open-option-gamepatch-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 汉化补丁 .gtboxpatch\u0027 aid=\u0027ExportFormatGamePatch\u0027 enabled=True rect=610,585 327x78",
+                       "at":  "2026-12-23T18:06:49.2585320+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-cancel-button-visible",
+                       "ok":  true,
+                       "detail":  "UIA Button name=\u0027取消\u0027 aid=\u0027TransferCancel\u0027 enabled=True",
+                       "at":  "2026-12-23T18:06:49.3394517+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-cancel-click-invoked",
+                       "ok":  true,
+                       "detail":  "real UIA InvokePattern on 取消（不选择任何格式/不导出）",
+                       "at":  "2026-12-23T18:06:49.3529778+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-cancel-closes",
+                       "ok":  true,
+                       "detail":  "dialog closed after cancel=True",
+                       "at":  "2026-12-23T18:06:49.3890020+08:00"
+                   },
+                   {
+                       "id":  "main-alive-after-cancel",
+                       "ok":  true,
+                       "detail":  "processAlive=True mainWindowVisible=True",
+                       "at":  "2026-12-23T18:06:49.4271323+08:00"
+                   },
+                   {
+                       "id":  "after-cancel-import-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导入译文\u0027 count=1",
+                       "at":  "2026-12-23T18:06:50.9540123+08:00"
+                   },
+                   {
+                       "id":  "after-cancel-export-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                       "at":  "2026-12-23T18:06:50.9570685+08:00"
+                   },
+                   {
+                       "id":  "after-cancel-legacy-entry-texts-absent",
+                       "ok":  true,
+                       "detail":  "legacy import/export shortcut labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:06:51.1291174+08:00"
+                   },
+                   {
+                       "id":  "after-cancel-legacy-flow-texts-absent",
+                       "ok":  true,
+                       "detail":  "01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:06:51.2073351+08:00"
+                   },
+                   {
+                       "id":  "esc-export-click-invoked",
+                       "ok":  true,
+                       "detail":  "real UIA InvokePattern on 导出译文 at 1046,150 84x36",
+                       "at":  "2026-12-23T18:06:51.8686641+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-reopened-for-esc",
+                       "ok":  true,
+                       "detail":  "dialog reopened hwnd=0xD30CA2",
+                       "at":  "2026-12-23T18:06:52.1574012+08:00"
+                   },
+                   {
+                       "id":  "export-reopen-option-csv-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 CSV 表格\u0027 aid=\u0027ExportFormatCsv\u0027 enabled=True rect=275,413 327x78",
+                       "at":  "2026-12-23T18:06:52.2998570+08:00"
+                   },
+                   {
+                       "id":  "export-reopen-option-jsonl-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 JSONL 行式\u0027 aid=\u0027ExportFormatJsonl\u0027 enabled=True rect=610,413 327x78",
+                       "at":  "2026-12-23T18:06:52.3041357+08:00"
+                   },
+                   {
+                       "id":  "export-reopen-option-split-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 分片 CSV 索引\u0027 aid=\u0027ExportFormatSplit\u0027 enabled=True rect=275,499 327x78",
+                       "at":  "2026-12-23T18:06:52.3082792+08:00"
+                   },
+                   {
+                       "id":  "export-reopen-option-json-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 JSON 交换\u0027 aid=\u0027ExportFormatJson\u0027 enabled=True rect=610,499 327x78",
+                       "at":  "2026-12-23T18:06:52.3128816+08:00"
+                   },
+                   {
+                       "id":  "export-reopen-option-assetpack-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 资产包 .gtbpack\u0027 aid=\u0027ExportFormatAssetPack\u0027 enabled=True rect=275,585 327x78",
+                       "at":  "2026-12-23T18:06:52.3169887+08:00"
+                   },
+                   {
+                       "id":  "export-reopen-option-gamepatch-visible",
+                       "ok":  true,
+                       "detail":  "Button name=\u0027导出为 汉化补丁 .gtboxpatch\u0027 aid=\u0027ExportFormatGamePatch\u0027 enabled=True rect=610,585 327x78",
+                       "at":  "2026-12-23T18:06:52.3225528+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-reopen-six-options",
+                       "ok":  true,
+                       "detail":  "all six options visible on reopen=True",
+                       "at":  "2026-12-23T18:06:52.3294959+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-esc-sent",
+                       "ok":  true,
+                       "detail":  "SendKeys-SendWait-ESC (foreground confirmed)",
+                       "at":  "2026-12-23T18:06:52.6875505+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-esc-closes",
+                       "ok":  true,
+                       "detail":  "dialog closed after Esc=True method=SendKeys-SendWait-ESC (foreground confirmed)",
+                       "at":  "2026-12-23T18:06:52.7050069+08:00"
+                   },
+                   {
+                       "id":  "main-alive-after-esc",
+                       "ok":  true,
+                       "detail":  "processAlive=True mainWindowVisible=True",
+                       "at":  "2026-12-23T18:06:52.7389235+08:00"
+                   },
+                   {
+                       "id":  "after-esc-import-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导入译文\u0027 count=1",
+                       "at":  "2026-12-23T18:06:54.2113952+08:00"
+                   },
+                   {
+                       "id":  "after-esc-export-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                       "at":  "2026-12-23T18:06:54.2154942+08:00"
+                   },
+                   {
+                       "id":  "after-esc-legacy-entry-texts-absent",
+                       "ok":  true,
+                       "detail":  "legacy import/export shortcut labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:06:54.3614519+08:00"
+                   },
+                   {
+                       "id":  "after-esc-legacy-flow-texts-absent",
+                       "ok":  true,
+                       "detail":  "01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:06:54.4339185+08:00"
+                   },
+                   {
+                       "id":  "cleanup-owned-processes",
+                       "ok":  true,
+                       "detail":  "owned=1; stillRunning=[]",
+                       "at":  "2026-12-23T18:06:54.7685625+08:00"
+                   },
+                   {
+                       "id":  "h-real-data-metadata-unchanged",
+                       "ok":  true,
+                       "detail":  "H data top-level metadata before==after: True (files=5; metadata only, never passed as data dir)",
+                       "at":  "2026-12-23T18:06:54.7935319+08:00"
+                   },
+                   {
+                       "id":  "cleanup-temp-data",
+                       "ok":  true,
+                       "detail":  "removed isolated temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180635-295\u0027: True",
+                       "at":  "2026-12-23T18:06:55.1685706+08:00"
+                   }
+               ],
+    "failedChecks":  [
+
+                     ],
+    "logLines":  [
+                     "18:06:35.331 开始翻译中心传输入口聚焦 UIA 冒烟：2026-12-23T18:06:35.2951515+08:00",
+                     "18:06:35.382 PowerShell=5.1.22621.4249 Apartment=STA",
+                     "18:06:35.559 [PASS] preflight-exe :: H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe FileVersion=1.87.51.0 ProductVersion=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c",
+                     "18:06:35.586 [PASS] preflight-data-template :: 只读模板 DataDir=H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual（实际使用独立临时副本）",
+                     "18:06:35.605 启动前无其它 GTBox 进程。",
+                     "18:06:36.393 [PASS] isolated-data-copy :: copied temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180635-295\\data\u0027 (robocopy exit 1); template \u0027H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual\u0027 never passed as GTBOX_DATA_DIR",
+                     "18:06:36.507 [PASS] isolated-fixture-prepared :: GTBOX_DATA_DIR=C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180635-295\\data; updateAutoCheck forced false; updateFeed loopback port 9; window 1100x900",
+                     "18:06:36.545 已启动自有 H PID=35808，等待主窗口/翻译中心（timeout=35s）",
+                     "18:06:45.286 主窗口 hwnd=0x14B07F8 title=\u0027GTBox — 游戏翻译工作台\u0027 startupMs=8753 stableElements=179",
+                     "18:06:46.920 [PASS] initial-import-button-enabled :: visible enabled Button \u0027导入译文\u0027 count=1",
+                     "18:06:46.932 [PASS] initial-export-button-enabled :: visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                     "18:06:47.104 [PASS] initial-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names",
+                     "18:06:47.194 [PASS] initial-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                     "18:06:48.000 [PASS] page1-rule-gate :: page1 checks=7 failed=[]",
+                     "18:06:48.684 [PASS] cancel-export-click-invoked :: real UIA InvokePattern on 导出译文 at 1046,150 84x36",
+                     "18:06:49.027 [PASS] export-dialog-opened :: separate top-level dialog hwnd=0x380E8A title=\u0027GTBox 译文交换\u0027 rect=720x468",
+                     "18:06:49.195 [PASS] export-dialog-title :: dialog title=\u0027GTBox 译文交换\u0027; visible name containing 导出译文=True",
+                     "18:06:49.226 [PASS] export-open-option-csv-visible :: Button name=\u0027导出为 CSV 表格\u0027 aid=\u0027ExportFormatCsv\u0027 enabled=True rect=275,413 327x78",
+                     "18:06:49.235 [PASS] export-open-option-jsonl-visible :: Button name=\u0027导出为 JSONL 行式\u0027 aid=\u0027ExportFormatJsonl\u0027 enabled=True rect=610,413 327x78",
+                     "18:06:49.240 [PASS] export-open-option-split-visible :: Button name=\u0027导出为 分片 CSV 索引\u0027 aid=\u0027ExportFormatSplit\u0027 enabled=True rect=275,499 327x78",
+                     "18:06:49.246 [PASS] export-open-option-json-visible :: Button name=\u0027导出为 JSON 交换\u0027 aid=\u0027ExportFormatJson\u0027 enabled=True rect=610,499 327x78",
+                     "18:06:49.252 [PASS] export-open-option-assetpack-visible :: Button name=\u0027导出为 资产包 .gtbpack\u0027 aid=\u0027ExportFormatAssetPack\u0027 enabled=True rect=275,585 327x78",
+                     "18:06:49.258 [PASS] export-open-option-gamepatch-visible :: Button name=\u0027导出为 汉化补丁 .gtboxpatch\u0027 aid=\u0027ExportFormatGamePatch\u0027 enabled=True rect=610,585 327x78",
+                     "18:06:49.339 [PASS] export-dialog-cancel-button-visible :: UIA Button name=\u0027取消\u0027 aid=\u0027TransferCancel\u0027 enabled=True",
+                     "18:06:49.352 [PASS] export-dialog-cancel-click-invoked :: real UIA InvokePattern on 取消（不选择任何格式/不导出）",
+                     "18:06:49.389 [PASS] export-dialog-cancel-closes :: dialog closed after cancel=True",
+                     "18:06:49.427 [PASS] main-alive-after-cancel :: processAlive=True mainWindowVisible=True",
+                     "18:06:50.954 [PASS] after-cancel-import-button-enabled :: visible enabled Button \u0027导入译文\u0027 count=1",
+                     "18:06:50.957 [PASS] after-cancel-export-button-enabled :: visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                     "18:06:51.129 [PASS] after-cancel-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names",
+                     "18:06:51.207 [PASS] after-cancel-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                     "18:06:51.868 [PASS] esc-export-click-invoked :: real UIA InvokePattern on 导出译文 at 1046,150 84x36",
+                     "18:06:52.157 [PASS] export-dialog-reopened-for-esc :: dialog reopened hwnd=0xD30CA2",
+                     "18:06:52.299 [PASS] export-reopen-option-csv-visible :: Button name=\u0027导出为 CSV 表格\u0027 aid=\u0027ExportFormatCsv\u0027 enabled=True rect=275,413 327x78",
+                     "18:06:52.304 [PASS] export-reopen-option-jsonl-visible :: Button name=\u0027导出为 JSONL 行式\u0027 aid=\u0027ExportFormatJsonl\u0027 enabled=True rect=610,413 327x78",
+                     "18:06:52.308 [PASS] export-reopen-option-split-visible :: Button name=\u0027导出为 分片 CSV 索引\u0027 aid=\u0027ExportFormatSplit\u0027 enabled=True rect=275,499 327x78",
+                     "18:06:52.313 [PASS] export-reopen-option-json-visible :: Button name=\u0027导出为 JSON 交换\u0027 aid=\u0027ExportFormatJson\u0027 enabled=True rect=610,499 327x78",
+                     "18:06:52.318 [PASS] export-reopen-option-assetpack-visible :: Button name=\u0027导出为 资产包 .gtbpack\u0027 aid=\u0027ExportFormatAssetPack\u0027 enabled=True rect=275,585 327x78",
+                     "18:06:52.323 [PASS] export-reopen-option-gamepatch-visible :: Button name=\u0027导出为 汉化补丁 .gtboxpatch\u0027 aid=\u0027ExportFormatGamePatch\u0027 enabled=True rect=610,585 327x78",
+                     "18:06:52.330 [PASS] export-dialog-reopen-six-options :: all six options visible on reopen=True",
+                     "18:06:52.687 [PASS] export-dialog-esc-sent :: SendKeys-SendWait-ESC (foreground confirmed)",
+                     "18:06:52.706 [PASS] export-dialog-esc-closes :: dialog closed after Esc=True method=SendKeys-SendWait-ESC (foreground confirmed)",
+                     "18:06:52.738 [PASS] main-alive-after-esc :: processAlive=True mainWindowVisible=True",
+                     "18:06:54.212 [PASS] after-esc-import-button-enabled :: visible enabled Button \u0027导入译文\u0027 count=1",
+                     "18:06:54.215 [PASS] after-esc-export-button-enabled :: visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                     "18:06:54.361 [PASS] after-esc-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names",
+                     "18:06:54.433 [PASS] after-esc-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                     "18:06:54.437 进入清理与收尾。",
+                     "18:06:54.769 [PASS] cleanup-owned-processes :: owned=1; stillRunning=[]",
+                     "18:06:54.793 [PASS] h-real-data-metadata-unchanged :: H data top-level metadata before==after: True (files=5; metadata only, never passed as data dir)",
+                     "18:06:55.169 [PASS] cleanup-temp-data :: removed isolated temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180635-295\u0027: True"
+                 ]
+}

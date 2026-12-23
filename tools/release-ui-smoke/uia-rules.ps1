@@ -16,6 +16,14 @@ $script:UiaGateSpec = [ordered]@{
     cardAids            = @('CardMoreButton', 'CardFavoriteButton', 'CardHideButton')
     scrollbarMaxWidth   = 15.0
     scrollbarGutter     = 24.0
+    # 翻译中心只保留统一的「导入译文」「导出译文」；旧格式快捷入口/四步流水线/翻译并导出 JSON 不得再出现在可见文字里。
+    translationForbiddenEntries = @(
+        '导出CSV', '导出JSONL', '导出分片', '导出完整JSON', '导出资产包', '导入资产包',
+        '导出汉化补丁', '导入汉化补丁', '仅导出已译JSON', '导入译文…'
+    )
+    translationForbiddenFlow = @(
+        '翻译并导出JSON', '01提取', '02翻译', '03导出JSON', '04运行'
+    )
     multilinePage       = 1
     multilineMinHeight  = 36.0
     multilineMaxHeight  = 96.0
@@ -293,6 +301,31 @@ function Test-UiaTextGroup {
     return $false
 }
 
+function ConvertTo-UiaNormalizedText {
+    param([string]$Text)
+    # 仅移除空白并统一中英文括号；UIA Name 与可见 Text 可能一个带空格、一个不带，需要同口径检查旧文案。
+    if ($null -eq $Text) { return '' }
+    return (($Text -replace '\s+', '') -replace '（', '(' -replace '）', ')').ToLowerInvariant()
+}
+
+function Find-UiaForbiddenTexts {
+    param($VisibleElements, $Needles)
+    $hits = New-Object System.Collections.ArrayList
+    foreach ($needle in @($Needles)) {
+        $normNeedle = ConvertTo-UiaNormalizedText ([string]$needle)
+        if (-not $normNeedle) { continue }
+        foreach ($e in @($VisibleElements)) {
+            $name = [string]$e.name
+            if (-not $name) { continue }
+            if ((ConvertTo-UiaNormalizedText $name).IndexOf($normNeedle, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                [void]$hits.Add([string]$needle)
+                break
+            }
+        }
+    }
+    return @($hits.ToArray())
+}
+
 function Test-UiaPageGate {
     param(
         $Snapshot, $Geometry, [int]$PageNumber, $Spec, [string]$VersionText = '', [string]$ExpectedDataDir = ''
@@ -316,7 +349,7 @@ function Test-UiaPageGate {
         1 {
             $groups = @(
                 @('TRANSLATION · 翻译'), @('翻译中心'), @('提取文本'), @('开始翻译'),
-                @('导出CSV', '导出 CSV'), @('导出JSONL', '导出 JSONL'), @('导出分片'), @('导出完整JSON', '导出完整 JSON'),
+                @('导入译文'), @('导出译文'),
                 @('搜索原文或译文')
             )
             $controlMins = [ordered]@{ Edit = 1; ComboBox = 1 }
@@ -363,6 +396,15 @@ function Test-UiaPageGate {
         if (-not (Test-UiaTextGroup -TextIndex $text -Group $g)) { [void]$missing.Add((@($g) -join ' / ')) }
     }
     [void]$checks.Add((New-UiaCheck -Id 'key-texts' -Ok ($missing.Count -eq 0) -Detail $(if ($missing.Count -eq 0) { "all $($groups.Count) key text groups present" } else { 'missing: ' + ($missing -join '; ') })))
+    if ($PageNumber -eq 1) {
+        # 旧导出格式快捷入口/独立导入导出按钮必须消失；新统一按钮的可见名称已由上方必需文本检查。
+        $legacyEntries = @($Spec.translationForbiddenEntries)
+        $legacyEntryHits = @(Find-UiaForbiddenTexts -VisibleElements $visible -Needles $legacyEntries)
+        [void]$checks.Add((New-UiaCheck -Id 'legacy-export-entries-absent' -Ok ($legacyEntryHits.Count -eq 0) -Detail $(if ($legacyEntryHits.Count -eq 0) { "no legacy export/import-format entries among $($legacyEntries.Count) forbidden groups" } else { 'legacy visible entries still present: ' + ($legacyEntryHits -join '; ') })))
+        $legacyFlow = @($Spec.translationForbiddenFlow)
+        $legacyFlowHits = @(Find-UiaForbiddenTexts -VisibleElements $visible -Needles $legacyFlow)
+        [void]$checks.Add((New-UiaCheck -Id 'legacy-steps-and-translate-export-absent' -Ok ($legacyFlowHits.Count -eq 0) -Detail $(if ($legacyFlowHits.Count -eq 0) { "no 01-04 pipeline / translate-and-export JSON among $($legacyFlow.Count) forbidden groups" } else { 'legacy pipeline/translate-export still present: ' + ($legacyFlowHits -join '; ') })))
+    }
     $missingCtl = New-Object System.Collections.ArrayList
     foreach ($key in $controlMins.Keys) {
         $have = 0

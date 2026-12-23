@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using GTBox.Core;
 using GTBox.Core.Assets;
 using GTBox.Core.Models;
@@ -13,8 +13,6 @@ namespace GTBox.App;
 /// </summary>
 public partial class MainViewModel
 {
-    private AsyncRelayCommand? _exportGamePatchCommand;
-    private AsyncRelayCommand? _importGamePatchCommand;
     private string _lastGamePatchSummary = "";
     private GamePatchExportResult? _lastGamePatchExport;
     private GamePatchImportResult? _lastGamePatchImport;
@@ -36,14 +34,6 @@ public partial class MainViewModel
             OnPropertyChanged();
         }
     }
-
-    /// <summary>导出可分享汉化补丁包（交互式：选保存路径）。CanExecute: Project != null && !Busy。</summary>
-    public AsyncRelayCommand ExportGamePatchCommand =>
-        _exportGamePatchCommand ??= new AsyncRelayCommand(ExportGamePatchInteractiveAsync, () => Project is not null && !Busy);
-
-    /// <summary>导入可分享汉化补丁包（交互式：选文件 → 预检 → 确认 → 合并保存）。CanExecute: Project != null && !Busy。</summary>
-    public AsyncRelayCommand ImportGamePatchCommand =>
-        _importGamePatchCommand ??= new AsyncRelayCommand(ImportGamePatchInteractiveAsync, () => Project is not null && !Busy);
 
     public string LastGamePatchSummary
     {
@@ -165,12 +155,20 @@ public partial class MainViewModel
         }
     }
 
-    private async Task ImportGamePatchInteractiveAsync()
+    private async Task ImportGamePatchInteractiveAsync(string? existingPath = null)
     {
         var project = Project;
-        if (project is null) return;
-        var path = Ui.PickFile("GTBox 汉化补丁包 (*.gtboxpatch;*.zip)|*.gtboxpatch;*.zip", "导入可分享汉化补丁包");
-        if (string.IsNullOrWhiteSpace(path)) return;
+        if (project is null)
+        {
+            Ui.Info("还没有选中游戏的翻译项目。\n\n请先在游戏库选中游戏并提取文本，再导入汉化补丁。");
+            return;
+        }
+        var path = existingPath;
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            path = Ui.PickFile("GTBox 汉化补丁包 (*.gtboxpatch;*.zip)|*.gtboxpatch;*.zip", "导入可分享汉化补丁包");
+            if (string.IsNullOrWhiteSpace(path)) return;
+        }
         // F-28：在交互开始处捕获一次模式，预检/确认文案/真正导入共用同一策略，避免中途切换导致预检与落盘不一致。
         var exactOnly = GamePatchExactOnly;
         var strategy = new GamePatchImportStrategy { ExactOnly = exactOnly };

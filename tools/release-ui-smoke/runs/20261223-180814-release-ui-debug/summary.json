@@ -1,0 +1,2155 @@
+{
+    "schemaVersion":  1,
+    "tool":  "tools/release-ui-smoke/run-release-ui-smoke.ps1",
+    "repoRoot":  "H:\\File\\DeepSeek\\GTBox",
+    "gitHead":  "1521171c732e967f834189f0ade8bd66a871824a",
+    "verdict":  "PASS",
+    "exitCode":  0,
+    "startedAt":  "2026-12-23T18:08:15.3705581+08:00",
+    "finishedAt":  "2026-12-23T18:09:53.4174993+08:00",
+    "durationSec":  98,
+    "powershell":  "5.1.22621.4249 Desktop",
+    "sta":  "STA",
+    "exe":  {
+                "path":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe",
+                "size":  195072,
+                "lastWriteUtc":  "2026-12-23T10:07:05.9127158Z",
+                "fileVersion":  "1.87.51.0",
+                "productVersion":  "1.87.51+1521171c732e967f834189f0ade8bd66a871824a",
+                "displayVersion":  "1.87.51",
+                "sha256":  "450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c"
+            },
+    "expectedVersion":  "1.87.51",
+    "displayVersion":  "1.87.51",
+    "requestedWindow":  {
+                            "width":  1100,
+                            "height":  900,
+                            "tolerancePx":  1,
+                            "position":  "fixed; see per-page windowRect"
+                        },
+    "gateSpec":  {
+                     "standardHeight":  36,
+                     "heightTolerance":  0.6,
+                     "overflowTolerance":  2,
+                     "titleBarWidth":  40,
+                     "titleBarHeight":  28,
+                     "titleBarNames":  [
+                                           "折叠到任务栏",
+                                           "放大或还原窗口",
+                                           "关闭窗口"
+                                       ],
+                     "cardWidth":  60,
+                     "cardHeight":  32,
+                     "cardAids":  [
+                                      "CardMoreButton",
+                                      "CardFavoriteButton",
+                                      "CardHideButton"
+                                  ],
+                     "scrollbarMaxWidth":  15,
+                     "scrollbarGutter":  24,
+                     "translationForbiddenEntries":  [
+                                                         "导出CSV",
+                                                         "导出JSONL",
+                                                         "导出分片",
+                                                         "导出完整JSON",
+                                                         "导出资产包",
+                                                         "导入资产包",
+                                                         "导出汉化补丁",
+                                                         "导入汉化补丁",
+                                                         "仅导出已译JSON",
+                                                         "导入译文…"
+                                                     ],
+                     "translationForbiddenFlow":  [
+                                                      "翻译并导出JSON",
+                                                      "01提取",
+                                                      "02翻译",
+                                                      "03导出JSON",
+                                                      "04运行"
+                                                  ],
+                     "multilinePage":  1,
+                     "multilineMinHeight":  36,
+                     "multilineMaxHeight":  96,
+                     "settingsMinVisible":  50,
+                     "updateMinVisible":  80,
+                     "sections":  [
+                                      {
+                                          "key":  "engine",
+                                          "name":  "翻译引擎",
+                                          "paneMinOps":  15,
+                                          "nonNavMinOps":  15,
+                                          "textGroups":  [
+                                                             [
+                                                                 "翻译引擎"
+                                                             ],
+                                                             [
+                                                                 "API Key"
+                                                             ],
+                                                             [
+                                                                 "接口地址（Base URL）"
+                                                             ],
+                                                             [
+                                                                 "测试连接"
+                                                             ],
+                                                             [
+                                                                 "获取模型"
+                                                             ],
+                                                             [
+                                                                 "检查主备连通性"
+                                                             ]
+                                                         ],
+                                          "controlMins":  {
+                                                              "ComboBox":  1,
+                                                              "Edit":  6,
+                                                              "Button":  5,
+                                                              "CheckBox":  2
+                                                          }
+                                      },
+                                      {
+                                          "key":  "runtime",
+                                          "name":  "运行参数",
+                                          "paneMinOps":  30,
+                                          "nonNavMinOps":  30,
+                                          "textGroups":  [
+                                                             [
+                                                                 "运行参数"
+                                                             ],
+                                                             [
+                                                                 "并发请求数"
+                                                             ],
+                                                             [
+                                                                 "请求超时"
+                                                             ],
+                                                             [
+                                                                 "失败重试次数"
+                                                             ],
+                                                             [
+                                                                 "每批条数"
+                                                             ],
+                                                             [
+                                                                 "提取与导出选项"
+                                                             ],
+                                                             [
+                                                                 "Unity / XUnity 安装选项"
+                                                             ],
+                                                             [
+                                                                 "悬浮面板快捷键"
+                                                             ]
+                                                         ],
+                                          "controlMins":  {
+                                                              "ComboBox":  1,
+                                                              "Edit":  10,
+                                                              "Button":  10,
+                                                              "CheckBox":  10
+                                                          }
+                                      },
+                                      {
+                                          "key":  "data",
+                                          "name":  "数据与备份",
+                                          "paneMinOps":  6,
+                                          "nonNavMinOps":  8,
+                                          "textGroups":  [
+                                                             [
+                                                                 "数据与备份"
+                                                             ],
+                                                             [
+                                                                 "数据目录"
+                                                             ],
+                                                             [
+                                                                 "回写前自动备份"
+                                                             ],
+                                                             [
+                                                                 "备份保留份数"
+                                                             ],
+                                                             [
+                                                                 "清空缓存"
+                                                             ]
+                                                         ],
+                                          "controlMins":  {
+                                                              "Edit":  2,
+                                                              "Button":  3,
+                                                              "CheckBox":  1
+                                                          }
+                                      },
+                                      {
+                                          "key":  "appearance",
+                                          "name":  "外观与字体",
+                                          "paneMinOps":  7,
+                                          "nonNavMinOps":  8,
+                                          "textGroups":  [
+                                                             [
+                                                                 "外观与字体"
+                                                             ],
+                                                             [
+                                                                 "MV/MZ 字体修复"
+                                                             ],
+                                                             [
+                                                                 "字号"
+                                                             ],
+                                                             [
+                                                                 "应用字体修复"
+                                                             ],
+                                                             [
+                                                                 "还原字体"
+                                                             ],
+                                                             [
+                                                                 "重新检测"
+                                                             ],
+                                                             [
+                                                                 "游戏库封面"
+                                                             ]
+                                                         ],
+                                          "controlMins":  {
+                                                              "Edit":  2,
+                                                              "Button":  4,
+                                                              "CheckBox":  1
+                                                          }
+                                      },
+                                      {
+                                          "key":  "server",
+                                          "name":  "本地服务",
+                                          "paneMinOps":  4,
+                                          "nonNavMinOps":  6,
+                                          "textGroups":  [
+                                                             [
+                                                                 "本地服务"
+                                                             ],
+                                                             [
+                                                                 "端口"
+                                                             ],
+                                                             [
+                                                                 "启动服务",
+                                                                 "停止服务"
+                                                             ],
+                                                             [
+                                                                 "实时补译"
+                                                             ],
+                                                             [
+                                                                 "127.0.0.1"
+                                                             ]
+                                                         ],
+                                          "controlMins":  {
+                                                              "Edit":  1,
+                                                              "Button":  2,
+                                                              "CheckBox":  1
+                                                          }
+                                      }
+                                  ]
+                 },
+    "data":  {
+                 "templateDir":  "H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual",
+                 "isolatedDir":  "C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data",
+                 "isolatedDirRemoved":  true,
+                 "isolatedDirRetained":  false,
+                 "prep":  {
+                              "coverPathsRemapped":  42,
+                              "autoUpdateCheckOriginal":  true,
+                              "autoUpdateCheckForced":  false,
+                              "updateFeedForced":  "http://127.0.0.1:9/gtbox-release-ui-smoke-update-feed-disabled.json",
+                              "windowSizeWritten":  {
+                                                        "height":  900,
+                                                        "width":  1100
+                                                    },
+                              "libraryFixtureNote":  "CoverPath in isolated copy remapped to isolated covers; H real data is never opened as data dir"
+                          },
+                 "templateManifestBefore":  {
+                                                "dir":  "H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual",
+                                                "fileCount":  137,
+                                                "bytes":  164655195,
+                                                "sha256":  "dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e"
+                                            },
+                 "templateManifestAfter":  {
+                                               "dir":  "H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual",
+                                               "fileCount":  137,
+                                               "bytes":  164655195,
+                                               "sha256":  "dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e"
+                                           },
+                 "hRealDataMetadataBefore":  [
+                                                 {
+                                                     "file":  "settings.json",
+                                                     "length":  4614,
+                                                     "lastWriteUtc":  "2026-12-19T04:09:39.9097516Z"
+                                                 },
+                                                 {
+                                                     "file":  "library.json",
+                                                     "length":  50127,
+                                                     "lastWriteUtc":  "2026-12-21T11:31:02.9968011Z"
+                                                 },
+                                                 {
+                                                     "file":  "glossary.json",
+                                                     "length":  289,
+                                                     "lastWriteUtc":  "2026-12-19T04:09:39.9385184Z"
+                                                 },
+                                                 {
+                                                     "file":  "settings.json.lock",
+                                                     "length":  0,
+                                                     "lastWriteUtc":  "2026-12-19T04:09:16.8415187Z"
+                                                 },
+                                                 {
+                                                     "file":  "library.json.lock",
+                                                     "length":  0,
+                                                     "lastWriteUtc":  "2026-12-19T04:09:16.9749710Z"
+                                                 }
+                                             ],
+                 "hRealDataMetadataAfter":  [
+                                                {
+                                                    "file":  "settings.json",
+                                                    "length":  4614,
+                                                    "lastWriteUtc":  "2026-12-19T04:09:39.9097516Z"
+                                                },
+                                                {
+                                                    "file":  "library.json",
+                                                    "length":  50127,
+                                                    "lastWriteUtc":  "2026-12-21T11:31:02.9968011Z"
+                                                },
+                                                {
+                                                    "file":  "glossary.json",
+                                                    "length":  289,
+                                                    "lastWriteUtc":  "2026-12-19T04:09:39.9385184Z"
+                                                },
+                                                {
+                                                    "file":  "settings.json.lock",
+                                                    "length":  0,
+                                                    "lastWriteUtc":  "2026-12-19T04:09:16.8415187Z"
+                                                },
+                                                {
+                                                    "file":  "library.json.lock",
+                                                    "length":  0,
+                                                    "lastWriteUtc":  "2026-12-19T04:09:16.9749710Z"
+                                                }
+                                            ]
+             },
+    "existingGtBoxPidsAtStart":  [
+
+                                 ],
+    "pages":  [
+                  {
+                      "page":  0,
+                      "key":  "library",
+                      "label":  "游戏库",
+                      "verdict":  "PASS",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "pid":  18632,
+                      "hwnd":  "0xFA0C00",
+                      "startupMs":  14692,
+                      "totalElements":  971,
+                      "visibleCount":  929,
+                      "windowRect":  {
+                                         "left":  60,
+                                         "top":  60,
+                                         "right":  1160,
+                                         "bottom":  960,
+                                         "width":  1100,
+                                         "height":  900
+                                     },
+                      "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\page-0.uia.json",
+                      "geometry":  {
+                                       "ok":  true,
+                                       "visibleCount":  929,
+                                       "byType":  {
+                                                      "Text":  586,
+                                                      "List":  2,
+                                                      "ListItem":  12,
+                                                      "Button":  238,
+                                                      "Edit":  1,
+                                                      "CheckBox":  2,
+                                                      "ComboBox":  1,
+                                                      "ProgressBar":  45,
+                                                      "Image":  42
+                                                  },
+                                       "checkedControls":  240,
+                                       "standardControls":  102,
+                                       "standardByType":  {
+                                                              "Button":  100,
+                                                              "Edit":  1,
+                                                              "ComboBox":  1
+                                                          },
+                                       "exceptionCounts":  {
+                                                               "titlebar-40x28":  3,
+                                                               "card-60x32":  135
+                                                           },
+                                       "violations":  [
+
+                                                      ],
+                                       "overflow":  [
+
+                                                    ],
+                                       "scrollbarComponentsExcluded":  0
+                                   },
+                      "checks":  [
+                                     {
+                                         "id":  "window-geometry",
+                                         "ok":  true,
+                                         "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                                     },
+                                     {
+                                         "id":  "control-height-36px",
+                                         "ok":  true,
+                                         "detail":  "checked 240 visible Button/Edit/ComboBox: standard36=102 (Button=100,Edit=1,ComboBox=1); exceptions=titlebar-40x28=3, card-60x32=135; violations=0"
+                                     },
+                                     {
+                                         "id":  "no-horizontal-overflow",
+                                         "ok":  true,
+                                         "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                                     },
+                                     {
+                                         "id":  "key-texts",
+                                         "ok":  true,
+                                         "detail":  "all 4 key text groups present"
+                                     },
+                                     {
+                                         "id":  "control-minimums",
+                                         "ok":  true,
+                                         "detail":  "control type minimums satisfied"
+                                     },
+                                     {
+                                         "id":  "library-card-buttons",
+                                         "ok":  true,
+                                         "detail":  "cards: more=45, favorite=45, hide=45"
+                                     },
+                                     {
+                                         "id":  "library-card-actions",
+                                         "ok":  true,
+                                         "detail":  "注入运行 / 开始翻译 actions visible on library cards"
+                                     },
+                                     {
+                                         "id":  "library-search-and-add",
+                                         "ok":  true,
+                                         "detail":  "search box + add-game button visible"
+                                     }
+                                 ],
+                      "error":  null,
+                      "startedAt":  "2026-12-23T18:08:20.0664762+08:00",
+                      "finishedAt":  "2026-12-23T18:08:41.6017645+08:00",
+                      "processExitedAfterCapture":  true
+                  },
+                  {
+                      "page":  1,
+                      "key":  "translation",
+                      "label":  "翻译中心",
+                      "verdict":  "PASS",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "pid":  35208,
+                      "hwnd":  "0x1110B1E",
+                      "startupMs":  7825,
+                      "totalElements":  179,
+                      "visibleCount":  174,
+                      "windowRect":  {
+                                         "left":  60,
+                                         "top":  60,
+                                         "right":  1160,
+                                         "bottom":  960,
+                                         "width":  1100,
+                                         "height":  900
+                                     },
+                      "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\page-1.uia.json",
+                      "geometry":  {
+                                       "ok":  true,
+                                       "visibleCount":  174,
+                                       "byType":  {
+                                                      "Text":  101,
+                                                      "List":  2,
+                                                      "ListItem":  12,
+                                                      "Button":  32,
+                                                      "ComboBox":  1,
+                                                      "CheckBox":  9,
+                                                      "Edit":  8,
+                                                      "ScrollBar":  4,
+                                                      "Thumb":  4,
+                                                      "ProgressBar":  1
+                                                  },
+                                       "checkedControls":  41,
+                                       "standardControls":  29,
+                                       "standardByType":  {
+                                                              "Button":  25,
+                                                              "Edit":  3,
+                                                              "ComboBox":  1
+                                                          },
+                                       "exceptionCounts":  {
+                                                               "titlebar-40x28":  3,
+                                                               "translation-multiline-36-96":  5,
+                                                               "scrollbar-narrow":  4
+                                                           },
+                                       "violations":  [
+
+                                                      ],
+                                       "overflow":  [
+
+                                                    ],
+                                       "scrollbarComponentsExcluded":  12
+                                   },
+                      "checks":  [
+                                     {
+                                         "id":  "window-geometry",
+                                         "ok":  true,
+                                         "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                                     },
+                                     {
+                                         "id":  "control-height-36px",
+                                         "ok":  true,
+                                         "detail":  "checked 41 visible Button/Edit/ComboBox: standard36=29 (Button=25,Edit=3,ComboBox=1); exceptions=titlebar-40x28=3, translation-multiline-36-96=5, scrollbar-narrow=4; violations=0"
+                                     },
+                                     {
+                                         "id":  "no-horizontal-overflow",
+                                         "ok":  true,
+                                         "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=12"
+                                     },
+                                     {
+                                         "id":  "key-texts",
+                                         "ok":  true,
+                                         "detail":  "all 7 key text groups present"
+                                     },
+                                     {
+                                         "id":  "legacy-export-entries-absent",
+                                         "ok":  true,
+                                         "detail":  "no legacy export/import-format entries among 10 forbidden groups"
+                                     },
+                                     {
+                                         "id":  "legacy-steps-and-translate-export-absent",
+                                         "ok":  true,
+                                         "detail":  "no 01-04 pipeline / translate-and-export JSON among 5 forbidden groups"
+                                     },
+                                     {
+                                         "id":  "control-minimums",
+                                         "ok":  true,
+                                         "detail":  "control type minimums satisfied"
+                                     },
+                                     {
+                                         "id":  "translation-list-rows",
+                                         "ok":  true,
+                                         "detail":  "visible translation list rows: 7"
+                                     },
+                                     {
+                                         "id":  "translation-multiline-exception-exercised",
+                                         "ok":  true,
+                                         "detail":  "translation-list multi-line Edits: 5; heights=49,96"
+                                     },
+                                     {
+                                         "id":  "translation-search-edit",
+                                         "ok":  true,
+                                         "detail":  "search Edit named 搜索原文或译文 at 36px: 1"
+                                     }
+                                 ],
+                      "error":  null,
+                      "startedAt":  "2026-12-23T18:08:41.9733016+08:00",
+                      "finishedAt":  "2026-12-23T18:08:51.8419452+08:00",
+                      "processExitedAfterCapture":  true
+                  },
+                  {
+                      "page":  2,
+                      "key":  "glossary",
+                      "label":  "术语表",
+                      "verdict":  "PASS",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "pid":  29836,
+                      "hwnd":  "0xF1081C",
+                      "startupMs":  7097,
+                      "totalElements":  117,
+                      "visibleCount":  117,
+                      "windowRect":  {
+                                         "left":  60,
+                                         "top":  60,
+                                         "right":  1160,
+                                         "bottom":  960,
+                                         "width":  1100,
+                                         "height":  900
+                                     },
+                      "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\page-2.uia.json",
+                      "geometry":  {
+                                       "ok":  true,
+                                       "visibleCount":  117,
+                                       "byType":  {
+                                                      "Text":  65,
+                                                      "List":  1,
+                                                      "ListItem":  6,
+                                                      "Button":  26,
+                                                      "Edit":  1,
+                                                      "CheckBox":  2,
+                                                      "ComboBox":  1,
+                                                      "DataGrid":  1,
+                                                      "Header":  1,
+                                                      "HeaderItem":  6,
+                                                      "DataItem":  1,
+                                                      "Custom":  6
+                                                  },
+                                       "checkedControls":  28,
+                                       "standardControls":  25,
+                                       "standardByType":  {
+                                                              "Button":  23,
+                                                              "Edit":  1,
+                                                              "ComboBox":  1
+                                                          },
+                                       "exceptionCounts":  {
+                                                               "titlebar-40x28":  3
+                                                           },
+                                       "violations":  [
+
+                                                      ],
+                                       "overflow":  [
+
+                                                    ],
+                                       "scrollbarComponentsExcluded":  0
+                                   },
+                      "checks":  [
+                                     {
+                                         "id":  "window-geometry",
+                                         "ok":  true,
+                                         "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                                     },
+                                     {
+                                         "id":  "control-height-36px",
+                                         "ok":  true,
+                                         "detail":  "checked 28 visible Button/Edit/ComboBox: standard36=25 (Button=23,Edit=1,ComboBox=1); exceptions=titlebar-40x28=3; violations=0"
+                                     },
+                                     {
+                                         "id":  "no-horizontal-overflow",
+                                         "ok":  true,
+                                         "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                                     },
+                                     {
+                                         "id":  "key-texts",
+                                         "ok":  true,
+                                         "detail":  "all 7 key text groups present"
+                                     },
+                                     {
+                                         "id":  "control-minimums",
+                                         "ok":  true,
+                                         "detail":  "control type minimums satisfied"
+                                     },
+                                     {
+                                         "id":  "glossary-search-edit",
+                                         "ok":  true,
+                                         "detail":  "search Edit named 搜索术语原文或译文: 1"
+                                     }
+                                 ],
+                      "error":  null,
+                      "startedAt":  "2026-12-23T18:08:52.2026537+08:00",
+                      "finishedAt":  "2026-12-23T18:09:00.4019327+08:00",
+                      "processExitedAfterCapture":  true
+                  },
+                  {
+                      "page":  3,
+                      "key":  "toolbox",
+                      "label":  "工具箱",
+                      "verdict":  "PASS",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "pid":  32596,
+                      "hwnd":  "0x1ED0E26",
+                      "startupMs":  6884,
+                      "totalElements":  84,
+                      "visibleCount":  82,
+                      "windowRect":  {
+                                         "left":  60,
+                                         "top":  60,
+                                         "right":  1160,
+                                         "bottom":  960,
+                                         "width":  1100,
+                                         "height":  900
+                                     },
+                      "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\page-3.uia.json",
+                      "geometry":  {
+                                       "ok":  true,
+                                       "visibleCount":  82,
+                                       "byType":  {
+                                                      "Text":  62,
+                                                      "List":  1,
+                                                      "ListItem":  6,
+                                                      "Button":  13
+                                                  },
+                                       "checkedControls":  13,
+                                       "standardControls":  10,
+                                       "standardByType":  {
+                                                              "Button":  10,
+                                                              "Edit":  0,
+                                                              "ComboBox":  0
+                                                          },
+                                       "exceptionCounts":  {
+                                                               "titlebar-40x28":  3
+                                                           },
+                                       "violations":  [
+
+                                                      ],
+                                       "overflow":  [
+
+                                                    ],
+                                       "scrollbarComponentsExcluded":  0
+                                   },
+                      "checks":  [
+                                     {
+                                         "id":  "window-geometry",
+                                         "ok":  true,
+                                         "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                                     },
+                                     {
+                                         "id":  "control-height-36px",
+                                         "ok":  true,
+                                         "detail":  "checked 13 visible Button/Edit/ComboBox: standard36=10 (Button=10,Edit=0,ComboBox=0); exceptions=titlebar-40x28=3; violations=0"
+                                     },
+                                     {
+                                         "id":  "no-horizontal-overflow",
+                                         "ok":  true,
+                                         "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                                     },
+                                     {
+                                         "id":  "key-texts",
+                                         "ok":  true,
+                                         "detail":  "all 11 key text groups present"
+                                     },
+                                     {
+                                         "id":  "control-minimums",
+                                         "ok":  true,
+                                         "detail":  "control type minimums satisfied"
+                                     },
+                                     {
+                                         "id":  "toolbox-tabs",
+                                         "ok":  true,
+                                         "detail":  "visible toolbox tab buttons: 6/6"
+                                     }
+                                 ],
+                      "error":  null,
+                      "startedAt":  "2026-12-23T18:09:00.7553776+08:00",
+                      "finishedAt":  "2026-12-23T18:09:08.5063193+08:00",
+                      "processExitedAfterCapture":  true
+                  },
+                  {
+                      "page":  4,
+                      "key":  "settings",
+                      "label":  "设置",
+                      "verdict":  "PASS",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "pid":  35832,
+                      "hwnd":  "0x1EE0E26",
+                      "startupMs":  7684,
+                      "totalElements":  85,
+                      "visibleCount":  85,
+                      "windowRect":  {
+                                         "left":  60,
+                                         "top":  60,
+                                         "right":  1160,
+                                         "bottom":  960,
+                                         "width":  1100,
+                                         "height":  900
+                                     },
+                      "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\page-4.uia.json",
+                      "geometry":  {
+                                       "ok":  true,
+                                       "visibleCount":  85,
+                                       "byType":  {
+                                                      "Text":  51,
+                                                      "List":  1,
+                                                      "ListItem":  6,
+                                                      "Button":  14,
+                                                      "Pane":  1,
+                                                      "ComboBox":  1,
+                                                      "Edit":  8,
+                                                      "CheckBox":  3
+                                                  },
+                                       "checkedControls":  23,
+                                       "standardControls":  20,
+                                       "standardByType":  {
+                                                              "Button":  11,
+                                                              "Edit":  8,
+                                                              "ComboBox":  1
+                                                          },
+                                       "exceptionCounts":  {
+                                                               "titlebar-40x28":  3
+                                                           },
+                                       "violations":  [
+
+                                                      ],
+                                       "overflow":  [
+
+                                                    ],
+                                       "scrollbarComponentsExcluded":  0
+                                   },
+                      "checks":  [
+                                     {
+                                         "id":  "window-geometry",
+                                         "ok":  true,
+                                         "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                                     },
+                                     {
+                                         "id":  "control-height-36px",
+                                         "ok":  true,
+                                         "detail":  "checked 23 visible Button/Edit/ComboBox: standard36=20 (Button=11,Edit=8,ComboBox=1); exceptions=titlebar-40x28=3; violations=0"
+                                     },
+                                     {
+                                         "id":  "no-horizontal-overflow",
+                                         "ok":  true,
+                                         "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                                     },
+                                     {
+                                         "id":  "key-texts",
+                                         "ok":  true,
+                                         "detail":  "all 13 key text groups present"
+                                     },
+                                     {
+                                         "id":  "control-minimums",
+                                         "ok":  true,
+                                         "detail":  "control type minimums satisfied"
+                                     },
+                                     {
+                                         "id":  "visible-count",
+                                         "ok":  true,
+                                         "detail":  "visible UIA elements 85 (min 50)"
+                                     },
+                                     {
+                                         "id":  "settings-five-section-buttons",
+                                         "ok":  true,
+                                         "detail":  "left section buttons: 5, enabled: 5"
+                                     },
+                                     {
+                                         "id":  "settings-default-engine-rendered",
+                                         "ok":  true,
+                                         "detail":  "pane default section: combo=1, edit=8, button=5; expected combo\u003e=1 edit\u003e=8 button\u003e=5"
+                                     },
+                                     {
+                                         "id":  "settings-visible-elements",
+                                         "ok":  true,
+                                         "detail":  "visible UIA elements 85 (min 50); pane interactive=17"
+                                     }
+                                 ],
+                      "error":  null,
+                      "startedAt":  "2026-12-23T18:09:08.8615040+08:00",
+                      "finishedAt":  "2026-12-23T18:09:40.6828029+08:00",
+                      "settingsSections":  [
+                                               {
+                                                   "index":  0,
+                                                   "key":  "engine",
+                                                   "name":  "翻译引擎",
+                                                   "invoked":  true,
+                                                   "verdict":  "PASS",
+                                                   "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\settings-section-0.uia.json",
+                                                   "visibleCount":  85,
+                                                   "geometry":  {
+                                                                    "ok":  true,
+                                                                    "visibleCount":  85,
+                                                                    "byType":  {
+                                                                                   "Text":  51,
+                                                                                   "List":  1,
+                                                                                   "ListItem":  6,
+                                                                                   "Button":  14,
+                                                                                   "Pane":  1,
+                                                                                   "ComboBox":  1,
+                                                                                   "Edit":  8,
+                                                                                   "CheckBox":  3
+                                                                               },
+                                                                    "checkedControls":  23,
+                                                                    "standardControls":  20,
+                                                                    "standardByType":  {
+                                                                                           "Button":  11,
+                                                                                           "Edit":  8,
+                                                                                           "ComboBox":  1
+                                                                                       },
+                                                                    "exceptionCounts":  {
+                                                                                            "titlebar-40x28":  3
+                                                                                        },
+                                                                    "violations":  [
+
+                                                                                   ],
+                                                                    "overflow":  [
+
+                                                                                 ],
+                                                                    "scrollbarComponentsExcluded":  0
+                                                                },
+                                                   "stats":  {
+                                                                 "visibleCount":  85,
+                                                                 "paneVisibleCount":  39,
+                                                                 "interactiveCount":  26,
+                                                                 "nonNavInteractiveCount":  25,
+                                                                 "paneInteractiveCount":  17,
+                                                                 "nonNavByType":  {
+                                                                                      "Button":  13,
+                                                                                      "ComboBox":  1,
+                                                                                      "Edit":  8,
+                                                                                      "CheckBox":  3
+                                                                                  },
+                                                                 "paneByType":  {
+                                                                                    "ComboBox":  1,
+                                                                                    "Edit":  8,
+                                                                                    "CheckBox":  3,
+                                                                                    "Button":  5
+                                                                                }
+                                                             },
+                                                   "checks":  [
+                                                                  {
+                                                                      "id":  "control-height-36px",
+                                                                      "ok":  true,
+                                                                      "detail":  "checked 23: standard36=20; exceptions=titlebar-40x28=3; violations=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "no-horizontal-overflow",
+                                                                      "ok":  true,
+                                                                      "detail":  "overflow=0; scrollbar-like excluded=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "invoked",
+                                                                      "ok":  true,
+                                                                      "detail":  "real UIA InvokePattern on left button «翻译引擎»"
+                                                                  },
+                                                                  {
+                                                                      "id":  "non-nav-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "in-window interactive controls excluding global sidebar=25 (min 15; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "settings content-pane interactive controls=17 (min 15; excludes sidebar/titlebar)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "section-texts",
+                                                                      "ok":  true,
+                                                                      "detail":  "all 6 section text groups present"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-control-mins",
+                                                                      "ok":  true,
+                                                                      "detail":  "pane control minimums satisfied: ComboBox\u003e=1, Edit\u003e=6, Button\u003e=5, CheckBox\u003e=2"
+                                                                  },
+                                                                  {
+                                                                      "id":  "engine-default-fields",
+                                                                      "ok":  true,
+                                                                      "detail":  "provider ComboBox=1; fallback Edit present=True; fallback value=\u0027echo, mymemory\u0027"
+                                                                  }
+                                                              ],
+                                                   "error":  null
+                                               },
+                                               {
+                                                   "index":  1,
+                                                   "key":  "runtime",
+                                                   "name":  "运行参数",
+                                                   "invoked":  true,
+                                                   "verdict":  "PASS",
+                                                   "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\settings-section-1.uia.json",
+                                                   "visibleCount":  156,
+                                                   "geometry":  {
+                                                                    "ok":  true,
+                                                                    "visibleCount":  156,
+                                                                    "byType":  {
+                                                                                   "Text":  94,
+                                                                                   "List":  1,
+                                                                                   "ListItem":  6,
+                                                                                   "Button":  23,
+                                                                                   "Pane":  1,
+                                                                                   "Edit":  14,
+                                                                                   "CheckBox":  13,
+                                                                                   "ComboBox":  2,
+                                                                                   "ScrollBar":  1,
+                                                                                   "Thumb":  1
+                                                                               },
+                                                                    "checkedControls":  39,
+                                                                    "standardControls":  35,
+                                                                    "standardByType":  {
+                                                                                           "Button":  19,
+                                                                                           "Edit":  14,
+                                                                                           "ComboBox":  2
+                                                                                       },
+                                                                    "exceptionCounts":  {
+                                                                                            "titlebar-40x28":  3,
+                                                                                            "scrollbar-narrow":  1
+                                                                                        },
+                                                                    "violations":  [
+
+                                                                                   ],
+                                                                    "overflow":  [
+
+                                                                                 ],
+                                                                    "scrollbarComponentsExcluded":  3
+                                                                },
+                                                   "stats":  {
+                                                                 "visibleCount":  156,
+                                                                 "paneVisibleCount":  110,
+                                                                 "interactiveCount":  51,
+                                                                 "nonNavInteractiveCount":  50,
+                                                                 "paneInteractiveCount":  42,
+                                                                 "nonNavByType":  {
+                                                                                      "Button":  21,
+                                                                                      "Edit":  14,
+                                                                                      "CheckBox":  13,
+                                                                                      "ComboBox":  2
+                                                                                  },
+                                                                 "paneByType":  {
+                                                                                    "Edit":  14,
+                                                                                    "Button":  13,
+                                                                                    "CheckBox":  13,
+                                                                                    "ComboBox":  2
+                                                                                }
+                                                             },
+                                                   "checks":  [
+                                                                  {
+                                                                      "id":  "control-height-36px",
+                                                                      "ok":  true,
+                                                                      "detail":  "checked 39: standard36=35; exceptions=titlebar-40x28=3, scrollbar-narrow=1; violations=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "no-horizontal-overflow",
+                                                                      "ok":  true,
+                                                                      "detail":  "overflow=0; scrollbar-like excluded=3"
+                                                                  },
+                                                                  {
+                                                                      "id":  "invoked",
+                                                                      "ok":  true,
+                                                                      "detail":  "real UIA InvokePattern on left button «运行参数»"
+                                                                  },
+                                                                  {
+                                                                      "id":  "non-nav-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "in-window interactive controls excluding global sidebar=50 (min 30; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "settings content-pane interactive controls=42 (min 30; excludes sidebar/titlebar)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "section-texts",
+                                                                      "ok":  true,
+                                                                      "detail":  "all 8 section text groups present"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-control-mins",
+                                                                      "ok":  true,
+                                                                      "detail":  "pane control minimums satisfied: ComboBox\u003e=1, Edit\u003e=10, Button\u003e=10, CheckBox\u003e=10"
+                                                                  },
+                                                                  {
+                                                                      "id":  "runtime-numeric-fields",
+                                                                      "ok":  true,
+                                                                      "detail":  "pane Edits=14, numeric-valued\u003e=6 observed=12"
+                                                                  }
+                                                              ],
+                                                   "error":  null
+                                               },
+                                               {
+                                                   "index":  2,
+                                                   "key":  "data",
+                                                   "name":  "数据与备份",
+                                                   "invoked":  true,
+                                                   "verdict":  "PASS",
+                                                   "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\settings-section-2.uia.json",
+                                                   "visibleCount":  65,
+                                                   "geometry":  {
+                                                                    "ok":  true,
+                                                                    "visibleCount":  65,
+                                                                    "byType":  {
+                                                                                   "Text":  41,
+                                                                                   "List":  1,
+                                                                                   "ListItem":  6,
+                                                                                   "Button":  13,
+                                                                                   "Pane":  1,
+                                                                                   "Edit":  2,
+                                                                                   "CheckBox":  1
+                                                                               },
+                                                                    "checkedControls":  15,
+                                                                    "standardControls":  12,
+                                                                    "standardByType":  {
+                                                                                           "Button":  10,
+                                                                                           "Edit":  2,
+                                                                                           "ComboBox":  0
+                                                                                       },
+                                                                    "exceptionCounts":  {
+                                                                                            "titlebar-40x28":  3
+                                                                                        },
+                                                                    "violations":  [
+
+                                                                                   ],
+                                                                    "overflow":  [
+
+                                                                                 ],
+                                                                    "scrollbarComponentsExcluded":  0
+                                                                },
+                                                   "stats":  {
+                                                                 "visibleCount":  65,
+                                                                 "paneVisibleCount":  19,
+                                                                 "interactiveCount":  16,
+                                                                 "nonNavInteractiveCount":  15,
+                                                                 "paneInteractiveCount":  7,
+                                                                 "nonNavByType":  {
+                                                                                      "Button":  12,
+                                                                                      "Edit":  2,
+                                                                                      "CheckBox":  1
+                                                                                  },
+                                                                 "paneByType":  {
+                                                                                    "Edit":  2,
+                                                                                    "Button":  4,
+                                                                                    "CheckBox":  1
+                                                                                }
+                                                             },
+                                                   "checks":  [
+                                                                  {
+                                                                      "id":  "control-height-36px",
+                                                                      "ok":  true,
+                                                                      "detail":  "checked 15: standard36=12; exceptions=titlebar-40x28=3; violations=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "no-horizontal-overflow",
+                                                                      "ok":  true,
+                                                                      "detail":  "overflow=0; scrollbar-like excluded=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "invoked",
+                                                                      "ok":  true,
+                                                                      "detail":  "real UIA InvokePattern on left button «数据与备份»"
+                                                                  },
+                                                                  {
+                                                                      "id":  "non-nav-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "in-window interactive controls excluding global sidebar=15 (min 8; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "settings content-pane interactive controls=7 (min 6; excludes sidebar/titlebar)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "section-texts",
+                                                                      "ok":  true,
+                                                                      "detail":  "all 5 section text groups present"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-control-mins",
+                                                                      "ok":  true,
+                                                                      "detail":  "pane control minimums satisfied: Edit\u003e=2, Button\u003e=3, CheckBox\u003e=1"
+                                                                  },
+                                                                  {
+                                                                      "id":  "data-dir-isolated",
+                                                                      "ok":  true,
+                                                                      "detail":  "数据目录 Edit value=\u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data\u0027 equals isolated temp copy=\u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data\u0027: True"
+                                                                  },
+                                                                  {
+                                                                      "id":  "data-backup-retention-field",
+                                                                      "ok":  true,
+                                                                      "detail":  "备份保留份数 value=\u002720\u0027"
+                                                                  }
+                                                              ],
+                                                   "error":  null
+                                               },
+                                               {
+                                                   "index":  3,
+                                                   "key":  "appearance",
+                                                   "name":  "外观与字体",
+                                                   "invoked":  true,
+                                                   "verdict":  "PASS",
+                                                   "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\settings-section-3.uia.json",
+                                                   "visibleCount":  68,
+                                                   "geometry":  {
+                                                                    "ok":  true,
+                                                                    "visibleCount":  68,
+                                                                    "byType":  {
+                                                                                   "Text":  43,
+                                                                                   "List":  1,
+                                                                                   "ListItem":  6,
+                                                                                   "Button":  14,
+                                                                                   "Pane":  1,
+                                                                                   "Edit":  2,
+                                                                                   "CheckBox":  1
+                                                                               },
+                                                                    "checkedControls":  16,
+                                                                    "standardControls":  13,
+                                                                    "standardByType":  {
+                                                                                           "Button":  11,
+                                                                                           "Edit":  2,
+                                                                                           "ComboBox":  0
+                                                                                       },
+                                                                    "exceptionCounts":  {
+                                                                                            "titlebar-40x28":  3
+                                                                                        },
+                                                                    "violations":  [
+
+                                                                                   ],
+                                                                    "overflow":  [
+
+                                                                                 ],
+                                                                    "scrollbarComponentsExcluded":  0
+                                                                },
+                                                   "stats":  {
+                                                                 "visibleCount":  68,
+                                                                 "paneVisibleCount":  22,
+                                                                 "interactiveCount":  17,
+                                                                 "nonNavInteractiveCount":  16,
+                                                                 "paneInteractiveCount":  8,
+                                                                 "nonNavByType":  {
+                                                                                      "Button":  13,
+                                                                                      "Edit":  2,
+                                                                                      "CheckBox":  1
+                                                                                  },
+                                                                 "paneByType":  {
+                                                                                    "Edit":  2,
+                                                                                    "Button":  5,
+                                                                                    "CheckBox":  1
+                                                                                }
+                                                             },
+                                                   "checks":  [
+                                                                  {
+                                                                      "id":  "control-height-36px",
+                                                                      "ok":  true,
+                                                                      "detail":  "checked 16: standard36=13; exceptions=titlebar-40x28=3; violations=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "no-horizontal-overflow",
+                                                                      "ok":  true,
+                                                                      "detail":  "overflow=0; scrollbar-like excluded=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "invoked",
+                                                                      "ok":  true,
+                                                                      "detail":  "real UIA InvokePattern on left button «外观与字体»"
+                                                                  },
+                                                                  {
+                                                                      "id":  "non-nav-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "in-window interactive controls excluding global sidebar=16 (min 8; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "settings content-pane interactive controls=8 (min 7; excludes sidebar/titlebar)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "section-texts",
+                                                                      "ok":  true,
+                                                                      "detail":  "all 7 section text groups present"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-control-mins",
+                                                                      "ok":  true,
+                                                                      "detail":  "pane control minimums satisfied: Edit\u003e=2, Button\u003e=4, CheckBox\u003e=1"
+                                                                  },
+                                                                  {
+                                                                      "id":  "appearance-font-fields",
+                                                                      "ok":  true,
+                                                                      "detail":  "选中的字体文件=True; 字体字号=True (value=\u0027\u0027)"
+                                                                  }
+                                                              ],
+                                                   "error":  null
+                                               },
+                                               {
+                                                   "index":  4,
+                                                   "key":  "server",
+                                                   "name":  "本地服务",
+                                                   "invoked":  true,
+                                                   "verdict":  "PASS",
+                                                   "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\settings-section-4.uia.json",
+                                                   "visibleCount":  64,
+                                                   "geometry":  {
+                                                                    "ok":  true,
+                                                                    "visibleCount":  64,
+                                                                    "byType":  {
+                                                                                   "Text":  43,
+                                                                                   "List":  1,
+                                                                                   "ListItem":  6,
+                                                                                   "Button":  11,
+                                                                                   "Pane":  1,
+                                                                                   "Edit":  1,
+                                                                                   "CheckBox":  1
+                                                                               },
+                                                                    "checkedControls":  12,
+                                                                    "standardControls":  9,
+                                                                    "standardByType":  {
+                                                                                           "Button":  8,
+                                                                                           "Edit":  1,
+                                                                                           "ComboBox":  0
+                                                                                       },
+                                                                    "exceptionCounts":  {
+                                                                                            "titlebar-40x28":  3
+                                                                                        },
+                                                                    "violations":  [
+
+                                                                                   ],
+                                                                    "overflow":  [
+
+                                                                                 ],
+                                                                    "scrollbarComponentsExcluded":  0
+                                                                },
+                                                   "stats":  {
+                                                                 "visibleCount":  64,
+                                                                 "paneVisibleCount":  18,
+                                                                 "interactiveCount":  13,
+                                                                 "nonNavInteractiveCount":  12,
+                                                                 "paneInteractiveCount":  4,
+                                                                 "nonNavByType":  {
+                                                                                      "Button":  10,
+                                                                                      "Edit":  1,
+                                                                                      "CheckBox":  1
+                                                                                  },
+                                                                 "paneByType":  {
+                                                                                    "Edit":  1,
+                                                                                    "Button":  2,
+                                                                                    "CheckBox":  1
+                                                                                }
+                                                             },
+                                                   "checks":  [
+                                                                  {
+                                                                      "id":  "control-height-36px",
+                                                                      "ok":  true,
+                                                                      "detail":  "checked 12: standard36=9; exceptions=titlebar-40x28=3; violations=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "no-horizontal-overflow",
+                                                                      "ok":  true,
+                                                                      "detail":  "overflow=0; scrollbar-like excluded=0"
+                                                                  },
+                                                                  {
+                                                                      "id":  "invoked",
+                                                                      "ok":  true,
+                                                                      "detail":  "real UIA InvokePattern on left button «本地服务»"
+                                                                  },
+                                                                  {
+                                                                      "id":  "non-nav-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "in-window interactive controls excluding global sidebar=12 (min 6; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-ops",
+                                                                      "ok":  true,
+                                                                      "detail":  "settings content-pane interactive controls=4 (min 4; excludes sidebar/titlebar)"
+                                                                  },
+                                                                  {
+                                                                      "id":  "section-texts",
+                                                                      "ok":  true,
+                                                                      "detail":  "all 5 section text groups present"
+                                                                  },
+                                                                  {
+                                                                      "id":  "pane-control-mins",
+                                                                      "ok":  true,
+                                                                      "detail":  "pane control minimums satisfied: Edit\u003e=1, Button\u003e=2, CheckBox\u003e=1"
+                                                                  },
+                                                                  {
+                                                                      "id":  "server-port-field",
+                                                                      "ok":  true,
+                                                                      "detail":  "本地服务端口 value=\u00278971\u0027 in [1024,65535]: True"
+                                                                  }
+                                                              ],
+                                                   "error":  null
+                                               }
+                                           ],
+                      "processExitedAfterCapture":  true
+                  },
+                  {
+                      "page":  5,
+                      "key":  "update-about",
+                      "label":  "更新与关于",
+                      "verdict":  "PASS",
+                      "title":  "GTBox — 游戏翻译工作台",
+                      "pid":  35816,
+                      "hwnd":  "0x1880CC2",
+                      "startupMs":  7429,
+                      "totalElements":  108,
+                      "visibleCount":  107,
+                      "windowRect":  {
+                                         "left":  60,
+                                         "top":  60,
+                                         "right":  1160,
+                                         "bottom":  960,
+                                         "width":  1100,
+                                         "height":  900
+                                     },
+                      "rawFile":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\page-5.uia.json",
+                      "geometry":  {
+                                       "ok":  true,
+                                       "visibleCount":  107,
+                                       "byType":  {
+                                                      "Text":  81,
+                                                      "List":  1,
+                                                      "ListItem":  6,
+                                                      "Button":  14,
+                                                      "Pane":  1,
+                                                      "CheckBox":  1,
+                                                      "Edit":  1,
+                                                      "ScrollBar":  1,
+                                                      "Thumb":  1
+                                                  },
+                                       "checkedControls":  15,
+                                       "standardControls":  11,
+                                       "standardByType":  {
+                                                              "Button":  10,
+                                                              "Edit":  1,
+                                                              "ComboBox":  0
+                                                          },
+                                       "exceptionCounts":  {
+                                                               "titlebar-40x28":  3,
+                                                               "scrollbar-narrow":  1
+                                                           },
+                                       "violations":  [
+
+                                                      ],
+                                       "overflow":  [
+
+                                                    ],
+                                       "scrollbarComponentsExcluded":  3
+                                   },
+                      "checks":  [
+                                     {
+                                         "id":  "window-geometry",
+                                         "ok":  true,
+                                         "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                                     },
+                                     {
+                                         "id":  "control-height-36px",
+                                         "ok":  true,
+                                         "detail":  "checked 15 visible Button/Edit/ComboBox: standard36=11 (Button=10,Edit=1,ComboBox=0); exceptions=titlebar-40x28=3, scrollbar-narrow=1; violations=0"
+                                     },
+                                     {
+                                         "id":  "no-horizontal-overflow",
+                                         "ok":  true,
+                                         "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=3"
+                                     },
+                                     {
+                                         "id":  "key-texts",
+                                         "ok":  true,
+                                         "detail":  "all 15 key text groups present"
+                                     },
+                                     {
+                                         "id":  "control-minimums",
+                                         "ok":  true,
+                                         "detail":  "control type minimums satisfied"
+                                     },
+                                     {
+                                         "id":  "visible-count",
+                                         "ok":  true,
+                                         "detail":  "visible UIA elements 107 (min 80)"
+                                     },
+                                     {
+                                         "id":  "update-about-buttons",
+                                         "ok":  true,
+                                         "detail":  "恢复上次版本 + 检查更新 visible"
+                                     },
+                                     {
+                                         "id":  "update-about-version",
+                                         "ok":  true,
+                                         "detail":  "version label v1.87.51 visible: True"
+                                     }
+                                 ],
+                      "error":  null,
+                      "startedAt":  "2026-12-23T18:09:41.0630604+08:00",
+                      "finishedAt":  "2026-12-23T18:09:49.9814477+08:00",
+                      "processExitedAfterCapture":  true
+                  }
+              ],
+    "globalChecks":  [
+                         {
+                             "id":  "preflight-exe",
+                             "ok":  true,
+                             "detail":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe version=1.87.51.0 product=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c",
+                             "at":  "2026-12-23T18:08:15.8869865+08:00"
+                         },
+                         {
+                             "id":  "preflight-expected-version",
+                             "ok":  true,
+                             "detail":  "expected=1.87.51 actualFile=1.87.51.0 actualProduct=1.87.51+1521171c732e967f834189f0ade8bd66a871824a",
+                             "at":  "2026-12-23T18:08:15.9114068+08:00"
+                         },
+                         {
+                             "id":  "preflight-data-template",
+                             "ok":  true,
+                             "detail":  "只读模板 DataDir=H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual",
+                             "at":  "2026-12-23T18:08:15.9225769+08:00"
+                         },
+                         {
+                             "id":  "isolated-data-copy",
+                             "ok":  true,
+                             "detail":  "copied to temp dir \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data\u0027 (robocopy exit 1); template \u0027H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual\u0027 is never passed as GTBOX_DATA_DIR",
+                             "at":  "2026-12-23T18:08:19.8500141+08:00"
+                         },
+                         {
+                             "id":  "isolated-fixture-prepared",
+                             "ok":  true,
+                             "detail":  "GTBOX_DATA_DIR=C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data; covers_remapped=42; autoUpdateCheck=True-\u003efalse; updateFeed=http://127.0.0.1:9/gtbox-release-ui-smoke-update-feed-disabled.json; requested_window=1100x900",
+                             "at":  "2026-12-23T18:08:20.0371235+08:00"
+                         },
+                         {
+                             "id":  "all-six-pages",
+                             "ok":  true,
+                             "detail":  "pages=6/6; page verdicts=0:PASS 1:PASS 2:PASS 3:PASS 4:PASS 5:PASS",
+                             "at":  "2026-12-23T18:09:50.3509899+08:00"
+                         },
+                         {
+                             "id":  "cleanup-owned-processes",
+                             "ok":  true,
+                             "detail":  "owned process starts=6; stillRunning=none",
+                             "at":  "2026-12-23T18:09:50.5910173+08:00"
+                         },
+                         {
+                             "id":  "h-real-data-metadata-unchanged",
+                             "ok":  true,
+                             "detail":  "H data top-level metadata before==after: True (files monitored=5; metadata only, never passed as data dir)",
+                             "at":  "2026-12-23T18:09:50.6282414+08:00"
+                         },
+                         {
+                             "id":  "fixture-source-unchanged",
+                             "ok":  true,
+                             "detail":  "template manifest before sha256=dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e files=137; after sha256=dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e files=137; unchanged=True",
+                             "at":  "2026-12-23T18:09:53.2297289+08:00"
+                         }
+                     ],
+    "allChecks":  [
+                      {
+                          "area":  "global",
+                          "id":  "preflight-exe",
+                          "ok":  true,
+                          "detail":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe version=1.87.51.0 product=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "preflight-expected-version",
+                          "ok":  true,
+                          "detail":  "expected=1.87.51 actualFile=1.87.51.0 actualProduct=1.87.51+1521171c732e967f834189f0ade8bd66a871824a"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "preflight-data-template",
+                          "ok":  true,
+                          "detail":  "只读模板 DataDir=H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "isolated-data-copy",
+                          "ok":  true,
+                          "detail":  "copied to temp dir \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data\u0027 (robocopy exit 1); template \u0027H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual\u0027 is never passed as GTBOX_DATA_DIR"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "isolated-fixture-prepared",
+                          "ok":  true,
+                          "detail":  "GTBOX_DATA_DIR=C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data; covers_remapped=42; autoUpdateCheck=True-\u003efalse; updateFeed=http://127.0.0.1:9/gtbox-release-ui-smoke-update-feed-disabled.json; requested_window=1100x900"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "all-six-pages",
+                          "ok":  true,
+                          "detail":  "pages=6/6; page verdicts=0:PASS 1:PASS 2:PASS 3:PASS 4:PASS 5:PASS"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "cleanup-owned-processes",
+                          "ok":  true,
+                          "detail":  "owned process starts=6; stillRunning=none"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "h-real-data-metadata-unchanged",
+                          "ok":  true,
+                          "detail":  "H data top-level metadata before==after: True (files monitored=5; metadata only, never passed as data dir)"
+                      },
+                      {
+                          "area":  "global",
+                          "id":  "fixture-source-unchanged",
+                          "ok":  true,
+                          "detail":  "template manifest before sha256=dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e files=137; after sha256=dcea030a87585cc959dc86d7519e0788baa89c4b98e4fddba889827691038c0e files=137; unchanged=True"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "window-geometry",
+                          "ok":  true,
+                          "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 240 visible Button/Edit/ComboBox: standard36=102 (Button=100,Edit=1,ComboBox=1); exceptions=titlebar-40x28=3, card-60x32=135; violations=0"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "key-texts",
+                          "ok":  true,
+                          "detail":  "all 4 key text groups present"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "control-minimums",
+                          "ok":  true,
+                          "detail":  "control type minimums satisfied"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "library-card-buttons",
+                          "ok":  true,
+                          "detail":  "cards: more=45, favorite=45, hide=45"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "library-card-actions",
+                          "ok":  true,
+                          "detail":  "注入运行 / 开始翻译 actions visible on library cards"
+                      },
+                      {
+                          "area":  "page-0",
+                          "id":  "library-search-and-add",
+                          "ok":  true,
+                          "detail":  "search box + add-game button visible"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "window-geometry",
+                          "ok":  true,
+                          "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 41 visible Button/Edit/ComboBox: standard36=29 (Button=25,Edit=3,ComboBox=1); exceptions=titlebar-40x28=3, translation-multiline-36-96=5, scrollbar-narrow=4; violations=0"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=12"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "key-texts",
+                          "ok":  true,
+                          "detail":  "all 7 key text groups present"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "legacy-export-entries-absent",
+                          "ok":  true,
+                          "detail":  "no legacy export/import-format entries among 10 forbidden groups"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "legacy-steps-and-translate-export-absent",
+                          "ok":  true,
+                          "detail":  "no 01-04 pipeline / translate-and-export JSON among 5 forbidden groups"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "control-minimums",
+                          "ok":  true,
+                          "detail":  "control type minimums satisfied"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "translation-list-rows",
+                          "ok":  true,
+                          "detail":  "visible translation list rows: 7"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "translation-multiline-exception-exercised",
+                          "ok":  true,
+                          "detail":  "translation-list multi-line Edits: 5; heights=49,96"
+                      },
+                      {
+                          "area":  "page-1",
+                          "id":  "translation-search-edit",
+                          "ok":  true,
+                          "detail":  "search Edit named 搜索原文或译文 at 36px: 1"
+                      },
+                      {
+                          "area":  "page-2",
+                          "id":  "window-geometry",
+                          "ok":  true,
+                          "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                      },
+                      {
+                          "area":  "page-2",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 28 visible Button/Edit/ComboBox: standard36=25 (Button=23,Edit=1,ComboBox=1); exceptions=titlebar-40x28=3; violations=0"
+                      },
+                      {
+                          "area":  "page-2",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "page-2",
+                          "id":  "key-texts",
+                          "ok":  true,
+                          "detail":  "all 7 key text groups present"
+                      },
+                      {
+                          "area":  "page-2",
+                          "id":  "control-minimums",
+                          "ok":  true,
+                          "detail":  "control type minimums satisfied"
+                      },
+                      {
+                          "area":  "page-2",
+                          "id":  "glossary-search-edit",
+                          "ok":  true,
+                          "detail":  "search Edit named 搜索术语原文或译文: 1"
+                      },
+                      {
+                          "area":  "page-3",
+                          "id":  "window-geometry",
+                          "ok":  true,
+                          "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                      },
+                      {
+                          "area":  "page-3",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 13 visible Button/Edit/ComboBox: standard36=10 (Button=10,Edit=0,ComboBox=0); exceptions=titlebar-40x28=3; violations=0"
+                      },
+                      {
+                          "area":  "page-3",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "page-3",
+                          "id":  "key-texts",
+                          "ok":  true,
+                          "detail":  "all 11 key text groups present"
+                      },
+                      {
+                          "area":  "page-3",
+                          "id":  "control-minimums",
+                          "ok":  true,
+                          "detail":  "control type minimums satisfied"
+                      },
+                      {
+                          "area":  "page-3",
+                          "id":  "toolbox-tabs",
+                          "ok":  true,
+                          "detail":  "visible toolbox tab buttons: 6/6"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "window-geometry",
+                          "ok":  true,
+                          "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 23 visible Button/Edit/ComboBox: standard36=20 (Button=11,Edit=8,ComboBox=1); exceptions=titlebar-40x28=3; violations=0"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "key-texts",
+                          "ok":  true,
+                          "detail":  "all 13 key text groups present"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "control-minimums",
+                          "ok":  true,
+                          "detail":  "control type minimums satisfied"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "visible-count",
+                          "ok":  true,
+                          "detail":  "visible UIA elements 85 (min 50)"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "settings-five-section-buttons",
+                          "ok":  true,
+                          "detail":  "left section buttons: 5, enabled: 5"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "settings-default-engine-rendered",
+                          "ok":  true,
+                          "detail":  "pane default section: combo=1, edit=8, button=5; expected combo\u003e=1 edit\u003e=8 button\u003e=5"
+                      },
+                      {
+                          "area":  "page-4",
+                          "id":  "settings-visible-elements",
+                          "ok":  true,
+                          "detail":  "visible UIA elements 85 (min 50); pane interactive=17"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 23: standard36=20; exceptions=titlebar-40x28=3; violations=0"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "invoked",
+                          "ok":  true,
+                          "detail":  "real UIA InvokePattern on left button «翻译引擎»"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "non-nav-ops",
+                          "ok":  true,
+                          "detail":  "in-window interactive controls excluding global sidebar=25 (min 15; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "pane-ops",
+                          "ok":  true,
+                          "detail":  "settings content-pane interactive controls=17 (min 15; excludes sidebar/titlebar)"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "section-texts",
+                          "ok":  true,
+                          "detail":  "all 6 section text groups present"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "pane-control-mins",
+                          "ok":  true,
+                          "detail":  "pane control minimums satisfied: ComboBox\u003e=1, Edit\u003e=6, Button\u003e=5, CheckBox\u003e=2"
+                      },
+                      {
+                          "area":  "settings-section-0",
+                          "id":  "engine-default-fields",
+                          "ok":  true,
+                          "detail":  "provider ComboBox=1; fallback Edit present=True; fallback value=\u0027echo, mymemory\u0027"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 39: standard36=35; exceptions=titlebar-40x28=3, scrollbar-narrow=1; violations=0"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "overflow=0; scrollbar-like excluded=3"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "invoked",
+                          "ok":  true,
+                          "detail":  "real UIA InvokePattern on left button «运行参数»"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "non-nav-ops",
+                          "ok":  true,
+                          "detail":  "in-window interactive controls excluding global sidebar=50 (min 30; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "pane-ops",
+                          "ok":  true,
+                          "detail":  "settings content-pane interactive controls=42 (min 30; excludes sidebar/titlebar)"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "section-texts",
+                          "ok":  true,
+                          "detail":  "all 8 section text groups present"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "pane-control-mins",
+                          "ok":  true,
+                          "detail":  "pane control minimums satisfied: ComboBox\u003e=1, Edit\u003e=10, Button\u003e=10, CheckBox\u003e=10"
+                      },
+                      {
+                          "area":  "settings-section-1",
+                          "id":  "runtime-numeric-fields",
+                          "ok":  true,
+                          "detail":  "pane Edits=14, numeric-valued\u003e=6 observed=12"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 15: standard36=12; exceptions=titlebar-40x28=3; violations=0"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "invoked",
+                          "ok":  true,
+                          "detail":  "real UIA InvokePattern on left button «数据与备份»"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "non-nav-ops",
+                          "ok":  true,
+                          "detail":  "in-window interactive controls excluding global sidebar=15 (min 8; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "pane-ops",
+                          "ok":  true,
+                          "detail":  "settings content-pane interactive controls=7 (min 6; excludes sidebar/titlebar)"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "section-texts",
+                          "ok":  true,
+                          "detail":  "all 5 section text groups present"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "pane-control-mins",
+                          "ok":  true,
+                          "detail":  "pane control minimums satisfied: Edit\u003e=2, Button\u003e=3, CheckBox\u003e=1"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "data-dir-isolated",
+                          "ok":  true,
+                          "detail":  "数据目录 Edit value=\u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data\u0027 equals isolated temp copy=\u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370\\data\u0027: True"
+                      },
+                      {
+                          "area":  "settings-section-2",
+                          "id":  "data-backup-retention-field",
+                          "ok":  true,
+                          "detail":  "备份保留份数 value=\u002720\u0027"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 16: standard36=13; exceptions=titlebar-40x28=3; violations=0"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "invoked",
+                          "ok":  true,
+                          "detail":  "real UIA InvokePattern on left button «外观与字体»"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "non-nav-ops",
+                          "ok":  true,
+                          "detail":  "in-window interactive controls excluding global sidebar=16 (min 8; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "pane-ops",
+                          "ok":  true,
+                          "detail":  "settings content-pane interactive controls=8 (min 7; excludes sidebar/titlebar)"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "section-texts",
+                          "ok":  true,
+                          "detail":  "all 7 section text groups present"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "pane-control-mins",
+                          "ok":  true,
+                          "detail":  "pane control minimums satisfied: Edit\u003e=2, Button\u003e=4, CheckBox\u003e=1"
+                      },
+                      {
+                          "area":  "settings-section-3",
+                          "id":  "appearance-font-fields",
+                          "ok":  true,
+                          "detail":  "选中的字体文件=True; 字体字号=True (value=\u0027\u0027)"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 12: standard36=9; exceptions=titlebar-40x28=3; violations=0"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "overflow=0; scrollbar-like excluded=0"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "invoked",
+                          "ok":  true,
+                          "detail":  "real UIA InvokePattern on left button «本地服务»"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "non-nav-ops",
+                          "ok":  true,
+                          "detail":  "in-window interactive controls excluding global sidebar=12 (min 6; includes 3 titlebar buttons and 5 left settings-section buttons)"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "pane-ops",
+                          "ok":  true,
+                          "detail":  "settings content-pane interactive controls=4 (min 4; excludes sidebar/titlebar)"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "section-texts",
+                          "ok":  true,
+                          "detail":  "all 5 section text groups present"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "pane-control-mins",
+                          "ok":  true,
+                          "detail":  "pane control minimums satisfied: Edit\u003e=1, Button\u003e=2, CheckBox\u003e=1"
+                      },
+                      {
+                          "area":  "settings-section-4",
+                          "id":  "server-port-field",
+                          "ok":  true,
+                          "detail":  "本地服务端口 value=\u00278971\u0027 in [1024,65535]: True"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "window-geometry",
+                          "ok":  true,
+                          "detail":  "actual window 60,60 1100x900 (requested 1100x900, tolerance 1px)"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "control-height-36px",
+                          "ok":  true,
+                          "detail":  "checked 15 visible Button/Edit/ComboBox: standard36=11 (Button=10,Edit=1,ComboBox=0); exceptions=titlebar-40x28=3, scrollbar-narrow=1; violations=0"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "no-horizontal-overflow",
+                          "ok":  true,
+                          "detail":  "visible elements checked against window [60,1160], tolerance +2px on right; overflow=0; scrollbar-like excluded=3"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "key-texts",
+                          "ok":  true,
+                          "detail":  "all 15 key text groups present"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "control-minimums",
+                          "ok":  true,
+                          "detail":  "control type minimums satisfied"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "visible-count",
+                          "ok":  true,
+                          "detail":  "visible UIA elements 107 (min 80)"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "update-about-buttons",
+                          "ok":  true,
+                          "detail":  "恢复上次版本 + 检查更新 visible"
+                      },
+                      {
+                          "area":  "page-5",
+                          "id":  "update-about-version",
+                          "ok":  true,
+                          "detail":  "version label v1.87.51 visible: True"
+                      }
+                  ],
+    "summary":  {
+                    "totalChecks":  97,
+                    "passed":  97,
+                    "failed":  0,
+                    "pagesPassed":  6,
+                    "pagesTotal":  6
+                },
+    "cleanup":  {
+                    "ownedProcesses":  [
+                                           {
+                                               "pid":  18632,
+                                               "hwnd":  "0xFA0C00",
+                                               "page":  0,
+                                               "startedAt":  "2026-12-23T18:08:20.1346996+08:00",
+                                               "exited":  true,
+                                               "exitCode":  null,
+                                               "stopReason":  "capture-complete"
+                                           },
+                                           {
+                                               "pid":  35208,
+                                               "hwnd":  "0x1110B1E",
+                                               "page":  1,
+                                               "startedAt":  "2026-12-23T18:08:41.9925595+08:00",
+                                               "exited":  true,
+                                               "exitCode":  null,
+                                               "stopReason":  "capture-complete"
+                                           },
+                                           {
+                                               "pid":  29836,
+                                               "hwnd":  "0xF1081C",
+                                               "page":  2,
+                                               "startedAt":  "2026-12-23T18:08:52.2230159+08:00",
+                                               "exited":  true,
+                                               "exitCode":  null,
+                                               "stopReason":  "capture-complete"
+                                           },
+                                           {
+                                               "pid":  32596,
+                                               "hwnd":  "0x1ED0E26",
+                                               "page":  3,
+                                               "startedAt":  "2026-12-23T18:09:00.7735218+08:00",
+                                               "exited":  true,
+                                               "exitCode":  null,
+                                               "stopReason":  "capture-complete"
+                                           },
+                                           {
+                                               "pid":  35832,
+                                               "hwnd":  "0x1EE0E26",
+                                               "page":  4,
+                                               "startedAt":  "2026-12-23T18:09:08.8744255+08:00",
+                                               "exited":  true,
+                                               "exitCode":  null,
+                                               "stopReason":  "capture-complete"
+                                           },
+                                           {
+                                               "pid":  35816,
+                                               "hwnd":  "0x1880CC2",
+                                               "page":  5,
+                                               "startedAt":  "2026-12-23T18:09:41.0749115+08:00",
+                                               "exited":  true,
+                                               "exitCode":  null,
+                                               "stopReason":  "capture-complete"
+                                           }
+                                       ],
+                    "stillRunningPids":  [
+
+                                         ],
+                    "postRunGtBoxPids":  [
+                                             31924
+                                         ],
+                    "tempDataRemoved":  true,
+                    "tempDataRetained":  false,
+                    "tempDataPath":  "C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-release-ui-smoke\\20261223-180815-370"
+                },
+    "rawOutputs":  {
+                       "consoleLog":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\console.log",
+                       "summaryJson":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\summary.json",
+                       "summaryTxt":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\summary.txt",
+                       "appLogsDir":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\app-logs",
+                       "appLogsCopied":  [
+                                             {
+                                                 "name":  "gtbox-20261223.log",
+                                                 "bytes":  624,
+                                                 "path":  "H:\\File\\DeepSeek\\GTBox\\tools\\release-ui-smoke\\runs\\20261223-180814-release-ui-debug\\app-logs\\gtbox-20261223.log"
+                                             }
+                                         ]
+                   }
+}

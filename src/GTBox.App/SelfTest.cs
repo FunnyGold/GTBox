@@ -227,6 +227,7 @@ public static partial class SelfTest
             TestDesignAspect(root);
             TestGameLogTail(root);
             TestEmbedDisplay();
+            TestTranslationTransfer();
             TestNaninovelEmptySettingsGuard(root);
             TestGodotGdcZstd();
             TestAssess();

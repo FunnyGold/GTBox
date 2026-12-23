@@ -1,0 +1,142 @@
+{
+    "schemaVersion":  1,
+    "tool":  "tools/release-ui-smoke/translation-transfer-smoke.ps1",
+    "task":  "task-206",
+    "verdict":  "FAIL",
+    "exitCode":  1,
+    "startedAt":  "2026-12-23T18:04:44.2907919+08:00",
+    "finishedAt":  "2026-12-23T18:05:03.9096160+08:00",
+    "durationSec":  19.6,
+    "powershell":  "5.1.22621.4249 Desktop",
+    "sta":  "STA",
+    "exe":  {
+                "path":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe",
+                "size":  195072,
+                "lastWriteUtc":  "2026-12-23T10:01:53.5324795Z",
+                "fileVersion":  "1.87.51.0",
+                "productVersion":  "1.87.51+1521171c732e967f834189f0ade8bd66a871824a",
+                "sha256":  "450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c"
+            },
+    "expectedVersion":  "",
+    "dataDirTemplate":  "H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual",
+    "isolatedDataDir":  "C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180444-290\\data",
+    "requestedWindow":  {
+                            "width":  1100,
+                            "height":  900
+                        },
+    "dialogOptions":  [
+
+                      ],
+    "escMethod":  "",
+    "checks":  [
+                   {
+                       "id":  "preflight-exe",
+                       "ok":  true,
+                       "detail":  "H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe FileVersion=1.87.51.0 ProductVersion=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c",
+                       "at":  "2026-12-23T18:04:44.5603167+08:00"
+                   },
+                   {
+                       "id":  "preflight-data-template",
+                       "ok":  true,
+                       "detail":  "只读模板 DataDir=H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual（实际使用独立临时副本）",
+                       "at":  "2026-12-23T18:04:44.5919081+08:00"
+                   },
+                   {
+                       "id":  "isolated-data-copy",
+                       "ok":  true,
+                       "detail":  "copied temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180444-290\\data\u0027 (robocopy exit 1); template \u0027H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual\u0027 never passed as GTBOX_DATA_DIR",
+                       "at":  "2026-12-23T18:04:45.5790647+08:00"
+                   },
+                   {
+                       "id":  "isolated-fixture-prepared",
+                       "ok":  true,
+                       "detail":  "GTBOX_DATA_DIR=C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180444-290\\data; updateAutoCheck forced false; updateFeed loopback port 9; window 1100x900",
+                       "at":  "2026-12-23T18:04:45.6982076+08:00"
+                   },
+                   {
+                       "id":  "initial-import-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导入译文\u0027 count=1",
+                       "at":  "2026-12-23T18:04:55.9475685+08:00"
+                   },
+                   {
+                       "id":  "initial-export-button-enabled",
+                       "ok":  true,
+                       "detail":  "visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                       "at":  "2026-12-23T18:04:55.9599944+08:00"
+                   },
+                   {
+                       "id":  "initial-legacy-entry-texts-absent",
+                       "ok":  true,
+                       "detail":  "legacy import/export shortcut labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:04:56.1180114+08:00"
+                   },
+                   {
+                       "id":  "initial-legacy-flow-texts-absent",
+                       "ok":  true,
+                       "detail":  "01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                       "at":  "2026-12-23T18:04:56.1992600+08:00"
+                   },
+                   {
+                       "id":  "page1-rule-gate",
+                       "ok":  true,
+                       "detail":  "page1 checks=7 failed=[]",
+                       "at":  "2026-12-23T18:04:56.8687468+08:00"
+                   },
+                   {
+                       "id":  "cancel-export-click-invoked",
+                       "ok":  true,
+                       "detail":  "real UIA InvokePattern on 导出译文 at 954,150 84x36",
+                       "at":  "2026-12-23T18:04:57.7858486+08:00"
+                   },
+                   {
+                       "id":  "export-dialog-opened",
+                       "ok":  false,
+                       "detail":  "no separate dialog window found within 5000ms",
+                       "at":  "2026-12-23T18:05:03.1531877+08:00"
+                   },
+                   {
+                       "id":  "cleanup-owned-processes",
+                       "ok":  true,
+                       "detail":  "owned=1; stillRunning=[]",
+                       "at":  "2026-12-23T18:05:03.5779830+08:00"
+                   },
+                   {
+                       "id":  "h-real-data-metadata-unchanged",
+                       "ok":  true,
+                       "detail":  "H data top-level metadata before==after: True (files=5; metadata only, never passed as data dir)",
+                       "at":  "2026-12-23T18:05:03.6032348+08:00"
+                   },
+                   {
+                       "id":  "cleanup-temp-data",
+                       "ok":  true,
+                       "detail":  "removed isolated temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180444-290\u0027: True",
+                       "at":  "2026-12-23T18:05:03.9050277+08:00"
+                   }
+               ],
+    "failedChecks":  [
+                         "export-dialog-opened"
+                     ],
+    "logLines":  [
+                     "18:04:44.327 开始翻译中心传输入口聚焦 UIA 冒烟：2026-12-23T18:04:44.2907919+08:00",
+                     "18:04:44.381 PowerShell=5.1.22621.4249 Apartment=STA",
+                     "18:04:44.564 [PASS] preflight-exe :: H:\\File\\DeepSeek\\GTBox\\tools\\compat-ui-transfer\\build-debug\\GTBox.exe FileVersion=1.87.51.0 ProductVersion=1.87.51+1521171c732e967f834189f0ade8bd66a871824a bytes=195072 sha256=450173b52ddd86c01d4d4765cf4d5b63c1b7e719b805e147753e64c19528040c",
+                     "18:04:44.592 [PASS] preflight-data-template :: 只读模板 DataDir=H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual（实际使用独立临时副本）",
+                     "18:04:44.612 启动前无其它 GTBox 进程。",
+                     "18:04:45.579 [PASS] isolated-data-copy :: copied temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180444-290\\data\u0027 (robocopy exit 1); template \u0027H:\\File\\DeepSeek\\gtbox-library-test\\data-wiring-visual\u0027 never passed as GTBOX_DATA_DIR",
+                     "18:04:45.699 [PASS] isolated-fixture-prepared :: GTBOX_DATA_DIR=C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180444-290\\data; updateAutoCheck forced false; updateFeed loopback port 9; window 1100x900",
+                     "18:04:45.737 已启动自有 H PID=35660，等待主窗口/翻译中心（timeout=35s）",
+                     "18:04:54.021 主窗口 hwnd=0x18E044E title=\u0027GTBox — 游戏翻译工作台\u0027 startupMs=8297 stableElements=179",
+                     "18:04:55.948 [PASS] initial-import-button-enabled :: visible enabled Button \u0027导入译文\u0027 count=1",
+                     "18:04:55.959 [PASS] initial-export-button-enabled :: visible enabled Button \u0027导出译文\u0027 count=1; rect=x=1046,y=150,w=84,h=36",
+                     "18:04:56.118 [PASS] initial-legacy-entry-texts-absent :: legacy import/export shortcut labels absent from visible UIA names",
+                     "18:04:56.199 [PASS] initial-legacy-flow-texts-absent :: 01-04 pipeline and translate-and-export JSON labels absent from visible UIA names",
+                     "18:04:56.868 [PASS] page1-rule-gate :: page1 checks=7 failed=[]",
+                     "18:04:57.786 [PASS] cancel-export-click-invoked :: real UIA InvokePattern on 导出译文 at 954,150 84x36",
+                     "18:05:03.153 [FAIL] export-dialog-opened :: no separate dialog window found within 5000ms",
+                     "18:05:03.155 进入清理与收尾。",
+                     "18:05:03.578 [PASS] cleanup-owned-processes :: owned=1; stillRunning=[]",
+                     "18:05:03.603 [PASS] h-real-data-metadata-unchanged :: H data top-level metadata before==after: True (files=5; metadata only, never passed as data dir)",
+                     "18:05:03.905 [PASS] cleanup-temp-data :: removed isolated temp \u0027C:\\Users\\Administrator\\AppData\\Local\\Temp\\gtbox-translation-transfer\\20261223-180444-290\u0027: True"
+                 ]
+}

@@ -1728,6 +1728,11 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
     }
 
     public bool Confirm(string message, string title = "确认") => ThemedDialog.Confirm(this, message, title);
+    public string? ChooseTranslationTransferFormat(string mode, string? suggested, string? detail)
+    {
+        var d = new TranslationTransferDialog(mode, suggested, detail) { Owner = this };
+        return d.ShowDialog() == true ? d.SelectedFormat : null;
+    }
     public void Info(string message) => ThemedDialog.Info(this, message);
     public void Error(string message) => ThemedDialog.Error(this, message);
     public void OpenFolder(string path) { try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); } catch { } }
