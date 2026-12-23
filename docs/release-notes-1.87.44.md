@@ -31,3 +31,13 @@
 - H安装版（Setup来自干净347137e8）：GUI/CLI **1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6**；**H selftest 首次1514/1514 PASS exit0**（`h18744-selftest\logs\selftest-20261223-121609.log`，与1.87.43同产品源码）；H库**80条/失效0**；H发布UIA **95/95 PASS、6/6页、exit0**（`round48-uia-smoke-H18744`一次通过）。
 - 产物：GTBox-1.87.44-Setup.exe **95,830,996B（91.4MB）**；zip **105,079,694B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.43部件，只留1.87.44（1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 已删最旧1.87.39，保留 1.87.40 / 1.87.41 / 1.87.42 / 1.87.43 / 1.87.44 共5版（前5版上限）**，最新1.87.44包已复制；镜像git随后ff-only到docs收尾；未push GitHub/未Release/未签名（公开最新仍v1.87.18）。
 - 本轮真实验证：实际H1.87.43安装版真实WOLF基线+交互健壮性（最大化/还原/移动/移回/强制重排/脱离/重嵌）通过；真实新样本IsekaiNTRInn/ERAGame era-ntr-master直接注入通过；真实WOLF仅WOLF自写Game.ini、ERA自写profile；无副本/无额外备份/未改H真实库。H1.87.44最终仅H selftest首次/UIA/版本确认，未用最终H重跑游戏（产品源码与已实际H验证的1.87.43相同）。
+
+
+## 4. GitHub 推送与 Release 更新记录（2026-12-23 12:42，用户明确授权）
+
+- **GitHub Release 已公开**：`https://github.com/FunnyGold/GTBox/releases/tag/v1.87.44`（Release id `494017999`，`draft=false`，`prerelease=false`，`target_commitish=347137e83b1d72aee07f5d9621f0b2479dccc8a6`；tag `v1.87.44` 指向同一构建提交）。
+- **上传资产（3/3，远端回查 size + SHA-256 digest 一致）**：
+  - `GTBox-1.87.44-Setup.exe`：**95,830,996 字节**，SHA-256 `39473d88d7b973e2e0789e089199fef15ae2bde8ff52c94340c8740c16d1fda7`；
+  - `GTBox-1.87.44-win-x64.zip`：**105,079,694 字节**，SHA-256 `2c661eb753916b9fc64450dd4d45a682e21f31bdbc1cde238ad2e5b304515c48`；
+  - `gtbox-update.json`：**10,457 字节**，SHA-256 `27e14bbcf651aa1c172a35f7d9492a98e717a091ad57aeb0583cedcf7f6b938b`。
+- **推送**：镜像 `origin https://github.com/FunnyGold/GTBox.git` `main` 由远端旧 `d277c747…`（v1.87.18）经 `git push --force-with-lease` 更新到已验证构建提交 `347137e8…`（旧 main 仍由 tag `v1.87.18` 保留）；随后本次发布记录文档提交快速前进推送到 `main` 最新。释放前 `release_github.py 1.87.44 docs/release-notes-1.87.44.md` exit0，创建 draft→上传→回查→公开；未执行签名/证书。公开最新版本更新为 **v1.87.44**。
