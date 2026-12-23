@@ -1,0 +1,10 @@
+ENGINE=zh-Hans-CN
+TEXT=Support Quality Netorase At: 伊 PATREON patreon.com/FromWifeToWench •öätl bou Hél 三 醪 入 《 父 到 二 OxEBOAE8) Chapte1' 一 9 ． 2 《 et
+BOX	63	124	179	16	Support Quality Netorase At:
+BOX	69	160	165	33	伊 PATREON
+BOX	38	219	224	18	patreon.com/FromWifeToWench
+BOX	79	333	43	18	•öätl
+BOX	84	433	38	21	bou
+BOX	67	486	34	18	Hél
+BOX	1016	21	135	15	三 醪 入 《 父 到 二 OxEBOAE8)
+BOX	801	517	329	54	Chapte1' 一 9 ． 2 《 et

@@ -1,0 +1,11 @@
+ENGINE=zh-Hans-CN
+TEXT=Support Quality Netorase At ： 伊 PATREON patreon ℃ om/FromWifeToWench böXf élPK 0 0 Chaptc1" 9 · 2 0 ct
+BOX	45	60	179	12	Support Quality Netorase At ：
+BOX	53	94	164	34	伊 PATREON
+BOX	23	154	225	15	patreon ℃ om/FromWifeToWench
+BOX	77	370	42	17	böXf
+BOX	80	421	34	22	élPK
+BOX	60	473	59	23	0 0
+BOX	797	426	233	52	Chaptc1" 9 · 2
+BOX	994	516	18	22	0
+BOX	1089	431	37	30	ct

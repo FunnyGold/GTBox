@@ -1,0 +1,1188 @@
+{
+  "H18745": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "productVersion": "1.87.45+588ddd58ab22559f26fb389a14abd800b3ebcb84",
+    "sha256": "471885407BB05E19D3DCE6DF9F0A6668495DBE6663253533293F6BCFD1B9C61D"
+  },
+  "tool": "run-actual-generic20.ps1 (independent new h18745; no game copies/backups/edits; existing scripts untouched)",
+  "samples": {
+    "renpy_fromwench": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\fromwench-h18745",
+      "note": "valid clean pass; RenPy launcher splash SDL_app small aspect4 window initially embedded t+7.47s; at t24 new SDL_app window title From Wife to Wench 1264x711 aspect1.7778; t24/32/45/60 stable colorful title/credits (Patreon/chapter9.2) OCR; close3212ms residual0",
+      "status": "observed",
+      "appPid": 3788,
+      "gameExe": "E:\\Other\\Game\\F95Zon\\VN\\[VN] FromWifetoWench-Ch.9.2-pc\\FromWifetoWench.exe",
+      "embedded": {
+        "atSec": 7.47,
+        "window": {
+          "hwndValue": 6359372,
+          "hwnd": "0x61094C",
+          "pid": 9420,
+          "tid": 22072,
+          "cls": "SDL_app",
+          "title": "E:\\Other\\Game\\F95Zon\\VN\\[VN] FromWifetoWench-Ch.9.2-pc\\FromWifetoWench.py",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0xEB0AE8",
+          "owner": "0x0",
+          "rootOwner": "0x14F0D22",
+          "style": "0x56000000",
+          "exStyle": "0x00000010",
+          "rect": [
+            328,
+            393,
+            1264,
+            316
+          ],
+          "client": [
+            1000,
+            250
+          ],
+          "clientOrigin": [
+            328,
+            393
+          ],
+          "aspect": 4,
+          "clientAspect": 4
+        }
+      },
+      "preexistingGtbox": [],
+      "stages": {
+        "t8": {
+          "atSec": 8.18,
+          "hostDescendants": [
+            {
+              "hwnd": "0xEB0AE8",
+              "pid": 3788,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x61094C",
+              "pid": 9420,
+              "cls": "SDL_app",
+              "title": "E:\\Other\\Game\\F95Zon\\VN\\[VN] FromWifetoWench-Ch.9.2-pc\\FromWifetoWench.py",
+              "rect": [
+                328,
+                393,
+                1264,
+                316
+              ],
+              "client": [
+                1000,
+                250
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9420,
+            "process": "FromWifetoWench",
+            "title": "E:\\Other\\Game\\F95Zon\\VN\\[VN] FromWifetoWench-Ch.9.2-pc\\FromWifetoWench.py"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3788,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.19,
+              "workingSetMB": 254.4,
+              "privateMB": 134.8,
+              "threads": 22
+            },
+            {
+              "pid": 9420,
+              "name": "FromWifetoWench",
+              "responding": true,
+              "cpuSec": 2.55,
+              "workingSetMB": 163.5,
+              "privateMB": 136.1,
+              "threads": 15
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 209.8,
+            "stdLuma": 61.74,
+            "darkRatio": 0.0001,
+            "distinctColors": 308
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 316,
+            "meanLuma": 170.82,
+            "stdLuma": 75.72,
+            "darkRatio": 0.0003,
+            "distinctColors": 399
+          },
+          "hostOCR_zh": "0 FromWifetoWench•Ch.9.2•pc 已 酐 丿 ： 父 二 EB 日 AE",
+          "hostOCR_en": "FromWifetowench.Ch.9.2.pc",
+          "childOCR": ""
+        },
+        "t16": {
+          "atSec": 16.04,
+          "hostDescendants": [
+            {
+              "hwnd": "0xEB0AE8",
+              "pid": 3788,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x61094C",
+              "pid": 9420,
+              "cls": "SDL_app",
+              "title": "E:\\Other\\Game\\F95Zon\\VN\\[VN] FromWifetoWench-Ch.9.2-pc\\FromWifetoWench.py",
+              "rect": [
+                328,
+                393,
+                1264,
+                316
+              ],
+              "client": [
+                1000,
+                250
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 3788,
+            "process": "GTBox",
+            "title": "GTBox · FromWifetoWench-Ch.9.2-pc"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3788,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.25,
+              "workingSetMB": 253.7,
+              "privateMB": 133.7,
+              "threads": 21
+            },
+            {
+              "pid": 9420,
+              "name": "FromWifetoWench",
+              "responding": true,
+              "cpuSec": 7.31,
+              "workingSetMB": 334.1,
+              "privateMB": 307.4,
+              "threads": 15
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 210.5,
+            "stdLuma": 59.99,
+            "darkRatio": 0.0001,
+            "distinctColors": 381
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 316,
+            "meanLuma": 172.16,
+            "stdLuma": 73.37,
+            "darkRatio": 0.0001,
+            "distinctColors": 558
+          },
+          "hostOCR_zh": "0 FromWifetoWench•Ch.9.2•pc 已 酐 丿 ： 父 二 EB 日 AE 0",
+          "hostOCR_en": "FromWifetowench.Ch.9.2.pc",
+          "childOCR": ""
+        },
+        "t24": {
+          "atSec": 24.4,
+          "hostDescendants": [
+            {
+              "hwnd": "0xEB0AE8",
+              "pid": 3788,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x17A0806",
+              "pid": 9420,
+              "cls": "SDL_app",
+              "title": "From Wife to Wench",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9420,
+            "process": "FromWifetoWench",
+            "title": "From Wife to Wench"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3788,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.41,
+              "workingSetMB": 251.5,
+              "privateMB": 132,
+              "threads": 20
+            },
+            {
+              "pid": 9420,
+              "name": "FromWifetoWench",
+              "responding": true,
+              "cpuSec": 13.42,
+              "workingSetMB": 818.9,
+              "privateMB": 615.5,
+              "threads": 25
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 126.09,
+            "stdLuma": 65.46,
+            "darkRatio": 0.0002,
+            "distinctColors": 2368
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 108.53,
+            "stdLuma": 46.14,
+            "darkRatio": 0.0001,
+            "distinctColors": 2751
+          },
+          "hostOCR_zh": "0 FromWifetoWench•Ch.9.2•pc Support Quality Netorase At ： 伊 PATREON patreon ℃ om/FromWifeToWench ] 《 0 ℃ 了 nce b'ötl Hél 0 一 已 酐 丿 ： 父 二 EB 日 AE Chaptcr ． 9 · 2",
+          "hostOCR_en": "FromWifetowench.Ch.9.2.pc Support Quality Netorase At•. PATREON patreon.com/FromWifeToWench tåV nce bOU Hel Chapter 9.2",
+          "childOCR": ""
+        },
+        "t32": {
+          "atSec": 32.23,
+          "hostDescendants": [
+            {
+              "hwnd": "0xEB0AE8",
+              "pid": 3788,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x17A0806",
+              "pid": 9420,
+              "cls": "SDL_app",
+              "title": "From Wife to Wench",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 3788,
+            "process": "GTBox",
+            "title": "GTBox · FromWifetoWench-Ch.9.2-pc"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3788,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.44,
+              "workingSetMB": 251.3,
+              "privateMB": 132,
+              "threads": 17
+            },
+            {
+              "pid": 9420,
+              "name": "FromWifetoWench",
+              "responding": true,
+              "cpuSec": 14,
+              "workingSetMB": 845.1,
+              "privateMB": 641.6,
+              "threads": 24
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 129.33,
+            "stdLuma": 67.39,
+            "darkRatio": 0.0002,
+            "distinctColors": 2472
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 107.55,
+            "stdLuma": 47.74,
+            "darkRatio": 0.0001,
+            "distinctColors": 2733
+          },
+          "hostOCR_zh": "0 FromWifetoWench•Ch.9.2•pc Support Quality Netorase At ： 伊 PATREON patreon ℃ om/FromWifeToWench ] 《 0 ℃ 了 nce b'ötl Hél 0 一 已 酐 丿 ： 父 二 EB 日 AE",
+          "hostOCR_en": "FromWifetowench.Ch.9.2.pc Support Quality Netorase At•. PATREON patreon.com/FromWifeToWench tåV nce bOU Hel Chapter 92",
+          "childOCR": ""
+        },
+        "t45": {
+          "atSec": 45.44,
+          "hostDescendants": [
+            {
+              "hwnd": "0xEB0AE8",
+              "pid": 3788,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x17A0806",
+              "pid": 9420,
+              "cls": "SDL_app",
+              "title": "From Wife to Wench",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 3788,
+            "process": "GTBox",
+            "title": "GTBox · FromWifetoWench-Ch.9.2-pc"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3788,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.44,
+              "workingSetMB": 251.4,
+              "privateMB": 132.1,
+              "threads": 20
+            },
+            {
+              "pid": 9420,
+              "name": "FromWifetoWench",
+              "responding": true,
+              "cpuSec": 14.14,
+              "workingSetMB": 738.2,
+              "privateMB": 534.6,
+              "threads": 24
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 126.09,
+            "stdLuma": 65.46,
+            "darkRatio": 0.0002,
+            "distinctColors": 2368
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 118.1,
+            "stdLuma": 53.55,
+            "darkRatio": 0.0001,
+            "distinctColors": 2742
+          },
+          "hostOCR_zh": "0 FromWifetoWench•Ch.9.2•pc Support Quality Netorase At ： 伊 PATREON patreon ℃ om/FromWifeToWench ] 《 0 ℃ 了 nce b'ötl Hél 0 一 已 酐 丿 ： 父 二 EB 日 AE Chaptcr ． 9 · 2",
+          "hostOCR_en": "FromWifetowench.Ch.9.2.pc Support Quality Netorase At•. PATREON patreon.com/FromWifeToWench tåV nce bOU Hel Chapter 9.2",
+          "childOCR": "Support Quality Netorase At ： 伊 PATREON patreon ℃ om/FromWifeToWench böXf élPK 0 0 Chaptc1\" 9 · 2 0 ct"
+        },
+        "t60": {
+          "atSec": 60.18,
+          "hostDescendants": [
+            {
+              "hwnd": "0xEB0AE8",
+              "pid": 3788,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x17A0806",
+              "pid": 9420,
+              "cls": "SDL_app",
+              "title": "From Wife to Wench",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 3788,
+            "process": "GTBox",
+            "title": "GTBox · FromWifetoWench-Ch.9.2-pc"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 3788,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.45,
+              "workingSetMB": 251.3,
+              "privateMB": 131.9,
+              "threads": 16
+            },
+            {
+              "pid": 9420,
+              "name": "FromWifetoWench",
+              "responding": true,
+              "cpuSec": 14.31,
+              "workingSetMB": 737.3,
+              "privateMB": 533.6,
+              "threads": 21
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 127.79,
+            "stdLuma": 66.85,
+            "darkRatio": 0.0001,
+            "distinctColors": 2481
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 109.88,
+            "stdLuma": 52.06,
+            "darkRatio": 0.0001,
+            "distinctColors": 2716
+          },
+          "hostOCR_zh": "Support Quality Netorase At: 伊 PATREON patreon.com/FromWifeToWench •öätl bou Hél 三 醪 入 《 父 到 二 OxEBOAE8) Chapte1' 一 9 ． 2 《 et",
+          "hostOCR_en": "Support Quality Netorase At: P PATREON patreon.com/FromWifeToWench bou Chapter 9.2 ' et",
+          "childOCR": "Support Quality Netorase At ： 伊 PATREON patreon ℃ om/FromWifeToWench böXf élPK 0 0 Chaptc1\" 9 · 2 ct 0 跹"
+        }
+      },
+      "close": {
+        "gameGoneMs": 3212,
+        "hostGoneMs": 3212,
+        "mainForegroundMs": 3212,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x1504EA",
+          "pid": 3788,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "residual": [],
+      "finally": {
+        "at": "2026-12-23T13:38:14.8721781+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 3788
+      }
+    },
+    "vxace_hentchap1": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\hentchap1-h18745",
+      "note": "valid clean pass; RGSS Player window 1075x822 aspect1.3078 centered inside host; t8~t60 stable bright title screen OCR Henteria Chronicles Chapter1/Continue/Patreon text; close391/392/392ms residual0",
+      "status": "observed",
+      "appPid": 9420,
+      "gameExe": "E:\\Other\\Game\\F95Zon\\RPG\\[RPG] HeNTeRia Chronicles Chap.1\\Game.exe",
+      "embedded": {
+        "atSec": 6.77,
+        "window": {
+          "hwndValue": 10423458,
+          "hwnd": "0x9F0CA2",
+          "pid": 22940,
+          "tid": 10156,
+          "cls": "RGSS Player",
+          "title": "HeNTeRia Chronicles (update 6 20$+ ver.)",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0xFE0CCE",
+          "owner": "0x0",
+          "rootOwner": "0xD70B52",
+          "style": "0x56000000",
+          "exStyle": "0x00000000",
+          "rect": [
+            422,
+            140,
+            1075,
+            822
+          ],
+          "client": [
+            1075,
+            822
+          ],
+          "clientOrigin": [
+            422,
+            140
+          ],
+          "aspect": 1.3077858880778588,
+          "clientAspect": 1.3077858880778588
+        }
+      },
+      "preexistingGtbox": [],
+      "stages": {
+        "t8": {
+          "atSec": 8.27,
+          "hostDescendants": [
+            {
+              "hwnd": "0xFE0CCE",
+              "pid": 9420,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x9F0CA2",
+              "pid": 22940,
+              "cls": "RGSS Player",
+              "title": "HeNTeRia Chronicles (update 6 20$+ ver.)",
+              "rect": [
+                422,
+                140,
+                1075,
+                822
+              ],
+              "client": [
+                1075,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 22940,
+            "process": "Game",
+            "title": "HeNTeRia Chronicles (update 6 20$+ ver.)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 9420,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.48,
+              "workingSetMB": 253.8,
+              "privateMB": 134.4,
+              "threads": 22
+            },
+            {
+              "pid": 22940,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 1.83,
+              "workingSetMB": 49.1,
+              "privateMB": 38.3,
+              "threads": 18
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 183.35,
+            "stdLuma": 75.98,
+            "darkRatio": 0.0098,
+            "distinctColors": 200
+          },
+          "childPixels": {
+            "width": 1075,
+            "height": 822,
+            "meanLuma": 177.65,
+            "stdLuma": 76.87,
+            "darkRatio": 0.0109,
+            "distinctColors": 192
+          },
+          "hostOCR_zh": "0 HeNTeRia ChronicIes Chap.1 'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？ 尹 a eo 法 corg / 垡 飞 五 He Ga teria Chr Chapter 1 N e 匚 on nue 已 酐 丿 ： 父 二 0 蕊 E 〕 nicles G me",
+          "hostOCR_en": "HeNTeRia Chronicles Chap.l 'Wattt to support me/lear•tt about upcoming projects ? patreon.com/N_taii Ga .e Con nue Henteria Chronicles Chapter 1 / lhe baller E t Gne",
+          "childOCR": "'Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects a eo 法 CO'\" / 垡 飞 t 口 五 He Ga teria ChronicIes Chapter 1 N e 匚 on 」 nue E G me"
+        },
+        "t16": {
+          "atSec": 16.02,
+          "hostDescendants": [
+            {
+              "hwnd": "0xFE0CCE",
+              "pid": 9420,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x9F0CA2",
+              "pid": 22940,
+              "cls": "RGSS Player",
+              "title": "HeNTeRia Chronicles (update 6 20$+ ver.)",
+              "rect": [
+                422,
+                140,
+                1075,
+                822
+              ],
+              "client": [
+                1075,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9420,
+            "process": "GTBox",
+            "title": "GTBox · HeNTeRia Chronicles Chap.1"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 9420,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.5,
+              "workingSetMB": 253,
+              "privateMB": 133.4,
+              "threads": 22
+            },
+            {
+              "pid": 22940,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 1.98,
+              "workingSetMB": 49.1,
+              "privateMB": 38.3,
+              "threads": 18
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 183.49,
+            "stdLuma": 75.86,
+            "darkRatio": 0.0097,
+            "distinctColors": 201
+          },
+          "childPixels": {
+            "width": 1075,
+            "height": 822,
+            "meanLuma": 177.72,
+            "stdLuma": 76.81,
+            "darkRatio": 0.0109,
+            "distinctColors": 192
+          },
+          "hostOCR_zh": "0 HeNTeRia ChronicIes Chap.1 'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？ 尹 a eo 法 corg / 垡 飞 五 He Ga teria Chr Chapter 1 N e 匚 on nue 已 酐 丿 ： 父 二 0 蕊 E 〕 nicles G me",
+          "hostOCR_en": "HeNTeRia Chronicles Chap.l 'Wattt to support me/lear•tt about upcoming projects ? patreon.com/N_taii Con nue Henteria Chronicles Chapter 1 N Ga e / lhe baller E t Gne",
+          "childOCR": "'Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects a eo 法 CO'\" / 垡 飞 t 口 五 He Ga teria ChronicIes Chapter 1 N e 匚 on 」 nue E G me"
+        },
+        "t24": {
+          "atSec": 24.52,
+          "hostDescendants": [
+            {
+              "hwnd": "0xFE0CCE",
+              "pid": 9420,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x9F0CA2",
+              "pid": 22940,
+              "cls": "RGSS Player",
+              "title": "HeNTeRia Chronicles (update 6 20$+ ver.)",
+              "rect": [
+                422,
+                140,
+                1075,
+                822
+              ],
+              "client": [
+                1075,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9420,
+            "process": "GTBox",
+            "title": "GTBox · HeNTeRia Chronicles Chap.1"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 9420,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.5,
+              "workingSetMB": 252.9,
+              "privateMB": 133.2,
+              "threads": 19
+            },
+            {
+              "pid": 22940,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 2.39,
+              "workingSetMB": 49.1,
+              "privateMB": 38.3,
+              "threads": 18
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 183.31,
+            "stdLuma": 76.02,
+            "darkRatio": 0.0098,
+            "distinctColors": 201
+          },
+          "childPixels": {
+            "width": 1075,
+            "height": 822,
+            "meanLuma": 177.89,
+            "stdLuma": 76.69,
+            "darkRatio": 0.0109,
+            "distinctColors": 191
+          },
+          "hostOCR_zh": "0 HeNTeRia ChronicIes Chap.1 'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？ 尹 a eo 法 corg / 垡 飞 五 He Ga teria Chr Chapter 1 N e 匚 on nue 已 酐 丿 ： 父 二 0 蕊 E 〕 nicles G me",
+          "hostOCR_en": "HeNTeRia Chronicles Chap.l 'Wattt to support me/lear•tt about upcoming projects ? patreon.com/N_taii Con nue Henteria Chronicles Chapter 1 / lhe baller E t Gne",
+          "childOCR": "'Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects a eo 法 CO'\" / 垡 飞 t 口 五 He teria ChronicIes Chapter 1 N e 匚 on 」 nue E G me"
+        },
+        "t32": {
+          "atSec": 32.07,
+          "hostDescendants": [
+            {
+              "hwnd": "0xFE0CCE",
+              "pid": 9420,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x9F0CA2",
+              "pid": 22940,
+              "cls": "RGSS Player",
+              "title": "HeNTeRia Chronicles (update 6 20$+ ver.)",
+              "rect": [
+                422,
+                140,
+                1075,
+                822
+              ],
+              "client": [
+                1075,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9420,
+            "process": "GTBox",
+            "title": "GTBox · HeNTeRia Chronicles Chap.1"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 9420,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.5,
+              "workingSetMB": 252.9,
+              "privateMB": 133.2,
+              "threads": 19
+            },
+            {
+              "pid": 22940,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 2.62,
+              "workingSetMB": 49.2,
+              "privateMB": 38.7,
+              "threads": 20
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 183.72,
+            "stdLuma": 75.72,
+            "darkRatio": 0.0096,
+            "distinctColors": 202
+          },
+          "childPixels": {
+            "width": 1075,
+            "height": 822,
+            "meanLuma": 177.72,
+            "stdLuma": 76.81,
+            "darkRatio": 0.0109,
+            "distinctColors": 192
+          },
+          "hostOCR_zh": "0 HeNTeRia ChronicIes Chap.1 'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？ 尹 a eo 法 corg / 垡 飞 五 He teria Chr Chapter 1 N e 匚 on nue 已 酐 丿 ： 父 二 0 蕊 E 〕 nicles G me",
+          "hostOCR_en": "HeNTeRia Chronicles Chap.l 'Wattt to support me/lear•tt about upcoming projects ? patreon.com/N_taii Con nue Henteria Chronicles Chapter 1 N Ga e / lhe baller E t Gne",
+          "childOCR": "'Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects a eo 法 CO'\" / 垡 飞 t 口 五 He Ga teria ChronicIes Chapter 1 N e 匚 on 」 nue E G me"
+        },
+        "t45": {
+          "atSec": 45.34,
+          "hostDescendants": [
+            {
+              "hwnd": "0xFE0CCE",
+              "pid": 9420,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x9F0CA2",
+              "pid": 22940,
+              "cls": "RGSS Player",
+              "title": "HeNTeRia Chronicles (update 6 20$+ ver.)",
+              "rect": [
+                422,
+                140,
+                1075,
+                822
+              ],
+              "client": [
+                1075,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9420,
+            "process": "GTBox",
+            "title": "GTBox · HeNTeRia Chronicles Chap.1"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 9420,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.5,
+              "workingSetMB": 248.8,
+              "privateMB": 130,
+              "threads": 19
+            },
+            {
+              "pid": 22940,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 2.98,
+              "workingSetMB": 49.3,
+              "privateMB": 38.8,
+              "threads": 20
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 183.69,
+            "stdLuma": 75.73,
+            "darkRatio": 0.0096,
+            "distinctColors": 202
+          },
+          "childPixels": {
+            "width": 1075,
+            "height": 822,
+            "meanLuma": 177.82,
+            "stdLuma": 76.74,
+            "darkRatio": 0.0109,
+            "distinctColors": 193
+          },
+          "hostOCR_zh": "0 HeNTeRia ChronicIes Chap.1 'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？ 尹 a eo 法 corg / 垡 飞 五 He teria Chr Chapter 1 N e 匚 on nue 已 酐 丿 ： 父 二 0 蕊 E 〕 nicles G me",
+          "hostOCR_en": "HeNTeRia Chronicles Chap.l 'Wattt to support me/lear•tt about upcoming projects ? patreon.com/N_taii Con nue Henteria Chronicles Chapter 1 N Ga e / lhe baller E t Gne",
+          "childOCR": "'Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects a eo 法 CO'\" / 垡 飞 t 口 五 He teria ChronicIes Chapter 1 N e 匚 on 」 nue E G me"
+        },
+        "t60": {
+          "atSec": 60.21,
+          "hostDescendants": [
+            {
+              "hwnd": "0xFE0CCE",
+              "pid": 9420,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x9F0CA2",
+              "pid": 22940,
+              "cls": "RGSS Player",
+              "title": "HeNTeRia Chronicles (update 6 20$+ ver.)",
+              "rect": [
+                422,
+                140,
+                1075,
+                822
+              ],
+              "client": [
+                1075,
+                822
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 9420,
+            "process": "GTBox",
+            "title": "GTBox · HeNTeRia Chronicles Chap.1"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 9420,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.5,
+              "workingSetMB": 248.8,
+              "privateMB": 130,
+              "threads": 16
+            },
+            {
+              "pid": 22940,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 3.27,
+              "workingSetMB": 49.3,
+              "privateMB": 38.7,
+              "threads": 17
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 183.58,
+            "stdLuma": 75.79,
+            "darkRatio": 0.0097,
+            "distinctColors": 204
+          },
+          "childPixels": {
+            "width": 1075,
+            "height": 822,
+            "meanLuma": 177.65,
+            "stdLuma": 76.87,
+            "darkRatio": 0.0109,
+            "distinctColors": 192
+          },
+          "hostOCR_zh": "0 HeNTeRia ChronicIes Chap.1 'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？ 尹 a eo 法 corg / 垡 飞 五 He Ga teria Chr Chapter 1 N e 匚 on nue 已 酐 丿 ： 父 二 0 蕊 E 〕 nicles G me",
+          "hostOCR_en": "HeNTeRia Chronicles Chap.l 'Wattt to support me/lear•tt about upcoming projects ? patreon.com/N_taii Con nue Henteria Chronicles Chapter 1 N Ga e / lhe baller E t Gne",
+          "childOCR": "'Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects a eo 法 CO'\" / 垡 飞 t 口 五 He Ga teria ChronicIes Chapter 1 N e 匚 on 」 nue E G me"
+        }
+      },
+      "close": {
+        "gameGoneMs": 391,
+        "hostGoneMs": 392,
+        "mainForegroundMs": 392,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x370AEE",
+          "pid": 9420,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "residual": [],
+      "finally": {
+        "at": "2026-12-23T13:40:01.6351497+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 9420
+      }
+    }
+  },
+  "side_effects": {
+    "FromWifetoWench": {
+      "recent_count": 148,
+      "pyc_count": 145,
+      "other_count": 3,
+      "other_files": [
+        [
+          "log.txt",
+          1767,
+          "13:37:27"
+        ],
+        [
+          "game\\cache\\screens.rpyb",
+          252883,
+          "13:37:23"
+        ],
+        [
+          "game\\saves\\persistent",
+          1859,
+          "13:38:08"
+        ]
+      ]
+    },
+    "HenteriaChap1": {
+      "recent_count": 1,
+      "pyc_count": 0,
+      "other_count": 1,
+      "other_files": [
+        [
+          "Game.ini",
+          255,
+          "13:38:55"
+        ]
+      ]
+    }
+  }
+}

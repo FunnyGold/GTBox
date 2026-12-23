@@ -1,0 +1,11 @@
+ENGINE=en-US
+TEXT=HeNTeRia Chronicles Chap.l 'Wattt to support me/lear•tt about upcoming projects ? patreon.com/N_taii Ga .e Con nue Henteria Chronicles Chapter 1 / lhe baller E t Gne
+BOX	35	8	186	11	HeNTeRia Chronicles Chap.l
+BOX	123	62	535	28	'Wattt to support me/lear•tt about upcoming projects ?
+BOX	280	94	228	29	patreon.com/N_taii
+BOX	295	703	155	57	Ga .e
+BOX	510	705	260	55	Con nue
+BOX	207	201	910	69	Henteria Chronicles
+BOX	451	324	369	70	Chapter 1
+BOX	986	368	147	60	/ lhe baller
+BOX	835	703	299	61	E t Gne

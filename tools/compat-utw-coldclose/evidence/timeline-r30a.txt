@@ -1,0 +1,17 @@
+13:40:48.616 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.45+588ddd58ab22559f26fb389a14abd800b3ebcb84 | FileVersion=1.87.45.0 | SHA256=471885407BB05E19D3DCE6DF9F0A6668495DBE6663253533293F6BCFD1B9C61D
+13:40:50.348 实际启动进程 PID=21800 path='H:\Game\Other\GTBox\GTBox.exe' sha256=471885407BB05E19D3DCE6DF9F0A6668495DBE6663253533293F6BCFD1B9C61D pathIsHInstall=True data=H:\File\DeepSeek\gtbox-audit-20261223\data\utw_kuro-h18745-r30a APPDATA=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_kuro-h18745-r30a\AppData\Roaming TEMP=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_kuro-h18745-r30a\Temp
+13:40:51.698 主窗出现 t+1.3s：hwnd=0xBE0BC2 pid=21800(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;654c634c-ef4d-4981-81b5-771c0ef7ec45]' title='GTBox — 游戏翻译工作台' parent=0x0
+13:40:55.119 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+13:40:55.951 UIA 点击「注入运行」=True
+13:40:57.273 t+0.69s 覆盖层：hwnd=0x6F0E06 pid=21800(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;d2b76aa8-67a8-4890-a0cc-b0cf80e6ea97]' title='GTBox 覆盖层' parent=0x0
+13:40:57.278 t+0.69s GTBox 宿主顶层窗口：hwnd=0x170DA4 pid=21800(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;1c7fba26-f0d4-452a-ab57-f7782c85266a]' title='GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)' parent=0x0
+13:40:57.283 宿主窗口出现 t+0.69s hwnd=0x170DA4
+13:41:06.636 关闭计划：到达 t+10.08s 关闭宿主（加载期）
+13:41:06.787 GTBox 日志关键行（关闭前）：
+[13:40:56] INFO  [接管检查] 扫描 292 个进程，可读路径 275，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe
+[13:40:56] INFO  [启动器追踪] 启动前快照：可见进程 292 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+13:41:07.859 关闭测试：host-UIA-关闭 0x170DA4 sent=True；隔离游戏进程=
+13:43:25.532 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=21800
+13:43:25.535 关闭观察毫秒：gameGoneMs=623 hostGoneMs=625 mainForegroundMs=625
+13:43:25.541 UTW观测：limit=135s 样本=120 utw首见ms=625 末见ms=133689 afterUTW=[DeepSeek Harness.exe#4876 parent=20204 ; powershell.exe#24680 parent=4876 ; powershell.exe#25312 parent=24680]
+13:43:25.918 finally 清理本次验收 GTBox PID=21800

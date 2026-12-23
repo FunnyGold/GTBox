@@ -1,0 +1,98 @@
+{
+  "round": "r30a",
+  "close": {
+    "action": "host-UIA-关闭 0x170DA4",
+    "actionAt": "2026-12-23T13:41:07.8592728+08:00",
+    "gameGoneMs": 623,
+    "actualGameGoneMs": 50893,
+    "hostGoneMs": 625,
+    "mainForegroundMs": 625,
+    "returnedToMain": true,
+    "observeMs": 135764,
+    "utwSeenSampleCount": 120,
+    "utwFirstSeenMs": 625,
+    "utwLastSeenMs": 133689
+  },
+  "embedded": null,
+  "sampleCount": 120,
+  "nonMainFgSamples": 0,
+  "hostDeadSamples": 0,
+  "utwOnlySampleCount": 46,
+  "utwTransitions": [
+    {
+      "ms": 625,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": [
+        {
+          "pid": 11752,
+          "ppid": 21800,
+          "threads": 1,
+          "cpuSec": 0,
+          "wsMB": 2.1,
+          "responding": true,
+          "path": null,
+          "name": "UTW_Gothic-Win64-Shipping.exe"
+        }
+      ]
+    },
+    {
+      "ms": 20791,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": [
+        {
+          "pid": 27564,
+          "ppid": 21800,
+          "threads": 1,
+          "cpuSec": 0,
+          "wsMB": 2.1,
+          "responding": true,
+          "path": null,
+          "name": "UTW_Gothic-Win64-Shipping.exe"
+        }
+      ]
+    },
+    {
+      "ms": 50908,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": []
+    }
+  ],
+  "after": {
+    "observedAt": "2026-12-23T13:43:24.0398868+08:00",
+    "appAlive": true,
+    "appPid": 21800,
+    "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "oldHostWindowsAlive": [],
+    "hostVisibleTitles": [],
+    "residualGameProcesses": [],
+    "namedGameProcesses": []
+  },
+  "afterUtwProcesses": [],
+  "finally": {
+    "at": "2026-12-23T13:43:25.5436585+08:00",
+    "killedGamePids": [],
+    "killedAppPid": 21800
+  },
+  "dirAudit": {
+    "root": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2",
+    "beforeCount": 44,
+    "afterCount": 44,
+    "changedCount": 0,
+    "removedCount": 0,
+    "changed": [],
+    "removed": []
+  },
+  "hLog": [
+    "[13:40:56] INFO  [接管检查] 扫描 292 个进程，可读路径 275，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe",
+    "[13:40:56] INFO  [启动器追踪] 启动前快照：可见进程 292 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+    "[13:41:08] WARN  启动中取消/超时：结束本次仍在创建的进程 PID=11752",
+    "[13:41:11] WARN  PID=11752 Process.Kill(true) 后 WaitForExit(3000) 超时未退出，尝试 Win32 TerminateProcess fallback（需核验创建时间）",
+    "[13:41:11] WARN  立即/超时清理：PID=11752 终止失败或超时（Process.Kill(true) 后 WaitForExit(3000) 超时未退出；TerminateProcess 失败（win32=5））",
+    "[13:41:12] WARN  启动中取消/超时（延迟重扫）：结束仍归属本次启动的子进程 PID=11752（父 PID=21800）",
+    "[13:41:12] WARN  延迟重扫：PID=11752 已结束（已退出）",
+    "[13:41:57] WARN  启动被取消后启动任务迟到返回：已结束该迟到进程（PID=-1）"
+  ]
+}

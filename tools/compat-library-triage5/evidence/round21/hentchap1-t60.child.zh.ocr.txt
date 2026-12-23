@@ -1,0 +1,13 @@
+ENGINE=zh-Hans-CN
+TEXT='Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects a eo 法 CO'" / 垡 飞 t 口 五 He Ga teria ChronicIes Chapter 1 N e 匚 on 」 nue E G me
+BOX	21	32	519	28	'Want 蜘 叩 加 ' / a 孙 以 upcomrng proyects
+BOX	194	65	212	26	a eo 法 CO'" / 垡 飞 t 口 五
+BOX	105	172	105	68	He
+BOX	193	673	69	57	Ga
+BOX	282	171	732	69	teria ChronicIes
+BOX	349	294	369	70	Chapter 1
+BOX	49	673	37	57	N
+BOX	318	687	30	43	e
+BOX	408	675	103	55	匚 on
+BOX	530	687	138	45	」 nue
+BOX	733	673	299	57	E G me

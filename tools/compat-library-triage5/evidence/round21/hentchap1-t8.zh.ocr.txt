@@ -1,0 +1,17 @@
+ENGINE=zh-Hans-CN
+TEXT=0 HeNTeRia ChronicIes Chap.1 'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？ 尹 a eo 法 corg / 垡 飞 五 He Ga teria Chr Chapter 1 N e 匚 on nue 已 酐 丿 ： 父 二 0 蕊 E 〕 nicles G me
+BOX	10	5	16	16	0
+BOX	35	8	186	11	HeNTeRia ChronicIes Chap.1
+BOX	123	62	535	28	'Want 蜘 叩 加 ' / a 4 孙 以 upcoming projects ？
+BOX	280	94	228	29	尹 a eo 法 corg / 垡 飞 五
+BOX	207	202	105	68	He
+BOX	295	703	69	57	Ga
+BOX	384	201	408	69	teria Chr
+BOX	451	324	369	70	Chapter 1
+BOX	151	703	36	57	N
+BOX	420	717	30	43	e
+BOX	510	705	103	55	匚 on
+BOX	668	719	102	41	nue
+BOX	1003	8	134	11	已 酐 丿 ： 父 二 0 蕊 E 〕
+BOX	857	201	260	69	nicles
+BOX	979	703	155	57	G me

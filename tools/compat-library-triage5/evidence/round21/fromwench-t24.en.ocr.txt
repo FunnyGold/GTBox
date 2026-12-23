@@ -1,0 +1,11 @@
+ENGINE=en-US
+TEXT=FromWifetowench.Ch.9.2.pc Support Quality Netorase At•. PATREON patreon.com/FromWifeToWench tåV nce bOU Hel Chapter 9.2
+BOX	35	8	183	11	FromWifetowench.Ch.9.2.pc
+BOX	53	145	179	12	Support Quality Netorase At•.
+BOX	106	187	119	20	PATREON
+BOX	31	239	225	15	patreon.com/FromWifeToWench
+BOX	83	301	32	17	tåV
+BOX	148	406	37	14	nce
+BOX	85	455	41	17	bOU
+BOX	70	506	33	17	Hel
+BOX	805	511	233	52	Chapter 9.2

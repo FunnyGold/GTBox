@@ -1,0 +1,12 @@
+ENGINE=zh-Hans-CN
+TEXT=0 FromWifetoWench•Ch.9.2•pc Support Quality Netorase At ： 伊 PATREON patreon ℃ om/FromWifeToWench ] 《 0 ℃ 了 nce b'ötl Hél 0 一 已 酐 丿 ： 父 二 EB 日 AE Chaptcr ． 9 · 2
+BOX	10	5	208	16	0 FromWifetoWench•Ch.9.2•pc
+BOX	53	145	179	12	Support Quality Netorase At ：
+BOX	61	179	164	34	伊 PATREON
+BOX	31	239	225	15	patreon ℃ om/FromWifeToWench
+BOX	83	405	102	15	] 《 0 ℃ 了 nce
+BOX	85	455	41	17	b'ötl
+BOX	70	505	33	18	Hél
+BOX	68	556	75	25	0 一
+BOX	1002	8	124	11	已 酐 丿 ： 父 二 EB 日 AE
+BOX	805	511	233	52	Chaptcr ． 9 · 2

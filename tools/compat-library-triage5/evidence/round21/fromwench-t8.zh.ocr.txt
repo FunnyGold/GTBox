@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=0 FromWifetoWench•Ch.9.2•pc 已 酐 丿 ： 父 二 EB 日 AE
+BOX	10	5	208	16	0 FromWifetoWench•Ch.9.2•pc
+BOX	1002	8	124	11	已 酐 丿 ： 父 二 EB 日 AE

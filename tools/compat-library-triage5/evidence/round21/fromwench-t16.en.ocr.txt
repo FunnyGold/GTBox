@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=FromWifetowench.Ch.9.2.pc
+BOX	35	8	183	11	FromWifetowench.Ch.9.2.pc

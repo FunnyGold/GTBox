@@ -1,0 +1,212 @@
+{
+  "round": "r30b",
+  "close": {
+    "action": "host-UIA-关闭 0x410D84",
+    "actionAt": "2026-12-23T13:46:09.5657986+08:00",
+    "gameGoneMs": 7756,
+    "actualGameGoneMs": 7740,
+    "hostGoneMs": 7756,
+    "mainForegroundMs": 7756,
+    "returnedToMain": true,
+    "observeMs": 135762,
+    "utwSeenSampleCount": 5,
+    "utwFirstSeenMs": 928,
+    "utwLastSeenMs": 6767
+  },
+  "embedded": {
+    "atSec": 9.72,
+    "window": {
+      "hwndValue": 1510504,
+      "hwnd": "0x170C68",
+      "pid": 12832,
+      "tid": 22924,
+      "cls": "UnrealWindow",
+      "title": "UTW_Gothic  ",
+      "visible": true,
+      "iconic": false,
+      "zoomed": false,
+      "enabled": true,
+      "topLevel": false,
+      "depth": 2,
+      "parent": "0x1B0D76",
+      "owner": "0x0",
+      "rootOwner": "0x410D84",
+      "style": "0x56000000",
+      "exStyle": "0x00040000",
+      "rect": [
+        520,
+        248,
+        1536,
+        864
+      ],
+      "client": [
+        1536,
+        864
+      ],
+      "clientOrigin": [
+        520,
+        248
+      ],
+      "aspect": 1.7777777777777777,
+      "clientAspect": 1.7777777777777777
+    }
+  },
+  "sampleCount": 81,
+  "nonMainFgSamples": 5,
+  "hostDeadSamples": 0,
+  "utwOnlySampleCount": 5,
+  "utwTransitions": [
+    {
+      "ms": 928,
+      "mainIsForeground": false,
+      "hostProcAlive": true,
+      "utw": [
+        {
+          "pid": 12832,
+          "ppid": 22412,
+          "threads": 73,
+          "cpuSec": 84.47,
+          "wsMB": 2472.7,
+          "responding": true,
+          "path": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+          "name": "UTW_Gothic-Win64-Shipping.exe"
+        }
+      ]
+    },
+    {
+      "ms": 2454,
+      "mainIsForeground": false,
+      "hostProcAlive": true,
+      "utw": [
+        {
+          "pid": 12832,
+          "ppid": 22412,
+          "threads": 73,
+          "cpuSec": 101.8,
+          "wsMB": 2896.4,
+          "responding": true,
+          "path": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+          "name": "UTW_Gothic-Win64-Shipping.exe"
+        }
+      ]
+    },
+    {
+      "ms": 4532,
+      "mainIsForeground": false,
+      "hostProcAlive": true,
+      "utw": [
+        {
+          "pid": 12832,
+          "ppid": 22412,
+          "threads": 74,
+          "cpuSec": 127.34,
+          "wsMB": 2983.7,
+          "responding": true,
+          "path": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+          "name": "UTW_Gothic-Win64-Shipping.exe"
+        }
+      ]
+    },
+    {
+      "ms": 5739,
+      "mainIsForeground": false,
+      "hostProcAlive": true,
+      "utw": [
+        {
+          "pid": 12832,
+          "ppid": 22412,
+          "threads": 74,
+          "cpuSec": 137.77,
+          "wsMB": 2897.3,
+          "responding": true,
+          "path": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+          "name": "UTW_Gothic-Win64-Shipping.exe"
+        }
+      ]
+    },
+    {
+      "ms": 6767,
+      "mainIsForeground": false,
+      "hostProcAlive": true,
+      "utw": [
+        {
+          "pid": 12832,
+          "ppid": 22412,
+          "threads": 1,
+          "cpuSec": 140.25,
+          "wsMB": 1341,
+          "responding": true,
+          "path": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2\\UTW_Gothic\\Binaries\\Win64\\UTW_Gothic-Win64-Shipping.exe",
+          "name": "UTW_Gothic-Win64-Shipping.exe"
+        }
+      ]
+    },
+    {
+      "ms": 8519,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": []
+    }
+  ],
+  "after": {
+    "observedAt": "2026-12-23T13:48:25.7392216+08:00",
+    "appAlive": true,
+    "appPid": 22412,
+    "appPath": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "oldHostWindowsAlive": [],
+    "hostVisibleTitles": [],
+    "residualGameProcesses": [],
+    "namedGameProcesses": []
+  },
+  "afterUtwProcesses": [],
+  "finally": {
+    "at": "2026-12-23T13:48:27.1873889+08:00",
+    "killedGamePids": [],
+    "killedAppPid": 22412
+  },
+  "dirAudit": {
+    "root": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2",
+    "beforeCount": 44,
+    "afterCount": 44,
+    "changedCount": 4,
+    "removedCount": 3,
+    "changed": [
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\settings.dat",
+        "change": "modified",
+        "len": 40,
+        "mtime": "2026-12-23T05:46:03.1016811Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\8b98d5d3-99f5-497a-2130-bff05d4b1d1f.run\\__sentry-breadcrumb1",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T05:46:02.6850591Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\8b98d5d3-99f5-497a-2130-bff05d4b1d1f.run\\__sentry-breadcrumb2",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T05:46:02.6860343Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\8b98d5d3-99f5-497a-2130-bff05d4b1d1f.run\\__sentry-event",
+        "change": "new",
+        "len": 306,
+        "mtime": "2026-12-23T05:46:03.0415752Z"
+      }
+    ],
+    "removed": [
+      "UTW_Gothic\\.sentry-native\\89a30d9d-7dac-4da6-9e1e-6c22eb55de79.run\\__sentry-breadcrumb1",
+      "UTW_Gothic\\.sentry-native\\89a30d9d-7dac-4da6-9e1e-6c22eb55de79.run\\__sentry-breadcrumb2",
+      "UTW_Gothic\\.sentry-native\\89a30d9d-7dac-4da6-9e1e-6c22eb55de79.run\\__sentry-event"
+    ]
+  },
+  "hLog": [
+    "[13:45:54] INFO  [接管检查] 扫描 287 个进程，可读路径 270，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe",
+    "[13:45:54] INFO  [启动器追踪] 启动前快照：可见进程 287 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+    "[13:46:04] INFO  已把全屏窗口降级为窗口：1536×864 @(192,108)",
+    "[13:46:04] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比",
+    "[13:46:15] INFO  会话进程未响应关闭请求，强制结束进程树 PID=12832"
+  ]
+}
