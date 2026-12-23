@@ -1,0 +1,246 @@
+{
+    "engine":  "UTW",
+    "round":  1,
+    "status":  "completed",
+    "error":  "",
+    "preGame":  {
+                    "pid":  5444,
+                    "alive":  true,
+                    "window":  {
+                                   "hwnd":  "0x110658",
+                                   "title":  "UTW_Gothic  ",
+                                   "cls":  "UnrealWindow",
+                                   "rect":  [
+                                                0,
+                                                0,
+                                                1920,
+                                                1080
+                                            ],
+                                   "client":  [
+                                                  1920,
+                                                  1080
+                                              ]
+                               },
+                    "measurement":  {
+                                        "label":  "preGame",
+                                        "title":  "UTW_Gothic  ",
+                                        "cls":  "UnrealWindow",
+                                        "pid":  5444,
+                                        "topLevel":  true,
+                                        "parent":  "",
+                                        "style":  "",
+                                        "hwnd":  "0x110658",
+                                        "hwndValue":  1115736,
+                                        "okRect":  true,
+                                        "okClient":  true,
+                                        "leftPx":  0,
+                                        "topPx":  0,
+                                        "rightPx":  1920,
+                                        "bottomPx":  1080,
+                                        "widthPx":  1920,
+                                        "heightPx":  1080,
+                                        "clientWidthPx":  1920,
+                                        "clientHeightPx":  1080,
+                                        "clientOriginPx":  [
+                                                               0,
+                                                               0
+                                                           ],
+                                        "dpi":  96,
+                                        "widthDip":  1920,
+                                        "heightDip":  1080,
+                                        "clientWidthDip":  1920,
+                                        "clientHeightDip":  1080,
+                                        "centerPx":  [
+                                                         960,
+                                                         540
+                                                     ],
+                                        "zoomed":  false,
+                                        "foreground":  true
+                                    },
+                    "processCount":  [
+                                         1
+                                     ],
+                    "pids":  [
+                                 5444
+                             ],
+                    "recordedAt":  "2026-12-24T02:14:57.502+08:00"
+                },
+    "hStart":  {
+                   "pid":  6996,
+                   "mainHwnd":  "0xB094C",
+                   "startedAt":  "2026-12-24T02:15:03.791+08:00"
+               },
+    "inject":  {
+                   "clicked":  true,
+                   "at":  "2026-12-24T02:15:05.716+08:00",
+                   "preGamePids":  [
+                                       5444
+                                   ],
+                   "preGameCount":  1
+               },
+    "attach":  {
+                   "existingPrePids":  [
+                                           5444
+                                       ],
+                   "currentPids":  [
+                                       5444
+                                   ],
+                   "newPids":  [
+
+                               ],
+                   "existingPidAlive":  true,
+                   "hostSeen":  true,
+                   "hostAppearedSec":  0.72,
+                   "embedded":  true,
+                   "embedSec":  1.01,
+                   "hostHwnd":  "0x7067E",
+                   "embeddedGameChild":  {
+                                             "hwndValue":  1115736,
+                                             "hwnd":  "0x110658",
+                                             "pid":  5444,
+                                             "tid":  10720,
+                                             "cls":  "UnrealWindow",
+                                             "title":  "UTW_Gothic  ",
+                                             "visible":  true,
+                                             "iconic":  false,
+                                             "zoomed":  false,
+                                             "enabled":  true,
+                                             "topLevel":  false,
+                                             "depth":  2,
+                                             "parent":  "0x80778",
+                                             "owner":  "0x0",
+                                             "rootOwner":  "0x7067E",
+                                             "style":  "0x56000000",
+                                             "exStyle":  "0x00040000",
+                                             "rect":  [
+                                                          520,
+                                                          248,
+                                                          1536,
+                                                          864
+                                                      ],
+                                             "client":  [
+                                                            1536,
+                                                            864
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  520,
+                                                                  248
+                                                              ],
+                                             "aspect":  1.7777777777777777,
+                                             "clientAspect":  1.7777777777777777
+                                         },
+                   "pidSnapshots":  [
+                                        {
+                                            "ms":  12,
+                                            "pids":  [
+                                                         5444
+                                                     ]
+                                        }
+                                    ]
+               },
+    "overlay":  {
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "buttonsFound":  [
+                                         "对齐游戏分辨率",
+                                         "强制重排",
+                                         "脱离窗口",
+                                         "重新嵌入"
+                                     ],
+                    "gtVisible":  true,
+                    "rectBefore":  [
+                                       1514,
+                                       194,
+                                       64,
+                                       44
+                                   ],
+                    "open":  true
+                },
+    "checks":  [
+                   {
+                       "id":  "no-second-game-process",
+                       "ok":  true,
+                       "detail":  "pre=[5444] current=[5444] new=[]"
+                   },
+                   {
+                       "id":  "existing-game-embedded-same-pid",
+                       "ok":  true,
+                       "detail":  "hostSeen=True embedded=True childPid=5444"
+                   },
+                   {
+                       "id":  "overlay-gt-expand-buttons-visible",
+                       "ok":  true,
+                       "detail":  "ov=True open=True found=[对齐游戏分辨率,强制重排,脱离窗口,重新嵌入] names=[GTBOX · 运行覆盖层 | UTW Kuros Room 0.5.2 (Unreal Shipping) | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]"
+                   },
+                   {
+                       "id":  "align-1to1",
+                       "ok":  true,
+                       "detail":  "host=1536x863 area=1520x825 game=1520x825"
+                   },
+                   {
+                       "id":  "host-close-does-not-kill-existing-game",
+                       "ok":  true,
+                       "detail":  "sent=True hostGoneMs=301 mainFgMs=206 gameStillAtMs=301 existingAlive=True pids=[5444] topWins=1 appAlive=True"
+                   },
+                   {
+                       "id":  "host-close-returns-main",
+                       "ok":  true,
+                       "detail":  "hostGoneMs=301 mainFgMs=206 appAlive=True"
+                   }
+               ],
+    "closeHost":  {
+                      "sent":  true,
+                      "at":  "2026-12-24T02:15:38.191+08:00",
+                      "hostHwnd":  "0x7067E"
+                  },
+    "afterHostClose":  {
+                           "hostGoneMs":  301,
+                           "mainForegroundMs":  206,
+                           "existingPidAlive":  true,
+                           "existingPids":  [
+                                                5444
+                                            ],
+                           "existingTopWindows":  [
+                                                      {
+                                                          "hwnd":  "0x110658",
+                                                          "title":  "UTW_Gothic  ",
+                                                          "cls":  "UnrealWindow",
+                                                          "rect":  [
+                                                                       80,
+                                                                       80,
+                                                                       1520,
+                                                                       825
+                                                                   ]
+                                                      }
+                                                  ],
+                           "appAlive":  true
+                       },
+    "cleanup":  {
+                    "gameClosedByTest":  true,
+                    "finalOtherGtbox":  [
+
+                                        ],
+                    "finalOtherGame":  [
+
+                                       ],
+                    "at":  "2026-12-24T02:15:41.197+08:00"
+                }
+}

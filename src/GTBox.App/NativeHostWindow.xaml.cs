@@ -125,6 +125,7 @@ public partial class NativeHostWindow : Window
                 {
                     ResizeSessionToHost();
                     Log("游戏窗口句柄已失效：已按同一 PID 重新拾取并嵌入，面板尺寸已重排。");
+                    try { if (IsResolutionMatchMode()) _ = AlignHostToGameResolutionAsync(auto: true); } catch { }
                 }
             }
             catch { }
@@ -434,11 +435,92 @@ public partial class NativeHostWindow : Window
     [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
     [DllImport("user32.dll")] private static extern bool GetMonitorInfo(IntPtr hMonitor, ref ALIGNMONITORINFO lpmi);
 
-    private async Task AlignHostToGameResolutionAsync()
+    private static bool SaveResolutionMode(string gameId, string mode)
+    {
+        try
+        {
+            var st = GTBox.Core.SettingsStore.Load();
+            if (GTBox.Core.SettingsStore.IsWriteBlocked(st)) return false;
+            st.SetEmbedResolutionMode(gameId, mode);
+            GTBox.Core.SettingsStore.Save(st);
+            return true;
+        }
+        catch { return false; }
+    }
+
+    private bool IsResolutionMatchMode()
+    {
+        try { return GTBox.Core.SettingsStore.Load().IsEmbedResolutionMatch(_game.Id); }
+        catch { return false; }
+    }
+
+    /// <summary>恢复跟随宿主面板：清除该游戏 match 偏好，恢复默认最小尺寸；若当前窗口小于默认 1280×860 则恢复并按当前显示器工作区居中 clamp，然后按面板重排。</summary>
+    private Task RestoreFollowHostPanelAsync()
+    {
+        if (_hostClosed || _actionBusy) return Task.CompletedTask;
+        if (!IsResolutionMatchMode()) { Log("当前已是跟随宿主面板。"); return Task.CompletedTask; }
+        _actionBusy = true;
+        SetActionButtons(false);
+        try
+        {
+            if (!SaveResolutionMode(_game.Id, "follow"))
+            {
+                var fail = "切换跟随宿主面板失败：无法保存该游戏的分辨率偏好。";
+                Log(fail);
+                try { GTBox.Core.Log.Warn(fail); } catch { }
+                _overlay?.ShowToast(fail, true);
+                return Task.CompletedTask;
+            }
+            TryGetMonitorWorkAreaDip(this, out var workLeft, out var workTop, out var workWidth, out var workHeight);
+            var w = 1280.0;
+            var h = 860.0;
+            if (workWidth > 0 && workHeight > 0) { w = Math.Min(w, workWidth); h = Math.Min(h, workHeight); }
+            MinWidth = DefaultMinWindowWidth;
+            MinHeight = DefaultMinWindowHeight;
+            var needDefault = Width < 1280 || Height < 860;
+            if (needDefault)
+            {
+                if (WindowState != WindowState.Normal) WindowState = WindowState.Normal;
+                Width = w;
+                Height = h;
+                if (workWidth > 0 && workHeight > 0)
+                {
+                    Left = workLeft + Math.Max(0, (workWidth - w) / 2);
+                    Top = workTop + Math.Max(0, (workHeight - h) / 2);
+                }
+            }
+            UpdateLayout();
+            ResizeSessionToHost();
+            var msg = $"已切回跟随宿主面板：宿主窗口 {ActualWidth:0}×{ActualHeight:0} DIP，游戏等比跟随面板。";
+            Log(msg);
+            try { GTBox.Core.Log.Info(msg); } catch { }
+            _overlay?.ShowToast("已切回跟随宿主面板");
+        }
+        catch (Exception ex)
+        {
+            var fail = "切换跟随宿主面板失败：" + ex.Message;
+            Log(fail);
+            try { GTBox.Core.Log.Warn(fail); } catch { }
+            try { _overlay?.ShowToast(fail, true); } catch { }
+        }
+        finally
+        {
+            _actionBusy = false;
+            if (!_hostClosed) SetActionButtons(true);
+        }
+        return Task.CompletedTask;
+    }
+
+    private async Task AlignHostToGameResolutionAsync(bool auto = false)
     {
         if (_hostClosed || _actionBusy) return;
         var s = _session;
-        if (s is not { IsEmbedded: true }) { Log("对齐游戏分辨率：游戏尚未嵌入，无法对齐。"); return; }
+        if (s is not { IsEmbedded: true })
+        {
+            Log("对齐游戏分辨率：游戏尚未嵌入，无法对齐。");
+            try { GTBox.Core.Log.Warn("对齐游戏分辨率失败：游戏尚未嵌入"); } catch { }
+            return;
+        }
         int gameW = s.InitialClientWidth, gameH = s.InitialClientHeight;
         if (gameW < 64 || gameH < 64 || gameW > 7680 || gameH > 4320)
         {
@@ -447,7 +529,9 @@ public partial class NativeHostWindow : Window
         }
         if (gameW < 64 || gameH < 64 || gameW > 7680 || gameH > 4320)
         {
-            Log($"对齐游戏分辨率失败：未读取到有效的游戏客户区尺寸（{gameW}×{gameH}），未改动宿主窗口。");
+            var fail = $"对齐游戏分辨率失败：未读取到有效的游戏客户区尺寸（{gameW}×{gameH}），未改动宿主窗口。";
+            Log(fail);
+            try { GTBox.Core.Log.Warn(fail); } catch { }
             _overlay?.ShowToast("无法对齐游戏分辨率：未读取到有效的游戏尺寸", true);
             return;
         }
@@ -459,7 +543,14 @@ public partial class NativeHostWindow : Window
             OnCollapseLeft(this, new RoutedEventArgs());
             OnCollapseRight(this, new RoutedEventArgs());
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Loaded);
-            if (_hostClosed || _session is null || !ReferenceEquals(_session, s)) return;
+            if (_hostClosed) return;
+            if (_session is null || !ReferenceEquals(_session, s))
+            {
+                var fail = "对齐游戏分辨率失败：游戏会话已变化，取消本次对齐。";
+                Log(fail);
+                try { GTBox.Core.Log.Warn(fail); } catch { }
+                return;
+            }
 
             var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
             var st = GTBox.Core.SettingsStore.Load();
@@ -468,7 +559,9 @@ public partial class NativeHostWindow : Window
             var layout = ComputeResolutionAlignedWindow(gameW, gameH, dpi.DpiScaleX, s.GameIsDpiUnaware, st.EmbedFixDpiScaling, workWidth, workHeight);
             if (layout.WindowWidthDip <= 0 || layout.WindowHeightDip <= 0)
             {
-                Log($"对齐游戏分辨率失败：分辨率 {gameW}×{gameH} 超出支持范围，未改动宿主窗口。");
+                var fail = $"对齐游戏分辨率失败：分辨率 {gameW}×{gameH} 超出支持范围，未改动宿主窗口。";
+                Log(fail);
+                try { GTBox.Core.Log.Warn(fail); } catch { }
                 _overlay?.ShowToast("无法对齐游戏分辨率：分辨率超出支持范围", true);
                 return;
             }
@@ -501,6 +594,15 @@ public partial class NativeHostWindow : Window
             ResizeSessionToHost();
             var areaW = (int)Math.Round(HostArea.ActualWidth * dpi.DpiScaleX);
             var areaH = (int)Math.Round(HostArea.ActualHeight * dpi.DpiScaleY);
+            // 手动点击成功即记住该游戏为 match；自动对齐仅在已经是 match 时触发，不重复保存。
+            if (!auto) SaveResolutionMode(_game.Id, "match");
+            // 每次操作恰好一条持久主日志：含“已对齐游戏分辨率”、游戏/宿主/面板尺寸与 1:1 或 受工作区限制。
+            try
+            {
+                var ratioNote = clamped ? "受工作区限制等比缩放" : "1:1";
+                GTBox.Core.Log.Info($"已对齐游戏分辨率：游戏 {gameW}×{gameH} → 宿主窗口 {targetW:0}×{targetH:0} DIP，面板 {layout.HostWidthDip:0}×{layout.HostHeightDip:0} DIP（实际 {areaW}×{areaH}px），{ratioNote}" + (already ? "（已在 1px 内对齐）" : ""));
+            }
+            catch { }
             if (already)
             {
                 var same = $"已对齐游戏分辨率（已在 1px 内对齐）：游戏 {gameW}×{gameH} → 宿主窗口 {targetW:0}×{targetH:0} DIP，面板 {layout.HostWidthDip:0}×{layout.HostHeightDip:0} DIP（实际 {areaW}×{areaH}px）";
@@ -522,7 +624,9 @@ public partial class NativeHostWindow : Window
         }
         catch (Exception ex)
         {
-            Log("对齐游戏分辨率失败：" + ex.Message);
+            var fail = "对齐游戏分辨率失败：" + ex.Message;
+            Log(fail);
+            try { GTBox.Core.Log.Warn(fail); } catch { }
             try { _overlay?.ShowToast("对齐游戏分辨率失败：" + ex.Message, true); } catch { }
         }
         finally
@@ -554,7 +658,11 @@ public partial class NativeHostWindow : Window
             new() { Label = "对齐游戏分辨率", Category = "run",
                     Enabled = _session is { IsEmbedded: true } && !_actionBusy,
                     DisabledReason = _session is not { IsEmbedded: true } ? "游戏尚未嵌入，无法对齐游戏分辨率" : "正在处理上一个操作",
-                    Execute = AlignHostToGameResolutionAsync },
+                    Execute = () => AlignHostToGameResolutionAsync() },
+            new() { Label = "跟随宿主面板", Category = "run",
+                    Enabled = !_actionBusy && IsResolutionMatchMode(),
+                    DisabledReason = _actionBusy ? "正在处理上一个操作" : "当前已是跟随宿主面板",
+                    Execute = RestoreFollowHostPanelAsync },
             new() { Label = "脱离窗口", Category = "run", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
                     Execute = () => { OnDetachClick(this, new RoutedEventArgs()); return Task.CompletedTask; } },
@@ -823,6 +931,11 @@ public partial class NativeHostWindow : Window
             }
             catch (Exception ex) { Log("自动重排失败（可手动点「强制重排」）：" + ex.Message); }
         }
+        // 启动自动对齐：等首次嵌入/Resize 与自动重排结束、宿主可见后，仅对该游戏 mode=match 执行一次；follow 保持默认面板。
+        if (!_hostClosed && _session is not null && ReferenceEquals(_session, startedSession) && startedSession.IsEmbedded && IsResolutionMatchMode())
+        {
+            await AlignHostToGameResolutionAsync(auto: true);
+        }
 
         // 自测钩子：GTBOX_HOSTTEST_RELAYOUT=1 时嵌入后自动点一次「强制重排」，
             // 让自动化测试也能验证这条路（按钮本身要人工点）。
@@ -972,8 +1085,8 @@ public partial class NativeHostWindow : Window
         var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
         var st = GTBox.Core.SettingsStore.Load();
         var stretch = !string.Equals(st.EmbedAspect, "fit", StringComparison.OrdinalIgnoreCase);
-        var panelW = (int)(HostArea.ActualWidth * dpi.DpiScaleX);
-        var panelH = (int)(HostArea.ActualHeight * dpi.DpiScaleY);
+        var panelW = (int)Math.Round(HostArea.ActualWidth * dpi.DpiScaleX);
+        var panelH = (int)Math.Round(HostArea.ActualHeight * dpi.DpiScaleY);
         // DPI 修正：游戏不是 DPI 感知进程时，按逻辑像素设窗口（否则内容比面板大、点击偏）
         if (st.EmbedFixDpiScaling && _session.GameIsDpiUnaware)
         {

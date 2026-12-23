@@ -1,0 +1,20 @@
+02:10:03.633 [WOLF-r1] 预启动真实游戏 PID=15100 exe=E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12\Game.exe
+02:10:05.110 [WOLF-r1] 预启动窗口 hwnd=0xB0030 title='怴婯僎乕儉  System Start-up. This process could take a few moments.' rect=464,219,976,579 client=960x540 alive=True
+02:10:10.283 [WOLF-r1] H PID=9916 主窗=0x109DC
+02:10:12.197 [WOLF-r1] UIA点击注入运行=True 当前游戏进程=15100
+02:10:12.732 [WOLF-r1] 宿主出现 t+0.53s hwnd=0x509E2 title=GTBox · 変態兎頭巾
+02:10:12.832 [WOLF-r1] 接管嵌入完成 t+0.55s host=0x509E2 child=0xB0030 pid=15100 rect=480,281,960,540
+02:10:13.085 [WOLF-r1] 悬浮GT可见=True rect=1514,194,64,44
+02:10:15.861 [WOLF-r1] 悬浮栏展开=True 按钮=[]
+02:10:17.159 [WOLF-r1] pre host=1280x860 area=1264x822 game=960x540
+02:10:18.857 [WOLF-r1] 点击对齐 clicked=True actual='对齐游戏分辨率' reason=
+02:10:21.473 [WOLF-r1] aligned host=976x578 area=960x540 game=960x540 inside=True centered=True samePx=True
+02:10:22.905 [WOLF-r1] 强制重排 clicked=True actual='强制重排'
+02:10:26.810 [WOLF-r1] 重排后再对齐 clicked=True actual='对齐游戏分辨率'
+02:10:30.708 [WOLF-r1] 脱离窗口 clicked=True actual='脱离窗口'
+02:10:32.447 [WOLF-r1] 脱离后 游戏alive=True pids=[15100] topWindows=1
+02:10:33.889 [WOLF-r1] 重新嵌入 clicked=True actual='重新嵌入'
+02:10:38.793 [WOLF-r1] 重嵌后对齐 clicked=True actual='对齐游戏分辨率'
+02:10:41.731 [WOLF-r1] 关闭宿主 WM_CLOSE 0x509E2 sent=True
+02:10:42.765 [WOLF-r1] 关闭宿主后：hostGoneMs=303 mainFgMs=303 游戏alive=True pids=[15100] 顶层窗口=1 appAlive=True
+02:10:43.442 [WOLF-r1] cleanup own PID=9916

@@ -289,6 +289,60 @@ public static partial class SelfTest
             && NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, 0, false, true, 1920, 1040).WindowWidthDip == 0
             && NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, double.NaN, false, true, 1920, 1040).WindowWidthDip == 0
             && NativeHostWindow.ComputeResolutionAlignedWindow(960, 540, double.PositiveInfinity, false, true, 1920, 1040).WindowWidthDip == 0, "zero");
+
+        // ⑯ Round42：每游戏分辨率对齐模式偏好（match/follow）默认、隔离、JSON 持久、清除、null/损坏安全
+        try
+        {
+            var prefs = new GTBox.Core.AppSettings();
+            var defaultOk = prefs.GetEmbedResolutionMode("game-a") == GTBox.Core.AppSettings.EmbedResolutionModeFollow
+                && prefs.GetEmbedResolutionMode("game-b") == GTBox.Core.AppSettings.EmbedResolutionModeFollow
+                && !prefs.IsEmbedResolutionMatch("game-a");
+            prefs.SetEmbedResolutionMode("game-a", "match");
+            Check("对齐偏好：默认 follow；A 设 match 不影响 B（仍 follow/absent）",
+                defaultOk && prefs.IsEmbedResolutionMatch("game-a") && !prefs.IsEmbedResolutionMatch("game-b")
+                && prefs.GetEmbedResolutionMode("game-a") == "match" && prefs.GetEmbedResolutionMode("game-b") == "follow",
+                $"A={prefs.GetEmbedResolutionMode("game-a")} B={prefs.GetEmbedResolutionMode("game-b")}");
+            var json = System.Text.Json.JsonSerializer.Serialize(prefs);
+            var reread = System.Text.Json.JsonSerializer.Deserialize<GTBox.Core.AppSettings>(json)!;
+            Check("对齐偏好：JSON 重读后 A=match、B=follow 保持",
+                reread.IsEmbedResolutionMatch("game-a") && !reread.IsEmbedResolutionMatch("game-b"),
+                $"A={reread.GetEmbedResolutionMode("game-a")} B={reread.GetEmbedResolutionMode("game-b")}");
+            reread.SetEmbedResolutionMode("game-a", "follow");
+            reread.EmbedResolutionModePerGame = null!;
+            var nullSafe = reread.GetEmbedResolutionMode("game-a") == "follow";
+            reread.SetEmbedResolutionMode("game-a", "match");
+            reread.SetEmbedResolutionMode("game-b", "bogus-value");
+            Check("对齐偏好：清除回 follow；null 字典读取安全并可重建；损坏值按 follow",
+                nullSafe && reread.IsEmbedResolutionMatch("game-a")
+                && !reread.IsEmbedResolutionMatch("game-b") && reread.GetEmbedResolutionMode("game-b") == "follow",
+                $"A={reread.GetEmbedResolutionMode("game-a")} B={reread.GetEmbedResolutionMode("game-b")}");
+            var st = GTBox.Core.SettingsStore.Load();
+            var oldMap = st.EmbedResolutionModePerGame is null ? null : new Dictionary<string, string>(st.EmbedResolutionModePerGame);
+            try
+            {
+                st.SetEmbedResolutionMode("__selftest_align_a__", "match");
+                st.SetEmbedResolutionMode("__selftest_align_b__", "follow");
+                GTBox.Core.SettingsStore.Save(st);
+                var persisted = GTBox.Core.SettingsStore.Load();
+                Check("对齐偏好：SettingsStore.Save→Load 持久 A=match、B=follow",
+                    persisted.IsEmbedResolutionMatch("__selftest_align_a__") && !persisted.IsEmbedResolutionMatch("__selftest_align_b__"),
+                    $"A={persisted.GetEmbedResolutionMode("__selftest_align_a__")} B={persisted.GetEmbedResolutionMode("__selftest_align_b__")}");
+                persisted.SetEmbedResolutionMode("__selftest_align_a__", "follow");
+                GTBox.Core.SettingsStore.Save(persisted);
+                var cleared = GTBox.Core.SettingsStore.Load();
+                Check("对齐偏好：清除后重读 A=follow 且键从字典移除",
+                    cleared.GetEmbedResolutionMode("__selftest_align_a__") == "follow"
+                    && !cleared.EmbedResolutionModePerGame.ContainsKey("__selftest_align_a__"),
+                    $"A={cleared.GetEmbedResolutionMode("__selftest_align_a__")} keys={cleared.EmbedResolutionModePerGame.Count}");
+            }
+            finally
+            {
+                var restore = GTBox.Core.SettingsStore.Load();
+                restore.EmbedResolutionModePerGame = oldMap ?? new Dictionary<string, string>();
+                GTBox.Core.SettingsStore.Save(restore);
+            }
+        }
+        catch (Exception ex) { Check("对齐偏好：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

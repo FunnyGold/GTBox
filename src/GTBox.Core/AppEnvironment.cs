@@ -286,6 +286,42 @@ public sealed class AppSettings
     /// 这样给某个游戏调过偏移不会影响别的游戏。
     /// </summary>
     public Dictionary<string, EmbedCalibration> EmbedCalibrationPerGame { get; set; } = new();
+    /// <summary>
+    /// 按游戏记忆内嵌分辨率模式：match=启动嵌入/窗口重建后自动对齐游戏分辨率；follow（缺省/清除/损坏值）=跟随宿主面板。
+    /// 旧 settings 缺该字段或值为 null 时按 follow 处理。
+    /// </summary>
+    public Dictionary<string, string> EmbedResolutionModePerGame { get; set; } = new();
+    public const string EmbedResolutionModeFollow = "follow";
+    public const string EmbedResolutionModeMatch = "match";
+
+    /// <summary>取某游戏的对齐模式；未设置/null 字典/非法值一律返回 follow。</summary>
+    public string GetEmbedResolutionMode(string? gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return EmbedResolutionModeFollow;
+        try
+        {
+            if (EmbedResolutionModePerGame is null) EmbedResolutionModePerGame = new();
+            if (EmbedResolutionModePerGame.TryGetValue(gameId, out var mode) &&
+                string.Equals(mode?.Trim(), EmbedResolutionModeMatch, StringComparison.OrdinalIgnoreCase))
+                return EmbedResolutionModeMatch;
+        }
+        catch { }
+        return EmbedResolutionModeFollow;
+    }
+
+    public bool IsEmbedResolutionMatch(string? gameId)
+        => string.Equals(GetEmbedResolutionMode(gameId), EmbedResolutionModeMatch, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>设置某游戏的模式；follow 清除该键（缺省即 follow）；null 字典可安全重建。</summary>
+    public void SetEmbedResolutionMode(string gameId, string? mode)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        if (EmbedResolutionModePerGame is null) EmbedResolutionModePerGame = new();
+        if (string.Equals(mode?.Trim(), EmbedResolutionModeMatch, StringComparison.OrdinalIgnoreCase))
+            EmbedResolutionModePerGame[gameId] = EmbedResolutionModeMatch;
+        else
+            EmbedResolutionModePerGame.Remove(gameId);
+    }
 
     /// <summary>取某个游戏生效的校准：优先按游戏，其次全局默认。</summary>
     public EmbedCalibration GetEmbedCalibration(string? gameId)

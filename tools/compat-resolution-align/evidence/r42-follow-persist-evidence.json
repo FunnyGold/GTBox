@@ -1,0 +1,386 @@
+{
+  "task": "Round42 Debug WOLF follow/match persistence",
+  "dataDir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\r42-resolution-follow\\chona-debug\\data\\wolf42-persist",
+  "mainLog": "gtbox-20261224.log",
+  "totalLogLines": 15,
+  "alignLines": [
+    "[02:12:06] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1",
+    "[02:12:42] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1"
+  ],
+  "followLines": [
+    "[02:12:56] INFO  已切回跟随宿主面板：宿主窗口 1280×860 DIP，游戏等比跟随面板。"
+  ],
+  "alignFailureLines": [],
+  "phases": {
+    "manual": {
+      "appPid": 2940,
+      "actions": [
+        {
+          "name": "align-resolution",
+          "target": "对齐游戏分辨率",
+          "clicked": true,
+          "point": {
+            "y": 371,
+            "w": 96,
+            "h": 22,
+            "type": "Text",
+            "x": 1218
+          }
+        }
+      ],
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 604,
+        "hostGoneMs": 764,
+        "mainForegroundMs": 782
+      },
+      "after": {
+        "residualBeforeCleanup": [],
+        "appAlive": true,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": true,
+          "iconic": false,
+          "isForeground": true,
+          "rect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foregroundAfter": {
+          "pid": 2940,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "error": "",
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "aligned": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inside": true,
+          "centered": true
+        }
+      }
+    },
+    "auto-follow": {
+      "appPid": 10900,
+      "actions": [
+        {
+          "name": "follow-host-panel",
+          "target": "跟随宿主面板",
+          "clicked": true,
+          "point": {
+            "y": 480,
+            "w": 96,
+            "h": 22,
+            "type": "Text",
+            "x": 1188
+          }
+        }
+      ],
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 582,
+        "hostGoneMs": 892,
+        "mainForegroundMs": 903
+      },
+      "after": {
+        "residualBeforeCleanup": [],
+        "appAlive": true,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": true,
+          "iconic": false,
+          "isForeground": true,
+          "rect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foregroundAfter": {
+          "pid": 10900,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "error": "",
+      "stages": {
+        "initial": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "auto-aligned-observed": {
+          "hostRect": [
+            472,
+            251,
+            976,
+            578
+          ],
+          "zoomed": false,
+          "staticRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "follow-restored": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        }
+      }
+    },
+    "follow-restart": {
+      "appPid": 9872,
+      "actions": [],
+      "close": {
+        "mode": "host-WM_CLOSE",
+        "sent": true,
+        "gameGoneMs": 706,
+        "hostGoneMs": 850,
+        "mainForegroundMs": 864
+      },
+      "after": {
+        "residualBeforeCleanup": [],
+        "appAlive": true,
+        "residualGame": [],
+        "mainAfter": {
+          "visible": true,
+          "iconic": false,
+          "isForeground": true,
+          "rect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "title": "GTBox — 游戏翻译工作台"
+        },
+        "foregroundAfter": {
+          "pid": 9872,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "error": "",
+      "stages": {
+        "initial": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        },
+        "follow-default-observed": {
+          "hostRect": [
+            320,
+            110,
+            1280,
+            860
+          ],
+          "zoomed": false,
+          "staticRect": [
+            328,
+            140,
+            1264,
+            822
+          ],
+          "gameRect": [
+            480,
+            281,
+            960,
+            540
+          ],
+          "gameClient": [
+            960,
+            540
+          ],
+          "relStatic": [
+            152,
+            141,
+            152,
+            141
+          ],
+          "inside": true,
+          "centered": true
+        }
+      }
+    }
+  },
+  "modeDict_after-manual": {
+    "f4fb2f3f77c06f7ac88dbc9969d388e2": "match"
+  },
+  "modeDict_after-autofollow": {},
+  "modeDict_after-followrestart": {}
+}
