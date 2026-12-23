@@ -1,0 +1,50 @@
+[
+    {
+        "type":  "Window",
+        "name":  "",
+        "aid":  "",
+        "cls":  "Popup",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1546,
+        "top":  233,
+        "width":  168,
+        "height":  33
+    },
+    {
+        "type":  "ToolTip",
+        "name":  "GTBox 覆盖层 · 点击打开",
+        "aid":  "",
+        "cls":  "ToolTip",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1546,
+        "top":  233,
+        "width":  168,
+        "height":  33
+    },
+    {
+        "type":  "Text",
+        "name":  "GTBox 覆盖层 · 点击打开",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1557,
+        "top":  241,
+        "width":  146,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1533,
+        "top":  206,
+        "width":  26,
+        "height":  20
+    }
+]

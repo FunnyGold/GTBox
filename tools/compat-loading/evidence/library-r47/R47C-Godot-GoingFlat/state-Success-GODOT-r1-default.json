@@ -1,0 +1,199 @@
+{
+    "label":  "default",
+    "at":  "2026-12-24T06:12:47.197+08:00",
+    "stageAt":  "2026-12-24T06:12:47.198+08:00",
+    "error":  "",
+    "host":  {
+                 "label":  "host",
+                 "title":  "GTBox · Going Flat",
+                 "cls":  "HwndWrapper[GTBox;;0ccb1f00-2f59-4a24-8133-c84395e5f82d]",
+                 "pid":  20212,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x890938",
+                 "hwndValue":  8980792,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "workArea":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                 "workCenterPx":  [
+                                      960,
+                                      540
+                                  ],
+                 "centerDeltaPx":  [
+                                       0,
+                                       0
+                                   ]
+             },
+    "main":  {
+                 "label":  "main",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "",
+                 "pid":  0,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x210A58",
+                 "hwndValue":  2165336,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false
+             },
+    "overlay":  {
+                    "hwnd":  "0x2F06AE",
+                    "rect":  [
+                                 1148,
+                                 194,
+                                 430,
+                                 560
+                             ],
+                    "visible":  true
+                },
+    "hostArea":  {
+                     "source":  "Win32Static",
+                     "hwnd":  "0x480964",
+                     "cls":  "Static",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    1264,
+                                    822
+                                ],
+                     "widthPx":  1264,
+                     "heightPx":  822,
+                     "leftPx":  328,
+                     "topPx":  140,
+                     "widthDip":  1264,
+                     "heightDip":  822
+                 },
+    "hostAreaUia":  null,
+    "game":  {
+                 "label":  "game",
+                 "title":  "Going Flat",
+                 "cls":  "Engine",
+                 "pid":  19052,
+                 "topLevel":  false,
+                 "parent":  "0x480964",
+                 "style":  "0x56000000",
+                 "hwnd":  "0x3E073C",
+                 "hwndValue":  4065084,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  328,
+                 "topPx":  195,
+                 "rightPx":  1592,
+                 "bottomPx":  906,
+                 "widthPx":  1264,
+                 "heightPx":  711,
+                 "clientWidthPx":  1264,
+                 "clientHeightPx":  711,
+                 "clientOriginPx":  [
+                                        328,
+                                        195
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1264,
+                 "heightDip":  711,
+                 "clientWidthDip":  1264,
+                 "clientHeightDip":  711,
+                 "centerPx":  [
+                                  960,
+                                  550
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "winRect":  [
+                                 328,
+                                 195,
+                                 1264,
+                                 711
+                             ],
+                 "client":  [
+                                1264,
+                                711
+                            ],
+                 "aspectWindow":  1.7778,
+                 "aspectClient":  1.7778,
+                 "relLeft":  0,
+                 "relTop":  55,
+                 "relRight":  0,
+                 "relBottom":  56,
+                 "insideHostArea":  true,
+                 "centeredInHostArea":  true,
+                 "samePixelsAsHostArea":  false
+             },
+    "procStats":  [
+                      {
+                          "pid":  20212,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  10.39,
+                          "wsMB":  271.1,
+                          "threads":  20
+                      },
+                      {
+                          "pid":  19052,
+                          "name":  "GoingFlat",
+                          "responding":  true,
+                          "cpuSec":  13.84,
+                          "wsMB":  362.4,
+                          "threads":  51
+                      }
+                  ],
+    "nativeRef":  null,
+    "pixels":  null
+}

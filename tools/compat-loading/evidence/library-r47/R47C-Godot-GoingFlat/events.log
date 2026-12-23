@@ -1,0 +1,9 @@
+06:12:11.767 [Success-GODOT-r1] H=1.87.61+b2f961c7b2b8c92b0047bae6ac92bb0c16b24695 sha=E671D70953614E8428266B060E5C98411FC175419B98AE5FF7DDAB0C286597EA envOverride=''
+06:12:14.779 [Success-GODOT-r1] H PID=20212 main=0x210A58
+06:12:42.520 CHECK loading-window-visible-with-stage-progress-cancel=True :: firstLoading ms=1157 title='GTBox · 启动加载' rect=720,416,480,248 onScreen=True stage='启动游戏并等待主窗口…' progress=30 cancel=取消启动|enabled=True mainVisible=True
+06:12:42.524 CHECK nativehost-not-on-screen-while-loading=True :: hostOnScreenDuringLoading=False firstLoading.hostOnScreen=False firstLoading.hostWindows=
+06:12:42.542 CHECK loading-stages-or-progress-changed=True :: distinctStages=[启动游戏并等待主窗口… | 嵌入游戏窗口… | 等待游戏启动就绪… | 等待游戏画面稳定…] stageEvents=1157ms:启动游戏并等待主窗口…@30; 13415ms:嵌入游戏窗口…@65; 20678ms:等待游戏启动就绪…@80; 22080ms:等待游戏画面稳定…@80
+06:12:42.558 CHECK loading-closed-and-nativehost-visible-onscreen-after-ready=True :: hostOnScreenFirstMs=24165 loadingClosedMs=24165 loadingClosedAfterHostMs=0 finalLoading=False host=GTBox · Going Flat rect=320,110,1280,860
+06:12:49.285 CHECK ready-host-overlay-visible-has-endgame=True :: overlayVisibleAfterObserve=True names=[GTBOX · 运行覆盖层 | Going Flat | 原生嵌入 · Godot | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+06:12:49.287 CHECK ready-host-default-follow-geometry-reasonable=True :: mode=defaultFollow host=320,110,1280,860 area=328,140,1264,822 game=328,195,1264,711,1264,711 inside=True centered=True samePx=False gamePid=19052 namesHasEnd=True (未点对齐/未改设置)
+06:12:49.289 CHECK normal-close-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=655 hostGoneMs=655 mainFgMs=655 appAlive=True residual=[]

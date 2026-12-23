@@ -1,0 +1,13 @@
+06:11:03.318 [R47B-Chona-Gate-EscCancel-Retry] H=1.87.61+b2f961c7b2b8c92b0047bae6ac92bb0c16b24695 sha=E671D70953614E8428266B060E5C98411FC175419B98AE5FF7DDAB0C286597EA
+06:11:06.264 [R47B-Chona-Gate-EscCancel-Retry] H PID=12048 main=0x850846 title=GTBox — 游戏翻译工作台
+06:11:07.662 [R47B-Chona-Gate-EscCancel-Retry] 点注入运行 clicked=True
+06:11:10.825 [R47B-Chona-Gate-EscCancel-Retry] loading首见 ms=2018 title='GTBox · 启动加载' rect=720,416,480,248 stage='启动游戏并等待主窗口…' isForeground=True fgHwnd=0x2E06AC gamePids=[12056 20584 -join ',']
+06:11:14.048 [R47B-Chona-Gate-EscCancel-Retry] 给前台 target=0x4109D8 fgOk=True fgBeforeEsc=0x4109D8 loadingIsForegroundBeforeEsc=False
+06:11:14.059 [R47B-Chona-Gate-EscCancel-Retry] 已向当前非loading前台真实SendKeys Esc fg=0x4109D8
+06:11:14.079 CHECK chona-gate-loading-was-foreground-and-visible-then-foreground-given-to-chona=True :: firstLoading fg=True ms=2018; target='Chona' cls=UnityWndClass hwnd=0x4109D8 fgOk=True fgBeforeEsc=0x4109D8 loadingIsFgBeforeEsc=False stage='启动游戏并等待主窗口…'
+06:11:15.751 CHECK gate-globalEsc-cancels-loading-no-host-onscreen-own-chona-residual0-main-alive-foreground=True :: loaderGoneMs=289 gameGoneMs=663 mainFgMs=663 loadingStill=False hostEver=False residualPids=[] mainAlive=True mainForeground=True appPid=12048
+06:11:15.868 [R47B-Chona-Gate-EscCancel-Retry] 同一H PID=12048 未退出再点注入运行 clicked=True
+06:11:35.568 CHECK same-H-retry-Chona-loading-host-onscreen-after-ready=True :: loadingFirstMs=1649 hostFirstMs=19682 hostDuringLoading=False stages=[2702ms:启动游戏并等待主窗口… → 17057ms:嵌入游戏窗口… → 17639ms:等待游戏启动就绪… → 19135ms:等待游戏画面稳定…]
+06:11:40.259 CHECK retry-Chona-host-overlay-endgame-geometry-reasonable=True :: overlayHasEnd=True geomOK=True host=1280x860 area=1264x822 game=1264x711 inside=True centered=True gamePid=21248
+06:11:41.537 CHECK retry-close-host-Chona-ends-own-returns-main-resid0=True :: sent=True gameGoneMs=617 hostGoneMs=617 hostFgMs=617 appAlive=True residual=[]
+06:11:41.557 [R47B-Chona-Gate-EscCancel-Retry] SUMMARY status=completed error=

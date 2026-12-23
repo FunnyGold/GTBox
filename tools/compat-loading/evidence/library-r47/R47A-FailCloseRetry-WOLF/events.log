@@ -1,0 +1,14 @@
+06:07:45.710 [R47A-FailCloseRetry-WOLF] H=1.87.61+b2f961c7b2b8c92b0047bae6ac92bb0c16b24695 sha=E671D70953614E8428266B060E5C98411FC175419B98AE5FF7DDAB0C286597EA
+06:07:48.562 [R47A-FailCloseRetry-WOLF] H PID=8544 main=0x2A06AC title=GTBox — 游戏翻译工作台
+06:07:49.935 [R47A-FailCloseRetry-WOLF] 点注入运行 clicked=True
+06:07:55.420 [R47A-FailCloseRetry-WOLF] kill own Game PID=20060 at ms5377 stage='嵌入游戏窗口…' loadingFirst=1620
+06:07:56.209 CHECK fail-kill-own-game-in-loading=True :: killed=True pid=20060 stage='嵌入游戏窗口…' killAtMs=5377 loadingFirstMs=1620 hostOnScreenBefore=False
+06:07:57.177 [R47A-FailCloseRetry-WOLF] error-state at +964ms stage='启动失败：游戏在启动完成前退出。' texts=[GTBox · 启动加载 / × / 変態兎頭巾 / 启动失败：游戏在启动完成前退出。 / 关闭后可在 GTBox 重新点「注入运行」重试；不会残留未完成的宿主窗口。 / 关闭]
+06:07:57.180 CHECK error-state-loading-shows-readable-error=True :: stage='启动失败：游戏在启动完成前退出。' texts=[GTBox · 启动加载 / × / 変態兎頭巾 / 启动失败：游戏在启动完成前退出。 / 关闭后可在 GTBox 重新点「注入运行」重试；不会残留未完成的宿主窗口。 / 关闭]
+06:07:57.685 [R47A-FailCloseRetry-WOLF] 真实RealClick错误态关闭按钮 name='关闭' aid='LoadingCancelButton' rect=1086,616,96x32
+06:07:59.202 CHECK error-close-real-click-closes-loading-no-host-no-own-game-main-alive-foreground=True :: button=关闭/aid=LoadingCancelButton loadingGoneMs=104 loadingStill=False hostEver=False residualGame=0 mainAlive=True mainForeground=True appPid=8544
+06:07:59.385 [R47A-FailCloseRetry-WOLF] 同一H未退出 PID=8544 再点注入运行 clicked=True
+06:08:06.014 CHECK same-H-retry-loading-seen-then-host-onscreen-after-loading-closed=True :: loadingFirstMs=1559 hostFirstMs=6610 hostDuringLoading=False stages=[4470ms:嵌入游戏窗口… → 5191ms:等待游戏启动就绪… → 6018ms:等待游戏画面稳定…]
+06:08:15.281 CHECK retry-host-overlay-endgame-align-1to1=True :: overlayHasEnd=True alignOK=True host=976x578 area=960x540 game=960x540 gamePid=3524
+06:08:16.965 CHECK retry-close-host-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=973 hostGoneMs=628 mainFgMs=628 appAlive=True residual=
+06:08:16.988 [R47A-FailCloseRetry-WOLF] SUMMARY status=completed error=
