@@ -466,6 +466,45 @@ public static partial class SelfTest
                 && sample.Contains("继续附加…？"), sample.Replace("\n", " | "));
         }
         catch (Exception ex) { Check("显式附加确认框：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // ㉑ Round50：动态分辨率重新对齐（识别游戏自改窗口 vs host缩放不误判；目标客户区刷新/无效不更新）
+        try
+        {
+            Check("动态分辨率判定：planned1264×711 vs current960×540差>4判游戏自改；±1/±4、固定960×540、无效planned/current不误判",
+                NativeEmbedSession.ShouldTreatAsGameSelfResize(1264, 711, 960, 540)
+                && NativeEmbedSession.ShouldTreatAsGameSelfResize(1264, 711, 800, 600)
+                && NativeEmbedSession.ShouldTreatAsGameSelfResize(960, 540, 1280, 720)
+                && !NativeEmbedSession.ShouldTreatAsGameSelfResize(1264, 711, 1265, 712)
+                && !NativeEmbedSession.ShouldTreatAsGameSelfResize(1264, 711, 1260, 707)
+                && !NativeEmbedSession.ShouldTreatAsGameSelfResize(960, 540, 960, 540)
+                && !NativeEmbedSession.ShouldTreatAsGameSelfResize(0, 540, 960, 540)
+                && !NativeEmbedSession.ShouldTreatAsGameSelfResize(960, 540, 0, 540), "1264x711 planned");
+            var dynamic720 = NativeEmbedSession.ResolveGameResolutionTarget(960, 540, 1264, 711, 1280, 720, 1280, 720);
+            var dynamic576 = NativeEmbedSession.ResolveGameResolutionTarget(960, 540, 960, 540, 1024, 576, 1024, 576);
+            var tooSmall = NativeEmbedSession.ResolveGameResolutionTarget(960, 540, 1264, 711, 1280, 720, 32, 32);
+            var tooLarge = NativeEmbedSession.ResolveGameResolutionTarget(960, 540, 1264, 711, 8000, 5000, 8000, 5000);
+            Check("动态分辨率目标：游戏自改时目标客户区=当前真实客户区（1280×720/1024×576）；无效/过小/过大不更新保持旧Initial",
+                dynamic720 == (1280, 720) && dynamic576 == (1024, 576)
+                && tooSmall == (960, 540) && tooLarge == (960, 540)
+                && NativeEmbedSession.IsValidGameClientSize(64, 64) && !NativeEmbedSession.IsValidGameClientSize(63, 64)
+                && !NativeEmbedSession.IsValidGameClientSize(7681, 100) && !NativeEmbedSession.IsValidGameClientSize(100, 4321),
+                $"720={dynamic720},576={dynamic576},small={tooSmall},large={tooLarge}");
+            var hostSized = NativeEmbedSession.ResolveGameResolutionTarget(960, 540, 1264, 711, 1264, 711, 1250, 690);
+            var fixedSame = NativeEmbedSession.ResolveGameResolutionTarget(960, 540, 960, 540, 960, 540, 960, 540);
+            Check("动态分辨率不误判：host缩放后外框≈planned（即使客户区因边框略小）保持旧Initial；固定/普通窗口外框相同保持旧Initial",
+                hostSized == (960, 540) && fixedSame == (960, 540)
+                && NativeEmbedSession.ResolveGameResolutionTarget(960, 540, 960, 540, 960, 540, 960, 540) == (960, 540),
+                $"hostSized={hostSized},fixed={fixedSame}");
+            var aspect43 = NativeEmbedSession.ResolveGameAspectAfterSelfResize(16.0 / 9, 1264, 711, 1024, 768, 1024, 768);
+            var aspectSame = NativeEmbedSession.ResolveGameAspectAfterSelfResize(16.0 / 9, 1264, 711, 1024, 576, 1024, 576);
+            var aspectInvalid = NativeEmbedSession.ResolveGameAspectAfterSelfResize(16.0 / 9, 1264, 711, 1024, 768, 32, 32);
+            var aspectHostSized = NativeEmbedSession.ResolveGameAspectAfterSelfResize(16.0 / 9, 1024, 576, 1024, 576, 1000, 550);
+            Check("动态分辨率宽高比：自改16:9→4:3(1024×768)GameAspect更新为4/3=1.333；同16:9(1024×576)保持；host-sized/无效不更新",
+                Math.Abs(aspect43 - 4.0 / 3) < 1e-9 && Math.Abs(aspectSame - 16.0 / 9) < 1e-9
+                && Math.Abs(aspectInvalid - 16.0 / 9) < 1e-9 && Math.Abs(aspectHostSized - 16.0 / 9) < 1e-9,
+                $"43={aspect43:0.000},same={aspectSame:0.000},invalid={aspectInvalid:0.000},host={aspectHostSized:0.000}");
+        }
+        catch (Exception ex) { Check("动态分辨率：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

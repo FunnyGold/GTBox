@@ -559,7 +559,9 @@ public partial class NativeHostWindow : Window
             try { GTBox.Core.Log.Warn("对齐游戏分辨率失败：游戏尚未嵌入"); } catch { }
             return;
         }
-        int gameW = s.InitialClientWidth, gameH = s.InitialClientHeight;
+        // Round50：动态切分辨率——游戏自改窗口/客户区时先刷新 Initial 目标，再按新尺寸 1:1 计算宿主；host自身缩放不误判。
+        var resolutionTarget = s.RefreshGameResolutionIfSelfResized();
+        int gameW = resolutionTarget.width, gameH = resolutionTarget.height;
         if (gameW < 64 || gameH < 64 || gameW > 7680 || gameH > 4320)
         {
             var actual = s.GetGameClientSize();

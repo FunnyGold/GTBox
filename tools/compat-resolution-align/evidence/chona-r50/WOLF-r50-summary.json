@@ -1,0 +1,94 @@
+{
+    "verifier":  "chona-r50-dynamic-resolution",
+    "engine":  "WOLF",
+    "hostExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r50-resolution-align\\chona\\build-debug\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r50-resolution-align\\chona\\work\\WOLF-r50\\data",
+    "startedAt":  "2026-12-24T07:37:43.134+08:00",
+    "checks":  {
+                   "wolf-default-align-host976x578-area-game960x540":  true,
+                   "close-clean":  true
+               },
+    "steps":  [
+                  {
+                      "name":  "WOLF-default-align",
+                      "result":  {
+                                     "hostPx":  [
+                                                    976,
+                                                    578
+                                                ],
+                                     "areaPx":  [
+                                                    960,
+                                                    540
+                                                ],
+                                     "gameClient":  [
+                                                        960,
+                                                        540
+                                                    ],
+                                     "inside":  true,
+                                     "centered":  true,
+                                     "samePx":  true
+                                 }
+                  }
+              ],
+    "events":  [
+                   "07:37:47.016 H Debug PID=14860 main=0x8C08A8",
+                   "07:37:47.425 点击注入运行 normal",
+                   "07:37:55.775 宿主ready hwnd=0x5F068C rect=320,110,1280,860 t=8341ms",
+                   "07:38:00.051 嵌入child=0x300A24 pid=20488 初始client=960x540",
+                   "07:38:01.332 默认follow: host=1280x860 area=1264x822 game=960x540",
+                   "07:38:02.841 点击对齐(WOLF-default) clicked=True",
+                   "07:38:05.172 对齐(WOLF-default)结果: host=976x578 area=960x540 gameClient=960x540 inside=True centered=True",
+                   "07:38:06.300 [07:37:51] INFO  嵌入尺寸回退：请求 800×600 未被采纳（实际 960×540，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (152,141)，仅 SWP_NOSIZE 定位（结果=True）",
+                   "07:38:06.302 [07:38:02] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1",
+                   "07:38:06.323 cleanup H PID=14860"
+               ],
+    "appPid":  14860,
+    "mainHwnd":  "0x8C08A8",
+    "gamePids":  [
+                     20488
+                 ],
+    "childHwnd":  "0x300A24",
+    "childHwndValue":  3148324,
+    "initialClient":  [
+                          960,
+                          540
+                      ],
+    "before":  {
+                   "hostPx":  [
+                                  1280,
+                                  860
+                              ],
+                   "areaPx":  [
+                                  1264,
+                                  822
+                              ],
+                   "gameClient":  [
+                                      960,
+                                      540
+                                  ],
+                   "inside":  true,
+                   "centered":  true
+               },
+    "after":  {
+                  "appAlive":  true,
+                  "residual":  [
+
+                               ],
+                  "closeWaitMs":  872
+              },
+    "hostLogKey":  [
+                       "[07:37:51] INFO  嵌入尺寸回退：请求 800×600 未被采纳（实际 960×540，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (152,141)，仅 SWP_NOSIZE 定位（结果=True）",
+                       "[07:38:02] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1"
+                   ],
+    "status":  "completed",
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalGame":  [
+
+                                  ]
+                },
+    "finishedAt":  "2026-12-24T07:38:06.646+08:00"
+}

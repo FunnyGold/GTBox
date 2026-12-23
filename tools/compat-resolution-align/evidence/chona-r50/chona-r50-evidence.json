@@ -1,0 +1,206 @@
+{
+  "verifier": "chona-r50-dynamic-resolution",
+  "hostExe": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r50-resolution-align\\chona\\build-debug\\GTBox.exe (external audit build; no repo build)",
+  "runs": {
+    "UTW-r50": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "self1024x768-host1040x806": true,
+        "self1024x768-area1024x768": true,
+        "self1024x768-game1024x768-inside-centered": true,
+        "align-idempotent-1024x768": true,
+        "self1024x576-host1040x614": true,
+        "self1024x576-area-game1024x576": true,
+        "close-clean": true
+      },
+      "gamePids": [
+        19608
+      ],
+      "childHwnd": "0x2A0B0C",
+      "initialClient": [
+        1264,
+        686
+      ],
+      "before": {
+        "hostPx": [
+          1280,
+          860
+        ],
+        "areaPx": [
+          1264,
+          822
+        ],
+        "gameClient": [
+          1264,
+          686
+        ],
+        "inside": true,
+        "centered": true
+      },
+      "steps": [
+        {
+          "name": "UTW-self1024x768",
+          "result": {
+            "proxy": {
+              "cw": 1024,
+              "ow": 1024,
+              "ch": 768,
+              "oh": 768
+            },
+            "alignClicked": true,
+            "hostPx": [
+              1040,
+              806
+            ],
+            "areaPx": [
+              1024,
+              768
+            ],
+            "gameClient": [
+              1024,
+              768
+            ],
+            "inside": true,
+            "centered": true,
+            "samePx": true,
+            "hostDip": [
+              1040,
+              806
+            ]
+          }
+        },
+        {
+          "name": "UTW-self1024x576",
+          "result": {
+            "proxy": {
+              "cw": 1024,
+              "ow": 1024,
+              "ch": 576,
+              "oh": 576
+            },
+            "alignClicked": true,
+            "hostPx": [
+              1040,
+              614
+            ],
+            "areaPx": [
+              1024,
+              576
+            ],
+            "gameClient": [
+              1024,
+              576
+            ],
+            "inside": true,
+            "centered": true,
+            "samePx": true,
+            "hostDip": [
+              1040,
+              614
+            ]
+          }
+        }
+      ],
+      "idempotent": {
+        "clicked": true,
+        "hostPx": [
+          1040,
+          806
+        ],
+        "areaPx": [
+          1024,
+          768
+        ],
+        "gameClient": [
+          1024,
+          768
+        ]
+      },
+      "after": {
+        "appAlive": true,
+        "residual": [],
+        "closeWaitMs": 3174
+      },
+      "hostLogKey": [
+        "[07:37:27] INFO  检测到游戏自行改变分辨率：1520×825 → 1024×768（当前窗口 1024×768，宿主上次摆放 1264×686）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。",
+        "[07:37:27] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1",
+        "[07:37:31] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1（已在 1px 内对齐）",
+        "[07:37:34] INFO  检测到游戏自行改变分辨率：1024×768 → 1024×576（当前窗口 1024×576，宿主上次摆放 1024×768）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。",
+        "[07:37:34] INFO  已对齐游戏分辨率：游戏 1024×576 → 宿主窗口 1040×614 DIP，面板 1024×576 DIP（实际 1024×576px），1:1"
+      ],
+      "cleanup": {
+        "finalGtbox": [],
+        "finalGame": []
+      }
+    },
+    "WOLF-r50": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "wolf-default-align-host976x578-area-game960x540": true,
+        "close-clean": true
+      },
+      "gamePids": [
+        20488
+      ],
+      "childHwnd": "0x300A24",
+      "initialClient": [
+        960,
+        540
+      ],
+      "before": {
+        "hostPx": [
+          1280,
+          860
+        ],
+        "areaPx": [
+          1264,
+          822
+        ],
+        "gameClient": [
+          960,
+          540
+        ],
+        "inside": true,
+        "centered": true
+      },
+      "steps": [
+        {
+          "name": "WOLF-default-align",
+          "result": {
+            "hostPx": [
+              976,
+              578
+            ],
+            "areaPx": [
+              960,
+              540
+            ],
+            "gameClient": [
+              960,
+              540
+            ],
+            "inside": true,
+            "centered": true,
+            "samePx": true
+          }
+        }
+      ],
+      "idempotent": null,
+      "after": {
+        "appAlive": true,
+        "residual": [],
+        "closeWaitMs": 872
+      },
+      "hostLogKey": [
+        "[07:37:51] INFO  嵌入尺寸回退：请求 800×600 未被采纳（实际 960×540，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (152,141)，仅 SWP_NOSIZE 定位（结果=True）",
+        "[07:38:02] INFO  已对齐游戏分辨率：游戏 960×540 → 宿主窗口 976×578 DIP，面板 960×540 DIP（实际 960×540px），1:1"
+      ],
+      "cleanup": {
+        "finalGtbox": [],
+        "finalGame": []
+      }
+    }
+  }
+}

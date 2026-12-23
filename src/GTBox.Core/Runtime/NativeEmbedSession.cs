@@ -774,6 +774,82 @@ public sealed class NativeEmbedSession : IDisposable
            (Math.Abs(actualWidth - requestedWidth) > NativeSizeFallbackTolerance ||
             Math.Abs(actualHeight - requestedHeight) > NativeSizeFallbackTolerance);
 
+    // Round50：动态切分辨率/游戏自行改变窗口大小后，InitialClient* 不能永久停留在嵌入前旧值。
+    public const int MinDynamicClientSize = 64;
+    public const int MaxDynamicClientWidth = 7680;
+    public const int MaxDynamicClientHeight = 4320;
+    public static bool IsValidGameClientSize(int width, int height)
+        => width >= MinDynamicClientSize && height >= MinDynamicClientSize &&
+           width <= MaxDynamicClientWidth && height <= MaxDynamicClientHeight;
+
+    /// <summary>纯判定：当前窗口外框尺寸与宿主最后一次摆放(planned)相差超过容差 → 视为游戏自行改变了窗口；host缩放后的实际尺寸≈planned不误判。</summary>
+    public static bool ShouldTreatAsGameSelfResize(int plannedWidth, int plannedHeight, int currentWidth, int currentHeight,
+        int tolerance = NativeSizeFallbackTolerance)
+    {
+        if (plannedWidth <= 0 || plannedHeight <= 0 || currentWidth <= 0 || currentHeight <= 0 || tolerance < 0) return false;
+        return Math.Abs(currentWidth - plannedWidth) > tolerance || Math.Abs(currentHeight - plannedHeight) > tolerance;
+    }
+
+    /// <summary>纯解析：游戏自改且当前客户区有效→新目标客户区=currentClient；否则保持旧Initial（host-sized/无效/过小不更新）。</summary>
+    public static (int width, int height) ResolveGameResolutionTarget(int initialWidth, int initialHeight,
+        int plannedWidth, int plannedHeight, int currentOuterWidth, int currentOuterHeight,
+        int currentClientWidth, int currentClientHeight, int tolerance = NativeSizeFallbackTolerance)
+    {
+        if (IsValidGameClientSize(currentClientWidth, currentClientHeight) &&
+            ShouldTreatAsGameSelfResize(plannedWidth, plannedHeight, currentOuterWidth, currentOuterHeight, tolerance))
+            return (currentClientWidth, currentClientHeight);
+        return (initialWidth, initialHeight);
+    }
+
+    /// <summary>纯解析：游戏自改且新客户区有效→宽高比跟随新客户区；否则保持旧 aspect（host缩放/无效不更新）。</summary>
+    public static double ResolveGameAspectAfterSelfResize(double currentAspect,
+        int plannedWidth, int plannedHeight, int currentOuterWidth, int currentOuterHeight,
+        int currentClientWidth, int currentClientHeight, int tolerance = NativeSizeFallbackTolerance)
+    {
+        if (IsValidGameClientSize(currentClientWidth, currentClientHeight) &&
+            ShouldTreatAsGameSelfResize(plannedWidth, plannedHeight, currentOuterWidth, currentOuterHeight, tolerance))
+            return (double)currentClientWidth / currentClientHeight;
+        return currentAspect;
+    }
+
+    /// <summary>
+    /// Round50：嵌入后游戏自身改变窗口/客户区（例如切分辨率）→刷新 InitialClientWidth/Height 为当前真实客户区，
+    /// 并重置固定尺寸回退/把 _last* 同步到当前外框；host自身缩放后的尺寸≈_last 时不更新（不误当原生）。
+    /// 可在 Resize/ReapplyChrome/ForceRelayout/对齐入口重复调用（幂等，无变化不写日志）。
+    /// </summary>
+    public (int width, int height) RefreshGameResolutionIfSelfResized()
+    {
+        var oldW = InitialClientWidth;
+        var oldH = InitialClientHeight;
+        if (!IsEmbedded || GameHwnd == IntPtr.Zero || !IsWindow(GameHwnd)) return (oldW, oldH);
+        try
+        {
+            if (!GetWindowRect(GameHwnd, out var wr) || wr.Right <= wr.Left || wr.Bottom <= wr.Top) return (oldW, oldH);
+            if (!GetClientRect(GameHwnd, out var cr) || cr.Right <= cr.Left || cr.Bottom <= cr.Top) return (oldW, oldH);
+            var aw = wr.Right - wr.Left;
+            var ah = wr.Bottom - wr.Top;
+            var cw = cr.Right - cr.Left;
+            var ch = cr.Bottom - cr.Top;
+            var plannedW = _lastWidth;
+            var plannedH = _lastHeight;
+            var selfResized = IsValidGameClientSize(cw, ch) &&
+                ShouldTreatAsGameSelfResize(plannedW, plannedH, aw, ah, NativeSizeFallbackTolerance);
+            if (!selfResized) return (oldW, oldH);
+            var target = ResolveGameResolutionTarget(oldW, oldH, plannedW, plannedH, aw, ah, cw, ch, NativeSizeFallbackTolerance);
+            InitialClientWidth = target.width;
+            InitialClientHeight = target.height;
+            // 自改后宽高比也跟随新客户区：默认 fit 模式下 Resize 用 GameAspect 等比适配，否则新比例（如16:9→4:3）会被旧比例加黑边而非 1:1 填满目标面板。
+            GameAspect = ResolveGameAspectAfterSelfResize(GameAspect, plannedW, plannedH, aw, ah, target.width, target.height, NativeSizeFallbackTolerance);
+            _nativeSizeOnly = false;
+            _lastWidth = aw;
+            _lastHeight = ah;
+            if (target.width != oldW || target.height != oldH)
+                Log.Info($"检测到游戏自行改变分辨率：{oldW}×{oldH} → {target.width}×{target.height}（当前窗口 {aw}×{ah}，宿主上次摆放 {plannedW}×{plannedH}）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。");
+            return (target.width, target.height);
+        }
+        catch { return (oldW, oldH); }
+    }
+
     /// <summary>纯计算：实际原生窗口在宿主客户区内居中；宿主/实际无效返回 (0,0)。大于宿主时允许负偏移（两侧裁切）。</summary>
     public static (int x, int y) CenterNativeInHost(int hostWidth, int hostHeight, int actualWidth, int actualHeight)
         => hostWidth <= 0 || hostHeight <= 0 || actualWidth <= 0 || actualHeight <= 0
@@ -1253,6 +1329,7 @@ public sealed class NativeEmbedSession : IDisposable
     public void ReapplyChrome()
     {
         if (!IsEmbedded) return;
+        RefreshGameResolutionIfSelfResized();
         try
         {
             var style = _styleBefore & ~(WS_CAPTION | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU | WS_POPUP | WS_BORDER | WS_DLGFRAME);
@@ -1272,6 +1349,7 @@ public sealed class NativeEmbedSession : IDisposable
     public void Resize(int width, int height, bool stretch = true,
         int calibrationOffsetX = 0, int calibrationOffsetY = 0, int calibrationScalePercent = 100)
     {
+        RefreshGameResolutionIfSelfResized(); // 先检测游戏自改窗口并刷新 Initial，再按宿主面板摆放（避免先被 Resize 改回旧尺寸而丢失自改证据）
         (int x, int y, int width, int height) box;
         // 优先锁定嵌入时观察到的可信游戏原生比例：有些引擎不认启动参数、按自己的分辨率开窗
         // （例如 4:3/16:10），此时仍按启动面板比例 FitAspect 会把画面错误拉伸。GameAspect=0 表示
@@ -1317,6 +1395,7 @@ public sealed class NativeEmbedSession : IDisposable
     {
         var sent = new List<(int, int)>();
         if (!IsEmbedded) return sent;
+        RefreshGameResolutionIfSelfResized();
         // 固定尺寸窗口：抖尺寸只会被引擎改回并附带错位；直接重新居中一次，不做尺寸变化。
         if (_nativeSizeOnly) { RepositionNativeActualSize(); return sent; }
         var targetW = Math.Max(64, _lastWidth);
