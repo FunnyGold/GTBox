@@ -372,6 +372,44 @@ public static partial class SelfTest
                 && NativeHostWindow.ShouldEndGameOnHostClose(true, false, false, false), "adopted never killed");
         }
         catch (Exception ex) { Check("显式附加：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // ⑱ Round45：嵌入自启加载窗纯策略（延迟显示/启动中标题/阶段进度/就绪与超时）
+        try
+        {
+            Check("启动加载：normal Embed启用defer；autoTest/adoptOnly与非Embed不启用",
+                StartupLoadingPolicy.ShouldDeferReveal(RuntimeHostMode.Embed, false, false)
+                && !StartupLoadingPolicy.ShouldDeferReveal(RuntimeHostMode.Embed, true, false)
+                && !StartupLoadingPolicy.ShouldDeferReveal(RuntimeHostMode.Embed, false, true)
+                && !StartupLoadingPolicy.ShouldDeferReveal(RuntimeHostMode.WebFile, false, false)
+                && !StartupLoadingPolicy.ShouldDeferReveal(RuntimeHostMode.StaticHttp, false, false)
+                && !StartupLoadingPolicy.ShouldDeferReveal(RuntimeHostMode.CdPAttach, false, false)
+                && !StartupLoadingPolicy.ShouldDeferReveal(RuntimeHostMode.Unsupported, false, false), "Embed only normal");
+            var pPrep = StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Preparing);
+            var pLaunch = StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Launching);
+            var pEmbed = StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Embedding);
+            var pWait = StartupLoadingPolicy.ProgressPercent(StartupRevealStage.WaitingReady);
+            var pReveal = StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Revealing);
+            Check("启动加载：阶段进度单调递增且限幅0..100",
+                pPrep < pLaunch && pLaunch < pEmbed && pEmbed < pWait && pWait < pReveal
+                && pReveal == 100 && StartupLoadingPolicy.ClampProgress(-5) == 0 && StartupLoadingPolicy.ClampProgress(150) == 100
+                && StartupLoadingPolicy.ClampProgress(65) == 65, $"{pPrep},{pLaunch},{pEmbed},{pWait},{pReveal}");
+            Check("启动加载：启动中标题识别（Starting up/initializing/Loading/初始化/启动中）且正常标题不误判",
+                StartupLoadingPolicy.IsTransientStartupTitle("Starting up, initializing system")
+                && StartupLoadingPolicy.IsTransientStartupTitle("Loading...")
+                && StartupLoadingPolicy.IsTransientStartupTitle("正在初始化…")
+                && StartupLoadingPolicy.IsTransientStartupTitle("游戏启动中")
+                && !StartupLoadingPolicy.IsTransientStartupTitle("変態兎頭巾          F4:Change Display / F8:Change Info")
+                && !StartupLoadingPolicy.IsTransientStartupTitle("UTW_Gothic  ")
+                && !StartupLoadingPolicy.IsTransientStartupTitle("我的世界：正常标题"), "title heuristic");
+            Check("启动加载：就绪判定=响应+有效窗口+标题正常+稳定达标；启动标题到超时按当前显示(TimedOut)不抛；退出/窗口失效=Gone需失败",
+                StartupLoadingPolicy.EvaluateStartupReadiness(true, true, true, "変態兎頭巾 F4:Change Display", 800, 2000, 800, 12000) == StartupReadinessDecision.Ready
+                && StartupLoadingPolicy.EvaluateStartupReadiness(true, true, true, "Starting up, initializing system", 5000, 5000, 800, 12000) == StartupReadinessDecision.Waiting
+                && StartupLoadingPolicy.EvaluateStartupReadiness(true, true, true, "Starting up, initializing system", 5000, 12000, 800, 12000) == StartupReadinessDecision.TimedOut
+                && StartupLoadingPolicy.EvaluateStartupReadiness(true, true, true, "UTW_Gothic  ", 400, 1000, 800, 12000) == StartupReadinessDecision.Waiting
+                && StartupLoadingPolicy.EvaluateStartupReadiness(false, true, true, "UTW_Gothic  ", 0, 1000, 800, 12000) == StartupReadinessDecision.Gone
+                && StartupLoadingPolicy.EvaluateStartupReadiness(true, false, true, "UTW_Gothic  ", 0, 1000, 800, 12000) == StartupReadinessDecision.Gone, "readiness transitions");
+        }
+        catch (Exception ex) { Check("启动加载：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

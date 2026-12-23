@@ -211,6 +211,8 @@ public sealed partial class MainViewModel
                 }
             }
 
+            var loading = new ConstructivistLoadingWindow(game.DisplayTitle) { Owner = Application.Current?.MainWindow };
+            loading.Show();
             var native = new NativeHostWindow(
                 game,
                 async () =>
@@ -228,7 +230,8 @@ public sealed partial class MainViewModel
                     loaded ??= new TranslationProject { GameId = game.Id, GameTitle = game.DisplayTitle, EngineId = game.EngineId };
                     return await ApplyForHostAsync(game, loaded);
                 },
-                () => RestoreLatestForHostAsync(game))
+                () => RestoreLatestForHostAsync(game),
+                deferRevealUntilReady: true, loadingWindow: loading)
             { Owner = Application.Current?.MainWindow };
             native.Show();
             StatusText = $"原生嵌入宿主：{game.DisplayTitle}";

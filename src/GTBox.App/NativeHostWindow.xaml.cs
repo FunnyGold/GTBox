@@ -29,6 +29,11 @@ public partial class NativeHostWindow : Window
     private readonly bool _adoptOnly;
     private readonly int _attachPid;
     private readonly IntPtr _attachHwnd;
+    private readonly bool _deferReveal;
+    private readonly ConstructivistLoadingWindow? _loadingWindow;
+    private bool _startupReady;
+    private bool _startupCanceled;
+    private bool _startupFailureHandled;
     private static readonly List<NativeHostWindow> _openHosts = new();
     private NativeEmbedSession? _session;
     private CancellationTokenSource? _startCts;
@@ -55,7 +60,8 @@ public partial class NativeHostWindow : Window
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
         Func<Task<(bool ok, string message)>>? restore, bool autoTest = false, bool adoptExistingOnly = false,
-        int attachPid = 0, IntPtr attachHwnd = default)
+        int attachPid = 0, IntPtr attachHwnd = default,
+        bool deferRevealUntilReady = false, ConstructivistLoadingWindow? loadingWindow = null)
     {
         InitializeComponent();
         HostWindowChrome.Attach(this);
@@ -67,7 +73,19 @@ public partial class NativeHostWindow : Window
         _adoptOnly = adoptExistingOnly;
         _attachPid = attachPid;
         _attachHwnd = attachHwnd;
+        _deferReveal = deferRevealUntilReady && !autoTest && !adoptExistingOnly && loadingWindow is not null;
+        _loadingWindow = _deferReveal ? loadingWindow : null;
         _openHosts.Add(this);
+        if (_deferReveal)
+        {
+            // 加载期间宿主必须真实存在 HWND/HwndHost 但绝不露在屏幕内：屏幕外、无任务栏、不抢焦点。
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = -32000;
+            Top = -32000;
+            ShowInTaskbar = false;
+            ShowActivated = false;
+            _loadingWindow!.CancelRequested += OnLoadingCancelRequested;
+        }
         var ticks = 0;
         FitTimer.Tick += (_, _) =>
         {
@@ -91,12 +109,14 @@ public partial class NativeHostWindow : Window
         // 不监听这里，收起侧栏后游戏窗口会停在旧位置，看起来"不居中"。
         HostArea.SizeChanged += OnHostAreaSizeChanged;
         Loaded += async (_, _) => await StartAsync();
-        Loaded += (_, _) => Dispatcher.BeginInvoke(new Action(EnsureOverlay),
-            System.Windows.Threading.DispatcherPriority.Loaded);
+        if (!_deferReveal)
+            Loaded += (_, _) => Dispatcher.BeginInvoke(new Action(EnsureOverlay),
+                System.Windows.Threading.DispatcherPriority.Loaded);
         Closed += (_, _) =>
         {
             _hostClosed = true;
             _openHosts.Remove(this);
+            try { if (_loadingWindow is not null) _loadingWindow.CancelRequested -= OnLoadingCancelRequested; } catch { }
             try { _rgssInject?.Dispose(); } catch { }
             _rgssInject = null;
             try { _overlay?.Close(); } catch { }
@@ -218,6 +238,7 @@ public partial class NativeHostWindow : Window
 
     private void EnsureOverlay()
     {
+        if (_deferReveal && !_startupReady) return;
         if (_overlay is not null) return;
         try
         {
@@ -524,6 +545,8 @@ public partial class NativeHostWindow : Window
     private async Task AlignHostToGameResolutionAsync(bool auto = false)
     {
         if (_hostClosed || _actionBusy) return;
+        // 加载期宿主在屏幕外：任何来源（启动自动/窗口重建 _hwndWatch/未来触发器）的对齐都不得把宿主移回工作区；Reveal 置 _startupReady 后才允许。
+        if (_deferReveal && !_startupReady) return;
         var s = _session;
         if (s is not { IsEmbedded: true })
         {
@@ -750,6 +773,11 @@ public partial class NativeHostWindow : Window
         {
             var existing = _openHosts.FirstOrDefault(w => !w._hostClosed && w._game.Id == gameId);
             if (existing is null) return false;
+            if (existing._deferReveal && !existing._startupReady)
+            {
+                try { existing._loadingWindow?.Activate(); } catch { }
+                return true;
+            }
             if (existing.WindowState == WindowState.Minimized) existing.WindowState = WindowState.Normal;
             existing.Show();
             existing.Activate();
@@ -816,6 +844,206 @@ public partial class NativeHostWindow : Window
         }
     }
 
+    private void OnLoadingCancelRequested()
+    {
+        if (_hostClosed || _startupReady || _startupFailureHandled) return;
+        _startupCanceled = true;
+        _ = CancelStartupAsync();
+    }
+
+    /// <summary>假期的加载窗取消：只取消/停止本次自启的 session（AdoptedExisting 只 Detach 不杀）；关闭离屏宿主与加载窗，主窗保持前台。</summary>
+    private async Task CancelStartupAsync()
+    {
+        try { _startCts?.Cancel(); } catch { }
+        var s = _session;
+        _session = null;
+        if (s is not null)
+        {
+            try { await Task.Run(() => s.Stop(!s.AdoptedExisting)); } catch { }
+        }
+        try { _loadingWindow?.CompleteAndClose(); } catch { }
+        if (!_hostClosed) { try { Close(); } catch { } }
+    }
+
+    private void HandleStartupCancelled()
+    {
+        if (_startupFailureHandled) return;
+        _session = null;
+        try { _loadingWindow?.CompleteAndClose(); } catch { }
+        if (!_hostClosed) { try { Close(); } catch { } }
+    }
+
+    /// <summary>自启加载期失败：加载窗保留可读错误+关闭按钮，离屏宿主关闭，清理本次自有会话（AdoptedExisting 不杀），不显示空宿主。</summary>
+    private async Task HandleStartupFailureAsync(Exception ex)
+    {
+        if (_startupFailureHandled) return;
+        _startupFailureHandled = true;
+        var msg = "启动失败：" + (string.IsNullOrWhiteSpace(ex.Message) ? ex.GetType().Name : ex.Message);
+        try { Log(msg); } catch { }
+        try { GTBox.Core.Log.Warn(msg); } catch { }
+        var s = _session;
+        _session = null;
+        if (s is not null)
+        {
+            try { await Task.Run(() => s.Stop(!s.AdoptedExisting)); } catch { }
+        }
+        try { _loadingWindow?.CancelRequested -= OnLoadingCancelRequested; } catch { }
+        try { _loadingWindow?.ShowError(msg + "。"); } catch { }
+        if (!_hostClosed) { try { Close(); } catch { } } // 离屏宿主关闭→ReturnToOwnerShell；加载窗保留错误直到用户关闭
+    }
+
+    private static int ReadLoadingEnvMs(string name, int fallback, int min, int max)
+    {
+        if (int.TryParse(Environment.GetEnvironmentVariable(name), out var v) && v > 0)
+            return Math.Clamp(v, min, max);
+        return fallback;
+    }
+
+    /// <summary>就绪判据：进程仍活/窗口有效/Responding/标题不再处于启动中，连续稳定（默认800ms，测试可覆盖）；最长默认12000ms超时按当前状态显示并写日志。</summary>
+    private async Task WaitStartupReadyAndRevealAsync(NativeEmbedSession session)
+    {
+        var stableTarget = ReadLoadingEnvMs("GTBOX_LOADING_STABLE_MS", 800, 50, 10000);
+        var maxWait = ReadLoadingEnvMs("GTBOX_LOADING_MAX_WAIT_MS", 12000, 100, 60000);
+        _loadingWindow?.Report("等待游戏启动就绪…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.WaitingReady));
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        long stableSince = -1;
+        var timedOut = false;
+        var lastResponding = false;
+        var lastWindowValid = false;
+        var lastTitle = "";
+        while (true)
+        {
+            if (_hostClosed || _startupCanceled) throw new OperationCanceledException();
+            var alive = true;
+            // 绝不单信 .NET HasExited（Round38-40 实证卡创建/冷启动假 True）；只有 HasActuallyExited 确认真实退出才判 Gone，假 True 继续等待。
+            try { alive = !NativeEmbedSession.HasActuallyExited(session.Process, out _); } catch { alive = true; }
+            var windowValid = false;
+            try { windowValid = session.GameHwnd != IntPtr.Zero && IsWindow(session.GameHwnd) && IsWindowVisible(session.GameHwnd); } catch { }
+            var responding = false;
+            try
+            {
+                // 嵌入后游戏是 child 窗口，Process.Responding/MainWindowTitle 对无顶层主窗的进程不可靠；直接问实际游戏 HWND。
+                var r = SendMessageTimeoutW(session.GameHwnd, 0x0000, IntPtr.Zero, IntPtr.Zero, 0x0003, 200, out _);
+                responding = r != IntPtr.Zero;
+            }
+            catch { }
+            var title = "";
+            try
+            {
+                var len = GetWindowTextLengthW(session.GameHwnd);
+                if (len > 0)
+                {
+                    var sb = new System.Text.StringBuilder(Math.Min(1024, len + 2));
+                    GetWindowTextW(session.GameHwnd, sb, sb.Capacity);
+                    title = sb.ToString();
+                }
+            }
+            catch { }
+            lastResponding = responding;
+            lastWindowValid = windowValid;
+            lastTitle = title;
+            var transient = StartupLoadingPolicy.IsTransientStartupTitle(title);
+            if (alive && windowValid && responding && !transient)
+            {
+                if (stableSince < 0) stableSince = sw.ElapsedMilliseconds;
+            }
+            else stableSince = -1;
+            var stableMs = stableSince >= 0 ? sw.ElapsedMilliseconds - stableSince : 0;
+            var decision = StartupLoadingPolicy.EvaluateStartupReadiness(alive, windowValid, responding, title,
+                stableMs, sw.ElapsedMilliseconds, stableTarget, maxWait);
+            if (decision == StartupReadinessDecision.Gone)
+                throw new InvalidOperationException(!alive ? "游戏在启动完成前退出" : "游戏窗口在启动完成前失效");
+            if (decision == StartupReadinessDecision.Ready) break;
+            if (decision == StartupReadinessDecision.TimedOut)
+            {
+                timedOut = true;
+                break;
+            }
+            var pct = StartupLoadingPolicy.ProgressPercent(StartupRevealStage.WaitingReady)
+                + (int)Math.Min(15, sw.ElapsedMilliseconds * 15 / Math.Max(1, maxWait));
+            _loadingWindow?.Report(transient ? "等待游戏完成启动（响应中…）…" : "等待游戏画面稳定…", pct);
+            await Task.Delay(120);
+        }
+        if (_hostClosed || _startupCanceled) throw new OperationCanceledException();
+        if (timedOut)
+        {
+            var msg = $"就绪等待超时（{maxWait}ms），按当前窗口状态显示宿主（已嵌入={session.IsEmbedded}，窗口有效={lastWindowValid}，响应={lastResponding}，标题='{lastTitle}'）；不谎称完全就绪。";
+            Log(msg);
+            try { GTBox.Core.Log.Info("启动加载：" + msg); } catch { }
+            _loadingWindow?.Report("就绪等待超时，按当前状态显示…", 98);
+        }
+        _loadingWindow?.Report("显示宿主…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Revealing));
+        RevealHostAfterReady();
+        try { _loadingWindow?.CompleteAndClose(); } catch { }
+        if (timedOut) _ = Dispatcher.BeginInvoke(new Action(() => { try { _overlay?.ShowToast("就绪等待超时：已按当前状态显示宿主", true); } catch { } }), System.Windows.Threading.DispatcherPriority.Background);
+    }
+
+    /// <summary>就绪后把离屏宿主移回 owner 居中（并夹在工作区）并显示任务栏/激活；随后才创建悬浮层。</summary>
+    private void RevealHostAfterReady()
+    {
+        if (_hostClosed || _startupReady) return;
+        try
+        {
+            var targetW = Width > 0 ? Width : 1280;
+            var targetH = Height > 0 ? Height : 860;
+            var owner = Owner as Window;
+            var left = Left;
+            var top = Top;
+            if (TryGetMonitorWorkAreaDip(owner ?? (Window)this, out var wl, out var wt, out var ww, out var wh) && ww > 0 && wh > 0)
+            {
+                if (owner is not null)
+                {
+                    left = owner.Left + (owner.ActualWidth - targetW) / 2;
+                    top = owner.Top + (owner.ActualHeight - targetH) / 2;
+                }
+                else
+                {
+                    left = wl + (ww - targetW) / 2;
+                    top = wt + (wh - targetH) / 2;
+                }
+                left = Math.Max(wl, Math.Min(left, wl + Math.Max(0, ww - targetW)));
+                top = Math.Max(wt, Math.Min(top, wt + Math.Max(0, wh - targetH)));
+            }
+            else if (owner is not null)
+            {
+                left = owner.Left + (owner.ActualWidth - targetW) / 2;
+                top = owner.Top + (owner.ActualHeight - targetH) / 2;
+            }
+            // 先把加载窗从画面隐藏，再让宿主真正上屏：避免加载窗与宿主同时可见的瞬间（关闭动作在成功后完成；失败会重新显示错误态）。
+            try
+            {
+                var lh = _loadingWindow is null ? IntPtr.Zero : new System.Windows.Interop.WindowInteropHelper(_loadingWindow).Handle;
+                if (lh != IntPtr.Zero) ShowWindow(lh, 0); // SW_HIDE：Win32 同步隐藏，立即对窗口枚举不可见
+                _loadingWindow?.Hide();
+            }
+            catch { }
+            ShowInTaskbar = true;
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = left;
+            Top = top;
+            Show();
+            Activate();
+            UpdateLayout();
+            _startupReady = true;
+            EnsureOverlay();
+            try { GTBox.Core.Log.Info($"启动加载完成：宿主已显示（{_game.DisplayTitle}，窗口 {ActualWidth:0}×{ActualHeight:0} DIP，位置 {Left:0},{Top:0}）。"); } catch { }
+        }
+        catch (Exception ex)
+        {
+            _startupReady = false;
+            try
+            {
+                _loadingWindow?.Show();
+                var lh = _loadingWindow is null ? IntPtr.Zero : new System.Windows.Interop.WindowInteropHelper(_loadingWindow).Handle;
+                if (lh != IntPtr.Zero) ShowWindow(lh, 5); // SW_SHOW
+            }
+            catch { }
+            Log("显示宿主失败：" + ex.Message);
+            try { _loadingWindow?.ShowError("显示宿主失败：" + ex.Message + "。"); } catch { }
+            throw new InvalidOperationException("显示宿主失败：" + ex.Message, ex);
+        }
+    }
+
     private async Task StartAsync()
     {
         try
@@ -826,6 +1054,7 @@ public partial class NativeHostWindow : Window
                 await StartAdoptOnlyAsync();
                 return;
             }
+            if (_deferReveal) _loadingWindow?.Report("准备运行时…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Preparing));
             if (RgssCheats.Supports(_game))
             {
                 try { if (File.Exists(RgssMapProbe.OutputPath(_game))) File.Delete(RgssMapProbe.OutputPath(_game)); } catch { }
@@ -903,6 +1132,7 @@ public partial class NativeHostWindow : Window
         }
 
         // 启动分辨率：默认跟随宿主面板（物理像素），也可在设置里钉死。
+        if (_deferReveal) _loadingWindow?.Report("启动游戏并等待主窗口…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Launching));
         var settings = GTBox.Core.SettingsStore.Load();
         var panelW = 0;
         var panelH = 0;
@@ -979,16 +1209,29 @@ public partial class NativeHostWindow : Window
             try { await Task.Run(() => session.Stop(!session.AdoptedExisting)); } catch { }
             return;
         }
+        if (_startupCanceled || _startupFailureHandled)
+        {
+            try { await Task.Run(() => session.Stop(!session.AdoptedExisting)); } catch { }
+            return;
+        }
         _session = session;
         var startedSession = session;
         WatchGameProcess(session);
         Log("游戏主窗口 HWND=0x" + startedSession.GameHwnd.ToString("X"));
+            if (_deferReveal) _loadingWindow?.Report("嵌入游戏窗口…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.Embedding));
             await TryEmbedAsync();
             if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
+            if (_deferReveal && !startedSession.IsEmbedded)
+            {
+                var exitedEarly = false;
+                try { exitedEarly = NativeEmbedSession.HasActuallyExited(startedSession.Process, out _); } catch { }
+                throw new InvalidOperationException(exitedEarly ? "游戏在启动完成前退出" : "嵌入游戏窗口失败");
+            }
             if (startedSession.IsEmbedded)
             {
                 ResizeSessionToHost();
             }
+            if (_deferReveal) _loadingWindow?.Report("等待游戏启动就绪…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.WaitingReady));
             // RGSS VX Ace 运行时注入默认关闭（opt-in：仅 GTBOX_RGSS_INJECT=1）；默认保留补丁脚本路径，不自动加载探针 DLL。
             if (RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game) && RgssRuntimeInjectionOptIn())
                 _ = InitRgssInjectionAsync();
@@ -1019,6 +1262,11 @@ public partial class NativeHostWindow : Window
                 Log($"自动重排完成：发了 {sentAuto.Count} 次尺寸变化。");
             }
             catch (Exception ex) { Log("自动重排失败（可手动点「强制重排」）：" + ex.Message); }
+        }
+        if (_deferReveal)
+        {
+            await WaitStartupReadyAndRevealAsync(startedSession);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
         }
         // 启动自动对齐：等首次嵌入/Resize 与自动重排结束、宿主可见后，仅对该游戏 mode=match 执行一次；follow 保持默认面板。
         if (!_hostClosed && _session is not null && ReferenceEquals(_session, startedSession) && startedSession.IsEmbedded && IsResolutionMatchMode())
@@ -1097,6 +1345,13 @@ public partial class NativeHostWindow : Window
         }
         catch (Exception ex)
         {
+            if (_deferReveal)
+            {
+                if (_startupFailureHandled) return;
+                if (_startupCanceled || ex is OperationCanceledException) { HandleStartupCancelled(); return; }
+                await HandleStartupFailureAsync(ex);
+                return;
+            }
             Log("启动失败：" + ex.Message);
             if (_autoTest)
             {
@@ -1147,6 +1402,11 @@ public partial class NativeHostWindow : Window
     }
 
     [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool IsWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowTextLengthW(IntPtr hWnd);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowTextW(IntPtr hWnd, System.Text.StringBuilder lpString, int nMaxCount);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr SendMessageTimeoutW(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam, uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
     private static IntPtr GetParentOf(IntPtr h) => GetParent(h);
 
     [StructLayout(LayoutKind.Sequential)]
@@ -1606,6 +1866,12 @@ private void SetActionButtons(bool enabled)
         if (s is null || (sender is not null && !ReferenceEquals(s.Process, sender))) return;
         // 绝不单信 .NET Process.HasExited / Exited 事件（R30/R31 实证过创建卡住时假 True）：必须经 HasActuallyExited 确认真实退出才 handled/Close。
         if (!ConfirmHostGameExit(s.Process, out _)) return;
+        if (_deferReveal && !_startupReady)
+        {
+            _gameExitHandled = true;
+            _ = HandleStartupFailureAsync(new InvalidOperationException("游戏在启动完成前退出"));
+            return;
+        }
         _gameExitHandled = true;
         var exitCode = "?";
         try { exitCode = s.Process.ExitCode.ToString(); } catch { }
