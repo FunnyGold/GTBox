@@ -1,0 +1,129 @@
+===== BASE lead H1.87.52 =====
+-- 1100x900: elements=149
+  search: x=558 y=423 w=200 h=36
+  all: x=258 y=423 w=106 h=36 | hgap_to_search=194.0 overlap_area=0.0
+  pending: x=369 y=423 w=83 h=36 | hgap_to_search=106.0 overlap_area=0.0
+  done: x=457 y=423 w=118 h=36 | hgap_to_search=-17.0 overlap_area=612.0
+  failed: x=580 y=423 w=70 h=36 | hgap_to_search=-92.0 overlap_area=2520.0
+  toolbar rows (above filter):
+    y=200.0..236.0 n=1
+    y=252.0..288.0 n=6
+    y=292.0..328.0 n=3
+    y=302.0..318.0 n=2
+    gap 236.0->252.0 = 16.0
+    gap 288.0->292.0 = 4.0
+    next text y=332 -> gap from last ctrl bottom 328: 4.0
+  interactive overlaps=2
+-- 1280x860: elements=149
+  search: x=738 y=363 w=200 h=36
+  all: x=258 y=363 w=106 h=36 | hgap_to_search=374.0 overlap_area=0.0
+  pending: x=369 y=363 w=83 h=36 | hgap_to_search=286.0 overlap_area=0.0
+  done: x=457 y=363 w=118 h=36 | hgap_to_search=163.0 overlap_area=0.0
+  failed: x=580 y=363 w=70 h=36 | hgap_to_search=88.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=210.0..246.0 n=7
+    y=250.0..286.0 n=2
+    y=260.0..276.0 n=2
+    gap 246.0->250.0 = 4.0
+    next text y=308 -> gap from last ctrl bottom 286: 22.0
+  interactive overlaps=0
+-- 1440x900: elements=154
+  search: x=898 y=343 w=200 h=36
+  all: x=258 y=343 w=106 h=36 | hgap_to_search=534.0 overlap_area=0.0
+  pending: x=369 y=343 w=83 h=36 | hgap_to_search=446.0 overlap_area=0.0
+  done: x=457 y=343 w=118 h=36 | hgap_to_search=323.0 overlap_area=0.0
+  failed: x=580 y=343 w=70 h=36 | hgap_to_search=248.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=210.0..246.0 n=9
+    y=250.0..266.0 n=2
+    gap 246.0->250.0 = 4.0
+    next text y=288 -> gap from last ctrl bottom 266: 22.0
+  interactive overlaps=0
+-- 1600x900: elements=159
+  search: x=1058 y=343 w=200 h=36
+  all: x=258 y=343 w=106 h=36 | hgap_to_search=694.0 overlap_area=0.0
+  pending: x=369 y=343 w=83 h=36 | hgap_to_search=606.0 overlap_area=0.0
+  done: x=457 y=343 w=118 h=36 | hgap_to_search=483.0 overlap_area=0.0
+  failed: x=580 y=343 w=70 h=36 | hgap_to_search=408.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=210.0..246.0 n=9
+    y=250.0..266.0 n=2
+    gap 246.0->250.0 = 4.0
+    next text y=288 -> gap from last ctrl bottom 266: 22.0
+  interactive overlaps=0
+-- 1920x1040: elements=177
+  search: x=1378 y=341 w=200 h=36
+  all: x=258 y=341 w=106 h=36 | hgap_to_search=1014.0 overlap_area=0.0
+  pending: x=369 y=341 w=83 h=36 | hgap_to_search=926.0 overlap_area=0.0
+  done: x=457 y=341 w=118 h=36 | hgap_to_search=803.0 overlap_area=0.0
+  failed: x=580 y=341 w=70 h=36 | hgap_to_search=728.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=210.0..246.0 n=9
+    y=220.0..236.0 n=2
+    next text y=250 -> gap from last ctrl bottom 246: 4.0
+  interactive overlaps=0
+===== OURS R37 final Debug =====
+-- 1100x900: elements=144
+  search: x=558 y=439 w=200 h=36
+  all: x=258 y=439 w=106 h=36 | hgap_to_search=194.0 overlap_area=0.0
+  pending: x=369 y=439 w=83 h=36 | hgap_to_search=106.0 overlap_area=0.0
+  done: x=258 y=483 w=119 h=36 | hgap_to_search=181.0 overlap_area=0.0
+  failed: x=382 y=483 w=70 h=36 | hgap_to_search=106.0 overlap_area=0.0
+  filter chip row gap 475.0->483.0 = 8.0
+  toolbar rows (above filter):
+    y=202.0..238.0 n=1
+    y=256.0..292.0 n=6
+    y=300.0..336.0 n=3
+    y=310.0..326.0 n=2
+    gap 238.0->256.0 = 18.0
+    gap 292.0->300.0 = 8.0
+    next text y=344 -> gap from last ctrl bottom 336: 8.0
+  interactive overlaps=0
+-- 1280x860: elements=147
+  search: x=738 y=373 w=200 h=36
+  all: x=258 y=373 w=106 h=36 | hgap_to_search=374.0 overlap_area=0.0
+  pending: x=369 y=373 w=83 h=36 | hgap_to_search=286.0 overlap_area=0.0
+  done: x=457 y=373 w=118 h=36 | hgap_to_search=163.0 overlap_area=0.0
+  failed: x=580 y=373 w=70 h=36 | hgap_to_search=88.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=212.0..248.0 n=7
+    y=256.0..292.0 n=2
+    y=266.0..282.0 n=2
+    gap 248.0->256.0 = 8.0
+    next text y=318 -> gap from last ctrl bottom 292: 26.0
+  interactive overlaps=0
+-- 1440x900: elements=150
+  search: x=898 y=363 w=200 h=36
+  all: x=258 y=363 w=106 h=36 | hgap_to_search=534.0 overlap_area=0.0
+  pending: x=369 y=363 w=83 h=36 | hgap_to_search=446.0 overlap_area=0.0
+  done: x=457 y=363 w=118 h=36 | hgap_to_search=323.0 overlap_area=0.0
+  failed: x=580 y=363 w=70 h=36 | hgap_to_search=248.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=212.0..248.0 n=9
+    y=261.0..277.0 n=2
+    gap 248.0->261.0 = 13.0
+    next text y=308 -> gap from last ctrl bottom 277: 31.0
+  interactive overlaps=0
+-- 1600x900: elements=155
+  search: x=1058 y=363 w=200 h=36
+  all: x=258 y=363 w=106 h=36 | hgap_to_search=694.0 overlap_area=0.0
+  pending: x=369 y=363 w=83 h=36 | hgap_to_search=606.0 overlap_area=0.0
+  done: x=457 y=363 w=118 h=36 | hgap_to_search=483.0 overlap_area=0.0
+  failed: x=580 y=363 w=70 h=36 | hgap_to_search=408.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=212.0..248.0 n=9
+    y=261.0..277.0 n=2
+    gap 248.0->261.0 = 13.0
+    next text y=308 -> gap from last ctrl bottom 277: 31.0
+  interactive overlaps=0
+-- 1920x1040: elements=172
+  search: x=1378 y=351 w=200 h=36
+  all: x=258 y=351 w=106 h=36 | hgap_to_search=1014.0 overlap_area=0.0
+  pending: x=369 y=351 w=83 h=36 | hgap_to_search=926.0 overlap_area=0.0
+  done: x=457 y=351 w=118 h=36 | hgap_to_search=803.0 overlap_area=0.0
+  failed: x=580 y=351 w=70 h=36 | hgap_to_search=728.0 overlap_area=0.0
+  toolbar rows (above filter):
+    y=212.0..248.0 n=9
+    y=222.0..238.0 n=2
+    next text y=256 -> gap from last ctrl bottom 248: 8.0
+  interactive overlaps=0

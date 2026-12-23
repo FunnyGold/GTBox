@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.52" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.53" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -823,78 +823,78 @@
                     <Grid Margin="0,0,0,2">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <WrapPanel Grid.Column="0" Orientation="Horizontal">
-                            <Button Command="{Binding ExtractCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,6" ToolTip="从游戏文件提取文本到当前项目（已有项目会先确认；保留已有译文）" AutomationProperties.Name="提取文本">
+                            <Button Command="{Binding ExtractCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,8" ToolTip="从游戏文件提取文本到当前项目（已有项目会先确认；保留已有译文）" AutomationProperties.Name="提取文本">
                                 <TextBlock Text="提取文本" Foreground="#FFFFFF" FontWeight="Bold"/>
                             </Button>
-                            <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,6" ToolTip="把当前项目里待翻译的条目交给翻译队列" AutomationProperties.Name="开始翻译">
+                            <Button Command="{Binding TranslateCommand}" Style="{StaticResource CButtonSignal}" Margin="0,0,8,8" ToolTip="把当前项目里待翻译的条目交给翻译队列" AutomationProperties.Name="开始翻译">
                                 <TextBlock Text="开始翻译" Foreground="#FFFFFF" FontWeight="Bold"/>
                             </Button>
-                            <Button Command="{Binding StopCommand}" Style="{StaticResource CButtonPaper}" Margin="0,0,8,6" ToolTip="停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）" AutomationProperties.Name="停止翻译">
+                            <Button Command="{Binding StopCommand}" Style="{StaticResource CButtonPaper}" Margin="0,0,8,8" ToolTip="停止正在进行的翻译/提取等耗时操作（只在忙碌时可点）" AutomationProperties.Name="停止翻译">
                                 <TextBlock Text="停止" Foreground="#C8251C" FontWeight="Bold"/>
                             </Button>
-                            <Button Command="{Binding TogglePauseTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,6" ToolTip="翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续。" AutomationProperties.Name="暂停或继续翻译">
+                            <Button Command="{Binding TogglePauseTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,8" ToolTip="翻译/队列运行中：当前在途请求收尾后暂停发起新批，已译结果保存；再次点击从剩余条目继续。" AutomationProperties.Name="暂停或继续翻译">
                                 <TextBlock Text="暂停 / 继续" Foreground="#17140F" FontWeight="Bold"/>
                             </Button>
-                            <Button x:Name="RetranslateButton" Click="OnRetranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#C8251C" Margin="0,0,8,6" ToolTip="重新翻译已有译文：勾选/按住 Ctrl、Shift 可只重译所选；未选择时按当前筛选范围重译。会先备份项目并快照旧译文，失败/停止保留旧译文，可能消耗额度。" AutomationProperties.AutomationId="RetranslateButton" AutomationProperties.Name="重新翻译">
+                            <Button x:Name="RetranslateButton" Click="OnRetranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#C8251C" Margin="0,0,8,8" ToolTip="重新翻译已有译文：勾选/按住 Ctrl、Shift 可只重译所选；未选择时按当前筛选范围重译。会先备份项目并快照旧译文，失败/停止保留旧译文，可能消耗额度。" AutomationProperties.AutomationId="RetranslateButton" AutomationProperties.Name="重新翻译">
                                 <TextBlock x:Name="RetranslateButtonLabel" Text="重新翻译…" Foreground="#C8251C" FontWeight="Bold"/>
                             </Button>
-                            <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,6" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>
+                            <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,8" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>
                         </WrapPanel>
                         <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                            <Button Command="{Binding ApplyCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,6,6" ToolTip="把当前项目译文写回游戏文件（会先确认并自动备份；写回后是改文件，不是运行时注入）" AutomationProperties.Name="写回游戏文件">
+                            <Button Command="{Binding ApplyCommand}" Style="{StaticResource CButtonInk}" Margin="0,0,8,8" ToolTip="把当前项目译文写回游戏文件（会先确认并自动备份；写回后是改文件，不是运行时注入）" AutomationProperties.Name="写回游戏文件">
                                 <TextBlock Text="写回游戏文件…" Foreground="#FFFFFF" FontWeight="Bold"/>
                             </Button>
-                            <Button Command="{Binding UndoPatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,6" ToolTip="撤销最近一次写回（使用写回前自动备份；只在存在写回备份时可用）" AutomationProperties.Name="撤销上次写回">
+                            <Button Command="{Binding UndoPatchCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,8" ToolTip="撤销最近一次写回（使用写回前自动备份；只在存在写回备份时可用）" AutomationProperties.Name="撤销上次写回">
                                 <TextBlock Text="撤销上次写回" Foreground="#17140F"/>
                             </Button>
-                            <Button Command="{Binding RestoreLatestCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,0,6" ToolTip="用最近一次备份还原游戏文件（会先确认）" AutomationProperties.Name="还原最近备份">
+                            <Button Command="{Binding RestoreLatestCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,0,8" ToolTip="用最近一次备份还原游戏文件（会先确认）" AutomationProperties.Name="还原最近备份">
                                 <TextBlock Text="还原最近备份…" Foreground="#17140F"/>
                             </Button>
                         </WrapPanel>
                     </Grid>
                     <!-- 次级辅助工具栏：整包/重复 | 地图队列/查找替换/剪贴板/OCR/截图/预估 | 翻译记忆/补丁仅精确匹配/队列摘要。 -->
                     <WrapPanel Orientation="Horizontal" Margin="0,8,0,0">
-                        <Button Command="{Binding WholePackTranslateCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="整包翻译：一份数据文件的文本合并成较少请求，模型能看到整段上下文；失败会自动二分重试（会先确认，再调用翻译引擎并在翻完询问是否回写）" AutomationProperties.Name="整包翻译">
+                        <Button Command="{Binding WholePackTranslateCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="整包翻译：一份数据文件的文本合并成较少请求，模型能看到整段上下文；失败会自动二分重试（会先确认，再调用翻译引擎并在翻完询问是否回写）" AutomationProperties.Name="整包翻译">
                             <TextBlock Text="整包翻译…" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="扫描当前项目里原文相同的重复条目，已有译文可用于补齐" AutomationProperties.Name="扫描重复原文">
+                        <Button Command="{Binding ScanDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="扫描当前项目里原文相同的重复条目，已有译文可用于补齐" AutomationProperties.Name="扫描重复原文">
                             <TextBlock Text="扫描重复原文" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding FillDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="把重复原文里已有的译文补齐到同原文的空译文条目（不调用模型）" AutomationProperties.Name="补齐重复译文">
+                        <Button Command="{Binding FillDuplicatesCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="把重复原文里已有的译文补齐到同原文的空译文条目（不调用模型）" AutomationProperties.Name="补齐重复译文">
                             <TextBlock Text="补齐重复译文" Foreground="#17140F"/>
                         </Button>
-                        <TextBlock Text="{Binding DuplicateStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,10,4" MaxWidth="260" TextTrimming="CharacterEllipsis" ToolTip="{Binding DuplicateStatus}"/>
-                        <Border Width="2" Background="#17140F" Margin="0,1,10,5"/>
-                        <Button x:Name="QueueMapToggleButton" Click="OnToggleQueueMapPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="展开/收起地图选择与翻译队列面板（按地图翻译、入队、开始队列、自动回写）" AutomationProperties.Name="展开地图与队列面板">
+                        <TextBlock Text="{Binding DuplicateStatus}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,10,8" MaxWidth="260" TextTrimming="CharacterEllipsis" ToolTip="{Binding DuplicateStatus}"/>
+                        <Border Width="2" Height="26" VerticalAlignment="Center" Background="#17140F" Margin="0,0,10,8"/>
+                        <Button x:Name="QueueMapToggleButton" Click="OnToggleQueueMapPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="展开/收起地图选择与翻译队列面板（按地图翻译、入队、开始队列、自动回写）" AutomationProperties.Name="展开地图与队列面板">
                             <TextBlock Text="地图与队列…" Foreground="#17140F"/>
                         </Button>
-                        <Button x:Name="ProofreadToggleButton" Click="OnToggleProofreadPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）" AutomationProperties.Name="展开查找替换面板">
+                        <Button x:Name="ProofreadToggleButton" Click="OnToggleProofreadPanelClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="展开/收起校对安全网（查找替换预览、应用、撤销；撤销上条译文编辑）" AutomationProperties.Name="展开查找替换面板">
                             <TextBlock Text="查找替换…" Foreground="#17140F"/>
                         </Button>
-                        <Button Click="OnClipboardTranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="剪贴板翻译：读取剪贴板文本→用当前引擎/术语/缓存/预算翻译→显示可复制的悬浮译文窗口。全局热键 Ctrl+Alt+Shift+F9（不读屏幕、不写游戏文件）" AutomationProperties.Name="剪贴板翻译">
+                        <Button Click="OnClipboardTranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="剪贴板翻译：读取剪贴板文本→用当前引擎/术语/缓存/预算翻译→显示可复制的悬浮译文窗口。全局热键 Ctrl+Alt+Shift+F9（不读屏幕、不写游戏文件）" AutomationProperties.Name="剪贴板翻译">
                             <TextBlock Text="剪贴板翻译" Foreground="#17140F"/>
                         </Button>
-                        <TextBlock Text="OCR 语言" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,4,4"/>
-                        <ComboBox x:Name="OcrLanguageCombo" Style="{StaticResource CCombo}" Width="112" SelectedIndex="0" Margin="0,0,5,4" VerticalAlignment="Center" ToolTip="截图取词使用的 OCR 语言（显式选择，不按错误语言识别；会同步翻译源语言）" AutomationProperties.Name="截图OCR语言">
+                        <TextBlock Text="OCR 语言" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="2,0,4,8"/>
+                        <ComboBox x:Name="OcrLanguageCombo" Style="{StaticResource CCombo}" Width="112" SelectedIndex="0" Margin="0,0,6,8" VerticalAlignment="Center" ToolTip="截图取词使用的 OCR 语言（显式选择，不按错误语言识别；会同步翻译源语言）" AutomationProperties.Name="截图OCR语言">
                             <ComboBoxItem Content="日语 ja-JP" Tag="ja-JP" Foreground="#17140F"/>
                             <ComboBoxItem Content="英语 en-US" Tag="en-US" Foreground="#17140F"/>
                             <ComboBoxItem Content="中文 zh-CN" Tag="zh-CN" Foreground="#17140F"/>
                         </ComboBox>
-                        <Button Click="OnScreenshotOcrClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="截图取词翻译：全屏遮罩框选区域→Windows OCR 识别→复用引擎/术语/缓存/预算翻译→浮窗可修改 OCR 原文后重译。也可按 Ctrl+Alt+Shift+F8（只截你框选的区域，不自动保存图片/不写游戏文件）" AutomationProperties.Name="截图取词翻译">
+                        <Button Click="OnScreenshotOcrClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="截图取词翻译：全屏遮罩框选区域→Windows OCR 识别→复用引擎/术语/缓存/预算翻译→浮窗可修改 OCR 原文后重译。也可按 Ctrl+Alt+Shift+F8（只截你框选的区域，不自动保存图片/不写游戏文件）" AutomationProperties.Name="截图取词翻译">
                             <TextBlock Text="截图取词…" Foreground="#17140F"/>
                         </Button>
-                        <Button Command="{Binding EstimateTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,4" ToolTip="开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置）" AutomationProperties.Name="预估翻译费用">
+                        <Button Command="{Binding EstimateTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,6,8" ToolTip="开跑前预估本轮请求数/tokens/费用/耗时（只读本地计算：不调用模型、不产生费用、不改项目/设置）" AutomationProperties.Name="预估翻译费用">
                             <TextBlock Text="预估费用…" Foreground="#17140F"/>
                         </Button>
-                        <TextBlock Text="{Binding TranslationEstimateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,4" MaxWidth="240" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationEstimateDetailText}" AutomationProperties.Name="翻译费用预估结果"/>
-                        <Border Width="2" Background="#17140F" Margin="0,1,10,5"/>
-                        <CheckBox x:Name="GamePatchExactOnlyCheckBox" Style="{StaticResource CCheck}" IsChecked="{Binding GamePatchExactOnly, Mode=TwoWay}" Margin="2,0,8,4" VerticalAlignment="Center" ToolTip="汉化补丁导入策略：默认不勾选=精确匹配优先，未命中再按相同原文回填；勾选=仅精确匹配（File+Locator），未精确命中不回退按原文回填。仅本次会话有效，重启默认关闭" AutomationProperties.Name="汉化补丁导入仅精确匹配">
+                        <TextBlock Text="{Binding TranslationEstimateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,8" MaxWidth="240" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationEstimateDetailText}" AutomationProperties.Name="翻译费用预估结果"/>
+                        <Border Width="2" Height="26" VerticalAlignment="Center" Background="#17140F" Margin="0,0,10,8"/>
+                        <CheckBox x:Name="GamePatchExactOnlyCheckBox" Style="{StaticResource CCheck}" IsChecked="{Binding GamePatchExactOnly, Mode=TwoWay}" Margin="2,0,8,8" VerticalAlignment="Center" ToolTip="汉化补丁导入策略：默认不勾选=精确匹配优先，未命中再按相同原文回填；勾选=仅精确匹配（File+Locator），未精确命中不回退按原文回填。仅本次会话有效，重启默认关闭" AutomationProperties.Name="汉化补丁导入仅精确匹配">
                             <TextBlock Text="补丁仅精确匹配" Foreground="#17140F" FontSize="10.5"/>
                         </CheckBox>
-                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding TmEnabled, Mode=TwoWay}" Margin="2,0,8,4" VerticalAlignment="Center" ToolTip="{Binding TmStatusText}" AutomationProperties.Name="启用翻译记忆">
+                        <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding TmEnabled, Mode=TwoWay}" Margin="2,0,8,8" VerticalAlignment="Center" ToolTip="{Binding TmStatusText}" AutomationProperties.Name="启用翻译记忆">
                             <TextBlock Text="启用翻译记忆" Foreground="#17140F" FontSize="10.5"/>
                         </CheckBox>
-                        <TextBlock Text="{Binding QueueSummaryText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,0,4" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding QueueSummaryText}"/>
+                        <TextBlock Text="{Binding QueueSummaryText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,0,8" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding QueueSummaryText}"/>
                     </WrapPanel>
                     <!-- 地图与队列面板：新 Shell 曾无入口；直接复用已有 Maps/TranslationQueue/命令，不新增后端。 -->
                     <Border x:Name="QueueMapPanel" Visibility="Collapsed" Margin="0,8,0,0" Background="#EFE6D4" BorderBrush="#17140F" BorderThickness="2" Padding="10,8"
@@ -1018,15 +1018,16 @@
                                 <Grid Grid.Row="1" Margin="0,12,0,0">
                                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                                     <Grid Grid.Row="0" Margin="0,0,0,6">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button Tag="0" Click="OnTranslateFilterClick" Style="{StaticResource CButtonInk}" Margin="0,0,5,0"><TextBlock x:Name="TranslateAllChipText" Text="全部" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
-                                            <Button Tag="1" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,0"><TextBlock x:Name="TranslatePendingChipText" Text="待翻译" Foreground="#17140F"/></Button>
-                                            <Button Tag="2" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,0"><TextBlock x:Name="TranslateDoneChipText" Text="已翻译" Foreground="#17140F"/></Button>
-                                            <Button Tag="3" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock x:Name="TranslateFailedChipText" Text="失败" Foreground="#17140F"/></Button>
-                                        </StackPanel>
-                            <TextBox x:Name="TranslateSearchBox" HorizontalAlignment="Right" Width="200" Style="{StaticResource CSearchBox}" TextChanged="OnTranslateSearchChanged" ToolTip="搜索原文 / 译文" Tag="搜索原文或译文"
-                                     AutomationProperties.Name="搜索原文或译文"/>
-                        </Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <WrapPanel Grid.Column="0" Orientation="Horizontal">
+                                            <Button Tag="0" Click="OnTranslateFilterClick" Style="{StaticResource CButtonInk}" Margin="0,0,5,8"><TextBlock x:Name="TranslateAllChipText" Text="全部" Foreground="#FFFFFF" FontWeight="Bold"/></Button>
+                                            <Button Tag="1" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,8"><TextBlock x:Name="TranslatePendingChipText" Text="待翻译" Foreground="#17140F"/></Button>
+                                            <Button Tag="2" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,8"><TextBlock x:Name="TranslateDoneChipText" Text="已翻译" Foreground="#17140F"/></Button>
+                                            <Button Tag="3" Click="OnTranslateFilterClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,5,8"><TextBlock x:Name="TranslateFailedChipText" Text="失败" Foreground="#17140F"/></Button>
+                                        </WrapPanel>
+                                        <TextBox Grid.Column="1" x:Name="TranslateSearchBox" Width="200" Margin="8,0,0,0" VerticalAlignment="Top" Style="{StaticResource CSearchBox}" TextChanged="OnTranslateSearchChanged" ToolTip="搜索原文 / 译文" Tag="搜索原文或译文"
+                                                 AutomationProperties.Name="搜索原文或译文"/>
+                                    </Grid>
                         <TextBlock x:Name="TranslateLimitHint" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,4" Foreground="#C8251C" FontSize="10" FontWeight="Bold"/>
                                     <Grid Grid.Row="2" Margin="0,4,0,4">
                                     <Grid.ColumnDefinitions>
