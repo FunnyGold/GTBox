@@ -1,0 +1,32 @@
+{
+    "verifier":  "r45-startup-loading",
+    "mode":  "Fail",
+    "engine":  "WOLF",
+    "round":  "1",
+    "status":  "completed",
+    "reconstructedFrom":  "run-fail-wolf-console.txt (原脚本全部真实checks已PASS后cleanup阶段自动化卡住，未写原summary；仅据console原始输出重构)",
+    "checks":  [
+                   {
+                       "id":  "fail-triggered-kill-own-game-during-loading",
+                       "ok":  true,
+                       "detail":  "killed=True pid=6808 stage=启动游戏并等待主窗口… progress=30 triggerMs=746 loaderFirst=746 hostOnScreenBefore=False"
+                   },
+                   {
+                       "id":  "fail-loading-shows-readable-error-or-closes-with-feedback",
+                       "ok":  true,
+                       "detail":  "loadingStillVisible=True dialogs=0; 启动失败：游戏启动后退出了（exit=-1）… 关闭后可在 GTBox 重新点「注入运行」重试；不会残留未完成的宿主窗口; button 关闭"
+                   },
+                   {
+                       "id":  "fail-no-empty-nativehost-on-screen",
+                       "ok":  true,
+                       "detail":  "hostOnScreenBefore=False hostOnScreenAfter=False"
+                   },
+                   {
+                       "id":  "fail-no-own-game-residual-main-alive",
+                       "ok":  true,
+                       "detail":  "residual=[] mainAlive=True killPidAlive=False"
+                   }
+               ],
+    "errorText":  "启动失败：游戏启动后退出了（exit=-1），可能缺运行库或被安全软件拦下（启动器退出后宽限内未发现本次新出现的同根子进程）。关闭后可在 GTBox 重新点「注入运行」重试；不会残留未完成的宿主窗口。",
+    "finishedAt":  "2026-12-24T05:05:05+08:00"
+}

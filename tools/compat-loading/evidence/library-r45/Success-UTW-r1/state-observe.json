@@ -1,0 +1,248 @@
+{
+    "inject":  {
+                   "clicked":  true,
+                   "at":  "2026-12-24T04:57:53.799+08:00",
+                   "ms":  1798059473799
+               },
+    "totalObserveMs":  17868,
+    "loaderShownMs":  875,
+    "loadingClosedMs":  16118,
+    "hostOnScreenFirstMs":  16118,
+    "gameFirstMs":  875,
+    "loadingClosedAfterHostMs":  0,
+    "hostOnScreenDuringLoading":  false,
+    "firstLoading":  {
+                         "ms":  875,
+                         "loading":  true,
+                         "loadingTitle":  "GTBox · 启动加载",
+                         "loadingRect":  [
+                                             720,
+                                             416,
+                                             480,
+                                             248
+                                         ],
+                         "stage":  "启动游戏并等待主窗口…",
+                         "progress":  30,
+                         "cancelButton":  {
+                                              "name":  null,
+                                              "aid":  null,
+                                              "type":  null,
+                                              "cls":  null,
+                                              "enabled":  null,
+                                              "left":  null,
+                                              "top":  null,
+                                              "width":  null,
+                                              "height":  null
+                                          },
+                         "loadingTexts":  [
+                                              "GTBox · 启动加载",
+                                              "关闭加载窗口",
+                                              "×",
+                                              "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                              "启动游戏并等待主窗口…",
+                                              "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                              "取消启动"
+                                          ],
+                         "hostVisible":  false,
+                         "hostOnScreen":  false,
+                         "hostWindows":  [
+
+                                         ],
+                         "hostOnScreenWindows":  [
+
+                                                 ],
+                         "mainVisible":  true,
+                         "overlayVisible":  false,
+                         "gamePids":  [
+                                          948
+                                      ],
+                         "workArea":  [
+                                          0,
+                                          0,
+                                          1920,
+                                          1080
+                                      ]
+                     },
+    "stages":  [
+                   {
+                       "ms":  875,
+                       "stage":  "启动游戏并等待主窗口…",
+                       "progress":  30
+                   },
+                   {
+                       "ms":  4283,
+                       "stage":  "嵌入游戏窗口…",
+                       "progress":  65
+                   },
+                   {
+                       "ms":  11143,
+                       "stage":  "等待游戏启动就绪…",
+                       "progress":  80
+                   },
+                   {
+                       "ms":  13596,
+                       "stage":  "等待游戏画面稳定…",
+                       "progress":  80
+                   }
+               ],
+    "timeline":  [
+                     {
+                         "ms":  15427,
+                         "loading":  true,
+                         "loadingTitle":  "GTBox · 启动加载",
+                         "loadingRect":  [
+                                             720,
+                                             416,
+                                             480,
+                                             248
+                                         ],
+                         "stage":  "",
+                         "progress":  null,
+                         "cancelButton":  null,
+                         "loadingTexts":  {
+
+                                          },
+                         "hostVisible":  true,
+                         "hostOnScreen":  false,
+                         "hostWindows":  [
+                                             {
+                                                 "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                 "rect":  [
+                                                              -32000,
+                                                              -32000,
+                                                              1280,
+                                                              860
+                                                          ],
+                                                 "hwnd":  "0x5608A8"
+                                             }
+                                         ],
+                         "hostOnScreenWindows":  [
+
+                                                 ],
+                         "mainVisible":  true,
+                         "overlayVisible":  false,
+                         "gamePids":  [
+                                          948
+                                      ],
+                         "workArea":  [
+                                          0,
+                                          0,
+                                          1920,
+                                          1080
+                                      ]
+                     },
+                     {
+                         "ms":  16118,
+                         "loading":  false,
+                         "loadingTitle":  "",
+                         "loadingRect":  null,
+                         "stage":  "",
+                         "progress":  null,
+                         "cancelButton":  null,
+                         "loadingTexts":  {
+
+                                          },
+                         "hostVisible":  true,
+                         "hostOnScreen":  true,
+                         "hostWindows":  [
+                                             {
+                                                 "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                 "rect":  [
+                                                              320,
+                                                              110,
+                                                              1280,
+                                                              860
+                                                          ],
+                                                 "hwnd":  "0x5608A8"
+                                             }
+                                         ],
+                         "hostOnScreenWindows":  [
+                                                     {
+                                                         "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                         "rect":  [
+                                                                      320,
+                                                                      110,
+                                                                      1280,
+                                                                      860
+                                                                  ],
+                                                         "hwnd":  "0x5608A8"
+                                                     }
+                                                 ],
+                         "mainVisible":  true,
+                         "overlayVisible":  true,
+                         "gamePids":  [
+                                          948
+                                      ],
+                         "workArea":  [
+                                          0,
+                                          0,
+                                          1920,
+                                          1080
+                                      ]
+                     }
+                 ],
+    "finalSample":  {
+                        "ms":  16692,
+                        "loading":  false,
+                        "loadingTitle":  "",
+                        "loadingRect":  null,
+                        "stage":  "",
+                        "progress":  null,
+                        "cancelButton":  null,
+                        "loadingTexts":  {
+
+                                         },
+                        "hostVisible":  true,
+                        "hostOnScreen":  true,
+                        "hostWindows":  [
+                                            {
+                                                "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                "rect":  [
+                                                             320,
+                                                             110,
+                                                             1280,
+                                                             860
+                                                         ],
+                                                "hwnd":  "0x5608A8"
+                                            }
+                                        ],
+                        "hostOnScreenWindows":  [
+                                                    {
+                                                        "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                        "rect":  [
+                                                                     320,
+                                                                     110,
+                                                                     1280,
+                                                                     860
+                                                                 ],
+                                                        "hwnd":  "0x5608A8"
+                                                    }
+                                                ],
+                        "mainVisible":  true,
+                        "overlayVisible":  true,
+                        "gamePids":  [
+                                         948
+                                     ],
+                        "workArea":  [
+                                         0,
+                                         0,
+                                         1920,
+                                         1080
+                                     ]
+                    },
+    "hostVisibleAfter":  true,
+    "hostWindow":  {
+                       "hwnd":  "0x5608A8",
+                       "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                       "rect":  [
+                                    320,
+                                    110,
+                                    1280,
+                                    860
+                                ]
+                   },
+    "overlayVisible":  true,
+    "loadingShotSaved":  true,
+    "readyShotSaved":  true,
+    "timedOut":  false
+}

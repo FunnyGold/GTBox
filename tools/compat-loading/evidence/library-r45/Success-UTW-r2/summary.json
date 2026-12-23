@@ -1,0 +1,360 @@
+{
+    "verifier":  "r45-startup-loading",
+    "mode":  "Success",
+    "engine":  "UTW",
+    "round":  "2",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T04:58:26.141+08:00",
+    "envOverride":  "",
+    "checks":  [
+                   {
+                       "id":  "loading-window-visible-with-stage-progress-cancel",
+                       "ok":  true,
+                       "detail":  "firstLoading ms=911 title=\u0027GTBox · 启动加载\u0027 rect=720,416,480,248 onScreen=True stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 cancel=|enabled= mainVisible=True"
+                   },
+                   {
+                       "id":  "nativehost-not-on-screen-while-loading",
+                       "ok":  true,
+                       "detail":  "hostOnScreenDuringLoading=False firstLoading.hostOnScreen=False firstLoading.hostWindows="
+                   },
+                   {
+                       "id":  "loading-stages-or-progress-changed",
+                       "ok":  true,
+                       "detail":  "distinctStages=[启动游戏并等待主窗口… | 嵌入游戏窗口… | 等待游戏启动就绪… | 等待游戏画面稳定…] stageEvents=911ms:启动游戏并等待主窗口…@30; 4753ms:嵌入游戏窗口…@65; 10196ms:等待游戏启动就绪…@80; 12423ms:等待游戏画面稳定…@80"
+                   },
+                   {
+                       "id":  "loading-closed-and-nativehost-visible-onscreen-after-ready",
+                       "ok":  true,
+                       "detail":  "hostOnScreenFirstMs=14520 loadingClosedMs=13668 loadingClosedAfterHostMs=-852 finalLoading=False host=GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping) rect=320,110,1280,860"
+                   },
+                   {
+                       "id":  "ready-host-overlay-visible-has-endgame",
+                       "ok":  true,
+                       "detail":  "overlayVisibleAfterObserve=True names=[GTBOX · 运行覆盖层 | UTW Kuros Room 0.5.2 (Unreal Shipping) | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]"
+                   },
+                   {
+                       "id":  "ready-host-align-1to1",
+                       "ok":  true,
+                       "detail":  "aligned=192,109,1536,863 area=200,139,1520,825 game=200,139,1520,825,1520,825 namesHasEnd=True"
+                   },
+                   {
+                       "id":  "normal-close-ends-own-game-returns-main-resid0",
+                       "ok":  true,
+                       "detail":  "sent=True gameGoneMs=2693 hostGoneMs=2880 mainFgMs=2880 appAlive=True residual=[]"
+                   }
+               ],
+    "observe":  {
+                    "loaderShownMs":  911,
+                    "loadingClosedMs":  13668,
+                    "hostOnScreenFirstMs":  14520,
+                    "gameFirstMs":  911,
+                    "totalObserveMs":  16778,
+                    "loadingClosedAfterHostMs":  -852,
+                    "hostOnScreenDuringLoading":  false,
+                    "stages":  [
+                                   {
+                                       "ms":  911,
+                                       "stage":  "启动游戏并等待主窗口…",
+                                       "progress":  30
+                                   },
+                                   {
+                                       "ms":  4753,
+                                       "stage":  "嵌入游戏窗口…",
+                                       "progress":  65
+                                   },
+                                   {
+                                       "ms":  10196,
+                                       "stage":  "等待游戏启动就绪…",
+                                       "progress":  80
+                                   },
+                                   {
+                                       "ms":  12423,
+                                       "stage":  "等待游戏画面稳定…",
+                                       "progress":  80
+                                   }
+                               ],
+                    "hostWindow":  {
+                                       "hwnd":  "0x5708A8",
+                                       "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                       "rect":  [
+                                                    320,
+                                                    110,
+                                                    1280,
+                                                    860
+                                                ]
+                                   },
+                    "overlayVisible":  true,
+                    "loadingShotSaved":  true,
+                    "readyShotSaved":  true,
+                    "timedOut":  false,
+                    "firstLoading":  {
+                                         "ms":  911,
+                                         "loading":  "GTBox · 启动加载",
+                                         "rect":  [
+                                                      720,
+                                                      416,
+                                                      480,
+                                                      248
+                                                  ],
+                                         "stage":  "启动游戏并等待主窗口…",
+                                         "progress":  30,
+                                         "cancelButton":  {
+                                                              "name":  null,
+                                                              "aid":  null,
+                                                              "type":  null,
+                                                              "cls":  null,
+                                                              "enabled":  null,
+                                                              "left":  null,
+                                                              "top":  null,
+                                                              "width":  null,
+                                                              "height":  null
+                                                          },
+                                         "texts":  [
+                                                       "GTBox · 启动加载",
+                                                       "关闭加载窗口",
+                                                       "×",
+                                                       "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                       "启动游戏并等待主窗口…",
+                                                       "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                                       "取消启动"
+                                                   ],
+                                         "hostOnScreen":  false,
+                                         "mainVisible":  true
+                                     },
+                    "timeline":  [
+                                     {
+                                         "ms":  13668,
+                                         "loading":  false,
+                                         "loadingTitle":  "",
+                                         "loadingRect":  null,
+                                         "stage":  "",
+                                         "progress":  null,
+                                         "cancelButton":  null,
+                                         "loadingTexts":  {
+
+                                                          },
+                                         "hostVisible":  true,
+                                         "hostOnScreen":  false,
+                                         "hostWindows":  [
+                                                             {
+                                                                 "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                                 "rect":  [
+                                                                              -32000,
+                                                                              -32000,
+                                                                              1280,
+                                                                              860
+                                                                          ],
+                                                                 "hwnd":  "0x5708A8"
+                                                             }
+                                                         ],
+                                         "hostOnScreenWindows":  [
+
+                                                                 ],
+                                         "mainVisible":  true,
+                                         "overlayVisible":  false,
+                                         "gamePids":  [
+                                                          1632
+                                                      ],
+                                         "workArea":  [
+                                                          0,
+                                                          0,
+                                                          1920,
+                                                          1080
+                                                      ]
+                                     },
+                                     {
+                                         "ms":  14520,
+                                         "loading":  false,
+                                         "loadingTitle":  "",
+                                         "loadingRect":  null,
+                                         "stage":  "",
+                                         "progress":  null,
+                                         "cancelButton":  null,
+                                         "loadingTexts":  {
+
+                                                          },
+                                         "hostVisible":  true,
+                                         "hostOnScreen":  true,
+                                         "hostWindows":  [
+                                                             {
+                                                                 "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                                 "rect":  [
+                                                                              320,
+                                                                              110,
+                                                                              1280,
+                                                                              860
+                                                                          ],
+                                                                 "hwnd":  "0x5708A8"
+                                                             }
+                                                         ],
+                                         "hostOnScreenWindows":  [
+                                                                     {
+                                                                         "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                                         "rect":  [
+                                                                                      320,
+                                                                                      110,
+                                                                                      1280,
+                                                                                      860
+                                                                                  ],
+                                                                         "hwnd":  "0x5708A8"
+                                                                     }
+                                                                 ],
+                                         "mainVisible":  true,
+                                         "overlayVisible":  true,
+                                         "gamePids":  [
+                                                          1632
+                                                      ],
+                                         "workArea":  [
+                                                          0,
+                                                          0,
+                                                          1920,
+                                                          1080
+                                                      ]
+                                     }
+                                 ]
+                },
+    "overlay":  {
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "hasEndGame":  true,
+                    "hasDisconnect":  false,
+                    "aligned":  [
+                                    192,
+                                    109,
+                                    1536,
+                                    863
+                                ],
+                    "area":  [
+                                 200,
+                                 139,
+                                 1520,
+                                 825
+                             ],
+                    "game":  [
+                                 200,
+                                 139,
+                                 1520,
+                                 825,
+                                 1520,
+                                 825
+                             ],
+                    "alignOK":  true,
+                    "closeSent":  true,
+                    "gameGoneMs":  2693,
+                    "hostGoneMs":  2880,
+                    "mainForegroundMs":  2880,
+                    "appAlive":  true,
+                    "residualPids":  [
+
+                                     ],
+                    "cleanup":  {
+
+                                }
+                },
+    "aligned":  {
+                    "appAlive":  true,
+                    "gameGoneMs":  2693,
+                    "closeSent":  true,
+                    "aligned":  [
+                                    192,
+                                    109,
+                                    1536,
+                                    863
+                                ],
+                    "game":  [
+                                 200,
+                                 139,
+                                 1520,
+                                 825,
+                                 1520,
+                                 825
+                             ],
+                    "alignOK":  true,
+                    "residualPids":  [
+
+                                     ],
+                    "hasDisconnect":  false,
+                    "area":  [
+                                 200,
+                                 139,
+                                 1520,
+                                 825
+                             ],
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "mainForegroundMs":  2880,
+                    "hostGoneMs":  2880,
+                    "hasEndGame":  true
+                },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGtbox":  [
+
+                                   ],
+                    "otherGame":  [
+
+                                  ]
+                },
+    "events":  [
+                   "04:58:27.525 [Success-UTW-r2] H=1.87.60+7f68684f16f009e114524986ce636aefafd691ed sha=3EE436F9FA146DAF0E0F38B2031AEB89C15B7BDF4D800593A48B8B272FC5D119 envOverride=\u0027\u0027",
+                   "04:58:30.680 [Success-UTW-r2] H PID=9260 main=0x90AC2",
+                   "04:58:49.237 CHECK loading-window-visible-with-stage-progress-cancel=True :: firstLoading ms=911 title=\u0027GTBox · 启动加载\u0027 rect=720,416,480,248 onScreen=True stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 cancel=|enabled= mainVisible=True",
+                   "04:58:49.241 CHECK nativehost-not-on-screen-while-loading=True :: hostOnScreenDuringLoading=False firstLoading.hostOnScreen=False firstLoading.hostWindows=",
+                   "04:58:49.252 CHECK loading-stages-or-progress-changed=True :: distinctStages=[启动游戏并等待主窗口… | 嵌入游戏窗口… | 等待游戏启动就绪… | 等待游戏画面稳定…] stageEvents=911ms:启动游戏并等待主窗口…@30; 4753ms:嵌入游戏窗口…@65; 10196ms:等待游戏启动就绪…@80; 12423ms:等待游戏画面稳定…@80",
+                   "04:58:49.266 CHECK loading-closed-and-nativehost-visible-onscreen-after-ready=True :: hostOnScreenFirstMs=14520 loadingClosedMs=13668 loadingClosedAfterHostMs=-852 finalLoading=False host=GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping) rect=320,110,1280,860",
+                   "04:59:01.052 CHECK ready-host-overlay-visible-has-endgame=True :: overlayVisibleAfterObserve=True names=[GTBOX · 运行覆盖层 | UTW Kuros Room 0.5.2 (Unreal Shipping) | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]",
+                   "04:59:01.057 CHECK ready-host-align-1to1=True :: aligned=192,109,1536,863 area=200,139,1520,825 game=200,139,1520,825,1520,825 namesHasEnd=True",
+                   "04:59:01.060 CHECK normal-close-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=2693 hostGoneMs=2880 mainFgMs=2880 appAlive=True residual=[]"
+               ],
+    "finishedAt":  "2026-12-24T04:59:01.674+08:00",
+    "hMeta":  {
+                  "fileVersion":  "1.87.60.0",
+                  "productVersion":  "1.87.60+7f68684f16f009e114524986ce636aefafd691ed",
+                  "sha256":  "3EE436F9FA146DAF0E0F38B2031AEB89C15B7BDF4D800593A48B8B272FC5D119",
+                  "mtime":  "2026-12-24 04:49:00"
+              }
+}

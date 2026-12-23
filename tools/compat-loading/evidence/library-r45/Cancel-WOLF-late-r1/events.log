@@ -1,0 +1,10 @@
+05:03:41.111 [Cancel-WOLF-late-r1] H=1.87.60+7f68684f16f009e114524986ce636aefafd691ed sha=3EE436F9FA146DAF0E0F38B2031AEB89C15B7BDF4D800593A48B8B272FC5D119 envOverride='GTBOX_LOADING_STABLE_MS=3000'
+05:03:44.051 [Cancel-WOLF-late-r1] H PID=19820 main=0x3502C8
+05:03:45.773 [Cancel-WOLF-late-r1] 注入运行 clicked=True timing=late envOverride='GTBOX_LOADING_STABLE_MS=3000'
+05:03:46.766 [Cancel-WOLF-late-r1] 加载窗首次可见 ms=920 title='GTBox · 启动加载' rect=720,416,480,248 stage='启动游戏并等待主窗口…' progress=30 cancel=取消启动 gamePids=[5992]
+05:03:50.305 [Cancel-WOLF-late-r1] 触发取消 ms=4029 stage='等待游戏启动就绪…' progress=80 gamePids=[5992] method=uia-button:取消启动|aid=LoadingCancelButton
+05:03:52.129 CHECK cancel-triggered-at-requested-stage=True :: timing=late triggerMs=4029 stage='等待游戏启动就绪…' progress=80 gamePids=[5992] method=uia-button:取消启动|aid=LoadingCancelButton
+05:03:52.132 CHECK cancel-no-nativehost-on-screen-during-loading=True :: hostOnScreenEver=False hostOnScreenDuringLoading=False
+05:03:52.147 CHECK cancel-closes-loading-own-game-no-residual-main-alive-foreground=True :: loaderGoneMs=1227 gameGoneMs=869 loaderStill=False residual=[] mainAlive=True mainFg=True hostVisible=False overlayVisible=False
+05:04:09.815 CHECK retry-after-cancel-succeeds-loading-host-visible=True :: loaderMs=789 hostFirstMs=8571 loadingClosedMs=8107 timedOut=False
+05:04:09.835 CHECK retry-host-overlay-align-close-normal-resid0=True :: hasEnd=True alignOK=True close=587/772/677 residual=0

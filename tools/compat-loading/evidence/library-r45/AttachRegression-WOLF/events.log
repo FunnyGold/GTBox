@@ -1,0 +1,8 @@
+05:11:41.482 [AttachRegression-WOLF] H=1.87.60+7f68684f16f009e114524986ce636aefafd691ed sha=3EE436F9FA146DAF0E0F38B2031AEB89C15B7BDF4D800593A48B8B272FC5D119 envOverride=''
+05:11:44.637 [AttachRegression-WOLF] H PID=1884 main=0x3708EC
+05:11:47.576 [AttachRegression-WOLF] 显式附加确认框已点确定 texts=[GTBOX /  · 通知 / 确认 / 检测到正在运行的游戏（将附加第一个候选，其余保持运行）： / 1. PID 19300 · 怴婯僎乕儉          F4:Change Display / F8:Change Info · 启动于 05:11:39 /  / 只会接管现有窗口和悬浮工具栏，不会重写游戏文件； / 如译文尚未写回，运行中的游戏不会因附加而自动出现译文。 / 运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。 / 取消或关闭只解除附加，不结束你已经打开的游戏。 /  / 继续附加…？ / 取消 / 确定]
+05:11:48.469 CHECK explicit-attach-shows-no-loading-window=True :: loadingEverSeen=False titles=[]
+05:11:48.481 CHECK explicit-attach-same-pid-hwnd-no-new-game=True :: hostSeen=True hostAtMs=817 childPid=19300 childHwnd=0x4309F0 prePid=19300 preHwnd=0x4309F0 pids=[19300]
+05:11:51.671 CHECK explicit-attach-overlay-disconnect-not-endgame=True :: disconnect='断开附加' hasEndGame=False
+05:11:56.115 CHECK explicit-attach-align-1to1=True :: clicked=True host=976x578 area=960x540 game=960x540
+05:11:58.807 CHECK explicit-attach-disconnect-MessageBox-Yes-keeps-original-visible=True :: clicked=True msgButtons=[是(Y),否(N)] msgAck=True alive=True topWins=1 hostGoneMs=501 mainFgMs=501 visibleMs=504 pids=[19300 -join ','] appAlive=True

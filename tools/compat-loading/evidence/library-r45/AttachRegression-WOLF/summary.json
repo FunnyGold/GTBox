@@ -1,0 +1,180 @@
+{
+    "verifier":  "r45-startup-loading",
+    "mode":  "AttachRegression",
+    "engine":  "WOLF",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T05:11:39.009+08:00",
+    "checks":  [
+                   {
+                       "id":  "explicit-attach-shows-no-loading-window",
+                       "ok":  true,
+                       "detail":  "loadingEverSeen=False titles=[]"
+                   },
+                   {
+                       "id":  "explicit-attach-same-pid-hwnd-no-new-game",
+                       "ok":  true,
+                       "detail":  "hostSeen=True hostAtMs=817 childPid=19300 childHwnd=0x4309F0 prePid=19300 preHwnd=0x4309F0 pids=[19300]"
+                   },
+                   {
+                       "id":  "explicit-attach-overlay-disconnect-not-endgame",
+                       "ok":  true,
+                       "detail":  "disconnect=\u0027断开附加\u0027 hasEndGame=False"
+                   },
+                   {
+                       "id":  "explicit-attach-align-1to1",
+                       "ok":  true,
+                       "detail":  "clicked=True host=976x578 area=960x540 game=960x540"
+                   },
+                   {
+                       "id":  "explicit-attach-disconnect-MessageBox-Yes-keeps-original-visible",
+                       "ok":  true,
+                       "detail":  "clicked=True msgButtons=[是(Y),否(N)] msgAck=True alive=True topWins=1 hostGoneMs=501 mainFgMs=501 visibleMs=504 pids=[19300 -join \u0027,\u0027] appAlive=True"
+                   }
+               ],
+    "preGame":  {
+                    "pid":  19300,
+                    "hwnd":  "0x4309F0",
+                    "rect":  [
+                                 464,
+                                 219,
+                                 976,
+                                 579
+                             ],
+                    "client":  [
+                                   960,
+                                   540
+                               ]
+                },
+    "loadingEverSeen":  false,
+    "attach":  {
+                   "hostSeen":  true,
+                   "hostAtMs":  817,
+                   "hostHwnd":  "0x5706A8",
+                   "hostTitle":  "GTBox · 変態兎頭巾",
+                   "hostRect":  [
+                                    320,
+                                    110,
+                                    1280,
+                                    860
+                                ],
+                   "embeddedPid":  19300,
+                   "embeddedHwnd":  "0x4309F0",
+                   "samePid":  true,
+                   "sameHwnd":  true,
+                   "gamePids":  [
+                                    19300
+                                ]
+               },
+    "overlay":  {
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "変態兎頭巾",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "断开附加",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "disconnect":  "断开附加",
+                    "hasEndGame":  false
+                },
+    "aligned":  {
+                    "host":  [
+                                 472,
+                                 251,
+                                 976,
+                                 578
+                             ],
+                    "area":  [
+                                 480,
+                                 281,
+                                 960,
+                                 540
+                             ],
+                    "game":  [
+                                 960,
+                                 540
+                             ],
+                    "alignOK":  true
+                },
+    "disconnect":  {
+                       "clicked":  true,
+                       "button":  "断开附加",
+                       "msgClass":  "#32770",
+                       "msgTexts":  [
+
+                                    ],
+                       "msgButtons":  [
+                                          "是(Y)",
+                                          "否(N)"
+                                      ],
+                       "msgAck":  true
+                   },
+    "afterDisconnect":  {
+                            "hostGoneMs":  501,
+                            "mainForegroundMs":  501,
+                            "visibleFoundMs":  504,
+                            "originalGameAlive":  true,
+                            "currentPids":  [
+                                                19300
+                                            ],
+                            "topWindowCount":  1,
+                            "topWindow":  {
+                                              "hwnd":  "0x4309F0",
+                                              "visible":  true,
+                                              "topLevel":  true,
+                                              "iconic":  false,
+                                              "rect":  [
+                                                           80,
+                                                           80,
+                                                           960,
+                                                           540
+                                                       ]
+                                          },
+                            "appAlive":  true
+                        },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGtbox":  [
+
+                                   ],
+                    "otherGame":  [
+
+                                  ]
+                },
+    "events":  [
+                   "05:11:41.482 [AttachRegression-WOLF] H=1.87.60+7f68684f16f009e114524986ce636aefafd691ed sha=3EE436F9FA146DAF0E0F38B2031AEB89C15B7BDF4D800593A48B8B272FC5D119 envOverride=\u0027\u0027",
+                   "05:11:44.637 [AttachRegression-WOLF] H PID=1884 main=0x3708EC",
+                   "05:11:47.576 [AttachRegression-WOLF] 显式附加确认框已点确定 texts=[GTBOX /  · 通知 / 确认 / 检测到正在运行的游戏（将附加第一个候选，其余保持运行）： / 1. PID 19300 · 怴婯僎乕儉          F4:Change Display / F8:Change Info · 启动于 05:11:39 /  / 只会接管现有窗口和悬浮工具栏，不会重写游戏文件； / 如译文尚未写回，运行中的游戏不会因附加而自动出现译文。 / 运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。 / 取消或关闭只解除附加，不结束你已经打开的游戏。 /  / 继续附加…？ / 取消 / 确定]",
+                   "05:11:48.469 CHECK explicit-attach-shows-no-loading-window=True :: loadingEverSeen=False titles=[]",
+                   "05:11:48.481 CHECK explicit-attach-same-pid-hwnd-no-new-game=True :: hostSeen=True hostAtMs=817 childPid=19300 childHwnd=0x4309F0 prePid=19300 preHwnd=0x4309F0 pids=[19300]",
+                   "05:11:51.671 CHECK explicit-attach-overlay-disconnect-not-endgame=True :: disconnect=\u0027断开附加\u0027 hasEndGame=False",
+                   "05:11:56.115 CHECK explicit-attach-align-1to1=True :: clicked=True host=976x578 area=960x540 game=960x540",
+                   "05:11:58.807 CHECK explicit-attach-disconnect-MessageBox-Yes-keeps-original-visible=True :: clicked=True msgButtons=[是(Y),否(N)] msgAck=True alive=True topWins=1 hostGoneMs=501 mainFgMs=501 visibleMs=504 pids=[19300 -join \u0027,\u0027] appAlive=True"
+               ],
+    "finishedAt":  "2026-12-24T05:11:59.440+08:00",
+    "hMeta":  {
+                  "fileVersion":  "1.87.60.0",
+                  "productVersion":  "1.87.60+7f68684f16f009e114524986ce636aefafd691ed",
+                  "sha256":  "3EE436F9FA146DAF0E0F38B2031AEB89C15B7BDF4D800593A48B8B272FC5D119",
+                  "mtime":  "2026-12-24 04:49:00"
+              }
+}

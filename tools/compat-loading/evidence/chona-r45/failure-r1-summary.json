@@ -1,0 +1,73 @@
+{
+    "verifier":  "chona-r45-loading",
+    "mode":  "failure",
+    "engine":  "WOLF",
+    "round":  1,
+    "timing":  "early",
+    "hostExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r45-startup-loading\\chona\\build-debug\\GTBox.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r45-startup-loading\\chona\\work\\failure-WOLF-r1\\data",
+    "startedAt":  "2026-12-24T04:42:46.475+08:00",
+    "checks":  {
+                   "failure-shows-readable-error":  true,
+                   "failure-no-host-revealed":  true,
+                   "failure-own-game-cleaned":  true,
+                   "failure-loading-closes":  true,
+                   "failure-main-alive":  true
+               },
+    "stages":  [
+
+               ],
+    "events":  [
+                   "04:42:50.543 H PID=19464 主窗=0x5809B6",
+                   "04:42:50.946 失败场景：点击注入运行后等待自有新Game出现并强杀（模拟游戏加载中退出）",
+                   "04:42:52.673 failure errorStage=\u0027启动失败：游戏在启动完成前退出。\u0027 loadingVisible=True hostVisible=False hostOnscreen=False residual0=True",
+                   "04:42:53.443 failure closed loadingGone=True mainAlive=True mainVisible=True",
+                   "04:42:53.455 cleanup own H PID=19464"
+               ],
+    "appPid":  19464,
+    "mainHwnd":  "0x5809B6",
+    "mainRect":  [
+                     320,
+                     110,
+                     1280,
+                     860
+                 ],
+    "failure":  {
+                    "sawLoading":  true,
+                    "killedOwnGamePid":  9608,
+                    "errorText":  "启动失败：游戏在启动完成前退出。",
+                    "loadingVisible":  true,
+                    "hostOnscreen":  false,
+                    "errorNames":  [
+                                       "GTBox · 启动加载",
+                                       "关闭加载窗口",
+                                       "×",
+                                       "変態兎頭巾",
+                                       "启动失败：游戏在启动完成前退出。",
+                                       "关闭后可在 GTBox 重新点「注入运行」重试；不会残留未完成的宿主窗口。",
+                                       "关闭",
+                                       "关闭"
+                                   ],
+                    "hostVisible":  false,
+                    "residualBeforeClose":  [
+
+                                            ],
+                    "closeClicked":  true,
+                    "loadingGoneAfterClose":  true,
+                    "mainVisible":  true,
+                    "mainForeground":  true
+                },
+    "status":  "completed",
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalGame":  [
+
+                                  ]
+                },
+    "hostLog":  [
+                    "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r45-startup-loading\\chona\\evidence\\failure-WOLF-r1\\host-final-gtbox-20261224.log"
+                ],
+    "finishedAt":  "2026-12-24T04:42:53.830+08:00"
+}

@@ -1,0 +1,254 @@
+{
+    "verifier":  "chona-r45-loading",
+    "mode":  "success",
+    "engine":  "WOLF",
+    "round":  1,
+    "timing":  "early",
+    "hostExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r45-startup-loading\\chona\\build-debug\\GTBox.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r45-startup-loading\\chona\\work\\WOLF-r1\\data",
+    "startedAt":  "2026-12-24T04:38:25.599+08:00",
+    "checks":  {
+                   "loading-window-seen":  true,
+                   "stage-progress-seen":  true,
+                   "host-never-onscreen-while-loading":  true,
+                   "overlay-not-created-while-loading":  true,
+                   "ready-host-shown-loading-closed":  true,
+                   "loading-closed-after-ready":  true,
+                   "overlay-gt-visible-after-ready":  true,
+                   "overlay-normal-buttons":  true,
+                   "host-default-geometry":  true,
+                   "close-cleans-own-game-and-returns-main":  true
+               },
+    "stages":  [
+
+               ],
+    "events":  [
+                   "04:38:29.757 H PID=2328 主窗=0x4106A8",
+                   "04:38:30.157 点击注入运行 normal Embed",
+                   "04:38:42.676 ready host=320,110,1280,860 loadingPresent=False overlay=True buttons=[对齐游戏分辨率,强制重排,结束游戏]",
+                   "04:38:44.232 close hostGoneMs=851 gameGoneMs=636 mainFgMs=852 appAlive=True residual=[]",
+                   "04:38:44.247 cleanup own H PID=2328"
+               ],
+    "appPid":  2328,
+    "mainHwnd":  "0x4106A8",
+    "mainRect":  [
+                     320,
+                     110,
+                     1280,
+                     860
+                 ],
+    "loadingSeen":  true,
+    "stageSeq":  [
+                     "嵌入游戏窗口…",
+                     "等待游戏启动就绪…",
+                     "等待游戏画面稳定…"
+                 ],
+    "loadingRect":  [
+                        720,
+                        416,
+                        480,
+                        248
+                    ],
+    "hostOnScreenWhileLoading":  false,
+    "overlayWhileLoading":  false,
+    "samples":  [
+                    {
+                        "loading":  false,
+                        "loadingRect":  null,
+                        "stage":  "",
+                        "loadingNames":  [
+
+                                         ],
+                        "hostVisible":  true,
+                        "hostTitle":  "GTBox · 変態兎頭巾",
+                        "hostRect":  [
+                                         -32000,
+                                         -32000,
+                                         1280,
+                                         860
+                                     ],
+                        "hostOnScreen":  false,
+                        "overlay":  false,
+                        "gameCount":  1,
+                        "at":  "04:38:30.851"
+                    },
+                    {
+                        "loading":  true,
+                        "loadingRect":  [
+                                            720,
+                                            416,
+                                            480,
+                                            248
+                                        ],
+                        "stage":  "嵌入游戏窗口…",
+                        "loadingNames":  [
+                                             "GTBox · 启动加载",
+                                             "关闭加载窗口",
+                                             "×",
+                                             "変態兎頭巾",
+                                             "嵌入游戏窗口…",
+                                             "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                             "取消启动",
+                                             "取消启动"
+                                         ],
+                        "hostVisible":  true,
+                        "hostTitle":  "GTBox · 変態兎頭巾",
+                        "hostRect":  [
+                                         -32000,
+                                         -32000,
+                                         1280,
+                                         860
+                                     ],
+                        "hostOnScreen":  false,
+                        "overlay":  false,
+                        "gameCount":  1,
+                        "at":  "04:38:32.180"
+                    },
+                    {
+                        "loading":  true,
+                        "loadingRect":  [
+                                            720,
+                                            416,
+                                            480,
+                                            248
+                                        ],
+                        "stage":  "等待游戏启动就绪…",
+                        "loadingNames":  [
+                                             "GTBox · 启动加载",
+                                             "关闭加载窗口",
+                                             "×",
+                                             "変態兎頭巾",
+                                             "等待游戏启动就绪…",
+                                             "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                             "取消启动",
+                                             "取消启动"
+                                         ],
+                        "hostVisible":  true,
+                        "hostTitle":  "GTBox · 変態兎頭巾",
+                        "hostRect":  [
+                                         -32000,
+                                         -32000,
+                                         1280,
+                                         860
+                                     ],
+                        "hostOnScreen":  false,
+                        "overlay":  false,
+                        "gameCount":  1,
+                        "at":  "04:38:35.481"
+                    },
+                    {
+                        "loading":  true,
+                        "loadingRect":  [
+                                            720,
+                                            416,
+                                            480,
+                                            248
+                                        ],
+                        "stage":  "等待游戏画面稳定…",
+                        "loadingNames":  [
+                                             "GTBox · 启动加载",
+                                             "关闭加载窗口",
+                                             "×",
+                                             "変態兎頭巾",
+                                             "等待游戏画面稳定…",
+                                             "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                             "取消启动",
+                                             "取消启动"
+                                         ],
+                        "hostVisible":  true,
+                        "hostTitle":  "GTBox · 変態兎頭巾",
+                        "hostRect":  [
+                                         -32000,
+                                         -32000,
+                                         1280,
+                                         860
+                                     ],
+                        "hostOnScreen":  false,
+                        "overlay":  false,
+                        "gameCount":  1,
+                        "at":  "04:38:36.409"
+                    },
+                    {
+                        "loading":  true,
+                        "loadingRect":  [
+                                            720,
+                                            416,
+                                            480,
+                                            248
+                                        ],
+                        "stage":  "",
+                        "loadingNames":  [
+
+                                         ],
+                        "hostVisible":  true,
+                        "hostTitle":  "GTBox · 変態兎頭巾",
+                        "hostRect":  [
+                                         -32000,
+                                         -32000,
+                                         1280,
+                                         860
+                                     ],
+                        "hostOnScreen":  false,
+                        "overlay":  false,
+                        "gameCount":  1,
+                        "at":  "04:38:37.769"
+                    }
+                ],
+    "ready":  {
+                  "host":  [
+                               320,
+                               110,
+                               1280,
+                               860
+                           ],
+                  "loadingPresent":  false,
+                  "overlayGtVisible":  true,
+                  "overlayGtRect":  [
+                                        1514,
+                                        194,
+                                        64,
+                                        44
+                                    ],
+                  "hostArea":  [
+                                   1264,
+                                   822
+                               ],
+                  "game":  [
+                               960,
+                               540,
+                               960,
+                               540
+                           ],
+                  "gamePid":  21040,
+                  "inside":  true,
+                  "samePx":  false
+              },
+    "overlayButtons":  [
+                           "对齐游戏分辨率",
+                           "强制重排",
+                           "结束游戏"
+                       ],
+    "close":  {
+                  "hostGoneMs":  851,
+                  "gameGoneMs":  636,
+                  "mainForegroundMs":  852,
+                  "appAlive":  true,
+                  "residual":  [
+
+                               ],
+                  "mainVisible":  true
+              },
+    "status":  "completed",
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalGame":  [
+
+                                  ]
+                },
+    "hostLog":  [
+                    "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r45-startup-loading\\chona\\evidence\\WOLF-r1\\host-final-gtbox-20261224.log"
+                ],
+    "finishedAt":  "2026-12-24T04:38:44.601+08:00"
+}

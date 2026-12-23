@@ -1,0 +1,549 @@
+{
+  "verifier": "chona-r45-startup-loading",
+  "hostExe": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r45-startup-loading\\chona\\build-debug\\GTBox.exe (external audit build; no repo build)",
+  "runs": {
+    "WOLF-r1": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "loading-window-seen": true,
+        "stage-progress-seen": true,
+        "host-never-onscreen-while-loading": true,
+        "overlay-not-created-while-loading": true,
+        "ready-host-shown-loading-closed": true,
+        "loading-closed-after-ready": true,
+        "overlay-gt-visible-after-ready": true,
+        "overlay-normal-buttons": true,
+        "host-default-geometry": true,
+        "close-cleans-own-game-and-returns-main": true
+      },
+      "engine": "WOLF",
+      "mode": "success",
+      "round": 1,
+      "timing": "early",
+      "stageSeq": [
+        "嵌入游戏窗口…",
+        "等待游戏启动就绪…",
+        "等待游戏画面稳定…"
+      ],
+      "loadingRect": [
+        720,
+        416,
+        480,
+        248
+      ],
+      "loadingSeen": true,
+      "hostOnScreenWhileLoading": false,
+      "overlayWhileLoading": false,
+      "ready": {
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "loadingPresent": false,
+        "overlayGtVisible": true,
+        "overlayGtRect": [
+          1514,
+          194,
+          64,
+          44
+        ],
+        "hostArea": [
+          1264,
+          822
+        ],
+        "game": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "gamePid": 21040,
+        "inside": true,
+        "samePx": false
+      },
+      "close": {
+        "hostGoneMs": 851,
+        "gameGoneMs": 636,
+        "mainForegroundMs": 852,
+        "appAlive": true,
+        "residual": [],
+        "mainVisible": true
+      },
+      "hostLogKey": []
+    },
+    "WOLF-r2": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "loading-window-seen": true,
+        "stage-progress-seen": true,
+        "host-never-onscreen-while-loading": true,
+        "overlay-not-created-while-loading": true,
+        "ready-host-shown-loading-closed": true,
+        "loading-closed-after-ready": true,
+        "overlay-gt-visible-after-ready": true,
+        "overlay-normal-buttons": true,
+        "host-default-geometry": true,
+        "close-cleans-own-game-and-returns-main": true
+      },
+      "engine": "WOLF",
+      "mode": "success",
+      "round": 2,
+      "timing": "early",
+      "stageSeq": [
+        "嵌入游戏窗口…",
+        "等待游戏启动就绪…",
+        "等待游戏画面稳定…"
+      ],
+      "loadingRect": [
+        720,
+        416,
+        480,
+        248
+      ],
+      "loadingSeen": true,
+      "hostOnScreenWhileLoading": false,
+      "overlayWhileLoading": false,
+      "ready": {
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "loadingPresent": false,
+        "overlayGtVisible": true,
+        "overlayGtRect": [
+          1514,
+          194,
+          64,
+          44
+        ],
+        "hostArea": [
+          1264,
+          822
+        ],
+        "game": [
+          960,
+          540,
+          960,
+          540
+        ],
+        "gamePid": 5112,
+        "inside": true,
+        "samePx": false
+      },
+      "close": {
+        "hostGoneMs": 787,
+        "gameGoneMs": 788,
+        "mainForegroundMs": 789,
+        "appAlive": true,
+        "residual": [],
+        "mainVisible": true
+      },
+      "hostLogKey": []
+    },
+    "cancel-early-r1": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "cancel-clicked": true,
+        "loading-closed": true,
+        "host-never-revealed": true,
+        "host-closed-offscreen": true,
+        "self-game-cleaned": true,
+        "main-alive-visible": true,
+        "retry-inject-succeeds-after-cancel": true,
+        "retry-close-clean": true
+      },
+      "engine": "WOLF",
+      "mode": "cancel",
+      "round": 1,
+      "timing": "early",
+      "cancel": {
+        "timing": "early",
+        "clicked": true,
+        "stage": "嵌入游戏窗口…",
+        "loadingSeen": true,
+        "stageSeq": [
+          "嵌入游戏窗口…"
+        ],
+        "loadingRect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "hostOnScreenWhileLoading": false,
+        "tMs": 1915
+      },
+      "afterCancel": {
+        "loadingGoneMs": 3284,
+        "hostGoneMs": 2864,
+        "gameGoneMs": 2864,
+        "hostOnscreenAfter": false,
+        "appAlive": true,
+        "mainVisible": true,
+        "mainForeground": true,
+        "residual": []
+      },
+      "retry": {
+        "ready": true,
+        "seenLoading": true,
+        "stageSeq": [
+          "嵌入游戏窗口…",
+          "等待游戏启动就绪…",
+          "等待游戏画面稳定…"
+        ],
+        "hostOnScreenWhileLoading": false,
+        "overlayWhileLoading": false,
+        "loadingRect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "overlay": true,
+        "residual": []
+      },
+      "hostLogKey": []
+    },
+    "cancel-mid-r2": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "cancel-clicked": true,
+        "loading-closed": true,
+        "host-never-revealed": true,
+        "host-closed-offscreen": true,
+        "self-game-cleaned": true,
+        "main-alive-visible": true,
+        "retry-inject-succeeds-after-cancel": true,
+        "retry-close-clean": true
+      },
+      "engine": "WOLF",
+      "mode": "cancel",
+      "round": 2,
+      "timing": "mid",
+      "cancel": {
+        "timing": "mid",
+        "clicked": true,
+        "stage": "嵌入游戏窗口…",
+        "loadingSeen": true,
+        "stageSeq": [
+          "嵌入游戏窗口…"
+        ],
+        "loadingRect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "hostOnScreenWhileLoading": false,
+        "tMs": 1619
+      },
+      "afterCancel": {
+        "loadingGoneMs": 3111,
+        "hostGoneMs": 3111,
+        "gameGoneMs": 2771,
+        "hostOnscreenAfter": false,
+        "appAlive": true,
+        "mainVisible": true,
+        "mainForeground": true,
+        "residual": []
+      },
+      "retry": {
+        "ready": true,
+        "seenLoading": true,
+        "stageSeq": [
+          "嵌入游戏窗口…",
+          "等待游戏启动就绪…",
+          "等待游戏画面稳定…"
+        ],
+        "hostOnScreenWhileLoading": true,
+        "overlayWhileLoading": true,
+        "loadingRect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "overlay": true,
+        "residual": []
+      },
+      "hostLogKey": []
+    },
+    "cancel-ready-r4": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "cancel-clicked": true,
+        "loading-closed": true,
+        "host-never-revealed": true,
+        "host-closed-offscreen": true,
+        "self-game-cleaned": true,
+        "main-alive-visible": true,
+        "retry-inject-succeeds-after-cancel": true,
+        "retry-close-clean": true
+      },
+      "engine": "WOLF",
+      "mode": "cancel",
+      "round": 4,
+      "timing": "ready",
+      "cancel": {
+        "timing": "ready",
+        "clicked": true,
+        "stage": "等待游戏启动就绪…",
+        "loadingSeen": true,
+        "stageSeq": [
+          "嵌入游戏窗口…",
+          "等待游戏启动就绪…"
+        ],
+        "loadingRect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "hostOnScreenWhileLoading": false,
+        "tMs": 5022
+      },
+      "afterCancel": {
+        "loadingGoneMs": 911,
+        "hostGoneMs": 911,
+        "gameGoneMs": 579,
+        "hostOnscreenAfter": false,
+        "appAlive": true,
+        "mainVisible": true,
+        "mainForeground": true,
+        "residual": []
+      },
+      "retry": {
+        "ready": true,
+        "seenLoading": true,
+        "stageSeq": [
+          "嵌入游戏窗口…",
+          "等待游戏启动就绪…",
+          "等待游戏画面稳定…"
+        ],
+        "hostOnScreenWhileLoading": true,
+        "overlayWhileLoading": true,
+        "loadingRect": [
+          720,
+          416,
+          480,
+          248
+        ],
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "overlay": true,
+        "residual": []
+      },
+      "hostLogKey": []
+    },
+    "failure-WOLF-r1": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "failure-shows-readable-error": true,
+        "failure-no-host-revealed": true,
+        "failure-own-game-cleaned": true,
+        "failure-loading-closes": true,
+        "failure-main-alive": true
+      },
+      "engine": "WOLF",
+      "mode": "failure",
+      "round": 1,
+      "timing": "early",
+      "failure": {
+        "sawLoading": true,
+        "killedOwnGamePid": 9608,
+        "errorText": "启动失败：游戏在启动完成前退出。",
+        "loadingVisible": true,
+        "hostOnscreen": false,
+        "errorNames": [
+          "GTBox · 启动加载",
+          "关闭加载窗口",
+          "×",
+          "変態兎頭巾",
+          "启动失败：游戏在启动完成前退出。",
+          "关闭后可在 GTBox 重新点「注入运行」重试；不会残留未完成的宿主窗口。",
+          "关闭",
+          "关闭"
+        ],
+        "hostVisible": false,
+        "residualBeforeClose": [],
+        "closeClicked": true,
+        "loadingGoneAfterClose": true,
+        "mainVisible": true,
+        "mainForeground": true
+      },
+      "hostLogKey": []
+    },
+    "UTW-r1": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "loading-window-seen": true,
+        "stage-progress-seen": true,
+        "host-never-onscreen-while-loading": false,
+        "overlay-not-created-while-loading": false,
+        "ready-host-shown-loading-closed": true,
+        "loading-closed-after-ready": true,
+        "overlay-gt-visible-after-ready": true,
+        "overlay-normal-buttons": true,
+        "host-default-geometry": true,
+        "close-cleans-own-game-and-returns-main": true
+      },
+      "engine": "UTW",
+      "mode": "success",
+      "round": 1,
+      "timing": "early",
+      "stageSeq": [
+        "启动游戏并等待主窗口…",
+        "嵌入游戏窗口…",
+        "等待游戏启动就绪…",
+        "等待游戏画面稳定…"
+      ],
+      "loadingRect": [
+        720,
+        416,
+        480,
+        248
+      ],
+      "loadingSeen": true,
+      "hostOnScreenWhileLoading": true,
+      "overlayWhileLoading": true,
+      "ready": {
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "loadingPresent": false,
+        "overlayGtVisible": true,
+        "overlayGtRect": [
+          1514,
+          194,
+          64,
+          44
+        ],
+        "hostArea": [
+          1264,
+          822
+        ],
+        "game": [
+          1264,
+          686,
+          1264,
+          686
+        ],
+        "gamePid": 13860,
+        "inside": true,
+        "samePx": false
+      },
+      "close": {
+        "hostGoneMs": 3013,
+        "gameGoneMs": 2710,
+        "mainForegroundMs": 3014,
+        "appAlive": true,
+        "residual": [],
+        "mainVisible": true
+      },
+      "hostLogKey": []
+    },
+    "UTW-r2": {
+      "status": "completed",
+      "error": null,
+      "checks": {
+        "loading-window-seen": true,
+        "stage-progress-seen": true,
+        "host-never-onscreen-while-loading": false,
+        "overlay-not-created-while-loading": false,
+        "ready-host-shown-loading-closed": true,
+        "loading-closed-after-ready": true,
+        "overlay-gt-visible-after-ready": true,
+        "overlay-normal-buttons": true,
+        "host-default-geometry": true,
+        "close-cleans-own-game-and-returns-main": true
+      },
+      "engine": "UTW",
+      "mode": "success",
+      "round": 2,
+      "timing": "early",
+      "stageSeq": [
+        "启动游戏并等待主窗口…",
+        "嵌入游戏窗口…",
+        "等待游戏启动就绪…",
+        "等待游戏画面稳定…"
+      ],
+      "loadingRect": [
+        720,
+        416,
+        480,
+        248
+      ],
+      "loadingSeen": true,
+      "hostOnScreenWhileLoading": true,
+      "overlayWhileLoading": true,
+      "ready": {
+        "host": [
+          320,
+          110,
+          1280,
+          860
+        ],
+        "loadingPresent": false,
+        "overlayGtVisible": true,
+        "overlayGtRect": [
+          1514,
+          194,
+          64,
+          44
+        ],
+        "hostArea": [
+          1264,
+          822
+        ],
+        "game": [
+          1264,
+          686,
+          1264,
+          686
+        ],
+        "gamePid": 4248,
+        "inside": true,
+        "samePx": false
+      },
+      "close": {
+        "hostGoneMs": 2876,
+        "gameGoneMs": 2878,
+        "mainForegroundMs": 2879,
+        "appAlive": true,
+        "residual": [],
+        "mainVisible": true
+      },
+      "hostLogKey": []
+    }
+  }
+}
