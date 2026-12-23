@@ -1,0 +1,131 @@
+{
+  "round": "r32warm",
+  "close": {
+    "action": "host-UIA-关闭 0x5B0D90",
+    "actionAt": "2026-12-23T14:56:03.1556729+08:00",
+    "gameGoneMs": 2985,
+    "actualGameGoneMs": 2965,
+    "hostGoneMs": 2985,
+    "mainForegroundMs": 2985,
+    "returnedToMain": true,
+    "observeMs": 31072
+  },
+  "embeddedAtSec": 11.29,
+  "sampleCount": 19,
+  "nonMainFgSamples": 2,
+  "hostDeadSamples": 0,
+  "utwOnlySampleCount": 3,
+  "utwTransitions": [
+    {
+      "ms": 571,
+      "mainIsForeground": false,
+      "hostProcAlive": true,
+      "utw": [
+        [
+          24760,
+          13328,
+          70,
+          140.84,
+          1049.6,
+          true
+        ]
+      ]
+    },
+    {
+      "ms": 1748,
+      "mainIsForeground": false,
+      "hostProcAlive": true,
+      "utw": [
+        [
+          24760,
+          13328,
+          69,
+          141.97,
+          929.2,
+          true
+        ]
+      ]
+    },
+    {
+      "ms": 2985,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": [
+        [
+          24760,
+          13328,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ms": 4007,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": []
+    }
+  ],
+  "after": {
+    "observedAt": "2026-12-23T14:56:34.6549745+08:00",
+    "appAlive": true,
+    "appPid": 13328,
+    "oldHostWindowsAlive": [],
+    "hostVisibleTitles": [],
+    "residualGameProcesses": [],
+    "namedGameProcesses": []
+  },
+  "afterUtwProcesses": [],
+  "finally": {
+    "at": "2026-12-23T14:56:36.1486696+08:00",
+    "killedGamePids": [],
+    "killedAppPid": 13328
+  },
+  "dirAudit": {
+    "root": "E:\\Other\\Game\\魔女的侵袭\\库洛的房间\\PC\\UTW_Gothic_KurosRoom_Ver_0_5_2",
+    "beforeCount": 44,
+    "afterCount": 44,
+    "changedCount": 4,
+    "removedCount": 3,
+    "changed": [
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\settings.dat",
+        "change": "modified",
+        "len": 40,
+        "mtime": "2026-12-23T06:55:52.2382532Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\580c0268-78d1-4708-5ebd-78188bdae103.run\\__sentry-breadcrumb1",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T06:55:50.0480165Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\580c0268-78d1-4708-5ebd-78188bdae103.run\\__sentry-breadcrumb2",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T06:55:50.0489928Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\580c0268-78d1-4708-5ebd-78188bdae103.run\\__sentry-event",
+        "change": "new",
+        "len": 306,
+        "mtime": "2026-12-23T06:55:51.9104085Z"
+      }
+    ],
+    "removed": [
+      "UTW_Gothic\\.sentry-native\\8b98d5d3-99f5-497a-2130-bff05d4b1d1f.run\\__sentry-breadcrumb1",
+      "UTW_Gothic\\.sentry-native\\8b98d5d3-99f5-497a-2130-bff05d4b1d1f.run\\__sentry-breadcrumb2",
+      "UTW_Gothic\\.sentry-native\\8b98d5d3-99f5-497a-2130-bff05d4b1d1f.run\\__sentry-event"
+    ]
+  },
+  "hLog": [
+    "[14:55:45] INFO  [接管检查] 扫描 290 个进程，可读路径 274，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe",
+    "[14:55:45] INFO  [启动器追踪] 启动前快照：可见进程 290 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+    "[14:55:56] INFO  已把全屏窗口降级为窗口：1536×864 @(192,108)",
+    "[14:55:56] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比",
+    "[14:56:05] INFO  会话进程未响应关闭请求，强制结束进程树 PID=24760"
+  ]
+}

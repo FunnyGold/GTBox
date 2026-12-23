@@ -200,12 +200,18 @@ public sealed class NativeEmbedSession : IDisposable
                                 if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
                                 {
                                     var latePid = SafePid(late);
-                                    try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
+                                    // 防 PID 复用：期望创建时间只取该 Process 身份（句柄）的 StartTime，不按 PID 重开取值；取不到保持 0，ForceTerminate 会安全拒绝。
+                                    long lateFt = 0;
+                                    try { lateFt = late.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                                    var lateOk = false; var lateDetail = "";
+                                    try { lateOk = KillOwnedProcessNow(late, lateFt, out lateDetail); }
+                                    catch (Exception ex) { lateDetail = "KillOwnedProcessNow 异常：" + ex.Message; }
                                     try { late.Dispose(); } catch { }
-                                    Log.Warn("启动任务迟到返回：已结束该迟到进程，避免留下孤儿（PID=" + latePid + "）");
+                                    if (lateOk) Log.Warn($"启动任务迟到返回：已结束该迟到进程（PID={latePid}；{lateDetail}）");
+                                    else Log.Warn($"启动任务迟到返回：迟到进程未能确认结束（PID={latePid}；{lateDetail}）");
                                 }
                             }
-                            catch { }
+                            catch (Exception ex) { try { Log.Warn("启动任务迟到返回清理异常：" + ex.Message); } catch { } }
                         }, TaskScheduler.Default);
                         KillNewLaunchedProcess(game, exeName, snapshot, expectedGeneration: launchGeneration);
                         throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
@@ -216,6 +222,7 @@ public sealed class NativeEmbedSession : IDisposable
             {
                 // 宿主关闭/取消时 Process.Start 可能还卡在杀软扫描里（拿不到 Process 对象，WMI 路径也可能读不到）：
                 // 结束本次启动前快照里没有、同名且父 PID 为本进程的新进程；并挂上迟到返回时的兜底清理。
+                int lateSettled = 0, lateCleanupPending = 0;
                 _ = startTask.ContinueWith(t =>
                 {
                     try
@@ -223,12 +230,23 @@ public sealed class NativeEmbedSession : IDisposable
                         if (t.Status == TaskStatus.RanToCompletion && t.Result is { } late)
                         {
                             var latePid = SafePid(late);
-                            try { if (!late.HasExited) { late.Kill(true); late.WaitForExit(3000); } } catch { }
+                            // 防 PID 复用：期望创建时间只取该 Process 身份（句柄）的 StartTime，不按 PID 重开取值；取不到保持 0，ForceTerminate 会安全拒绝。
+                            long lateFt = 0;
+                            try { lateFt = late.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                            var lateOk = false; var lateDetail = "";
+                            try { lateOk = KillOwnedProcessNow(late, lateFt, out lateDetail); }
+                            catch (Exception ex) { lateDetail = "KillOwnedProcessNow 异常：" + ex.Message; }
                             try { late.Dispose(); } catch { }
-                            Log.Warn("启动被取消后启动任务迟到返回：已结束该迟到进程（PID=" + latePid + "）");
+                            if (lateOk) Log.Warn($"启动被取消后启动任务迟到返回：已结束该迟到进程（PID={latePid}；{lateDetail}）");
+                            else
+                            {
+                                Volatile.Write(ref lateCleanupPending, 1);
+                                Log.Warn($"启动被取消后启动任务迟到返回：迟到进程未能确认结束（PID={latePid}；{lateDetail}），由周期重扫继续处理");
+                            }
                         }
                     }
-                    catch { }
+                    catch (Exception ex) { try { Log.Warn("启动被取消后迟到清理异常：" + ex.Message); } catch { } }
+                    finally { Volatile.Write(ref lateSettled, 1); }
                 }, TaskScheduler.Default);
                 KillNewLaunchedProcess(game, exeName, snapshot, expectedGeneration: launchGeneration);
                 // 周期重扫只认 PPID==本 GTBox 的新进程（explorer 快速重启同路径 exe 不误杀）；startTask 完成/新 launch generation/120s 到点即退出。
@@ -240,7 +258,10 @@ public sealed class NativeEmbedSession : IDisposable
                         while (true)
                         {
                             await Task.Delay(CancelRescanIntervalMs).ConfigureAwait(false);
-                            if (!ShouldContinueCancelCleanup(startTask.IsCompleted, launchGeneration, Volatile.Read(ref _launchGeneration),
+                            var terminalDone = startTask.IsCompleted
+                                && Volatile.Read(ref lateSettled) != 0
+                                && Volatile.Read(ref lateCleanupPending) == 0;
+                            if (!ShouldContinueCancelCleanup(terminalDone, launchGeneration, Volatile.Read(ref _launchGeneration),
                                     cancelCleanupSw.ElapsedMilliseconds, CancelRescanMaxMs)) break;
                             try { KillNewLaunchedProcess(game, exeName, snapshot, requireSelfParent: true, expectedGeneration: launchGeneration); }
                             catch (Exception ex) { Log.Warn("取消清理周期重扫异常：" + ex.Message); }
