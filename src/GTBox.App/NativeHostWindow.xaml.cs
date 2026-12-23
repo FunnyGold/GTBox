@@ -87,6 +87,8 @@ public partial class NativeHostWindow : Window
         Closed += (_, _) =>
         {
             _hostClosed = true;
+            try { _rgssInject?.Dispose(); } catch { }
+            _rgssInject = null;
             try { _overlay?.Close(); } catch { }
             try
             {
@@ -152,23 +154,35 @@ public partial class NativeHostWindow : Window
             if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
             // 等游戏完成启动/进入标题事件循环后再执行 Ruby；sayoko 启动耗时不稳定，较早执行曾出现黑屏/失败。
             // 注意：仅在调用方已按 GTBOX_RGSS_INJECT=1 显式 opt-in 时才会走到这里；默认不加载探针 DLL。
-            if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _) || !ReferenceEquals(_session, session)) { client.Dispose(); return; }
-            await Task.Delay(30000);
-            if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _)) { try { client.Dispose(); } catch { } return; }
-            // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
-            // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
-            // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
-            var ruby = RgssCheats.BuildRubyScript(new CheatOptions(), _game);
-            var snippet = System.Text.RegularExpressions.Regex.Replace(ruby, @"(?m)^(class|module) ([A-Za-z_][A-Za-z0-9_]*)", "$1 ::$2");
-            var r = await Task.Run(() => client.Eval(snippet));
-            if (r == 0)
+            // client 从创建起由 finally 统一兜底释放：任何提前 return/异常未转交 _rgssInject 都 Dispose；成功转交后由 Closed 统一 Dispose。
+            var handedOver = false;
+            try
             {
-                _rgssInjectHookScript = "";
-                _rgssInjectHooked = true;
-                _rgssInject = client;
-                Log("RGSS 注入桥已加载（F8 修改器 + 实时地图，未修改游戏文件）");
+                if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _) || !ReferenceEquals(_session, session)) return;
+                await Task.Delay(30000);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || NativeEmbedSession.HasActuallyExited(session.Process, out _)) return;
+                // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
+                // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
+                // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
+                var ruby = RgssCheats.BuildRubyScript(new CheatOptions(), _game);
+                var snippet = System.Text.RegularExpressions.Regex.Replace(ruby, @"(?m)^(class|module) ([A-Za-z_][A-Za-z0-9_]*)", "$1 ::$2");
+                var r = await Task.Run(() => client.Eval(snippet));
+                // Eval 后台可能阻塞数秒；await 期间 Closed 已发生时 _rgssInject 仍为 null，绝不能转交/置 handedOver，直接 return 由 finally Dispose client。
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+                if (r == 0)
+                {
+                    _rgssInjectHookScript = "";
+                    _rgssInjectHooked = true;
+                    _rgssInject = client;
+                    handedOver = true;
+                    Log("RGSS 注入桥已加载（F8 修改器 + 实时地图，未修改游戏文件）");
+                }
+                else Log("RGSS 注入初始化返回 " + r);
             }
-            else { Log("RGSS 注入初始化返回 " + r); client.Dispose(); }
+            finally
+            {
+                if (!handedOver) { try { client.Dispose(); } catch { } }
+            }
         }
         catch (Exception ex) { Log("RGSS 注入不可用：" + ex.Message); }
     }
@@ -592,11 +606,12 @@ public partial class NativeHostWindow : Window
             return;
         }
         _session = session;
+        var startedSession = session;
         WatchGameProcess(session);
-        Log("游戏主窗口 HWND=0x" + _session.GameHwnd.ToString("X"));
+        Log("游戏主窗口 HWND=0x" + startedSession.GameHwnd.ToString("X"));
             await TryEmbedAsync();
-            if (_hostClosed || _session is null) return;
-            if (_session.IsEmbedded)
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
+            if (startedSession.IsEmbedded)
             {
                 ResizeSessionToHost();
             }
@@ -606,12 +621,12 @@ public partial class NativeHostWindow : Window
             try
             {
                 var dpiNow = System.Windows.Media.VisualTreeHelper.GetDpi(this);
-                Log($"显式诊断：游戏{( _session.GameIsDpiUnaware ? "**不是** DPI 感知进程（会按系统缩放虚拟化）" : "是 DPI 感知进程")}，" +
+                Log($"显式诊断：游戏{( startedSession.GameIsDpiUnaware ? "**不是** DPI 感知进程（会按系统缩放虚拟化）" : "是 DPI 感知进程")}，" +
                     $"本期 DPI 缩放 {dpiNow.DpiScaleX * 100:0}%");
             }
             catch { }
 
-            Log("父窗口=0x" + GetParentOf(_session.GameHwnd).ToString("X") +
+            Log("父窗口=0x" + GetParentOf(startedSession.GameHwnd).ToString("X") +
                 "（宿主子窗口=0x" + _host!.Hwnd.ToString("X") + "）");
 
             // 自测钩子：GTBOX_HOSTTEST_NORELAYOUT=1 → 不做自动重排（排查"尺寸抖动导致崩溃"）
@@ -623,8 +638,9 @@ public partial class NativeHostWindow : Window
             try
             {
                 await Task.Delay(1200);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
                 ResizeSessionToHost();
-                var sentAuto = _session.ForceRelayout(2);
+                var sentAuto = startedSession.ForceRelayout(2);
                 ResizeSessionToHost();
                 Log($"自动重排完成：发了 {sentAuto.Count} 次尺寸变化。");
             }
@@ -640,23 +656,26 @@ public partial class NativeHostWindow : Window
             try
             {
                 await Task.Delay(800);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
                 OnCollapseLeft(this, new RoutedEventArgs());
                 OnCollapseRight(this, new RoutedEventArgs());
                 await Task.Delay(1200);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
                 ResizeSessionToHost();
                 await Task.Delay(400);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
                 var dpiC = System.Windows.Media.VisualTreeHelper.GetDpi(this);
                 var colPanelW = (int)(HostArea.ActualWidth * dpiC.DpiScaleX);
                 var colPanelH = (int)(HostArea.ActualHeight * dpiC.DpiScaleY);
-                var parentHwnd = GetParentOf(_session.GameHwnd);
-                var gw = GetWindowRectOfHwnd(_session.GameHwnd);
+                var parentHwnd = GetParentOf(startedSession.GameHwnd);
+                var gw = GetWindowRectOfHwnd(startedSession.GameHwnd);
                 var origin = HostArea.PointToScreen(new Point(0, 0));
                 var left = gw.x - (int)origin.X;
                 var top = gw.y - (int)origin.Y;
                 var right = colPanelW - left - gw.w;
                 var bottom = colPanelH - top - gw.h;
                 Log($"收起侧栏后：面板 {colPanelW}×{colPanelH}（DIP {HostArea.ActualWidth:0}×{HostArea.ActualHeight:0}），" +
-                    $"游戏 {gw.w}×{gw.h} 宽高比 {_session.GameAspect:0.000}");
+                    $"游戏 {gw.w}×{gw.h} 宽高比 {startedSession.GameAspect:0.000}");
                 Log($"  边距：左 {left} 上 {top} 右 {right} 下 {bottom}（居中时应左右相等、上下相等）");
             }
             catch (Exception ex) { Log("自测收起侧栏失败：" + ex.Message); }
@@ -667,6 +686,7 @@ public partial class NativeHostWindow : Window
                 try
                 {
                     await Task.Delay(700);
+                    if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
                     OnForceRelayout(this, new RoutedEventArgs());
                 }
                 catch (Exception ex) { Log("自测重排失败：" + ex.Message); }
@@ -680,12 +700,13 @@ public partial class NativeHostWindow : Window
                     parsedWait is >= 1000 and <= 120000)
                     waitMs = parsedWait;
                 await Task.Delay(waitMs);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
                 if (!string.IsNullOrWhiteSpace(_autoShot) && File.Exists(_autoShot + ".pending") == false)
                 {
                     try { ScreenCapture.SaveWindow(new WindowInteropHelper(this).Handle, _autoShot); }
                     catch (Exception ex) { Log("自测截图失败：" + ex.Message); }
                 }
-                var log = "OK\n嵌入=" + _session.IsEmbedded + "\ngameHwnd=0x" + _session.GameHwnd.ToString("X") +
+                var log = "OK\n嵌入=" + startedSession.IsEmbedded + "\ngameHwnd=0x" + startedSession.GameHwnd.ToString("X") +
                           "\nhostHwnd=0x" + _host.Hwnd.ToString("X") + "\n" + LogText.Text;
                 if (!string.IsNullOrWhiteSpace(_autoShot))
                 {
@@ -714,7 +735,8 @@ public partial class NativeHostWindow : Window
         var host = _host;
         if (session is null || host is null) return false;
         _embedFailed = false;
-        var task = Task.Run(() => session.Embed(host.Hwnd));
+        var hostHwnd = host.Hwnd;
+        var task = Task.Run(() => session.Embed(hostHwnd));
         var done = await Task.WhenAny(task, Task.Delay(TimeSpan.FromSeconds(8)));
         if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || _host is null || !ReferenceEquals(_host, host)) return false;
         if (done != task)
@@ -724,13 +746,22 @@ public partial class NativeHostWindow : Window
             ModeText.Text = "未嵌入（超时）";
             return false;
         }
-        var (ok, msg) = await task;
+        bool ok; string msg;
+        try { (ok, msg) = await task; }
+        catch (Exception ex)
+        {
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || _host is null || !ReferenceEquals(_host, host)) return false;
+            _embedFailed = true;
+            Log("嵌入失败：" + ex.Message);
+            ModeText.Text = "未能嵌入：" + ex.Message;
+            return false;
+        }
         if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || _host is null || !ReferenceEquals(_host, host)) return false;
         Log(msg);
         _embedFailed = !ok;
         if (ok) _userDetached = false;
         ModeText.Text = ok
-            ? "已嵌入（父窗口 0x" + host.Hwnd.ToString("X") + "）"
+            ? "已嵌入（父窗口 0x" + hostHwnd.ToInt64().ToString("X") + "）"
             : "未能嵌入：" + msg;
         if (ok) ResizeSessionToHost();
         return ok;

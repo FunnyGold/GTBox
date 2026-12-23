@@ -9,8 +9,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox</AssemblyName>
     <RootNamespace>GTBox.App</RootNamespace>
-    <Version>1.87.55</Version>
-    <FileVersion>1.87.55.0</FileVersion>
+    <Version>1.87.56</Version>
+    <FileVersion>1.87.56.0</FileVersion>
     <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>GTBox</Product>
