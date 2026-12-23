@@ -1,0 +1,10 @@
+07:51:18.616 [R50-Fixed-H18764-UTW-1280x720] H=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1 sha=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+07:51:21.586 [R50-Fixed-H18764-UTW-1280x720] H PID=18820 main=0x74072E title=GTBox — 游戏翻译工作台
+07:51:23.117 [R50-Fixed-H18764-UTW-1280x720] 点注入运行 clicked=True
+07:51:37.232 [R50-Fixed-H18764-UTW-1280x720] host ready t+14105ms host=0x470AD2 child=0x6C0A36 pid=4108 cls=UnrealWindow title='UTW_Gothic  '
+07:51:42.737 CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x470AD2 child=0x6C0A36 pid=4108 GetClientRect=1264×686 outer=1264×686 beforeHost=1280×860 beforeArea=1264×822
+07:51:44.725 CHECK child-hwnd-resized-to-target-new-client-via-SetWindowPos-verified-GetClientRect=True :: targetClient=1280×720 actualGetClientRect=1280×720 outer=1280×720 snaps=[try1: client=1280x720 outer=1280x720 at=328,208] MeasureStateGame=1280×720
+07:51:46.155 [R50-Fixed-H18764-UTW-1280x720] 已真实点击 对齐游戏分辨率 clicked=True
+07:51:49.429 CHECK fixed-align-uses-current-resized-client-1280x720=True :: clicked=True targetNewClient=1280x720 actualGetClientBeforeClick=1280x720 afterAlignHost=1296x758 expectedHost=1296x758 afterAlignArea=1280x720 expectedArea=1280x720 gameClient=1280x720 inside=True centered=True samePx=True logMentionsNew=True alignLog=[[07:51:46] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1]
+07:51:49.846 CHECK restore-child-client-back-to-original=True :: restoredGetClientRect=1264x686 (original=1264x686)
+07:51:53.458 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=2903 hostGoneMs=2905 mainFgMs=2905 appAlive=True residual=[]

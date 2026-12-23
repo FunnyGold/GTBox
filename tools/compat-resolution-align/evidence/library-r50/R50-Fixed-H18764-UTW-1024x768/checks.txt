@@ -1,0 +1,5 @@
+normal-self-start-host-ready-embedded-own-game=True :: host=0x360AF4 child=0x160B86 pid=8668 GetClientRect=1264×686 outer=1264×686 beforeHost=1280×860 beforeArea=1264×822
+child-hwnd-resized-to-target-new-client-via-SetWindowPos-verified-GetClientRect=True :: targetClient=1024×768 actualGetClientRect=1024×768 outer=1024×768 snaps=[try1: client=1024x768 outer=1024x768 at=328,208] MeasureStateGame=1024×768
+fixed-align-uses-current-resized-client-1024x768=True :: clicked=True targetNewClient=1024x768 actualGetClientBeforeClick=1024x768 afterAlignHost=1040x806 expectedHost=1040x806 afterAlignArea=1024x768 expectedArea=1024x768 gameClient=1024x768 inside=True centered=True samePx=True logMentionsNew=True alignLog=[[07:52:26] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+restore-child-client-back-to-original=True :: restoredGetClientRect=1264x686 (original=1264x686)
+normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=3057 hostGoneMs=3059 mainFgMs=3059 appAlive=True residual=[]

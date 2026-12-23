@@ -1,12 +1,19 @@
 # Round50 需求①动态分辨率 —— 独立只读设计与diff审查（2026-12-24）
 
-- 工作根 `H:\File\DeepSeek\GTBox` HEAD `849d0520`（1.87.63）+ chona 未提交 diff：`NativeEmbedSession.cs +79`、`NativeHostWindow.xaml.cs +2/-1`、`SelfTest.EmbedDisplay.cs +39`（3文件；untracked `GTBox_App_*_wpftmp.csproj` 为构建临时文件，提交前清）。**只读审查，不改产品。**
+- 工作根 `H:\File\DeepSeek\GTBox` 初查 HEAD `849d0520`（1.87.63）；**最终已提交 `ccdb3070`（1.87.64 Round50，3文件+121/-1+版本号；审阅时临时 wpftmp 已由构建结束清掉，当前不存在）**。**只读审查，不改产品。**
 - 对照：`NativeEmbedSession.Embed/InitialClient*/GameAspect/Resize/ApplyPlacement/RepositionNativeActualSize/ReapplyChrome/ForceRelayout`、R41/42对齐实现、R50纯helper/diff、已读外部 `tools\compat-resolution-align\evidence\chona-r50\selftest-r50-debug.log`。library正H1.87.63 baseline复现、之后H1.87.64验。
 
 ## 结论（Verdict）
 
 **静态 Ship（修复后），无剩余 must-fix；有若干非阻断风险/实测项。**
 审查中发现的 **1 个 must-fix（异宽高比自改分辨率时 GameAspect 未刷新）已立即报 lead+chona，chona 当前 diff 已用 `ResolveGameAspectAfterSelfResize` 修复并加纯自检**；其余设计/边界静态成立。最终fresh selftest/真机由chona/library补（见未验）。
+
+## R50最终真机/证据复核（07:41，提交 ccdb3070）
+
+- **chona Debug UTW 真实异比例自改 7/7 True**（已读 `tools\compat-resolution-align\evidence\chona-r50\UTW-r50-summary.json`/`UTW-r50-host.log`/`UTW-r50-uia-overlay-open.json`）：初始 client1520×825 → 外部脚本对嵌入子窗 `SetWindowPos` 到1024×768（4:3）→ 真实UIA点「对齐游戏分辨率」→ **host1040×806 / area1024×768 / game1024×768 inside+centered+samePx=True**；日志`[07:37:27] 检测到游戏自行改变分辨率：1520×825 → 1024×768（当前窗口1024×768，宿主上次摆放1264×686）→已刷新对齐目标` + `已对齐游戏分辨率：游戏1024×768→宿主1040×806 DIP，面板1024×768，实际1024×768px，1:1`；再点幂等仍1040×806/1024×768（已在1px内）；再代理1024×576（16:9）→日志`1024×768→1024×576` + 对齐 **host1040×614 / area1024×576 / game1024×576 inside+centered+samePx**；关闭摘要 `after={appAlive:true, residual:[], closeWaitMs:3174}`（host log记录对自有PID19608强制结束）。**实证刚修的异比例GameAspect生效**（16:9→4:3及4:3→16:9均1:1无黑边）。
+- **chona Debug WOLF normal 2/2 True**（`WOLF-r50-summary.json`/host.log）：默认host1280×860/area1264×822/game960×540 → 点击对齐 **host976×578/area960×540/game960×540 inside+centered**；日志固定回退`请求800×600未被采纳…`照旧、`已对齐游戏分辨率：游戏960×540→宿主976×578…1:1`；没有误把固定WOLF当自改；关闭872ms/残0/appAliveTrue（summary checks=`wolf-default-align-host976x578-area-game960x540`/`close-clean`均True）。
+- **library H1.87.63 baseline真实复现缺口**（已读 `docs\evidence\resolution-align-dynamic-library-2026-12-24.md`）：H1.87.63 normal UTW嵌入子窗实际client1264×686→代理SetWindowPos到1280×720（实际GetClientRect=1280×720）→点击对齐旧版仍按旧Initial1520×825→**host1536×863/area+game1520×825**（非目标1280×720），gapDetected=true，真实证明旧缓存缺口；测后关闭gameGone3665/hostGone3665ms、appAliveTrue、residual[]无孤儿；library H1.87.64修复验收待其报告追加。
+- **证据口径/未验**：chona UTW/WOLF真实窗口动作是外部代理SetWindowPos改变嵌入子窗外部尺寸，不是游戏内菜单/F4实际切分辨率与内部帧缓冲重建；它验证了本功能核心“窗口/客户区自改后目标刷新/异比例GameAspect/对齐/fixed不误判”，但游戏自身切换后渲染内容是否按新尺寸重建、全屏/窗口切换瞬态、ReShade/高DPI unaware/outer-only、dragging/ForceRelayout/FitTimer逐项仍待library/后续真机。selftest current 1554/1554 PASS（含4动态断言：3判定/目标/不误判+aspect）；产品冻结ccdb3070；wpftmp已清。**最终：Ship，无剩余must-fix。**
 
 ## 审查发现并已修复的 must-fix：动态自改分辨率只刷新 Initial/_last，不刷新 `GameAspect`
 

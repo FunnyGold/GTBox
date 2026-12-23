@@ -1,0 +1,38 @@
+verifier=r50-dynamic-resolution
+test=dynamic-resize-then-align-UTW
+status=completed
+error=
+startedAt=2026-12-24T07:51:17.4933729+08:00
+finishedAt=2026-12-24T07:51:55.1185121+08:00
+H.productVersion=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1
+H.sha256=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+engine=UTW
+targetNewClient=1280×720
+childHwnd=0x6C0A36
+initialClient=1264×686
+afterResizeBeforeAlign=1280×720
+afterSetWindowPosActual=1280×720
+alignState={"host":"1296×758","hostRect":"312,161,1296x758","area":"1280×720","areaRect":"320,191,1280x720","gameClient":"1280×720","gameOuter":"1280×720","inside":true,"centered":true,"samePx":true}
+afterAlignActualClient=1280×720
+alignLogLines="[07:51:46] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1"
+gapEvidence={"targetChildGetClientBeforeClick":"1280×720","afterAlignHost":"1296×758","afterAlignArea":"1280×720","afterAlignActualChildClient":"1280×720","oldExpectedLabel":"oldHost1536x863_oldArea1520x825","oldHostMatch":false,"oldAreaMatch":false,"gapDetected":false,"fixedExpectedHost":"1296×758","fixedExpectedArea":"1280×720","fixedGeometryOK":true,"fixedLogMentionsNewClient":true}
+restore={"restoredClient":"1264×686","restoredOuterTarget":"1264×686","originalClient":"1264×686"}
+closeHost={"sent":true,"gameGoneMs":2903,"hostGoneMs":2905,"mainForegroundMs":2905,"appAlive":true,"residualPids":[]}
+cleanup={"gtboxPids":[],"gamePids":[]}
+childPid=4108
+childClass=UnrealWindow
+childTitle=UTW_Gothic  
+initialOuter=1264×686
+initialChildWindowRect=328,208,1264x686
+beforeMeasure={"host":"1280×860","area":"1264×822","gameClient":"1264×686"}
+nonClientEstimate=0×0
+targetOuter=1280×720
+resizeSnaps="try1: client=1280x720 outer=1280x720 at=328,208"
+resizedOuter=1280×720
+resizedAt=328,208
+resizedMeasure={"host":"1280×860","area":"1264×822","gameClient":"1280×720"}
+CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x470AD2 child=0x6C0A36 pid=4108 GetClientRect=1264×686 outer=1264×686 beforeHost=1280×860 beforeArea=1264×822
+CHECK child-hwnd-resized-to-target-new-client-via-SetWindowPos-verified-GetClientRect=True :: targetClient=1280×720 actualGetClientRect=1280×720 outer=1280×720 snaps=[try1: client=1280x720 outer=1280x720 at=328,208] MeasureStateGame=1280×720
+CHECK fixed-align-uses-current-resized-client-1280x720=True :: clicked=True targetNewClient=1280x720 actualGetClientBeforeClick=1280x720 afterAlignHost=1296x758 expectedHost=1296x758 afterAlignArea=1280x720 expectedArea=1280x720 gameClient=1280x720 inside=True centered=True samePx=True logMentionsNew=True alignLog=[[07:51:46] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1]
+CHECK restore-child-client-back-to-original=True :: restoredGetClientRect=1264x686 (original=1264x686)
+CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=2903 hostGoneMs=2905 mainFgMs=2905 appAlive=True residual=[]
