@@ -18,5 +18,8 @@
 - **独立审查**：generic只读最终结论**Ship无must-fix**（仅XAML；两列Grid/WrapPanel/右侧搜索无重叠；辅助栏bottom8/分隔线不撑高；右组gap8；无功能/绑定/AutomationProperties副作用；结论详见其报告）。非阻断/未验：未人工逐像素目视（chona/lead/library均无图像输入，依据UIA几何+截图留存供用户）；未逐DPI/小于1100宽度/窄高窗测试；筛选/辅助栏在1100换行是响应式预期；其它旧功能未重测。
 - **1.87.52产品内容在本版保留**（详见`docs\release-notes-1.87.52.md`及`docs\evidence\translation-center-transfer-*.md`）：统一导入（CSV/JSONL/分片/JSON/资产包/汉化补丁；仅_index整套/单片只导该片/未知zip不自动JSON/确认弹窗/资产包无Project可导/补丁安全流程）；导出译文弹窗六选项；旧独立入口、01-04步骤、翻译并导出JSON/仅导出已译JSON已删；主操作行+辅助栏重排；LIBRARY页头已恢复。前版UIA证据：fresh Debug聚焦45/45、全页97/97，H1.87.52全页97/97、聚焦46/46，rules16/16。
 
-## 2. 最终交付与 GitHub 发布（待补记）
-- 版本1.87.53；产品仅 `ConstructivistShellWindow.xaml`（+37/-36含版本号行）+版本号7文件+报告/证据；基于1.87.52代码a9a44ab7。待主代理clean commit/build/install H/selftest/UIA/聚焦UIA/布局审计/镜像；随后按用户本次明确授权 **推送GitHub main 并创建/公开 Release v1.87.53**（上传Setup/zip/gtbox-update.json；不签名）。**镜像保留前5版：当前48–52 → 新增53后删最旧48，保留49–53五版；H dist仅留1.87.53。**
+## 2. 交付与验证（GitHub Release v1.87.53）
+- 本版为1.87.52之后仅布局修复（产品仅 `ConstructivistShellWindow.xaml` +37/-36含版本号）+版本号7文件、报告与纯文本证据；功能与1.87.52一致（详见 `docs\release-notes-1.87.52.md`）。
+- 已通过的发布前验证：fresh Debug最终重建 selftest **1526/1526 PASS**；主代理H1.87.52基线+chona修复后fresh Debug+library独立复核在 **1100×900 / 1280×860 / 1440×900 / 1600×900 / 1920×1040** 五尺寸的真实项目UIA几何检查：交互控件重叠 **0**、筛选/搜索不重叠、辅助栏换行上下间隔≥8px、主操作右组间隔8px、1100筛选chips换行间隔8px；generic只读审查最终 **Ship无must-fix**。修复前后几何/截图/审查见 `docs\evidence\translation-center-layout-fix-2026-12-23.md`、`translation-center-layout-uia-2026-12-23.md`、`translation-center-layout-review-2026-12-23.md`。
+- H最终安装版（1.87.53）的首次自检、全页/聚焦UIA及同五尺寸真实项目布局复核在发布前完成；安装包/绿色版大小与SHA-256、更新清单（`gtbox-update.json`）及提交信息以 **GitHub Release v1.87.53** 页面和资产为准。**本版不签名**；若验证不通过则不创建公开Release。
+- 局限如实：本轮布局检查依据UIA几何+留存截图（无人工图像逐像素目视）；未测其它DPI/小于1100宽度/窄高窗；1.87.52的未端到端真机路径（真实文件选择器驱动统一导入、六格式导出落盘、资产包/补丁/分片全链路）仍见前版说明。镜像/H工作根dist保留策略沿用项目规则。
