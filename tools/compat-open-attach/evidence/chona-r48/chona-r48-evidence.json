@@ -1,0 +1,142 @@
+{
+  "verifier": "chona-r48b-rgss-honesty",
+  "hostExe": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r48-rgss-adopt-honesty\\chona\\build-debug\\GTBox.exe",
+  "status": "completed",
+  "error": null,
+  "checks": {
+    "attach-same-pid": true,
+    "cheat-page-honest": true,
+    "details-honest": true,
+    "normal-cheat-retains-wait": true,
+    "normal-details-retains-wait": true
+  },
+  "preGame": {
+    "pid": 9204,
+    "hwnd": "0x3909DA",
+    "title": "Sayoko ~ The Summer we Wished Upon the Stars ~",
+    "cls": "RGSS Player",
+    "rect": [
+      685,
+      317,
+      550,
+      445
+    ]
+  },
+  "attach": {
+    "hostHwnd": "0x1E0AC4",
+    "hostRect": [
+      320,
+      110,
+      1280,
+      860
+    ],
+    "childHwnd": "0x3909DA",
+    "childPid": 9204,
+    "samePid": true
+  },
+  "overlayAttach": {
+    "cheatTexts": [
+      "GTBOX · 运行覆盖层",
+      "sayoko",
+      "原生嵌入 · RPG Maker VX Ace",
+      "关闭 ×",
+      "运行",
+      "状态",
+      "修改",
+      "日志",
+      "地图",
+      "修改器状态（只读摘要）",
+      "RGSS VX Ace：显式附加模式仅接管窗口/悬浮栏，不启用 RGSS 运行时注入；F8 修改器/实时地图需由 GTBox「注入运行」自启（GTBOX_RGSS_INJECT=1 opt-in 后）或先安装下方“作弊脚本”并重启游戏。\n\n显式附加不会加载运行时探针，也不会启用 F8 或实时地图。",
+      "原生内存工具",
+      "安装 / 更新作弊脚本",
+      "卸载作弊脚本",
+      "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+    ],
+    "stateTexts": [
+      "GTBOX · 运行覆盖层",
+      "sayoko",
+      "原生嵌入 · RPG Maker VX Ace",
+      "关闭 ×",
+      "运行",
+      "状态",
+      "修改",
+      "日志",
+      "地图",
+      "实时状态 / 诊断",
+      "复制诊断",
+      "打开日志目录",
+      "数据目录",
+      "游戏目录",
+      "截图目录",
+      "摘要\n运行中 · 已嵌入\n\n详情\n引擎：RPG Maker VX Ace（vxace）\r\n宿主：原生窗口嵌入 · 已嵌入（父窗口 0x2F0A66）\r\n状态：运行中 · 已嵌入\r\n最后错误：无\r\n能力：运行 ✓ · 翻译 不适用 · 作弊 显式附加不启用RGSS运行时注入（需注入运行/装脚本） · 实时地图 显式附加不启用RGSS运行时注入\r\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\r\n引擎：RPG Maker VX Ace\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\nE:\\Other\\Game\\F95Zon\\玩一半\\sayoko\\Game.exe\n\n诊断\nGTBox 内嵌运行 · 诊断信息\r\n时间：2026-12-24 06:33:31\r\n版本：1.87.61.0\r\n游戏：sayoko / 5a40c9f25950cfa0fbe0c312696b343d\r\n引擎：RPG Maker VX Ace（vxace）\r\n宿主：原生窗口嵌入 · 已嵌入（父窗口 0x2F0A66）\r\n状态：运行中 · 已嵌入\r\n最后错误：无\r\n能力：运行 ✓ · 翻译 不适用 · 作弊 显式附加不启用RGSS运行时注入（需注入运行/装脚本） · 实时地图 显式附加不启用RGSS运行时注入\r\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\r\n引擎：RPG Maker VX Ace\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\nE:\\Other\\Game\\F95Zon\\玩一半\\sayoko\\Game.exe\r\n------ 最近日志 ------\r\n[06:33:24] 启动游戏并等待主窗口…\n[06:33:24] 显式附加运行中游戏（仅接管窗口，不启动新进程、不写回）…\n[06:33:24] 已附加运行中游戏 PID=9204 HWND=0x3909DA（只接管现有窗口；不写回、不启动新进程、不结束原游戏）\n[06:33:24] 已嵌入游戏窗口\n[06:33:25] 父窗口=0x2F0A66（宿主子窗口=0x2F0A66）\n[06:33:26] 自动重排完成：发了 4 次尺寸变化。\n\r\n",
+      "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+    ]
+  },
+  "overlayNormal": {
+    "hostRect": [
+      320,
+      110,
+      1280,
+      860
+    ],
+    "cheatTexts": [
+      "GTBOX · 运行覆盖层",
+      "sayoko",
+      "原生嵌入 · RPG Maker VX Ace",
+      "关闭 ×",
+      "运行",
+      "状态",
+      "修改",
+      "日志",
+      "地图",
+      "修改器状态（只读摘要）",
+      "RGSS VX Ace：已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。",
+      "原生内存工具",
+      "安装 / 更新作弊脚本",
+      "卸载作弊脚本",
+      "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+    ],
+    "stateTexts": [
+      "GTBOX · 运行覆盖层",
+      "sayoko",
+      "原生嵌入 · RPG Maker VX Ace",
+      "关闭 ×",
+      "运行",
+      "状态",
+      "修改",
+      "日志",
+      "地图",
+      "实时状态 / 诊断",
+      "复制诊断",
+      "打开日志目录",
+      "数据目录",
+      "游戏目录",
+      "截图目录",
+      "摘要\n运行中 · 已嵌入\n\n详情\n引擎：RPG Maker VX Ace（vxace）\r\n宿主：原生窗口嵌入 · 已嵌入（父窗口 0x3A09DA）\r\n状态：运行中 · 已嵌入\r\n最后错误：无\r\n能力：运行 ✓ · 翻译 写回 · 作弊 运行时注入（等待游戏就绪） · 实时地图 等待注入就绪\r\n边界提示：RGSS VX Ace：作弊/地图已真机验证；实时地图需先安装/更新作弊脚本（写 Scripts.gtbox.rvdata2）。\r\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\r\n引擎：RPG Maker VX Ace\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\nE:\\Other\\Game\\F95Zon\\玩一半\\sayoko\\Game.exe\n\n诊断\nGTBox 内嵌运行 · 诊断信息\r\n时间：2026-12-24 06:33:53\r\n版本：1.87.61.0\r\n游戏：sayoko / 5a40c9f25950cfa0fbe0c312696b343d\r\n引擎：RPG Maker VX Ace（vxace）\r\n宿主：原生窗口嵌入 · 已嵌入（父窗口 0x3A09DA）\r\n状态：运行中 · 已嵌入\r\n最后错误：无\r\n能力：运行 ✓ · 翻译 写回 · 作弊 运行时注入（等待游戏就绪） · 实时地图 等待注入就绪\r\n边界提示：RGSS VX Ace：作弊/地图已真机验证；实时地图需先安装/更新作弊脚本（写 Scripts.gtbox.rvdata2）。\r\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\r\n引擎：RPG Maker VX Ace\n目录：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\nE:\\Other\\Game\\F95Zon\\玩一半\\sayoko\\Game.exe\r\n------ 最近日志 ------\r\n[06:33:34] 启动游戏并等待主窗口…\n[06:33:34] 启动加载窗：Topmost=True，全局Esc热键注册=True\n[06:33:34] 翻译准备：传统引擎：翻译靠启动前写回\n[06:33:34] 游戏比例：1.778（auto）→ 启动 1264×711，面板 1264×822\n[06:33:34] 启动分辨率：1264×711（游戏原生比例）\n[06:33:41] 游戏主窗口 HWND=0x300A66\n[06:33:41] 已嵌入游戏窗口\n[06:33:41] 显式诊断：游戏是 DPI 感知进程，本期 DPI 缩放 100%\n[06:33:41] 父窗口=0x3A09DA（宿主子窗口=0x3A09DA）\n[06:33:42] 自动重排完成：发了 4 次尺寸变化。\n\r\n",
+      "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+    ]
+  },
+  "after": {
+    "appAlive": true,
+    "residual": []
+  },
+  "cleanup": {
+    "finalGtbox": [],
+    "finalGame": []
+  },
+  "events": [
+    "06:33:18.260 预启动真实VX Ace sayoko PID=9204",
+    "06:33:19.893 预启动窗口 hwnd=0x3909DA title='Sayoko ~ The Summer we Wished Upon the Stars ~' rect=685,317,550,445",
+    "06:33:23.633 H Debug PID=18156 main=0x4506C2 GTBOX_RGSS_INJECT=1",
+    "06:33:24.016 点击卡片附加运行…",
+    "06:33:24.726 确认框含PID=True 含不保证注入=True",
+    "06:33:25.413 显式附加 host=0x1E0AC4 rect=320,110,1280,860 child=0x3909DA pid=9204 samePid=True",
+    "06:33:32.582 作弊页含显式附加=True 含不启用RGSS=True 含正在等待=False 含约30秒=False 含等待注入就绪=False 含已启用运行时=False",
+    "06:33:32.585 详情含显式附加不启用=True 含运行时注入等待=False",
+    "06:33:33.617 显式附加关闭后原sayoko仍alive=True pid=9204（仅断开）；测试清理预启动进程以验证普通自启",
+    "06:33:34.284 普通自启：点击注入运行（同 H/data env GTBOX_RGSS_INJECT=1）",
+    "06:33:53.806 普通自启作弊页含等待=True 含约需30秒=True 含GTBOX_RGSS_INJECT=True 含显式附加=False",
+    "06:33:53.808 普通自启详情含运行时注入等待=True 含显式附加不启用=False",
+    "06:33:55.505 cleanup H PID=18156"
+  ]
+}

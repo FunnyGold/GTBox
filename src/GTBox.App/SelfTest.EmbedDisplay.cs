@@ -410,6 +410,44 @@ public static partial class SelfTest
                 && StartupLoadingPolicy.EvaluateStartupReadiness(true, false, true, "UTW_Gothic  ", 0, 1000, 800, 12000) == StartupReadinessDecision.Gone, "readiness transitions");
         }
         catch (Exception ex) { Check("启动加载：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // ⑲ Round48b：显式附加 adoptOnly 的 RGSS 能力诚实文案（不改注入行为/普通自启原样）
+        try
+        {
+            var adoptHint = RgssAdoptHonesty.CheatHint(true, false, true);
+            var adoptOverlay = RgssAdoptHonesty.OverlayCheatTextVxAce(false, false, true, true);
+            var adoptCap = RgssAdoptHonesty.OverlayCapabilities(true, true, false, false, true, true, true);
+            Check("RGSS显式附加诚实：未装作弊脚本+GTBOX_RGSS_INJECT=1 不承诺运行时等待/约30秒/F8，明确不启用需注入运行或装脚本",
+                adoptHint.Contains("显式附加模式仅接管窗口") && adoptHint.Contains("不启用 RGSS 运行时注入") && adoptHint.Contains("注入运行")
+                && !adoptHint.Contains("正在等待") && !adoptHint.Contains("等待注入就绪") && !adoptHint.Contains("约需30秒") && !adoptHint.Contains("约30秒")
+                && adoptOverlay is not null && adoptOverlay.Contains("显式附加模式") && adoptOverlay.Contains("不启用 RGSS 运行时注入")
+                && !adoptOverlay.Contains("正在等待") && !adoptOverlay.Contains("等待注入就绪") && !adoptOverlay.Contains("约需30秒") && !adoptOverlay.Contains("约30秒")
+                && adoptCap.Cheat.Contains("显式附加") && adoptCap.Cheat.Contains("不启用") && !adoptCap.Cheat.Contains("等待")
+                && adoptCap.Map.Contains("显式附加") && adoptCap.Map.Contains("不启用") && !adoptCap.Map.Contains("等待"), $"{adoptCap}");
+            var installedHint = RgssAdoptHonesty.CheatHint(true, true, true);
+            var installedOverlay = RgssAdoptHonesty.OverlayCheatTextVxAce(true, false, true, true);
+            var installedCap = RgssAdoptHonesty.OverlayCapabilities(true, true, true, false, true, true, true);
+            Check("RGSS显式附加诚实：已装作弊脚本仍照常显示已安装/F8/补丁脚本（不误伤）",
+                installedHint.Contains("已安装 RGSS 作弊脚本") && installedHint.Contains("F8")
+                && installedOverlay is null
+                && installedCap.Cheat == "补丁脚本（F8）" && installedCap.Map == "✓ RGSS（补丁脚本）", $"{installedCap}");
+            var normalHint = RgssAdoptHonesty.CheatHint(true, false, false);
+            var normalOverlay = RgssAdoptHonesty.OverlayCheatTextVxAce(false, false, true, false);
+            var normalCap = RgssAdoptHonesty.OverlayCapabilities(true, true, false, false, true, false, true);
+            Check("RGSS普通自启：opt-in未装时完全保留等待注入/约需30秒/等待注入就绪原文案",
+                normalHint.Contains("运行时注入默认关闭") && normalHint.Contains("GTBOX_RGSS_INJECT=1")
+                && normalOverlay is not null && normalOverlay.Contains("已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）")
+                && normalCap.Cheat == "运行时注入（等待游戏就绪）" && normalCap.Map == "等待注入就绪", $"{normalCap}");
+            var noOptOverlay = RgssAdoptHonesty.OverlayCheatTextVxAce(false, false, false, false);
+            var noOptCap = RgssAdoptHonesty.OverlayCapabilities(true, true, false, false, false, false, true);
+            var injectedOverlay = RgssAdoptHonesty.OverlayCheatTextVxAce(false, true, true, false);
+            var injectedCap = RgssAdoptHonesty.OverlayCapabilities(true, true, false, true, true, false, true);
+            Check("RGSS普通自启：无opt-in保留默认关闭文案；已注入保留已启用/F8原文案",
+                noOptOverlay.Contains("运行时注入默认关闭") && noOptCap.Cheat == "脚本（需安装）" && noOptCap.Map == "需安装脚本"
+                && injectedOverlay is not null && injectedOverlay.Contains("已启用运行时注入") && injectedCap.Cheat.Contains("运行时注入 ✓")
+                && injectedCap.Map.Contains("✓ RGSS 运行时注入"), $"{noOptCap} / {injectedCap}");
+        }
+        catch (Exception ex) { Check("RGSS显式附加诚实：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

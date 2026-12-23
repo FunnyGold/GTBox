@@ -285,9 +285,9 @@ public partial class NativeHostWindow : Window
         sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
         var rgssPatched = RgssCheats.IsInstalled(_game);
         var rgssInjected = _rgssInject is not null;
-        var rgssWillInject = RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !rgssPatched && RgssRuntimeInjectionOptIn();
-        var rgssCheatCap = rgssInjected ? "运行时注入 ✓（F8）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : rgssPatched ? "补丁脚本（F8）" : CheatInstallButton.Visibility == Visibility.Visible ? "脚本（需安装）" : "—";
-        var rgssMapCap = rgssInjected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : rgssPatched ? "✓ RGSS（补丁脚本）" : RgssCheats.Supports(_game) ? "需安装脚本" : "—";
+        var (rgssCheatCap, rgssMapCap) = RgssAdoptHonesty.OverlayCapabilities(
+            _game.EngineId == "vxace", RgssCheats.Supports(_game), rgssPatched, rgssInjected, RgssRuntimeInjectionOptIn(),
+            _adoptOnly, CheatInstallButton.Visibility == Visibility.Visible);
         sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {rgssCheatCap} · 实时地图 {rgssMapCap}");
         foreach (var hint in _boundaryHints)
             sb.AppendLine("边界提示：" + hint);
@@ -311,12 +311,11 @@ public partial class NativeHostWindow : Window
 
     private string OverlayCheatText()
     {
-        if (_game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game))
-            return _rgssInject is not null
-                ? "RGSS VX Ace：已启用运行时注入，游戏内按 F8 呼出修改器/地图传送；实时地图自动显示，无需安装脚本、不改 Game.ini。\n\n下方“安装作弊脚本”仅作兼容备选。"
-                : RgssRuntimeInjectionOptIn() && !RgssCheats.IsInstalled(_game)
-                    ? "RGSS VX Ace：已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。"
-                    : "RGSS VX Ace：运行时注入默认关闭（避免部分游戏加载探针后黑屏）。如需 F8 修改器/实时地图，请安装下方“作弊脚本”，或显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏。";
+        if (_game.EngineId == "vxace")
+        {
+            var vxAceText = RgssAdoptHonesty.OverlayCheatTextVxAce(RgssCheats.IsInstalled(_game), _rgssInject is not null, RgssRuntimeInjectionOptIn(), _adoptOnly);
+            if (vxAceText is not null) return vxAceText;
+        }
         return string.IsNullOrWhiteSpace(CheatHintText.Text)
             ? "「" + _game.EngineName + "」暂无作弊支持。"
             : CheatHintText.Text + "\n\n更多修改器功能以游戏内 F8 面板为准；RGSS 实时地图会在安装/更新作弊脚本后显示在下方。";
@@ -1731,12 +1730,7 @@ private void SetActionButtons(bool enabled)
             if (RgssCheats.Supports(_game))
             {
                 var installed = RgssCheats.IsInstalled(_game);
-                if (_game.EngineId == "vxace" && !installed)
-                    CheatHintText.Text = "RGSS VX Ace 运行时注入默认关闭（探针加载曾致部分游戏黑屏）：可安装下方作弊脚本获得 F8 修改器；或显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏选择启用。";
-                else
-                    CheatHintText.Text = installed
-                        ? "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。"
-                        : "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
+                CheatHintText.Text = RgssAdoptHonesty.CheatHint(_game.EngineId == "vxace", installed, _adoptOnly);
                 Show(installed, visible: true);
                 return;
             }
@@ -2000,5 +1994,45 @@ private void SetActionButtons(bool enabled)
         private static extern IntPtr CreateWindowEx(uint exStyle, string className, string windowName, uint style,
             int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr inst, IntPtr param);
         [DllImport("user32.dll")] private static extern bool DestroyWindow(IntPtr hwnd);
+    }
+}
+
+/// <summary>Round48b：显式附加(adoptOnly)不启用 RGSS 运行时注入——纯文案/能力策略，供 Overlay/作弊面板与 selftest 共用；不改注入行为。</summary>
+internal static class RgssAdoptHonesty
+{
+    public const string AdoptCheatHint = "RGSS VX Ace 显式附加模式仅接管窗口/悬浮栏，不启用 RGSS 运行时注入；F8 修改器/实时地图需由 GTBox「注入运行」自启（在 GTBOX_RGSS_INJECT=1 opt-in 下完成运行时准备）或先安装下方作弊脚本并重启游戏。注意：显式附加不会加载运行时探针；若游戏仍在启动中，请等进入标题/主菜单后再附加。";
+    public const string AdoptOverlayCheatText = "RGSS VX Ace：显式附加模式仅接管窗口/悬浮栏，不启用 RGSS 运行时注入；F8 修改器/实时地图需由 GTBox「注入运行」自启（GTBOX_RGSS_INJECT=1 opt-in 后）或先安装下方“作弊脚本”并重启游戏。\n\n显式附加不会加载运行时探针，也不会启用 F8 或实时地图。";
+
+    public static string CheatHint(bool isVxAce, bool installed, bool adoptOnly)
+    {
+        if (installed)
+            return "已安装 RGSS 作弊脚本：游戏内按 F8 呼出（金钱/物品/技能/无敌/穿墙/移速…）。\n改的是脚本文件，所以每次改完要重启游戏才生效。";
+        if (adoptOnly && isVxAce) return AdoptCheatHint;
+        if (isVxAce)
+            return "RGSS VX Ace 运行时注入默认关闭（探针加载曾致部分游戏黑屏）：可安装下方作弊脚本获得 F8 修改器；或显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏选择启用。";
+        return "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
+    }
+
+    public static (string Cheat, string Map) OverlayCapabilities(bool isVxAce, bool supportsRgss, bool installed, bool injected, bool optIn, bool adoptOnly, bool cheatVisible)
+    {
+        if (!supportsRgss) return ("—", "—");
+        if (adoptOnly && isVxAce && !installed)
+            return ("显式附加不启用RGSS运行时注入（需注入运行/装脚本）", "显式附加不启用RGSS运行时注入");
+        var rgssWillInject = isVxAce && !installed && optIn && !injected;
+        var cheat = injected ? "运行时注入 ✓（F8）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : installed ? "补丁脚本（F8）" : cheatVisible ? "脚本（需安装）" : "—";
+        var map = injected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : installed ? "✓ RGSS（补丁脚本）" : supportsRgss ? "需安装脚本" : "—";
+        return (cheat, map);
+    }
+
+    /// <summary>VX Ace 且未安装作弊脚本时的 Overlay 作弊页文案；已安装返回 null 交回原有“已安装”路径；普通自启保留原 opt-in 等待/启用文案。</summary>
+    public static string? OverlayCheatTextVxAce(bool installed, bool injected, bool optIn, bool adoptOnly)
+    {
+        if (installed) return null;
+        if (adoptOnly) return AdoptOverlayCheatText;
+        if (injected)
+            return "RGSS VX Ace：已启用运行时注入，游戏内按 F8 呼出修改器/地图传送；实时地图自动显示，无需安装脚本、不改 Game.ini。\n\n下方“安装作弊脚本”仅作兼容备选。";
+        if (optIn)
+            return "RGSS VX Ace：已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。";
+        return "RGSS VX Ace：运行时注入默认关闭（避免部分游戏加载探针后黑屏）。如需 F8 修改器/实时地图，请安装下方“作弊脚本”，或显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏。";
     }
 }
