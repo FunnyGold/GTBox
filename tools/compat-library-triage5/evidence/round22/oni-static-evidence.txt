@@ -1,0 +1,46 @@
+task-200 Round34 Oxygen Not Included static safety evidence (no launch)
+Time: 2026-12-23 15:41-15:43 Asia/Shanghai (read-only checks)
+
+H install checked (not launched):
+H:\Game\Other\GTBox\GTBox.exe
+FileVersion 1.87.49.0
+ProductVersion 1.87.49+309eb4d5dd54d9193e699e3f44c0f673c937c04b
+SHA256 99BB7A8FE4DFF5B338BA38CCD0BAD808415F41922E688EEBCC18E9859A159CCF
+
+Target:
+H:\Game\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded.exe 666624B mtime 2024-12-02 18:37:30
+OxygenNotIncluded_Data\app.info: Klei / Oxygen Not Included
+Install directory files=867 bytes=3,063,014,907
+Engine: Unity Mono/Klei (MonoBleedingEdge, Managed assemblies, UnityPlayer.dll 30,824,360B)
+
+Steam client state:
+Get-Process matching ^steam*: count=0 (Steam/steamwebhelper not running; no Steam process was started by this task)
+
+Static Steam dependency evidence:
+- OxygenNotIncluded_Data\Plugins\Steamworks.NET.txt:
+  Steamworks.NET Version: 20.1.0
+  Steamworks SDK Version: 1.53a
+  Steam API DLL Version: 06.91.21.57
+  Steam API64 DLL Size: 295336
+- OxygenNotIncluded_Data\Plugins\x86_64\steam_api64.dll (295336B)
+- OxygenNotIncluded_Data\Managed\com.rlabrecque.steamworks.net.dll (400384B)
+- OxygenNotIncluded_Data\Managed\Assembly-CSharp-firstpass.dll (2752512B) contains UTF-16 strings:
+  SteamManager
+  SteamDistributionPlatform
+  KleiAccountSteam
+  /login/LoginViaSteam
+  SteamTicket / SteamAppTicket
+  Steam not initialized in time.
+  SteamAPI_Init() failed.
+  [Steamworks.NET] ... steam_api ...
+- OxygenNotIncluded_Data\Managed\Assembly-CSharp.dll (12775936B) contains SteamManager / Steamworks / SteamUGCService / SteamAchievementService / SteamRemoteStorage strings.
+- No steam_appid.txt found within install depth<=3; only steam_api64.dll matched steam files.
+
+Decision:
+Per task rule, if Steam client/login/DRM dependency is evident and Steam is not running, do not start Steam/login/download and report safety skip. Static evidence above shows Steamworks.NET/Steam API initialization and Steam account/login integration are in the startup/auth path; Steam client is not running. Therefore this task did NOT launch OxygenNotIncluded.exe or H/GTBox or any game, did NOT start Steam, did NOT create run-actual-generic21.ps1, and did NOT copy/backup/clear cache/edit any file or save.
+
+User data metadata read-only (no copy/modify):
+C:\Users\Administrator\Documents\Klei: ABSENT
+C:\Users\Administrator\AppData\LocalLow\Klei Entertainment: ABSENT
+C:\Users\Administrator\AppData\Local\Klei\OxygenNotIncluded: EXISTS mtime 2024-10-09 12:11:19; immediate listing returned no entries (empty at read-only check).
+No save data was opened/read/modified; only directory metadata was checked.

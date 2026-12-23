@@ -1,0 +1,49 @@
+{
+  "task": "task-200 / Round34 Oxygen Not Included static safety gate",
+  "decision": "SKIPPED_STATIC_NO_LAUNCH",
+  "reason": "Static evidence shows Steamworks/Steam client initialization is part of game startup/auth path and Steam is not running; per task rule do not start Steam/login/download, so no H/game launch was attempted.",
+  "H18749": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "fileVersion": "1.87.49.0",
+    "productVersion": "1.87.49+309eb4d5dd54d9193e699e3f44c0f673c937c04b",
+    "sha256": "99BB7A8FE4DFF5B338BA38CCD0BAD808415F41922E688EEBCC18E9859A159CCF",
+    "launched": false
+  },
+  "target": {
+    "exe": "H:\\Game\\Steam\\steamapps\\common\\OxygenNotIncluded\\OxygenNotIncluded.exe",
+    "exeBytes": 666624,
+    "exeLastWrite": "2024-12-02 18:37:30",
+    "installDir": "H:\\Game\\Steam\\steamapps\\common\\OxygenNotIncluded",
+    "files": 867,
+    "bytes": 3063014907,
+    "engine": "Unity Mono/Klei (app.info=Klei / Oxygen Not Included; MonoBleedingEdge; managed assemblies; Steamworks.NET)",
+    "launched": false
+  },
+  "steamState": {
+    "steamOrSteamwebhelperProcesses": 0,
+    "steam_client_started_by_us": false,
+    "steam_login_attempted": false
+  },
+  "staticEvidence": {
+    "steamworksNetPluginTxt": "Steamworks.NET Version 20.1.0; Steamworks SDK Version 1.53a; Steam API DLL Version 06.91.21.57; Steam API64 DLL Size 295336",
+    "steam_api64_dll": "H:\\Game\\Steam\\steamapps\\common\\OxygenNotIncluded\\OxygenNotIncluded_Data\\Plugins\\x86_64\\steam_api64.dll (295336 bytes)",
+    "managed": [
+      "com.rlabrecque.steamworks.net.dll (400384 bytes)",
+      "Assembly-CSharp-firstpass.dll (2752512 bytes)",
+      "Assembly-CSharp.dll (12775936 bytes)"
+    ],
+    "firstpassStrings": [
+      "SteamManager", "SteamDistributionPlatform", "KleiAccountSteam", "/login/LoginViaSteam", "SteamTicket", "SteamAppTicket",
+      "SteamAPI_Init() failed.", "Steam not initialized in time.", "Steamworks is not initialized."
+    ],
+    "assemblyCSharpStrings": ["SteamManager", "Steamworks", "SteamUGCService", "SteamAchievementService", "SteamRemoteStorage"],
+    "steam_appid_txt_found": false
+  },
+  "userDataMetadataReadOnly": {
+    "C:\\Users\\Administrator\\Documents\\Klei": "ABSENT",
+    "C:\\Users\\Administrator\\AppData\\LocalLow\\Klei Entertainment": "ABSENT",
+    "C:\\Users\\Administrator\\AppData\\Local\\Klei\\OxygenNotIncluded": "EXISTS mtime 2024-10-09 12:11:19; immediate listing returned no entries (empty at time of read-only check)"
+  },
+  "actionsNotTaken": ["did not launch Steam", "did not launch OxygenNotIncluded.exe", "did not launch GTBox/GUI", "did not create run-actual-generic21.ps1", "did not copy/backup/clear cache/edit any game or saves", "did not click NewGame/Load/Options", "did not access network"],
+  "residualProcesses": "none launched by this task"
+}
