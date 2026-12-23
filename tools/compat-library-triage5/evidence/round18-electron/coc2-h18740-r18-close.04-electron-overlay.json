@@ -1,0 +1,322 @@
+{
+    "atSec":  4.33,
+    "overlayBefore":  [
+                          {
+                              "hwnd":  "0xC0E60",
+                              "hwndValue":  790112,
+                              "pid":  17928,
+                              "process":  "GTBox",
+                              "title":  "GTBox 覆盖层",
+                              "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                              "visible":  true,
+                              "enabled":  true,
+                              "iconic":  false,
+                              "zoomed":  false,
+                              "isTopLevel":  true,
+                              "parent":  "0x0",
+                              "owner":  "0xB50BE4",
+                              "style":  "0x16080000",
+                              "exStyle":  "0x00080008",
+                              "rect":  [
+                                           1834,
+                                           85,
+                                           64,
+                                           44
+                                       ],
+                              "client":  [
+                                             0,
+                                             0,
+                                             64,
+                                             44
+                                         ],
+                              "clientScreen":  [
+                                                   1834,
+                                                   85,
+                                                   64,
+                                                   44
+                                               ]
+                          }
+                      ],
+    "overlayCenter":  [
+                          1866,
+                          107
+                      ],
+    "hitRootHwnd":  "0xC0E60",
+    "hitRootPid":  17928,
+    "hitRootTitle":  "GTBox 覆盖层",
+    "hitRootCls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+    "overlayOnTop":  true,
+    "clicked":  true,
+    "overlayAfter":  [
+                         {
+                             "hwnd":  "0xC0E60",
+                             "hwndValue":  790112,
+                             "pid":  17928,
+                             "process":  "GTBox",
+                             "title":  "GTBox 覆盖层",
+                             "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0xB50BE4",
+                             "style":  "0x16080000",
+                             "exStyle":  "0x00080008",
+                             "rect":  [
+                                          1468,
+                                          85,
+                                          430,
+                                          560
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            430,
+                                            560
+                                        ],
+                             "clientScreen":  [
+                                                  1468,
+                                                  85,
+                                                  430,
+                                                  560
+                                              ]
+                         }
+                     ],
+    "uia":  [
+                {
+                    "type":  "Text",
+                    "name":  "GTBOX · 运行覆盖层",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1482,
+                    "top":  96,
+                    "width":  364,
+                    "height":  11
+                },
+                {
+                    "type":  "Text",
+                    "name":  "COC2 Package / CoC II",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1482,
+                    "top":  107,
+                    "width":  364,
+                    "height":  17
+                },
+                {
+                    "type":  "Text",
+                    "name":  "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1482,
+                    "top":  127,
+                    "width":  364,
+                    "height":  11
+                },
+                {
+                    "type":  "Text",
+                    "name":  "关闭 ×",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1854,
+                    "top":  96,
+                    "width":  32,
+                    "height":  13
+                },
+                {
+                    "type":  "Text",
+                    "name":  "运行",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1494,
+                    "top":  163,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Text",
+                    "name":  "状态",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1550,
+                    "top":  163,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Text",
+                    "name":  "修改",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1606,
+                    "top":  163,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Text",
+                    "name":  "日志",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1662,
+                    "top":  163,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1480,
+                    "top":  202,
+                    "width":  406,
+                    "height":  409
+                },
+                {
+                    "type":  "Text",
+                    "name":  "运行时翻译：无可用译文",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1490,
+                    "top":  209,
+                    "width":  116,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "运行时统计",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1632,
+                    "top":  209,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "截图",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1754,
+                    "top":  209,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "结束游戏",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1490,
+                    "top":  251,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "关闭工具栏",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1612,
+                    "top":  251,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1480,
+                    "top":  626,
+                    "width":  406,
+                    "height":  12
+                }
+            ],
+    "screenshot":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\coc2-h18740-r18-close\\04-electron-overlay-panel.png",
+    "ocr":  [
+                {
+                    "suffix":  "zh",
+                    "lang":  "zh-Hans-CN",
+                    "rc":  0,
+                    "text":  "酊 x ， 运 行 老 COC2 Package / COC II 独 立 口 。 CDP 坩 加 （ 不 戏 文 件 } 0 回 回 回 ， 引 三 ． 牛 ． 小 地 毽 与 茜 次 引 接",
+                    "boxes":  [
+                                  {
+                                      "x":  14,
+                                      "y":  12,
+                                      "w":  89,
+                                      "h":  9,
+                                      "text":  "酊 x ， 运 行 老"
+                                  },
+                                  {
+                                      "x":  14,
+                                      "y":  25,
+                                      "w":  185,
+                                      "h":  14,
+                                      "text":  "COC2 Package / COC II"
+                                  },
+                                  {
+                                      "x":  61,
+                                      "y":  42,
+                                      "w":  164,
+                                      "h":  10,
+                                      "text":  "独 立 口 。 CDP 坩 加 （ 不 戏 文 件 }"
+                                  },
+                                  {
+                                      "x":  12,
+                                      "y":  71,
+                                      "w":  218,
+                                      "h":  29,
+                                      "text":  "0 回 回 回"
+                                  },
+                                  {
+                                      "x":  22,
+                                      "y":  542,
+                                      "w":  390,
+                                      "h":  11,
+                                      "text":  "， 引 三 ． 牛 ． 小 地 毽 与 茜 次 引 接"
+                                  }
+                              ]
+                },
+                {
+                    "suffix":  "en",
+                    "lang":  "en-US",
+                    "rc":  0,
+                    "text":  "GTdox • COC2 Package 1 COC",
+                    "boxes":  [
+                                  {
+                                      "x":  14,
+                                      "y":  14,
+                                      "w":  35,
+                                      "h":  6,
+                                      "text":  "GTdox •"
+                                  },
+                                  {
+                                      "x":  14,
+                                      "y":  25,
+                                      "w":  169,
+                                      "h":  14,
+                                      "text":  "COC2 Package 1 COC"
+                                  }
+                              ]
+                }
+            ]
+}

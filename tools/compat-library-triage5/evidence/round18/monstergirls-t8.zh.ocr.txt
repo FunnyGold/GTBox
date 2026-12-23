@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 MagicaI MonstergirIs Academy cal Monstergirls 众 匚 “ 已 酐 丿 ： 父 二 0 0DE6 〕
+BOX	10	5	227	16	0 MagicaI MonstergirIs Academy
+BOX	43	106	121	13	cal Monstergirls 众 匚 “
+BOX	1007	8	130	11	已 酐 丿 ： 父 二 0 0DE6 〕

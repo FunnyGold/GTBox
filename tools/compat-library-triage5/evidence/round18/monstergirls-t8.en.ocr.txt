@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=Magical Monstergirls Academy t•ng ca i I Monstergirls Acm
+BOX	35	8	202	11	Magical Monstergirls Academy
+BOX	13	101	42	18	t•ng ca
+BOX	40	106	124	13	i I Monstergirls Acm

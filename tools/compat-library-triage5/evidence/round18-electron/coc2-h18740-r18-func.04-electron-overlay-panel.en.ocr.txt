@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=GTdox • COC2 Package 1 COC
+BOX	14	14	35	6	GTdox •
+BOX	14	25	169	14	COC2 Package 1 COC

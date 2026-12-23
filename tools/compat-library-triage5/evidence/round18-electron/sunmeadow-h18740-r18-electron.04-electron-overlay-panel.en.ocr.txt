@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=GTdox • Sunmeadow Ranch
+BOX	14	14	35	6	GTdox •
+BOX	14	25	156	11	Sunmeadow Ranch

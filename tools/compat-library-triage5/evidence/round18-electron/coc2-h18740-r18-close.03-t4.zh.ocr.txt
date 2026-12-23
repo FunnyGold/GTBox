@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=CoC2 划 巛 瞓 P 邶 II
+BOX	38	11	28	9	CoC2
+BOX	491	810	950	140	划 巛 瞓 P 邶 II

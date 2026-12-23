@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=x ， 运 行 覆 老 Sunmeadow Ranch 独 立 口 。 CDP 加 （ 不 戏 文 件 } 0 回 回 回 ， 引 三 ． ． 小 地 毽 与 茜 次 引 接
+BOX	35	12	68	9	x ， 运 行 覆 老
+BOX	14	25	156	11	Sunmeadow Ranch
+BOX	61	42	164	10	独 立 口 。 CDP 加 （ 不 戏 文 件 }
+BOX	12	71	218	29	0 回 回 回
+BOX	22	542	390	11	， 引 三 ． ． 小 地 毽 与 茜 次 引 接

@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=Magical Monstergirls Academy
+BOX	35	8	202	11	Magical Monstergirls Academy

@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=CoC2 Loading
+BOX	38	11	28	9	CoC2
+BOX	882	1020	50	16	Loading

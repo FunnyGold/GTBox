@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=Sunmeadow Ranch SUNMEADOW RANCH Planting the forest
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	679	443	242	15	SUNMEADOW RANCH
+BOX	718	508	161	12	Planting the forest

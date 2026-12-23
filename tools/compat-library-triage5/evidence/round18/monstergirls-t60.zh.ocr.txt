@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 MagicaI MonstergirIs Academy 0 已 酐 丿 ： 父 二 0 0DE6 〕
+BOX	10	5	227	16	0 MagicaI MonstergirIs Academy
+BOX	77	313	163	103	0
+BOX	1007	8	130	11	已 酐 丿 ： 父 二 0 0DE6 〕

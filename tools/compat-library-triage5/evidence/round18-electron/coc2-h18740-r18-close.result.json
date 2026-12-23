@@ -1,0 +1,2387 @@
+{
+    "verifier":  "library-triage5-h18727",
+    "key":  "coc2",
+    "title":  "COC2 Package / CoC II",
+    "engine":  "electron",
+    "at":  "2026-12-23T09:33:02.1382022+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "appExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+    "gameRoot":  "E:\\Other\\Game\\合集\\老画风\\COC2 Package",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\coc2-h18740-r18-close",
+    "homeDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\coc2-h18740-r18-close",
+    "observeAfterHostSec":  7,
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72140937,
+                    "lastWriteTime":  "2026-12-23T08:14:06.0000000+08:00",
+                    "fileVersion":  "1.87.41.0",
+                    "productVersion":  "1.87.41+45fb4a2c19190a30cc8d0c4374544a58d4708340",
+                    "sha256":  "839AE64686AB26DF890FE1A9174F84CB72A4E636636FDF643DEA4D6719CD87B3"
+                },
+    "runtimeProcess":  {
+                           "pid":  17928,
+                           "ppid":  18288,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "839AE64686AB26DF890FE1A9174F84CB72A4E636636FDF643DEA4D6719CD87B3",
+                           "pathIsHInstall":  true,
+                           "hashMatchesH":  true
+                       },
+    "appPid":  17928,
+    "preexistingGtbox":  [
+
+                         ],
+    "main":  {
+                 "hwnd":  "0xB50BE4",
+                 "hwndValue":  11865060,
+                 "pid":  17928,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;03bf09d5-afe3-4f33-81b5-be9b42e2e368]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "electronMode":  true,
+    "electronOverlay":  [
+                            {
+                                "atSec":  0.56,
+                                "window":  {
+                                               "hwnd":  "0xC0E60",
+                                               "hwndValue":  790112,
+                                               "pid":  17928,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox 覆盖层",
+                                               "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0xB50BE4",
+                                               "style":  "0x16080000",
+                                               "exStyle":  "0x00080008",
+                                               "rect":  [
+                                                            130,
+                                                            130,
+                                                            66,
+                                                            46
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              66,
+                                                              46
+                                                          ],
+                                               "clientScreen":  [
+                                                                    130,
+                                                                    130,
+                                                                    66,
+                                                                    46
+                                                                ]
+                                           }
+                            },
+                            {
+                                "atSec":  1.17,
+                                "window":  {
+                                               "hwnd":  "0xC0E60",
+                                               "hwndValue":  790112,
+                                               "pid":  17928,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox 覆盖层",
+                                               "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0xB50BE4",
+                                               "style":  "0x16080000",
+                                               "exStyle":  "0x00080008",
+                                               "rect":  [
+                                                            1842,
+                                                            54,
+                                                            64,
+                                                            44
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              64,
+                                                              44
+                                                          ],
+                                               "clientScreen":  [
+                                                                    1842,
+                                                                    54,
+                                                                    64,
+                                                                    44
+                                                                ]
+                                           }
+                            },
+                            {
+                                "atSec":  1.98,
+                                "window":  {
+                                               "hwnd":  "0xC0E60",
+                                               "hwndValue":  790112,
+                                               "pid":  17928,
+                                               "process":  "GTBox",
+                                               "title":  "GTBox 覆盖层",
+                                               "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                                               "visible":  true,
+                                               "enabled":  true,
+                                               "iconic":  false,
+                                               "zoomed":  false,
+                                               "isTopLevel":  true,
+                                               "parent":  "0x0",
+                                               "owner":  "0xB50BE4",
+                                               "style":  "0x16080000",
+                                               "exStyle":  "0x00080008",
+                                               "rect":  [
+                                                            1834,
+                                                            85,
+                                                            64,
+                                                            44
+                                                        ],
+                                               "client":  [
+                                                              0,
+                                                              0,
+                                                              64,
+                                                              44
+                                                          ],
+                                               "clientScreen":  [
+                                                                    1834,
+                                                                    85,
+                                                                    64,
+                                                                    44
+                                                                ]
+                                           }
+                            }
+                        ],
+    "electronOverlayPanel":  {
+                                 "atSec":  4.33,
+                                 "overlayBefore":  [
+                                                       {
+                                                           "hwnd":  "0xC0E60",
+                                                           "hwndValue":  790112,
+                                                           "pid":  17928,
+                                                           "process":  "GTBox",
+                                                           "title":  "GTBox 覆盖层",
+                                                           "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                                                           "visible":  true,
+                                                           "enabled":  true,
+                                                           "iconic":  false,
+                                                           "zoomed":  false,
+                                                           "isTopLevel":  true,
+                                                           "parent":  "0x0",
+                                                           "owner":  "0xB50BE4",
+                                                           "style":  "0x16080000",
+                                                           "exStyle":  "0x00080008",
+                                                           "rect":  [
+                                                                        1834,
+                                                                        85,
+                                                                        64,
+                                                                        44
+                                                                    ],
+                                                           "client":  [
+                                                                          0,
+                                                                          0,
+                                                                          64,
+                                                                          44
+                                                                      ],
+                                                           "clientScreen":  [
+                                                                                1834,
+                                                                                85,
+                                                                                64,
+                                                                                44
+                                                                            ]
+                                                       }
+                                                   ],
+                                 "overlayCenter":  [
+                                                       1866,
+                                                       107
+                                                   ],
+                                 "hitRootHwnd":  "0xC0E60",
+                                 "hitRootPid":  17928,
+                                 "hitRootTitle":  "GTBox 覆盖层",
+                                 "hitRootCls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                                 "overlayOnTop":  true,
+                                 "clicked":  true,
+                                 "overlayAfter":  [
+                                                      {
+                                                          "hwnd":  "0xC0E60",
+                                                          "hwndValue":  790112,
+                                                          "pid":  17928,
+                                                          "process":  "GTBox",
+                                                          "title":  "GTBox 覆盖层",
+                                                          "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                                                          "visible":  true,
+                                                          "enabled":  true,
+                                                          "iconic":  false,
+                                                          "zoomed":  false,
+                                                          "isTopLevel":  true,
+                                                          "parent":  "0x0",
+                                                          "owner":  "0xB50BE4",
+                                                          "style":  "0x16080000",
+                                                          "exStyle":  "0x00080008",
+                                                          "rect":  [
+                                                                       1468,
+                                                                       85,
+                                                                       430,
+                                                                       560
+                                                                   ],
+                                                          "client":  [
+                                                                         0,
+                                                                         0,
+                                                                         430,
+                                                                         560
+                                                                     ],
+                                                          "clientScreen":  [
+                                                                               1468,
+                                                                               85,
+                                                                               430,
+                                                                               560
+                                                                           ]
+                                                      }
+                                                  ],
+                                 "uia":  [
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "GTBOX · 运行覆盖层",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1482,
+                                                 "top":  96,
+                                                 "width":  364,
+                                                 "height":  11
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "COC2 Package / CoC II",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1482,
+                                                 "top":  107,
+                                                 "width":  364,
+                                                 "height":  17
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1482,
+                                                 "top":  127,
+                                                 "width":  364,
+                                                 "height":  11
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "关闭 ×",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1854,
+                                                 "top":  96,
+                                                 "width":  32,
+                                                 "height":  13
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "运行",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1494,
+                                                 "top":  163,
+                                                 "width":  22,
+                                                 "height":  14
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "状态",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1550,
+                                                 "top":  163,
+                                                 "width":  22,
+                                                 "height":  14
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "修改",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1606,
+                                                 "top":  163,
+                                                 "width":  22,
+                                                 "height":  14
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "日志",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1662,
+                                                 "top":  163,
+                                                 "width":  22,
+                                                 "height":  14
+                                             },
+                                             {
+                                                 "type":  "Pane",
+                                                 "name":  "",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1480,
+                                                 "top":  202,
+                                                 "width":  406,
+                                                 "height":  409
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "运行时翻译：无可用译文",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1490,
+                                                 "top":  209,
+                                                 "width":  116,
+                                                 "height":  22
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "运行时统计",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1632,
+                                                 "top":  209,
+                                                 "width":  96,
+                                                 "height":  22
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "截图",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1754,
+                                                 "top":  209,
+                                                 "width":  96,
+                                                 "height":  22
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "结束游戏",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1490,
+                                                 "top":  251,
+                                                 "width":  96,
+                                                 "height":  22
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "关闭工具栏",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1612,
+                                                 "top":  251,
+                                                 "width":  96,
+                                                 "height":  22
+                                             },
+                                             {
+                                                 "type":  "Text",
+                                                 "name":  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+                                                 "aid":  "",
+                                                 "offscreen":  false,
+                                                 "enabled":  true,
+                                                 "left":  1480,
+                                                 "top":  626,
+                                                 "width":  406,
+                                                 "height":  12
+                                             }
+                                         ],
+                                 "screenshot":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\coc2-h18740-r18-close\\04-electron-overlay-panel.png",
+                                 "ocr":  [
+                                             {
+                                                 "suffix":  "zh",
+                                                 "lang":  "zh-Hans-CN",
+                                                 "rc":  0,
+                                                 "text":  "酊 x ， 运 行 老 COC2 Package / COC II 独 立 口 。 CDP 坩 加 （ 不 戏 文 件 } 0 回 回 回 ， 引 三 ． 牛 ． 小 地 毽 与 茜 次 引 接",
+                                                 "boxes":  [
+                                                               {
+                                                                   "x":  14,
+                                                                   "y":  12,
+                                                                   "w":  89,
+                                                                   "h":  9,
+                                                                   "text":  "酊 x ， 运 行 老"
+                                                               },
+                                                               {
+                                                                   "x":  14,
+                                                                   "y":  25,
+                                                                   "w":  185,
+                                                                   "h":  14,
+                                                                   "text":  "COC2 Package / COC II"
+                                                               },
+                                                               {
+                                                                   "x":  61,
+                                                                   "y":  42,
+                                                                   "w":  164,
+                                                                   "h":  10,
+                                                                   "text":  "独 立 口 。 CDP 坩 加 （ 不 戏 文 件 }"
+                                                               },
+                                                               {
+                                                                   "x":  12,
+                                                                   "y":  71,
+                                                                   "w":  218,
+                                                                   "h":  29,
+                                                                   "text":  "0 回 回 回"
+                                                               },
+                                                               {
+                                                                   "x":  22,
+                                                                   "y":  542,
+                                                                   "w":  390,
+                                                                   "h":  11,
+                                                                   "text":  "， 引 三 ． 牛 ． 小 地 毽 与 茜 次 引 接"
+                                                               }
+                                                           ]
+                                             },
+                                             {
+                                                 "suffix":  "en",
+                                                 "lang":  "en-US",
+                                                 "rc":  0,
+                                                 "text":  "GTdox • COC2 Package 1 COC",
+                                                 "boxes":  [
+                                                               {
+                                                                   "x":  14,
+                                                                   "y":  14,
+                                                                   "w":  35,
+                                                                   "h":  6,
+                                                                   "text":  "GTdox •"
+                                                               },
+                                                               {
+                                                                   "x":  14,
+                                                                   "y":  25,
+                                                                   "w":  169,
+                                                                   "h":  14,
+                                                                   "text":  "COC2 Package 1 COC"
+                                                               }
+                                                           ]
+                                             }
+                                         ]
+                             },
+    "electronGameWindow":  {
+                               "atSec":  1.17,
+                               "window":  {
+                                              "hwnd":  "0x310AF0",
+                                              "hwndValue":  3214064,
+                                              "pid":  19348,
+                                              "process":  "CoC II",
+                                              "title":  "coc2electron",
+                                              "cls":  "Chrome_WidgetWin_1",
+                                              "visible":  true,
+                                              "enabled":  true,
+                                              "iconic":  false,
+                                              "zoomed":  false,
+                                              "isTopLevel":  true,
+                                              "parent":  "0x0",
+                                              "owner":  "0x0",
+                                              "style":  "0x16CF0000",
+                                              "exStyle":  "0x00000100",
+                                              "rect":  [
+                                                           0,
+                                                           0,
+                                                           1920,
+                                                           1080
+                                                       ],
+                                              "client":  [
+                                                             0,
+                                                             0,
+                                                             1904,
+                                                             1041
+                                                         ],
+                                              "clientScreen":  [
+                                                                   8,
+                                                                   31,
+                                                                   1904,
+                                                                   1041
+                                                               ]
+                                          }
+                           },
+    "preexistingGame":  [
+
+                        ],
+    "stages":  {
+                   "tree-462e2a":  {
+                                       "atSec":  1.17,
+                                       "pid":  19348,
+                                       "lines":  [
+                                                     "TOP hwnd=0x310AF0 pid=19348 tid=27340 cls=\u0027Chrome_WidgetWin_1\u0027 title=\u0027CoC2\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x310AF0 style=0x16CF0000 ex=0x00000100 rect=0,0,1920,1080 client=1904x1041 clientOrigin=8,31",
+                                                     "  SUB hwnd=0x4F0D30 pid=19348 tid=27340 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x310AF0 owner=0x0 rootOwner=0x310AF0 style=0x56300000 ex=0x00000020 rect=8,31,1904,1041 client=1904x1041 clientOrigin=8,31",
+                                                     "  SUB hwnd=0x2A0CB8 pid=22444 tid=25588 cls=\u0027Intermediate D3D Window\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=False top=False depth=1 parent=0x310AF0 owner=0x0 rootOwner=0x310AF0 style=0x58000000 ex=0x00280024 rect=8,31,1904,1041 client=1904x1041 clientOrigin=8,31"
+                                                 ]
+                                   },
+                   "t4":  {
+                              "atSec":  4.33,
+                              "record":  {
+                                             "stage":  "t4",
+                                             "at":  "2026-12-23T09:33:15.7859420+08:00",
+                                             "elapsedSec":  5.08,
+                                             "mode":  "electron-external-overlay",
+                                             "host":  null,
+                                             "hostDescendants":  {
+
+                                                                 },
+                                             "liveGamePids":  [
+                                                                  19348,
+                                                                  22444,
+                                                                  22844,
+                                                                  21728
+                                                              ],
+                                             "electronGameWindow":  {
+                                                                        "hwnd":  "0x310AF0",
+                                                                        "hwndValue":  3214064,
+                                                                        "pid":  19348,
+                                                                        "process":  "CoC II",
+                                                                        "title":  "CoC2",
+                                                                        "cls":  "Chrome_WidgetWin_1",
+                                                                        "visible":  true,
+                                                                        "enabled":  true,
+                                                                        "iconic":  false,
+                                                                        "zoomed":  false,
+                                                                        "isTopLevel":  true,
+                                                                        "parent":  "0x0",
+                                                                        "owner":  "0x0",
+                                                                        "style":  "0x16CF0000",
+                                                                        "exStyle":  "0x00000100",
+                                                                        "rect":  [
+                                                                                     0,
+                                                                                     0,
+                                                                                     1920,
+                                                                                     1080
+                                                                                 ],
+                                                                        "client":  [
+                                                                                       0,
+                                                                                       0,
+                                                                                       1904,
+                                                                                       1041
+                                                                                   ],
+                                                                        "clientScreen":  [
+                                                                                             8,
+                                                                                             31,
+                                                                                             1904,
+                                                                                             1041
+                                                                                         ]
+                                                                    },
+                                             "electronOverlay":  {
+                                                                     "hwnd":  "0xC0E60",
+                                                                     "hwndValue":  790112,
+                                                                     "pid":  17928,
+                                                                     "process":  "GTBox",
+                                                                     "title":  "GTBox 覆盖层",
+                                                                     "cls":  "HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]",
+                                                                     "visible":  true,
+                                                                     "enabled":  true,
+                                                                     "iconic":  false,
+                                                                     "zoomed":  false,
+                                                                     "isTopLevel":  true,
+                                                                     "parent":  "0x0",
+                                                                     "owner":  "0xB50BE4",
+                                                                     "style":  "0x16080000",
+                                                                     "exStyle":  "0x00080008",
+                                                                     "rect":  [
+                                                                                  1834,
+                                                                                  85,
+                                                                                  64,
+                                                                                  44
+                                                                              ],
+                                                                     "client":  [
+                                                                                    0,
+                                                                                    0,
+                                                                                    64,
+                                                                                    44
+                                                                                ],
+                                                                     "clientScreen":  [
+                                                                                          1834,
+                                                                                          85,
+                                                                                          64,
+                                                                                          44
+                                                                                      ]
+                                                                 },
+                                             "embedded":  "not-applicable",
+                                             "gameWindows":  [
+                                                                 {
+                                                                     "pid":  19348,
+                                                                     "tree":  [
+                                                                                  {
+                                                                                      "hwnd":  "0x310AF0",
+                                                                                      "hwndValue":  3214064,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "Chrome_WidgetWin_1",
+                                                                                      "title":  "CoC2",
+                                                                                      "visible":  true,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x16CF0000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   1920,
+                                                                                                   1080
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     1904,
+                                                                                                     1041
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           8,
+                                                                                                           31
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x4F0D30",
+                                                                                      "hwndValue":  5180720,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "Chrome_RenderWidgetHostHWND",
+                                                                                      "title":  "Chrome Legacy Window",
+                                                                                      "visible":  true,
+                                                                                      "topLevel":  false,
+                                                                                      "depth":  1,
+                                                                                      "parent":  "0x310AF0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x56300000",
+                                                                                      "rect":  [
+                                                                                                   8,
+                                                                                                   31,
+                                                                                                   1904,
+                                                                                                   1041
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     1904,
+                                                                                                     1041
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           8,
+                                                                                                           31
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x2A0CB8",
+                                                                                      "hwndValue":  2755768,
+                                                                                      "pid":  22444,
+                                                                                      "cls":  "Intermediate D3D Window",
+                                                                                      "title":  "",
+                                                                                      "visible":  true,
+                                                                                      "topLevel":  false,
+                                                                                      "depth":  1,
+                                                                                      "parent":  "0x310AF0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x58000000",
+                                                                                      "rect":  [
+                                                                                                   8,
+                                                                                                   31,
+                                                                                                   1904,
+                                                                                                   1041
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     1904,
+                                                                                                     1041
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           8,
+                                                                                                           31
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x430C3A",
+                                                                                      "hwndValue":  4394042,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "Static",
+                                                                                      "title":  "GroupyListen19348",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x84000001",
+                                                                                      "rect":  [
+                                                                                                   -16000,
+                                                                                                   -16000,
+                                                                                                   0,
+                                                                                                   0
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     0,
+                                                                                                     0
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           -16000,
+                                                                                                           -16000
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x7C0B6A",
+                                                                                      "hwndValue":  8129386,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "Chrome_SystemMessageWindow",
+                                                                                      "title":  "",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x04C00000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   136,
+                                                                                                   39
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     130,
+                                                                                                     10
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           3,
+                                                                                                           26
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x80E70",
+                                                                                      "hwndValue":  527984,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "Chrome_WidgetWin_0",
+                                                                                      "title":  "",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x06CF0000",
+                                                                                      "rect":  [
+                                                                                                   156,
+                                                                                                   156,
+                                                                                                   1440,
+                                                                                                   789
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     1424,
+                                                                                                     750
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           164,
+                                                                                                           187
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x2A0800",
+                                                                                      "hwndValue":  2754560,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "Base_PowerMessageWindow",
+                                                                                      "title":  "",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x84000000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     0,
+                                                                                                     0
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x4A0A86",
+                                                                                      "hwndValue":  4852358,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "MSCTFIME UI",
+                                                                                      "title":  "MSCTFIME UI",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x21D0B06",
+                                                                                      "owner":  "0x21D0B06",
+                                                                                      "style":  "0x8C000000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     0,
+                                                                                                     0
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x21D0B06",
+                                                                                      "hwndValue":  35457798,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "IME",
+                                                                                      "title":  "Default IME",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x310AF0",
+                                                                                      "owner":  "0x310AF0",
+                                                                                      "style":  "0x8C000000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     0,
+                                                                                                     0
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x500C86",
+                                                                                      "hwndValue":  5246086,
+                                                                                      "pid":  19348,
+                                                                                      "cls":  "IME",
+                                                                                      "title":  "Default IME",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x430C3A",
+                                                                                      "owner":  "0x430C3A",
+                                                                                      "style":  "0x8C000000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     0,
+                                                                                                     0
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ]
+                                                                                  }
+                                                                              ]
+                                                                 },
+                                                                 {
+                                                                     "pid":  22444,
+                                                                     "tree":  [
+                                                                                  {
+                                                                                      "hwnd":  "0x210A8E",
+                                                                                      "hwndValue":  2165390,
+                                                                                      "pid":  22444,
+                                                                                      "cls":  "Chrome_WidgetWin_0",
+                                                                                      "title":  "",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x0",
+                                                                                      "owner":  "0x0",
+                                                                                      "style":  "0x8C000000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     0,
+                                                                                                     0
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ]
+                                                                                  },
+                                                                                  {
+                                                                                      "hwnd":  "0x320CB2",
+                                                                                      "hwndValue":  3280050,
+                                                                                      "pid":  22444,
+                                                                                      "cls":  "IME",
+                                                                                      "title":  "Default IME",
+                                                                                      "visible":  false,
+                                                                                      "topLevel":  true,
+                                                                                      "depth":  0,
+                                                                                      "parent":  "0x210A8E",
+                                                                                      "owner":  "0x210A8E",
+                                                                                      "style":  "0x8C000000",
+                                                                                      "rect":  [
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0,
+                                                                                                   0
+                                                                                               ],
+                                                                                      "client":  [
+                                                                                                     0,
+                                                                                                     0
+                                                                                                 ],
+                                                                                      "clientOrigin":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ]
+                                                                                  }
+                                                                              ]
+                                                                 },
+                                                                 {
+                                                                     "pid":  22844,
+                                                                     "tree":  [
+
+                                                                              ]
+                                                                 },
+                                                                 {
+                                                                     "pid":  21728,
+                                                                     "tree":  [
+
+                                                                              ]
+                                                                 }
+                                                             ],
+                                             "foreground":  "0x310AF0",
+                                             "screenshot":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\coc2-h18740-r18-close\\03-t4.png",
+                                             "pixels":  {
+                                                            "width":  1920,
+                                                            "height":  1080,
+                                                            "meanLuma":  25.1,
+                                                            "stdLuma":  53.2,
+                                                            "darkRatio":  0.7239,
+                                                            "nearWhiteRatio":  0.008,
+                                                            "distinctColors":  555,
+                                                            "aspect":  1.7778
+                                                        },
+                                             "ocr":  {
+                                                         "zh":  {
+                                                                    "lang":  "zh-Hans-CN",
+                                                                    "rc":  0,
+                                                                    "text":  "CoC2 划 巛 瞓 P 邶 II",
+                                                                    "boxes":  [
+                                                                                  {
+                                                                                      "x":  38,
+                                                                                      "y":  11,
+                                                                                      "w":  28,
+                                                                                      "h":  9,
+                                                                                      "text":  "CoC2"
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  491,
+                                                                                      "y":  810,
+                                                                                      "w":  950,
+                                                                                      "h":  140,
+                                                                                      "text":  "划 巛 瞓 P 邶 II"
+                                                                                  }
+                                                                              ]
+                                                                },
+                                                         "en":  {
+                                                                    "lang":  "en-US",
+                                                                    "rc":  0,
+                                                                    "text":  "CoC2 Loading",
+                                                                    "boxes":  [
+                                                                                  {
+                                                                                      "x":  38,
+                                                                                      "y":  11,
+                                                                                      "w":  28,
+                                                                                      "h":  9,
+                                                                                      "text":  "CoC2"
+                                                                                  },
+                                                                                  {
+                                                                                      "x":  882,
+                                                                                      "y":  1020,
+                                                                                      "w":  50,
+                                                                                      "h":  16,
+                                                                                      "text":  "Loading"
+                                                                                  }
+                                                                              ]
+                                                                }
+                                                     },
+                                             "procStats":  [
+                                                               {
+                                                                   "pid":  17928,
+                                                                   "name":  "GTBox",
+                                                                   "responding":  true,
+                                                                   "cpuSec":  5.58,
+                                                                   "workingSetMB":  268.2,
+                                                                   "privateMB":  144,
+                                                                   "threads":  25,
+                                                                   "handles":  676
+                                                               },
+                                                               {
+                                                                   "pid":  19348,
+                                                                   "name":  "CoC II",
+                                                                   "responding":  true,
+                                                                   "cpuSec":  0.34,
+                                                                   "workingSetMB":  68.2,
+                                                                   "privateMB":  26.2,
+                                                                   "threads":  43,
+                                                                   "handles":  702
+                                                               },
+                                                               {
+                                                                   "pid":  22444,
+                                                                   "name":  "CoC II",
+                                                                   "responding":  true,
+                                                                   "cpuSec":  0.14,
+                                                                   "workingSetMB":  175.3,
+                                                                   "privateMB":  136,
+                                                                   "threads":  34,
+                                                                   "handles":  613
+                                                               },
+                                                               {
+                                                                   "pid":  22844,
+                                                                   "name":  "CoC II",
+                                                                   "responding":  true,
+                                                                   "cpuSec":  0.02,
+                                                                   "workingSetMB":  36.9,
+                                                                   "privateMB":  11.9,
+                                                                   "threads":  15,
+                                                                   "handles":  286
+                                                               },
+                                                               {
+                                                                   "pid":  21728,
+                                                                   "name":  "CoC II",
+                                                                   "responding":  true,
+                                                                   "cpuSec":  3.17,
+                                                                   "workingSetMB":  278,
+                                                                   "privateMB":  224.2,
+                                                                   "threads":  29,
+                                                                   "handles":  357
+                                                               }
+                                                           ],
+                                             "foreignGtbox":  [
+
+                                                              ],
+                                             "foregroundAtStage":  {
+                                                                       "pid":  19348,
+                                                                       "process":  "CoC II",
+                                                                       "title":  "CoC2"
+                                                                   }
+                                         }
+                          }
+               },
+    "hostWindowsSeen":  [
+
+                        ],
+    "hiddenTopWindows":  [
+
+                         ],
+    "processes":  [
+                      {
+                          "pid":  22444,
+                          "ppid":  19348,
+                          "name":  "CoC II.exe",
+                          "path":  "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1612 /prefetch:2",
+                          "created":  "12/23/2026 09:33:11",
+                          "firstSeenSec":  1.98,
+                          "lastSeenSec":  4.33
+                      },
+                      {
+                          "pid":  19348,
+                          "ppid":  17928,
+                          "name":  "CoC II.exe",
+                          "path":  "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54953",
+                          "created":  "12/23/2026 09:33:11",
+                          "firstSeenSec":  1.17,
+                          "lastSeenSec":  4.33
+                      },
+                      {
+                          "pid":  21728,
+                          "ppid":  19348,
+                          "name":  "CoC II.exe",
+                          "path":  "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54953 --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1",
+                          "created":  "12/23/2026 09:33:12",
+                          "firstSeenSec":  1.98,
+                          "lastSeenSec":  4.33
+                      },
+                      {
+                          "pid":  22844,
+                          "ppid":  19348,
+                          "name":  "CoC II.exe",
+                          "path":  "E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe",
+                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1940 /prefetch:8",
+                          "created":  "12/23/2026 09:33:12",
+                          "firstSeenSec":  1.98,
+                          "lastSeenSec":  4.33
+                      }
+                  ],
+    "gameProcessCounts":  [
+                              {
+                                  "t":  0.01,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  0.56,
+                                  "pids":  [
+
+                                           ]
+                              },
+                              {
+                                  "t":  1.17,
+                                  "pids":  [
+                                               19348
+                                           ]
+                              },
+                              {
+                                  "t":  1.98,
+                                  "pids":  [
+                                               19348,
+                                               22444,
+                                               22844,
+                                               21728
+                                           ]
+                              },
+                              {
+                                  "t":  2.58,
+                                  "pids":  [
+                                               19348,
+                                               22444,
+                                               22844,
+                                               21728
+                                           ]
+                              },
+                              {
+                                  "t":  3.17,
+                                  "pids":  [
+                                               19348,
+                                               22444,
+                                               22844,
+                                               21728
+                                           ]
+                              },
+                              {
+                                  "t":  3.75,
+                                  "pids":  [
+                                               19348,
+                                               22444,
+                                               22844,
+                                               21728
+                                           ]
+                              },
+                              {
+                                  "t":  4.33,
+                                  "pids":  [
+                                               19348,
+                                               22444,
+                                               22844,
+                                               21728
+                                           ]
+                              }
+                          ],
+    "embedded":  "not-applicable",
+    "timeline":  [
+                     "09:33:03.650 验收 H 安装版：H:\\Game\\Other\\GTBox\\GTBox.exe | ProductVersion=1.87.41+45fb4a2c19190a30cc8d0c4374544a58d4708340 | FileVersion=1.87.41.0 | SHA256=839AE64686AB26DF890FE1A9174F84CB72A4E636636FDF643DEA4D6719CD87B3",
+                     "09:33:05.307 实际启动进程 PID=17928 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 sha256=839AE64686AB26DF890FE1A9174F84CB72A4E636636FDF643DEA4D6719CD87B3 pathIsHInstall=True data=H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\coc2-h18740-r18-close APPDATA=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\coc2-h18740-r18-close\\AppData\\Roaming TEMP=H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\coc2-h18740-r18-close\\Temp",
+                     "09:33:06.575 主窗出现 t+1.2s：hwnd=0xB50BE4 pid=17928(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class=\u0027HwndWrapper[GTBox;;03bf09d5-afe3-4f33-81b5-be9b42e2e368]\u0027 title=\u0027GTBox — 游戏翻译工作台\u0027 parent=0x0",
+                     "09:33:09.885 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译",
+                     "09:33:10.707 UIA 点击「注入运行」=True",
+                     "09:33:11.760 t+0.56s Electron 覆盖层：hwnd=0xC0E60 pid=17928(GTBox) vis=True icon=False zoomed=False rect=130,130,66,46 client=66x46 clientScreen=130,130,66,46 class=\u0027HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "09:33:12.207 t+1.17s 游戏/启动器进程出现：PID=19348 parent=17928 name=\u0027CoC II.exe\u0027 path=\u0027E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\u0027 cmd=\u0027\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54953\u0027",
+                     "09:33:12.287 t+1.17s Electron 游戏主窗：hwnd=0x310AF0 pid=19348(CoC II) vis=True icon=False zoomed=False rect=0,0,1920,1080 client=1904x1041 clientScreen=8,31,1904,1041 class=\u0027Chrome_WidgetWin_1\u0027 title=\u0027coc2electron\u0027 parent=0x0",
+                     "09:33:12.500 t+1.17s Electron 覆盖层：hwnd=0xC0E60 pid=17928(GTBox) vis=True icon=False zoomed=False rect=1842,54,64,44 client=64x44 clientScreen=1842,54,64,44 class=\u0027HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "09:33:12.553 t+1.17s 游戏 PID=19348 窗口树变化：",
+                     "09:33:12.555     TOP hwnd=0x310AF0 pid=19348 tid=27340 cls=\u0027Chrome_WidgetWin_1\u0027 title=\u0027CoC2\u0027 vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x310AF0 style=0x16CF0000 ex=0x00000100 rect=0,0,1920,1080 client=1904x1041 clientOrigin=8,31",
+                     "09:33:12.556       SUB hwnd=0x4F0D30 pid=19348 tid=27340 cls=\u0027Chrome_RenderWidgetHostHWND\u0027 title=\u0027Chrome Legacy Window\u0027 vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x310AF0 owner=0x0 rootOwner=0x310AF0 style=0x56300000 ex=0x00000020 rect=8,31,1904,1041 client=1904x1041 clientOrigin=8,31",
+                     "09:33:12.558       SUB hwnd=0x2A0CB8 pid=22444 tid=25588 cls=\u0027Intermediate D3D Window\u0027 title=\u0027\u0027 vis=True iconic=False zoomed=False enabled=False top=False depth=1 parent=0x310AF0 owner=0x0 rootOwner=0x310AF0 style=0x58000000 ex=0x00280024 rect=8,31,1904,1041 client=1904x1041 clientOrigin=8,31",
+                     "09:33:12.985 t+1.98s 游戏/启动器进程出现：PID=22444 parent=19348 name=\u0027CoC II.exe\u0027 path=\u0027E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\u0027 cmd=\u0027\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1612 /prefetch:2\u0027",
+                     "09:33:12.987 t+1.98s 游戏/启动器进程出现：PID=22844 parent=19348 name=\u0027CoC II.exe\u0027 path=\u0027E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\u0027 cmd=\u0027\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1940 /prefetch:8\u0027",
+                     "09:33:12.990 t+1.98s 游戏/启动器进程出现：PID=21728 parent=19348 name=\u0027CoC II.exe\u0027 path=\u0027E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\u0027 cmd=\u0027\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54953 --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1\u0027",
+                     "09:33:13.163 t+1.98s Electron 覆盖层：hwnd=0xC0E60 pid=17928(GTBox) vis=True icon=False zoomed=False rect=1834,85,64,44 client=64x44 clientScreen=1834,85,64,44 class=\u0027HwndWrapper[GTBox;;05078677-31a1-416e-be99-c2594bf5f662]\u0027 title=\u0027GTBox 覆盖层\u0027 parent=0x0",
+                     "09:33:15.958   [t4] procStats=GTBox#17928:responding=True,cpu=5.58s,ws=268.2MB,priv=144MB,threads=25 | CoC II#19348:responding=True,cpu=0.34s,ws=68.2MB,priv=26.2MB,threads=43 | CoC II#22444:responding=True,cpu=0.14s,ws=175.3MB,priv=136MB,threads=34 | CoC II#22844:responding=True,cpu=0.02s,ws=36.9MB,priv=11.9MB,threads=15 | CoC II#21728:responding=True,cpu=3.17s,ws=278MB,priv=224.2MB,threads=29 fgStage=CoC II#19348 foreignGtbox=0",
+                     "09:33:17.839 [t4] t+7.11s electron-game rect=0,0,1920,1080 client=0x0x1904x1041 px=1920x1080 meanLuma=25.1 stdLuma=53.2 darkRatio=0.7239 nearWhite=0.008 colors=555",
+                     "09:33:17.848 [t4] OCR-zh(len=17)=CoC2 划 巛 瞓 P 邶 II",
+                     "09:33:17.852 [t4] OCR-en(len=12)=CoC2 Loading",
+                     "09:33:18.080 Electron overlay center z-order: point=1866,107 hitRoot=0xC0E60 pid=17928 title=\u0027GTBox 覆盖层\u0027 overlayOnTop=True",
+                     "09:33:21.287 Electron overlay panel after click rect=1468,85,430,560 client=0x0x430x560 OCR-zh(len=97)=酊 x ， 运 行 老 COC2 Package / COC II 独 立 口 。 CDP 坩 加 （ 不 戏 文 件 } 0 回 回 回 ， 引 三 ． 牛 ． 小 地 毽 与 茜 次 引 接",
+                     "09:33:21.299 Electron overlay panel UIA names: GTBOX · 运行覆盖层 | COC2 Package / CoC II | Electron 独立窗口 · CDP 附加（不改游戏文件） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：无可用译文 | 运行时统计 | 截图 | 结束游戏 | 关闭工具栏 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+                     "09:33:22.522 关闭测试：electron-game-WM_CLOSE 0x310AF0 sent=True sent=True；隔离游戏进程=19348,22444,22844,21728",
+                     "09:33:22.874 ms=338 游戏进程自退 PID=21728 role=renderer cmd=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54953 --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1",
+                     "09:33:22.877 ms=352 游戏进程自退 PID=22844 role=utility cmd=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1940 /prefetch:8",
+                     "09:33:22.879 ms=355 游戏进程自退 PID=22444 role=gpu-process cmd=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1612 /prefetch:2",
+                     "09:33:22.882 ms=357 游戏进程自退 PID=19348 role=main cmd=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54953",
+                     "09:34:00.153 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg=\u0027GTBox — 游戏翻译工作台\u0027 pid=17928",
+                     "09:34:00.156 关闭观察毫秒：gameGoneMs=387 hostGoneMs=387 mainForegroundMs=387",
+                     "09:34:00.465 finally 清理本次验收 GTBox PID=17928"
+                 ],
+    "close":  {
+                  "hostHwnd":  "",
+                  "hostHwnds":  [
+                                    790112
+                                ],
+                  "gamePidsBeforeClose":  [
+                                              19348,
+                                              22444,
+                                              22844,
+                                              21728
+                                          ],
+                  "appStillAliveBeforeClose":  true,
+                  "mode":  "electron-game-window-WM_CLOSE",
+                  "gameHwnd":  "0x310AF0",
+                  "gameTitle":  "CoC2",
+                  "gameCls":  "Chrome_WidgetWin_1",
+                  "overlayHwnds":  [
+                                       790112
+                                   ],
+                  "action":  "electron-game-WM_CLOSE 0x310AF0 sent=True",
+                  "sent":  true,
+                  "actionAt":  "2026-12-23T09:33:22.5213703+08:00",
+                  "observeMs":  35925,
+                  "gameGoneMs":  387,
+                  "hostGoneMs":  387,
+                  "mainForegroundMs":  387,
+                  "observeTargetSec":  35,
+                  "overlayGoneMs":  387,
+                  "helperExits":  [
+                                      {
+                                          "pid":  21728,
+                                          "ppid":  19348,
+                                          "name":  "CoC II.exe",
+                                          "role":  "renderer",
+                                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54953 --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1",
+                                          "firstSeenSec":  1.98,
+                                          "exitMs":  338,
+                                          "selfExited":  true
+                                      },
+                                      {
+                                          "pid":  22844,
+                                          "ppid":  19348,
+                                          "name":  "CoC II.exe",
+                                          "role":  "utility",
+                                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1940 /prefetch:8",
+                                          "firstSeenSec":  1.98,
+                                          "exitMs":  352,
+                                          "selfExited":  true
+                                      },
+                                      {
+                                          "pid":  22444,
+                                          "ppid":  19348,
+                                          "name":  "CoC II.exe",
+                                          "role":  "gpu-process",
+                                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1612 /prefetch:2",
+                                          "firstSeenSec":  1.98,
+                                          "exitMs":  355,
+                                          "selfExited":  true
+                                      },
+                                      {
+                                          "pid":  19348,
+                                          "ppid":  17928,
+                                          "name":  "CoC II.exe",
+                                          "role":  "main",
+                                          "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54953",
+                                          "firstSeenSec":  1.17,
+                                          "exitMs":  357,
+                                          "selfExited":  true
+                                      }
+                                  ],
+                  "samples":  [
+                                  {
+                                      "ms":  387,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  944,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  1467,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  1982,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  2506,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  3009,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  3511,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  4013,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  4594,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  5105,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  5619,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  6122,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  6632,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  7137,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  7640,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  8135,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  8640,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  9135,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  9633,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  10138,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  10643,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  11174,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  11666,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  12171,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  12666,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  13162,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  13696,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  14248,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  14796,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  15306,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  15807,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  16320,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  16833,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  17338,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  17850,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  18354,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  18883,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  19385,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  19900,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  20410,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  20929,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  21440,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  21974,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  22498,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  23034,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  23559,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  24079,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  24597,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  25111,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  25634,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  26159,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  26674,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  27190,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  27707,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  28234,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  28753,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  29272,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  29807,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  30333,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  30856,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  31389,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  31921,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  32440,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  32990,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  33498,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  34002,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  34493,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  },
+                                  {
+                                      "ms":  34999,
+                                      "liveGamePids":  [
+
+                                                       ],
+                                      "hostAlive":  false,
+                                      "hostVisibleTitles":  [
+
+                                                            ],
+                                      "mainIsForeground":  true,
+                                      "mainVisible":  true,
+                                      "mainIconic":  false,
+                                      "fgHwnd":  "0xB50BE4"
+                                  }
+                              ],
+                  "residualHelpers":  [
+
+                                      ],
+                  "residualHelperCount":  0,
+                  "returnedToMain":  true,
+                  "mainAfter":  {
+                                    "visible":  true,
+                                    "iconic":  false,
+                                    "enabled":  true,
+                                    "isForeground":  true,
+                                    "rect":  [
+                                                 320,
+                                                 110,
+                                                 1280,
+                                                 860
+                                             ]
+                                },
+                  "foregroundAfter":  {
+                                          "hwnd":  "0xB50BE4",
+                                          "pid":  17928,
+                                          "process":  "GTBox",
+                                          "title":  "GTBox — 游戏翻译工作台"
+                                      },
+                  "foregroundAfterIsOwnPid":  true,
+                  "mainButtonsAfterCount":  18
+              },
+    "after":  {
+                  "observedAt":  "2026-12-23T09:33:58.7785913+08:00",
+                  "appAlive":  true,
+                  "appPid":  17928,
+                  "appPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "hostVisibleTitles":  [
+
+                                        ],
+                  "residualGameProcesses":  [
+
+                                            ]
+              },
+    "finally":  {
+                    "at":  "2026-12-23T09:34:00.1580146+08:00",
+                    "killedGamePids":  [
+
+                                       ],
+                    "killedAppPid":  17928
+                },
+    "error":  "",
+    "status":  "observed",
+    "waitedForFreeSec":  0,
+    "otherVisibleAppsBefore":  [
+                                   {
+                                       "ProcessId":  2004,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  2172,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  16540,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3316,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  3640,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   },
+                                   {
+                                       "ProcessId":  5064,
+                                       "Name":  "msedgewebview2.exe",
+                                       "ExecutablePath":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.72\\msedgewebview2.exe"
+                                   }
+                               ],
+    "observedAtSec":  4.33,
+    "actions":  [
+
+                ],
+    "wait":  {
+                 "elapsedSec":  10.75,
+                 "hostAtSec":  -1,
+                 "electronGameAtSec":  1.17,
+                 "observedAtSec":  4.33,
+                 "observed":  true,
+                 "electronPanelDone":  true
+             },
+    "finalResidual":  [
+
+                      ],
+    "finishedAt":  "2026-12-23T09:34:01.5597268+08:00"
+}

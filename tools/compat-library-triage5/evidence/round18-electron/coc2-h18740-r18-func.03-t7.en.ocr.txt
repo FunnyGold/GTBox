@@ -1,0 +1,23 @@
+ENGINE=en-US
+TEXT=CoC2 Corruption of Champions II: Spread of Corruption Development Build 0.9.7 Created by Savin Lead Writing: Savin I Lead Coding: UpcastDrake I Lead Arting: Moira Editing by YOU. Do your part to combat the bug/typo menace. Report errors her. Inspired by, and created under license from, Fenoxo. This is an adult game meant to be played by adults. By playing, you confirm that you are 18 or older. CoC2 contains many weird and exotic fetishes, including but not limited to: sexually invasive tentacles, overly-amorous monstergirls, furry futa femdom, uncontrollable breeding urges, and horny demon sex-wizards. You've been warned. New builds and updates available at www.Fenoxo.com Love the game? Support us on Patreon and get access to more frequent backer builds! Or buy the Public Version on Steam to get auto-updates, trading cards, and other goodies! New Game Load Game Exit Game
+BOX	38	11	28	9	CoC2
+BOX	643	76	596	32	Corruption of Champions II: Spread of Corruption
+BOX	794	108	293	31	Development Build 0.9.7
+BOX	842	170	198	31	Created by Savin
+BOX	527	200	827	32	Lead Writing: Savin I Lead Coding: UpcastDrake I Lead Arting: Moira
+BOX	563	231	754	32	Editing by YOU. Do your part to combat the bug/typo menace.
+BOX	827	263	219	31	Report errors her.
+BOX	631	324	612	32	Inspired by, and created under license from, Fenoxo.
+BOX	418	386	1038	32	This is an adult game meant to be played by adults. By playing, you confirm that you are
+BOX	422	417	1031	32	18 or older. CoC2 contains many weird and exotic fetishes, including but not limited to:
+BOX	493	448	887	32	sexually invasive tentacles, overly-amorous monstergirls, furry futa femdom,
+BOX	574	480	725	31	uncontrollable breeding urges, and horny demon sex-wizards.
+BOX	807	511	258	23	You've been warned.
+BOX	620	572	642	32	New builds and updates available at www.Fenoxo.com
+BOX	849	634	182	32	Love the game?
+BOX	539	665	802	32	Support us on Patreon and get access to more frequent backer builds!
+BOX	462	696	951	32	Or buy the Public Version on Steam to get auto-updates, trading cards, and other
+BOX	893	728	94	31	goodies!
+BOX	677	859	128	19	New Game
+BOX	1113	857	131	21	Load Game
+BOX	1337	1015	121	19	Exit Game

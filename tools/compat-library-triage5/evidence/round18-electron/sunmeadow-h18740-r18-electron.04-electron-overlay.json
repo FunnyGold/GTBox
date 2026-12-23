@@ -1,0 +1,322 @@
+{
+    "atSec":  2.25,
+    "overlayBefore":  [
+                          {
+                              "hwnd":  "0x870AA4",
+                              "hwndValue":  8850084,
+                              "pid":  23716,
+                              "process":  "GTBox",
+                              "title":  "GTBox 覆盖层",
+                              "cls":  "HwndWrapper[GTBox;;be9ed4c5-1c3a-476f-886e-e447ec75ca0e]",
+                              "visible":  true,
+                              "enabled":  true,
+                              "iconic":  false,
+                              "zoomed":  false,
+                              "isTopLevel":  true,
+                              "parent":  "0x0",
+                              "owner":  "0x8C0AF8",
+                              "style":  "0x16080000",
+                              "exStyle":  "0x00080008",
+                              "rect":  [
+                                           1674,
+                                           175,
+                                           64,
+                                           44
+                                       ],
+                              "client":  [
+                                             0,
+                                             0,
+                                             64,
+                                             44
+                                         ],
+                              "clientScreen":  [
+                                                   1674,
+                                                   175,
+                                                   64,
+                                                   44
+                                               ]
+                          }
+                      ],
+    "overlayCenter":  [
+                          1706,
+                          197
+                      ],
+    "hitRootHwnd":  "0x870AA4",
+    "hitRootPid":  23716,
+    "hitRootTitle":  "GTBox 覆盖层",
+    "hitRootCls":  "HwndWrapper[GTBox;;be9ed4c5-1c3a-476f-886e-e447ec75ca0e]",
+    "overlayOnTop":  true,
+    "clicked":  true,
+    "overlayAfter":  [
+                         {
+                             "hwnd":  "0x870AA4",
+                             "hwndValue":  8850084,
+                             "pid":  23716,
+                             "process":  "GTBox",
+                             "title":  "GTBox 覆盖层",
+                             "cls":  "HwndWrapper[GTBox;;be9ed4c5-1c3a-476f-886e-e447ec75ca0e]",
+                             "visible":  true,
+                             "enabled":  true,
+                             "iconic":  false,
+                             "zoomed":  false,
+                             "isTopLevel":  true,
+                             "parent":  "0x0",
+                             "owner":  "0x8C0AF8",
+                             "style":  "0x16080000",
+                             "exStyle":  "0x00080008",
+                             "rect":  [
+                                          1308,
+                                          175,
+                                          430,
+                                          560
+                                      ],
+                             "client":  [
+                                            0,
+                                            0,
+                                            430,
+                                            560
+                                        ],
+                             "clientScreen":  [
+                                                  1308,
+                                                  175,
+                                                  430,
+                                                  560
+                                              ]
+                         }
+                     ],
+    "uia":  [
+                {
+                    "type":  "Text",
+                    "name":  "GTBOX · 运行覆盖层",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1322,
+                    "top":  186,
+                    "width":  364,
+                    "height":  11
+                },
+                {
+                    "type":  "Text",
+                    "name":  "Sunmeadow Ranch",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1322,
+                    "top":  197,
+                    "width":  364,
+                    "height":  17
+                },
+                {
+                    "type":  "Text",
+                    "name":  "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1322,
+                    "top":  217,
+                    "width":  364,
+                    "height":  11
+                },
+                {
+                    "type":  "Text",
+                    "name":  "关闭 ×",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1694,
+                    "top":  186,
+                    "width":  32,
+                    "height":  13
+                },
+                {
+                    "type":  "Text",
+                    "name":  "运行",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1334,
+                    "top":  253,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Text",
+                    "name":  "状态",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1390,
+                    "top":  253,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Text",
+                    "name":  "修改",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1446,
+                    "top":  253,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Text",
+                    "name":  "日志",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1502,
+                    "top":  253,
+                    "width":  22,
+                    "height":  14
+                },
+                {
+                    "type":  "Pane",
+                    "name":  "",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1320,
+                    "top":  292,
+                    "width":  406,
+                    "height":  409
+                },
+                {
+                    "type":  "Text",
+                    "name":  "运行时翻译：无可用译文",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1330,
+                    "top":  299,
+                    "width":  116,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "运行时统计",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1472,
+                    "top":  299,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "截图",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1594,
+                    "top":  299,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "结束游戏",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1330,
+                    "top":  341,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "关闭工具栏",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1452,
+                    "top":  341,
+                    "width":  96,
+                    "height":  22
+                },
+                {
+                    "type":  "Text",
+                    "name":  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+                    "aid":  "",
+                    "offscreen":  false,
+                    "enabled":  true,
+                    "left":  1320,
+                    "top":  716,
+                    "width":  406,
+                    "height":  12
+                }
+            ],
+    "screenshot":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\sunmeadow-h18740-r18-electron\\04-electron-overlay-panel.png",
+    "ocr":  [
+                {
+                    "suffix":  "zh",
+                    "lang":  "zh-Hans-CN",
+                    "rc":  0,
+                    "text":  "x ， 运 行 覆 老 Sunmeadow Ranch 独 立 口 。 CDP 加 （ 不 戏 文 件 } 0 回 回 回 ， 引 三 ． ． 小 地 毽 与 茜 次 引 接",
+                    "boxes":  [
+                                  {
+                                      "x":  35,
+                                      "y":  12,
+                                      "w":  68,
+                                      "h":  9,
+                                      "text":  "x ， 运 行 覆 老"
+                                  },
+                                  {
+                                      "x":  14,
+                                      "y":  25,
+                                      "w":  156,
+                                      "h":  11,
+                                      "text":  "Sunmeadow Ranch"
+                                  },
+                                  {
+                                      "x":  61,
+                                      "y":  42,
+                                      "w":  164,
+                                      "h":  10,
+                                      "text":  "独 立 口 。 CDP 加 （ 不 戏 文 件 }"
+                                  },
+                                  {
+                                      "x":  12,
+                                      "y":  71,
+                                      "w":  218,
+                                      "h":  29,
+                                      "text":  "0 回 回 回"
+                                  },
+                                  {
+                                      "x":  22,
+                                      "y":  542,
+                                      "w":  390,
+                                      "h":  11,
+                                      "text":  "， 引 三 ． ． 小 地 毽 与 茜 次 引 接"
+                                  }
+                              ]
+                },
+                {
+                    "suffix":  "en",
+                    "lang":  "en-US",
+                    "rc":  0,
+                    "text":  "GTdox • Sunmeadow Ranch",
+                    "boxes":  [
+                                  {
+                                      "x":  14,
+                                      "y":  14,
+                                      "w":  35,
+                                      "h":  6,
+                                      "text":  "GTdox •"
+                                  },
+                                  {
+                                      "x":  14,
+                                      "y":  25,
+                                      "w":  156,
+                                      "h":  11,
+                                      "text":  "Sunmeadow Ranch"
+                                  }
+                              ]
+                }
+            ]
+}

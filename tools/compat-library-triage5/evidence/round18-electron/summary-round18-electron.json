@@ -1,0 +1,438 @@
+[
+    {
+        "key":  "coc2",
+        "tag":  "coc2-h18740-r18-func",
+        "status":  "observed",
+        "embedded":  "not-applicable",
+        "electronMode":  true,
+        "stages":  [
+                       "t4",
+                       "t7"
+                   ],
+        "sampleAtSec":  10.88,
+        "electronGameAtSec":  1.24,
+        "overlayPanel":  {
+                             "uiaNames":  [
+                                              "GTBOX · 运行覆盖层",
+                                              "COC2 Package / CoC II",
+                                              "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+                                              "关闭 ×",
+                                              "运行",
+                                              "状态",
+                                              "修改",
+                                              "日志",
+                                              "运行时翻译：无可用译文",
+                                              "运行时统计",
+                                              "截图",
+                                              "结束游戏",
+                                              "关闭工具栏",
+                                              "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                                          ],
+                             "clicked":  true,
+                             "overlayOnTop":  true,
+                             "rectBefore":  [
+                                                1834,
+                                                85,
+                                                64,
+                                                44
+                                            ],
+                             "rectAfter":  [
+                                               1468,
+                                               85,
+                                               430,
+                                               560
+                                           ]
+                         },
+        "close":  {
+                      "returnedToMain":  true,
+                      "gameGoneMs":  361,
+                      "observeMs":  36028,
+                      "residualHelpers":  [
+
+                                          ],
+                      "targetHwnd":  "0x310CB2",
+                      "mainAfter":  {
+                                        "visible":  true,
+                                        "iconic":  false,
+                                        "enabled":  true,
+                                        "isForeground":  true,
+                                        "rect":  [
+                                                     320,
+                                                     110,
+                                                     1280,
+                                                     860
+                                                 ]
+                                    },
+                      "helperExits":  [
+                                          {
+                                              "pid":  12508,
+                                              "ppid":  23076,
+                                              "role":  "utility",
+                                              "exitMs":  311,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1584,10808360007302602625,13470952174811955526,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1940 /prefetch:8"
+                                          },
+                                          {
+                                              "pid":  23076,
+                                              "ppid":  10724,
+                                              "role":  "main",
+                                              "exitMs":  331,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54766"
+                                          },
+                                          {
+                                              "pid":  22948,
+                                              "ppid":  23076,
+                                              "role":  "gpu-process",
+                                              "exitMs":  335,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1584,10808360007302602625,13470952174811955526,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1620 /prefetch:2"
+                                          },
+                                          {
+                                              "pid":  24948,
+                                              "ppid":  23076,
+                                              "role":  "renderer",
+                                              "exitMs":  337,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54766 --field-trial-handle=1584,10808360007302602625,13470952174811955526,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1"
+                                          }
+                                      ],
+                      "observeTargetSec":  35,
+                      "residualHelperCount":  0,
+                      "overlayGoneMs":  361,
+                      "mode":  "electron-game-window-WM_CLOSE",
+                      "mainForegroundMs":  361,
+                      "sent":  true,
+                      "foregroundAfter":  {
+                                              "hwnd":  "0x80D4A",
+                                              "pid":  10724,
+                                              "process":  "GTBox",
+                                              "title":  "GTBox — 游戏翻译工作台"
+                                          }
+                  },
+        "after":  {
+                      "residualGameProcesses":  [
+
+                                                ],
+                      "appAlive":  true
+                  },
+        "finally":  {
+                        "killedGamePids":  [
+
+                                           ],
+                        "killedAppPid":  10724
+                    },
+        "finalResidual":  [
+
+                          ],
+        "screenshots":  [
+                            {
+                                "width":  1920,
+                                "height":  1080,
+                                "meanLuma":  25.18,
+                                "stdLuma":  53.39,
+                                "darkRatio":  0.7237,
+                                "nearWhiteRatio":  0.0079,
+                                "distinctColors":  555,
+                                "aspect":  1.7778
+                            },
+                            {
+                                "width":  1920,
+                                "height":  1080,
+                                "meanLuma":  99.87,
+                                "stdLuma":  91.17,
+                                "darkRatio":  0.0075,
+                                "nearWhiteRatio":  0.0004,
+                                "distinctColors":  505,
+                                "aspect":  1.7778
+                            }
+                        ]
+    },
+    {
+        "key":  "coc2",
+        "tag":  "coc2-h18740-r18-close",
+        "status":  "observed",
+        "embedded":  "not-applicable",
+        "electronMode":  true,
+        "stages":  [
+                       "t4"
+                   ],
+        "sampleAtSec":  4.33,
+        "electronGameAtSec":  1.17,
+        "overlayPanel":  {
+                             "uiaNames":  [
+                                              "GTBOX · 运行覆盖层",
+                                              "COC2 Package / CoC II",
+                                              "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+                                              "关闭 ×",
+                                              "运行",
+                                              "状态",
+                                              "修改",
+                                              "日志",
+                                              "运行时翻译：无可用译文",
+                                              "运行时统计",
+                                              "截图",
+                                              "结束游戏",
+                                              "关闭工具栏",
+                                              "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                                          ],
+                             "clicked":  true,
+                             "overlayOnTop":  true,
+                             "rectBefore":  [
+                                                1834,
+                                                85,
+                                                64,
+                                                44
+                                            ],
+                             "rectAfter":  [
+                                               1468,
+                                               85,
+                                               430,
+                                               560
+                                           ]
+                         },
+        "close":  {
+                      "returnedToMain":  true,
+                      "gameGoneMs":  387,
+                      "observeMs":  35925,
+                      "residualHelpers":  [
+
+                                          ],
+                      "targetHwnd":  "0x310AF0",
+                      "mainAfter":  {
+                                        "visible":  true,
+                                        "iconic":  false,
+                                        "enabled":  true,
+                                        "isForeground":  true,
+                                        "rect":  [
+                                                     320,
+                                                     110,
+                                                     1280,
+                                                     860
+                                                 ]
+                                    },
+                      "helperExits":  [
+                                          {
+                                              "pid":  21728,
+                                              "ppid":  19348,
+                                              "role":  "renderer",
+                                              "exitMs":  338,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=renderer --remote-debugging-port=54953 --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --app-path=\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\resources\\app\" --no-sandbox --no-zygote --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --no-v8-untrusted-code-mitigations --mojo-platform-channel-handle=2488 /prefetch:1"
+                                          },
+                                          {
+                                              "pid":  22844,
+                                              "ppid":  19348,
+                                              "role":  "utility",
+                                              "exitMs":  352,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --lang=zh-CN --service-sandbox-type=none --mojo-platform-channel-handle=1940 /prefetch:8"
+                                          },
+                                          {
+                                              "pid":  22444,
+                                              "ppid":  19348,
+                                              "role":  "gpu-process",
+                                              "exitMs":  355,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --type=gpu-process --field-trial-handle=1592,11850390318461195081,13599671913667273365,131072 --disable-features=CookiesWithoutSameSiteMustBeSecure,SameSiteByDefaultCookies,SpareRendererForSitePerProcess,WinRetrieveSuggestionsOnlyOnDemand --gpu-preferences=SAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAHgAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAAIAAAAAAAAAAgAAAAAAAAA --mojo-platform-channel-handle=1612 /prefetch:2"
+                                          },
+                                          {
+                                              "pid":  19348,
+                                              "ppid":  17928,
+                                              "role":  "main",
+                                              "exitMs":  357,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\合集\\老画风\\COC2 Package\\CoC II.exe\" --remote-debugging-port=54953"
+                                          }
+                                      ],
+                      "observeTargetSec":  35,
+                      "residualHelperCount":  0,
+                      "overlayGoneMs":  387,
+                      "mode":  "electron-game-window-WM_CLOSE",
+                      "mainForegroundMs":  387,
+                      "sent":  true,
+                      "foregroundAfter":  {
+                                              "hwnd":  "0xB50BE4",
+                                              "pid":  17928,
+                                              "process":  "GTBox",
+                                              "title":  "GTBox — 游戏翻译工作台"
+                                          }
+                  },
+        "after":  {
+                      "residualGameProcesses":  [
+
+                                                ],
+                      "appAlive":  true
+                  },
+        "finally":  {
+                        "killedGamePids":  [
+
+                                           ],
+                        "killedAppPid":  17928
+                    },
+        "finalResidual":  [
+
+                          ],
+        "screenshots":  [
+                            {
+                                "width":  1920,
+                                "height":  1080,
+                                "meanLuma":  25.1,
+                                "stdLuma":  53.2,
+                                "darkRatio":  0.7239,
+                                "nearWhiteRatio":  0.008,
+                                "distinctColors":  555,
+                                "aspect":  1.7778
+                            }
+                        ]
+    },
+    {
+        "key":  "sunmeadow",
+        "tag":  "sunmeadow-h18740-r18-electron",
+        "status":  "observed",
+        "embedded":  "not-applicable",
+        "electronMode":  true,
+        "stages":  [
+                       "t2",
+                       "t5"
+                   ],
+        "sampleAtSec":  11.23,
+        "electronGameAtSec":  0.65,
+        "overlayPanel":  {
+                             "uiaNames":  [
+                                              "GTBOX · 运行覆盖层",
+                                              "Sunmeadow Ranch",
+                                              "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+                                              "关闭 ×",
+                                              "运行",
+                                              "状态",
+                                              "修改",
+                                              "日志",
+                                              "运行时翻译：无可用译文",
+                                              "运行时统计",
+                                              "截图",
+                                              "结束游戏",
+                                              "关闭工具栏",
+                                              "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                                          ],
+                             "clicked":  true,
+                             "overlayOnTop":  true,
+                             "rectBefore":  [
+                                                1674,
+                                                175,
+                                                64,
+                                                44
+                                            ],
+                             "rectAfter":  [
+                                               1308,
+                                               175,
+                                               430,
+                                               560
+                                           ]
+                         },
+        "close":  {
+                      "returnedToMain":  true,
+                      "gameGoneMs":  2107,
+                      "observeMs":  35848,
+                      "residualHelpers":  [
+
+                                          ],
+                      "targetHwnd":  "0x240760",
+                      "mainAfter":  {
+                                        "visible":  true,
+                                        "iconic":  false,
+                                        "enabled":  true,
+                                        "isForeground":  true,
+                                        "rect":  [
+                                                     320,
+                                                     110,
+                                                     1280,
+                                                     860
+                                                 ]
+                                    },
+                      "helperExits":  [
+                                          {
+                                              "pid":  7400,
+                                              "ppid":  26804,
+                                              "role":  "utility",
+                                              "exitMs":  936,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\sunmeadow-h18740-r18-electron\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --field-trial-handle=2560,i,3280435684920737885,12776809837900195392,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2456 /prefetch:11"
+                                          },
+                                          {
+                                              "pid":  7540,
+                                              "ppid":  26804,
+                                              "role":  "renderer",
+                                              "exitMs":  948,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=renderer --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\sunmeadow-h18740-r18-electron\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --app-path=\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\resources\\app.asar\" --enable-sandbox --remote-debugging-port=55079 --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1797910533128262 --launch-time-ticks=79119890925 --field-trial-handle=3296,i,3280435684920737885,12776809837900195392,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=3272 /prefetch:1"
+                                          },
+                                          {
+                                              "pid":  26804,
+                                              "ppid":  23716,
+                                              "role":  "main",
+                                              "exitMs":  2088,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --remote-debugging-port=55079"
+                                          },
+                                          {
+                                              "pid":  27552,
+                                              "ppid":  26804,
+                                              "role":  "gpu-process",
+                                              "exitMs":  2090,
+                                              "selfExited":  true,
+                                              "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=gpu-process --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\sunmeadow-h18740-r18-electron\\AppData\\Roaming\\Sunmeadow Ranch\" --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAAAAAABgAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --field-trial-handle=1828,i,3280435684920737885,12776809837900195392,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=1816 /prefetch:2"
+                                          }
+                                      ],
+                      "observeTargetSec":  35,
+                      "residualHelperCount":  0,
+                      "overlayGoneMs":  2108,
+                      "mode":  "electron-game-window-WM_CLOSE",
+                      "mainForegroundMs":  2108,
+                      "sent":  true,
+                      "foregroundAfter":  {
+                                              "hwnd":  "0x8C0AF8",
+                                              "pid":  23716,
+                                              "process":  "GTBox",
+                                              "title":  "GTBox — 游戏翻译工作台"
+                                          }
+                  },
+        "after":  {
+                      "residualGameProcesses":  [
+
+                                                ],
+                      "appAlive":  true
+                  },
+        "finally":  {
+                        "killedGamePids":  [
+
+                                           ],
+                        "killedAppPid":  23716
+                    },
+        "finalResidual":  [
+
+                          ],
+        "screenshots":  [
+                            {
+                                "width":  1600,
+                                "height":  900,
+                                "meanLuma":  14.95,
+                                "stdLuma":  10.93,
+                                "darkRatio":  0.004,
+                                "nearWhiteRatio":  0,
+                                "distinctColors":  61,
+                                "aspect":  1.7778
+                            },
+                            {
+                                "width":  1600,
+                                "height":  900,
+                                "meanLuma":  14.97,
+                                "stdLuma":  11.28,
+                                "darkRatio":  0,
+                                "nearWhiteRatio":  0,
+                                "distinctColors":  56,
+                                "aspect":  1.7778
+                            }
+                        ]
+    }
+]

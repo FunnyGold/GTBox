@@ -1,0 +1,2228 @@
+{
+  "H18741": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "productVersion": "1.87.41+45fb4a2c19190a30cc8d0c4374544a58d4708340",
+    "sha256": "839AE64686AB26DF890FE1A9174F84CB72A4E636636FDF643DEA4D6719CD87B3"
+  },
+  "tool": "run-actual-generic17.ps1 (independent copy; h18741; no game copy/backup); bare-actual-generic17.ps1 for WOLF bare control",
+  "samples": {
+    "magical_monstergirls": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\monstergirls-h18741",
+      "note": "valid clean run; GameMaker YYGameMakerYY embedded 1264x686; t8~t60 foreign0/own fg; OCR host only title+noise, child empty",
+      "status": "observed",
+      "appPid": 24824,
+      "gameExe": "E:\\Other\\Game\\SLG\\[SLG.官中] 魔法兽娘学院 - Magical Monstergirls Academy\\Ma3.0.2\\Magical Monstergirls Academy.exe",
+      "embedded": {
+        "atSec": 6.48,
+        "window": {
+          "hwndValue": 1183158,
+          "hwnd": "0x120DB6",
+          "pid": 1232,
+          "tid": 2012,
+          "cls": "YYGameMakerYY",
+          "title": "Magical Monstergirls Academy ",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0xA0DE6",
+          "owner": "0x0",
+          "rootOwner": "0xD0DE2",
+          "style": "0x56000000",
+          "exStyle": "0x00000008",
+          "rect": [
+            328,
+            140,
+            800,
+            600
+          ],
+          "client": [
+            800,
+            600
+          ],
+          "clientOrigin": [
+            328,
+            140
+          ],
+          "aspect": 1.3333333333333333,
+          "clientAspect": 1.3333333333333333
+        }
+      },
+      "stages": {
+        "t8": {
+          "atSec": 8.61,
+          "hostRect": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 1232,
+            "process": "Magical Monstergirls Academy",
+            "title": "Magical Monstergirls Academy "
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24824,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.06,
+              "workingSetMB": 250.7,
+              "privateMB": 131.4,
+              "threads": 22
+            },
+            {
+              "pid": 1232,
+              "name": "Magical Monstergirls Academy",
+              "responding": true,
+              "cpuSec": 2.41,
+              "workingSetMB": 644.2,
+              "privateMB": 616.2,
+              "threads": 49
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.4,
+            "stdLuma": 29.83,
+            "darkRatio": 0.0001,
+            "nearWhiteRatio": 0,
+            "distinctColors": 76
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 77.35,
+            "stdLuma": 61.45,
+            "darkRatio": 0.0187,
+            "nearWhiteRatio": 0.0024,
+            "distinctColors": 405
+          },
+          "hostOCR_zh": "0 MagicaI MonstergirIs Academy cal Monstergirls 众 匚 “ 已 酐 丿 ： 父 二 0 0DE6 〕",
+          "hostOCR_en": "Magical Monstergirls Academy t•ng ca i I Monstergirls Acm",
+          "childOCR": "",
+          "gameWindows": []
+        },
+        "t16": {
+          "atSec": 16.85,
+          "hostRect": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24824,
+            "process": "GTBox",
+            "title": "GTBox · Magical Monstergirls Academy"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24824,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.89,
+              "workingSetMB": 256.8,
+              "privateMB": 134.2,
+              "threads": 22
+            },
+            {
+              "pid": 1232,
+              "name": "Magical Monstergirls Academy",
+              "responding": true,
+              "cpuSec": 6.38,
+              "workingSetMB": 922.4,
+              "privateMB": 892.9,
+              "threads": 34
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 108.44,
+            "stdLuma": 83.87,
+            "darkRatio": 0.0124,
+            "nearWhiteRatio": 0.0016,
+            "distinctColors": 357
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 77.35,
+            "stdLuma": 61.45,
+            "darkRatio": 0.0187,
+            "nearWhiteRatio": 0.0024,
+            "distinctColors": 405
+          },
+          "hostOCR_zh": "0 MagicaI MonstergirIs Academy 0 已 酐 丿 ： 父 二 0 0DE6 〕",
+          "hostOCR_en": "Magical Monstergirls Academy",
+          "childOCR": "",
+          "gameWindows": []
+        },
+        "t24": {
+          "atSec": 24.39,
+          "hostRect": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24824,
+            "process": "GTBox",
+            "title": "GTBox · Magical Monstergirls Academy"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24824,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.89,
+              "workingSetMB": 256,
+              "privateMB": 133.2,
+              "threads": 20
+            },
+            {
+              "pid": 1232,
+              "name": "Magical Monstergirls Academy",
+              "responding": true,
+              "cpuSec": 7.34,
+              "workingSetMB": 922.9,
+              "privateMB": 893.4,
+              "threads": 32
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 108.44,
+            "stdLuma": 83.87,
+            "darkRatio": 0.0124,
+            "nearWhiteRatio": 0.0016,
+            "distinctColors": 357
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 77.35,
+            "stdLuma": 61.45,
+            "darkRatio": 0.0187,
+            "nearWhiteRatio": 0.0024,
+            "distinctColors": 405
+          },
+          "hostOCR_zh": "0 MagicaI MonstergirIs Academy 0 已 酐 丿 ： 父 二 0 0DE6 〕",
+          "hostOCR_en": "Magical Monstergirls Academy",
+          "childOCR": "",
+          "gameWindows": []
+        },
+        "t32": {
+          "atSec": 32.03,
+          "hostRect": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24824,
+            "process": "GTBox",
+            "title": "GTBox · Magical Monstergirls Academy"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24824,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.89,
+              "workingSetMB": 255.9,
+              "privateMB": 133.2,
+              "threads": 19
+            },
+            {
+              "pid": 1232,
+              "name": "Magical Monstergirls Academy",
+              "responding": true,
+              "cpuSec": 8.5,
+              "workingSetMB": 922.9,
+              "privateMB": 893.4,
+              "threads": 32
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 108.44,
+            "stdLuma": 83.87,
+            "darkRatio": 0.0124,
+            "nearWhiteRatio": 0.0016,
+            "distinctColors": 357
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 77.35,
+            "stdLuma": 61.45,
+            "darkRatio": 0.0187,
+            "nearWhiteRatio": 0.0024,
+            "distinctColors": 405
+          },
+          "hostOCR_zh": "0 MagicaI MonstergirIs Academy 0 已 酐 丿 ： 父 二 0 0DE6 〕",
+          "hostOCR_en": "Magical Monstergirls Academy",
+          "childOCR": "",
+          "gameWindows": []
+        },
+        "t45": {
+          "atSec": 45.19,
+          "hostRect": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24824,
+            "process": "GTBox",
+            "title": "GTBox · Magical Monstergirls Academy"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24824,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.89,
+              "workingSetMB": 252,
+              "privateMB": 130.6,
+              "threads": 20
+            },
+            {
+              "pid": 1232,
+              "name": "Magical Monstergirls Academy",
+              "responding": true,
+              "cpuSec": 10.53,
+              "workingSetMB": 922.9,
+              "privateMB": 893.4,
+              "threads": 32
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 108.44,
+            "stdLuma": 83.87,
+            "darkRatio": 0.0124,
+            "nearWhiteRatio": 0.0016,
+            "distinctColors": 357
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 77.35,
+            "stdLuma": 61.45,
+            "darkRatio": 0.0187,
+            "nearWhiteRatio": 0.0024,
+            "distinctColors": 405
+          },
+          "hostOCR_zh": "0 MagicaI MonstergirIs Academy 0 已 酐 丿 ： 父 二 0 0DE6 〕",
+          "hostOCR_en": "Magical Monstergirls Academy",
+          "childOCR": "",
+          "gameWindows": []
+        },
+        "t60": {
+          "atSec": 60.58,
+          "hostRect": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xA0DE6",
+              "pid": 24824,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x120DB6",
+              "pid": 1232,
+              "cls": "YYGameMakerYY",
+              "title": "Magical Monstergirls Academy ",
+              "rect": [
+                328,
+                208,
+                1264,
+                686
+              ],
+              "client": [
+                1264,
+                686
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 24824,
+            "process": "GTBox",
+            "title": "GTBox · Magical Monstergirls Academy"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 24824,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.91,
+              "workingSetMB": 253.2,
+              "privateMB": 131.8,
+              "threads": 17
+            },
+            {
+              "pid": 1232,
+              "name": "Magical Monstergirls Academy",
+              "responding": true,
+              "cpuSec": 12.5,
+              "workingSetMB": 922.9,
+              "privateMB": 893.4,
+              "threads": 32
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 108.44,
+            "stdLuma": 83.87,
+            "darkRatio": 0.0124,
+            "nearWhiteRatio": 0.0016,
+            "distinctColors": 357
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 686,
+            "meanLuma": 77.35,
+            "stdLuma": 61.45,
+            "darkRatio": 0.0187,
+            "nearWhiteRatio": 0.0024,
+            "distinctColors": 405
+          },
+          "hostOCR_zh": "0 MagicaI MonstergirIs Academy 0 已 酐 丿 ： 父 二 0 0DE6 〕",
+          "hostOCR_en": "Magical Monstergirls Academy",
+          "childOCR": "",
+          "gameWindows": []
+        }
+      },
+      "close": {
+        "gameGoneMs": 927,
+        "hostGoneMs": 927,
+        "mainForegroundMs": 927,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0xB10B0C",
+          "pid": 24824,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after_residual": [],
+      "finally": {
+        "at": "2026-12-23T09:11:46.4953322+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 24824
+      },
+      "timeline_tail": [
+        "09:11:39.643   [t60] procStats=GTBox#24824:responding=True,cpu=6.91s,ws=253.2MB,priv=131.8MB,threads=17 | Magical Monstergirls Academy#1232:responding=True,cpu=12.5s,ws=922.9MB,priv=893.4MB,threads=32 fgStage=GTBox#24824 foreignGtbox=0",
+        "09:11:41.433 [t60] t+63.35s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=108.44 stdLuma=83.87 darkRatio=0.0124 nearWhite=0.0016 colors=357",
+        "09:11:41.435 [t60] OCR-zh(len=53)=0 MagicaI MonstergirIs Academy 0 已 酐 丿 ： 父 二 0 0DE6 〕",
+        "09:11:41.437 [t60] OCR-en(len=28)=Magical Monstergirls Academy",
+        "09:11:42.091 [t60] 子窗 0x120DB6 cls=YYGameMakerYY title='Magical Monstergirls Academy ' rect=328,208,1264,686 client=1264x686 winAspect=1.8426 relL/T/R/B=8/98/8/76 px meanLuma=77.35 stdLuma=61.45 dark=0.0187 white=0.0024 colors=405",
+        "09:11:42.093 [t60] 子窗OCR(len=0)=",
+        "09:11:42.095   [t60] hostdesc   SUB hwnd=0xA0DE6 pid=24824 tid=26036 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xD0DE2 owner=0x0 rootOwner=0xD0DE2 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+        "09:11:42.260 GTBox 日志关键行（关闭前）：\n[09:10:38] INFO  [接管检查] 扫描 257 个进程，可读路径 241，同名 0，未命中 Magical Monstergirls Academy.exe\n[09:10:38] INFO  [启动器追踪] 启动前快照：可见进程 257 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[09:10:44] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比",
+        "09:11:43.041 关闭测试：host-UIA-关闭 0xD0DE2 sent=True；隔离游戏进程=1232",
+        "09:11:46.492 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=24824",
+        "09:11:46.493 关闭观察毫秒：gameGoneMs=927 hostGoneMs=927 mainForegroundMs=927",
+        "09:11:46.819 finally 清理本次验收 GTBox PID=24824"
+      ]
+    },
+    "hentaiusagi_r1": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\hentaiusagi-h18741",
+      "note": "valid clean H run; WOLF startup window embedded at wrong absolute rect 984,475 960x540 partly outside host 320,110,1280x860; child crop includes desktop outside host; host OCR only H UI + partial 目的地",
+      "status": "observed",
+      "appPid": 10888,
+      "gameExe": "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+      "embedded": {
+        "atSec": 6.11,
+        "window": {
+          "hwndValue": 8784786,
+          "hwnd": "0x860B92",
+          "pid": 18968,
+          "tid": 5432,
+          "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+          "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0xB0DE6",
+          "owner": "0x0",
+          "rootOwner": "0x190DFA",
+          "style": "0x56000000",
+          "exStyle": "0x00000000",
+          "rect": [
+            984,
+            475,
+            960,
+            540
+          ],
+          "client": [
+            960,
+            540
+          ],
+          "clientOrigin": [
+            984,
+            475
+          ],
+          "aspect": 1.7777777777777777,
+          "clientAspect": 1.7777777777777777
+        }
+      },
+      "stages": {
+        "t8": {
+          "atSec": 8.03,
+          "hostRect": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 18968,
+            "process": "Game",
+            "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10888,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.42,
+              "workingSetMB": 253.8,
+              "privateMB": 133.9,
+              "threads": 22
+            },
+            {
+              "pid": 18968,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.39,
+              "workingSetMB": 229.6,
+              "privateMB": 243.1,
+              "threads": 62
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.65,
+            "stdLuma": 95.63,
+            "darkRatio": 0.1252,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 431
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 40.56,
+            "stdLuma": 55.23,
+            "darkRatio": 0.2922,
+            "nearWhiteRatio": 0.0097,
+            "distinctColors": 698
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 3 日 DE 的 目 的 地 ä",
+          "hostOCR_en": "",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t16": {
+          "atSec": 16.19,
+          "hostRect": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 10888,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10888,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.5,
+              "workingSetMB": 252.9,
+              "privateMB": 132.7,
+              "threads": 21
+            },
+            {
+              "pid": 18968,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.39,
+              "workingSetMB": 228.3,
+              "privateMB": 241.1,
+              "threads": 47
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.65,
+            "stdLuma": 95.63,
+            "darkRatio": 0.1252,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 431
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 40.61,
+            "stdLuma": 55.33,
+            "darkRatio": 0.2922,
+            "nearWhiteRatio": 0.0098,
+            "distinctColors": 696
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 3 日 DE 的 目 的 地 ä",
+          "hostOCR_en": "",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t24": {
+          "atSec": 24.05,
+          "hostRect": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 10888,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10888,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.52,
+              "workingSetMB": 252.9,
+              "privateMB": 132.6,
+              "threads": 20
+            },
+            {
+              "pid": 18968,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.39,
+              "workingSetMB": 228.3,
+              "privateMB": 241.1,
+              "threads": 47
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.65,
+            "stdLuma": 95.63,
+            "darkRatio": 0.1252,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 431
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 40.51,
+            "stdLuma": 55.18,
+            "darkRatio": 0.2922,
+            "nearWhiteRatio": 0.0097,
+            "distinctColors": 694
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 3 日 DE 的 目 的 地 ä",
+          "hostOCR_en": "",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t32": {
+          "atSec": 32.21,
+          "hostRect": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 10888,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10888,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.53,
+              "workingSetMB": 252.8,
+              "privateMB": 132.8,
+              "threads": 18
+            },
+            {
+              "pid": 18968,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.39,
+              "workingSetMB": 228.3,
+              "privateMB": 241.3,
+              "threads": 49
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.65,
+            "stdLuma": 95.63,
+            "darkRatio": 0.1252,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 431
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 40.53,
+            "stdLuma": 55.2,
+            "darkRatio": 0.2922,
+            "nearWhiteRatio": 0.0097,
+            "distinctColors": 695
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 3 日 DE 的 目 的 地 ä",
+          "hostOCR_en": "",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t45": {
+          "atSec": 45.46,
+          "hostRect": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 10888,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10888,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.53,
+              "workingSetMB": 250.7,
+              "privateMB": 131.4,
+              "threads": 20
+            },
+            {
+              "pid": 18968,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.39,
+              "workingSetMB": 228.4,
+              "privateMB": 241.3,
+              "threads": 49
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.65,
+            "stdLuma": 95.63,
+            "darkRatio": 0.1252,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 431
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 40.51,
+            "stdLuma": 55.19,
+            "darkRatio": 0.2922,
+            "nearWhiteRatio": 0.0097,
+            "distinctColors": 694
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 3 日 DE 的 目 的 地 ä",
+          "hostOCR_en": "",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t60": {
+          "atSec": 60.02,
+          "hostRect": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0xB0DE6",
+              "pid": 10888,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x860B92",
+              "pid": 18968,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 10888,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 10888,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.53,
+              "workingSetMB": 250.7,
+              "privateMB": 131.3,
+              "threads": 16
+            },
+            {
+              "pid": 18968,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.39,
+              "workingSetMB": 228.3,
+              "privateMB": 241,
+              "threads": 46
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.65,
+            "stdLuma": 95.63,
+            "darkRatio": 0.1252,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 431
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 40.52,
+            "stdLuma": 55.19,
+            "darkRatio": 0.2922,
+            "nearWhiteRatio": 0.0097,
+            "distinctColors": 695
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 3 日 DE 的 目 的 地 ä",
+          "hostOCR_en": "",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        }
+      },
+      "close": {
+        "gameGoneMs": 882,
+        "hostGoneMs": 882,
+        "mainForegroundMs": 882,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x10E053C",
+          "pid": 10888,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after_residual": [],
+      "finally": {
+        "at": "2026-12-23T09:13:39.1006013+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 10888
+      },
+      "timeline_tail": [
+        "09:13:32.171   [t60] procStats=GTBox#10888:responding=True,cpu=6.53s,ws=250.7MB,priv=131.3MB,threads=16 | Game#18968:responding=True,cpu=10.39s,ws=228.3MB,priv=241MB,threads=46 fgStage=GTBox#10888 foreignGtbox=0",
+        "09:13:34.035 [t60] t+62.84s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=180.65 stdLuma=95.63 darkRatio=0.1252 nearWhite=0.0036 colors=431",
+        "09:13:34.037 [t60] OCR-zh(len=38)=0 变 蔸 頭 巾 已 酐 丿 ： 父 二 3 日 DE 的 目 的 地 ä",
+        "09:13:34.039 [t60] OCR-en(len=0)=",
+        "09:13:34.720 [t60] 子窗 0x860B92 cls=怴婯僎乕儉  System Start-up. This process could take a few moments. title='怴婯僎乕儉          F4:Change Display / F8:Change Info' rect=984,475,960,540 client=960x540 winAspect=1.7778 relL/T/R/B=664/365/-344/-45 px meanLuma=40.52 stdLuma=55.19 dark=0.2922 white=0.0097 colors=695",
+        "[redacted: unrelated desktop text captured only by out-of-host child crop]",
+        "09:13:34.724   [t60] hostdesc   SUB hwnd=0xB0DE6 pid=10888 tid=4404 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x190DFA owner=0x0 rootOwner=0x190DFA style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+        "09:13:34.877 GTBox 日志关键行（关闭前）：\n[09:12:31] INFO  [接管检查] 扫描 257 个进程，可读路径 241，同名 0，未命中 Game.exe\n[09:12:31] INFO  [启动器追踪] 启动前快照：可见进程 257 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[09:12:33] INFO  嵌入宽高比：客户区 1.778，窗口 1.686，启动 1.778 → 按设计比例等比处理",
+        "09:13:35.608 关闭测试：host-UIA-关闭 0x190DFA sent=True；隔离游戏进程=18968",
+        "09:13:39.097 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=10888",
+        "09:13:39.098 关闭观察毫秒：gameGoneMs=882 hostGoneMs=882 mainForegroundMs=882",
+        "09:13:39.423 finally 清理本次验收 GTBox PID=10888"
+      ]
+    },
+    "hentaiusagi_r2": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\hentaiusagi-h18741-r2",
+      "note": "second clean run confirms same wrong child rect 984,475 960x540; child luma41.03/colors~690; close918ms residual0",
+      "status": "observed",
+      "appPid": 17532,
+      "gameExe": "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+      "embedded": {
+        "atSec": 0.71,
+        "window": {
+          "hwndValue": 8325138,
+          "hwnd": "0x7F0812",
+          "pid": 10920,
+          "tid": 3660,
+          "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+          "title": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0x110CEC",
+          "owner": "0x0",
+          "rootOwner": "0x1E0D36",
+          "style": "0x56000000",
+          "exStyle": "0x00000000",
+          "rect": [
+            984,
+            475,
+            960,
+            540
+          ],
+          "client": [
+            960,
+            540
+          ],
+          "clientOrigin": [
+            984,
+            475
+          ],
+          "aspect": 1.7777777777777777,
+          "clientAspect": 1.7777777777777777
+        }
+      },
+      "stages": {
+        "t8": {
+          "atSec": 8.21,
+          "hostRect": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 10920,
+            "process": "Game",
+            "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 17532,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.16,
+              "workingSetMB": 254.2,
+              "privateMB": 134.7,
+              "threads": 22
+            },
+            {
+              "pid": 10920,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.22,
+              "workingSetMB": 229.6,
+              "privateMB": 242.8,
+              "threads": 61
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.96,
+            "stdLuma": 95.32,
+            "darkRatio": 0.1251,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 429
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 41.03,
+            "stdLuma": 55.98,
+            "darkRatio": 0.2927,
+            "nearWhiteRatio": 0.0104,
+            "distinctColors": 688
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 0x11 日 0E0 目 的 地 ä",
+          "hostOCR_en": "OXIIOCEC)",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t16": {
+          "atSec": 16.08,
+          "hostRect": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 17532,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 17532,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.34,
+              "workingSetMB": 252.9,
+              "privateMB": 133.1,
+              "threads": 22
+            },
+            {
+              "pid": 10920,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.22,
+              "workingSetMB": 228.3,
+              "privateMB": 240.8,
+              "threads": 46
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.96,
+            "stdLuma": 95.32,
+            "darkRatio": 0.1251,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 429
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 41.02,
+            "stdLuma": 55.96,
+            "darkRatio": 0.2927,
+            "nearWhiteRatio": 0.0104,
+            "distinctColors": 687
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 0x11 日 0E0 目 的 地 ä",
+          "hostOCR_en": "OXIIOCEC)",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t24": {
+          "atSec": 24.44,
+          "hostRect": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 17532,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 17532,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.36,
+              "workingSetMB": 253.2,
+              "privateMB": 133.4,
+              "threads": 20
+            },
+            {
+              "pid": 10920,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.22,
+              "workingSetMB": 228.3,
+              "privateMB": 240.8,
+              "threads": 46
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.96,
+            "stdLuma": 95.32,
+            "darkRatio": 0.1251,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 429
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 41.04,
+            "stdLuma": 55.98,
+            "darkRatio": 0.2927,
+            "nearWhiteRatio": 0.0104,
+            "distinctColors": 689
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 0x11 日 0E0 目 的 地 ä",
+          "hostOCR_en": "OXIIOCEC)",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        },
+        "t32": {
+          "atSec": 32.16,
+          "hostRect": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "hostDescendants": [
+            {
+              "hwnd": "0x110CEC",
+              "pid": 17532,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            {
+              "hwnd": "0x7F0812",
+              "pid": 10920,
+              "cls": "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+              "title": "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+              "rect": [
+                984,
+                475,
+                960,
+                540
+              ],
+              "client": [
+                960,
+                540
+              ],
+              "visible": true
+            }
+          ],
+          "foregroundAtStage": {
+            "pid": 17532,
+            "process": "GTBox",
+            "title": "GTBox · 変態兎頭巾"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 17532,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.36,
+              "workingSetMB": 250.7,
+              "privateMB": 130.9,
+              "threads": 18
+            },
+            {
+              "pid": 10920,
+              "name": "Game",
+              "responding": true,
+              "cpuSec": 10.22,
+              "workingSetMB": 228.4,
+              "privateMB": 240.9,
+              "threads": 48
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 180.96,
+            "stdLuma": 95.32,
+            "darkRatio": 0.1251,
+            "nearWhiteRatio": 0.0036,
+            "distinctColors": 429
+          },
+          "childPixels": {
+            "width": 960,
+            "height": 540,
+            "meanLuma": 41.03,
+            "stdLuma": 55.97,
+            "darkRatio": 0.2927,
+            "nearWhiteRatio": 0.0104,
+            "distinctColors": 693
+          },
+          "hostOCR_zh": "0 变 蔸 頭 巾 已 酐 丿 ： 父 二 0x11 日 0E0 目 的 地 ä",
+          "hostOCR_en": "OXIIOCEC)",
+          "childOCR": "[redacted: child crop rect984,475 extends outside host(320,110,1280x860); outside-host portion captured unrelated desktop text, not WOLF content; not archived]",
+          "gameWindows": []
+        }
+      },
+      "close": {
+        "gameGoneMs": 918,
+        "hostGoneMs": 918,
+        "mainForegroundMs": 918,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x90D78",
+          "pid": 17532,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after_residual": [],
+      "finally": {
+        "at": "2026-12-23T09:23:26.9349710+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 17532
+      },
+      "timeline_tail": [
+        "09:23:19.839   [t32] procStats=GTBox#17532:responding=True,cpu=6.36s,ws=250.7MB,priv=130.9MB,threads=18 | Game#10920:responding=True,cpu=10.22s,ws=228.4MB,priv=240.9MB,threads=48 fgStage=GTBox#17532 foreignGtbox=0",
+        "09:23:21.744 [t32] t+35.04s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=180.96 stdLuma=95.32 darkRatio=0.1251 nearWhite=0.0036 colors=429",
+        "09:23:21.745 [t32] OCR-zh(len=40)=0 变 蔸 頭 巾 已 酐 丿 ： 父 二 0x11 日 0E0 目 的 地 ä",
+        "09:23:21.747 [t32] OCR-en(len=9)=OXIIOCEC)",
+        "09:23:22.447 [t32] 子窗 0x7F0812 cls=怴婯僎乕儉  System Start-up. This process could take a few moments. title='怴婯僎乕儉          F4:Change Display / F8:Change Info' rect=984,475,960,540 client=960x540 winAspect=1.7778 relL/T/R/B=664/365/-344/-45 px meanLuma=41.03 stdLuma=55.97 dark=0.2927 white=0.0104 colors=693",
+        "[redacted: unrelated desktop text captured only by out-of-host child crop]",
+        "09:23:22.451   [t32] hostdesc   SUB hwnd=0x110CEC pid=17532 tid=15236 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0x1E0D36 owner=0x0 rootOwner=0x1E0D36 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140",
+        "09:23:22.618 GTBox 日志关键行（关闭前）：\n[09:22:47] INFO  [接管检查] 扫描 269 个进程，可读路径 251，同名 0，未命中 Game.exe\n[09:22:47] INFO  [启动器追踪] 启动前快照：可见进程 270 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）\n[09:22:47] INFO  嵌入宽高比：客户区 1.778，窗口 1.686，启动 1.778 → 按设计比例等比处理",
+        "09:23:23.374 关闭测试：host-UIA-关闭 0x1E0D36 sent=True；隔离游戏进程=10920",
+        "09:23:26.932 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=17532",
+        "09:23:26.933 关闭观察毫秒：gameGoneMs=918 hostGoneMs=918 mainForegroundMs=918",
+        "09:23:27.267 finally 清理本次验收 GTBox PID=17532"
+      ]
+    }
+  },
+  "bare_wolf_control": {
+    "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\bare-hentaiusagi-h18741-r1",
+    "note": "bare real Game.exe with isolated env (no GTBox); native window rect464,219,976x579 client960x540; title startup; content visible luma49.36->53.95 std68-72 colors916-1001 OCR F4:Change Display/F8:Change Info + game character UI text; killed only own isolated PID23656"
+  },
+  "side_effects": {
+    "Magical_Monstergirls_GameDir_recent_modified_files_since_0906": 0,
+    "HentaiUsagi_GameDir_recent_modified_files_since_0906": 1,
+    "HentaiUsagi_modified_file": "Game.ini 156 bytes mtime 09:23:23 (written by game itself; user rule allows direct real game changes; no backup/revert)",
+    "game_copies_or_backups_created": false
+  }
+}

@@ -30,6 +30,9 @@ namespace CompatTriage {
         [DllImport("user32.dll")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
         [DllImport("user32.dll")] public static extern void mouse_event(uint dwFlags, int dx, int dy, int dwData, UIntPtr dwExtraInfo);
         [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+        [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X; public int Y; }
+        [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT pt);
+        [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr hWnd, uint flags);
         public static void Key(byte vk, int holdMs) { keybd_event(vk, 0, 0, UIntPtr.Zero); System.Threading.Thread.Sleep(holdMs); keybd_event(vk, 0, 2, UIntPtr.Zero); }
         public static void Wheel(int delta) { mouse_event(0x0800, 0, 0, delta, UIntPtr.Zero); }
     }
@@ -74,11 +77,13 @@ $samples = @{
     'erodungeons'= @{ absExe = 'E:\Other\Game\合集\老画风\EroDungeons\PC\EroDungeons.exe'; engine = 'godot'; engineName = 'Godot'; title = 'EroDungeons'; observe = 22.0 }
     'mazecave2'  = @{ absExe = 'E:\Other\Game\合集\New\[RJ01432892][Tokyo Dairy]MazeCave II~肛門の逆襲~\RJ01432892\Maze Cave 2\Maze_Cave_2.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Maze Cave 2'; observe = 22.0 }
     'coc2'       = @{ absExe = 'E:\Other\Game\合集\老画风\COC2 Package\CoC II.exe'; engine = 'electron'; engineName = 'Electron'; title = 'COC2 Package / CoC II'; observe = 22.0 }
+    'sunmeadow'  = @{ absExe = 'E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch.exe'; engine = 'electron'; engineName = 'Electron'; title = 'Sunmeadow Ranch'; observe = 8.0 }
     'monstergirls'= @{ absExe = 'E:\Other\Game\SLG\[SLG.官中] 魔法兽娘学院 - Magical Monstergirls Academy\Ma3.0.2\Magical Monstergirls Academy.exe'; engine = 'generic'; engineName = '自定义/未识别引擎（通用文本）'; title = 'Magical Monstergirls Academy'; observe = 22.0 }
     'hentaiusagi'= @{ absExe = 'E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12\Game.exe'; engine = 'generic'; engineName = '自定义/未识别引擎（通用文本）'; title = '変態兎頭巾'; observe = 22.0 }
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]
+$isElectron = ($s.engine -eq 'electron')
 if ($ObserveAfterHostSec -lt 0) { $ObserveAfterHostSec = [double]$s.observe }
 if (-not (Test-Path -LiteralPath $hExe)) { throw "H 安装版不存在：$hExe" }
 if (-not (Test-Path -LiteralPath $ocrExe)) { throw "OcrRead.exe 不存在：$ocrExe" }
@@ -180,15 +185,53 @@ function Get-HostWindow {
 function Convert-Aspect($w) {
     return [ordered]@{ hwnd = $w.hwnd; hwndValue = $w.hwndValue; pid = $w.pid; cls = $w.cls; title = $w.title; visible = $w.visible; topLevel = $w.topLevel; depth = $w.depth; parent = $w.parent; owner = $w.owner; style = $w.style; rect = @($w.rect); client = @($w.client); clientOrigin = @($w.clientOrigin) }
 }
+function Open-ElectronOverlay([double]$swNow) {
+    if ($script:electronPanelDone) { return }
+    $ov = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -eq 'GTBox 覆盖层' } | Sort-Object @{ Expression = { $_.rect[2] * $_.rect[3] }; Descending = $true } | Select-Object -First 1)
+    if (-not $ov) { Note 'Electron overlay panel: overlay not found'; return }
+    $script:electronPanelDone = $true
+    $cx = [int]($ov.rect[0] + $ov.rect[2] / 2); $cy = [int]($ov.rect[1] + $ov.rect[3] / 2)
+    $pt = New-Object CompatTriage.InputNative+POINT; $pt.X = $cx; $pt.Y = $cy
+    $hit = [CompatTriage.InputNative]::WindowFromPoint($pt); $rootHit = [CompatTriage.InputNative]::GetAncestor($hit, 2)
+    $hi = [CompatTriage.WinProbe]::Info($rootHit, $true)
+    $pan = [ordered]@{ atSec = [math]::Round($swNow, 2); overlayBefore = $ov; overlayCenter = @($cx, $cy); hitRootHwnd = [CompatTriage.WinProbe]::Hex($rootHit); hitRootPid = $hi.pid; hitRootTitle = $hi.title; hitRootCls = $hi.cls; overlayOnTop = (($rootHit.ToInt64() -eq [long]$ov.hwndValue) -or ([int]$hi.pid -eq [int]$script:appPid)); clicked = $false; overlayAfter = $null; uia = @(); screenshot = ''; ocr = @() }
+    Note ("Electron overlay center z-order: point={0},{1} hitRoot={2} pid={3} title='{4}' overlayOnTop={5}" -f $cx, $cy, $pan.hitRootHwnd, $hi.pid, $hi.title, $pan.overlayOnTop)
+    if ($pan.overlayOnTop) {
+        [CompatTriage.WinProbe]::RealClick($cx, $cy); $pan.clicked = $true
+        Start-Sleep -Milliseconds 900
+        $ov2 = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -eq 'GTBox 覆盖层' } | Sort-Object @{ Expression = { $_.rect[2] * $_.rect[3] }; Descending = $true } | Select-Object -First 1)
+        if ($ov2) {
+            $pan.overlayAfter = $ov2; $script:electronOverlayWindow = $ov2
+            $pan.uia = @(Get-UiaElements ([long]$ov2.hwndValue))
+            $png = Join-Path $evDir '04-electron-overlay-panel.png'
+            if ([CompatTriage.WinProbe]::Capture([IntPtr][long]$ov2.hwndValue, $png, $true)) {
+                $pan.screenshot = $png
+                foreach ($lang in @('zh-Hans-CN', 'en-US')) {
+                    $sfx = if ($lang -eq 'zh-Hans-CN') { 'zh' } else { 'en' }
+                    $oc = Invoke-Ocr $png $lang
+                    $pan.ocr += [ordered]@{ suffix = $sfx; lang = $lang; rc = $oc.rc; text = $oc.text; boxes = @($oc.boxes) }
+                    Write-Utf8 (Join-Path $evDir ("04-electron-overlay-panel." + $sfx + ".ocr.txt")) $oc.raw
+                }
+                Note ("Electron overlay panel after click rect={0} client={1} OCR-zh(len={2})={3}" -f ($ov2.rect -join ','), ($ov2.client -join 'x'), $pan.ocr[0].text.Length, $pan.ocr[0].text)
+            }
+            $names = @($pan.uia | Where-Object { $_.name } | ForEach-Object { $_.name })
+            Note ("Electron overlay panel UIA names: " + ($names -join ' | '))
+        }
+    }
+    $rec.electronOverlayPanel = $pan
+    Save-Json (Join-Path $evDir '04-electron-overlay.json') $pan
+}
 function Save-Stage([string]$stage, [string]$langTag = 'zh-Hans-CN') {
-    $hw = Get-HostWindow
-    if (-not $hw) { Note "[$stage] 宿主窗口不存在"; return $null }
+    $hw = if ($isElectron) { $script:electronGameWindow } else { Get-HostWindow }
+    if (-not $hw) { Note ("[$stage] " + $(if ($isElectron) { 'Electron 游戏主窗不存在' } else { '宿主窗口不存在' })); return $null }
     $hHwnd = [IntPtr]$hw.hwndValue
     $allProc = @(Get-AllProcesses)
     $live = @(Get-OurGameProcesses $allProc)
     $stageRec = [ordered]@{
         stage = $stage; at = (Now-Iso); elapsedSec = [math]::Round($script:sw.Elapsed.TotalSeconds, 2)
-        host = $hw; hostDescendants = @([CompatAspect.WinAspect]::Descendants([long]$hw.hwndValue)); liveGamePids = @($live | ForEach-Object { [int]$_.ProcessId })
+        mode = if ($isElectron) { 'electron-external-overlay' } else { 'host-embedded' }
+        host = if ($isElectron) { $null } else { $hw }; hostDescendants = if ($isElectron) { @() } else { @([CompatAspect.WinAspect]::Descendants([long]$hw.hwndValue)) }; liveGamePids = @($live | ForEach-Object { [int]$_.ProcessId })
+        electronGameWindow = if ($isElectron) { $hw } else { $null }; electronOverlay = if ($isElectron) { $script:electronOverlayWindow } else { $null }; embedded = if ($isElectron) { 'not-applicable' } else { $null }
         gameWindows = @(); foreground = [CompatTriage.WinProbe]::Hex([CompatTriage.WinProbe]::GetForegroundWindow())
         screenshot = ''; pixels = $null; ocr = [ordered]@{}; procStats = @(); foreignGtbox = @(); foregroundAtStage = $null
     }
@@ -212,7 +255,7 @@ function Save-Stage([string]$stage, [string]$langTag = 'zh-Hans-CN') {
             Write-Utf8 (Join-Path $evDir ("03-" + $stage + "." + $suffix + ".ocr.txt")) $oc.raw
             $stageRec.ocr[$suffix] = [ordered]@{ lang = $lang; rc = $oc.rc; text = $oc.text; boxes = @($oc.boxes) }
         }
-        Note ("[$stage] t+{0:0.00}s host rect={1} client={2} px={3}x{4} meanLuma={5} stdLuma={6} darkRatio={7} nearWhite={8} colors={9}" -f $script:sw.Elapsed.TotalSeconds, ($hw.rect -join ','), ($hw.client -join 'x'), $stageRec.pixels.width, $stageRec.pixels.height, $stageRec.pixels.meanLuma, $stageRec.pixels.stdLuma, $stageRec.pixels.darkRatio, $stageRec.pixels.nearWhiteRatio, $stageRec.pixels.distinctColors)
+        Note ("[$stage] t+{0:0.00}s {1} rect={2} client={3} px={4}x{5} meanLuma={6} stdLuma={7} darkRatio={8} nearWhite={9} colors={10}" -f $script:sw.Elapsed.TotalSeconds, $(if ($isElectron) { 'electron-game' } else { 'host' }), ($hw.rect -join ','), ($hw.client -join 'x'), $stageRec.pixels.width, $stageRec.pixels.height, $stageRec.pixels.meanLuma, $stageRec.pixels.stdLuma, $stageRec.pixels.darkRatio, $stageRec.pixels.nearWhiteRatio, $stageRec.pixels.distinctColors)
         Note ("[$stage] OCR-zh(len={0})={1}" -f $stageRec.ocr.zh.text.Length, $stageRec.ocr.zh.text)
         Note ("[$stage] OCR-en(len={0})={1}" -f $stageRec.ocr.en.text.Length, $stageRec.ocr.en.text)
         try {
@@ -295,12 +338,19 @@ $rec = [ordered]@{
     verifier = 'library-triage5-h18727'; key = $Key; title = $s.title; engine = $s.engine; at = (Now-Iso)
     requestedExe = $hExe; appExe = $hExe; gameExe = $gameExe; gameRoot = $gameRoot; dataDir = $dataDir; homeDir = $homeDir; observeAfterHostSec = $ObserveAfterHostSec
     hBefore = $null; runtimeProcess = $null; appPid = $null; preexistingGtbox = @(); main = $null; clickedInjectRun = $false
+    electronMode = $isElectron; electronOverlay = @(); electronOverlayPanel = $null; electronGameWindow = $null; preexistingGame = @()
     stages = [ordered]@{}; hostWindowsSeen = @(); hiddenTopWindows = @(); processes = @(); gameProcessCounts = @(); embedded = $null; timeline = @(); close = [ordered]@{}; after = [ordered]@{}; finally = [ordered]@{}; error = ''; status = 'pending'
 }
+if ($isElectron) { $rec.embedded = 'not-applicable' }
 $app = $null; $main = $null
 $procTrack = @{}
 $seenHostSigs = @{}
 $seenHidden = @{}
+$seenElectronOverlay = @{}
+$script:electronGameWindow = $null
+$script:electronOverlayWindow = $null
+$script:electronGameAt = -1.0
+$script:electronPanelDone = $false
 $script:aspectSigs = @{}
 try {
     # 严格无并发：启动前等待所有 GTBox.exe（H 或其它子任务副本）归零；运行中出现的其它 GTBox 记入证据，绝不终止它们。
@@ -314,6 +364,9 @@ try {
     $existing = @($allBefore | Where-Object { $_.Name -ieq 'GTBox.exe' })
     $rec.preexistingGtbox = @($existing | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine)
     if ($existing.Count -gt 0) { throw "检测到已有 GTBox.exe 进程，为防串扰中止：$($existing.ProcessId -join ',')" }
+    $existingGame = @($allBefore | Where-Object { $_.ExecutablePath -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase) })
+    $rec.preexistingGame = @($existingGame | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine)
+    if ($existingGame.Count -gt 0) { throw "检测到已有目标游戏进程，为防串扰中止：$($existingGame.ProcessId -join ',')" }
     $rec.otherVisibleAppsBefore = @($allBefore | Where-Object { $_.Name -match 'PortalsOfPhereon|VoyageOfLust|Mother Lessons|LonaRPG|Sunmeadow|msedgewebview2' } | Select-Object ProcessId, Name, ExecutablePath)
     $hInfo = Get-Item -LiteralPath $hExe
     $hHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $hExe).Hash
@@ -400,10 +453,32 @@ try {
         }
         $liveIds = @($liveGame | ForEach-Object { [int]$_.ProcessId })
         $rec.gameProcessCounts += [ordered]@{ t = [math]::Round($swNow, 2); pids = $liveIds }
+        if ($isElectron) {
+            $emain = $null
+            $mp = @($liveGame | Where-Object { $_.CommandLine -match '--remote-debugging-port=' -and $_.CommandLine -notmatch '--type=' } | Select-Object -First 1)
+            if ($mp) {
+                $ew = @([CompatAspect.WinAspect]::AllOfPid([int]$mp.ProcessId) | Where-Object { $_.cls -eq 'Chrome_WidgetWin_1' -and $_.visible -and $_.depth -eq 0 } | Sort-Object @{ Expression = { $_.rect[2] * $_.rect[3] }; Descending = $true } | Select-Object -First 1)
+                if ($ew.Count -gt 0) { $emain = [CompatTriage.WinProbe]::Info([IntPtr][long]$ew[0].hwndValue, $true) }
+            }
+            if ($emain) {
+                $script:electronGameWindow = $emain
+                if ($script:electronGameAt -lt 0) { $script:electronGameAt = $swNow; $rec.electronGameWindow = [ordered]@{ atSec = [math]::Round($swNow, 2); window = $emain }; Note ("t+{0:0.00}s Electron 游戏主窗：{1}" -f $swNow, (Get-WinText $emain)) }
+            }
+        }
         # ---- GTBox 顶层窗口/覆盖层 ----
         $gtWins = @([CompatTriage.WinProbe]::WindowsOf($script:appPid))
         foreach ($w in $gtWins) {
             if ($w.title -eq 'GTBox 覆盖层') {
+                if ($isElectron) {
+                    $script:electronOverlayWindow = $w
+                    $okey = "electron-overlay|$($w.hwnd)|$($w.rect -join ',')"
+                    if (-not $seenElectronOverlay.ContainsKey($okey)) {
+                        $seenElectronOverlay[$okey] = $true
+                        $rec.electronOverlay += [ordered]@{ atSec = [math]::Round($swNow, 2); window = $w }
+                        Note ("t+{0:0.00}s Electron 覆盖层：{1}" -f $swNow, (Get-WinText $w))
+                    }
+                    continue
+                }
                 $keyH = "overlay|$($w.hwnd)"
                 if (-not $seenHidden.ContainsKey($keyH)) { $seenHidden[$keyH] = $true; $rec.hiddenTopWindows += [ordered]@{ t = [math]::Round($swNow, 2); kind = 'overlay'; window = $w }; Note ("t+{0:0.00}s 覆盖层：{1}" -f $swNow, (Get-WinText $w)) }
                 continue
@@ -481,11 +556,12 @@ try {
             Note ("ACTION t+{0:0.00}s type={1} param={2} dispatched={3} fg {4}->{5} {6}" -f $swNow, $ar.type, $ar.param, $ar.dispatched, $ar.foregroundBefore, $ar.foregroundAfter, $ar.detail)
         }
         # ---- 多时点观察 ----
-        if ($hostSeen -and $script:sampleIdx -lt $offsets.Count -and $swNow -ge $offsets[$script:sampleIdx]) {
+        if (($hostSeen -or ($isElectron -and $script:electronGameWindow)) -and $script:sampleIdx -lt $offsets.Count -and $swNow -ge $offsets[$script:sampleIdx]) {
             $off = $offsets[$script:sampleIdx]; $script:sampleIdx++
             $stName = ('t{0}' -f $off)
             $st = Save-Stage $stName 'zh-Hans-CN'
             $rec.stages[$stName] = [ordered]@{ atSec = [math]::Round($swNow, 2); record = $st }
+            if ($isElectron) { Open-ElectronOverlay $swNow }
             $observed = $true; $obsAt = $swNow
             $rec.observedAtSec = [math]::Round($swNow, 2)
             if ($script:sampleIdx -ge $offsets.Count) { $done = $true }
@@ -495,8 +571,8 @@ try {
     $rec.actions = @($rcActions)
     $rec.timeline = @($timeline)
     $rec.processes = @($procTrack.Values | Sort-Object firstSeenSec)
-    $rec.wait = [ordered]@{ elapsedSec = [math]::Round($script:sw.Elapsed.TotalSeconds, 2); hostAtSec = [math]::Round($hostAt, 2); observedAtSec = if ($observed) { [math]::Round($obsAt, 2) } else { -1 }; observed = $observed }
-    $rec.status = if ($observed -and $hostSeen) { 'observed' } else { 'not-observed' }
+    $rec.wait = [ordered]@{ elapsedSec = [math]::Round($script:sw.Elapsed.TotalSeconds, 2); hostAtSec = [math]::Round($hostAt, 2); electronGameAtSec = [math]::Round($script:electronGameAt, 2); observedAtSec = if ($observed) { [math]::Round($obsAt, 2) } else { -1 }; observed = $observed; electronPanelDone = $script:electronPanelDone }
+    $rec.status = if ($observed -and ($hostSeen -or ($isElectron -and $script:electronGameWindow))) { 'observed' } else { 'not-observed' }
     Save-Json (Join-Path $evDir '03-processes.json') $rec.processes
     $logsNow = @(Get-ChildItem -LiteralPath (Join-Path $dataDir 'logs') -Filter *.log -ErrorAction SilentlyContinue)
     if ($logsNow.Count -gt 0) {
@@ -514,7 +590,7 @@ try {
     $beforeWins = [ordered]@{ gtTop = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible }); gamePids = @($beforeProcs | Where-Object { $_.ProcessId -ne $script:appPid } | ForEach-Object { [int]$_.ProcessId }) }
     Save-Json (Join-Path $evDir '04-before-close.windows.json') $beforeWins
 
-    # ---- 关闭宿主（UIA「关闭」；不依赖 finally 清理）----
+    # ---- 关闭（非 Electron：宿主 UIA/WM_CLOSE；Electron：对真实游戏主窗 WM_CLOSE，观察至少 35s）----
     $close = $rec.close
     $hBefore = Get-HostWindow
     $hostHwnds = @($rec.hostWindowsSeen | ForEach-Object { $_.window.hwndValue } | Select-Object -Unique)
@@ -525,7 +601,19 @@ try {
     $close['gamePidsBeforeClose'] = $ourPidsBefore
     $close['appStillAliveBeforeClose'] = -not $app.HasExited
     $action = ''; $sent = $false
-    if ($hBefore) {
+    if ($isElectron) {
+        $egw = $script:electronGameWindow
+        $close['mode'] = 'electron-game-window-WM_CLOSE'
+        if ($egw) {
+            $close['gameHwnd'] = $egw.hwnd; $close['gameTitle'] = $egw.title; $close['gameCls'] = $egw.cls
+            $sent = [CompatTriage.WinProbe]::PostMessage([IntPtr][long]$egw.hwndValue, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero)
+            $action = "electron-game-WM_CLOSE $($egw.hwnd) sent=$sent"
+        } else { $action = 'Electron 游戏主窗不存在，无法关闭' }
+        $ovNow = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -eq 'GTBox 覆盖层' } | Select-Object -First 1)
+        if ($ovNow) { $hostHwnds += $ovNow.hwndValue; $hostHwnds = @($hostHwnds | Select-Object -Unique) }
+        $close['overlayHwnds'] = @($hostHwnds)
+        $close['hostHwnds'] = @($hostHwnds)
+    } elseif ($hBefore) {
         $sent = Invoke-UiaButton $hBefore.hwndValue '关闭' 3
         if ($sent) { $action = "host-UIA-关闭 $($hBefore.hwnd)" }
         else { $sent = [CompatTriage.WinProbe]::CloseWindow($hBefore.hwndValue); $action = "host-WM_CLOSE $($hBefore.hwnd) sent=$sent" }
@@ -536,9 +624,25 @@ try {
     $gameGoneMs = -1; $hostGoneMs = -1; $fgMs = -1
     $mainHwndLong = [long]$main.hwndValue
     $closeSamples = @()
-    while ($swc.Elapsed.TotalSeconds -lt 18) {
+    $closeObserveSec = if ($isElectron) { 35 } else { 18 }
+    $beforePidMap = @{}
+    foreach ($bp in $beforeProcs) { if ([int]$bp.ProcessId -ne $script:appPid) { $beforePidMap[[int]$bp.ProcessId] = $bp } }
+    $helperExits = @()
+    while ($swc.Elapsed.TotalSeconds -lt $closeObserveSec) {
         $allNow = @(Get-AllProcesses)
         $gameNow = @(Get-OurGameProcesses $allNow)
+        $nowIds = @($gameNow | ForEach-Object { [int]$_.ProcessId })
+        if ($isElectron) {
+            foreach ($kpid in @($beforePidMap.Keys)) {
+                if (($nowIds -notcontains [int]$kpid) -and -not @($helperExits | Where-Object { $_.pid -eq [int]$kpid }).Count) {
+                    $bp = $beforePidMap[$kpid]
+                    $role = if ([string]$bp.CommandLine -match '--type=([a-zA-Z0-9-]+)') { $Matches[1] } elseif ([string]$bp.CommandLine -match '--remote-debugging-port=') { 'main' } else { 'unknown' }
+                    $oneExit = [ordered]@{ pid = [int]$kpid; ppid = [int]$bp.ParentProcessId; name = $bp.Name; role = $role; cmd = [string]$bp.CommandLine; firstSeenSec = $(if ($procTrack.ContainsKey([int]$kpid)) { $procTrack[[int]$kpid].firstSeenSec } else { -1 }); exitMs = [int]$swc.ElapsedMilliseconds; selfExited = $true }
+                    $helperExits += $oneExit
+                    Note ("ms={0} 游戏进程自退 PID={1} role={2} cmd={3}" -f $oneExit.exitMs, $oneExit.pid, $oneExit.role, $oneExit.cmd)
+                }
+            }
+        }
         $hostAlive = $false
         foreach ($hh in $hostHwnds) { if ([CompatTriage.WinProbe]::IsWindow([IntPtr][long]$hh)) { $hostAlive = $true } }
         $fg = [CompatTriage.WinProbe]::GetForegroundWindow()
@@ -550,11 +654,14 @@ try {
         if (($closeSamples.Count -eq 0) -or ($swc.ElapsedMilliseconds - $closeSamples[-1].ms -ge 150)) {
             $closeSamples += [ordered]@{ ms = [int]$swc.ElapsedMilliseconds; liveGamePids = @($gameNow | ForEach-Object { [int]$_.ProcessId }); hostAlive = $hostAlive; hostVisibleTitles = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like 'GTBox · *' } | ForEach-Object title); mainIsForeground = $isMainFg; mainVisible = $mi.visible; mainIconic = $mi.iconic; fgHwnd = [CompatTriage.WinProbe]::Hex($fg) }
         }
-        if ($gameGoneMs -ge 0 -and $hostGoneMs -ge 0 -and $fgMs -ge 0) { break }
+        # Electron 关闭至少观察满 35s（即使主进程/覆盖层已快速退出，也确认没有延迟 helper/晚退进程）。
+        if (-not $isElectron -and $gameGoneMs -ge 0 -and $hostGoneMs -ge 0 -and $fgMs -ge 0) { break }
         Start-Sleep -Milliseconds 80
     }
     Start-Sleep -Milliseconds 700
     $close['observeMs'] = [int]$swc.ElapsedMilliseconds; $close['gameGoneMs'] = $gameGoneMs; $close['hostGoneMs'] = $hostGoneMs; $close['mainForegroundMs'] = $fgMs
+    $close['observeTargetSec'] = $closeObserveSec
+    if ($isElectron) { $close['overlayGoneMs'] = $hostGoneMs; $close['helperExits'] = @($helperExits) }
     $close['samples'] = $closeSamples
     $allAfter = @(Get-AllProcesses)
     $gameAfter = @(Get-OurGameProcesses $allAfter)
@@ -564,6 +671,10 @@ try {
     $miFinal = [CompatTriage.WinProbe]::Info([IntPtr]$mainHwndLong, $true)
     $fgFinal = [CompatTriage.WinProbe]::GetForegroundWindow()
     $fgInfo = [CompatTriage.WinProbe]::Info($fgFinal, $true)
+    if ($isElectron) {
+        $close['residualHelpers'] = @($gameAfter | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine, CreationDate)
+        $close['residualHelperCount'] = $gameAfter.Count
+    }
     $close['returnedToMain'] = ($miFinal.visible -and -not $miFinal.iconic -and $fgFinal.ToInt64() -eq $mainHwndLong)
     $close['mainAfter'] = [ordered]@{ visible = $miFinal.visible; iconic = $miFinal.iconic; enabled = $miFinal.enabled; isForeground = ($fgFinal.ToInt64() -eq $mainHwndLong); rect = $miFinal.rect }
     $close['foregroundAfter'] = [ordered]@{ hwnd = [CompatTriage.WinProbe]::Hex($fgFinal); pid = $fgInfo.pid; process = $fgInfo.process; title = $fgInfo.title }
@@ -589,7 +700,7 @@ finally {
     try {
         $allFin = @(Get-AllProcesses)
         foreach ($gp in @(Get-OurGameProcesses $allFin)) {
-            try { Stop-Process -Id ([int]$gp.ProcessId) -Force -ErrorAction Stop; $cleanup.killedGamePids += [int]$gp.ProcessId; Note "finally 清理隔离副本残留 PID=$($gp.ProcessId)（仅测试副本）" } catch { }
+            try { Stop-Process -Id ([int]$gp.ProcessId) -Force -ErrorAction Stop; $cleanup.killedGamePids += [int]$gp.ProcessId; Note "finally 清理本轮真实游戏残留 PID=$($gp.ProcessId)（启动前已确认无既有目标进程，仅清本轮路径进程）" } catch { }
         }
         if ($script:appPid) {
             $ap = @($allFin | Where-Object { [int]$_.ProcessId -eq $script:appPid } | Select-Object -First 1)
@@ -600,8 +711,9 @@ finally {
     } catch { $cleanup.error = $_.Exception.Message }
     $rec.finally = $cleanup
     Copy-GtLogs 'final'
+    Start-Sleep -Milliseconds 800
     $allFinal = @(Get-AllProcesses)
-    $rec.finalResidual = @($allFinal | Where-Object { [int]$_.ProcessId -eq $script:appPid -or ($_.ExecutablePath -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase)) } | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath)
+    $rec.finalResidual = @($allFinal | Where-Object { [int]$_.ProcessId -eq $script:appPid -or ($_.ExecutablePath -and ([string]$_.ExecutablePath).StartsWith($gameRootSlash, [StringComparison]::OrdinalIgnoreCase)) } | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine)
     $rec.timeline = @($timeline)
     $rec.processes = @($procTrack.Values | Sort-Object firstSeenSec)
     $rec.finishedAt = Now-Iso

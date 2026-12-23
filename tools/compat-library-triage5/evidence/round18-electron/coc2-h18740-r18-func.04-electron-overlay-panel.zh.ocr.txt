@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=酊 x ， 运 行 老 COC2 Package / COC II 独 立 口 。 CDP 坩 加 （ 不 戏 文 件 } 0 回 回 回 ， 引 三 ． 牛 ． 小 地 毽 与 茜 次 引 接
+BOX	14	12	89	9	酊 x ， 运 行 老
+BOX	14	25	185	14	COC2 Package / COC II
+BOX	61	42	164	10	独 立 口 。 CDP 坩 加 （ 不 戏 文 件 }
+BOX	12	71	218	29	0 回 回 回
+BOX	22	542	390	11	， 引 三 ． 牛 ． 小 地 毽 与 茜 次 引 接

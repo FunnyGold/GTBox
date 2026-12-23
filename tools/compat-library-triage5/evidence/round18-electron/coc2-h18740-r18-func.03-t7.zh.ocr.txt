@@ -1,0 +1,20 @@
+ENGINE=zh-Hans-CN
+TEXT=CoC2 Corruption （ 正 Champions II: S read ofCorruption Development Bui d 0 ． 9 ， 7 Created by Savin Lead Writing: Savin | Lead Coding: UpcastDrake 《 Lead Arting: M0ira Editing by YOU. Do your part to combat the bug/typo menace. Report errors here. lnspired by, and created under license from, Fenoxo. This is an adult game meant to be p ayed by adults. By playing, you confirm 山 訌 you are 18 or older. CoC2 contains many weird and exotic fetishes, including but not limited to: sexually invasive tentac es, overly—amorous monstergirls, furry futa femdom, uncontrollable breeding urges, and horny demon sex—wizards. New builds and updates available at www.Fenoxo.com Love the game? Su port LIS on Patreon and get access tO more frequent backer builds! Or buy t e Public Version on Steam t0 get auto updates, trading cards, and other goodies! Exit Game
+BOX	38	11	28	9	CoC2
+BOX	643	76	596	32	Corruption （ 正 Champions II: S read ofCorruption
+BOX	794	108	293	31	Development Bui d 0 ． 9 ， 7
+BOX	842	170	198	31	Created by Savin
+BOX	527	200	827	32	Lead Writing: Savin | Lead Coding: UpcastDrake 《 Lead Arting: M0ira
+BOX	563	231	754	32	Editing by YOU. Do your part to combat the bug/typo menace.
+BOX	827	263	219	31	Report errors here.
+BOX	631	324	612	32	lnspired by, and created under license from, Fenoxo.
+BOX	418	386	1038	32	This is an adult game meant to be p ayed by adults. By playing, you confirm 山 訌 you are
+BOX	422	417	1031	32	18 or older. CoC2 contains many weird and exotic fetishes, including but not limited to:
+BOX	493	448	887	32	sexually invasive tentac es, overly—amorous monstergirls, furry futa femdom,
+BOX	574	480	725	31	uncontrollable breeding urges, and horny demon sex—wizards.
+BOX	620	572	642	32	New builds and updates available at www.Fenoxo.com
+BOX	849	634	182	32	Love the game?
+BOX	539	665	802	32	Su port LIS on Patreon and get access tO more frequent backer builds!
+BOX	462	696	951	32	Or buy t e Public Version on Steam t0 get auto updates, trading cards, and other
+BOX	893	728	94	31	goodies!
+BOX	1337	1015	121	19	Exit Game

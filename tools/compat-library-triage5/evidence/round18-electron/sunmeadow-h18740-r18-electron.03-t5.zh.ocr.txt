@@ -1,0 +1,7 @@
+ENGINE=zh-Hans-CN
+TEXT=0 Sunmeadow Ranch 0 S U N M E D 0 W R N C H Warming up the lanterns
+BOX	19	9	10	12	0
+BOX	38	11	101	9	Sunmeadow Ranch
+BOX	791	403	18	18	0
+BOX	679	443	242	15	S U N M E D 0 W R N C H
+BOX	696	508	205	12	Warming up the lanterns
