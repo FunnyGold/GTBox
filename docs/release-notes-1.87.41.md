@@ -29,5 +29,9 @@
 - **关闭**：两轮均`宿主窗口已不存在 sent=False`；r1 hostGone304ms/r2 307ms、**gameGone=-1/mainForeground=-1/returnedToMain=False/foregroundAfterIsOwnPid=False，foregroundAfter=CoC II PID26820/28348 title CoC2**，残余4游戏进程（r1:26820,11448,20292,21264；r2:28348,25792,25196,6888），由脚本finally仅清本轮测试游戏树/H后无残留（r2 finalResidual只刚kill尚在退出的H11564，07:56查无）；H无错误日志落盘；根因未定位（推测Electron宿主窗发现/启动参数/子进程归属等，未确证）。
 - **第二样本未启动**：SiNiSistar2 V1.2.1静态发现随附未知`baselib.dll`、`Mod/Localize|Player`及6字节占位文件等，按安全规则跳过未运行；安全备用Magical Monstergirls Academy（GameMaker data.win0.182GB）、変態兎頭巾（WOLF RPG Editor ver2.23 0.090GB）静态确认但未启动，下一轮可承接，不凑数。COC2根因只读调查已另派（task182，本轮不纳入修复；报告后续补）。
 
-## 4. 最终交付（待构建补齐）
-- 版本1.87.41；产品源码仅NativeEmbedSession.cs+SelfTest.EmbedDisplay.cs（#19极冷启终止Win32 fallback加固）；其余为真实Bastion部署工具/证据/报告、COC2真实样本triage报告/证据；待主代理集成Rebuild/selftest、Release/Setup/H安装/H selftest/UIA/commit、同步镜像（工作根dist仅留1.87.41；镜像保留前5版：现有1.87.38/1.87.39/1.87.40 + 1.87.41=4版）。
+## 4. 最终交付记录（2026-12-23 08:24）
+- 代码提交 `45fb4a2c19190a30cc8d0c4374544a58d4708340`（1.87.41；docs收尾提交后续补记）。**产品源码仅2文件**：NativeEmbedSession.cs(+81/-4)、SelfTest.EmbedDisplay.cs(+76，4断言)；其余为真实Bastion部署tools/证据/报告、真实COC2 P1报告/证据、run-actual-host更新。
+- Debug Rebuild 0错误；仓库根+全新数据 **1511/1511 PASS exit0**（`H:\File\DeepSeek\gtbox-audit-20261223\round45-selftest-debug\logs\selftest-20261223-080403.log`）。
+- H安装版（Setup来自干净45fb4a2c）：GUI/CLI **1.87.41+45fb4a2c19190a30cc8d0c4374544a58d4708340**；**H selftest 首次 1510/1510 PASS exit0**（`h18741-selftest\logs\selftest-20261223-081737.log`）；H库**80条/失效0**；H发布UIA冒烟 **95/95 PASS、6/6页、exit0**（`round45-uia-smoke-H18741`一次通过）。
+- 产物：GTBox-1.87.41-Setup.exe **95,815,712B（91.4MB）**；zip **105,040,035B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.40，只留1.87.41（仅1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 保留 1.87.38/1.87.39/1.87.40/1.87.41 共4版（≤5）**，最新1.87.41已复制；镜像git随后ff-only到docs收尾；未push GitHub/未Release/未签名（公开最新仍v1.87.18）。
+- 本轮真实改动：真实Bastion已部署成功（新增65文件/原版254未动，真实剧情OCR豆腐块消失）；真实Arrival保持上次已自愈合法状态未再动；真实Corrupting直接回归加载/warm关闭均residual0；真实COC2目录0修改；无副本/无额外备份。**原始#19极冷真机状态本轮未再触发**，加固由合成挂起测试覆盖，仍需下次真冷验证；**COC2 Electron P1根因未定位**，已派只读调查（task182，报告若随后落盘另记）；H1.87.41最终仅H selftest首次/UIA/版本确认，未用最终H重跑游戏真机（真实功能验证基于1.87.40/已安装1.87.41构建状态；Chona真实Corrupting用fresh Debug）。
