@@ -1,0 +1,148 @@
+{
+  "round": "r35zein",
+  "close": {
+    "action": "host-UIA-关闭 0x1600C50",
+    "actionAt": "2026-12-23T16:29:08.6954568+08:00",
+    "gameGoneMs": 740,
+    "actualGameGoneMs": 1891,
+    "hostGoneMs": 742,
+    "mainForegroundMs": 742,
+    "returnedToMain": true,
+    "observeMs": 16428
+  },
+  "embeddedAtSec": null,
+  "sampleCount": 14,
+  "nonMainFgSamples": 0,
+  "hostDeadSamples": 0,
+  "utwOnlySampleCount": 1,
+  "utwTransitions": [
+    {
+      "ms": 742,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": [
+        [
+          25436,
+          29544,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "ms": 1929,
+      "mainIsForeground": true,
+      "hostProcAlive": true,
+      "utw": []
+    }
+  ],
+  "after": {
+    "observedAt": "2026-12-23T16:29:25.5819096+08:00",
+    "appAlive": true,
+    "appPid": 29544,
+    "oldHostWindowsAlive": [],
+    "hostVisibleTitles": [],
+    "residualGameProcesses": [],
+    "namedGameProcesses": []
+  },
+  "afterUtwProcesses": [],
+  "finally": {
+    "at": "2026-12-23T16:29:27.1970139+08:00",
+    "killedGamePids": [],
+    "killedAppPid": 29544
+  },
+  "dirAudit": {
+    "root": "E:\\Other\\Game\\魔女的侵袭\\泽恩的房间",
+    "beforeCount": 57,
+    "afterCount": 64,
+    "changedCount": 12,
+    "removedCount": 3,
+    "changed": [
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\5e3207bf-82b0-4caf-0aea-2edc4e74b41a.run.lock",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T08:28:57.3181179Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\last_crash",
+        "change": "new",
+        "len": 27,
+        "mtime": "2026-12-23T08:29:08.0505891Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\metadata",
+        "change": "modified",
+        "len": 150,
+        "mtime": "2026-12-23T08:29:09.3752710Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\settings.dat",
+        "change": "modified",
+        "len": 40,
+        "mtime": "2026-12-23T08:29:09.3752710Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\5e3207bf-82b0-4caf-0aea-2edc4e74b41a.run\\00000000-0000-0000-0000-000000000000.envelope",
+        "change": "new",
+        "len": 348,
+        "mtime": "2026-12-23T08:29:08.0526300Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\5e3207bf-82b0-4caf-0aea-2edc4e74b41a.run\\__sentry-breadcrumb1",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T08:28:56.6485239Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\5e3207bf-82b0-4caf-0aea-2edc4e74b41a.run\\__sentry-breadcrumb2",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T08:28:56.6500578Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\5e3207bf-82b0-4caf-0aea-2edc4e74b41a.run\\__sentry-event",
+        "change": "new",
+        "len": 1508,
+        "mtime": "2026-12-23T08:29:08.0491007Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\attachments\\81b9a6cc-5590-4639-90ed-eb78a9d71a3d\\__sentry-breadcrumb1",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T08:29:08.5313554Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\attachments\\81b9a6cc-5590-4639-90ed-eb78a9d71a3d\\__sentry-breadcrumb2",
+        "change": "new",
+        "len": 0,
+        "mtime": "2026-12-23T08:29:08.5331903Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\attachments\\81b9a6cc-5590-4639-90ed-eb78a9d71a3d\\__sentry-event",
+        "change": "new",
+        "len": 1508,
+        "mtime": "2026-12-23T08:29:08.5313554Z"
+      },
+      {
+        "rel": "UTW_Gothic\\.sentry-native\\reports\\81b9a6cc-5590-4639-90ed-eb78a9d71a3d.dmp",
+        "change": "new",
+        "len": 4039744,
+        "mtime": "2026-12-23T08:29:08.5285363Z"
+      }
+    ],
+    "removed": [
+      "UTW_Gothic\\.sentry-native\\211b326f-783d-4458-1e3d-979f89d3948e.run\\__sentry-breadcrumb1",
+      "UTW_Gothic\\.sentry-native\\211b326f-783d-4458-1e3d-979f89d3948e.run\\__sentry-breadcrumb2",
+      "UTW_Gothic\\.sentry-native\\211b326f-783d-4458-1e3d-979f89d3948e.run\\__sentry-event"
+    ]
+  },
+  "hLog": [
+    "[16:28:48] INFO  [接管检查] 扫描 304 个进程，可读路径 288，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe",
+    "[16:28:48] INFO  [启动器追踪] 启动前快照：可见进程 304 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）",
+    "[16:29:00] INFO  已把全屏窗口降级为窗口：1536×864 @(192,108)",
+    "[16:29:00] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比"
+  ]
+}

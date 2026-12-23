@@ -176,9 +176,10 @@ public static partial class SelfTest
 
         // ⑫ Win32 CREATE_SUSPENDED 挂起子进程（1 线程、CPU0，模拟卡创建态）：
         //   A) ForceTerminateProcess 创建时间不符必须拒绝，匹配时用 OpenProcess/GetProcessTimes/TerminateProcess 终止；
-        //   B) KillOwnedProcessNow 包装（.NET Kill(true) 失败/超时后 fallback）同样能终止挂起子进程。
-        Process? suspendedA = null, suspendedB = null;
-        PROCESS_INFORMATION piA = default, piB = default;
+        //   B) KillOwnedProcessNow 包装（.NET Kill(true) 失败/超时后 fallback）同样能终止挂起子进程；
+        //   C) EndLaunchedProcess（新版 HasActuallyExited/KillOwnedProcessNow 入口）能强制结束挂起子进程并确认退出。
+        Process? suspendedA = null, suspendedB = null, suspendedC = null;
+        PROCESS_INFORMATION piA = default, piB = default, piC = default;
         try
         {
             var cmdExe = Path.Combine(Environment.SystemDirectory, "cmd.exe");
@@ -207,16 +208,27 @@ public static partial class SelfTest
                     killed && (suspendedB.WaitForExit(2000) || suspendedB.HasExited), killDetail);
             }
             else Check("关闭清理：KillOwnedProcessNow 终止挂起子进程（.NET Kill(true) 或 Win32 fallback）", false, "CREATE_SUSPENDED 失败");
+            suspendedC = StartSuspended(cmdExe, out piC);
+            if (suspendedC is not null)
+            {
+                var endedByClose = NativeEmbedSession.EndLaunchedProcess(suspendedC, IntPtr.Zero, 50);
+                var confirmedC = NativeEmbedSession.HasActuallyExited(suspendedC, out var closedDetail);
+                Check("关闭清理：EndLaunchedProcess 强制结束挂起子进程并确认退出", endedByClose && confirmedC, closedDetail);
+            }
+            else Check("关闭清理：EndLaunchedProcess 强制结束挂起子进程并确认退出", false, "CREATE_SUSPENDED 失败");
         }
         catch (Exception ex) { Check("关闭清理：CREATE_SUSPENDED 合成自检", false, ex.Message); }
         finally
         {
             try { suspendedA?.Dispose(); } catch { }
             try { suspendedB?.Dispose(); } catch { }
+            try { suspendedC?.Dispose(); } catch { }
             if (piA.hThread != IntPtr.Zero) CloseHandle(piA.hThread);
             if (piA.hProcess != IntPtr.Zero) { try { TerminateProcess(piA.hProcess, 1); } catch { } CloseHandle(piA.hProcess); }
             if (piB.hThread != IntPtr.Zero) CloseHandle(piB.hThread);
             if (piB.hProcess != IntPtr.Zero) { try { TerminateProcess(piB.hProcess, 1); } catch { } CloseHandle(piB.hProcess); }
+            if (piC.hThread != IntPtr.Zero) CloseHandle(piC.hThread);
+            if (piC.hProcess != IntPtr.Zero) { try { TerminateProcess(piC.hProcess, 1); } catch { } CloseHandle(piC.hProcess); }
         }
 
         // ⑬ Round31 取消后周期重扫的继续判定（startTask 未完成 / generation 未变 / 未到 120s deadline）

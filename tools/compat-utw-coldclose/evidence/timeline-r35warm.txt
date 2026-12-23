@@ -1,0 +1,28 @@
+16:27:15.906 验收 H 安装版：H:\File\DeepSeek\GTBox\tools\compat-utw-coldclose\build-debug\GTBox.exe | ProductVersion=1.87.50+d10cc1da723182279c503fd61b0c02ad7f713f5c | FileVersion=1.87.50.0 | SHA256=7EE60F60803E959DB4142288E793341B2B5B4CEA1698422EA642B3E0C102636B
+16:27:16.695 实际启动进程 PID=30908 path='H:\File\DeepSeek\GTBox\tools\compat-utw-coldclose\build-debug\GTBox.exe' sha256=7EE60F60803E959DB4142288E793341B2B5B4CEA1698422EA642B3E0C102636B pathIsHInstall=True data=H:\File\DeepSeek\gtbox-audit-20261223\data\utw_kuro-h18745-r35warm APPDATA=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_kuro-h18745-r35warm\AppData\Roaming TEMP=H:\File\DeepSeek\gtbox-audit-20261223\home\utw_kuro-h18745-r35warm\Temp
+16:27:18.852 主窗出现 t+2.1s：hwnd=0xD7081C pid=30908(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;54196bf9-65b6-41b2-9ca7-db091be432bd]' title='GTBox — 游戏翻译工作台' parent=0x0
+16:27:22.260 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+16:27:23.116 UIA 点击「注入运行」=True
+16:27:23.773 t+0.01s GTBox 宿主顶层窗口：hwnd=0x1730CC2 pid=30908(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;8a825b80-adc2-4f5d-ad59-b9ecee79f681]' title='GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)' parent=0x0
+16:27:23.776 宿主窗口出现 t+0.01s hwnd=0x1730CC2
+16:27:24.299 t+0.82s 游戏/启动器进程出现：PID=32548 parent=30908 name='UTW_Gothic-Win64-Shipping.exe' path='E:\Other\Game\魔女的侵袭\库洛的房间\PC\UTW_Gothic_KurosRoom_Ver_0_5_2\UTW_Gothic\Binaries\Win64\UTW_Gothic-Win64-Shipping.exe' cmd='"E:\Other\Game\魔女的侵袭\库洛的房间\PC\UTW_Gothic_KurosRoom_Ver_0_5_2\UTW_Gothic\Binaries\Win64\UTW_Gothic-Win64-Shipping.exe"'
+16:27:24.649 t+0.82s 覆盖层：hwnd=0x1200DD0 pid=30908(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;45fa88fb-3285-4b81-b61f-a1049f9d520a]' title='GTBox 覆盖层' parent=0x0
+16:27:28.242 t+4.22s 游戏 PID=32548 窗口树变化：
+16:27:28.244     TOP hwnd=0x14D0BFE pid=32548 tid=19424 cls='UnrealWindow' title='UTW_Gothic  ' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x14D0BFE style=0x14CF0000 ex=0x00040100 rect=0,0,1920,1080 client=1920x1080 clientOrigin=0,0
+16:27:30.240 t+5.26s 游戏 PID=32548 窗口树变化：
+16:27:30.249     TOP hwnd=0x14D0BFE pid=32548 tid=19424 cls='UnrealWindow' title='UTW_Gothic  ' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x14D0BFE style=0x14CF0000 ex=0x00040100 rect=0,0,1920,1080 client=1904x1041 clientOrigin=8,31
+16:27:34.161 t+7.26s 游戏 PID=32548 窗口树变化：
+16:27:34.163     TOP hwnd=0x14D0BFE pid=32548 tid=19424 cls='UnrealWindow' title='UTW_Gothic  ' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x14D0BFE style=0x14CF0000 ex=0x00040100 rect=192,108,1536,864 client=1520x825 clientOrigin=200,139
+16:27:37.297 t+11.17s 游戏 PID=32548 窗口树变化：
+16:27:37.326 t+11.17s 宿主内出现游戏子窗口：    SUB hwnd=0x14D0BFE pid=32548 tid=19424 cls='UnrealWindow' title='UTW_Gothic  ' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0xF0EE2 owner=0x0 rootOwner=0x1730CC2 style=0x56000000 ex=0x00040000 rect=328,140,800,600 client=800x600 clientOrigin=328,140
+16:27:37.369 关闭计划：嵌入检测后再等 800ms（约 t+11.97s）关闭宿主
+16:27:40.620 关闭计划：嵌入后到时 t+14.39s 关闭宿主
+16:27:40.817 GTBox 日志关键行（关闭前）：
+[16:27:23] INFO  [接管检查] 扫描 303 个进程，可读路径 287，同名 0，未命中 UTW_Gothic-Win64-Shipping.exe
+[16:27:23] INFO  [启动器追踪] 启动前快照：可见进程 303 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[16:27:32] INFO  嵌入宽高比：客户区 1.842，窗口 1.778，启动 1.778 → 按原生比例等比
+16:27:42.771 关闭测试：host-UIA-关闭 0x1730CC2 sent=True；隔离游戏进程=32548
+16:28:05.857 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=30908
+16:28:05.859 关闭观察毫秒：gameGoneMs=4016 hostGoneMs=4016 mainForegroundMs=4016
+16:28:05.861 UTW观测：limit=20s 样本=17 utw首见ms=552 末见ms=2852 afterUTW=[]
+16:28:06.277 finally 清理本次验收 GTBox PID=30908

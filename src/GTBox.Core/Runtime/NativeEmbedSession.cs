@@ -314,7 +314,7 @@ public sealed class NativeEmbedSession : IDisposable
             {
                 ct.ThrowIfCancellationRequested();
                 var rootExited = false;
-                try { rootExited = root.HasExited; } catch { rootExited = true; }
+                try { rootExited = root.HasExited && HasActuallyExited(root, out _); } catch { rootExited = true; }
                 if (!rootExited)
                 {
                     root.Refresh();
@@ -497,7 +497,7 @@ public sealed class NativeEmbedSession : IDisposable
             if (game.EngineId == "vxace")
             {
                 await Task.Delay(6000, ct);
-                if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
+                if (proc.HasExited && HasActuallyExited(proc, out _)) throw new InvalidOperationException("游戏在初始化期间退出了");
                 if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
             }
             // Unity 2021.3.33 Mono 的 NTRMAN 样本（Chona / ChristaAndTonyo）窗口一出现就 SetParent 时，加载期会被
@@ -505,7 +505,7 @@ public sealed class NativeEmbedSession : IDisposable
             if (TryGetUnityStartupGate(game, out var gateLog, out var gateMarker, out var gateSettleMs))
             {
                 await WaitUnityStartupGateAsync(gateLog, gateMarker, gateSettleMs, gameHwnd, proc, ct);
-                if (proc.HasExited) throw new InvalidOperationException("游戏在初始化期间退出了");
+                if (proc.HasExited && HasActuallyExited(proc, out _)) throw new InvalidOperationException("游戏在初始化期间退出了");
                 if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
             }
             return new NativeEmbedSession(game, proc, gameHwnd, state,
@@ -599,7 +599,7 @@ public sealed class NativeEmbedSession : IDisposable
         while (sw.Elapsed < UnityStartupGateTimeout)
         {
             ct.ThrowIfCancellationRequested();
-            if (proc.HasExited) break;
+            if (proc.HasExited && HasActuallyExited(proc, out _)) break;
             try
             {
                 var fg = GetForegroundWindow();
@@ -889,6 +889,8 @@ public sealed class NativeEmbedSession : IDisposable
                         try { p.Dispose(); } catch { }
                         continue;
                     }
+                    // 不把 HasExited=True 的对象交给会话 root：NativeHostWindow.WatchGameProcess 仍信任 proc.HasExited/Exited 事件，假 True 会立刻自动关宿主。
+                    // 这类幽灵由 Round33 timeout/cancel 的 KillNewLaunchedProcess 周期清理（经 HasActuallyExited 核验），这里保持旧逻辑跳过。
                     if (p.HasExited) { try { p.Dispose(); } catch { } continue; }
                     return p;
                 }
@@ -1268,9 +1270,9 @@ public sealed class NativeEmbedSession : IDisposable
             // CleanupOwnedRemaining 逐个核对创建时间，PID 被复用的无关进程 / 启动前已存在的进程不会被误杀。
             if (_launch is not null)
             {
-                var targetAlive = false;
-                try { targetAlive = !Process.HasExited; } catch { }
-                try { CleanupOwnedRemaining(_launch, targetAlive ? 0 : SafePid(Process)); }
+                var confirmedExited = false;
+                try { confirmedExited = HasActuallyExited(Process, out _); } catch { confirmedExited = false; }
+                try { CleanupOwnedRemaining(_launch, confirmedExited ? SafePid(Process) : 0); }
                 catch (Exception ex) { Log.Warn("清理本次启动相关进程失败：" + ex.Message); }
             }
         }
@@ -1290,22 +1292,19 @@ public sealed class NativeEmbedSession : IDisposable
     {
         try
         {
-            if (process.HasExited) return true;
+            if (HasActuallyExited(process, out _)) return true;
             try { if (hwnd != IntPtr.Zero && IsWindow(hwnd)) PostMessage(hwnd, 0x0010, IntPtr.Zero, IntPtr.Zero); } catch { }
-            if (process.WaitForExit(gracefulWaitMs)) return true;
+            if (process.WaitForExit(gracefulWaitMs) && HasActuallyExited(process, out _)) return true;
             try
             {
-                if (!process.HasExited)
-                {
-                    Log.Info($"会话进程未响应关闭请求，强制结束进程树 PID={SafePid(process)}");
-                    long ft = 0;
-                    try { ft = GetProcessStartFileTime(SafePid(process)); } catch { }
-                    if (ft == 0) { try { ft = process.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { } }
-                    var ok = KillOwnedProcessNow(process, ft, out var detail);
-                    if (!ok) Log.Warn($"强制结束会话进程失败 PID={SafePid(process)}：{detail}");
-                    else if (detail.Contains("Win32")) Log.Warn($"PID={SafePid(process)} .NET Kill(true) 未完成，已用 Win32 fallback：{detail}");
-                }
-                return process.HasExited;
+                Log.Info($"会话进程未响应关闭请求，强制结束进程树 PID={SafePid(process)}");
+                long ft = 0;
+                // 防 PID 复用：expectedFt 只取 process 自身身份（句柄）的 StartTime，不按 PID 重开取值；取不到保持 0，ForceTerminate 安全拒绝。
+                try { ft = process.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                var ok = KillOwnedProcessNow(process, ft, out var detail);
+                if (!ok) Log.Warn($"强制结束会话进程失败 PID={SafePid(process)}：{detail}");
+                else if (detail.Contains("Win32 TerminateProcess")) Log.Warn($"PID={SafePid(process)} .NET Kill(true) 未完成，已用 Win32 fallback：{detail}");
+                return ok || HasActuallyExited(process, out _);
             }
             catch (Exception ex) { Log.Warn("强制结束会话进程失败：" + ex.Message); return false; }
         }
@@ -1320,9 +1319,9 @@ public sealed class NativeEmbedSession : IDisposable
         // P1-A（M-4）：接管来的既存进程不归宿主所有，Dispose 也只断开不结束。
         if (!AdoptedExisting)
         {
-            var alive = false;
-            try { alive = !Process.HasExited; } catch { }
-            if (alive) { try { Stop(true); } catch { } }
+            var confirmedExited = false;
+            try { confirmedExited = HasActuallyExited(Process, out _); } catch { confirmedExited = false; }
+            if (!confirmedExited) { try { Stop(true); } catch { } }
             else if (_launch is not null)
             {
                 // 目标进程自己先退出了，也把本次启动产生的其余同根进程收干净。
@@ -1398,11 +1397,8 @@ public sealed class NativeEmbedSession : IDisposable
         var pid = SafePid(proc);
         state.RootPid = pid;
         long ft = 0;
-        try { ft = GetProcessStartFileTime(pid); } catch { }
-        if (ft == 0)
-        {
-            try { ft = proc.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
-        }
+        // 防 PID 复用：expectedFt 只取 proc 自身身份（句柄）的 StartTime，不按 PID 重开取值；取不到保持 0，后续以当前时间下限追踪、root 由 Process 对象负责。
+        try { ft = proc.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
         if (ft != 0)
         {
             state.RootStartFileTime = ft;
@@ -1547,6 +1543,7 @@ public sealed class NativeEmbedSession : IDisposable
             var p = Process.GetProcessById(info.Pid);
             try
             {
+                // 与 TryPickNewlyLaunched 同理：NativeHostWindow.WatchGameProcess 仍直接信任 proc.HasExited，不把 HasExited=True 的幽灵交给会话/接管。
                 if (p.HasExited) { p.Dispose(); return null; }
                 var actual = GetProcessStartFileTime(info.Pid);
                 if (actual != 0 && info.StartFileTime != 0 && actual != info.StartFileTime)
@@ -1585,7 +1582,7 @@ public sealed class NativeEmbedSession : IDisposable
                 catch { continue; }   // 已退出
                 using (p)
                 {
-                    if (p.HasExited) continue;
+                    if (p.HasExited && HasActuallyExited(p, out _)) continue;
                     var actualFt = GetProcessStartFileTime(pid);
                     if (actualFt == 0 || expectedFt == 0 || actualFt != expectedFt)
                     {
@@ -1596,12 +1593,14 @@ public sealed class NativeEmbedSession : IDisposable
                     Log.Info($"[启动器追踪] 清理本次启动相关进程 PID={pid}（创建时间匹配，结束进程树）");
                     try
                     {
-                        p.Kill(true);
-                        p.WaitForExit(3000);
+                        var ended = KillOwnedProcessNow(p, expectedFt, out var detail);
+                        if (!ended) Log.Warn($"[启动器追踪] 结束 PID={pid} 失败：{detail}");
+                        else Log.Info($"[启动器追踪] 已结束 PID={pid}：{detail}");
+                        if (ended && detail.Contains("Win32 TerminateProcess")) Log.Warn($"PID={pid} .NET Kill(true) 未完成，已用 Win32 fallback：{detail}");
                     }
                     catch (Exception ex)
                     {
-                        try { if (!p.HasExited) Log.Warn($"[启动器追踪] 结束 PID={pid} 失败：{ex.Message}"); } catch { }
+                        try { if (!HasActuallyExited(p, out _)) Log.Warn($"[启动器追踪] 结束 PID={pid} 失败：{ex.Message}"); } catch { }
                     }
                 }
             }
@@ -1666,24 +1665,29 @@ public sealed class NativeEmbedSession : IDisposable
 
     private static void CleanupOwnedForFailure(LaunchState state, Process? target)
     {
-        try
+        var targetGone = true;
+        if (target is not null)
         {
-            if (target is not null)
+            try
             {
-                try
+                targetGone = false;
+                try { targetGone = HasActuallyExited(target, out _); } catch { targetGone = false; }
+                if (!targetGone)
                 {
-                    if (!target.HasExited)
-                    {
-                        Log.Info($"[启动器追踪] 启动失败，结束会话目标进程树 PID={SafePid(target)}");
-                        target.Kill(true);
-                        target.WaitForExit(3000);
-                    }
+                    Log.Info($"[启动器追踪] 启动失败，结束会话目标进程树 PID={SafePid(target)}");
+                    long ft = 0;
+                    // 防 PID 复用：expectedFt 只取 target 自身身份（句柄）的 StartTime，不按 PID 重开取值；取不到保持 0，ForceTerminate 安全拒绝。
+                    try { ft = target.StartTime.ToUniversalTime().ToFileTimeUtc(); } catch { }
+                    var detail = "";
+                    try { targetGone = KillOwnedProcessNow(target, ft, out detail); }
+                    catch (Exception ex) { detail = "KillOwnedProcessNow 异常：" + ex.Message; targetGone = false; }
+                    if (!targetGone) Log.Warn($"[启动器追踪] 强制结束会话目标 PID={SafePid(target)} 失败：{detail}");
+                    else if (detail.Contains("Win32 TerminateProcess")) Log.Warn($"PID={SafePid(target)} .NET Kill(true) 未完成，已用 Win32 fallback：{detail}");
                 }
-                catch { }
             }
+            catch (Exception ex) { Log.Warn($"[启动器追踪] 启动失败清理目标 PID={SafePid(target)} 出错：{ex.Message}"); }
         }
-        catch { }
-        try { CleanupOwnedRemaining(state, target is not null ? SafePid(target) : 0); } catch { }
+        try { CleanupOwnedRemaining(state, target is not null && targetGone ? SafePid(target) : 0); } catch { }
         try { target?.Dispose(); } catch { }
     }
 
