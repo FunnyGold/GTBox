@@ -25,5 +25,9 @@
   - 关闭 **gameGone=322 / hostGone=324 / mainForeground=324ms**、回原ownPidTrue、残留0；真实游戏目录新改文件 **1：`profile` 51,532B mtime11:20:58**（Emuera自身写；按规则未备份/未回滚/未编辑）；仅到欢迎/开始屏，未点进正文/翻译/存档；无P0/P1。
 - **静态安全跳过（未运行）**：**OkazuMaker**——`玩前先看.txt`明确“游戏采用DLL注入模式，可能被杀软误杀”，GameCore含隐藏`version.dll`10.8MB+MelonLoader+`Mods/SuciTrans_MonoPlugin.dll`/缓存/字体，按未知DLL注入/可疑repack跳过；**八星帝HSP**——`游玩前说明.txt`自述系统被破解修改且`winmm.dll`易被杀软报毒、不保证二次传播，安全跳过。未选SiNiSistar2等，未测WOLF。两真实样本未进正文/翻译/存档/缩放；无人工目视。
 
-## 3. 最终交付（待构建补齐）
-- 版本1.87.44；**产品源码无改动**（仅版本号7文件）+ tools/报告/证据（WOLF健壮性脚本/报告/library19报告与证据/工具）。未改H真实库/未复制/未额外备份。待主代理构建/安装H/selftest/UIA/commit；**H工作根dist仅留1.87.44；镜像当前1.87.39–43五版满上限，新增1.87.44后必须删最旧1.87.39，保留1.87.40–1.87.44五版**。
+
+## 3. 最终交付记录（2026-12-23 12:20）
+- 提交 `347137e83b1d72aee07f5d9621f0b2479dccc8a6`（1.87.44；docs收尾提交后续补记）。**产品源码无改动**（仅7个版本号文件 + tools/报告/证据：`run-wolf-robust.ps1`/README、`run-actual-generic18.ps1`、round19纯文本证据、round28 WOLF健壮性证据、三份报告与发布说明）。
+- H安装版（Setup来自干净347137e8）：GUI/CLI **1.87.44+347137e83b1d72aee07f5d9621f0b2479dccc8a6**；**H selftest 首次1514/1514 PASS exit0**（`h18744-selftest\logs\selftest-20261223-121609.log`，与1.87.43同产品源码）；H库**80条/失效0**；H发布UIA **95/95 PASS、6/6页、exit0**（`round48-uia-smoke-H18744`一次通过）。
+- 产物：GTBox-1.87.44-Setup.exe **95,830,996B（91.4MB）**；zip **105,079,694B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.43部件，只留1.87.44（1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 已删最旧1.87.39，保留 1.87.40 / 1.87.41 / 1.87.42 / 1.87.43 / 1.87.44 共5版（前5版上限）**，最新1.87.44包已复制；镜像git随后ff-only到docs收尾；未push GitHub/未Release/未签名（公开最新仍v1.87.18）。
+- 本轮真实验证：实际H1.87.43安装版真实WOLF基线+交互健壮性（最大化/还原/移动/移回/强制重排/脱离/重嵌）通过；真实新样本IsekaiNTRInn/ERAGame era-ntr-master直接注入通过；真实WOLF仅WOLF自写Game.ini、ERA自写profile；无副本/无额外备份/未改H真实库。H1.87.44最终仅H selftest首次/UIA/版本确认，未用最终H重跑游戏（产品源码与已实际H验证的1.87.43相同）。
