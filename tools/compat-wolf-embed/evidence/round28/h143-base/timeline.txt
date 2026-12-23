@@ -1,0 +1,31 @@
+11:52:40.868 验收 H 安装版：H:\Game\Other\GTBox\GTBox.exe | ProductVersion=1.87.43+7973c1b302b7b965369bd6bdfe5f60c9c6df0938 | FileVersion=1.87.43.0 | SHA256=6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91
+11:52:42.591 实际启动进程 PID=15660 path='H:\Game\Other\GTBox\GTBox.exe' sha256=6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91 pathIsHInstall=True data=H:\File\DeepSeek\gtbox-audit-20261223\data\hentaiusagi-h18740-wolf28-h-base APPDATA=H:\File\DeepSeek\gtbox-audit-20261223\home\hentaiusagi-h18740-wolf28-h-base\AppData\Roaming TEMP=H:\File\DeepSeek\gtbox-audit-20261223\home\hentaiusagi-h18740-wolf28-h-base\Temp
+11:52:43.914 主窗出现 t+1.3s：hwnd=0x8D0CF4 pid=15660(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;14be882d-dc77-4a23-9f1b-f842b90e31a7]' title='GTBox — 游戏翻译工作台' parent=0x0
+11:52:47.395 主窗按钮：命令面板 Ctrl+K | 折叠到任务栏 | 放大或还原窗口 | 关闭窗口 | 标签管理 | 补全缺失封面 | 扫描文件夹 | ＋ 添加游戏 | 全部 1 | 已译完 0 | 翻译中 | 未翻译 1 | 不可运行 0 | 更多操作 | 收藏 | 隐藏 | 注入运行 | 开始翻译
+11:52:48.209 UIA 点击「注入运行」=True
+11:52:48.803 t+0.01s GTBox 宿主顶层窗口：hwnd=0xD30AE8 pid=15660(GTBox) vis=True icon=False zoomed=False rect=320,110,1280,860 client=1280x860 clientScreen=320,110,1280,860 class='HwndWrapper[GTBox;;407ce7ea-9c3e-4984-aa2b-6fbc4bb49e03]' title='GTBox · 変態兎頭巾' parent=0x0
+11:52:48.806 宿主窗口出现 t+0.01s hwnd=0xD30AE8
+11:52:49.323 t+0.76s 游戏/启动器进程出现：PID=12196 parent=15660 name='Game.exe' path='E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12\Game.exe' cmd='"E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12\Game.exe"'
+11:52:49.544 t+0.76s 覆盖层：hwnd=0x220DF4 pid=15660(GTBox) vis=True icon=False zoomed=False rect=1514,194,64,44 client=64x44 clientScreen=1514,194,64,44 class='HwndWrapper[GTBox;;3df82984-c5c3-410d-ba18-333354e390b4]' title='GTBox 覆盖层' parent=0x0
+11:52:50.625 t+1.48s 游戏 PID=12196 窗口树变化：
+11:52:50.628     TOP hwnd=0x750774 pid=12196 tid=5416 cls='怴婯僎乕儉  System Start-up. This process could take a few moments.' title='怴婯僎乕儉  System Start-up. This process could take a few moments.' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x750774 style=0x94CF0000 ex=0x00000100 rect=464,219,976,579 client=960x540 clientOrigin=472,250
+11:52:51.883 t+2.54s 游戏 PID=12196 窗口树变化：
+11:52:51.884     TOP hwnd=0x750774 pid=12196 tid=5416 cls='怴婯僎乕儉  System Start-up. This process could take a few moments.' title='Starting up, initializing system' vis=True iconic=False zoomed=False enabled=True top=True depth=0 parent=0x0 owner=0x0 rootOwner=0x750774 style=0x94CF0000 ex=0x00000100 rect=464,219,976,579 client=960x540 clientOrigin=472,250
+11:52:54.077 t+4.99s 游戏 PID=12196 窗口树变化：
+11:52:54.090 t+4.99s 宿主内出现游戏子窗口：    SUB hwnd=0x750774 pid=12196 tid=5416 cls='怴婯僎乕儉  System Start-up. This process could take a few moments.' title='Starting up, initializing system' vis=True iconic=False zoomed=False enabled=True top=False depth=2 parent=0xD90BD6 owner=0x0 rootOwner=0xD30AE8 style=0x56000000 ex=0x00000000 rect=480,281,960,540 client=960x540 clientOrigin=480,281
+11:53:14.035   [t24] procStats=GTBox#15660:responding=True,cpu=6.25s,ws=252.9MB,priv=132.7MB,threads=20 | Game#12196:responding=True,cpu=10.39s,ws=229.3MB,priv=241.1MB,threads=47 fgStage=Game#12196 foreignGtbox=0
+11:53:16.398 [t24] t+28.17s host rect=320,110,1280,860 client=0x0x1280x860 px=1280x860 meanLuma=149.1 stdLuma=104.8 darkRatio=0.2063 nearWhite=0.0178 colors=630
+11:53:16.407 [t24] OCR-zh(len=164)=0 变 蔸 頭 巾 匕 的 地 3 「 才 丰 士 、 力 力 5 器 用 密 5 幸 蓮 聞 地 話 5 刂 八 刂 一 信 用 商 壳 化 。 已 酐 丿 ： 父 二 0 BD6 〕 所 持 金 1000 四 S 众 、 众 T R 《 OKINA 氵 尺 渡 冲 还 = 1 3 6 C m 彗 NGER 20 ， 100
+11:53:16.412 [t24] OCR-en(len=66)=5 % Ffi > 85 LUCK pussy 1 SAWATARI OKINA 136cm 44k" NGER 20' 100 %
+11:53:17.098 [t24] 子窗 0x750774 cls=怴婯僎乕儉  System Start-up. This process could take a few moments. title='怴婯僎乕儉          F4:Change Display / F8:Change Info' rect=480,281,960,540 client=960x540 winAspect=1.7778 relL/T/R/B=160/171/160/149 px meanLuma=55.06 stdLuma=73.78 dark=0.4475 white=0.033 colors=897
+11:53:17.100 [t24] 子窗OCR(len=121)=目 的 地 ä 「 才 午 士 、 聞 地 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 刂 刂 一 0 用 商 壳 。
+11:53:17.103   [t24] hostdesc   SUB hwnd=0xD90BD6 pid=15660 tid=2700 cls='Static' title='' vis=True iconic=False zoomed=False enabled=True top=False depth=1 parent=0xD30AE8 owner=0x0 rootOwner=0xD30AE8 style=0x56000000 ex=0x00000000 rect=328,140,1264,822 client=1264x822 clientOrigin=328,140
+11:53:17.273 GTBox 日志关键行（关闭前）：
+[11:52:48] INFO  [接管检查] 扫描 284 个进程，可读路径 268，同名 0，未命中 Game.exe
+[11:52:48] INFO  [启动器追踪] 启动前快照：可见进程 284 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[11:52:49] INFO  嵌入宽高比：客户区 1.778，窗口 1.686，启动 1.778 → 按设计比例等比处理
+[11:52:54] INFO  嵌入尺寸回退：请求 800×600 未被采纳（实际 960×540，固定尺寸窗口）→ 按原生尺寸在宿主内居中 (152,141)，仅 SWP_NOSIZE 定位（结果=True）
+11:53:18.162 关闭测试：host-UIA-关闭 0xD30AE8 sent=True；隔离游戏进程=12196
+11:53:21.889 关闭后最终：appAlive=True oldHostsAlive= hostVisibleTitles=[] residualGamePids=[] mainAfter.visible=True mainAfter.iconic=False mainFg=True fg='GTBox — 游戏翻译工作台' pid=15660
+11:53:21.891 关闭观察毫秒：gameGoneMs=1030 hostGoneMs=1030 mainForegroundMs=1030
+11:53:22.283 finally 清理本次验收 GTBox PID=15660

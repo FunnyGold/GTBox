@@ -1,0 +1,7 @@
+ENGINE=en-US
+TEXT=% Ffi5 1>85 LUCK • (imgr-*-) pussy
+BOX	793	631	33	12	% Ffi5
+BOX	794	654	32	13	1>85
+BOX	793	692	24	6	LUCK
+BOX	887	126	141	10	• (imgr-*-)
+BOX	853	692	31	6	pussy

@@ -1,0 +1,10 @@
+ENGINE=en-US
+TEXT=era.ntr.master (Emuera.NET 1824) 1 webp Replace.csv# • VariableSize.CSVEhR* • BASE.CSVEÅR* . EQUIP.CSVEÅR# . CSTR.CSVEÅR# . Emuera.NET 1.824+v22+EMv18+EEv53
+BOX	34	8	224	11	era.ntr.master (Emuera.NET 1824)
+BOX	463	290	67	20	1 webp
+BOX	61	310	130	20	Replace.csv# •
+BOX	12	329	218	17	VariableSize.CSVEhR* •
+BOX	14	489	153	17	BASE.CSVEÅR* .
+BOX	14	549	162	20	EQUIP.CSVEÅR# .
+BOX	13	649	155	17	CSTR.CSVEÅR# .
+BOX	1044	144	224	9	Emuera.NET 1.824+v22+EMv18+EEv53

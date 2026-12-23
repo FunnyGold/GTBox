@@ -1,0 +1,175 @@
+{
+    "name":  "detached",
+    "at":  "2026-12-23T11:58:09.3373268+08:00",
+    "host":  {
+                 "hwnd":  "0x1220D22",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "title":  "GTBox · 変態兎頭巾",
+                 "zoomed":  false
+             },
+    "procStats":  [
+                      {
+                          "pid":  28212,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  9.59,
+                          "wsMB":  271.7,
+                          "threads":  20
+                      },
+                      {
+                          "pid":  24432,
+                          "name":  "Game",
+                          "responding":  true,
+                          "cpuSec":  9.36,
+                          "wsMB":  227.9,
+                          "threads":  48
+                      }
+                  ],
+    "embedded":  null,
+    "static":  {
+                   "hwnd":  "0x6902DC",
+                   "rect":  [
+                                328,
+                                140,
+                                1264,
+                                822
+                            ],
+                   "client":  [
+                                  1264,
+                                  822
+                              ]
+               },
+    "gameTopLevel":  [
+                         {
+                             "hwnd":  "0x2A0BEE",
+                             "pid":  24432,
+                             "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                             "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                             "topLevel":  true,
+                             "parent":  "0x0",
+                             "style":  "0x94CF0000",
+                             "rect":  [
+                                          80,
+                                          80,
+                                          960,
+                                          540
+                                      ],
+                             "client":  [
+                                            960,
+                                            540
+                                        ]
+                         }
+                     ],
+    "hostPixels":  {
+                       "width":  1280,
+                       "height":  860,
+                       "meanLuma":  223.17,
+                       "stdLuma":  50.56,
+                       "darkRatio":  0,
+                       "nearWhiteRatio":  0.0007,
+                       "distinctColors":  86,
+                       "aspect":  1.4884
+                   },
+    "hostOcr":  {
+                    "zh":  {
+                               "text":  "0 变 蔸 頭 巾 三 悦 离 ： 游 豆 砹 立 到 二 〕 变 態 鬼 巾 生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ） 0 回 回 回 ， - 引 三 善 - ， 孬 件 》 - 0 廢 首 器 毽 与 生 引 接",
+                               "boxes":  [
+                                             {
+                                                 "x":  10,
+                                                 "y":  5,
+                                                 "w":  83,
+                                                 "h":  16,
+                                                 "text":  "0 变 蔸 頭 巾"
+                                             },
+                                             {
+                                                 "x":  1002,
+                                                 "y":  7,
+                                                 "w":  135,
+                                                 "h":  12,
+                                                 "text":  "三 悦 离 ： 游 豆 砹 立 到 二 〕"
+                                             },
+                                             {
+                                                 "x":  842,
+                                                 "y":  108,
+                                                 "w":  74,
+                                                 "h":  14,
+                                                 "text":  "变 態 鬼 巾"
+                                             },
+                                             {
+                                                 "x":  852,
+                                                 "y":  126,
+                                                 "w":  176,
+                                                 "h":  10,
+                                                 "text":  "生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ）"
+                                             },
+                                             {
+                                                 "x":  840,
+                                                 "y":  155,
+                                                 "w":  218,
+                                                 "h":  29,
+                                                 "text":  "0 回 回 回"
+                                             },
+                                             {
+                                                 "x":  850,
+                                                 "y":  626,
+                                                 "w":  390,
+                                                 "h":  11,
+                                                 "text":  "， - 引 三 善 - ， 孬 件 》 - 0 廢 首 器 毽 与 生 引 接"
+                                             }
+                                         ]
+                           },
+                    "en":  {
+                               "text":  "• (imgr-*-)",
+                               "boxes":  [
+                                             {
+                                                 "x":  887,
+                                                 "y":  126,
+                                                 "w":  141,
+                                                 "h":  10,
+                                                 "text":  "• (imgr-*-)"
+                                             }
+                                         ]
+                           }
+                },
+    "gamePixels":  {
+                       "width":  960,
+                       "height":  540,
+                       "meanLuma":  51.9,
+                       "stdLuma":  70.66,
+                       "darkRatio":  0.4397,
+                       "nearWhiteRatio":  0.0326,
+                       "distinctColors":  981,
+                       "aspect":  1.7778
+                   },
+    "gameOcr":  {
+                    "lang":  "zh-Hans-CN",
+                    "text":  "产 呻 一 一 产",
+                    "boxes":  [
+                                  {
+                                      "x":  488,
+                                      "y":  389,
+                                      "w":  24,
+                                      "h":  16,
+                                      "text":  "产"
+                                  },
+                                  {
+                                      "x":  579,
+                                      "y":  385,
+                                      "w":  144,
+                                      "h":  28,
+                                      "text":  "呻 一 一 产"
+                                  }
+                              ]
+                }
+}

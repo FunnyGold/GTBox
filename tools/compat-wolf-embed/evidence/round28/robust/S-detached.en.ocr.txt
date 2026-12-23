@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=• (imgr-*-)
+BOX	887	126	141	10	• (imgr-*-)

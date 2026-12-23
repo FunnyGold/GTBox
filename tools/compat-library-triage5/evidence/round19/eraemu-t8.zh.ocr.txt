@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=0 •ntr•master (Emuera.NET 1824 ） 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕
+BOX	10	5	16	16	0
+BOX	56	8	202	11	•ntr•master (Emuera.NET 1824 ）
+BOX	946	7	191	12	原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕

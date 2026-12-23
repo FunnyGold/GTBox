@@ -1,0 +1,20 @@
+ENGINE=zh-Hans-CN
+TEXT=0 •ntr•master (Emuera.NET 1824 ） 文 仁 〔 F 〕 已 酐 丿 ： 父 二 0x12 日 [ E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3 工 具 作 品 發 亻 布 亻 立 置 帮 罰 〔 H 〕 言 〔 L 〕 淫 妖 蟲 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 ， 載 人 避 戲 睜 作 者 （ 或 者 在 檔 窒 本 作 品 分 區 内 言 〕 或 者 在 DC 本 作 品 的 E 專 題 内 回 復 （ 盡 量 在 DC ， 因 為 Te 》 egram 的 自 面 都 轉 來 轉 去 的 〕
+BOX	10	5	16	16	0
+BOX	56	8	202	11	•ntr•master (Emuera.NET 1824 ）
+BOX	23	143	37	12	文 仁 〔 F 〕
+BOX	1001	8	116	11	已 酐 丿 ： 父 二 0x12 日 [
+BOX	1044	144	224	9	E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3
+BOX	81	143	24	11	工 具
+BOX	13	368	112	18	作 品 發 亻 布 亻 立 置
+BOX	125	143	40	12	帮 罰 〔 H 〕
+BOX	198	143	25	12	言 〔 L 〕
+BOX	578	309	57	18	淫 妖 蟲
+BOX	609	329	632	17	本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議
+BOX	13	409	471	21	Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕
+BOX	13	450	374	20	Telegram ： https://t.me/era_a rch ive 丷 120
+BOX	14	488	738	18	Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕
+BOX	14	530	373	20	Discord ： https://d iscord.gg/xXXGfwdd rw
+BOX	14	569	104	17	劇 情 開 始 ，
+BOX	14	609	73	17	載 人 避 戲
+BOX	13	649	1095	21	睜 作 者 （ 或 者 在 檔 窒 本 作 品 分 區 内 言 〕 或 者 在 DC 本 作 品 的 E 專 題 内 回 復 （ 盡 量 在 DC ， 因 為 Te 》 egram 的 自 面 都 轉 來 轉 去 的 〕

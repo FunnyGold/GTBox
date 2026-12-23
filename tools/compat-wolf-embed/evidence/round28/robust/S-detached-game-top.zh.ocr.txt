@@ -1,0 +1,4 @@
+ENGINE=zh-Hans-CN
+TEXT=产 呻 一 一 产
+BOX	488	389	24	16	产
+BOX	579	385	144	28	呻 一 一 产

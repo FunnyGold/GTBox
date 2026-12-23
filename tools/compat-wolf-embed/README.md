@@ -47,3 +47,18 @@
 - 证据：`evidence/run-wolf27-debug-{r1,r2,final}.log`、`evidence/run-monstergirls-debug-reg-final.log`、
   `evidence/selftest-r27-final.log`（1515/1515）、`evidence/round27/`（最终真机 result/OCR/截图/几何）。
 - 完整报告：`docs\evidence\wolf-embed-fix-2026-12-23.md`。
+
+## Round28 实际 H 1.87.43 安装版 + 交互健壮性（2026-12-23）
+
+- 新增 `run-wolf-robust.ps1`（UTF-8 BOM；PS 5.1/7 语法 0 错误）：用**实际 H 安装版**（只读，独立 data/home）跑真实 WOLF，
+  逐阶段保存 geometry/截图/OCR/pixels/Responding：initial → `ShowWindow` 最大化 → 还原 → `SetWindowPos` 移动宿主 → 移回 →
+  真实点击覆盖层 `GT` 打开运行页 → 「强制重排」→「脱离窗口」→「重新嵌入」→ 关闭观察。
+- 实测（H 1.87.43 SHA256 `6BBAAD…9A91`；Game PID 24432，子窗 `0x2A0BEE`）：
+  - 基线 runner：fallback log、`480,281,960×540`、host OCR `SAWATARI OKINA/136cm/…`、Responding True、关 `1030ms` 残 0、主窗可见前台。
+  - robust：初始 `480,281,960×540`（Static 相对 `152/141/152/141`）；最大化（宿主 1920×1080/Static 1904×1042）→ `480,281,960×540`（相对 `472/251/472/251`）；
+    还原回 `152/141/152/141`；移动宿主到 `420,180` → 子窗 `580,351`（宿主整体 +100/+70、相对仍 `152/141/152/141`）；移回一致；
+    「强制重排」后仍 `480,281,960×540`、OCR 角色 UI；Detach 后顶层 `80,80,960×540 parent=0 style=0x94CF0000` Responding True（截图与 restored 像素均差 0.89/255）；
+    「重新嵌入」回 `480,281,960×540` 居中、OCR 角色 UI len96；全程 H/Game Responding=True；关闭 `gameGone=593ms/hostGone=892ms/mainForeground=906ms`，finally 后无 GTBox/Game。
+  - 说明：robust 脚本关闭后 500ms 见 GTBox 仍在退出而提前强杀，`after.appAlive/mainAfter` 为脚本清理假象；基线 runner（不提前杀）显示 H 主窗 `visible=True/mainFg=True/appAlive=True/residual=[]`。
+    单次 OCR 对 initial/detached 漏识别，像素对照（initial 0.40、detached 0.89 vs restored）与相邻阶段 OCR 证明是同一角色 UI。
+- 报告：`docs\evidence\wolf-embed-robust-2026-12-23.md`；证据：`evidence\run-wolf28-H143-base.log`、`evidence\run-wolf28-robust.log`、`evidence\round28\`。

@@ -1,0 +1,9 @@
+ENGINE=en-US
+TEXT=era.ntr.master (Emuera.NET 1824) Telegram Telegram : https://t.me/era_archives/120 Discord Discord : https://discord.gg/x)O(Gfwddrw [*E-DC , Emuera.NET 1.824+v22+EMv18+EEv53
+BOX	34	8	224	11	era.ntr.master (Emuera.NET 1824)
+BOX	13	410	83	20	Telegram
+BOX	13	450	374	20	Telegram : https://t.me/era_archives/120
+BOX	14	490	65	15	Discord
+BOX	14	530	373	20	Discord : https://discord.gg/x)O(Gfwddrw
+BOX	692	649	104	18	[*E-DC ,
+BOX	1044	144	224	9	Emuera.NET 1.824+v22+EMv18+EEv53

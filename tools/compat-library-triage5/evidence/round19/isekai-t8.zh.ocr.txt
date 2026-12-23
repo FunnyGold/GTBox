@@ -1,0 +1,5 @@
+ENGINE=zh-Hans-CN
+TEXT=[SLGÆ 中 ] 巽 世 界 NTR 旅 館 未 丿 汀 〕 NOW Loading.
+BOX	35	7	155	12	[SLGÆ 中 ] 巽 世 界 NTR 旅 館
+BOX	1067	8	70	11	未 丿 汀 〕
+BOX	536	428	208	34	NOW Loading.

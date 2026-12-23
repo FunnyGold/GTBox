@@ -1,0 +1,138 @@
+{
+    "name":  "initial",
+    "at":  "2026-12-23T11:57:33.3626961+08:00",
+    "host":  {
+                 "hwnd":  "0x1220D22",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "title":  "GTBox · 変態兎頭巾",
+                 "zoomed":  false
+             },
+    "procStats":  [
+                      {
+                          "pid":  28212,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  6,
+                          "wsMB":  253.9,
+                          "threads":  22
+                      },
+                      {
+                          "pid":  24432,
+                          "name":  "Game",
+                          "responding":  true,
+                          "cpuSec":  9.36,
+                          "wsMB":  229.1,
+                          "threads":  61
+                      }
+                  ],
+    "embedded":  {
+                     "hwnd":  "0x2A0BEE",
+                     "pid":  24432,
+                     "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                     "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                     "rect":  [
+                                  480,
+                                  281,
+                                  960,
+                                  540
+                              ],
+                     "client":  [
+                                    960,
+                                    540
+                                ],
+                     "relLeft":  152,
+                     "relTop":  141,
+                     "relRight":  152,
+                     "relBottom":  141,
+                     "insideStatic":  true,
+                     "centeredInStatic":  true,
+                     "winAspect":  1.7778
+                 },
+    "static":  {
+                   "hwnd":  "0x6902DC",
+                   "rect":  [
+                                328,
+                                140,
+                                1264,
+                                822
+                            ],
+                   "client":  [
+                                  1264,
+                                  822
+                              ]
+               },
+    "gameTopLevel":  [
+
+                     ],
+    "hostPixels":  {
+                       "width":  1280,
+                       "height":  860,
+                       "meanLuma":  147.2,
+                       "stdLuma":  105.6,
+                       "darkRatio":  0.208,
+                       "nearWhiteRatio":  0.0178,
+                       "distinctColors":  708,
+                       "aspect":  1.4884
+                   },
+    "hostOcr":  {
+                    "zh":  {
+                               "text":  "",
+                               "boxes":  [
+
+                                         ]
+                           },
+                    "en":  {
+                               "text":  "4000%",
+                               "boxes":  [
+                                             {
+                                                 "x":  948,
+                                                 "y":  60,
+                                                 "w":  63,
+                                                 "h":  28,
+                                                 "text":  "4000%"
+                                             }
+                                         ]
+                           }
+                },
+    "gamePixels":  {
+                       "width":  960,
+                       "height":  540,
+                       "meanLuma":  50.52,
+                       "stdLuma":  70.71,
+                       "darkRatio":  0.4542,
+                       "nearWhiteRatio":  0.0326,
+                       "distinctColors":  973,
+                       "aspect":  1.7778
+                   },
+    "gameOcr":  {
+                    "lang":  "zh-Hans-CN",
+                    "text":  "产 呻 一 一 产",
+                    "boxes":  [
+                                  {
+                                      "x":  488,
+                                      "y":  389,
+                                      "w":  24,
+                                      "h":  16,
+                                      "text":  "产"
+                                  },
+                                  {
+                                      "x":  579,
+                                      "y":  385,
+                                      "w":  144,
+                                      "h":  28,
+                                      "text":  "呻 一 一 产"
+                                  }
+                              ]
+                }
+}

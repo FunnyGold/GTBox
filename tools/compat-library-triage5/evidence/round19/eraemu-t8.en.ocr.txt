@@ -1,0 +1,3 @@
+ENGINE=en-US
+TEXT=era.ntr.master (Emuera.NET 1824)
+BOX	34	8	224	11	era.ntr.master (Emuera.NET 1824)

@@ -1,0 +1,16 @@
+ENGINE=zh-Hans-CN
+TEXT=二 作 品 發 亻 布 亻 立 置 帮 助 〔 H 〕 岿 言 〔 L 〕 淫 妖 蟲 E m 凵 巴 ra. N ET 082 + 22 + E MvI + E Ev5 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 ” 載 人 避 戲 睜 作 者 （ 或 者 在 檔 窒 本 作 品 分 區 内 言 〕 或 者 在 DC 本 作 品 的 E 專 題 内 回 復 （ 盡 量 在 DC ， 因 為 Te 》 egram 的 自 面 都 轉 來 轉 去 的 〕
+BOX	73	7	12	11	二
+BOX	5	232	112	18	作 品 發 亻 布 亻 立 置
+BOX	117	7	40	12	帮 助 〔 H 〕
+BOX	178	7	37	12	岿 言 〔 L 〕
+BOX	570	173	57	18	淫 妖 蟲
+BOX	1036	8	217	9	E m 凵 巴 ra. N ET 082 + 22 + E MvI + E Ev5
+BOX	601	193	632	17	本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議
+BOX	4	273	472	21	Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕
+BOX	4	314	375	20	Telegram ： https://t.me/era_a rch ive 丷 120
+BOX	6	352	738	18	Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕
+BOX	6	394	373	20	Discord ： https://d iscord.gg/xXXGfwdd rw
+BOX	5	433	105	17	劇 情 開 始 ”
+BOX	5	473	74	17	載 人 避 戲
+BOX	5	513	1095	21	睜 作 者 （ 或 者 在 檔 窒 本 作 品 分 區 内 言 〕 或 者 在 DC 本 作 品 的 E 專 題 内 回 復 （ 盡 量 在 DC ， 因 為 Te 》 egram 的 自 面 都 轉 來 轉 去 的 〕

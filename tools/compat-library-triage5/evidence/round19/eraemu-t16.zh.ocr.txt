@@ -1,0 +1,32 @@
+ENGINE=zh-Hans-CN
+TEXT=0 •ntr•master (Emuera.NET 1824 ） 文 仁 〔 F 〕 工 具 帮 罰 〔 H 〕 言 〔 L 〕 已 酐 丿 ： 父 二 0x12 日 [ E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3 警 告 Lv1 ． 外 衣 1 csv 第 240 行 加 载 指 定 的 文 件 失 败 外 衣 1 .webp 读 取 Replace csv 中 。 VariableSize.CSVEhR 中 。 ABL.CSVEÅR 中 。 EXP.CSVEÅR 中 。 TALENT CSVEhR 中 。 PALAM CSVEhR 中 。 TRAIN CSVEhR 中 。 MARK.CSVEÅR 中 。 ITEM CSVEhR 中 。 BASE.CSVEÅR 中 。 S( 〕 URCE.CSVEÅR 中 。 STR.CSVEÅR 中 。 EQUIP.CSVEÅR 中 。 F LAG CSVEhR 中 。 TF LAG CSVEhR 中 。 C F LAG CSVEhR 中 。 TCVAR.CSVEÅR 中 。 CSTR.CSVE 取 中 。 STAIN CSVEhR 中 。 chara\CharaO.csvEhR 中 。 chara\Chara1 csvE 取 中 。
+BOX	10	5	16	16	0
+BOX	56	8	202	11	•ntr•master (Emuera.NET 1824 ）
+BOX	23	143	37	12	文 仁 〔 F 〕
+BOX	81	143	24	11	工 具
+BOX	125	143	40	12	帮 罰 〔 H 〕
+BOX	198	143	25	12	言 〔 L 〕
+BOX	1001	8	116	11	已 酐 丿 ： 父 二 0x12 日 [
+BOX	1044	144	224	9	E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3
+BOX	13	289	517	21	警 告 Lv1 ． 外 衣 1 csv 第 240 行 加 载 指 定 的 文 件 失 败 外 衣 1 .webp
+BOX	13	309	178	21	读 取 Replace csv 中 。
+BOX	12	329	218	17	VariableSize.CSVEhR 中 。
+BOX	12	349	144	17	ABL.CSVEÅR 中 。
+BOX	14	369	140	17	EXP.CSVEÅR 中 。
+BOX	12	389	179	17	TALENT CSVEhR 中 。
+BOX	14	409	172	17	PALAM CSVEhR 中 。
+BOX	12	429	165	17	TRAIN CSVEhR 中 。
+BOX	14	449	162	17	MARK.CSVEÅR 中 。
+BOX	14	469	151	17	ITEM CSVEhR 中 。
+BOX	14	489	153	17	BASE.CSVEÅR 中 。
+BOX	13	509	183	17	S( 〕 URCE.CSVEÅR 中 。
+BOX	13	529	142	17	STR.CSVEÅR 中 。
+BOX	14	549	162	20	EQUIP.CSVEÅR 中 。
+BOX	14	569	154	17	F LAG CSVEhR 中 。
+BOX	12	589	167	17	TF LAG CSVEhR 中 。
+BOX	13	609	168	17	C F LAG CSVEhR 中 。
+BOX	12	629	171	17	TCVAR.CSVEÅR 中 。
+BOX	13	649	155	17	CSTR.CSVE 取 中 。
+BOX	13	669	163	17	STAIN CSVEhR 中 。
+BOX	13	689	218	19	chara\CharaO.csvEhR 中 。
+BOX	13	709	218	17	chara\Chara1 csvE 取 中 。

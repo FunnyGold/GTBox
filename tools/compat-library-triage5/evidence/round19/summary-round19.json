@@ -1,0 +1,1258 @@
+{
+  "H18743": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "productVersion": "1.87.43+7973c1b302b7b965369bd6bdfe5f60c9c6df0938",
+    "sha256": "6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91"
+  },
+  "tool": "run-actual-generic18.ps1 (h18743, independent copy; no game copies/backups; run-actual-host*.ps1 untouched)",
+  "samples": {
+    "isekai_ntr_inn": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\isekai-h18743",
+      "note": "valid observed; t8 initial embedded pygame rect320,109,1936x1119 before relayout; child OCR at t8 contaminated by desktop outside oversized window -> redacted; t16/t24/t32 normalized1264x711; t24 own-H fg clean; t16/t32 fg external desktop apps transient but foreignGtbox=[]; game content OCR/pixels consistent",
+      "status": "observed",
+      "appPid": 21332,
+      "gameExe": "E:\\Other\\Game\\SLG\\[SLG.官中] 異世界NTR旅館 ～恋人と妹が知らない間に奪われていく～\\IsekaiNTRInn.exe",
+      "embedded": {
+        "atSec": 8.04,
+        "window": {
+          "hwndValue": 2951080,
+          "hwnd": "0x2D07A8",
+          "pid": 23232,
+          "tid": 16248,
+          "cls": "pygame",
+          "title": "IsekaiNTRInn",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0x220DD6",
+          "owner": "0x0",
+          "rootOwner": "0xAF0AF8",
+          "style": "0x56000000",
+          "exStyle": "0x00000010",
+          "rect": [
+            320,
+            109,
+            1936,
+            1119
+          ],
+          "client": [
+            1936,
+            1119
+          ],
+          "clientOrigin": [
+            320,
+            109
+          ],
+          "aspect": 1.7301161751563896,
+          "clientAspect": 1.7301161751563896
+        }
+      },
+      "stages": {
+        "t8": {
+          "atSec": 8.04,
+          "elapsedSec": 9.09,
+          "hostDescendants": {
+            "0x220DD6": {
+              "hwnd": "0x220DD6",
+              "pid": 21332,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0x2D07A8": {
+              "hwnd": "0x2D07A8",
+              "pid": 23232,
+              "cls": "pygame",
+              "title": "IsekaiNTRInn",
+              "rect": [
+                320,
+                109,
+                1936,
+                1119
+              ],
+              "client": [
+                1936,
+                1119
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 23232,
+            "process": "IsekaiNTRInn",
+            "title": "IsekaiNTRInn"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21332,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.22,
+              "workingSetMB": 252.9,
+              "privateMB": 133.7,
+              "threads": 22
+            },
+            {
+              "pid": 23232,
+              "name": "IsekaiNTRInn",
+              "responding": true,
+              "cpuSec": 2.38,
+              "workingSetMB": 206.7,
+              "privateMB": 1141.3,
+              "threads": 41
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 38.45,
+            "stdLuma": 86.02,
+            "darkRatio": 0.8088,
+            "nearWhiteRatio": 0.0012,
+            "distinctColors": 54
+          },
+          "childPixels": {
+            "width": 1936,
+            "height": 1119,
+            "meanLuma": 26.74,
+            "stdLuma": 64.49,
+            "darkRatio": 0.6885,
+            "nearWhiteRatio": 0.0013,
+            "distinctColors": 155
+          },
+          "hostOCR_zh": "[SLGÆ 中 ] 巽 世 界 NTR 旅 館 未 丿 汀 〕 NOW Loading.",
+          "hostOCR_en": "[SLG.E*I Now Loading.",
+          "childOCR": "[redacted: initial child rect320,109,1936x1119 exceeded host320,110,1280x860; outside-host desktop text mixed in; not archived]"
+        },
+        "t16": {
+          "atSec": 70.27,
+          "elapsedSec": 71.15,
+          "hostDescendants": {
+            "0x220DD6": {
+              "hwnd": "0x220DD6",
+              "pid": 21332,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0x2D07A8": {
+              "hwnd": "0x2D07A8",
+              "pid": 23232,
+              "cls": "pygame",
+              "title": "IsekaiNTRInn",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 17376,
+            "process": "PowerToys.MouseWithoutBordersHelper",
+            "title": ""
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21332,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.77,
+              "workingSetMB": 248.9,
+              "privateMB": 128.7,
+              "threads": 14
+            },
+            {
+              "pid": 23232,
+              "name": "IsekaiNTRInn",
+              "responding": true,
+              "cpuSec": 54.17,
+              "workingSetMB": 3128.4,
+              "privateMB": 4092.8,
+              "threads": 39
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 159.44,
+            "stdLuma": 74.03,
+            "darkRatio": 0.0079,
+            "nearWhiteRatio": 0.0586,
+            "distinctColors": 1392
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 145.72,
+            "stdLuma": 72.09,
+            "darkRatio": 0.0179,
+            "nearWhiteRatio": 0.0734,
+            "distinctColors": 1476
+          },
+          "hostOCR_zh": "0 [SLGÆ 中 ] 巽 世 界 NTR 旅 館 噁 的 邑 女 未 加 知 、 間 0 奪 b 机 ℃ 、 〈 一 濱 任 意 鍵 继 绘 思 妩 L14",
+          "hostOCR_en": "[SLG.E*I raze i 1 o v.1.14",
+          "childOCR": "、 《 《 邑 女 未 加 知 、 間 0 奪 b 机 ℃ 、 〈 一 妩 L14"
+        },
+        "t24": {
+          "atSec": 104.93,
+          "elapsedSec": 105.87,
+          "hostDescendants": {
+            "0x220DD6": {
+              "hwnd": "0x220DD6",
+              "pid": 21332,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0x2D07A8": {
+              "hwnd": "0x2D07A8",
+              "pid": 23232,
+              "cls": "pygame",
+              "title": "IsekaiNTRInn",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 21332,
+            "process": "GTBox",
+            "title": "GTBox — 游戏翻译工作台"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21332,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.91,
+              "workingSetMB": 251.7,
+              "privateMB": 131.5,
+              "threads": 15
+            },
+            {
+              "pid": 23232,
+              "name": "IsekaiNTRInn",
+              "responding": true,
+              "cpuSec": 85.39,
+              "workingSetMB": 5672.3,
+              "privateMB": 6686.1,
+              "threads": 39
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 159.47,
+            "stdLuma": 74.07,
+            "darkRatio": 0.0079,
+            "nearWhiteRatio": 0.0587,
+            "distinctColors": 1386
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 147.04,
+            "stdLuma": 70.37,
+            "darkRatio": 0.0039,
+            "nearWhiteRatio": 0.0744,
+            "distinctColors": 1472
+          },
+          "hostOCR_zh": "0 [SLGÆ 中 ] 巽 世 界 NTR 旅 館 噁 的 邑 女 未 加 知 、 間 0 奪 b 机 ℃ 、 〈 一 妩 L14",
+          "hostOCR_en": "[SLG.E*I raze i 1 o v.1.14",
+          "childOCR": "爪 。 0 ' / 0 、 艹 了 、 《 《 邑 女 未 加 知 間 0 奪 b 机 ℃ 、 〈 、 任 意 誕 绁 续 妩 L14"
+        },
+        "t32": {
+          "atSec": 109.21,
+          "elapsedSec": 110.15,
+          "hostDescendants": {
+            "0x220DD6": {
+              "hwnd": "0x220DD6",
+              "pid": 21332,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0x2D07A8": {
+              "hwnd": "0x2D07A8",
+              "pid": 23232,
+              "cls": "pygame",
+              "title": "IsekaiNTRInn",
+              "rect": [
+                328,
+                195,
+                1264,
+                711
+              ],
+              "client": [
+                1264,
+                711
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 2892,
+            "process": "DeepSeek Harness",
+            "title": "DeepSeek Harness"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21332,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 7.95,
+              "workingSetMB": 251.8,
+              "privateMB": 131.5,
+              "threads": 15
+            },
+            {
+              "pid": 23232,
+              "name": "IsekaiNTRInn",
+              "responding": true,
+              "cpuSec": 89.42,
+              "workingSetMB": 5670.7,
+              "privateMB": 6680.9,
+              "threads": 39
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 159.86,
+            "stdLuma": 73.43,
+            "darkRatio": 0.0029,
+            "nearWhiteRatio": 0.0594,
+            "distinctColors": 1381
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 711,
+            "meanLuma": 145.82,
+            "stdLuma": 71.75,
+            "darkRatio": 0.013,
+            "nearWhiteRatio": 0.0742,
+            "distinctColors": 1496
+          },
+          "hostOCR_zh": "0 [SLGÆ 中 ] 巽 世 界 NTR 旅 館 的 邑 女 未 加 知 、 間 0 奪 b 机 ℃ 、 〈 、 按 任 意 誕 继 思 妩 L14",
+          "hostOCR_en": "[SLG.E*I N.I.14",
+          "childOCR": "、 《 《 邑 女 未 加 知 、 間 0 奪 b 机 ℃ 、 〈 一 按 任 意 键 继 纟 和 妩 L14"
+        }
+      },
+      "close": {
+        "gameGoneMs": 1502,
+        "hostGoneMs": 1502,
+        "mainForegroundMs": 1502,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0x8B0818",
+          "pid": 21332,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after_residual": [],
+      "finally": {
+        "at": "2026-12-23T11:19:37.8731289+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 21332
+      }
+    },
+    "era_ntr_emuera": {
+      "external_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261223\\evidence\\eraemu-h18743",
+      "note": "valid clean; WindowsForms Emuera window1264x610 aspect2.0721 embedded at15.57s; t16 load warnings then t24/32/42 stable dark text screen with readable Chinese text",
+      "status": "observed",
+      "appPid": 21860,
+      "gameExe": "E:\\Other\\Game\\合集\\ERAGame\\Other\\era-ntr-master\\Emuera.NET 1824+v22+EMv18+EEv53.exe",
+      "embedded": {
+        "atSec": 15.57,
+        "window": {
+          "hwndValue": 724376,
+          "hwnd": "0xB0D98",
+          "pid": 14440,
+          "tid": 1332,
+          "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+          "title": "Emuera",
+          "visible": true,
+          "iconic": false,
+          "zoomed": false,
+          "enabled": true,
+          "topLevel": false,
+          "depth": 2,
+          "parent": "0x120D88",
+          "owner": "0x0",
+          "rootOwner": "0x290D3C",
+          "style": "0x56000000",
+          "exStyle": "0x00050000",
+          "rect": [
+            328,
+            246,
+            1264,
+            610
+          ],
+          "client": [
+            1264,
+            610
+          ],
+          "clientOrigin": [
+            328,
+            246
+          ],
+          "aspect": 2.0721311475409836,
+          "clientAspect": 2.0721311475409836
+        }
+      },
+      "stages": {
+        "t8": {
+          "atSec": 8.08,
+          "elapsedSec": 9.01,
+          "hostDescendants": {
+            "0x120D88": {
+              "hwnd": "0x120D88",
+              "pid": 21860,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 21860,
+            "process": "GTBox",
+            "title": "GTBox 覆盖层"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21860,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 5.72,
+              "workingSetMB": 252.1,
+              "privateMB": 133.3,
+              "threads": 21
+            },
+            {
+              "pid": 14440,
+              "name": "Emuera.NET 1824+v22+EMv18+EEv53",
+              "responding": true,
+              "cpuSec": 0.06,
+              "workingSetMB": 19.3,
+              "privateMB": 5.8,
+              "threads": 8
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 234.46,
+            "stdLuma": 29.92,
+            "darkRatio": 0,
+            "nearWhiteRatio": 0,
+            "distinctColors": 61
+          },
+          "childPixels": {
+            "width": null,
+            "height": null,
+            "meanLuma": null,
+            "stdLuma": null,
+            "darkRatio": null,
+            "nearWhiteRatio": null,
+            "distinctColors": null
+          },
+          "hostOCR_zh": "0 •ntr•master (Emuera.NET 1824 ） 原 生 到 二 入 ： 引 荜 准 筐 迂 巧 汀 〕",
+          "hostOCR_en": "era.ntr.master (Emuera.NET 1824)",
+          "childOCR": ""
+        },
+        "t16": {
+          "atSec": 16.21,
+          "elapsedSec": 20.2,
+          "hostDescendants": {
+            "0x120D88": {
+              "hwnd": "0x120D88",
+              "pid": 21860,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0xB0D98": {
+              "hwnd": "0xB0D98",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "Emuera",
+              "rect": [
+                328,
+                246,
+                1264,
+                610
+              ],
+              "client": [
+                1264,
+                610
+              ],
+              "visible": true
+            },
+            "0x160C50": {
+              "hwnd": "0x160C50",
+              "pid": 14440,
+              "cls": "WindowsForms10.RICHEDIT50W.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                836,
+                1246,
+                20
+              ],
+              "client": [
+                1246,
+                20
+              ],
+              "visible": true
+            },
+            "0xC0DFC": {
+              "hwnd": "0xC0DFC",
+              "pid": 14440,
+              "cls": "WindowsForms10.ScrollBar.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                1574,
+                271,
+                18,
+                585
+              ],
+              "client": [
+                18,
+                585
+              ],
+              "visible": true
+            },
+            "0x5B0900": {
+              "hwnd": "0x5B0900",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                271,
+                1246,
+                565
+              ],
+              "client": [
+                1246,
+                565
+              ],
+              "visible": true
+            },
+            "0x210DB6": {
+              "hwnd": "0x210DB6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "menuStrip1",
+              "rect": [
+                328,
+                246,
+                1264,
+                25
+              ],
+              "client": [
+                1264,
+                25
+              ],
+              "visible": true
+            },
+            "0x6909B6": {
+              "hwnd": "0x6909B6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Edit.app.0.39490e2_r3_ad1",
+              "title": "Emuera.NET 1.824+v22+EMv18+EEv53",
+              "rect": [
+                1339,
+                250,
+                250,
+                16
+              ],
+              "client": [
+                250,
+                16
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 14440,
+            "process": "Emuera.NET 1824+v22+EMv18+EEv53",
+            "title": "Emuera"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21860,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.61,
+              "workingSetMB": 253,
+              "privateMB": 133.7,
+              "threads": 21
+            },
+            {
+              "pid": 14440,
+              "name": "Emuera.NET 1824+v22+EMv18+EEv53",
+              "responding": true,
+              "cpuSec": 56.77,
+              "workingSetMB": 1100.5,
+              "privateMB": 1400.2,
+              "threads": 33
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 79.05,
+            "stdLuma": 110.21,
+            "darkRatio": 0.638,
+            "nearWhiteRatio": 0.0153,
+            "distinctColors": 143
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 610,
+            "meanLuma": 26.81,
+            "stdLuma": 69.6,
+            "darkRatio": 0.8435,
+            "nearWhiteRatio": 0.0236,
+            "distinctColors": 65
+          },
+          "hostOCR_zh": "0 •ntr•master (Emuera.NET 1824 ） 文 仁 〔 F 〕 工 具 帮 罰 〔 H 〕 言 〔 L 〕 已 酐 丿 ： 父 二 0x12 日 [ E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3 警 告 Lv1 ． 外 衣 1 csv 第 240 行 加 载 指 定 的 文 件 失 败 外 衣 1 .webp 读 取 Replace csv 中 。 VariableSize.CSVEhR 中 。 ABL.CSVEÅR 中 。 EXP.CSVEÅR 中 。 TALENT CSVEhR 中 。 PALAM CSVEhR 中 。 TRAIN CSVEhR 中 。 MARK.CSVEÅR 中 。 ITEM CSVEhR 中 。 BASE.CSVEÅR 中 。 S( 〕 URCE.CSVEÅR 中 。 STR.CSVEÅR 中 。 EQUIP.CSVEÅR 中 。 F LAG CSVEhR 中 。 TF LAG CSVEh",
+          "hostOCR_en": "era.ntr.master (Emuera.NET 1824) 1 webp Replace.csv# • VariableSize.CSVEhR* • BASE.CSVEÅR* . EQUIP.CSVEÅR# . CSTR.CSVEÅR# . Emuera.NET 1.824+v22+EMv18+EEv53",
+          "childOCR": "工 帮 助 〔 H 〕 岿 言 〔 L 〕 函 數 塊 一 像 設 定 \\ 外 衣 像 胸 部 設 定 上 RB 讠 卖 取 中 函 數 塊 一 像 設 定 \\ 外 衣 像 設 定 上 RB 读 取 中 函 數 塊 一 像 設 定 \\ 外 衣 像 軀 幹 設 定 上 RB 读 取 中 函 數 塊 一 像 設 定 \\ 尾 巴 像 設 定 上 RB 读 取 中 。 函 數 塊 一 像 設 定 \\ 性 器 像 設 定 上 RB 读 取 中 。 函 數 塊 一 像 設 定 \\ 手 套 像 亻 立 置 定 上 RB 读 取 中 函 數 塊 一 像 設 定 \\ 手 套 像 設 定 上 RB 读 取 中 函 數 塊 像 設 定 \\ 手 套 蒙 版 設 定 上 RB 读 取 中 。 函 數 塊 一 像 設 定 \\ 手 套 貼 優 先 懼 判 定 上 RB 读 取 中 函 數 塊 一 像 設 定 \\ 翅 膀 特 徵 像 設 定 上 RB 读 取 中 函 數 塊 一 像 設 定 \\ 耳 朵 像 設 定 上 RB 读 取 中 。 函 數 塊 一 像 設 定 \\ 胸 过 像 亻 立 置 定 上 RB 读 取 "
+        },
+        "t24": {
+          "atSec": 24.15,
+          "elapsedSec": 25.02,
+          "hostDescendants": {
+            "0x120D88": {
+              "hwnd": "0x120D88",
+              "pid": 21860,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0xB0D98": {
+              "hwnd": "0xB0D98",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "era淫妖蟲NTR (開發中)",
+              "rect": [
+                328,
+                246,
+                1264,
+                610
+              ],
+              "client": [
+                1264,
+                610
+              ],
+              "visible": true
+            },
+            "0x160C50": {
+              "hwnd": "0x160C50",
+              "pid": 14440,
+              "cls": "WindowsForms10.RICHEDIT50W.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                836,
+                1246,
+                20
+              ],
+              "client": [
+                1246,
+                20
+              ],
+              "visible": true
+            },
+            "0xC0DFC": {
+              "hwnd": "0xC0DFC",
+              "pid": 14440,
+              "cls": "WindowsForms10.ScrollBar.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                1574,
+                271,
+                18,
+                585
+              ],
+              "client": [
+                18,
+                585
+              ],
+              "visible": true
+            },
+            "0x5B0900": {
+              "hwnd": "0x5B0900",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                271,
+                1246,
+                565
+              ],
+              "client": [
+                1246,
+                565
+              ],
+              "visible": true
+            },
+            "0x210DB6": {
+              "hwnd": "0x210DB6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "menuStrip1",
+              "rect": [
+                328,
+                246,
+                1264,
+                25
+              ],
+              "client": [
+                1264,
+                25
+              ],
+              "visible": true
+            },
+            "0x6909B6": {
+              "hwnd": "0x6909B6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Edit.app.0.39490e2_r3_ad1",
+              "title": "Emuera.NET 1.824+v22+EMv18+EEv53",
+              "rect": [
+                1339,
+                250,
+                250,
+                16
+              ],
+              "client": [
+                250,
+                16
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 21860,
+            "process": "GTBox",
+            "title": "GTBox · era-ntr-master (Emuera.NET 1824)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21860,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.64,
+              "workingSetMB": 253,
+              "privateMB": 133.7,
+              "threads": 20
+            },
+            {
+              "pid": 14440,
+              "name": "Emuera.NET 1824+v22+EMv18+EEv53",
+              "responding": true,
+              "cpuSec": 59.98,
+              "workingSetMB": 247.8,
+              "privateMB": 186.3,
+              "threads": 33
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 77.83,
+            "stdLuma": 109.47,
+            "darkRatio": 0.6321,
+            "nearWhiteRatio": 0.0142,
+            "distinctColors": 154
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 610,
+            "meanLuma": 17.9,
+            "stdLuma": 60.38,
+            "darkRatio": 0.8995,
+            "nearWhiteRatio": 0.0236,
+            "distinctColors": 87
+          },
+          "hostOCR_zh": "0 •ntr•master (Emuera.NET 1824 ） 文 仁 〔 F 〕 已 酐 丿 ： 父 二 0x12 日 [ E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3 工 具 作 品 發 亻 布 亻 立 置 帮 罰 〔 H 〕 言 〔 L 〕 淫 妖 蟲 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 載 人 避 戲 睜 作 ",
+          "hostOCR_en": "era.ntr.master (Emuera.NET 1824) Telegram Telegram : https://t.me/era_archives/120 Discord Discord : https://discord.gg/x)O(Gfwddrw [*E-DC , Emuera.NET 1.824+v22+EMv18+EEv53",
+          "childOCR": "二 作 品 發 亻 布 亻 立 置 帮 助 〔 H 〕 岿 言 〔 L 〕 淫 妖 蟲 E m 凵 巴 ra. N ET 082 + 22 + E MvI + E Ev5 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 ” 載 人 避 戲 睜 作 者 （ 或 者 在 檔 窒 本 作 品 分 區 内 言 〕 或 者 在 DC 本 作 品 的 E 專 題 内 回 復 （ 盡 量 在 DC ， 因 為 Te 》 egram 的 自 面 都 轉 來 轉 去 的 〕"
+        },
+        "t32": {
+          "atSec": 32.09,
+          "elapsedSec": 32.96,
+          "hostDescendants": {
+            "0x120D88": {
+              "hwnd": "0x120D88",
+              "pid": 21860,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0xB0D98": {
+              "hwnd": "0xB0D98",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "era淫妖蟲NTR (開發中)",
+              "rect": [
+                328,
+                246,
+                1264,
+                610
+              ],
+              "client": [
+                1264,
+                610
+              ],
+              "visible": true
+            },
+            "0x160C50": {
+              "hwnd": "0x160C50",
+              "pid": 14440,
+              "cls": "WindowsForms10.RICHEDIT50W.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                836,
+                1246,
+                20
+              ],
+              "client": [
+                1246,
+                20
+              ],
+              "visible": true
+            },
+            "0xC0DFC": {
+              "hwnd": "0xC0DFC",
+              "pid": 14440,
+              "cls": "WindowsForms10.ScrollBar.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                1574,
+                271,
+                18,
+                585
+              ],
+              "client": [
+                18,
+                585
+              ],
+              "visible": true
+            },
+            "0x5B0900": {
+              "hwnd": "0x5B0900",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                271,
+                1246,
+                565
+              ],
+              "client": [
+                1246,
+                565
+              ],
+              "visible": true
+            },
+            "0x210DB6": {
+              "hwnd": "0x210DB6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "menuStrip1",
+              "rect": [
+                328,
+                246,
+                1264,
+                25
+              ],
+              "client": [
+                1264,
+                25
+              ],
+              "visible": true
+            },
+            "0x6909B6": {
+              "hwnd": "0x6909B6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Edit.app.0.39490e2_r3_ad1",
+              "title": "Emuera.NET 1.824+v22+EMv18+EEv53",
+              "rect": [
+                1339,
+                250,
+                250,
+                16
+              ],
+              "client": [
+                250,
+                16
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 21860,
+            "process": "GTBox",
+            "title": "GTBox · era-ntr-master (Emuera.NET 1824)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21860,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.64,
+              "workingSetMB": 253,
+              "privateMB": 133.7,
+              "threads": 20
+            },
+            {
+              "pid": 14440,
+              "name": "Emuera.NET 1824+v22+EMv18+EEv53",
+              "responding": true,
+              "cpuSec": 60.47,
+              "workingSetMB": 240,
+              "privateMB": 177.9,
+              "threads": 34
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 77.83,
+            "stdLuma": 109.47,
+            "darkRatio": 0.6321,
+            "nearWhiteRatio": 0.0142,
+            "distinctColors": 154
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 610,
+            "meanLuma": 17.9,
+            "stdLuma": 60.38,
+            "darkRatio": 0.8995,
+            "nearWhiteRatio": 0.0236,
+            "distinctColors": 88
+          },
+          "hostOCR_zh": "0 •ntr•master (Emuera.NET 1824 ） 文 仁 〔 F 〕 已 酐 丿 ： 父 二 0x12 日 [ E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3 工 具 作 品 發 亻 布 亻 立 置 帮 罰 〔 H 〕 言 〔 L 〕 淫 妖 蟲 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 。 載 人 避 戲 睜 ",
+          "hostOCR_en": "era.ntr.master (Emuera.NET 1824) Telegram Telegram : https://t.me/era_archives/120 Discord Discord : https://discord.gg/x)O(Gfwddrw [*E-DC , Emuera.NET 1.824+v22+EMv18+EEv53",
+          "childOCR": "二 作 品 發 亻 布 亻 立 置 帮 助 〔 H 〕 岿 言 〔 L 〕 淫 妖 蟲 E m 凵 巴 ra. N ET 082 + 22 + E MvI + E Ev5 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 載 人 避 戲 睜 作 者 （ 或 者 在 檔 窒 本 作 品 分 區 内 言 〕 或 者 在 DC 本 作 品 的 E 專 題 内 回 復 （ 盡 量 在 DC ， 因 為 Te 》 egram 的 自 面 都 轉 來 轉 去 的 〕"
+        },
+        "t42": {
+          "atSec": 42.01,
+          "elapsedSec": 42.88,
+          "hostDescendants": {
+            "0x120D88": {
+              "hwnd": "0x120D88",
+              "pid": 21860,
+              "cls": "Static",
+              "title": "",
+              "rect": [
+                328,
+                140,
+                1264,
+                822
+              ],
+              "client": [
+                1264,
+                822
+              ],
+              "visible": true
+            },
+            "0xB0D98": {
+              "hwnd": "0xB0D98",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "era淫妖蟲NTR (開發中)",
+              "rect": [
+                328,
+                246,
+                1264,
+                610
+              ],
+              "client": [
+                1264,
+                610
+              ],
+              "visible": true
+            },
+            "0x160C50": {
+              "hwnd": "0x160C50",
+              "pid": 14440,
+              "cls": "WindowsForms10.RICHEDIT50W.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                836,
+                1246,
+                20
+              ],
+              "client": [
+                1246,
+                20
+              ],
+              "visible": true
+            },
+            "0xC0DFC": {
+              "hwnd": "0xC0DFC",
+              "pid": 14440,
+              "cls": "WindowsForms10.ScrollBar.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                1574,
+                271,
+                18,
+                585
+              ],
+              "client": [
+                18,
+                585
+              ],
+              "visible": true
+            },
+            "0x5B0900": {
+              "hwnd": "0x5B0900",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "",
+              "rect": [
+                328,
+                271,
+                1246,
+                565
+              ],
+              "client": [
+                1246,
+                565
+              ],
+              "visible": true
+            },
+            "0x210DB6": {
+              "hwnd": "0x210DB6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Window.8.app.0.39490e2_r3_ad1",
+              "title": "menuStrip1",
+              "rect": [
+                328,
+                246,
+                1264,
+                25
+              ],
+              "client": [
+                1264,
+                25
+              ],
+              "visible": true
+            },
+            "0x6909B6": {
+              "hwnd": "0x6909B6",
+              "pid": 14440,
+              "cls": "WindowsForms10.Edit.app.0.39490e2_r3_ad1",
+              "title": "Emuera.NET 1.824+v22+EMv18+EEv53",
+              "rect": [
+                1339,
+                250,
+                250,
+                16
+              ],
+              "client": [
+                250,
+                16
+              ],
+              "visible": true
+            }
+          },
+          "foregroundAtStage": {
+            "pid": 21860,
+            "process": "GTBox",
+            "title": "GTBox · era-ntr-master (Emuera.NET 1824)"
+          },
+          "foreignGtbox": [],
+          "procStats": [
+            {
+              "pid": 21860,
+              "name": "GTBox",
+              "responding": true,
+              "cpuSec": 6.66,
+              "workingSetMB": 253,
+              "privateMB": 133.7,
+              "threads": 20
+            },
+            {
+              "pid": 14440,
+              "name": "Emuera.NET 1824+v22+EMv18+EEv53",
+              "responding": true,
+              "cpuSec": 60.92,
+              "workingSetMB": 240.2,
+              "privateMB": 177.7,
+              "threads": 21
+            }
+          ],
+          "hostPixels": {
+            "width": 1280,
+            "height": 860,
+            "meanLuma": 77.83,
+            "stdLuma": 109.47,
+            "darkRatio": 0.6321,
+            "nearWhiteRatio": 0.0142,
+            "distinctColors": 154
+          },
+          "childPixels": {
+            "width": 1264,
+            "height": 610,
+            "meanLuma": 17.9,
+            "stdLuma": 60.38,
+            "darkRatio": 0.8995,
+            "nearWhiteRatio": 0.0236,
+            "distinctColors": 88
+          },
+          "hostOCR_zh": "0 •ntr•master (Emuera.NET 1824 ） 文 仁 〔 F 〕 已 酐 丿 ： 父 二 0x12 日 [ E m 凵 era. N ET 1 ． 824 + v22 + E MvI 8 + E Ev5 3 工 具 作 品 發 亻 布 亻 立 置 帮 罰 〔 H 〕 言 〔 L 〕 淫 妖 蟲 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 ， 載 人 避 戲 睜 ",
+          "hostOCR_en": "era.ntr.master (Emuera.NET 1824) Telegram Telegram : https://t.me/era_archives/120 Discord Discord : https://discord.gg/x)O(Gfwddrw [*E-DC , Emuera.NET 1.824+v22+EMv18+EEv53",
+          "childOCR": "二 作 品 發 亻 布 亻 立 置 帮 助 〔 H 〕 岿 言 〔 L 〕 淫 妖 蟲 E m 凵 巴 ra. N ET 082 + 22 + E MvI + E Ev5 本 作 品 尚 無 遁 戲 性 一 遁 戲 進 度 只 到 初 始 選 擇 角 色 設 定 那 ， 玩 到 那 之 後 就 不 建 議 Telegram （ 諂 在 E 檔 窒 内 的 本 作 品 分 區 内 言 更 新 〕 Telegram ： https://t.me/era_a rch ive 丷 120 Discord 本 作 品 的 E 專 題 内 （ 丰 諂 進 去 DC 諂 看 頻 導 覽 了 解 規 則 後 按 打 勾 確 認 加 人 〕 Discord ： https://d iscord.gg/xXXGfwdd rw 劇 情 開 始 載 人 避 戲 睜 作 者 （ 或 者 在 檔 窒 本 作 品 分 區 内 言 〕 或 者 在 DC 本 作 品 的 E 專 題 内 回 復 （ 盡 量 在 DC ， 因 為 Te 》 egram 的 自 面 都 轉 來 轉 去 的 〕"
+        }
+      },
+      "close": {
+        "gameGoneMs": 322,
+        "hostGoneMs": 324,
+        "mainForegroundMs": 324,
+        "returnedToMain": true,
+        "foregroundAfterIsOwnPid": true,
+        "foregroundAfter": {
+          "hwnd": "0xF0E0E",
+          "pid": 21860,
+          "process": "GTBox",
+          "title": "GTBox — 游戏翻译工作台"
+        }
+      },
+      "after_residual": [],
+      "finally": {
+        "at": "2026-12-23T11:21:24.2412090+08:00",
+        "killedGamePids": [],
+        "killedAppPid": 21860
+      }
+    }
+  },
+  "skipped_static": {
+    "OkazuMaker": "SKIPPED unsafe: 玩前先看.txt explicitly says DLL注入模式/可能被杀毒误杀; GameCore contains hidden version.dll 10.8MB + MelonLoader + Mods/SuciTrans_MonoPlugin.dll + SuciTrans_Cache/COM_logo/sucifont; 开始游戏(中文版).exe launcher not run; considered suspicious repack/unknown loader; not executed.",
+    "Hachisei_HSP": "SKIPPED: 游玩前说明.txt admits cracked/modified engine and winmm.dll likely flagged as virus, author cannot guarantee 2nd-party propagation; not executed."
+  },
+  "side_effects": {
+    "IsekaiNTRInn_recent_modified_files_since_1115": 0,
+    "era-ntr_recent_modified_files_since_1115": 1,
+    "era-ntr_modified_file": "profile 51532 bytes mtime 11:20:58 (written by Emuera game itself; user rule allows direct real game changes; no backup/revert)",
+    "game_copies_or_backups_created": false
+  }
+}

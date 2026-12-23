@@ -1,0 +1,2188 @@
+{
+    "verifier":  "wolf-robust-round28",
+    "at":  "2026-12-23T11:57:20.3852147+08:00",
+    "requestedExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12\\Game.exe",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\hentaiusagi-h18740-wolf28-robust",
+    "homeDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261223\\home\\hentaiusagi-h18740-wolf28-robust",
+    "hBefore":  {
+                    "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                    "length":  72142164,
+                    "lastWriteTime":  "2026-12-23T10:59:50.0000000+08:00",
+                    "fileVersion":  "1.87.43.0",
+                    "productVersion":  "1.87.43+7973c1b302b7b965369bd6bdfe5f60c9c6df0938",
+                    "sha256":  "6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91"
+                },
+    "runtimeProcess":  {
+                           "pid":  28212,
+                           "ppid":  28080,
+                           "path":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                           "cmd":  "\"H:\\Game\\Other\\GTBox\\GTBox.exe\"",
+                           "sha256":  "6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91",
+                           "pathMatchesRequested":  true,
+                           "hashMatches":  true
+                       },
+    "appPid":  28212,
+    "main":  {
+                 "hwnd":  "0x250E34",
+                 "hwndValue":  2428468,
+                 "pid":  28212,
+                 "process":  "GTBox",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "HwndWrapper[GTBox;;c593f4b9-6c50-4a26-a0df-879703ad704f]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x0",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "clickedInjectRun":  true,
+    "stages":  {
+                   "initial":  {
+                                   "name":  "initial",
+                                   "at":  "2026-12-23T11:57:33.3626961+08:00",
+                                   "host":  {
+                                                "hwnd":  "0x1220D22",
+                                                "rect":  [
+                                                             320,
+                                                             110,
+                                                             1280,
+                                                             860
+                                                         ],
+                                                "client":  [
+                                                               0,
+                                                               0,
+                                                               1280,
+                                                               860
+                                                           ],
+                                                "title":  "GTBox · 変態兎頭巾",
+                                                "zoomed":  false
+                                            },
+                                   "procStats":  [
+                                                     {
+                                                         "pid":  28212,
+                                                         "name":  "GTBox",
+                                                         "responding":  true,
+                                                         "cpuSec":  6,
+                                                         "wsMB":  253.9,
+                                                         "threads":  22
+                                                     },
+                                                     {
+                                                         "pid":  24432,
+                                                         "name":  "Game",
+                                                         "responding":  true,
+                                                         "cpuSec":  9.36,
+                                                         "wsMB":  229.1,
+                                                         "threads":  61
+                                                     }
+                                                 ],
+                                   "embedded":  {
+                                                    "hwnd":  "0x2A0BEE",
+                                                    "pid":  24432,
+                                                    "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                    "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                    "rect":  [
+                                                                 480,
+                                                                 281,
+                                                                 960,
+                                                                 540
+                                                             ],
+                                                    "client":  [
+                                                                   960,
+                                                                   540
+                                                               ],
+                                                    "relLeft":  152,
+                                                    "relTop":  141,
+                                                    "relRight":  152,
+                                                    "relBottom":  141,
+                                                    "insideStatic":  true,
+                                                    "centeredInStatic":  true,
+                                                    "winAspect":  1.7778
+                                                },
+                                   "static":  {
+                                                  "hwnd":  "0x6902DC",
+                                                  "rect":  [
+                                                               328,
+                                                               140,
+                                                               1264,
+                                                               822
+                                                           ],
+                                                  "client":  [
+                                                                 1264,
+                                                                 822
+                                                             ]
+                                              },
+                                   "gameTopLevel":  [
+
+                                                    ],
+                                   "hostPixels":  {
+                                                      "width":  1280,
+                                                      "height":  860,
+                                                      "meanLuma":  147.2,
+                                                      "stdLuma":  105.6,
+                                                      "darkRatio":  0.208,
+                                                      "nearWhiteRatio":  0.0178,
+                                                      "distinctColors":  708,
+                                                      "aspect":  1.4884
+                                                  },
+                                   "hostOcr":  {
+                                                   "zh":  {
+                                                              "text":  "",
+                                                              "boxes":  [
+
+                                                                        ]
+                                                          },
+                                                   "en":  {
+                                                              "text":  "4000%",
+                                                              "boxes":  [
+                                                                            {
+                                                                                "x":  948,
+                                                                                "y":  60,
+                                                                                "w":  63,
+                                                                                "h":  28,
+                                                                                "text":  "4000%"
+                                                                            }
+                                                                        ]
+                                                          }
+                                               },
+                                   "gamePixels":  {
+                                                      "width":  960,
+                                                      "height":  540,
+                                                      "meanLuma":  50.52,
+                                                      "stdLuma":  70.71,
+                                                      "darkRatio":  0.4542,
+                                                      "nearWhiteRatio":  0.0326,
+                                                      "distinctColors":  973,
+                                                      "aspect":  1.7778
+                                                  },
+                                   "gameOcr":  {
+                                                   "lang":  "zh-Hans-CN",
+                                                   "text":  "产 呻 一 一 产",
+                                                   "boxes":  [
+                                                                 {
+                                                                     "x":  488,
+                                                                     "y":  389,
+                                                                     "w":  24,
+                                                                     "h":  16,
+                                                                     "text":  "产"
+                                                                 },
+                                                                 {
+                                                                     "x":  579,
+                                                                     "y":  385,
+                                                                     "w":  144,
+                                                                     "h":  28,
+                                                                     "text":  "呻 一 一 产"
+                                                                 }
+                                                             ]
+                                               }
+                               },
+                   "maximized":  {
+                                     "name":  "maximized",
+                                     "at":  "2026-12-23T11:57:39.8797908+08:00",
+                                     "host":  {
+                                                  "hwnd":  "0x1220D22",
+                                                  "rect":  [
+                                                               0,
+                                                               0,
+                                                               1920,
+                                                               1080
+                                                           ],
+                                                  "client":  [
+                                                                 0,
+                                                                 0,
+                                                                 1920,
+                                                                 1080
+                                                             ],
+                                                  "title":  "GTBox · 変態兎頭巾",
+                                                  "zoomed":  true
+                                              },
+                                     "procStats":  [
+                                                       {
+                                                           "pid":  28212,
+                                                           "name":  "GTBox",
+                                                           "responding":  true,
+                                                           "cpuSec":  6.59,
+                                                           "wsMB":  267,
+                                                           "threads":  22
+                                                       },
+                                                       {
+                                                           "pid":  24432,
+                                                           "name":  "Game",
+                                                           "responding":  true,
+                                                           "cpuSec":  9.36,
+                                                           "wsMB":  227.8,
+                                                           "threads":  46
+                                                       }
+                                                   ],
+                                     "embedded":  {
+                                                      "hwnd":  "0x2A0BEE",
+                                                      "pid":  24432,
+                                                      "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                      "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                      "rect":  [
+                                                                   480,
+                                                                   281,
+                                                                   960,
+                                                                   540
+                                                               ],
+                                                      "client":  [
+                                                                     960,
+                                                                     540
+                                                                 ],
+                                                      "relLeft":  472,
+                                                      "relTop":  251,
+                                                      "relRight":  472,
+                                                      "relBottom":  251,
+                                                      "insideStatic":  true,
+                                                      "centeredInStatic":  true,
+                                                      "winAspect":  1.7778
+                                                  },
+                                     "static":  {
+                                                    "hwnd":  "0x6902DC",
+                                                    "rect":  [
+                                                                 8,
+                                                                 30,
+                                                                 1904,
+                                                                 1042
+                                                             ],
+                                                    "client":  [
+                                                                   1904,
+                                                                   1042
+                                                               ]
+                                                },
+                                     "gameTopLevel":  [
+
+                                                      ],
+                                     "hostPixels":  {
+                                                        "width":  1920,
+                                                        "height":  1080,
+                                                        "meanLuma":  191.5,
+                                                        "stdLuma":  89.58,
+                                                        "darkRatio":  0.112,
+                                                        "nearWhiteRatio":  0.0077,
+                                                        "distinctColors":  498,
+                                                        "aspect":  1.7778
+                                                    },
+                                     "hostOcr":  {
+                                                     "zh":  {
+                                                                "text":  "000 目 的 地 圃 地 器 用 5",
+                                                                "boxes":  [
+                                                                              {
+                                                                                  "x":  1342,
+                                                                                  "y":  242,
+                                                                                  "w":  38,
+                                                                                  "h":  19,
+                                                                                  "text":  "000"
+                                                                              },
+                                                                              {
+                                                                                  "x":  493,
+                                                                                  "y":  561,
+                                                                                  "w":  42,
+                                                                                  "h":  18,
+                                                                                  "text":  "目 的 地"
+                                                                              },
+                                                                              {
+                                                                                  "x":  1148,
+                                                                                  "y":  435,
+                                                                                  "w":  92,
+                                                                                  "h":  53,
+                                                                                  "text":  "圃 地"
+                                                                              },
+                                                                              {
+                                                                                  "x":  1141,
+                                                                                  "y":  712,
+                                                                                  "w":  33,
+                                                                                  "h":  16,
+                                                                                  "text":  "器 用 5"
+                                                                              }
+                                                                          ]
+                                                            },
+                                                     "en":  {
+                                                                "text":  "0008 40 ARMS 1 n",
+                                                                "boxes":  [
+                                                                              {
+                                                                                  "x":  1342,
+                                                                                  "y":  242,
+                                                                                  "w":  48,
+                                                                                  "h":  19,
+                                                                                  "text":  "0008"
+                                                                              },
+                                                                              {
+                                                                                  "x":  1106,
+                                                                                  "y":  675,
+                                                                                  "w":  49,
+                                                                                  "h":  33,
+                                                                                  "text":  "40"
+                                                                              },
+                                                                              {
+                                                                                  "x":  1084,
+                                                                                  "y":  734,
+                                                                                  "w":  37,
+                                                                                  "h":  10,
+                                                                                  "text":  "ARMS 1 n"
+                                                                              }
+                                                                          ]
+                                                            }
+                                                 },
+                                     "gamePixels":  {
+                                                        "width":  960,
+                                                        "height":  540,
+                                                        "meanLuma":  50.88,
+                                                        "stdLuma":  70.77,
+                                                        "darkRatio":  0.4515,
+                                                        "nearWhiteRatio":  0.0326,
+                                                        "distinctColors":  973,
+                                                        "aspect":  1.7778
+                                                    },
+                                     "gameOcr":  {
+                                                     "lang":  "zh-Hans-CN",
+                                                     "text":  "目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                                                     "boxes":  [
+                                                                   {
+                                                                       "x":  14,
+                                                                       "y":  218,
+                                                                       "w":  53,
+                                                                       "h":  13,
+                                                                       "text":  "目 的 地 ä"
+                                                                   },
+                                                                   {
+                                                                       "x":  19,
+                                                                       "y":  520,
+                                                                       "w":  63,
+                                                                       "h":  15,
+                                                                       "text":  "「 才 午 士 、"
+                                                                   },
+                                                                   {
+                                                                       "x":  680,
+                                                                       "y":  193,
+                                                                       "w":  87,
+                                                                       "h":  42,
+                                                                       "text":  "聞 地"
+                                                                   },
+                                                                   {
+                                                                       "x":  451,
+                                                                       "y":  448,
+                                                                       "w":  155,
+                                                                       "h":  29,
+                                                                       "text":  "丶 、 2 5"
+                                                                   },
+                                                                   {
+                                                                       "x":  586,
+                                                                       "y":  461,
+                                                                       "w":  9,
+                                                                       "h":  10,
+                                                                       "text":  "力"
+                                                                   },
+                                                                   {
+                                                                       "x":  573,
+                                                                       "y":  485,
+                                                                       "w":  22,
+                                                                       "h":  11,
+                                                                       "text":  "憷 力"
+                                                                   },
+                                                                   {
+                                                                       "x":  633,
+                                                                       "y":  461,
+                                                                       "w":  23,
+                                                                       "h":  11,
+                                                                       "text":  "器 用"
+                                                                   },
+                                                                   {
+                                                                       "x":  633,
+                                                                       "y":  508,
+                                                                       "w":  23,
+                                                                       "h":  12,
+                                                                       "text":  "幸 蓮"
+                                                                   },
+                                                                   {
+                                                                       "x":  901,
+                                                                       "y":  6,
+                                                                       "w":  47,
+                                                                       "h":  14,
+                                                                       "text":  "所 持 金"
+                                                                   },
+                                                                   {
+                                                                       "x":  886,
+                                                                       "y":  23,
+                                                                       "w":  60,
+                                                                       "h":  16,
+                                                                       "text":  "1000 四"
+                                                                   },
+                                                                   {
+                                                                       "x":  844,
+                                                                       "y":  43,
+                                                                       "w":  110,
+                                                                       "h":  8,
+                                                                       "text":  "S 众 、 众 T 众 R 《 OKINA"
+                                                                   },
+                                                                   {
+                                                                       "x":  871,
+                                                                       "y":  53,
+                                                                       "w":  76,
+                                                                       "h":  15,
+                                                                       "text":  "氵 尺 渡 冲 ="
+                                                                   },
+                                                                   {
+                                                                       "x":  884,
+                                                                       "y":  70,
+                                                                       "w":  69,
+                                                                       "h":  10,
+                                                                       "text":  "1 3 6 C m 彗"
+                                                                   },
+                                                                   {
+                                                                       "x":  896,
+                                                                       "y":  491,
+                                                                       "w":  21,
+                                                                       "h":  7,
+                                                                       "text":  "STR"
+                                                                   },
+                                                                   {
+                                                                       "x":  897,
+                                                                       "y":  501,
+                                                                       "w":  30,
+                                                                       "h":  7,
+                                                                       "text":  "NGER"
+                                                                   },
+                                                                   {
+                                                                       "x":  896,
+                                                                       "y":  511,
+                                                                       "w":  21,
+                                                                       "h":  7,
+                                                                       "text":  "ZER"
+                                                                   },
+                                                                   {
+                                                                       "x":  95,
+                                                                       "y":  520,
+                                                                       "w":  209,
+                                                                       "h":  15,
+                                                                       "text":  "亍 刂 八 刂 一 信 用 商 壳 跹 。"
+                                                                   }
+                                                               ]
+                                                 }
+                                 },
+                   "restored":  {
+                                    "name":  "restored",
+                                    "at":  "2026-12-23T11:57:45.9360345+08:00",
+                                    "host":  {
+                                                 "hwnd":  "0x1220D22",
+                                                 "rect":  [
+                                                              320,
+                                                              110,
+                                                              1280,
+                                                              860
+                                                          ],
+                                                 "client":  [
+                                                                0,
+                                                                0,
+                                                                1280,
+                                                                860
+                                                            ],
+                                                 "title":  "GTBox · 変態兎頭巾",
+                                                 "zoomed":  false
+                                             },
+                                    "procStats":  [
+                                                      {
+                                                          "pid":  28212,
+                                                          "name":  "GTBox",
+                                                          "responding":  true,
+                                                          "cpuSec":  7,
+                                                          "wsMB":  267.4,
+                                                          "threads":  22
+                                                      },
+                                                      {
+                                                          "pid":  24432,
+                                                          "name":  "Game",
+                                                          "responding":  true,
+                                                          "cpuSec":  9.36,
+                                                          "wsMB":  227.8,
+                                                          "threads":  46
+                                                      }
+                                                  ],
+                                    "embedded":  {
+                                                     "hwnd":  "0x2A0BEE",
+                                                     "pid":  24432,
+                                                     "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                     "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                     "rect":  [
+                                                                  480,
+                                                                  281,
+                                                                  960,
+                                                                  540
+                                                              ],
+                                                     "client":  [
+                                                                    960,
+                                                                    540
+                                                                ],
+                                                     "relLeft":  152,
+                                                     "relTop":  141,
+                                                     "relRight":  152,
+                                                     "relBottom":  141,
+                                                     "insideStatic":  true,
+                                                     "centeredInStatic":  true,
+                                                     "winAspect":  1.7778
+                                                 },
+                                    "static":  {
+                                                   "hwnd":  "0x6902DC",
+                                                   "rect":  [
+                                                                328,
+                                                                140,
+                                                                1264,
+                                                                822
+                                                            ],
+                                                   "client":  [
+                                                                  1264,
+                                                                  822
+                                                              ]
+                                               },
+                                    "gameTopLevel":  [
+
+                                                     ],
+                                    "hostPixels":  {
+                                                       "width":  1280,
+                                                       "height":  860,
+                                                       "meanLuma":  147.2,
+                                                       "stdLuma":  105.6,
+                                                       "darkRatio":  0.208,
+                                                       "nearWhiteRatio":  0.0178,
+                                                       "distinctColors":  708,
+                                                       "aspect":  1.4884
+                                                   },
+                                    "hostOcr":  {
+                                                    "zh":  {
+                                                               "text":  "",
+                                                               "boxes":  [
+
+                                                                         ]
+                                                           },
+                                                    "en":  {
+                                                               "text":  "4000%",
+                                                               "boxes":  [
+                                                                             {
+                                                                                 "x":  948,
+                                                                                 "y":  60,
+                                                                                 "w":  63,
+                                                                                 "h":  28,
+                                                                                 "text":  "4000%"
+                                                                             }
+                                                                         ]
+                                                           }
+                                                },
+                                    "gamePixels":  {
+                                                       "width":  960,
+                                                       "height":  540,
+                                                       "meanLuma":  50.88,
+                                                       "stdLuma":  70.77,
+                                                       "darkRatio":  0.4515,
+                                                       "nearWhiteRatio":  0.0326,
+                                                       "distinctColors":  973,
+                                                       "aspect":  1.7778
+                                                   },
+                                    "gameOcr":  {
+                                                    "lang":  "zh-Hans-CN",
+                                                    "text":  "目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                                                    "boxes":  [
+                                                                  {
+                                                                      "x":  14,
+                                                                      "y":  218,
+                                                                      "w":  53,
+                                                                      "h":  13,
+                                                                      "text":  "目 的 地 ä"
+                                                                  },
+                                                                  {
+                                                                      "x":  19,
+                                                                      "y":  520,
+                                                                      "w":  63,
+                                                                      "h":  15,
+                                                                      "text":  "「 才 午 士 、"
+                                                                  },
+                                                                  {
+                                                                      "x":  680,
+                                                                      "y":  193,
+                                                                      "w":  87,
+                                                                      "h":  42,
+                                                                      "text":  "聞 地"
+                                                                  },
+                                                                  {
+                                                                      "x":  451,
+                                                                      "y":  448,
+                                                                      "w":  155,
+                                                                      "h":  29,
+                                                                      "text":  "丶 、 2 5"
+                                                                  },
+                                                                  {
+                                                                      "x":  586,
+                                                                      "y":  461,
+                                                                      "w":  9,
+                                                                      "h":  10,
+                                                                      "text":  "力"
+                                                                  },
+                                                                  {
+                                                                      "x":  573,
+                                                                      "y":  485,
+                                                                      "w":  22,
+                                                                      "h":  11,
+                                                                      "text":  "憷 力"
+                                                                  },
+                                                                  {
+                                                                      "x":  633,
+                                                                      "y":  461,
+                                                                      "w":  23,
+                                                                      "h":  11,
+                                                                      "text":  "器 用"
+                                                                  },
+                                                                  {
+                                                                      "x":  633,
+                                                                      "y":  508,
+                                                                      "w":  23,
+                                                                      "h":  12,
+                                                                      "text":  "幸 蓮"
+                                                                  },
+                                                                  {
+                                                                      "x":  901,
+                                                                      "y":  6,
+                                                                      "w":  47,
+                                                                      "h":  14,
+                                                                      "text":  "所 持 金"
+                                                                  },
+                                                                  {
+                                                                      "x":  886,
+                                                                      "y":  23,
+                                                                      "w":  60,
+                                                                      "h":  16,
+                                                                      "text":  "1000 四"
+                                                                  },
+                                                                  {
+                                                                      "x":  844,
+                                                                      "y":  43,
+                                                                      "w":  110,
+                                                                      "h":  8,
+                                                                      "text":  "S 众 、 众 T 众 R 《 OKINA"
+                                                                  },
+                                                                  {
+                                                                      "x":  871,
+                                                                      "y":  53,
+                                                                      "w":  76,
+                                                                      "h":  15,
+                                                                      "text":  "氵 尺 渡 冲 ="
+                                                                  },
+                                                                  {
+                                                                      "x":  884,
+                                                                      "y":  70,
+                                                                      "w":  69,
+                                                                      "h":  10,
+                                                                      "text":  "1 3 6 C m 彗"
+                                                                  },
+                                                                  {
+                                                                      "x":  896,
+                                                                      "y":  491,
+                                                                      "w":  21,
+                                                                      "h":  7,
+                                                                      "text":  "STR"
+                                                                  },
+                                                                  {
+                                                                      "x":  897,
+                                                                      "y":  501,
+                                                                      "w":  30,
+                                                                      "h":  7,
+                                                                      "text":  "NGER"
+                                                                  },
+                                                                  {
+                                                                      "x":  896,
+                                                                      "y":  511,
+                                                                      "w":  21,
+                                                                      "h":  7,
+                                                                      "text":  "ZER"
+                                                                  },
+                                                                  {
+                                                                      "x":  95,
+                                                                      "y":  520,
+                                                                      "w":  209,
+                                                                      "h":  15,
+                                                                      "text":  "亍 刂 八 刂 一 信 用 商 壳 跹 。"
+                                                                  }
+                                                              ]
+                                                }
+                                },
+                   "moved":  {
+                                 "name":  "moved",
+                                 "at":  "2026-12-23T11:57:51.1278796+08:00",
+                                 "host":  {
+                                              "hwnd":  "0x1220D22",
+                                              "rect":  [
+                                                           420,
+                                                           180,
+                                                           1280,
+                                                           860
+                                                       ],
+                                              "client":  [
+                                                             0,
+                                                             0,
+                                                             1280,
+                                                             860
+                                                         ],
+                                              "title":  "GTBox · 変態兎頭巾",
+                                              "zoomed":  false
+                                          },
+                                 "procStats":  [
+                                                   {
+                                                       "pid":  28212,
+                                                       "name":  "GTBox",
+                                                       "responding":  true,
+                                                       "cpuSec":  7,
+                                                       "wsMB":  267.3,
+                                                       "threads":  20
+                                                   },
+                                                   {
+                                                       "pid":  24432,
+                                                       "name":  "Game",
+                                                       "responding":  true,
+                                                       "cpuSec":  9.36,
+                                                       "wsMB":  227.8,
+                                                       "threads":  46
+                                                   }
+                                               ],
+                                 "embedded":  {
+                                                  "hwnd":  "0x2A0BEE",
+                                                  "pid":  24432,
+                                                  "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                  "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                  "rect":  [
+                                                               580,
+                                                               351,
+                                                               960,
+                                                               540
+                                                           ],
+                                                  "client":  [
+                                                                 960,
+                                                                 540
+                                                             ],
+                                                  "relLeft":  152,
+                                                  "relTop":  141,
+                                                  "relRight":  152,
+                                                  "relBottom":  141,
+                                                  "insideStatic":  true,
+                                                  "centeredInStatic":  true,
+                                                  "winAspect":  1.7778
+                                              },
+                                 "static":  {
+                                                "hwnd":  "0x6902DC",
+                                                "rect":  [
+                                                             428,
+                                                             210,
+                                                             1264,
+                                                             822
+                                                         ],
+                                                "client":  [
+                                                               1264,
+                                                               822
+                                                           ]
+                                            },
+                                 "gameTopLevel":  [
+
+                                                  ],
+                                 "hostPixels":  {
+                                                    "width":  1280,
+                                                    "height":  860,
+                                                    "meanLuma":  147.72,
+                                                    "stdLuma":  105.46,
+                                                    "darkRatio":  0.208,
+                                                    "nearWhiteRatio":  0.0178,
+                                                    "distinctColors":  718,
+                                                    "aspect":  1.4884
+                                                },
+                                 "hostOcr":  {
+                                                 "zh":  {
+                                                            "text":  "",
+                                                            "boxes":  [
+
+                                                                      ]
+                                                        },
+                                                 "en":  {
+                                                            "text":  "4000%",
+                                                            "boxes":  [
+                                                                          {
+                                                                              "x":  948,
+                                                                              "y":  60,
+                                                                              "w":  63,
+                                                                              "h":  28,
+                                                                              "text":  "4000%"
+                                                                          }
+                                                                      ]
+                                                        }
+                                             },
+                                 "gamePixels":  {
+                                                    "width":  960,
+                                                    "height":  540,
+                                                    "meanLuma":  50.88,
+                                                    "stdLuma":  70.77,
+                                                    "darkRatio":  0.4515,
+                                                    "nearWhiteRatio":  0.0326,
+                                                    "distinctColors":  973,
+                                                    "aspect":  1.7778
+                                                },
+                                 "gameOcr":  {
+                                                 "lang":  "zh-Hans-CN",
+                                                 "text":  "目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                                                 "boxes":  [
+                                                               {
+                                                                   "x":  14,
+                                                                   "y":  218,
+                                                                   "w":  53,
+                                                                   "h":  13,
+                                                                   "text":  "目 的 地 ä"
+                                                               },
+                                                               {
+                                                                   "x":  19,
+                                                                   "y":  520,
+                                                                   "w":  63,
+                                                                   "h":  15,
+                                                                   "text":  "「 才 午 士 、"
+                                                               },
+                                                               {
+                                                                   "x":  680,
+                                                                   "y":  193,
+                                                                   "w":  87,
+                                                                   "h":  42,
+                                                                   "text":  "聞 地"
+                                                               },
+                                                               {
+                                                                   "x":  451,
+                                                                   "y":  448,
+                                                                   "w":  155,
+                                                                   "h":  29,
+                                                                   "text":  "丶 、 2 5"
+                                                               },
+                                                               {
+                                                                   "x":  586,
+                                                                   "y":  461,
+                                                                   "w":  9,
+                                                                   "h":  10,
+                                                                   "text":  "力"
+                                                               },
+                                                               {
+                                                                   "x":  573,
+                                                                   "y":  485,
+                                                                   "w":  22,
+                                                                   "h":  11,
+                                                                   "text":  "憷 力"
+                                                               },
+                                                               {
+                                                                   "x":  633,
+                                                                   "y":  461,
+                                                                   "w":  23,
+                                                                   "h":  11,
+                                                                   "text":  "器 用"
+                                                               },
+                                                               {
+                                                                   "x":  633,
+                                                                   "y":  508,
+                                                                   "w":  23,
+                                                                   "h":  12,
+                                                                   "text":  "幸 蓮"
+                                                               },
+                                                               {
+                                                                   "x":  901,
+                                                                   "y":  6,
+                                                                   "w":  47,
+                                                                   "h":  14,
+                                                                   "text":  "所 持 金"
+                                                               },
+                                                               {
+                                                                   "x":  886,
+                                                                   "y":  23,
+                                                                   "w":  60,
+                                                                   "h":  16,
+                                                                   "text":  "1000 四"
+                                                               },
+                                                               {
+                                                                   "x":  844,
+                                                                   "y":  43,
+                                                                   "w":  110,
+                                                                   "h":  8,
+                                                                   "text":  "S 众 、 众 T 众 R 《 OKINA"
+                                                               },
+                                                               {
+                                                                   "x":  871,
+                                                                   "y":  53,
+                                                                   "w":  76,
+                                                                   "h":  15,
+                                                                   "text":  "氵 尺 渡 冲 ="
+                                                               },
+                                                               {
+                                                                   "x":  884,
+                                                                   "y":  70,
+                                                                   "w":  69,
+                                                                   "h":  10,
+                                                                   "text":  "1 3 6 C m 彗"
+                                                               },
+                                                               {
+                                                                   "x":  896,
+                                                                   "y":  491,
+                                                                   "w":  21,
+                                                                   "h":  7,
+                                                                   "text":  "STR"
+                                                               },
+                                                               {
+                                                                   "x":  897,
+                                                                   "y":  501,
+                                                                   "w":  30,
+                                                                   "h":  7,
+                                                                   "text":  "NGER"
+                                                               },
+                                                               {
+                                                                   "x":  896,
+                                                                   "y":  511,
+                                                                   "w":  21,
+                                                                   "h":  7,
+                                                                   "text":  "ZER"
+                                                               },
+                                                               {
+                                                                   "x":  95,
+                                                                   "y":  520,
+                                                                   "w":  209,
+                                                                   "h":  15,
+                                                                   "text":  "亍 刂 八 刂 一 信 用 商 壳 跹 。"
+                                                               }
+                                                           ]
+                                             }
+                             },
+                   "moved-back":  {
+                                      "name":  "moved-back",
+                                      "at":  "2026-12-23T11:57:55.9290227+08:00",
+                                      "host":  {
+                                                   "hwnd":  "0x1220D22",
+                                                   "rect":  [
+                                                                320,
+                                                                110,
+                                                                1280,
+                                                                860
+                                                            ],
+                                                   "client":  [
+                                                                  0,
+                                                                  0,
+                                                                  1280,
+                                                                  860
+                                                              ],
+                                                   "title":  "GTBox · 変態兎頭巾",
+                                                   "zoomed":  false
+                                               },
+                                      "procStats":  [
+                                                        {
+                                                            "pid":  28212,
+                                                            "name":  "GTBox",
+                                                            "responding":  true,
+                                                            "cpuSec":  7.03,
+                                                            "wsMB":  267.2,
+                                                            "threads":  18
+                                                        },
+                                                        {
+                                                            "pid":  24432,
+                                                            "name":  "Game",
+                                                            "responding":  true,
+                                                            "cpuSec":  9.36,
+                                                            "wsMB":  227.8,
+                                                            "threads":  46
+                                                        }
+                                                    ],
+                                      "embedded":  {
+                                                       "hwnd":  "0x2A0BEE",
+                                                       "pid":  24432,
+                                                       "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                       "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                       "rect":  [
+                                                                    480,
+                                                                    281,
+                                                                    960,
+                                                                    540
+                                                                ],
+                                                       "client":  [
+                                                                      960,
+                                                                      540
+                                                                  ],
+                                                       "relLeft":  152,
+                                                       "relTop":  141,
+                                                       "relRight":  152,
+                                                       "relBottom":  141,
+                                                       "insideStatic":  true,
+                                                       "centeredInStatic":  true,
+                                                       "winAspect":  1.7778
+                                                   },
+                                      "static":  {
+                                                     "hwnd":  "0x6902DC",
+                                                     "rect":  [
+                                                                  328,
+                                                                  140,
+                                                                  1264,
+                                                                  822
+                                                              ],
+                                                     "client":  [
+                                                                    1264,
+                                                                    822
+                                                                ]
+                                                 },
+                                      "gameTopLevel":  [
+
+                                                       ],
+                                      "hostPixels":  {
+                                                         "width":  1280,
+                                                         "height":  860,
+                                                         "meanLuma":  147.2,
+                                                         "stdLuma":  105.6,
+                                                         "darkRatio":  0.208,
+                                                         "nearWhiteRatio":  0.0178,
+                                                         "distinctColors":  708,
+                                                         "aspect":  1.4884
+                                                     },
+                                      "hostOcr":  {
+                                                      "zh":  {
+                                                                 "text":  "",
+                                                                 "boxes":  [
+
+                                                                           ]
+                                                             },
+                                                      "en":  {
+                                                                 "text":  "4000%",
+                                                                 "boxes":  [
+                                                                               {
+                                                                                   "x":  948,
+                                                                                   "y":  60,
+                                                                                   "w":  63,
+                                                                                   "h":  28,
+                                                                                   "text":  "4000%"
+                                                                               }
+                                                                           ]
+                                                             }
+                                                  },
+                                      "gamePixels":  {
+                                                         "width":  960,
+                                                         "height":  540,
+                                                         "meanLuma":  50.88,
+                                                         "stdLuma":  70.77,
+                                                         "darkRatio":  0.4515,
+                                                         "nearWhiteRatio":  0.0326,
+                                                         "distinctColors":  973,
+                                                         "aspect":  1.7778
+                                                     },
+                                      "gameOcr":  {
+                                                      "lang":  "zh-Hans-CN",
+                                                      "text":  "目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                                                      "boxes":  [
+                                                                    {
+                                                                        "x":  14,
+                                                                        "y":  218,
+                                                                        "w":  53,
+                                                                        "h":  13,
+                                                                        "text":  "目 的 地 ä"
+                                                                    },
+                                                                    {
+                                                                        "x":  19,
+                                                                        "y":  520,
+                                                                        "w":  63,
+                                                                        "h":  15,
+                                                                        "text":  "「 才 午 士 、"
+                                                                    },
+                                                                    {
+                                                                        "x":  680,
+                                                                        "y":  193,
+                                                                        "w":  87,
+                                                                        "h":  42,
+                                                                        "text":  "聞 地"
+                                                                    },
+                                                                    {
+                                                                        "x":  451,
+                                                                        "y":  448,
+                                                                        "w":  155,
+                                                                        "h":  29,
+                                                                        "text":  "丶 、 2 5"
+                                                                    },
+                                                                    {
+                                                                        "x":  586,
+                                                                        "y":  461,
+                                                                        "w":  9,
+                                                                        "h":  10,
+                                                                        "text":  "力"
+                                                                    },
+                                                                    {
+                                                                        "x":  573,
+                                                                        "y":  485,
+                                                                        "w":  22,
+                                                                        "h":  11,
+                                                                        "text":  "憷 力"
+                                                                    },
+                                                                    {
+                                                                        "x":  633,
+                                                                        "y":  461,
+                                                                        "w":  23,
+                                                                        "h":  11,
+                                                                        "text":  "器 用"
+                                                                    },
+                                                                    {
+                                                                        "x":  633,
+                                                                        "y":  508,
+                                                                        "w":  23,
+                                                                        "h":  12,
+                                                                        "text":  "幸 蓮"
+                                                                    },
+                                                                    {
+                                                                        "x":  901,
+                                                                        "y":  6,
+                                                                        "w":  47,
+                                                                        "h":  14,
+                                                                        "text":  "所 持 金"
+                                                                    },
+                                                                    {
+                                                                        "x":  886,
+                                                                        "y":  23,
+                                                                        "w":  60,
+                                                                        "h":  16,
+                                                                        "text":  "1000 四"
+                                                                    },
+                                                                    {
+                                                                        "x":  844,
+                                                                        "y":  43,
+                                                                        "w":  110,
+                                                                        "h":  8,
+                                                                        "text":  "S 众 、 众 T 众 R 《 OKINA"
+                                                                    },
+                                                                    {
+                                                                        "x":  871,
+                                                                        "y":  53,
+                                                                        "w":  76,
+                                                                        "h":  15,
+                                                                        "text":  "氵 尺 渡 冲 ="
+                                                                    },
+                                                                    {
+                                                                        "x":  884,
+                                                                        "y":  70,
+                                                                        "w":  69,
+                                                                        "h":  10,
+                                                                        "text":  "1 3 6 C m 彗"
+                                                                    },
+                                                                    {
+                                                                        "x":  896,
+                                                                        "y":  491,
+                                                                        "w":  21,
+                                                                        "h":  7,
+                                                                        "text":  "STR"
+                                                                    },
+                                                                    {
+                                                                        "x":  897,
+                                                                        "y":  501,
+                                                                        "w":  30,
+                                                                        "h":  7,
+                                                                        "text":  "NGER"
+                                                                    },
+                                                                    {
+                                                                        "x":  896,
+                                                                        "y":  511,
+                                                                        "w":  21,
+                                                                        "h":  7,
+                                                                        "text":  "ZER"
+                                                                    },
+                                                                    {
+                                                                        "x":  95,
+                                                                        "y":  520,
+                                                                        "w":  209,
+                                                                        "h":  15,
+                                                                        "text":  "亍 刂 八 刂 一 信 用 商 壳 跹 。"
+                                                                    }
+                                                                ]
+                                                  }
+                                  },
+                   "forced-relayout":  {
+                                           "name":  "forced-relayout",
+                                           "at":  "2026-12-23T11:58:03.7099395+08:00",
+                                           "host":  {
+                                                        "hwnd":  "0x1220D22",
+                                                        "rect":  [
+                                                                     320,
+                                                                     110,
+                                                                     1280,
+                                                                     860
+                                                                 ],
+                                                        "client":  [
+                                                                       0,
+                                                                       0,
+                                                                       1280,
+                                                                       860
+                                                                   ],
+                                                        "title":  "GTBox · 変態兎頭巾",
+                                                        "zoomed":  false
+                                                    },
+                                           "procStats":  [
+                                                             {
+                                                                 "pid":  28212,
+                                                                 "name":  "GTBox",
+                                                                 "responding":  true,
+                                                                 "cpuSec":  9.05,
+                                                                 "wsMB":  265.9,
+                                                                 "threads":  20
+                                                             },
+                                                             {
+                                                                 "pid":  24432,
+                                                                 "name":  "Game",
+                                                                 "responding":  true,
+                                                                 "cpuSec":  9.36,
+                                                                 "wsMB":  227.9,
+                                                                 "threads":  48
+                                                             }
+                                                         ],
+                                           "embedded":  {
+                                                            "hwnd":  "0x2A0BEE",
+                                                            "pid":  24432,
+                                                            "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                            "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                            "rect":  [
+                                                                         480,
+                                                                         281,
+                                                                         960,
+                                                                         540
+                                                                     ],
+                                                            "client":  [
+                                                                           960,
+                                                                           540
+                                                                       ],
+                                                            "relLeft":  152,
+                                                            "relTop":  141,
+                                                            "relRight":  152,
+                                                            "relBottom":  141,
+                                                            "insideStatic":  true,
+                                                            "centeredInStatic":  true,
+                                                            "winAspect":  1.7778
+                                                        },
+                                           "static":  {
+                                                          "hwnd":  "0x6902DC",
+                                                          "rect":  [
+                                                                       328,
+                                                                       140,
+                                                                       1264,
+                                                                       822
+                                                                   ],
+                                                          "client":  [
+                                                                         1264,
+                                                                         822
+                                                                     ]
+                                                      },
+                                           "gameTopLevel":  [
+
+                                                            ],
+                                           "hostPixels":  {
+                                                              "width":  1280,
+                                                              "height":  860,
+                                                              "meanLuma":  155.49,
+                                                              "stdLuma":  103.08,
+                                                              "darkRatio":  0.162,
+                                                              "nearWhiteRatio":  0.0058,
+                                                              "distinctColors":  598,
+                                                              "aspect":  1.4884
+                                                          },
+                                           "hostOcr":  {
+                                                           "zh":  {
+                                                                      "text":  "0 变 蔸 頭 巾 目 的 地 $ 「 才 丰 士 、 力 器 用 幸 蓮 已 酐 丿 ： 父 二 0 g 日 200 变 態 鬼 巾 生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ） 0 回 回 回 干 - 引 三 善 - ， 孬 件 》 - 0 廢 首 毽 与 生 引 接 話 5 刂 刂 一 信 用 佾 商 壳 化 。",
+                                                                      "boxes":  [
+                                                                                    {
+                                                                                        "x":  10,
+                                                                                        "y":  5,
+                                                                                        "w":  83,
+                                                                                        "h":  16,
+                                                                                        "text":  "0 变 蔸 頭 巾"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  174,
+                                                                                        "y":  389,
+                                                                                        "w":  53,
+                                                                                        "h":  13,
+                                                                                        "text":  "目 的 地 $"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  179,
+                                                                                        "y":  691,
+                                                                                        "w":  63,
+                                                                                        "h":  15,
+                                                                                        "text":  "「 才 丰 士 、"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  746,
+                                                                                        "y":  632,
+                                                                                        "w":  9,
+                                                                                        "h":  10,
+                                                                                        "text":  "力"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  793,
+                                                                                        "y":  632,
+                                                                                        "w":  23,
+                                                                                        "h":  11,
+                                                                                        "text":  "器 用"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  793,
+                                                                                        "y":  679,
+                                                                                        "w":  23,
+                                                                                        "h":  12,
+                                                                                        "text":  "幸 蓮"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  1000,
+                                                                                        "y":  8,
+                                                                                        "w":  137,
+                                                                                        "h":  11,
+                                                                                        "text":  "已 酐 丿 ： 父 二 0 g 日 200"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  842,
+                                                                                        "y":  108,
+                                                                                        "w":  74,
+                                                                                        "h":  14,
+                                                                                        "text":  "变 態 鬼 巾"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  852,
+                                                                                        "y":  126,
+                                                                                        "w":  176,
+                                                                                        "h":  10,
+                                                                                        "text":  "生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ）"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  840,
+                                                                                        "y":  155,
+                                                                                        "w":  218,
+                                                                                        "h":  29,
+                                                                                        "text":  "0 回 回 回"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  840,
+                                                                                        "y":  626,
+                                                                                        "w":  400,
+                                                                                        "h":  11,
+                                                                                        "text":  "干 - 引 三 善 - ， 孬 件 》 - 0 廢 首 毽 与 生 引 接"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  854,
+                                                                                        "y":  655,
+                                                                                        "w":  32,
+                                                                                        "h":  12,
+                                                                                        "text":  "話 5"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  275,
+                                                                                        "y":  691,
+                                                                                        "w":  189,
+                                                                                        "h":  15,
+                                                                                        "text":  "刂 刂 一 信 用 佾 商 壳 化 。"
+                                                                                    }
+                                                                                ]
+                                                                  },
+                                                           "en":  {
+                                                                      "text":  "% Ffi5 1\u003e85 LUCK • (imgr-*-) pussy",
+                                                                      "boxes":  [
+                                                                                    {
+                                                                                        "x":  793,
+                                                                                        "y":  631,
+                                                                                        "w":  33,
+                                                                                        "h":  12,
+                                                                                        "text":  "% Ffi5"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  794,
+                                                                                        "y":  654,
+                                                                                        "w":  32,
+                                                                                        "h":  13,
+                                                                                        "text":  "1\u003e85"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  793,
+                                                                                        "y":  692,
+                                                                                        "w":  24,
+                                                                                        "h":  6,
+                                                                                        "text":  "LUCK"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  887,
+                                                                                        "y":  126,
+                                                                                        "w":  141,
+                                                                                        "h":  10,
+                                                                                        "text":  "• (imgr-*-)"
+                                                                                    },
+                                                                                    {
+                                                                                        "x":  853,
+                                                                                        "y":  692,
+                                                                                        "w":  31,
+                                                                                        "h":  6,
+                                                                                        "text":  "pussy"
+                                                                                    }
+                                                                                ]
+                                                                  }
+                                                       },
+                                           "gamePixels":  {
+                                                              "width":  960,
+                                                              "height":  540,
+                                                              "meanLuma":  81.77,
+                                                              "stdLuma":  94.05,
+                                                              "darkRatio":  0.352,
+                                                              "nearWhiteRatio":  0.0097,
+                                                              "distinctColors":  847,
+                                                              "aspect":  1.7778
+                                                          },
+                                           "gameOcr":  {
+                                                           "lang":  "zh-Hans-CN",
+                                                           "text":  "目 的 地 ä 「 才 午 士 、 丶 、 2 5 力 憷 力 器 用 幸 蓮 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                                                           "boxes":  [
+                                                                         {
+                                                                             "x":  14,
+                                                                             "y":  218,
+                                                                             "w":  53,
+                                                                             "h":  13,
+                                                                             "text":  "目 的 地 ä"
+                                                                         },
+                                                                         {
+                                                                             "x":  19,
+                                                                             "y":  520,
+                                                                             "w":  63,
+                                                                             "h":  15,
+                                                                             "text":  "「 才 午 士 、"
+                                                                         },
+                                                                         {
+                                                                             "x":  451,
+                                                                             "y":  448,
+                                                                             "w":  155,
+                                                                             "h":  29,
+                                                                             "text":  "丶 、 2 5"
+                                                                         },
+                                                                         {
+                                                                             "x":  586,
+                                                                             "y":  461,
+                                                                             "w":  9,
+                                                                             "h":  10,
+                                                                             "text":  "力"
+                                                                         },
+                                                                         {
+                                                                             "x":  573,
+                                                                             "y":  485,
+                                                                             "w":  22,
+                                                                             "h":  11,
+                                                                             "text":  "憷 力"
+                                                                         },
+                                                                         {
+                                                                             "x":  633,
+                                                                             "y":  461,
+                                                                             "w":  23,
+                                                                             "h":  11,
+                                                                             "text":  "器 用"
+                                                                         },
+                                                                         {
+                                                                             "x":  633,
+                                                                             "y":  508,
+                                                                             "w":  23,
+                                                                             "h":  12,
+                                                                             "text":  "幸 蓮"
+                                                                         },
+                                                                         {
+                                                                             "x":  897,
+                                                                             "y":  491,
+                                                                             "w":  20,
+                                                                             "h":  7,
+                                                                             "text":  "STR"
+                                                                         },
+                                                                         {
+                                                                             "x":  897,
+                                                                             "y":  501,
+                                                                             "w":  30,
+                                                                             "h":  7,
+                                                                             "text":  "NGER"
+                                                                         },
+                                                                         {
+                                                                             "x":  896,
+                                                                             "y":  511,
+                                                                             "w":  21,
+                                                                             "h":  7,
+                                                                             "text":  "ZER"
+                                                                         },
+                                                                         {
+                                                                             "x":  95,
+                                                                             "y":  520,
+                                                                             "w":  209,
+                                                                             "h":  15,
+                                                                             "text":  "亍 刂 八 刂 一 信 用 商 壳 跹 。"
+                                                                         }
+                                                                     ]
+                                                       }
+                                       },
+                   "detached":  {
+                                    "name":  "detached",
+                                    "at":  "2026-12-23T11:58:09.3373268+08:00",
+                                    "host":  {
+                                                 "hwnd":  "0x1220D22",
+                                                 "rect":  [
+                                                              320,
+                                                              110,
+                                                              1280,
+                                                              860
+                                                          ],
+                                                 "client":  [
+                                                                0,
+                                                                0,
+                                                                1280,
+                                                                860
+                                                            ],
+                                                 "title":  "GTBox · 変態兎頭巾",
+                                                 "zoomed":  false
+                                             },
+                                    "procStats":  [
+                                                      {
+                                                          "pid":  28212,
+                                                          "name":  "GTBox",
+                                                          "responding":  true,
+                                                          "cpuSec":  9.59,
+                                                          "wsMB":  271.7,
+                                                          "threads":  20
+                                                      },
+                                                      {
+                                                          "pid":  24432,
+                                                          "name":  "Game",
+                                                          "responding":  true,
+                                                          "cpuSec":  9.36,
+                                                          "wsMB":  227.9,
+                                                          "threads":  48
+                                                      }
+                                                  ],
+                                    "embedded":  null,
+                                    "static":  {
+                                                   "hwnd":  "0x6902DC",
+                                                   "rect":  [
+                                                                328,
+                                                                140,
+                                                                1264,
+                                                                822
+                                                            ],
+                                                   "client":  [
+                                                                  1264,
+                                                                  822
+                                                              ]
+                                               },
+                                    "gameTopLevel":  [
+                                                         {
+                                                             "hwnd":  "0x2A0BEE",
+                                                             "pid":  24432,
+                                                             "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                             "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                             "topLevel":  true,
+                                                             "parent":  "0x0",
+                                                             "style":  "0x94CF0000",
+                                                             "rect":  [
+                                                                          80,
+                                                                          80,
+                                                                          960,
+                                                                          540
+                                                                      ],
+                                                             "client":  [
+                                                                            960,
+                                                                            540
+                                                                        ]
+                                                         }
+                                                     ],
+                                    "hostPixels":  {
+                                                       "width":  1280,
+                                                       "height":  860,
+                                                       "meanLuma":  223.17,
+                                                       "stdLuma":  50.56,
+                                                       "darkRatio":  0,
+                                                       "nearWhiteRatio":  0.0007,
+                                                       "distinctColors":  86,
+                                                       "aspect":  1.4884
+                                                   },
+                                    "hostOcr":  {
+                                                    "zh":  {
+                                                               "text":  "0 变 蔸 頭 巾 三 悦 离 ： 游 豆 砹 立 到 二 〕 变 態 鬼 巾 生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ） 0 回 回 回 ， - 引 三 善 - ， 孬 件 》 - 0 廢 首 器 毽 与 生 引 接",
+                                                               "boxes":  [
+                                                                             {
+                                                                                 "x":  10,
+                                                                                 "y":  5,
+                                                                                 "w":  83,
+                                                                                 "h":  16,
+                                                                                 "text":  "0 变 蔸 頭 巾"
+                                                                             },
+                                                                             {
+                                                                                 "x":  1002,
+                                                                                 "y":  7,
+                                                                                 "w":  135,
+                                                                                 "h":  12,
+                                                                                 "text":  "三 悦 离 ： 游 豆 砹 立 到 二 〕"
+                                                                             },
+                                                                             {
+                                                                                 "x":  842,
+                                                                                 "y":  108,
+                                                                                 "w":  74,
+                                                                                 "h":  14,
+                                                                                 "text":  "变 態 鬼 巾"
+                                                                             },
+                                                                             {
+                                                                                 "x":  852,
+                                                                                 "y":  126,
+                                                                                 "w":  176,
+                                                                                 "h":  10,
+                                                                                 "text":  "生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ）"
+                                                                             },
+                                                                             {
+                                                                                 "x":  840,
+                                                                                 "y":  155,
+                                                                                 "w":  218,
+                                                                                 "h":  29,
+                                                                                 "text":  "0 回 回 回"
+                                                                             },
+                                                                             {
+                                                                                 "x":  850,
+                                                                                 "y":  626,
+                                                                                 "w":  390,
+                                                                                 "h":  11,
+                                                                                 "text":  "， - 引 三 善 - ， 孬 件 》 - 0 廢 首 器 毽 与 生 引 接"
+                                                                             }
+                                                                         ]
+                                                           },
+                                                    "en":  {
+                                                               "text":  "• (imgr-*-)",
+                                                               "boxes":  [
+                                                                             {
+                                                                                 "x":  887,
+                                                                                 "y":  126,
+                                                                                 "w":  141,
+                                                                                 "h":  10,
+                                                                                 "text":  "• (imgr-*-)"
+                                                                             }
+                                                                         ]
+                                                           }
+                                                },
+                                    "gamePixels":  {
+                                                       "width":  960,
+                                                       "height":  540,
+                                                       "meanLuma":  51.9,
+                                                       "stdLuma":  70.66,
+                                                       "darkRatio":  0.4397,
+                                                       "nearWhiteRatio":  0.0326,
+                                                       "distinctColors":  981,
+                                                       "aspect":  1.7778
+                                                   },
+                                    "gameOcr":  {
+                                                    "lang":  "zh-Hans-CN",
+                                                    "text":  "产 呻 一 一 产",
+                                                    "boxes":  [
+                                                                  {
+                                                                      "x":  488,
+                                                                      "y":  389,
+                                                                      "w":  24,
+                                                                      "h":  16,
+                                                                      "text":  "产"
+                                                                  },
+                                                                  {
+                                                                      "x":  579,
+                                                                      "y":  385,
+                                                                      "w":  144,
+                                                                      "h":  28,
+                                                                      "text":  "呻 一 一 产"
+                                                                  }
+                                                              ]
+                                                }
+                                },
+                   "reembedded":  {
+                                      "name":  "reembedded",
+                                      "at":  "2026-12-23T11:58:16.4513148+08:00",
+                                      "host":  {
+                                                   "hwnd":  "0x1220D22",
+                                                   "rect":  [
+                                                                320,
+                                                                110,
+                                                                1280,
+                                                                860
+                                                            ],
+                                                   "client":  [
+                                                                  0,
+                                                                  0,
+                                                                  1280,
+                                                                  860
+                                                              ],
+                                                   "title":  "GTBox · 変態兎頭巾",
+                                                   "zoomed":  false
+                                               },
+                                      "procStats":  [
+                                                        {
+                                                            "pid":  28212,
+                                                            "name":  "GTBox",
+                                                            "responding":  true,
+                                                            "cpuSec":  9.88,
+                                                            "wsMB":  268.6,
+                                                            "threads":  20
+                                                        },
+                                                        {
+                                                            "pid":  24432,
+                                                            "name":  "Game",
+                                                            "responding":  true,
+                                                            "cpuSec":  9.45,
+                                                            "wsMB":  227.9,
+                                                            "threads":  48
+                                                        }
+                                                    ],
+                                      "embedded":  {
+                                                       "hwnd":  "0x2A0BEE",
+                                                       "pid":  24432,
+                                                       "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                                       "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                                       "rect":  [
+                                                                    480,
+                                                                    281,
+                                                                    960,
+                                                                    540
+                                                                ],
+                                                       "client":  [
+                                                                      960,
+                                                                      540
+                                                                  ],
+                                                       "relLeft":  152,
+                                                       "relTop":  141,
+                                                       "relRight":  152,
+                                                       "relBottom":  141,
+                                                       "insideStatic":  true,
+                                                       "centeredInStatic":  true,
+                                                       "winAspect":  1.7778
+                                                   },
+                                      "static":  {
+                                                     "hwnd":  "0x6902DC",
+                                                     "rect":  [
+                                                                  328,
+                                                                  140,
+                                                                  1264,
+                                                                  822
+                                                              ],
+                                                     "client":  [
+                                                                    1264,
+                                                                    822
+                                                                ]
+                                                 },
+                                      "gameTopLevel":  [
+
+                                                       ],
+                                      "hostPixels":  {
+                                                         "width":  1280,
+                                                         "height":  860,
+                                                         "meanLuma":  155.72,
+                                                         "stdLuma":  102.91,
+                                                         "darkRatio":  0.1609,
+                                                         "nearWhiteRatio":  0.0058,
+                                                         "distinctColors":  600,
+                                                         "aspect":  1.4884
+                                                     },
+                                      "hostOcr":  {
+                                                      "zh":  {
+                                                                 "text":  "0 变 蔸 頭 巾 目 的 地 「 才 丰 士 、 力 器 用 幸 蓮 已 酐 丿 ： 父 二 0 g 日 200 变 態 鬼 巾 生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ） 0 回 回 回 干 - 引 三 善 - ， 孬 件 》 - 0 廢 首 毽 与 生 引 接 話 5 刂 刂 一 信 用 商 壳 化 。",
+                                                                 "boxes":  [
+                                                                               {
+                                                                                   "x":  10,
+                                                                                   "y":  5,
+                                                                                   "w":  83,
+                                                                                   "h":  16,
+                                                                                   "text":  "0 变 蔸 頭 巾"
+                                                                               },
+                                                                               {
+                                                                                   "x":  174,
+                                                                                   "y":  389,
+                                                                                   "w":  41,
+                                                                                   "h":  13,
+                                                                                   "text":  "目 的 地"
+                                                                               },
+                                                                               {
+                                                                                   "x":  179,
+                                                                                   "y":  691,
+                                                                                   "w":  63,
+                                                                                   "h":  15,
+                                                                                   "text":  "「 才 丰 士 、"
+                                                                               },
+                                                                               {
+                                                                                   "x":  746,
+                                                                                   "y":  632,
+                                                                                   "w":  9,
+                                                                                   "h":  10,
+                                                                                   "text":  "力"
+                                                                               },
+                                                                               {
+                                                                                   "x":  793,
+                                                                                   "y":  632,
+                                                                                   "w":  23,
+                                                                                   "h":  11,
+                                                                                   "text":  "器 用"
+                                                                               },
+                                                                               {
+                                                                                   "x":  793,
+                                                                                   "y":  679,
+                                                                                   "w":  23,
+                                                                                   "h":  12,
+                                                                                   "text":  "幸 蓮"
+                                                                               },
+                                                                               {
+                                                                                   "x":  1000,
+                                                                                   "y":  8,
+                                                                                   "w":  137,
+                                                                                   "h":  11,
+                                                                                   "text":  "已 酐 丿 ： 父 二 0 g 日 200"
+                                                                               },
+                                                                               {
+                                                                                   "x":  842,
+                                                                                   "y":  108,
+                                                                                   "w":  74,
+                                                                                   "h":  14,
+                                                                                   "text":  "变 態 鬼 巾"
+                                                                               },
+                                                                               {
+                                                                                   "x":  852,
+                                                                                   "y":  126,
+                                                                                   "w":  176,
+                                                                                   "h":  10,
+                                                                                   "text":  "生 嵌 入 。 自 定 文 ／ 耒 《 R 胡 引 擎 { 遜 文 本 ）"
+                                                                               },
+                                                                               {
+                                                                                   "x":  840,
+                                                                                   "y":  155,
+                                                                                   "w":  218,
+                                                                                   "h":  29,
+                                                                                   "text":  "0 回 回 回"
+                                                                               },
+                                                                               {
+                                                                                   "x":  840,
+                                                                                   "y":  626,
+                                                                                   "w":  400,
+                                                                                   "h":  11,
+                                                                                   "text":  "干 - 引 三 善 - ， 孬 件 》 - 0 廢 首 毽 与 生 引 接"
+                                                                               },
+                                                                               {
+                                                                                   "x":  854,
+                                                                                   "y":  655,
+                                                                                   "w":  32,
+                                                                                   "h":  12,
+                                                                                   "text":  "話 5"
+                                                                               },
+                                                                               {
+                                                                                   "x":  275,
+                                                                                   "y":  691,
+                                                                                   "w":  189,
+                                                                                   "h":  15,
+                                                                                   "text":  "刂 刂 一 信 用 商 壳 化 。"
+                                                                               }
+                                                                           ]
+                                                             },
+                                                      "en":  {
+                                                                 "text":  "% Ffi5 1\u003e85 LUCK • (imgr-*-) pussy",
+                                                                 "boxes":  [
+                                                                               {
+                                                                                   "x":  793,
+                                                                                   "y":  631,
+                                                                                   "w":  33,
+                                                                                   "h":  12,
+                                                                                   "text":  "% Ffi5"
+                                                                               },
+                                                                               {
+                                                                                   "x":  794,
+                                                                                   "y":  654,
+                                                                                   "w":  32,
+                                                                                   "h":  13,
+                                                                                   "text":  "1\u003e85"
+                                                                               },
+                                                                               {
+                                                                                   "x":  793,
+                                                                                   "y":  692,
+                                                                                   "w":  24,
+                                                                                   "h":  6,
+                                                                                   "text":  "LUCK"
+                                                                               },
+                                                                               {
+                                                                                   "x":  887,
+                                                                                   "y":  126,
+                                                                                   "w":  141,
+                                                                                   "h":  10,
+                                                                                   "text":  "• (imgr-*-)"
+                                                                               },
+                                                                               {
+                                                                                   "x":  853,
+                                                                                   "y":  692,
+                                                                                   "w":  31,
+                                                                                   "h":  6,
+                                                                                   "text":  "pussy"
+                                                                               }
+                                                                           ]
+                                                             }
+                                                  },
+                                      "gamePixels":  {
+                                                         "width":  960,
+                                                         "height":  540,
+                                                         "meanLuma":  84.05,
+                                                         "stdLuma":  95.34,
+                                                         "darkRatio":  0.3495,
+                                                         "nearWhiteRatio":  0.0095,
+                                                         "distinctColors":  850,
+                                                         "aspect":  1.7778
+                                                     },
+                                      "gameOcr":  {
+                                                      "lang":  "zh-Hans-CN",
+                                                      "text":  "目 的 地 ä 「 才 午 士 、 丶 ` ， 2 5 力 憷 力 器 用 幸 蓮 - 寸 糅 意 三 善 - 篋 件 《 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                                                      "boxes":  [
+                                                                    {
+                                                                        "x":  14,
+                                                                        "y":  218,
+                                                                        "w":  53,
+                                                                        "h":  13,
+                                                                        "text":  "目 的 地 ä"
+                                                                    },
+                                                                    {
+                                                                        "x":  19,
+                                                                        "y":  520,
+                                                                        "w":  63,
+                                                                        "h":  15,
+                                                                        "text":  "「 才 午 士 、"
+                                                                    },
+                                                                    {
+                                                                        "x":  451,
+                                                                        "y":  448,
+                                                                        "w":  155,
+                                                                        "h":  29,
+                                                                        "text":  "丶 ` ， 2 5"
+                                                                    },
+                                                                    {
+                                                                        "x":  586,
+                                                                        "y":  461,
+                                                                        "w":  9,
+                                                                        "h":  10,
+                                                                        "text":  "力"
+                                                                    },
+                                                                    {
+                                                                        "x":  573,
+                                                                        "y":  485,
+                                                                        "w":  22,
+                                                                        "h":  11,
+                                                                        "text":  "憷 力"
+                                                                    },
+                                                                    {
+                                                                        "x":  633,
+                                                                        "y":  461,
+                                                                        "w":  23,
+                                                                        "h":  11,
+                                                                        "text":  "器 用"
+                                                                    },
+                                                                    {
+                                                                        "x":  633,
+                                                                        "y":  508,
+                                                                        "w":  23,
+                                                                        "h":  12,
+                                                                        "text":  "幸 蓮"
+                                                                    },
+                                                                    {
+                                                                        "x":  721,
+                                                                        "y":  455,
+                                                                        "w":  183,
+                                                                        "h":  11,
+                                                                        "text":  "- 寸 糅 意 三 善 - 篋 件 《"
+                                                                    },
+                                                                    {
+                                                                        "x":  897,
+                                                                        "y":  491,
+                                                                        "w":  20,
+                                                                        "h":  7,
+                                                                        "text":  "STR"
+                                                                    },
+                                                                    {
+                                                                        "x":  897,
+                                                                        "y":  501,
+                                                                        "w":  30,
+                                                                        "h":  7,
+                                                                        "text":  "NGER"
+                                                                    },
+                                                                    {
+                                                                        "x":  896,
+                                                                        "y":  511,
+                                                                        "w":  21,
+                                                                        "h":  7,
+                                                                        "text":  "ZER"
+                                                                    },
+                                                                    {
+                                                                        "x":  95,
+                                                                        "y":  520,
+                                                                        "w":  209,
+                                                                        "h":  15,
+                                                                        "text":  "亍 刂 八 刂 一 信 用 商 壳 跹 。"
+                                                                    }
+                                                                ]
+                                                  }
+                                  }
+               },
+    "overlay":  {
+                    "opened":  true
+                },
+    "actions":  [
+                    {
+                        "name":  "maximize",
+                        "api":  "ShowWindow(SW_MAXIMIZE=3)",
+                        "dispatched":  true
+                    },
+                    {
+                        "name":  "restore",
+                        "api":  "ShowWindow(SW_RESTORE=9)",
+                        "dispatched":  true
+                    },
+                    {
+                        "name":  "move-host",
+                        "api":  "SetWindowPos(host,420,180,NOSIZE|NOZORDER|NOACTIVATE)",
+                        "from":  [
+                                     320,
+                                     110,
+                                     1280,
+                                     860
+                                 ],
+                        "dispatched":  true
+                    },
+                    {
+                        "name":  "move-back",
+                        "api":  "SetWindowPos(host,320,110,NOSIZE|NOZORDER|NOACTIVATE)",
+                        "dispatched":  true
+                    },
+                    {
+                        "name":  "force-relayout",
+                        "target":  "overlay text 强制重排",
+                        "clicked":  true,
+                        "point":  {
+                                      "y":  371,
+                                      "w":  96,
+                                      "h":  22,
+                                      "type":  "Text",
+                                      "x":  1340
+                                  }
+                    },
+                    {
+                        "name":  "detach",
+                        "target":  "overlay text 脱离窗口",
+                        "clicked":  true,
+                        "point":  {
+                                      "y":  371,
+                                      "w":  96,
+                                      "h":  22,
+                                      "type":  "Text",
+                                      "x":  1218
+                                  }
+                    },
+                    {
+                        "name":  "reembed",
+                        "target":  "overlay text 重新嵌入",
+                        "clicked":  true,
+                        "point":  {
+                                      "y":  329,
+                                      "w":  96,
+                                      "h":  22,
+                                      "type":  "Text",
+                                      "x":  1462
+                                  }
+                    }
+                ],
+    "close":  {
+                  "mode":  "host-WM_CLOSE",
+                  "sent":  true,
+                  "gameGoneMs":  593,
+                  "hostGoneMs":  892,
+                  "mainForegroundMs":  906
+              },
+    "after":  {
+                  "residualBeforeCleanup":  [
+                                                "GTBox#28212"
+                                            ],
+                  "appAlive":  false,
+                  "residualGame":  [
+
+                                   ],
+                  "mainAfter":  {
+                                    "visible":  false,
+                                    "iconic":  false,
+                                    "isForeground":  false,
+                                    "rect":  [
+                                                 0,
+                                                 0,
+                                                 0,
+                                                 0
+                                             ],
+                                    "title":  ""
+                                },
+                  "foregroundAfter":  {
+                                          "pid":  2892,
+                                          "process":  "DeepSeek Harness",
+                                          "title":  "DeepSeek Harness"
+                                      }
+              },
+    "status":  "observed",
+    "error":  "",
+    "waitedForFreeSec":  0,
+    "finally":  {
+                    "cleanedAt":  "2026-12-23T11:58:22.2860452+08:00",
+                    "leftoverGtboxGameAny":  [
+
+                                             ]
+                },
+    "timeline":  [
+                     "11:57:21.527 验收 H：H:\\Game\\Other\\GTBox\\GTBox.exe FileVersion=1.87.43.0 ProductVersion=1.87.43+7973c1b302b7b965369bd6bdfe5f60c9c6df0938 SHA256=6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91",
+                     "11:57:23.584 实际启动进程 PID=28212 path=\u0027H:\\Game\\Other\\GTBox\\GTBox.exe\u0027 SHA256=6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91 data=H:\\File\\DeepSeek\\gtbox-audit-20261223\\data\\hentaiusagi-h18740-wolf28-robust",
+                     "11:57:24.463 主窗 hwnd=0x250E34 pid=28212 rect=320,110,1280,860 title=\u0027GTBox — 游戏翻译工作台\u0027",
+                     "11:57:25.940 UIA 点击「注入运行」=True",
+                     "11:57:36.470 STAGE[initial] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=6,ws=253.9MB,threads=22 | Game#24432:responding=True,cpu=9.36,ws=229.1MB,threads=61",
+                     "11:57:36.481   OCR-host en(len=5)=4000%",
+                     "11:57:36.487   OCR-game zh(len=9)=产 呻 一 一 产",
+                     "11:57:36.498   pixels host mean=147.2/std=105.6/dark=0.208/colors=708",
+                     "11:57:42.715 STAGE[maximized] hostRect=0,0,1920,1080 zoomed=True static=8,30,1904,1042 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=472/251/472/251 inside=True centered=True | GTBox#28212:responding=True,cpu=6.59,ws=267MB,threads=22 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46",
+                     "11:57:42.717   OCR-host en(len=16)=0008 40 ARMS 1 n",
+                     "11:57:42.719   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                     "11:57:42.720   pixels host mean=191.5/std=89.58/dark=0.112/colors=498",
+                     "11:57:48.656 STAGE[restored] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=7,ws=267.4MB,threads=22 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46",
+                     "11:57:48.658   OCR-host en(len=5)=4000%",
+                     "11:57:48.662   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                     "11:57:48.664   pixels host mean=147.2/std=105.6/dark=0.208/colors=708",
+                     "11:57:53.878 STAGE[moved] hostRect=420,180,1280,860 zoomed=False static=428,210,1264,822 | game=0x2A0BEE rect=580,351,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=7,ws=267.3MB,threads=20 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46",
+                     "11:57:53.879   OCR-host en(len=5)=4000%",
+                     "11:57:53.882   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                     "11:57:53.883   pixels host mean=147.72/std=105.46/dark=0.208/colors=718",
+                     "11:57:58.655 STAGE[moved-back] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=7.03,ws=267.2MB,threads=18 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46",
+                     "11:57:58.658   OCR-host en(len=5)=4000%",
+                     "11:57:58.661   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                     "11:57:58.662   pixels host mean=147.2/std=105.6/dark=0.208/colors=708",
+                     "11:58:00.678 覆盖层点击中心(1546,216)后 rect=1148,194,430,560 UIA=GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+                     "11:58:06.457 STAGE[forced-relayout] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=9.05,ws=265.9MB,threads=20 | Game#24432:responding=True,cpu=9.36,ws=227.9MB,threads=48",
+                     "11:58:06.460   OCR-host en(len=34)=% Ffi5 1\u003e85 LUCK • (imgr-*-) pussy",
+                     "11:58:06.462   OCR-game zh(len=74)=目 的 地 ä 「 才 午 士 、 丶 、 2 5 力 憷 力 器 用 幸 蓮 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                     "11:58:06.464   pixels host mean=155.49/std=103.08/dark=0.162/colors=598",
+                     "11:58:12.697 STAGE[detached] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | not-embedded topLevel=0x2A0BEE:80,80,960,540:parent=0x0:style=0x94CF0000 | GTBox#28212:responding=True,cpu=9.59,ws=271.7MB,threads=20 | Game#24432:responding=True,cpu=9.36,ws=227.9MB,threads=48",
+                     "11:58:12.699   OCR-host en(len=11)=• (imgr-*-)",
+                     "11:58:12.701   OCR-game zh(len=9)=产 呻 一 一 产",
+                     "11:58:12.702   pixels host mean=223.17/std=50.56/dark=0/colors=86",
+                     "11:58:19.180 STAGE[reembedded] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=9.88,ws=268.6MB,threads=20 | Game#24432:responding=True,cpu=9.45,ws=227.9MB,threads=48",
+                     "11:58:19.183   OCR-host en(len=34)=% Ffi5 1\u003e85 LUCK • (imgr-*-) pussy",
+                     "11:58:19.184   OCR-game zh(len=96)=目 的 地 ä 「 才 午 士 、 丶 ` ， 2 5 力 憷 力 器 用 幸 蓮 - 寸 糅 意 三 善 - 篋 件 《 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。",
+                     "11:58:19.185   pixels host mean=155.72/std=102.91/dark=0.1609/colors=600",
+                     "11:58:19.691 关闭宿主：CloseWindow(0x1220D22) sent=True",
+                     "11:58:20.596 关闭观察：gameGoneMs=593 hostGoneMs=892 mainForegroundMs=906",
+                     "11:58:21.121 关闭后仍有本次进程存活：GTBox#28212",
+                     "11:58:21.621 关闭后最终：appAlive=False residualGame=[] mainAfter={\"visible\":false,\"iconic\":false,\"isForeground\":false,\"rect\":[0,0,0,0],\"title\":\"\"} fg=DeepSeek Harness#2892 \u0027DeepSeek Harness\u0027",
+                     "11:58:22.287 finally 清理完成：本会话 PID app=28212 game=[24432]；当前任意 GTBox/Game 进程=[]"
+                 ]
+}

@@ -1,0 +1,5 @@
+ENGINE=en-US
+TEXT=[SLG.E*I raze i 1 o v.1.14
+BOX	35	7	62	12	[SLG.E*I
+BOX	1056	669	106	29	raze i 1
+BOX	1210	767	47	11	o v.1.14

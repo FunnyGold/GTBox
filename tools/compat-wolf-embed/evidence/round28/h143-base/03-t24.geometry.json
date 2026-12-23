@@ -1,0 +1,324 @@
+{
+    "stage":  "t24",
+    "at":  "2026-12-23T11:53:13.8614194+08:00",
+    "elapsedSec":  25.65,
+    "mode":  "host-embedded",
+    "host":  {
+                 "hwnd":  "0xD30AE8",
+                 "hwndValue":  13830888,
+                 "pid":  15660,
+                 "process":  "GTBox",
+                 "title":  "GTBox · 変態兎頭巾",
+                 "cls":  "HwndWrapper[GTBox;;407ce7ea-9c3e-4984-aa2b-6fbc4bb49e03]",
+                 "visible":  true,
+                 "enabled":  true,
+                 "iconic":  false,
+                 "zoomed":  false,
+                 "isTopLevel":  true,
+                 "parent":  "0x0",
+                 "owner":  "0x8D0CF4",
+                 "style":  "0x160F0000",
+                 "exStyle":  "0x00040100",
+                 "rect":  [
+                              320,
+                              110,
+                              1280,
+                              860
+                          ],
+                 "client":  [
+                                0,
+                                0,
+                                1280,
+                                860
+                            ],
+                 "clientScreen":  [
+                                      320,
+                                      110,
+                                      1280,
+                                      860
+                                  ]
+             },
+    "hostDescendants":  [
+                            {
+                                "hwndValue":  14224342,
+                                "hwnd":  "0xD90BD6",
+                                "pid":  15660,
+                                "tid":  2700,
+                                "cls":  "Static",
+                                "title":  "",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  1,
+                                "parent":  "0xD30AE8",
+                                "owner":  "0x0",
+                                "rootOwner":  "0xD30AE8",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             328,
+                                             140,
+                                             1264,
+                                             822
+                                         ],
+                                "client":  [
+                                               1264,
+                                               822
+                                           ],
+                                "clientOrigin":  [
+                                                     328,
+                                                     140
+                                                 ],
+                                "aspect":  1.5377128953771289,
+                                "clientAspect":  1.5377128953771289
+                            },
+                            {
+                                "hwndValue":  7669620,
+                                "hwnd":  "0x750774",
+                                "pid":  12196,
+                                "tid":  5416,
+                                "cls":  "怴婯僎乕儉  System Start-up. This process could take a few moments.",
+                                "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info",
+                                "visible":  true,
+                                "iconic":  false,
+                                "zoomed":  false,
+                                "enabled":  true,
+                                "topLevel":  false,
+                                "depth":  2,
+                                "parent":  "0xD90BD6",
+                                "owner":  "0x0",
+                                "rootOwner":  "0xD30AE8",
+                                "style":  "0x56000000",
+                                "exStyle":  "0x00000000",
+                                "rect":  [
+                                             480,
+                                             281,
+                                             960,
+                                             540
+                                         ],
+                                "client":  [
+                                               960,
+                                               540
+                                           ],
+                                "clientOrigin":  [
+                                                     480,
+                                                     281
+                                                 ],
+                                "aspect":  1.7777777777777777,
+                                "clientAspect":  1.7777777777777777
+                            }
+                        ],
+    "liveGamePids":  [
+                         12196
+                     ],
+    "electronGameWindow":  null,
+    "electronOverlay":  null,
+    "embedded":  null,
+    "gameWindows":  [
+                        {
+                            "pid":  12196,
+                            "tree":  [
+                                         {
+                                             "hwnd":  "0x3907F6",
+                                             "hwndValue":  3737590,
+                                             "pid":  12196,
+                                             "cls":  "DIEmWin",
+                                             "title":  "DIEmWin",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x04CF0000",
+                                             "rect":  [
+                                                          -1,
+                                                          -1,
+                                                          136,
+                                                          39
+                                                      ],
+                                             "client":  [
+                                                            120,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  7,
+                                                                  30
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x570ABC",
+                                             "hwndValue":  5704380,
+                                             "pid":  12196,
+                                             "cls":  "Static",
+                                             "title":  "GroupyListen12196",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x0",
+                                             "owner":  "0x0",
+                                             "style":  "0x84000001",
+                                             "rect":  [
+                                                          -16000,
+                                                          -16000,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  -16000,
+                                                                  -16000
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x1903EA",
+                                             "hwndValue":  1639402,
+                                             "pid":  12196,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x3907F6",
+                                             "owner":  "0x3907F6",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x750B1A",
+                                             "hwndValue":  7670554,
+                                             "pid":  12196,
+                                             "cls":  "MSCTFIME UI",
+                                             "title":  "MSCTFIME UI",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x260C42",
+                                             "owner":  "0x260C42",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x260C42",
+                                             "hwndValue":  2493506,
+                                             "pid":  12196,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x750774",
+                                             "owner":  "0x750774",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         },
+                                         {
+                                             "hwnd":  "0x58094C",
+                                             "hwndValue":  5769548,
+                                             "pid":  12196,
+                                             "cls":  "IME",
+                                             "title":  "Default IME",
+                                             "visible":  false,
+                                             "topLevel":  true,
+                                             "depth":  0,
+                                             "parent":  "0x570ABC",
+                                             "owner":  "0x570ABC",
+                                             "style":  "0x8C000000",
+                                             "rect":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ],
+                                             "client":  [
+                                                            0,
+                                                            0
+                                                        ],
+                                             "clientOrigin":  [
+                                                                  0,
+                                                                  0
+                                                              ]
+                                         }
+                                     ]
+                        }
+                    ],
+    "foreground":  "0x750774",
+    "screenshot":  "",
+    "pixels":  null,
+    "ocr":  {
+
+            },
+    "procStats":  [
+                      {
+                          "pid":  15660,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  6.25,
+                          "workingSetMB":  252.9,
+                          "privateMB":  132.7,
+                          "threads":  20,
+                          "handles":  595
+                      },
+                      {
+                          "pid":  12196,
+                          "name":  "Game",
+                          "responding":  true,
+                          "cpuSec":  10.39,
+                          "workingSetMB":  229.3,
+                          "privateMB":  241.1,
+                          "threads":  47,
+                          "handles":  5117
+                      }
+                  ],
+    "foreignGtbox":  [
+
+                     ],
+    "foregroundAtStage":  {
+                              "pid":  12196,
+                              "process":  "Game",
+                              "title":  "怴婯僎乕儉          F4:Change Display / F8:Change Info"
+                          }
+}

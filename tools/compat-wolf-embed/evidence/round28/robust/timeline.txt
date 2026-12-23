@@ -1,0 +1,42 @@
+11:57:21.527 验收 H：H:\Game\Other\GTBox\GTBox.exe FileVersion=1.87.43.0 ProductVersion=1.87.43+7973c1b302b7b965369bd6bdfe5f60c9c6df0938 SHA256=6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91
+11:57:23.584 实际启动进程 PID=28212 path='H:\Game\Other\GTBox\GTBox.exe' SHA256=6BBAAD139F354D560F67CE9E0870421BACF43704F9FB9199CB5B65017D609A91 data=H:\File\DeepSeek\gtbox-audit-20261223\data\hentaiusagi-h18740-wolf28-robust
+11:57:24.463 主窗 hwnd=0x250E34 pid=28212 rect=320,110,1280,860 title='GTBox — 游戏翻译工作台'
+11:57:25.940 UIA 点击「注入运行」=True
+11:57:36.470 STAGE[initial] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=6,ws=253.9MB,threads=22 | Game#24432:responding=True,cpu=9.36,ws=229.1MB,threads=61
+11:57:36.481   OCR-host en(len=5)=4000%
+11:57:36.487   OCR-game zh(len=9)=产 呻 一 一 产
+11:57:36.498   pixels host mean=147.2/std=105.6/dark=0.208/colors=708
+11:57:42.715 STAGE[maximized] hostRect=0,0,1920,1080 zoomed=True static=8,30,1904,1042 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=472/251/472/251 inside=True centered=True | GTBox#28212:responding=True,cpu=6.59,ws=267MB,threads=22 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46
+11:57:42.717   OCR-host en(len=16)=0008 40 ARMS 1 n
+11:57:42.719   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。
+11:57:42.720   pixels host mean=191.5/std=89.58/dark=0.112/colors=498
+11:57:48.656 STAGE[restored] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=7,ws=267.4MB,threads=22 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46
+11:57:48.658   OCR-host en(len=5)=4000%
+11:57:48.662   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。
+11:57:48.664   pixels host mean=147.2/std=105.6/dark=0.208/colors=708
+11:57:53.878 STAGE[moved] hostRect=420,180,1280,860 zoomed=False static=428,210,1264,822 | game=0x2A0BEE rect=580,351,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=7,ws=267.3MB,threads=20 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46
+11:57:53.879   OCR-host en(len=5)=4000%
+11:57:53.882   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。
+11:57:53.883   pixels host mean=147.72/std=105.46/dark=0.208/colors=718
+11:57:58.655 STAGE[moved-back] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=7.03,ws=267.2MB,threads=18 | Game#24432:responding=True,cpu=9.36,ws=227.8MB,threads=46
+11:57:58.658   OCR-host en(len=5)=4000%
+11:57:58.661   OCR-game zh(len=135)=目 的 地 ä 「 才 午 士 、 聞 地 丶 、 2 5 力 憷 力 器 用 幸 蓮 所 持 金 1000 四 S 众 、 众 T 众 R 《 OKINA 氵 尺 渡 冲 = 1 3 6 C m 彗 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。
+11:57:58.662   pixels host mean=147.2/std=105.6/dark=0.208/colors=708
+11:58:00.678 覆盖层点击中心(1546,216)后 rect=1148,194,430,560 UIA=GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接
+11:58:06.457 STAGE[forced-relayout] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=9.05,ws=265.9MB,threads=20 | Game#24432:responding=True,cpu=9.36,ws=227.9MB,threads=48
+11:58:06.460   OCR-host en(len=34)=% Ffi5 1>85 LUCK • (imgr-*-) pussy
+11:58:06.462   OCR-game zh(len=74)=目 的 地 ä 「 才 午 士 、 丶 、 2 5 力 憷 力 器 用 幸 蓮 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。
+11:58:06.464   pixels host mean=155.49/std=103.08/dark=0.162/colors=598
+11:58:12.697 STAGE[detached] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | not-embedded topLevel=0x2A0BEE:80,80,960,540:parent=0x0:style=0x94CF0000 | GTBox#28212:responding=True,cpu=9.59,ws=271.7MB,threads=20 | Game#24432:responding=True,cpu=9.36,ws=227.9MB,threads=48
+11:58:12.699   OCR-host en(len=11)=• (imgr-*-)
+11:58:12.701   OCR-game zh(len=9)=产 呻 一 一 产
+11:58:12.702   pixels host mean=223.17/std=50.56/dark=0/colors=86
+11:58:19.180 STAGE[reembedded] hostRect=320,110,1280,860 zoomed=False static=328,140,1264,822 | game=0x2A0BEE rect=480,281,960,540 client=960x540 relStatic=152/141/152/141 inside=True centered=True | GTBox#28212:responding=True,cpu=9.88,ws=268.6MB,threads=20 | Game#24432:responding=True,cpu=9.45,ws=227.9MB,threads=48
+11:58:19.183   OCR-host en(len=34)=% Ffi5 1>85 LUCK • (imgr-*-) pussy
+11:58:19.184   OCR-game zh(len=96)=目 的 地 ä 「 才 午 士 、 丶 ` ， 2 5 力 憷 力 器 用 幸 蓮 - 寸 糅 意 三 善 - 篋 件 《 STR NGER ZER 亍 刂 八 刂 一 信 用 商 壳 跹 。
+11:58:19.185   pixels host mean=155.72/std=102.91/dark=0.1609/colors=600
+11:58:19.691 关闭宿主：CloseWindow(0x1220D22) sent=True
+11:58:20.596 关闭观察：gameGoneMs=593 hostGoneMs=892 mainForegroundMs=906
+11:58:21.121 关闭后仍有本次进程存活：GTBox#28212
+11:58:21.621 关闭后最终：appAlive=False residualGame=[] mainAfter={"visible":false,"iconic":false,"isForeground":false,"rect":[0,0,0,0],"title":""} fg=DeepSeek Harness#2892 'DeepSeek Harness'
+11:58:22.287 finally 清理完成：本会话 PID app=28212 game=[24432]；当前任意 GTBox/Game 进程=[]

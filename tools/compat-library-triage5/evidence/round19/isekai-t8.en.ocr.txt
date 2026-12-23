@@ -1,0 +1,4 @@
+ENGINE=en-US
+TEXT=[SLG.E*I Now Loading.
+BOX	35	7	62	12	[SLG.E*I
+BOX	536	428	208	34	Now Loading.

@@ -1,0 +1,13 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GT",
+        "aid":  "",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1533,
+        "top":  206,
+        "width":  26,
+        "height":  20
+    }
+]
