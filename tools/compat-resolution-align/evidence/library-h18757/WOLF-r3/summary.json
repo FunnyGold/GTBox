@@ -1,0 +1,720 @@
+{
+    "engine":  "WOLF",
+    "round":  3,
+    "status":  "completed",
+    "error":  "",
+    "appPid":  39452,
+    "embedAtSec":  4.45,
+    "stages":  {
+                   "pre-align":  {
+                                     "host":  [
+                                                  320,
+                                                  110,
+                                                  1280,
+                                                  860
+                                              ],
+                                     "hostDip":  [
+                                                     1280,
+                                                     860
+                                                 ],
+                                     "dpi":  96,
+                                     "error":  "",
+                                     "hostArea":  [
+                                                      328,
+                                                      140,
+                                                      1264,
+                                                      822
+                                                  ],
+                                     "hostAreaDip":  [
+                                                         1264,
+                                                         822
+                                                     ],
+                                     "game":  {
+                                                  "hwnd":  "0x190708",
+                                                  "pid":  38576,
+                                                  "rect":  [
+                                                               480,
+                                                               281,
+                                                               960,
+                                                               540
+                                                           ],
+                                                  "client":  [
+                                                                 960,
+                                                                 540
+                                                             ],
+                                                  "aspect":  1.7778,
+                                                  "dpi":  96,
+                                                  "insideHostArea":  true,
+                                                  "centeredInHostArea":  true,
+                                                  "samePixelsAsHostArea":  false,
+                                                  "rel":  [
+                                                              152,
+                                                              141,
+                                                              152,
+                                                              141
+                                                          ]
+                                              },
+                                     "pixels":  {
+                                                    "meanLuma":  50.56,
+                                                    "stdLuma":  70.64,
+                                                    "darkRatio":  0.4579,
+                                                    "colors":  969
+                                                }
+                                 },
+                   "post-align-1":  {
+                                        "host":  [
+                                                     472,
+                                                     251,
+                                                     976,
+                                                     578
+                                                 ],
+                                        "hostDip":  [
+                                                        976,
+                                                        578
+                                                    ],
+                                        "dpi":  96,
+                                        "error":  "",
+                                        "hostArea":  [
+                                                         480,
+                                                         281,
+                                                         960,
+                                                         540
+                                                     ],
+                                        "hostAreaDip":  [
+                                                            960,
+                                                            540
+                                                        ],
+                                        "game":  {
+                                                     "hwnd":  "0x190708",
+                                                     "pid":  38576,
+                                                     "rect":  [
+                                                                  480,
+                                                                  281,
+                                                                  960,
+                                                                  540
+                                                              ],
+                                                     "client":  [
+                                                                    960,
+                                                                    540
+                                                                ],
+                                                     "aspect":  1.7778,
+                                                     "dpi":  96,
+                                                     "insideHostArea":  true,
+                                                     "centeredInHostArea":  true,
+                                                     "samePixelsAsHostArea":  true,
+                                                     "rel":  [
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 0
+                                                             ]
+                                                 },
+                                        "pixels":  {
+                                                       "meanLuma":  97.85,
+                                                       "stdLuma":  99.55,
+                                                       "darkRatio":  0.2843,
+                                                       "colors":  566
+                                                   }
+                                    },
+                   "post-align-2":  {
+                                        "host":  [
+                                                     472,
+                                                     251,
+                                                     976,
+                                                     578
+                                                 ],
+                                        "hostDip":  [
+                                                        976,
+                                                        578
+                                                    ],
+                                        "dpi":  96,
+                                        "error":  "",
+                                        "hostArea":  [
+                                                         480,
+                                                         281,
+                                                         960,
+                                                         540
+                                                     ],
+                                        "hostAreaDip":  [
+                                                            960,
+                                                            540
+                                                        ],
+                                        "game":  {
+                                                     "hwnd":  "0x190708",
+                                                     "pid":  38576,
+                                                     "rect":  [
+                                                                  480,
+                                                                  281,
+                                                                  960,
+                                                                  540
+                                                              ],
+                                                     "client":  [
+                                                                    960,
+                                                                    540
+                                                                ],
+                                                     "aspect":  1.7778,
+                                                     "dpi":  96,
+                                                     "insideHostArea":  true,
+                                                     "centeredInHostArea":  true,
+                                                     "samePixelsAsHostArea":  true,
+                                                     "rel":  [
+                                                                 0,
+                                                                 0,
+                                                                 0,
+                                                                 0
+                                                             ]
+                                                 },
+                                        "pixels":  {
+                                                       "meanLuma":  97.94,
+                                                       "stdLuma":  99.59,
+                                                       "darkRatio":  0.2843,
+                                                       "colors":  571
+                                                   }
+                                    },
+                   "after-force-relayout":  {
+                                                "host":  [
+                                                             472,
+                                                             251,
+                                                             976,
+                                                             578
+                                                         ],
+                                                "hostDip":  [
+                                                                976,
+                                                                578
+                                                            ],
+                                                "dpi":  96,
+                                                "error":  "",
+                                                "hostArea":  [
+                                                                 480,
+                                                                 281,
+                                                                 960,
+                                                                 540
+                                                             ],
+                                                "hostAreaDip":  [
+                                                                    960,
+                                                                    540
+                                                                ],
+                                                "game":  {
+                                                             "hwnd":  "0x190708",
+                                                             "pid":  38576,
+                                                             "rect":  [
+                                                                          480,
+                                                                          281,
+                                                                          960,
+                                                                          540
+                                                                      ],
+                                                             "client":  [
+                                                                            960,
+                                                                            540
+                                                                        ],
+                                                             "aspect":  1.7778,
+                                                             "dpi":  96,
+                                                             "insideHostArea":  true,
+                                                             "centeredInHostArea":  true,
+                                                             "samePixelsAsHostArea":  true,
+                                                             "rel":  [
+                                                                         0,
+                                                                         0,
+                                                                         0,
+                                                                         0
+                                                                     ]
+                                                         },
+                                                "pixels":  {
+                                                               "meanLuma":  97.8,
+                                                               "stdLuma":  99.52,
+                                                               "darkRatio":  0.2843,
+                                                               "colors":  566
+                                                           }
+                                            },
+                   "post-relayout-align":  {
+                                               "host":  [
+                                                            472,
+                                                            251,
+                                                            976,
+                                                            578
+                                                        ],
+                                               "hostDip":  [
+                                                               976,
+                                                               578
+                                                           ],
+                                               "dpi":  96,
+                                               "error":  "",
+                                               "hostArea":  [
+                                                                480,
+                                                                281,
+                                                                960,
+                                                                540
+                                                            ],
+                                               "hostAreaDip":  [
+                                                                   960,
+                                                                   540
+                                                               ],
+                                               "game":  {
+                                                            "hwnd":  "0x190708",
+                                                            "pid":  38576,
+                                                            "rect":  [
+                                                                         480,
+                                                                         281,
+                                                                         960,
+                                                                         540
+                                                                     ],
+                                                            "client":  [
+                                                                           960,
+                                                                           540
+                                                                       ],
+                                                            "aspect":  1.7778,
+                                                            "dpi":  96,
+                                                            "insideHostArea":  true,
+                                                            "centeredInHostArea":  true,
+                                                            "samePixelsAsHostArea":  true,
+                                                            "rel":  [
+                                                                        0,
+                                                                        0,
+                                                                        0,
+                                                                        0
+                                                                    ]
+                                                        },
+                                               "pixels":  {
+                                                              "meanLuma":  97.94,
+                                                              "stdLuma":  99.59,
+                                                              "darkRatio":  0.2843,
+                                                              "colors":  571
+                                                          }
+                                           },
+                   "detached":  {
+                                    "host":  [
+                                                 472,
+                                                 251,
+                                                 976,
+                                                 578
+                                             ],
+                                    "hostDip":  [
+                                                    976,
+                                                    578
+                                                ],
+                                    "dpi":  96,
+                                    "error":  "embedded game child not found in host descendants",
+                                    "hostArea":  [
+                                                     480,
+                                                     281,
+                                                     960,
+                                                     540
+                                                 ],
+                                    "hostAreaDip":  [
+                                                        960,
+                                                        540
+                                                    ],
+                                    "game":  null,
+                                    "pixels":  null
+                                },
+                   "reembedded":  {
+                                      "host":  [
+                                                   472,
+                                                   251,
+                                                   976,
+                                                   578
+                                               ],
+                                      "hostDip":  [
+                                                      976,
+                                                      578
+                                                  ],
+                                      "dpi":  96,
+                                      "error":  "",
+                                      "hostArea":  [
+                                                       480,
+                                                       281,
+                                                       960,
+                                                       540
+                                                   ],
+                                      "hostAreaDip":  [
+                                                          960,
+                                                          540
+                                                      ],
+                                      "game":  {
+                                                   "hwnd":  "0x190708",
+                                                   "pid":  38576,
+                                                   "rect":  [
+                                                                480,
+                                                                281,
+                                                                960,
+                                                                540
+                                                            ],
+                                                   "client":  [
+                                                                  960,
+                                                                  540
+                                                              ],
+                                                   "aspect":  1.7778,
+                                                   "dpi":  96,
+                                                   "insideHostArea":  true,
+                                                   "centeredInHostArea":  true,
+                                                   "samePixelsAsHostArea":  true,
+                                                   "rel":  [
+                                                               0,
+                                                               0,
+                                                               0,
+                                                               0
+                                                           ]
+                                               },
+                                      "pixels":  {
+                                                     "meanLuma":  100.18,
+                                                     "stdLuma":  101.04,
+                                                     "darkRatio":  0.2843,
+                                                     "colors":  565
+                                                 }
+                                  },
+                   "post-reembed-align":  {
+                                              "host":  [
+                                                           472,
+                                                           251,
+                                                           976,
+                                                           578
+                                                       ],
+                                              "hostDip":  [
+                                                              976,
+                                                              578
+                                                          ],
+                                              "dpi":  96,
+                                              "error":  "",
+                                              "hostArea":  [
+                                                               480,
+                                                               281,
+                                                               960,
+                                                               540
+                                                           ],
+                                              "hostAreaDip":  [
+                                                                  960,
+                                                                  540
+                                                              ],
+                                              "game":  {
+                                                           "hwnd":  "0x190708",
+                                                           "pid":  38576,
+                                                           "rect":  [
+                                                                        480,
+                                                                        281,
+                                                                        960,
+                                                                        540
+                                                                    ],
+                                                           "client":  [
+                                                                          960,
+                                                                          540
+                                                                      ],
+                                                           "aspect":  1.7778,
+                                                           "dpi":  96,
+                                                           "insideHostArea":  true,
+                                                           "centeredInHostArea":  true,
+                                                           "samePixelsAsHostArea":  true,
+                                                           "rel":  [
+                                                                       0,
+                                                                       0,
+                                                                       0,
+                                                                       0
+                                                                   ]
+                                                       },
+                                              "pixels":  {
+                                                             "meanLuma":  97.94,
+                                                             "stdLuma":  99.59,
+                                                             "darkRatio":  0.2843,
+                                                             "colors":  571
+                                                         }
+                                          },
+                   "moved":  {
+                                 "host":  [
+                                              552,
+                                              301,
+                                              976,
+                                              578
+                                          ],
+                                 "hostDip":  [
+                                                 976,
+                                                 578
+                                             ],
+                                 "dpi":  96,
+                                 "error":  "",
+                                 "hostArea":  [
+                                                  560,
+                                                  331,
+                                                  960,
+                                                  540
+                                              ],
+                                 "hostAreaDip":  [
+                                                     960,
+                                                     540
+                                                 ],
+                                 "game":  {
+                                              "hwnd":  "0x190708",
+                                              "pid":  38576,
+                                              "rect":  [
+                                                           560,
+                                                           331,
+                                                           960,
+                                                           540
+                                                       ],
+                                              "client":  [
+                                                             960,
+                                                             540
+                                                         ],
+                                              "aspect":  1.7778,
+                                              "dpi":  96,
+                                              "insideHostArea":  true,
+                                              "centeredInHostArea":  true,
+                                              "samePixelsAsHostArea":  true,
+                                              "rel":  [
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          0
+                                                      ]
+                                          },
+                                 "pixels":  {
+                                                "meanLuma":  100.18,
+                                                "stdLuma":  101.04,
+                                                "darkRatio":  0.2843,
+                                                "colors":  565
+                                            }
+                             },
+                   "post-move-align":  {
+                                           "host":  [
+                                                        472,
+                                                        251,
+                                                        976,
+                                                        578
+                                                    ],
+                                           "hostDip":  [
+                                                           976,
+                                                           578
+                                                       ],
+                                           "dpi":  96,
+                                           "error":  "",
+                                           "hostArea":  [
+                                                            480,
+                                                            281,
+                                                            960,
+                                                            540
+                                                        ],
+                                           "hostAreaDip":  [
+                                                               960,
+                                                               540
+                                                           ],
+                                           "game":  {
+                                                        "hwnd":  "0x190708",
+                                                        "pid":  38576,
+                                                        "rect":  [
+                                                                     480,
+                                                                     281,
+                                                                     960,
+                                                                     540
+                                                                 ],
+                                                        "client":  [
+                                                                       960,
+                                                                       540
+                                                                   ],
+                                                        "aspect":  1.7778,
+                                                        "dpi":  96,
+                                                        "insideHostArea":  true,
+                                                        "centeredInHostArea":  true,
+                                                        "samePixelsAsHostArea":  true,
+                                                        "rel":  [
+                                                                    0,
+                                                                    0,
+                                                                    0,
+                                                                    0
+                                                                ]
+                                                    },
+                                           "pixels":  {
+                                                          "meanLuma":  97.94,
+                                                          "stdLuma":  99.59,
+                                                          "darkRatio":  0.2843,
+                                                          "colors":  571
+                                                      }
+                                       }
+               },
+    "checks":  {
+                   "post-align-1":  [
+                                        {
+                                            "id":  "host-total-border-plus-area-DIP",
+                                            "ok":  true,
+                                            "detail":  "hostDip=976x578 areaDip=960x540 delta=16x38 expected=16x38 DIP"
+                                        },
+                                        {
+                                            "id":  "hostArea-equals-gameClient-1to1",
+                                            "ok":  true,
+                                            "detail":  "hostArea=960x540 gameClient=960x540 nativeRef=960x540 clamp=False"
+                                        },
+                                        {
+                                            "id":  "gameClient-equals-nativeRef",
+                                            "ok":  true,
+                                            "detail":  "nativeRef=960x540 gameClient=960x540"
+                                        },
+                                        {
+                                            "id":  "game-inside-centered-hostArea",
+                                            "ok":  true,
+                                            "detail":  "inside=True centered=True samePx=True rel=0/0/0/0 clamp=False"
+                                        },
+                                        {
+                                            "id":  "host-within-workarea",
+                                            "ok":  true,
+                                            "detail":  "work=0,0,1920,1080 host=472,251,976,578"
+                                        }
+                                    ],
+                   "post-align-2":  [
+                                        {
+                                            "id":  "host-total-border-plus-area-DIP",
+                                            "ok":  true,
+                                            "detail":  "hostDip=976x578 areaDip=960x540 delta=16x38 expected=16x38 DIP"
+                                        },
+                                        {
+                                            "id":  "hostArea-equals-gameClient-1to1",
+                                            "ok":  true,
+                                            "detail":  "hostArea=960x540 gameClient=960x540 nativeRef=960x540 clamp=False"
+                                        },
+                                        {
+                                            "id":  "gameClient-equals-nativeRef",
+                                            "ok":  true,
+                                            "detail":  "nativeRef=960x540 gameClient=960x540"
+                                        },
+                                        {
+                                            "id":  "game-inside-centered-hostArea",
+                                            "ok":  true,
+                                            "detail":  "inside=True centered=True samePx=True rel=0/0/0/0 clamp=False"
+                                        },
+                                        {
+                                            "id":  "host-within-workarea",
+                                            "ok":  true,
+                                            "detail":  "work=0,0,1920,1080 host=472,251,976,578"
+                                        }
+                                    ],
+                   "post-relayout-align":  [
+                                               {
+                                                   "id":  "host-total-border-plus-area-DIP",
+                                                   "ok":  true,
+                                                   "detail":  "hostDip=976x578 areaDip=960x540 delta=16x38 expected=16x38 DIP"
+                                               },
+                                               {
+                                                   "id":  "hostArea-equals-gameClient-1to1",
+                                                   "ok":  true,
+                                                   "detail":  "hostArea=960x540 gameClient=960x540 nativeRef=960x540 clamp=False"
+                                               },
+                                               {
+                                                   "id":  "gameClient-equals-nativeRef",
+                                                   "ok":  true,
+                                                   "detail":  "nativeRef=960x540 gameClient=960x540"
+                                               },
+                                               {
+                                                   "id":  "game-inside-centered-hostArea",
+                                                   "ok":  true,
+                                                   "detail":  "inside=True centered=True samePx=True rel=0/0/0/0 clamp=False"
+                                               },
+                                               {
+                                                   "id":  "host-within-workarea",
+                                                   "ok":  true,
+                                                   "detail":  "work=0,0,1920,1080 host=472,251,976,578"
+                                               }
+                                           ],
+                   "post-reembed-align":  [
+                                              {
+                                                  "id":  "host-total-border-plus-area-DIP",
+                                                  "ok":  true,
+                                                  "detail":  "hostDip=976x578 areaDip=960x540 delta=16x38 expected=16x38 DIP"
+                                              },
+                                              {
+                                                  "id":  "hostArea-equals-gameClient-1to1",
+                                                  "ok":  true,
+                                                  "detail":  "hostArea=960x540 gameClient=960x540 nativeRef=960x540 clamp=False"
+                                              },
+                                              {
+                                                  "id":  "gameClient-equals-nativeRef",
+                                                  "ok":  true,
+                                                  "detail":  "nativeRef=960x540 gameClient=960x540"
+                                              },
+                                              {
+                                                  "id":  "game-inside-centered-hostArea",
+                                                  "ok":  true,
+                                                  "detail":  "inside=True centered=True samePx=True rel=0/0/0/0 clamp=False"
+                                              },
+                                              {
+                                                  "id":  "host-within-workarea",
+                                                  "ok":  true,
+                                                  "detail":  "work=0,0,1920,1080 host=472,251,976,578"
+                                              }
+                                          ],
+                   "post-move-align":  [
+                                           {
+                                               "id":  "host-total-border-plus-area-DIP",
+                                               "ok":  true,
+                                               "detail":  "hostDip=976x578 areaDip=960x540 delta=16x38 expected=16x38 DIP"
+                                           },
+                                           {
+                                               "id":  "hostArea-equals-gameClient-1to1",
+                                               "ok":  true,
+                                               "detail":  "hostArea=960x540 gameClient=960x540 nativeRef=960x540 clamp=False"
+                                           },
+                                           {
+                                               "id":  "gameClient-equals-nativeRef",
+                                               "ok":  true,
+                                               "detail":  "nativeRef=960x540 gameClient=960x540"
+                                           },
+                                           {
+                                               "id":  "game-inside-centered-hostArea",
+                                               "ok":  true,
+                                               "detail":  "inside=True centered=True samePx=True rel=0/0/0/0 clamp=False"
+                                           },
+                                           {
+                                               "id":  "host-within-workarea",
+                                               "ok":  true,
+                                               "detail":  "work=0,0,1920,1080 host=472,251,976,578"
+                                           }
+                                       ],
+                   "host-log":  [
+                                    {
+                                        "id":  "align-log-emitted",
+                                        "ok":  false,
+                                        "detail":  "; clampFinal=False"
+                                    }
+                                ]
+               },
+    "close":  {
+                  "action":  "host-WM_CLOSE 0x160FD6 sent=True",
+                  "at":  "2026-12-24T01:31:55.389+08:00",
+                  "gamePidsBefore":  [
+                                         38576
+                                     ],
+                  "appAliveBefore":  true,
+                  "gameGoneMs":  578,
+                  "hostGoneMs":  873,
+                  "mainForegroundMs":  764,
+                  "returnedToMain":  true,
+                  "foregroundAfterOwnPid":  true,
+                  "observeMs":  878,
+                  "foregroundInfo":  "0xE017E pid=39452 title=GTBox — 游戏翻译工作台"
+              },
+    "after":  {
+                  "appAlive":  true,
+                  "appPid":  39452,
+                  "oldHostWindowsAlive":  [
+
+                                          ],
+                  "mainForeground":  true,
+                  "foregroundAfter":  "0xE017E pid=39452 title=GTBox — 游戏翻译工作台",
+                  "residualGamePids":  [
+
+                                       ]
+              },
+    "alignmentLogLines":  [
+
+                          ],
+    "hFileVersion":  "1.87.57.0",
+    "hProductVersion":  "1.87.57+487246bb20968892170db5a5bccccdf30f904c7e",
+    "nativeRef":  {
+                      "client":  [
+                                     960,
+                                     540
+                                 ],
+                      "rect":  [
+                                   464,
+                                   219,
+                                   976,
+                                   579
+                               ],
+                      "aspect":  1.7778
+                  }
+}

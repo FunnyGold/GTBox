@@ -1,0 +1,474 @@
+{
+  "task": "Round41 supplement: H1.87.57 + UTW Kuros real warm align",
+  "verifier": "wolf-robust-round28",
+  "appPid": 40864,
+  "hBefore": {
+    "path": "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "length": 72155499,
+    "lastWriteTime": "2026-12-24T01:03:36.0000000+08:00",
+    "fileVersion": "1.87.57.0",
+    "productVersion": "1.87.57+487246bb20968892170db5a5bccccdf30f904c7e",
+    "sha256": "A2002F70E9FA38FCFAC044C81B4C03DCD25D1137A33B423A683FFC97F762B7C1"
+  },
+  "actions": [
+    {
+      "name": "align-resolution",
+      "target": "对齐游戏分辨率",
+      "clicked": true,
+      "point": {
+        "y": 371,
+        "w": 96,
+        "h": 22,
+        "type": "Text",
+        "x": 1218
+      }
+    },
+    {
+      "name": "align-again-idempotent",
+      "target": "对齐游戏分辨率",
+      "clicked": true,
+      "point": {
+        "y": 370,
+        "w": 96,
+        "h": 22,
+        "type": "Text",
+        "x": 1346
+      }
+    },
+    {
+      "name": "force-relayout",
+      "target": "强制重排",
+      "clicked": true,
+      "point": {
+        "y": 370,
+        "w": 96,
+        "h": 22,
+        "type": "Text",
+        "x": 1590
+      }
+    },
+    {
+      "name": "detach",
+      "target": "脱离窗口",
+      "clicked": true,
+      "point": {
+        "y": 370,
+        "w": 96,
+        "h": 22,
+        "type": "Text",
+        "x": 1468
+      }
+    },
+    {
+      "name": "reembed",
+      "target": "重新嵌入",
+      "clicked": true,
+      "point": {
+        "y": 328,
+        "w": 96,
+        "h": 22,
+        "type": "Text",
+        "x": 1590
+      }
+    },
+    {
+      "name": "align-after-reembed",
+      "target": "对齐游戏分辨率",
+      "clicked": true,
+      "point": {
+        "y": 370,
+        "w": 96,
+        "h": 22,
+        "type": "Text",
+        "x": 1346
+      }
+    },
+    {
+      "name": "move-host-for-realign",
+      "target": "SetWindowPos host 60,40 NOSIZE|NOZORDER|NOACTIVATE",
+      "moved": true
+    },
+    {
+      "name": "align-after-move",
+      "target": "对齐游戏分辨率",
+      "clicked": true,
+      "point": {
+        "y": 301,
+        "w": 96,
+        "h": 22,
+        "type": "Text",
+        "x": 1214
+      }
+    }
+  ],
+  "overlay": {
+    "opened": true
+  },
+  "stages": {
+    "initial": {
+      "hostRect": [
+        320,
+        110,
+        1280,
+        860
+      ],
+      "zoomed": false,
+      "staticRect": [
+        328,
+        140,
+        1264,
+        822
+      ],
+      "gameRect": [
+        328,
+        208,
+        1264,
+        686
+      ],
+      "gameClient": [
+        1264,
+        686
+      ],
+      "rel": [
+        [
+          0,
+          68,
+          0,
+          68
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    },
+    "aligned": {
+      "hostRect": [
+        192,
+        109,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameClient": [
+        1520,
+        825
+      ],
+      "rel": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    },
+    "aligned-again": {
+      "hostRect": [
+        192,
+        109,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameClient": [
+        1520,
+        825
+      ],
+      "rel": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    },
+    "after-align-relayout": {
+      "hostRect": [
+        192,
+        109,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameClient": [
+        1520,
+        825
+      ],
+      "rel": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    },
+    "detached": {
+      "hostRect": [
+        192,
+        109,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameRect": null,
+      "gameClient": null,
+      "rel": [
+        null
+      ],
+      "inside": null,
+      "centered": null,
+      "gameTopLevel": [
+        {
+          "hwnd": "0x1000EA2",
+          "pid": 17384,
+          "cls": "UnrealWindow",
+          "title": "UTW_Gothic  ",
+          "topLevel": true,
+          "parent": "0x0",
+          "style": "0x94000000",
+          "rect": [
+            80,
+            80,
+            1520,
+            825
+          ],
+          "client": [
+            1520,
+            825
+          ]
+        }
+      ]
+    },
+    "reembedded": {
+      "hostRect": [
+        192,
+        109,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameClient": [
+        1520,
+        825
+      ],
+      "rel": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    },
+    "aligned-after-reembed": {
+      "hostRect": [
+        192,
+        109,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameClient": [
+        1520,
+        825
+      ],
+      "rel": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    },
+    "moved-away": {
+      "hostRect": [
+        60,
+        40,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        68,
+        70,
+        1520,
+        825
+      ],
+      "gameRect": [
+        68,
+        70,
+        1520,
+        825
+      ],
+      "gameClient": [
+        1520,
+        825
+      ],
+      "rel": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    },
+    "aligned-after-move": {
+      "hostRect": [
+        192,
+        109,
+        1536,
+        863
+      ],
+      "zoomed": false,
+      "staticRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameRect": [
+        200,
+        139,
+        1520,
+        825
+      ],
+      "gameClient": [
+        1520,
+        825
+      ],
+      "rel": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "inside": true,
+      "centered": true,
+      "gameTopLevel": null
+    }
+  },
+  "close": {
+    "mode": "host-WM_CLOSE",
+    "sent": true,
+    "gameGoneMs": 2741,
+    "hostGoneMs": 3041,
+    "mainForegroundMs": 3056
+  },
+  "after": {
+    "residualBeforeCleanup": [],
+    "appAlive": true,
+    "residualGame": [],
+    "mainAfter": {
+      "visible": true,
+      "iconic": false,
+      "isForeground": true,
+      "rect": [
+        320,
+        110,
+        1280,
+        860
+      ],
+      "title": "GTBox — 游戏翻译工作台"
+    },
+    "foregroundAfter": {
+      "pid": 40864,
+      "process": "GTBox",
+      "title": "GTBox — 游戏翻译工作台"
+    }
+  },
+  "finally": {
+    "cleanedAt": "2026-12-24T01:32:56.0178076+08:00",
+    "leftoverGtboxGameAny": []
+  },
+  "error": ""
+}
