@@ -34,5 +34,9 @@
 - **静态安全跳过未运行**：**対魔忍官中**（`合集\老画风\[Gal.官中] 对魔忍风雪-対魔忍ユキカゼ`）目录含LocaleEmulator.dll/LELoaderDll.dll/plugin/MToolData_/.bak/patch.xp3 1.9GB→第三方locale+MTool注入repack；**対魔忍雪风2 AnimationDL**含VinosPlayer.exe+CefSharp/CEF/widevinecdmadapter/data.pkg1.34GB/VinosPlayer.application+“严禁商业仅供日语学习”→CEF在线播放器/安装器式/DRM组件、联网需求不明；均按可疑/非纯本地跳过未执行。OkazuMaker/八星帝HSP/SiNiSistar2沿前轮跳过；WOLF由generic同轮测本代理未碰；已测样本不重复。未选其他可疑样本。
 - **未验**：两成功样本仅到首屏，未点NewGame/Continue/Load/Config/Extra/Exit或Language English、未进正文/未验翻译/存档/缩放/输入法/长稳；Unison日文标题OCR有噪声；UTW Deborah只语言首屏（暗色但OCR可读、CPU持续不判黑屏冻结）、未下一步、冷启慢/私内存大、强杀树；未人工目视；无副本/无额外备份。
 
-## 3. 最终交付（待构建补齐）
-- 版本1.87.45；**产品源码无改动**（仅版本号7文件）+ tools/报告/证据。未改H真实库/未复制/未额外备份/未push/未Release/未签名（上次GitHub授权已用，本轮无新授权）。待主代理构建/安装H/selftest/UIA/commit/镜像同步；**H工作根dist仅留1.87.45；镜像当前1.87.40–44五版满上限，新增1.87.45后必须删最旧1.87.40，保留1.87.41–1.87.45五版**。
+
+## 3. 最终交付记录（2026-12-23 13:29）
+- 提交 `588ddd58ab22559f26fb389a14abd800b3ebcb84`（1.87.45；docs收尾提交后续补记）。**产品源码无改动**（仅7个版本号文件 + tools/报告/证据：`run-wolf-other29.ps1`/`run-wolf-shrink29.ps1`、`run-actual-generic19.ps1`、round29/round20证据、报告与发布说明）。
+- H安装版（Setup来自干净588ddd58）：GUI/CLI **1.87.45+588ddd58ab22559f26fb389a14abd800b3ebcb84**；**H selftest 首次1514/1514 PASS exit0**（`H:\File\DeepSeek\gtbox-audit-20261224\h18745-selftest\logs\selftest-20261223-132636.log`，与1.87.43/44同产品源码）；H库**80条/失效0**；H发布UIA **95/95 PASS、6/6页、exit0**（`round49-uia-smoke-H18745`一次通过）。
+- 产物：GTBox-1.87.45-Setup.exe **95,845,026B（91.4MB）**；zip **105,095,856B（100MB）**；瘦身排除docs/evidence。**H工作根dist已清旧1.87.44部件，只留1.87.45（1版）**；**镜像 `E:\LinShi\AI\DSH\软件\GTBox\dist` 已删最旧1.87.40，保留 1.87.41 / 1.87.42 / 1.87.43 / 1.87.44 / 1.87.45 共5版（前5版上限）**，最新1.87.45包已复制；镜像git随后ff-only到H仓库docs收尾提交；**本轮未push GitHub/未Release/未签名**（上次授权已用，无新授权；GitHub公开最新仍v1.87.44、远端main仍c6a67c54；本地dist gtbox-update.json仍指向公开v1.87.44清单，1.87.45未对外发布）。
+- 本轮真实改动：UTW Deborah自身写4个`.sentry-native`遥测文件、Unison自写settings.xml/global0.mcdat、WOLF Ruins自写Game.ini（日区hook另写日本語_受領.txt）；均按规则未备份/未回滚/未编辑；真实WOLF var样本裸启/日区证据见报告；无副本/无额外备份；未改H真实库。H1.87.45最终仅H selftest首次/UIA/版本确认，未用最终H重跑游戏（产品源码与已实际H验证的1.87.44/1.87.43相同）。
