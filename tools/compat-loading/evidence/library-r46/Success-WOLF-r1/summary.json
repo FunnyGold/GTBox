@@ -1,0 +1,378 @@
+{
+    "verifier":  "r45-startup-loading",
+    "mode":  "Success",
+    "engine":  "WOLF",
+    "round":  "1",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T05:51:59.381+08:00",
+    "envOverride":  "",
+    "checks":  [
+                   {
+                       "id":  "loading-window-visible-with-stage-progress-cancel",
+                       "ok":  true,
+                       "detail":  "firstLoading ms=1163 title=\u0027GTBox · 启动加载\u0027 rect=720,416,480,248 onScreen=True stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 cancel=取消启动|enabled=True mainVisible=True"
+                   },
+                   {
+                       "id":  "nativehost-not-on-screen-while-loading",
+                       "ok":  true,
+                       "detail":  "hostOnScreenDuringLoading=False firstLoading.hostOnScreen=False firstLoading.hostWindows="
+                   },
+                   {
+                       "id":  "loading-stages-or-progress-changed",
+                       "ok":  true,
+                       "detail":  "distinctStages=[启动游戏并等待主窗口… | 等待游戏画面稳定…] stageEvents=1163ms:启动游戏并等待主窗口…@30; 6646ms:等待游戏画面稳定…@80"
+                   },
+                   {
+                       "id":  "loading-closed-and-nativehost-visible-onscreen-after-ready",
+                       "ok":  true,
+                       "detail":  "hostOnScreenFirstMs=8467 loadingClosedMs=8467 loadingClosedAfterHostMs=0 finalLoading=False host=GTBox · 変態兎頭巾 rect=320,110,1280,860"
+                   },
+                   {
+                       "id":  "ready-host-overlay-visible-has-endgame",
+                       "ok":  true,
+                       "detail":  "overlayVisibleAfterObserve=True names=[GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]"
+                   },
+                   {
+                       "id":  "ready-host-align-1to1",
+                       "ok":  true,
+                       "detail":  "aligned=472,251,976,578 area=480,281,960,540 game=480,281,960,540,960,540 inside=True centered=True samePx=True namesHasEnd=True"
+                   },
+                   {
+                       "id":  "normal-close-ends-own-game-returns-main-resid0",
+                       "ok":  true,
+                       "detail":  "sent=True gameGoneMs=836 hostGoneMs=836 mainFgMs=836 appAlive=True residual=[]"
+                   }
+               ],
+    "observe":  {
+                    "loaderShownMs":  1163,
+                    "loadingClosedMs":  8467,
+                    "hostOnScreenFirstMs":  8467,
+                    "gameFirstMs":  1163,
+                    "totalObserveMs":  10222,
+                    "loadingClosedAfterHostMs":  0,
+                    "hostOnScreenDuringLoading":  false,
+                    "stages":  [
+                                   {
+                                       "ms":  1163,
+                                       "stage":  "启动游戏并等待主窗口…",
+                                       "progress":  30
+                                   },
+                                   {
+                                       "ms":  6646,
+                                       "stage":  "等待游戏画面稳定…",
+                                       "progress":  80
+                                   }
+                               ],
+                    "hostWindow":  {
+                                       "hwnd":  "0x140ABA",
+                                       "title":  "GTBox · 変態兎頭巾",
+                                       "rect":  [
+                                                    320,
+                                                    110,
+                                                    1280,
+                                                    860
+                                                ]
+                                   },
+                    "overlayVisible":  true,
+                    "loadingShotSaved":  true,
+                    "readyShotSaved":  true,
+                    "timedOut":  false,
+                    "firstLoading":  {
+                                         "ms":  1163,
+                                         "loading":  "GTBox · 启动加载",
+                                         "rect":  [
+                                                      720,
+                                                      416,
+                                                      480,
+                                                      248
+                                                  ],
+                                         "stage":  "启动游戏并等待主窗口…",
+                                         "progress":  30,
+                                         "cancelButton":  {
+                                                              "name":  "取消启动",
+                                                              "aid":  "LoadingCancelButton",
+                                                              "type":  "Button",
+                                                              "cls":  "Button",
+                                                              "enabled":  true,
+                                                              "left":  1086,
+                                                              "top":  616,
+                                                              "width":  96,
+                                                              "height":  32
+                                                          },
+                                         "texts":  [
+                                                       "GTBox · 启动加载",
+                                                       "关闭加载窗口",
+                                                       "×",
+                                                       "変態兎頭巾",
+                                                       "启动游戏并等待主窗口…",
+                                                       "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                                       "取消启动"
+                                                   ],
+                                         "hostOnScreen":  false,
+                                         "mainVisible":  true,
+                                         "loadingIsForeground":  false,
+                                         "foregroundIsMain":  false,
+                                         "foregroundHwnd":  "0x4009EA"
+                                     },
+                    "timeline":  [
+                                     {
+                                         "ms":  7785,
+                                         "loading":  true,
+                                         "loadingTitle":  "GTBox · 启动加载",
+                                         "loadingRect":  [
+                                                             720,
+                                                             416,
+                                                             480,
+                                                             248
+                                                         ],
+                                         "stage":  "",
+                                         "progress":  null,
+                                         "cancelButton":  null,
+                                         "loadingTexts":  {
+
+                                                          },
+                                         "hostVisible":  true,
+                                         "hostOnScreen":  false,
+                                         "hostWindows":  [
+                                                             {
+                                                                 "title":  "GTBox · 変態兎頭巾",
+                                                                 "rect":  [
+                                                                              -32000,
+                                                                              -32000,
+                                                                              1280,
+                                                                              860
+                                                                          ],
+                                                                 "hwnd":  "0x140ABA"
+                                                             }
+                                                         ],
+                                         "hostOnScreenWindows":  [
+
+                                                                 ],
+                                         "mainVisible":  true,
+                                         "overlayVisible":  false,
+                                         "loadingIsForeground":  false,
+                                         "foregroundIsMain":  false,
+                                         "foregroundHwnd":  "0x300568",
+                                         "gamePids":  [
+                                                          21016
+                                                      ],
+                                         "workArea":  [
+                                                          0,
+                                                          0,
+                                                          1920,
+                                                          1080
+                                                      ]
+                                     },
+                                     {
+                                         "ms":  8467,
+                                         "loading":  false,
+                                         "loadingTitle":  "",
+                                         "loadingRect":  null,
+                                         "stage":  "",
+                                         "progress":  null,
+                                         "cancelButton":  null,
+                                         "loadingTexts":  {
+
+                                                          },
+                                         "hostVisible":  true,
+                                         "hostOnScreen":  true,
+                                         "hostWindows":  [
+                                                             {
+                                                                 "title":  "GTBox · 変態兎頭巾",
+                                                                 "rect":  [
+                                                                              320,
+                                                                              110,
+                                                                              1280,
+                                                                              860
+                                                                          ],
+                                                                 "hwnd":  "0x140ABA"
+                                                             }
+                                                         ],
+                                         "hostOnScreenWindows":  [
+                                                                     {
+                                                                         "title":  "GTBox · 変態兎頭巾",
+                                                                         "rect":  [
+                                                                                      320,
+                                                                                      110,
+                                                                                      1280,
+                                                                                      860
+                                                                                  ],
+                                                                         "hwnd":  "0x140ABA"
+                                                                     }
+                                                                 ],
+                                         "mainVisible":  true,
+                                         "overlayVisible":  true,
+                                         "loadingIsForeground":  false,
+                                         "foregroundIsMain":  false,
+                                         "foregroundHwnd":  "0x300568",
+                                         "gamePids":  [
+                                                          21016
+                                                      ],
+                                         "workArea":  [
+                                                          0,
+                                                          0,
+                                                          1920,
+                                                          1080
+                                                      ]
+                                     }
+                                 ]
+                },
+    "overlay":  {
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "変態兎頭巾",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "hasEndGame":  true,
+                    "hasDisconnect":  false,
+                    "mode":  "align",
+                    "aligned":  [
+                                    472,
+                                    251,
+                                    976,
+                                    578
+                                ],
+                    "area":  [
+                                 480,
+                                 281,
+                                 960,
+                                 540
+                             ],
+                    "game":  [
+                                 480,
+                                 281,
+                                 960,
+                                 540,
+                                 960,
+                                 540
+                             ],
+                    "inside":  true,
+                    "centered":  true,
+                    "samePx":  true,
+                    "gamePid":  21016,
+                    "alignOK":  true,
+                    "defaultOK":  null,
+                    "clicked":  true,
+                    "closeSent":  true,
+                    "gameGoneMs":  836,
+                    "hostGoneMs":  836,
+                    "mainForegroundMs":  836,
+                    "appAlive":  true,
+                    "residualPids":  [
+
+                                     ],
+                    "cleanup":  {
+
+                                }
+                },
+    "aligned":  {
+                    "gamePid":  21016,
+                    "hasDisconnect":  false,
+                    "defaultOK":  null,
+                    "residualPids":  [
+
+                                     ],
+                    "hasEndGame":  true,
+                    "area":  [
+                                 480,
+                                 281,
+                                 960,
+                                 540
+                             ],
+                    "inside":  true,
+                    "gameGoneMs":  836,
+                    "closeSent":  true,
+                    "alignOK":  true,
+                    "samePx":  true,
+                    "aligned":  [
+                                    472,
+                                    251,
+                                    976,
+                                    578
+                                ],
+                    "centered":  true,
+                    "names":  [
+                                  "GTBOX · 运行覆盖层",
+                                  "変態兎頭巾",
+                                  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                  "关闭 ×",
+                                  "运行",
+                                  "状态",
+                                  "修改",
+                                  "日志",
+                                  "应用译文",
+                                  "还原最近备份",
+                                  "重新嵌入",
+                                  "对齐游戏分辨率",
+                                  "跟随宿主面板",
+                                  "脱离窗口",
+                                  "强制重排",
+                                  "截图",
+                                  "结束游戏",
+                                  "关闭宿主",
+                                  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                              ],
+                    "game":  [
+                                 480,
+                                 281,
+                                 960,
+                                 540,
+                                 960,
+                                 540
+                             ],
+                    "appAlive":  true,
+                    "hostGoneMs":  836,
+                    "mainForegroundMs":  836,
+                    "mode":  "align"
+                },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGtbox":  [
+
+                                   ],
+                    "otherGame":  [
+
+                                  ]
+                },
+    "logTimeoutHit":  false,
+    "events":  [
+                   "05:52:01.126 [Success-WOLF-r1] H=1.87.61+b2f961c7b2b8c92b0047bae6ac92bb0c16b24695 sha=E671D70953614E8428266B060E5C98411FC175419B98AE5FF7DDAB0C286597EA envOverride=\u0027\u0027",
+                   "05:52:04.105 [Success-WOLF-r1] H PID=11576 main=0x110A92",
+                   "05:52:16.166 CHECK loading-window-visible-with-stage-progress-cancel=True :: firstLoading ms=1163 title=\u0027GTBox · 启动加载\u0027 rect=720,416,480,248 onScreen=True stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 cancel=取消启动|enabled=True mainVisible=True",
+                   "05:52:16.171 CHECK nativehost-not-on-screen-while-loading=True :: hostOnScreenDuringLoading=False firstLoading.hostOnScreen=False firstLoading.hostWindows=",
+                   "05:52:16.180 CHECK loading-stages-or-progress-changed=True :: distinctStages=[启动游戏并等待主窗口… | 等待游戏画面稳定…] stageEvents=1163ms:启动游戏并等待主窗口…@30; 6646ms:等待游戏画面稳定…@80",
+                   "05:52:16.195 CHECK loading-closed-and-nativehost-visible-onscreen-after-ready=True :: hostOnScreenFirstMs=8467 loadingClosedMs=8467 loadingClosedAfterHostMs=0 finalLoading=False host=GTBox · 変態兎頭巾 rect=320,110,1280,860",
+                   "05:52:24.373 CHECK ready-host-overlay-visible-has-endgame=True :: overlayVisibleAfterObserve=True names=[GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]",
+                   "05:52:24.376 CHECK ready-host-align-1to1=True :: aligned=472,251,976,578 area=480,281,960,540 game=480,281,960,540,960,540 inside=True centered=True samePx=True namesHasEnd=True",
+                   "05:52:24.378 CHECK normal-close-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=836 hostGoneMs=836 mainFgMs=836 appAlive=True residual=[]"
+               ],
+    "finishedAt":  "2026-12-24T05:52:26.196+08:00",
+    "hMeta":  {
+                  "fileVersion":  "1.87.61.0",
+                  "productVersion":  "1.87.61+b2f961c7b2b8c92b0047bae6ac92bb0c16b24695",
+                  "sha256":  "E671D70953614E8428266B060E5C98411FC175419B98AE5FF7DDAB0C286597EA",
+                  "mtime":  "2026-12-24 05:40:32"
+              }
+}

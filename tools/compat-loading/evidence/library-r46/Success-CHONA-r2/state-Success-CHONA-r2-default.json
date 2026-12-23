@@ -1,0 +1,207 @@
+{
+    "label":  "default",
+    "at":  "2026-12-24T05:58:30.754+08:00",
+    "stageAt":  "2026-12-24T05:58:30.754+08:00",
+    "error":  "",
+    "host":  {
+                 "label":  "host",
+                 "title":  "GTBox · Chona",
+                 "cls":  "HwndWrapper[GTBox;;05e23178-2509-48bc-ab1e-b3f6f848e915]",
+                 "pid":  5668,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x71087E",
+                 "hwndValue":  7407742,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "workArea":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                 "workCenterPx":  [
+                                      960,
+                                      540
+                                  ],
+                 "centerDeltaPx":  [
+                                       0,
+                                       0
+                                   ]
+             },
+    "main":  {
+                 "label":  "main",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "",
+                 "pid":  0,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x3209DA",
+                 "hwndValue":  3279322,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false
+             },
+    "overlay":  {
+                    "hwnd":  "0x110A82",
+                    "rect":  [
+                                 1148,
+                                 194,
+                                 430,
+                                 560
+                             ],
+                    "visible":  true
+                },
+    "hostArea":  {
+                     "source":  "Win32Static",
+                     "hwnd":  "0x60AD8",
+                     "cls":  "Static",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    1264,
+                                    822
+                                ],
+                     "widthPx":  1264,
+                     "heightPx":  822,
+                     "leftPx":  328,
+                     "topPx":  140,
+                     "widthDip":  1264,
+                     "heightDip":  822
+                 },
+    "hostAreaUia":  null,
+    "game":  {
+                 "label":  "game",
+                 "title":  "Chona",
+                 "cls":  "UnityWndClass",
+                 "pid":  18488,
+                 "topLevel":  false,
+                 "parent":  "0x60AD8",
+                 "style":  "0x56000000",
+                 "hwnd":  "0x550992",
+                 "hwndValue":  5573010,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  328,
+                 "topPx":  195,
+                 "rightPx":  1592,
+                 "bottomPx":  906,
+                 "widthPx":  1264,
+                 "heightPx":  711,
+                 "clientWidthPx":  1264,
+                 "clientHeightPx":  711,
+                 "clientOriginPx":  [
+                                        328,
+                                        195
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1264,
+                 "heightDip":  711,
+                 "clientWidthDip":  1264,
+                 "clientHeightDip":  711,
+                 "centerPx":  [
+                                  960,
+                                  550
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "winRect":  [
+                                 328,
+                                 195,
+                                 1264,
+                                 711
+                             ],
+                 "client":  [
+                                1264,
+                                711
+                            ],
+                 "aspectWindow":  1.7778,
+                 "aspectClient":  1.7778,
+                 "relLeft":  0,
+                 "relTop":  55,
+                 "relRight":  0,
+                 "relBottom":  56,
+                 "insideHostArea":  true,
+                 "centeredInHostArea":  true,
+                 "samePixelsAsHostArea":  false
+             },
+    "procStats":  [
+                      {
+                          "pid":  5668,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  10.27,
+                          "wsMB":  268.2,
+                          "threads":  20
+                      },
+                      {
+                          "pid":  18488,
+                          "name":  "Chona",
+                          "responding":  true,
+                          "cpuSec":  3.12,
+                          "wsMB":  228.3,
+                          "threads":  108
+                      },
+                      {
+                          "pid":  5584,
+                          "name":  "UnityCrashHandler32",
+                          "responding":  true,
+                          "cpuSec":  0,
+                          "wsMB":  9,
+                          "threads":  6
+                      }
+                  ],
+    "nativeRef":  null,
+    "pixels":  null
+}

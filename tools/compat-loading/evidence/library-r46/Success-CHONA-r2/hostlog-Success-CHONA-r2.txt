@@ -1,0 +1,8 @@
+[05:58:05] INFO  启动加载窗已启用：Topmost=True，全局Esc热键注册=True
+[05:58:05] INFO  [接管检查] 扫描 248 个进程，可读路径 231，同名 0，未命中 Chona.exe
+[05:58:05] INFO  [启动器追踪] 启动前快照：可见进程 248 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+[05:58:05] INFO  [启动器追踪] 发现本次新出现的同根进程 PID=5584 parent=18488 路径=E:\Other\Game\合集\NTRMAN合集\Chona\UnityCrashHandler32.exe → 计入本次启动归属（用于接管/清理）
+[05:58:07] INFO  Unity 启动门控：先以独立窗口加载到 “TITLE_CG created” 再嵌入（log=C:\Users\Administrator\AppData\LocalLow\NTRMAN\Chona\Player.log，保底 45s）
+[05:58:21] INFO  Unity 启动门控：Player.log 已出现 “TITLE_CG created”（14.5s，归还前台 0 次），600ms 后转入嵌入。
+[05:58:21] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理
+[05:58:24] INFO  启动加载完成：宿主已显示（Chona，窗口 1280×860 DIP，位置 320,110）。

@@ -1,0 +1,253 @@
+[
+    true,
+    {
+        "inject":  {
+                       "clicked":  true,
+                       "at":  "2026-12-24T05:52:05.763+08:00",
+                       "ms":  1798062725763
+                   },
+        "totalObserveMs":  10222,
+        "loaderShownMs":  1163,
+        "loadingClosedMs":  8467,
+        "hostOnScreenFirstMs":  8467,
+        "gameFirstMs":  1163,
+        "loadingClosedAfterHostMs":  0,
+        "hostOnScreenDuringLoading":  false,
+        "firstLoading":  {
+                             "ms":  1163,
+                             "loading":  true,
+                             "loadingTitle":  "GTBox · 启动加载",
+                             "loadingRect":  [
+                                                 720,
+                                                 416,
+                                                 480,
+                                                 248
+                                             ],
+                             "stage":  "启动游戏并等待主窗口…",
+                             "progress":  30,
+                             "cancelButton":  {
+                                                  "name":  "取消启动",
+                                                  "aid":  "LoadingCancelButton",
+                                                  "type":  "Button",
+                                                  "cls":  "Button",
+                                                  "enabled":  true,
+                                                  "left":  1086,
+                                                  "top":  616,
+                                                  "width":  96,
+                                                  "height":  32
+                                              },
+                             "loadingTexts":  [
+                                                  "GTBox · 启动加载",
+                                                  "关闭加载窗口",
+                                                  "×",
+                                                  "変態兎頭巾",
+                                                  "启动游戏并等待主窗口…",
+                                                  "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                                  "取消启动"
+                                              ],
+                             "hostVisible":  false,
+                             "hostOnScreen":  false,
+                             "hostWindows":  [
+
+                                             ],
+                             "hostOnScreenWindows":  [
+
+                                                     ],
+                             "mainVisible":  true,
+                             "overlayVisible":  false,
+                             "loadingIsForeground":  false,
+                             "foregroundIsMain":  false,
+                             "foregroundHwnd":  "0x4009EA",
+                             "gamePids":  [
+                                              21016
+                                          ],
+                             "workArea":  [
+                                              0,
+                                              0,
+                                              1920,
+                                              1080
+                                          ]
+                         },
+        "stages":  [
+                       {
+                           "ms":  1163,
+                           "stage":  "启动游戏并等待主窗口…",
+                           "progress":  30
+                       },
+                       {
+                           "ms":  6646,
+                           "stage":  "等待游戏画面稳定…",
+                           "progress":  80
+                       }
+                   ],
+        "timeline":  [
+                         {
+                             "ms":  7785,
+                             "loading":  true,
+                             "loadingTitle":  "GTBox · 启动加载",
+                             "loadingRect":  [
+                                                 720,
+                                                 416,
+                                                 480,
+                                                 248
+                                             ],
+                             "stage":  "",
+                             "progress":  null,
+                             "cancelButton":  null,
+                             "loadingTexts":  {
+
+                                              },
+                             "hostVisible":  true,
+                             "hostOnScreen":  false,
+                             "hostWindows":  [
+                                                 {
+                                                     "title":  "GTBox · 変態兎頭巾",
+                                                     "rect":  [
+                                                                  -32000,
+                                                                  -32000,
+                                                                  1280,
+                                                                  860
+                                                              ],
+                                                     "hwnd":  "0x140ABA"
+                                                 }
+                                             ],
+                             "hostOnScreenWindows":  [
+
+                                                     ],
+                             "mainVisible":  true,
+                             "overlayVisible":  false,
+                             "loadingIsForeground":  false,
+                             "foregroundIsMain":  false,
+                             "foregroundHwnd":  "0x300568",
+                             "gamePids":  [
+                                              21016
+                                          ],
+                             "workArea":  [
+                                              0,
+                                              0,
+                                              1920,
+                                              1080
+                                          ]
+                         },
+                         {
+                             "ms":  8467,
+                             "loading":  false,
+                             "loadingTitle":  "",
+                             "loadingRect":  null,
+                             "stage":  "",
+                             "progress":  null,
+                             "cancelButton":  null,
+                             "loadingTexts":  {
+
+                                              },
+                             "hostVisible":  true,
+                             "hostOnScreen":  true,
+                             "hostWindows":  [
+                                                 {
+                                                     "title":  "GTBox · 変態兎頭巾",
+                                                     "rect":  [
+                                                                  320,
+                                                                  110,
+                                                                  1280,
+                                                                  860
+                                                              ],
+                                                     "hwnd":  "0x140ABA"
+                                                 }
+                                             ],
+                             "hostOnScreenWindows":  [
+                                                         {
+                                                             "title":  "GTBox · 変態兎頭巾",
+                                                             "rect":  [
+                                                                          320,
+                                                                          110,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                             "hwnd":  "0x140ABA"
+                                                         }
+                                                     ],
+                             "mainVisible":  true,
+                             "overlayVisible":  true,
+                             "loadingIsForeground":  false,
+                             "foregroundIsMain":  false,
+                             "foregroundHwnd":  "0x300568",
+                             "gamePids":  [
+                                              21016
+                                          ],
+                             "workArea":  [
+                                              0,
+                                              0,
+                                              1920,
+                                              1080
+                                          ]
+                         }
+                     ],
+        "finalSample":  {
+                            "ms":  9116,
+                            "loading":  false,
+                            "loadingTitle":  "",
+                            "loadingRect":  null,
+                            "stage":  "",
+                            "progress":  null,
+                            "cancelButton":  null,
+                            "loadingTexts":  {
+
+                                             },
+                            "hostVisible":  true,
+                            "hostOnScreen":  true,
+                            "hostWindows":  [
+                                                {
+                                                    "title":  "GTBox · 変態兎頭巾",
+                                                    "rect":  [
+                                                                 320,
+                                                                 110,
+                                                                 1280,
+                                                                 860
+                                                             ],
+                                                    "hwnd":  "0x140ABA"
+                                                }
+                                            ],
+                            "hostOnScreenWindows":  [
+                                                        {
+                                                            "title":  "GTBox · 変態兎頭巾",
+                                                            "rect":  [
+                                                                         320,
+                                                                         110,
+                                                                         1280,
+                                                                         860
+                                                                     ],
+                                                            "hwnd":  "0x140ABA"
+                                                        }
+                                                    ],
+                            "mainVisible":  true,
+                            "overlayVisible":  true,
+                            "loadingIsForeground":  false,
+                            "foregroundIsMain":  false,
+                            "foregroundHwnd":  "0x300568",
+                            "gamePids":  [
+                                             21016
+                                         ],
+                            "workArea":  [
+                                             0,
+                                             0,
+                                             1920,
+                                             1080
+                                         ]
+                        },
+        "hostVisibleAfter":  true,
+        "hostWindow":  {
+                           "hwnd":  "0x140ABA",
+                           "title":  "GTBox · 変態兎頭巾",
+                           "rect":  [
+                                        320,
+                                        110,
+                                        1280,
+                                        860
+                                    ]
+                       },
+        "overlayVisible":  true,
+        "loadingShotSaved":  true,
+        "readyShotSaved":  true,
+        "timedOut":  false
+    }
+]

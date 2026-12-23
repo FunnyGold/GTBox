@@ -1,0 +1,199 @@
+{
+    "label":  "default",
+    "at":  "2026-12-24T05:53:15.677+08:00",
+    "stageAt":  "2026-12-24T05:53:15.677+08:00",
+    "error":  "",
+    "host":  {
+                 "label":  "host",
+                 "title":  "GTBox · TheHeroine-0.1.6.5-pc",
+                 "cls":  "HwndWrapper[GTBox;;37c6872a-6d86-45db-a0eb-78846f272f0a]",
+                 "pid":  16716,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x3D088C",
+                 "hwndValue":  3999884,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "workArea":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                 "workCenterPx":  [
+                                      960,
+                                      540
+                                  ],
+                 "centerDeltaPx":  [
+                                       0,
+                                       0
+                                   ]
+             },
+    "main":  {
+                 "label":  "main",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "",
+                 "pid":  0,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x2A0A88",
+                 "hwndValue":  2755208,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false
+             },
+    "overlay":  {
+                    "hwnd":  "0x120AB6",
+                    "rect":  [
+                                 1148,
+                                 194,
+                                 430,
+                                 560
+                             ],
+                    "visible":  true
+                },
+    "hostArea":  {
+                     "source":  "Win32Static",
+                     "hwnd":  "0x3F09BA",
+                     "cls":  "Static",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    1264,
+                                    822
+                                ],
+                     "widthPx":  1264,
+                     "heightPx":  822,
+                     "leftPx":  328,
+                     "topPx":  140,
+                     "widthDip":  1264,
+                     "heightDip":  822
+                 },
+    "hostAreaUia":  null,
+    "game":  {
+                 "label":  "game",
+                 "title":  "The Heroine\u0027s Vendetta",
+                 "cls":  "SDL_app",
+                 "pid":  13088,
+                 "topLevel":  false,
+                 "parent":  "0x3F09BA",
+                 "style":  "0x56000000",
+                 "hwnd":  "0xA0AFC",
+                 "hwndValue":  658172,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  328,
+                 "topPx":  195,
+                 "rightPx":  1592,
+                 "bottomPx":  906,
+                 "widthPx":  1264,
+                 "heightPx":  711,
+                 "clientWidthPx":  1264,
+                 "clientHeightPx":  711,
+                 "clientOriginPx":  [
+                                        328,
+                                        195
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1264,
+                 "heightDip":  711,
+                 "clientWidthDip":  1264,
+                 "clientHeightDip":  711,
+                 "centerPx":  [
+                                  960,
+                                  550
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "winRect":  [
+                                 328,
+                                 195,
+                                 1264,
+                                 711
+                             ],
+                 "client":  [
+                                1264,
+                                711
+                            ],
+                 "aspectWindow":  1.7778,
+                 "aspectClient":  1.7778,
+                 "relLeft":  0,
+                 "relTop":  55,
+                 "relRight":  0,
+                 "relBottom":  56,
+                 "insideHostArea":  true,
+                 "centeredInHostArea":  true,
+                 "samePixelsAsHostArea":  false
+             },
+    "procStats":  [
+                      {
+                          "pid":  16716,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  10.42,
+                          "wsMB":  271.3,
+                          "threads":  22
+                      },
+                      {
+                          "pid":  13088,
+                          "name":  "TheHeroine",
+                          "responding":  true,
+                          "cpuSec":  6.09,
+                          "wsMB":  888.6,
+                          "threads":  22
+                      }
+                  ],
+    "nativeRef":  null,
+    "pixels":  null
+}

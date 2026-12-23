@@ -1,0 +1,199 @@
+{
+    "label":  "default",
+    "at":  "2026-12-24T05:32:00.351+08:00",
+    "stageAt":  "2026-12-24T05:32:00.351+08:00",
+    "error":  "",
+    "host":  {
+                 "label":  "host",
+                 "title":  "GTBox · sayoko",
+                 "cls":  "HwndWrapper[GTBox;;d4e57cd3-25b7-4146-802f-43f30fd61999]",
+                 "pid":  18460,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x1F0A1C",
+                 "hwndValue":  2034204,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "workArea":  [
+                                  0,
+                                  0,
+                                  1920,
+                                  1080
+                              ],
+                 "workCenterPx":  [
+                                      960,
+                                      540
+                                  ],
+                 "centerDeltaPx":  [
+                                       0,
+                                       0
+                                   ]
+             },
+    "main":  {
+                 "label":  "main",
+                 "title":  "GTBox — 游戏翻译工作台",
+                 "cls":  "",
+                 "pid":  0,
+                 "topLevel":  false,
+                 "parent":  "",
+                 "style":  "",
+                 "hwnd":  "0x4B0886",
+                 "hwndValue":  4917382,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  320,
+                 "topPx":  110,
+                 "rightPx":  1600,
+                 "bottomPx":  970,
+                 "widthPx":  1280,
+                 "heightPx":  860,
+                 "clientWidthPx":  1280,
+                 "clientHeightPx":  860,
+                 "clientOriginPx":  [
+                                        320,
+                                        110
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1280,
+                 "heightDip":  860,
+                 "clientWidthDip":  1280,
+                 "clientHeightDip":  860,
+                 "centerPx":  [
+                                  960,
+                                  540
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false
+             },
+    "overlay":  {
+                    "hwnd":  "0x90A8C",
+                    "rect":  [
+                                 1148,
+                                 194,
+                                 430,
+                                 560
+                             ],
+                    "visible":  true
+                },
+    "hostArea":  {
+                     "source":  "Win32Static",
+                     "hwnd":  "0x3D0996",
+                     "cls":  "Static",
+                     "rect":  [
+                                  328,
+                                  140,
+                                  1264,
+                                  822
+                              ],
+                     "client":  [
+                                    1264,
+                                    822
+                                ],
+                     "widthPx":  1264,
+                     "heightPx":  822,
+                     "leftPx":  328,
+                     "topPx":  140,
+                     "widthDip":  1264,
+                     "heightDip":  822
+                 },
+    "hostAreaUia":  null,
+    "game":  {
+                 "label":  "game",
+                 "title":  "Sayoko ~ The Summer we Wished Upon the Stars ~",
+                 "cls":  "RGSS Player",
+                 "pid":  20668,
+                 "topLevel":  false,
+                 "parent":  "0x3D0996",
+                 "style":  "0x56000000",
+                 "hwnd":  "0x4F08E0",
+                 "hwndValue":  5179616,
+                 "okRect":  true,
+                 "okClient":  true,
+                 "leftPx":  422,
+                 "topPx":  140,
+                 "rightPx":  1497,
+                 "bottomPx":  962,
+                 "widthPx":  1075,
+                 "heightPx":  822,
+                 "clientWidthPx":  1075,
+                 "clientHeightPx":  822,
+                 "clientOriginPx":  [
+                                        422,
+                                        140
+                                    ],
+                 "dpi":  96,
+                 "widthDip":  1075,
+                 "heightDip":  822,
+                 "clientWidthDip":  1075,
+                 "clientHeightDip":  822,
+                 "centerPx":  [
+                                  960,
+                                  551
+                              ],
+                 "zoomed":  false,
+                 "foreground":  false,
+                 "winRect":  [
+                                 422,
+                                 140,
+                                 1075,
+                                 822
+                             ],
+                 "client":  [
+                                1075,
+                                822
+                            ],
+                 "aspectWindow":  1.3078,
+                 "aspectClient":  1.3078,
+                 "relLeft":  94,
+                 "relTop":  0,
+                 "relRight":  95,
+                 "relBottom":  0,
+                 "insideHostArea":  true,
+                 "centeredInHostArea":  true,
+                 "samePixelsAsHostArea":  false
+             },
+    "procStats":  [
+                      {
+                          "pid":  18460,
+                          "name":  "GTBox",
+                          "responding":  true,
+                          "cpuSec":  10.77,
+                          "wsMB":  270.8,
+                          "threads":  20
+                      },
+                      {
+                          "pid":  20668,
+                          "name":  "Game",
+                          "responding":  true,
+                          "cpuSec":  5.89,
+                          "wsMB":  74.2,
+                          "threads":  16
+                      }
+                  ],
+    "nativeRef":  null,
+    "pixels":  null
+}

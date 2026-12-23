@@ -1,0 +1,263 @@
+[
+    true,
+    {
+        "inject":  {
+                       "clicked":  true,
+                       "at":  "2026-12-24T05:30:48.904+08:00",
+                       "ms":  1798061448904
+                   },
+        "totalObserveMs":  21300,
+        "loaderShownMs":  1060,
+        "loadingClosedMs":  19725,
+        "hostOnScreenFirstMs":  19725,
+        "gameFirstMs":  1060,
+        "loadingClosedAfterHostMs":  0,
+        "hostOnScreenDuringLoading":  false,
+        "firstLoading":  {
+                             "ms":  1060,
+                             "loading":  true,
+                             "loadingTitle":  "GTBox · 启动加载",
+                             "loadingRect":  [
+                                                 720,
+                                                 416,
+                                                 480,
+                                                 248
+                                             ],
+                             "stage":  "启动游戏并等待主窗口…",
+                             "progress":  30,
+                             "cancelButton":  {
+                                                  "name":  "取消启动",
+                                                  "aid":  "LoadingCancelButton",
+                                                  "type":  "Button",
+                                                  "cls":  "Button",
+                                                  "enabled":  true,
+                                                  "left":  1086,
+                                                  "top":  616,
+                                                  "width":  96,
+                                                  "height":  32
+                                              },
+                             "loadingTexts":  [
+                                                  "GTBox · 启动加载",
+                                                  "关闭加载窗口",
+                                                  "×",
+                                                  "TheHeroine-0.1.6.5-pc",
+                                                  "启动游戏并等待主窗口…",
+                                                  "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                                  "取消启动"
+                                              ],
+                             "hostVisible":  false,
+                             "hostOnScreen":  false,
+                             "hostWindows":  [
+
+                                             ],
+                             "hostOnScreenWindows":  [
+
+                                                     ],
+                             "mainVisible":  true,
+                             "overlayVisible":  false,
+                             "loadingIsForeground":  true,
+                             "foregroundIsMain":  false,
+                             "foregroundHwnd":  "0x7B0A12",
+                             "gamePids":  [
+                                              13160
+                                          ],
+                             "workArea":  [
+                                              0,
+                                              0,
+                                              1920,
+                                              1080
+                                          ]
+                         },
+        "stages":  [
+                       {
+                           "ms":  1060,
+                           "stage":  "启动游戏并等待主窗口…",
+                           "progress":  30
+                       },
+                       {
+                           "ms":  15837,
+                           "stage":  "嵌入游戏窗口…",
+                           "progress":  65
+                       },
+                       {
+                           "ms":  16678,
+                           "stage":  "等待游戏启动就绪…",
+                           "progress":  80
+                       },
+                       {
+                           "ms":  18123,
+                           "stage":  "等待游戏画面稳定…",
+                           "progress":  80
+                       }
+                   ],
+        "timeline":  [
+                         {
+                             "ms":  19098,
+                             "loading":  true,
+                             "loadingTitle":  "GTBox · 启动加载",
+                             "loadingRect":  [
+                                                 720,
+                                                 416,
+                                                 480,
+                                                 248
+                                             ],
+                             "stage":  "",
+                             "progress":  null,
+                             "cancelButton":  null,
+                             "loadingTexts":  {
+
+                                              },
+                             "hostVisible":  true,
+                             "hostOnScreen":  false,
+                             "hostWindows":  [
+                                                 {
+                                                     "title":  "GTBox · TheHeroine-0.1.6.5-pc",
+                                                     "rect":  [
+                                                                  -32000,
+                                                                  -32000,
+                                                                  1280,
+                                                                  860
+                                                              ],
+                                                     "hwnd":  "0x6608B0"
+                                                 }
+                                             ],
+                             "hostOnScreenWindows":  [
+
+                                                     ],
+                             "mainVisible":  true,
+                             "overlayVisible":  false,
+                             "loadingIsForeground":  false,
+                             "foregroundIsMain":  false,
+                             "foregroundHwnd":  "0x3C0996",
+                             "gamePids":  [
+                                              13160
+                                          ],
+                             "workArea":  [
+                                              0,
+                                              0,
+                                              1920,
+                                              1080
+                                          ]
+                         },
+                         {
+                             "ms":  19725,
+                             "loading":  false,
+                             "loadingTitle":  "",
+                             "loadingRect":  null,
+                             "stage":  "",
+                             "progress":  null,
+                             "cancelButton":  null,
+                             "loadingTexts":  {
+
+                                              },
+                             "hostVisible":  true,
+                             "hostOnScreen":  true,
+                             "hostWindows":  [
+                                                 {
+                                                     "title":  "GTBox · TheHeroine-0.1.6.5-pc",
+                                                     "rect":  [
+                                                                  320,
+                                                                  110,
+                                                                  1280,
+                                                                  860
+                                                              ],
+                                                     "hwnd":  "0x6608B0"
+                                                 }
+                                             ],
+                             "hostOnScreenWindows":  [
+                                                         {
+                                                             "title":  "GTBox · TheHeroine-0.1.6.5-pc",
+                                                             "rect":  [
+                                                                          320,
+                                                                          110,
+                                                                          1280,
+                                                                          860
+                                                                      ],
+                                                             "hwnd":  "0x6608B0"
+                                                         }
+                                                     ],
+                             "mainVisible":  true,
+                             "overlayVisible":  true,
+                             "loadingIsForeground":  false,
+                             "foregroundIsMain":  false,
+                             "foregroundHwnd":  "0x3C0996",
+                             "gamePids":  [
+                                              13160
+                                          ],
+                             "workArea":  [
+                                              0,
+                                              0,
+                                              1920,
+                                              1080
+                                          ]
+                         }
+                     ],
+        "finalSample":  {
+                            "ms":  20318,
+                            "loading":  false,
+                            "loadingTitle":  "",
+                            "loadingRect":  null,
+                            "stage":  "",
+                            "progress":  null,
+                            "cancelButton":  null,
+                            "loadingTexts":  {
+
+                                             },
+                            "hostVisible":  true,
+                            "hostOnScreen":  true,
+                            "hostWindows":  [
+                                                {
+                                                    "title":  "GTBox · TheHeroine-0.1.6.5-pc",
+                                                    "rect":  [
+                                                                 320,
+                                                                 110,
+                                                                 1280,
+                                                                 860
+                                                             ],
+                                                    "hwnd":  "0x6608B0"
+                                                }
+                                            ],
+                            "hostOnScreenWindows":  [
+                                                        {
+                                                            "title":  "GTBox · TheHeroine-0.1.6.5-pc",
+                                                            "rect":  [
+                                                                         320,
+                                                                         110,
+                                                                         1280,
+                                                                         860
+                                                                     ],
+                                                            "hwnd":  "0x6608B0"
+                                                        }
+                                                    ],
+                            "mainVisible":  true,
+                            "overlayVisible":  true,
+                            "loadingIsForeground":  false,
+                            "foregroundIsMain":  false,
+                            "foregroundHwnd":  "0x3C0996",
+                            "gamePids":  [
+                                             13160
+                                         ],
+                            "workArea":  [
+                                             0,
+                                             0,
+                                             1920,
+                                             1080
+                                         ]
+                        },
+        "hostVisibleAfter":  true,
+        "hostWindow":  {
+                           "hwnd":  "0x6608B0",
+                           "title":  "GTBox · TheHeroine-0.1.6.5-pc",
+                           "rect":  [
+                                        320,
+                                        110,
+                                        1280,
+                                        860
+                                    ]
+                       },
+        "overlayVisible":  true,
+        "loadingShotSaved":  true,
+        "readyShotSaved":  true,
+        "timedOut":  false
+    }
+]

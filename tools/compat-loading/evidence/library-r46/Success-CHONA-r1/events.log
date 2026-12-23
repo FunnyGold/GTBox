@@ -1,0 +1,6 @@
+05:54:44.272 [Success-CHONA-r1] H=1.87.61+b2f961c7b2b8c92b0047bae6ac92bb0c16b24695 sha=E671D70953614E8428266B060E5C98411FC175419B98AE5FF7DDAB0C286597EA envOverride=''
+05:54:47.256 [Success-CHONA-r1] H PID=2004 main=0x1D0A60
+05:55:13.036 CHECK loading-window-visible-with-stage-progress-cancel=True :: firstLoading ms=987 title='GTBox · 启动加载' rect=720,416,480,248 onScreen=True stage='启动游戏并等待主窗口…' progress=30 cancel=取消启动|enabled=True mainVisible=True
+05:55:13.041 CHECK nativehost-not-on-screen-while-loading=True :: hostOnScreenDuringLoading=False firstLoading.hostOnScreen=False firstLoading.hostWindows=
+05:55:13.052 CHECK loading-stages-or-progress-changed=True :: distinctStages=[启动游戏并等待主窗口… | 等待游戏启动就绪…] stageEvents=987ms:启动游戏并等待主窗口…@30; 21403ms:等待游戏启动就绪…@80
+05:55:13.067 CHECK loading-closed-and-nativehost-visible-onscreen-after-ready=False :: hostOnScreenFirstMs=-1 loadingClosedMs=-1 loadingClosedAfterHostMs= finalLoading=True host=GTBox · Chona rect=-32000,-32000,1280,860

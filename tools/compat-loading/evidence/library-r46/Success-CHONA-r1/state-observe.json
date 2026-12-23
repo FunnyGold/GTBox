@@ -1,0 +1,181 @@
+[
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    {
+        "inject":  {
+                       "clicked":  true,
+                       "at":  "2026-12-24T05:54:48.857+08:00",
+                       "ms":  1798062888857
+                   },
+        "totalObserveMs":  23992,
+        "loaderShownMs":  987,
+        "loadingClosedMs":  -1,
+        "hostOnScreenFirstMs":  -1,
+        "gameFirstMs":  2695,
+        "loadingClosedAfterHostMs":  null,
+        "hostOnScreenDuringLoading":  false,
+        "firstLoading":  {
+                             "ms":  987,
+                             "loading":  true,
+                             "loadingTitle":  "GTBox · 启动加载",
+                             "loadingRect":  [
+                                                 720,
+                                                 416,
+                                                 480,
+                                                 248
+                                             ],
+                             "stage":  "启动游戏并等待主窗口…",
+                             "progress":  30,
+                             "cancelButton":  {
+                                                  "name":  "取消启动",
+                                                  "aid":  "LoadingCancelButton",
+                                                  "type":  "Button",
+                                                  "cls":  "Button",
+                                                  "enabled":  true,
+                                                  "left":  1086,
+                                                  "top":  616,
+                                                  "width":  96,
+                                                  "height":  32
+                                              },
+                             "loadingTexts":  [
+                                                  "GTBox · 启动加载",
+                                                  "关闭加载窗口",
+                                                  "×",
+                                                  "Chona",
+                                                  "启动游戏并等待主窗口…",
+                                                  "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                                  "取消启动"
+                                              ],
+                             "hostVisible":  false,
+                             "hostOnScreen":  false,
+                             "hostWindows":  [
+
+                                             ],
+                             "hostOnScreenWindows":  [
+
+                                                     ],
+                             "mainVisible":  true,
+                             "overlayVisible":  false,
+                             "loadingIsForeground":  true,
+                             "foregroundIsMain":  false,
+                             "foregroundHwnd":  "0x11054C",
+                             "gamePids":  [
+
+                                          ],
+                             "workArea":  [
+                                              0,
+                                              0,
+                                              1920,
+                                              1080
+                                          ]
+                         },
+        "stages":  [
+                       {
+                           "ms":  987,
+                           "stage":  "启动游戏并等待主窗口…",
+                           "progress":  30
+                       },
+                       {
+                           "ms":  21403,
+                           "stage":  "等待游戏启动就绪…",
+                           "progress":  80
+                       }
+                   ],
+        "timeline":  [
+
+                     ],
+        "finalSample":  {
+                            "ms":  23026,
+                            "loading":  true,
+                            "loadingTitle":  "GTBox · 启动加载",
+                            "loadingRect":  [
+                                                720,
+                                                416,
+                                                480,
+                                                248
+                                            ],
+                            "stage":  "等待游戏画面稳定…",
+                            "progress":  80,
+                            "cancelButton":  {
+                                                 "name":  "取消启动",
+                                                 "aid":  "LoadingCancelButton",
+                                                 "type":  "Button",
+                                                 "cls":  "Button",
+                                                 "enabled":  true,
+                                                 "left":  1086,
+                                                 "top":  616,
+                                                 "width":  96,
+                                                 "height":  32
+                                             },
+                            "loadingTexts":  [
+                                                 "GTBox · 启动加载",
+                                                 "关闭加载窗口",
+                                                 "×",
+                                                 "Chona",
+                                                 "等待游戏画面稳定…",
+                                                 "正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。",
+                                                 "取消启动"
+                                             ],
+                            "hostVisible":  true,
+                            "hostOnScreen":  false,
+                            "hostWindows":  [
+                                                {
+                                                    "title":  "GTBox · Chona",
+                                                    "rect":  [
+                                                                 -32000,
+                                                                 -32000,
+                                                                 1280,
+                                                                 860
+                                                             ],
+                                                    "hwnd":  "0x4509D6"
+                                                }
+                                            ],
+                            "hostOnScreenWindows":  [
+
+                                                    ],
+                            "mainVisible":  true,
+                            "overlayVisible":  false,
+                            "loadingIsForeground":  true,
+                            "foregroundIsMain":  false,
+                            "foregroundHwnd":  "0x11054C",
+                            "gamePids":  [
+                                             19972,
+                                             17116
+                                         ],
+                            "workArea":  [
+                                             0,
+                                             0,
+                                             1920,
+                                             1080
+                                         ]
+                        },
+        "hostVisibleAfter":  true,
+        "hostWindow":  {
+                           "hwnd":  "0x4509D6",
+                           "title":  "GTBox · Chona",
+                           "rect":  [
+                                        -32000,
+                                        -32000,
+                                        1280,
+                                        860
+                                    ]
+                       },
+        "overlayVisible":  false,
+        "loadingShotSaved":  true,
+        "readyShotSaved":  true,
+        "timedOut":  true
+    }
+]

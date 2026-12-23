@@ -1,0 +1,8 @@
+05:45:04.710 [Cancel-WOLF-early-esc-r1] H=1.87.61+b2f961c7b2b8c92b0047bae6ac92bb0c16b24695 sha=E671D70953614E8428266B060E5C98411FC175419B98AE5FF7DDAB0C286597EA envOverride=''
+05:45:07.676 [Cancel-WOLF-early-esc-r1] H PID=12888 main=0x290964
+05:45:09.337 [Cancel-WOLF-early-esc-r1] 注入运行 clicked=True timing=early envOverride=''
+05:45:10.571 [Cancel-WOLF-early-esc-r1] 加载窗首次可见 ms=1175 title='GTBox · 启动加载' rect=720,416,480,248 stage='启动游戏并等待主窗口…' progress=30 cancel=取消启动 gamePids=[20220]
+05:45:14.632 [Cancel-WOLF-early-esc-r1] 触发取消 ms=1175 stage='启动游戏并等待主窗口…' progress=30 gamePids=[20220] method=Esc-sendkeys(fg=True)
+05:45:18.398 CHECK cancel-triggered-at-requested-stage=True :: timing=early triggerMs=1175 stage='启动游戏并等待主窗口…' progress=30 gamePids=[20220] method=Esc-sendkeys(fg=True)
+05:45:18.401 CHECK cancel-no-nativehost-on-screen-during-loading=True :: hostOnScreenEver=False hostOnScreenDuringLoading=False
+05:45:18.416 CHECK cancel-closes-loading-own-game-no-residual-main-alive-foreground=True :: loaderGoneMs=2072 gameGoneMs=2072 loaderStill=False residual=[] mainAlive=True mainFg=True hostVisible=False overlayVisible=False
