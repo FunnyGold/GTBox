@@ -6,6 +6,9 @@ using GTBox.Core.Models;
 
 namespace GTBox.Core.Runtime;
 
+/// <summary>已运行且主窗口可用的同 exe 游戏候选（只读快照；供显式「附加运行中游戏…」选择/确认）。</summary>
+public sealed record RunningGameCandidate(int Pid, string Title, IntPtr WindowHandle, DateTime? StartedAt);
+
 /// <summary>
 /// 原生游戏窗口嵌入：启动进程 → 等主窗口 → 去标题栏/边框 + WS_CHILD → SetParent 到宿主子窗口。
 /// 只负责 Win32 部分，宿主 HWND 由界面层提供。
@@ -893,6 +896,106 @@ public sealed class NativeEmbedSession : IDisposable
         }
         catch (Exception ex) { Log.Warn("接管检查失败：" + ex.Message); }
         return false;
+    }
+
+    /// <summary>显式附加能力：首版仅 Native Embed 支持；WebFile/StaticHttp/CdPAttach/Unsupported 均不支持且不会启动新进程。</summary>
+    public static bool SupportsExplicitAttach(RuntimeHostMode mode) => mode == RuntimeHostMode.Embed;
+
+    /// <summary>只读列出同 exe 且主窗口可见可用的运行中游戏候选；不启动任何进程、不修改游戏。</summary>
+    public static IReadOnlyList<RunningGameCandidate> FindRunningCandidates(GameEntry game)
+    {
+        var list = new List<RunningGameCandidate>();
+        if (game is null || string.IsNullOrWhiteSpace(game.ExePath)) return list;
+        string full;
+        try { full = Path.GetFullPath(game.ExePath); } catch { return list; }
+        Process[] procs;
+        try { procs = Process.GetProcesses(); }
+        catch (Exception ex) { Log.Warn("枚举运行中游戏候选失败：" + ex.Message); return list; }
+        foreach (var p in procs)
+        {
+            try
+            {
+                if (p.Id == Environment.ProcessId) continue;
+                string? path = null;
+                try { path = p.MainModule?.FileName; } catch { }
+                if (path is null || !string.Equals(Path.GetFullPath(path), full, StringComparison.OrdinalIgnoreCase)) continue;
+                var hwnd = PickGameWindow(p);
+                if (hwnd == IntPtr.Zero) hwnd = UsableMainWindowHandle(p);
+                if (hwnd == IntPtr.Zero) hwnd = p.MainWindowHandle;
+                if (hwnd == IntPtr.Zero || !IsWindow(hwnd) || !IsWindowVisible(hwnd)) continue;
+                string title = "";
+                try { title = p.MainWindowTitle; } catch { }
+                if (string.IsNullOrWhiteSpace(title)) title = Path.GetFileName(full);
+                DateTime? started = null;
+                try { started = p.StartTime; } catch { }
+                list.Add(new RunningGameCandidate(p.Id, title.Trim(), hwnd, started));
+            }
+            catch { }
+            finally { try { p.Dispose(); } catch { } }
+        }
+        list.Sort((a, b) => a.Pid.CompareTo(b.Pid));
+        return list;
+    }
+
+    /// <summary>显式「附加运行中游戏」：只在同 exe 已运行且主窗口可用时返回 AdoptedExisting 会话；绝不启动新进程、不执行Prep/写回/日区逻辑。</summary>
+    public static async Task<NativeEmbedSession> AttachExistingAsync(GameEntry game, TimeSpan? timeout = null, CancellationToken ct = default,
+        int expectedPid = 0, IntPtr expectedHwnd = default)
+    {
+        if (game is null || string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
+            throw new FileNotFoundException("找不到游戏 exe：" + (game?.ExePath ?? ""));
+        var wait = timeout ?? TimeSpan.FromSeconds(2);
+        if (wait < TimeSpan.Zero) wait = TimeSpan.Zero;
+        var sw = Stopwatch.StartNew();
+        while (true)
+        {
+            ct.ThrowIfCancellationRequested();
+            if (expectedPid > 0)
+            {
+                // 用户确认的是特定实例：只接受这个 PID + HWND（仍须同 exe 路径、HWND 仍属该 PID 且可见）；不匹配绝不回退到其它同 exe 候选。
+                Process? proc = null;
+                try { proc = Process.GetProcessById(expectedPid); } catch { }
+                string? path = null;
+                try { path = proc?.MainModule?.FileName; } catch { }
+                var hwndStillValid = expectedHwnd != IntPtr.Zero && IsWindow(expectedHwnd) && IsWindowVisible(expectedHwnd);
+                uint hwndPid = 0;
+                if (hwndStillValid) { try { GetWindowThreadProcessId(expectedHwnd, out hwndPid); } catch { hwndStillValid = false; } }
+                if (proc is not null && path is not null &&
+                    string.Equals(Path.GetFullPath(path), Path.GetFullPath(game.ExePath), StringComparison.OrdinalIgnoreCase) &&
+                    hwndStillValid && hwndPid == (uint)expectedPid)
+                {
+                    string title = "";
+                    try { title = proc.MainWindowTitle; } catch { }
+                    if (string.IsNullOrWhiteSpace(title)) title = Path.GetFileName(game.ExePath);
+                    Log.Info($"显式附加：命中已确认的运行中游戏 PID={expectedPid} hwnd=0x{expectedHwnd.ToInt64():X} title='{title.Trim()}'（仅接管现有窗口，不启动新进程）");
+                    return new NativeEmbedSession(game, proc, expectedHwnd)
+                    {
+                        LastLaunchSize = (1280, 720),
+                        AdoptedExisting = true,
+                        DesignAspect = 1280.0 / 720.0
+                    };
+                }
+                try { proc?.Dispose(); } catch { }
+                throw new InvalidOperationException("你确认的游戏实例已退出或窗口已变化；未附加且未启动新进程。");
+            }
+            var candidates = FindRunningCandidates(game);
+            foreach (var c in candidates)
+            {
+                if (!IsWindow(c.WindowHandle) || !IsWindowVisible(c.WindowHandle)) continue;
+                Process? proc = null;
+                try { proc = Process.GetProcessById(c.Pid); } catch { }
+                if (proc is null) continue;
+                Log.Info($"显式附加：命中运行中游戏 PID={c.Pid} hwnd=0x{c.WindowHandle.ToInt64():X} title='{c.Title}'（仅接管现有窗口，不启动新进程）");
+                return new NativeEmbedSession(game, proc, c.WindowHandle)
+                {
+                    LastLaunchSize = (1280, 720),
+                    AdoptedExisting = true,
+                    DesignAspect = 1280.0 / 720.0
+                };
+            }
+            if (sw.Elapsed >= wait)
+                throw new InvalidOperationException("未检测到正在运行且主窗口可用的同 exe 游戏；未附加且未启动新进程。");
+            await Task.Delay(120, ct);
+        }
     }
 
     private static int SafePid(Process p) { try { return p.Id; } catch { return -1; } }

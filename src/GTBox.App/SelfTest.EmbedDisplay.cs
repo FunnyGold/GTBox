@@ -343,6 +343,35 @@ public static partial class SelfTest
             }
         }
         catch (Exception ex) { Check("对齐偏好：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // ⑰ Round44：显式附加运行中游戏——能力矩阵、无候选不启动、AdoptedExisting关闭绝不杀原游戏
+        try
+        {
+            Check("显式附加：仅 Native Embed 支持；WebFile/StaticHttp/CdPAttach/Unsupported 不支持",
+                NativeEmbedSession.SupportsExplicitAttach(GTBox.Core.Runtime.RuntimeHostMode.Embed)
+                && !NativeEmbedSession.SupportsExplicitAttach(GTBox.Core.Runtime.RuntimeHostMode.WebFile)
+                && !NativeEmbedSession.SupportsExplicitAttach(GTBox.Core.Runtime.RuntimeHostMode.StaticHttp)
+                && !NativeEmbedSession.SupportsExplicitAttach(GTBox.Core.Runtime.RuntimeHostMode.CdPAttach)
+                && !NativeEmbedSession.SupportsExplicitAttach(GTBox.Core.Runtime.RuntimeHostMode.Unsupported), "Embed=true others=false");
+            var dummyName = "findstr";
+            var dummyExe = Path.Combine(Environment.SystemDirectory, "findstr.exe");
+            if (!File.Exists(dummyExe)) { dummyName = "where"; dummyExe = Path.Combine(Environment.SystemDirectory, "where.exe"); }
+            var dummyGame = new GTBox.Core.Models.GameEntry { Id = "__selftest_attach_none__", ExePath = dummyExe, EngineId = "generic", Title = "__selftest__" };
+            var candidates = NativeEmbedSession.FindRunningCandidates(dummyGame);
+            var before = Process.GetProcessesByName(dummyName).Length;
+            string? attachError = null;
+            try { _ = NativeEmbedSession.AttachExistingAsync(dummyGame, TimeSpan.FromMilliseconds(180)).GetAwaiter().GetResult(); }
+            catch (Exception ex) { attachError = ex.GetType().Name + ": " + ex.Message; }
+            var after = Process.GetProcessesByName(dummyName).Length;
+            Check("显式附加：无运行候选时候选空、AttachExistingAsync 明确失败且绝不启动新进程",
+                candidates.Count == 0 && attachError is not null && attachError.Contains("未检测到正在运行") && attachError.Contains("未启动新进程") && after == before,
+                $"candidates={candidates.Count} error={attachError} procCount={before}->{after}");
+            Check("显式附加：AdoptedExisting 宿主关闭永远只解除附加、不结束原游戏",
+                !NativeHostWindow.ShouldEndGameOnHostClose(true, true, false, false)
+                && !NativeHostWindow.ShouldEndGameOnHostClose(false, true, false, false)
+                && NativeHostWindow.ShouldEndGameOnHostClose(true, false, false, false), "adopted never killed");
+        }
+        catch (Exception ex) { Check("显式附加：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

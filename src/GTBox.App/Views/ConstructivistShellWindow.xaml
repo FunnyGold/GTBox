@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.58" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.59" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -610,8 +610,18 @@
                                         <ProgressBar Grid.Row="1" Height="6" Margin="0,12,0,0" Minimum="0" Maximum="100" Value="{Binding Progress}"
                                                      Foreground="#C8251C" Background="#E4D8BF" BorderThickness="0"/>
                                         <Grid Grid.Row="2" Margin="0,10,0,0">
-                                            <TextBlock Text="默认封面 · 素材封面" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center"/>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <TextBlock Grid.Row="0" Text="默认封面 · 素材封面" Foreground="#6E6758" FontSize="10" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                                                <Button Content="附加运行…" Margin="0,0,6,0" Padding="8,3" FontSize="11"
+                                                        Style="{StaticResource CButtonPaper}" IsEnabled="{Binding CanInjectRun}"
+                                                        AutomationProperties.AutomationId="AttachRunningButton"
+                                                        AutomationProperties.Name="附加运行…"
+                                                        Tag="{Binding}" Click="OnCardAttachRunClick"
+                                                        ToolTip="先自行打开游戏，再由 GTBox 接手现有窗口；不会启动新游戏、不写回、不结束原游戏"/>
                                                 <Button Content="注入运行" Margin="0,0,6,0"
                                                         Style="{StaticResource CButtonInk}" IsEnabled="{Binding CanInjectRun}"
                                                         Tag="{Binding}" Click="OnCardInjectRunClick" ToolTip="不翻译也可直接走运行时注入/嵌入运行"/>

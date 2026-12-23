@@ -55,6 +55,71 @@ public sealed partial class MainViewModel
         await RunInHostCoreAsync(true);
     }
 
+    /// <summary>
+    /// 显式「附加运行中游戏…」：首版仅 Native Embed。只接管已经在运行的同 exe 游戏窗口；
+    /// 不启动新进程、不写回、不结束原游戏；不支持/无候选诚实提示且不改任何进程。
+    /// </summary>
+    public async Task AttachRunningGameAsync(GameEntry game)
+    {
+        if (game is null || Busy) return;
+        SelectedGame = game;
+        if (_loadProjectsInBackground)
+        {
+            await WaitForProjectLoadAsync();
+            if (!ReferenceEquals(SelectedGame, game) || IsProjectLoading) return;
+        }
+        var plan = RuntimeHostPlanner.Plan(game);
+        if (!NativeEmbedSession.SupportsExplicitAttach(plan.Mode))
+        {
+            Ui.Info("该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n" +
+                "请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n" +
+                "普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n" +
+                "原因：" + plan.Reason);
+            return;
+        }
+        // 先去重：GTBox 自己已打开的宿主其游戏窗口是子窗，不在顶层候选扫描中；必须先激活已有宿主的同一游戏。
+        if (NativeHostWindow.TryActivateOpenHost(game.Id))
+        {
+            StatusText = $"该游戏已有打开的宿主窗口，已切到前台：{game.DisplayTitle}";
+            Ui.Info("已有打开的宿主窗口，已切到前台，不会重复附加。");
+            return;
+        }
+        var candidates = NativeEmbedSession.FindRunningCandidates(game);
+        if (candidates.Count == 0)
+        {
+            Ui.Info("未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n" +
+                "本次不会自动启动新游戏，也没有改动任何进程。\n" +
+                (game.RunInJapanese ? "（日区启动只对 GTBox 新建的进程生效；附加已运行实例不会以日区方式重启或修改它。）" : "") +
+                "若游戏确实已打开，可能是当前权限无法枚举进程/窗口。");
+            return;
+        }
+        var list = string.Join("\n", candidates.Select((c, i) =>
+            $"{i + 1}. PID {c.Pid} · {c.Title}" + (c.StartedAt is { } t ? $" · 启动于 {t:HH:mm:ss}" : "")));
+        var engineId = (game.EngineId ?? "").ToLowerInvariant();
+        var runtimeNote = engineId is "unity" or "godot" or "renpy" or "vxace"
+            ? "该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。"
+            : "如译文尚未写回，运行中的游戏不会因附加而自动出现译文。";
+        if (game.RunInJapanese)
+            runtimeNote += "\n日区启动只对 GTBox 新建的进程生效，附加已运行实例不适用日区启动。";
+        var ok = Ui.Confirm(
+            $"检测到正在运行的游戏（将附加第一个候选，其余保持运行）：\n{list}\n\n" +
+            "只会接管现有窗口和悬浮工具栏，不会重写游戏文件；\n" + runtimeNote + "\n" +
+            "运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。\n" +
+            "取消或关闭只解除附加，不结束你已经打开的游戏。\n\n继续附加…？");
+        if (!ok || !ReferenceEquals(SelectedGame, game)) return;
+        if (NativeHostWindow.TryActivateOpenHost(game.Id))
+        {
+            StatusText = $"该游戏已有打开的宿主窗口，已切到前台：{game.DisplayTitle}";
+            Ui.Info("已有打开的宿主窗口，已切到前台，不会重复附加。");
+            return;
+        }
+        var candidate = candidates[0];
+        // 把用户确认的具体 PID/HWND 交给宿主：宿主只附加这个实例，实例消失/窗口变化则失败关闭，绝不改附其它候选或启动新进程。
+        var native = new NativeHostWindow(game, null, null, adoptExistingOnly: true, attachPid: candidate.Pid, attachHwnd: candidate.WindowHandle) { Owner = Application.Current?.MainWindow };
+        native.Show();
+        StatusText = $"正在附加运行中游戏：{game.DisplayTitle}（仅接管窗口，PID {candidate.Pid}）";
+    }
+
     private async Task RunInHostCoreAsync(bool injectOnly)
     {
         var initialGame = SelectedGame;

@@ -1377,6 +1377,12 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
             await _vm.InjectRunAsync(card.Game);
     }
 
+    private async void OnCardAttachRunClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: LibraryCard card })
+            await _vm.AttachRunningGameAsync(card.Game);
+    }
+
     private void OnCardTranslateClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: LibraryCard card })

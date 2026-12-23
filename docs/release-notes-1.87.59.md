@@ -1,0 +1,25 @@
+# GTBox 1.87.59 更新说明（Round44/80；ponytail；需求②首版：显式「附加运行中游戏…」——先打开游戏，再由 GTBox 只接管窗口/悬浮栏，不新启、不写回、不杀原游戏）
+
+本版是用户批准的「打开游戏后再注入/附加」**首版**：Native Embed 路线显式化。产品仅6文件 **+325/-10**（`NativeEmbedSession.cs`+103、`NativeHostWindow.xaml.cs`+116、`MainViewModel.Runtime.cs`+65、`ConstructivistShellWindow.xaml`+16/-?、`ConstructivistShellWindow.xaml.cs`+6、`SelfTest.EmbedDisplay.cs`+29）+版本号7文件+报告/证据。**本轮只做显式附加/诚实能力提示/安全断开；Electron外部CDP、MV/MZ/Twine外部NW附加不做；需求③加载条尚未开始。** 目标paused，用户已批准按建议推进；本轮本地构建/安装/commit/镜像；**未push/未Release/未签名**（上次授权仅v1.87.53）。
+
+## 1. 已实现（6文件 +325/-10）
+- **`NativeEmbedSession.cs` +103**：
+  - `RunningGameCandidate(Pid,Title,WindowHandle,StartedAt)`；`FindRunningCandidates(game)`只读枚举**同 exe 完整路径**且主窗口可见可用的进程（不启动/不修改）；`SupportsExplicitAttach(RuntimeHostMode)`仅`Embed=true`，WebFile/StaticHttp/CdPAttach/Unsupported=false。
+  - `AttachExistingAsync(game, timeout?, ct=default, int expectedPid=0, IntPtr expectedHwnd=default)`：仅返回已有游戏会话（AdoptedExisting=true）；**无候选/不匹配抛可读异常，绝不启动新进程/不fallback**；当提供用户确认的expectedPid+HWND时三重校验：`Process.GetProcessById(expectedPid)`完整exe路径仍相同、HWND仍可见、`GetWindowThreadProcessId(expectedHwnd)==expectedPid`；不匹配抛“你确认的游戏实例已退出或窗口已变化；未附加且未启动新进程”，**绝不回退选第二个未确认实例**（复审must-fix已修）。
+- **`NativeHostWindow.xaml.cs` +116**：
+  - ctor新增`adoptExistingOnly=false`；`_adoptOnly`时`StartAsync`最前走`StartAdoptOnlyAsync`：**跳过RuntimeTranslationPrep/Godot安全副本/日区/写回/任何启动准备**，只调用`AttachExistingAsync(game,3s,ct,expectedPid,expectedHwnd)`；主窗传`apply=null,restore=null`（不写回）；失败/候选消失只Log/Warn/Toast并安全`Close()`（OnClosing对AdoptedExisting Stop(false)只Detach），**不新启、不杀原游戏**；成功后照常嵌入、悬浮GT、可选match自动对齐（若有偏好）；ModeText说明“附加运行中游戏·仅接管窗口/不写回”。
+  - **host去重**：静态`_openHosts`登记宿主窗口（构造加入/Closed移除）；`TryActivateOpenHost(gameId)`恢复最小化/Show/Activate现有窗口；MainViewModel在候选扫描/无候选提示**之前**先调用（已嵌入游戏是child不会被顶层候选扫到，先激活避免误报；复审must-fix已修）；确认后保留二次去重。
+  - **adopted「结束游戏」安全改断开**：悬浮运行页对AdoptedExisting显示 **`断开附加`** 而非“结束游戏”（普通GTBox自启仍显示“结束游戏”并保持原杀自有进程语义）；确认“只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？”；Execute `Close()`/StopGameCore adopted分支`Stop(false)`→只Detach恢复原游戏独立顶层窗口，不隐藏孤儿、不杀；`OnStopGame`/`关闭宿主` adopted文案也明确不结束已打开游戏。
+  - `TryActivateOpenHost`过滤不可用宿主；附加成功日志含PID/HWND/游戏/engine/仅接管不写回不新启动不结束原游戏。
+- **`MainViewModel.Runtime.cs` +65**：新增`AttachRunningGameAsync(game)`：Busy/项目加载守卫；`RuntimeHostPlanner.Plan(game).Mode`非Embed→`Ui.Info`诚实提示（不支持打开后附加：请用注入运行由GTBox内启动或先写回；普通双击Electron无调试端口无法附加；MV/MZ/Twine内置宿主不附已开exe；含plan.Reason），**不启动任何进程**；Embed调用`TryActivateOpenHost`先激活已有宿主；`FindRunningCandidates`为空→`Ui.Info`“未检测到正在运行的游戏…本次不会自动启动新游戏，也没有改动任何进程”；有候选→列出PID/标题/启动时间（多个时说明将附加第一个候选，其余保持运行），能力确认框明确“只会接管现有窗口和悬浮工具栏，不会重写游戏文件”；Unity/Godot/RenPy/VX Ace提示运行时译文通常依赖启动前准备/写回，单纯附加不会注入译文；generic提示未写回不会自动出现译文；“运行时翻译仅在已写回/已由GTBox启动前准备时生效，单纯附加不保证注入译文；取消或关闭只解除附加，不结束已打开游戏”；取消→无改动；确认后创建`new NativeHostWindow(game,null,null,adoptExistingOnly:true)`并Show；状态/主日志记录（后续由Host确认日志为准）。
+- **`ConstructivistShellWindow.xaml/.cs`**：游戏库卡片操作区改为两行（封面说明行+按钮行）新增 **`附加运行…`** 按钮（`AutomationProperties.AutomationId=AttachRunningButton`、Name=附加运行…、ToolTip=先自行打开游戏再由GTBox接手现有窗口，不启动新游戏/不写回/不结束原游戏），`OnCardAttachRunClick`调`AttachRunningGameAsync`；保留`注入运行`/`开始翻译`；chona修复时恢复了XAML首行UTF-8 BOM?（以最终diff为准，若仍有BOM删除说明见报告）。新布局需实跑release-ui-smoke确认1100宽不溢出/旧UIA不回归（H测试见交付补记）。
+- **`SelfTest.EmbedDisplay.cs` +29（3条新断言）**：SupportsExplicitAttach仅Embed，其余4种模式false；对系统无害findstr exe（无运行候选）FindRunningCandidates为空且AttachExistingAsync明确失败不启动新进程（进程计数0→0）；ShouldEndGameOnHostClose对AdoptedExisting永远false（不断言杀原游戏）。Debug基线1538→**1541**；H基线1541→预期1544。
+- **独立审查generic（`docs\evidence\open-then-attach-explicit-review-2026-12-24.md`24KB）**：抓到2个must-fix均修后**Ship（静态）**：①host去重提前到候选扫描前；②确认候选PID+HWND绑定实际Attach不得漂移第二个实例。非阻断/待补：真机多轮最终证据、XAML BOM/布局1100、确认后实例消失主窗Status可能仍显示“附加”而Host已关闭（Host日志会Warn）、多候选仅附第一个不提供选择列表、adoptOnly不跑RGSS opt-in/作弊安装仍可写脚本（仅作弊非译文写回）、固定16:9 DesignAspect兜底、权限受限FindRunningCandidates返回空与无候选同文；Electron外部CDP/MV-MZ-Twine不首版、加载条未做。
+
+## 2. 验证（截至03:41）
+- fresh Debug最终构建0错；隔离selftest **1541/1541 PASS**（`tools\compat-open-attach\evidence\selftest-r44-debug.log`03:30:43；3条新断言全PASS）。build-debug/selftest-data临时移至外部audit r44-chona-build-backup，证据小文件保留。
+- **chona真实Debug WOLF显式附加（r44-open-attach\chona r1重跑）**：直接预启动真实WOLF PID19524（hwnd0x2E0982 rect464,219,976×579 client960×540）→启动Debug H15548→真实点卡片`附加运行…`→确认框原文含“检测到正在运行的游戏（将附加第一个候选，其余保持运行）：1. PID 19524…”及“只会接管现有窗口和悬浮工具栏/不会重写游戏文件/不保证注入译文/取消或关闭只解除附加，不结束已打开游戏”→点确定→**host0x14081E嵌入同PID19524同窗口0x2E0982（embeddedSame=True、pids=[19524]）**→悬浮GT可见、名字含`断开附加`、不含`结束游戏`→点`对齐游戏分辨率`→**host976×578/area960×540/game960×540 inside+samePxTrue 1:1**→重复点附加运行→Info“已有打开的宿主窗口，已切到前台，不会重复附加。”**hostCount=1（去重）**；随后脚本点断开附加遇到标准MessageBox确认（原文“只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？”/是(Y)否(N)），脚本当时未点“是”导致r1断开段未完成（**脚本交互问题不作断开失败证据**）；正在修脚本/由H安装版library复测断开恢复。首轮r1更早被去重Info未点“知道了”挡住同样为脚本问题；均非产品崩溃。
+- **H安装版1.87.59 / library多轮 / UTW/NoGame/Unsupported/RegressInject / 断开附加原Game alive顶层恢复 / UI1100宽门禁**见交付补记（待构建后补；未通过前不宣称完成）。
+
+## 3. 最终交付（待构建补齐）
+- 版本1.87.59；产品6文件+325/-10+版本号7文件+报告/证据。待clean commit/build/install H/selftest预期1544/全页UIA97/97/聚焦46/46/镜像；**H dist仅留1.87.59；镜像当前54–58五版满→新增59删最旧54保留55–59五版**；**未push/未Release/未签名**（上次授权仅v1.87.53；GitHub最新仍v1.87.53/main d1eb2699）。需求②首版仅Native Embed显式附加；需求③加载条未开始；反复测试继续，整体Objective未完成。

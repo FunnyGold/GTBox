@@ -26,6 +26,10 @@ public partial class NativeHostWindow : Window
     private bool IsSafeRunCopy => _prep?.RunCopyGame is not null;
     private readonly bool _autoTest;
     private readonly string? _autoShot;
+    private readonly bool _adoptOnly;
+    private readonly int _attachPid;
+    private readonly IntPtr _attachHwnd;
+    private static readonly List<NativeHostWindow> _openHosts = new();
     private NativeEmbedSession? _session;
     private CancellationTokenSource? _startCts;
     private bool _actionBusy;
@@ -50,7 +54,8 @@ public partial class NativeHostWindow : Window
     private string[] _boundaryHints = Array.Empty<string>();
 
     public NativeHostWindow(GameEntry game, Func<Task<(bool ok, string message)>>? apply,
-        Func<Task<(bool ok, string message)>>? restore, bool autoTest = false)
+        Func<Task<(bool ok, string message)>>? restore, bool autoTest = false, bool adoptExistingOnly = false,
+        int attachPid = 0, IntPtr attachHwnd = default)
     {
         InitializeComponent();
         HostWindowChrome.Attach(this);
@@ -59,6 +64,10 @@ public partial class NativeHostWindow : Window
         _apply = apply;
         _restore = restore;
         _autoTest = autoTest;
+        _adoptOnly = adoptExistingOnly;
+        _attachPid = attachPid;
+        _attachHwnd = attachHwnd;
+        _openHosts.Add(this);
         var ticks = 0;
         FitTimer.Tick += (_, _) =>
         {
@@ -73,7 +82,7 @@ public partial class NativeHostWindow : Window
         Topmost = autoTest;
         _autoShot = Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_SHOT");
         TitleText.Text = game.DisplayTitle;
-        ModeText.Text = "原生窗口嵌入（按引擎准备运行时翻译）";
+        ModeText.Text = _adoptOnly ? "原生窗口嵌入（附加运行中游戏 · 仅接管窗口/不写回）" : "原生窗口嵌入（按引擎准备运行时翻译）";
         InfoText.Text = $"引擎：{game.EngineName}\n目录：{game.RootDir}\n{game.ExePath}";
         SetupCheatPanel();
         _host = new HostChild();
@@ -87,6 +96,7 @@ public partial class NativeHostWindow : Window
         Closed += (_, _) =>
         {
             _hostClosed = true;
+            _openHosts.Remove(this);
             try { _rgssInject?.Dispose(); } catch { }
             _rgssInject = null;
             try { _overlay?.Close(); } catch { }
@@ -638,6 +648,7 @@ public partial class NativeHostWindow : Window
 
     private IReadOnlyList<HostOverlayAction> BuildOverlayActions()
     {
+        var adopted = _session is { AdoptedExisting: true };
         var list = new List<HostOverlayAction>
         {
         new() { Label = "应用译文", Category = "run", Visual = "primary",
@@ -674,12 +685,12 @@ public partial class NativeHostWindow : Window
                     Execute = () => { OnScreenshot(this, new RoutedEventArgs()); return Task.CompletedTask; } },
             new() { Label = "原生内存工具", Category = "cheat",
                     Execute = () => { OpenNativeMemoryToolbox(); return Task.CompletedTask; } },
-            new() { Label = "结束游戏", Category = "run", Visual = "danger", Enabled = _session is not null,
+            new() { Label = adopted ? "断开附加" : "结束游戏", Category = "run", Visual = "danger", Enabled = _session is not null,
                     DisabledReason = "游戏尚未启动",
-                    Confirm = "结束游戏进程？",
-                    Execute = () => { StopGameCore(); return Task.CompletedTask; } },
+                    Confirm = adopted ? "只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？" : "结束游戏进程？",
+                    Execute = () => { if (adopted) Close(); else StopGameCore(); return Task.CompletedTask; } },
             new() { Label = "关闭宿主", Category = "run", Visual = "danger",
-                    Confirm = "关闭宿主会结束当前游戏会话并退出嵌入窗口，确定关闭吗？",
+                    Confirm = adopted ? "关闭宿主只解除附加并退出嵌入窗口，不会结束你已打开的游戏。确定关闭吗？" : "关闭宿主会结束当前游戏会话并退出嵌入窗口，确定关闭吗？",
                     Execute = () => { Close(); return Task.CompletedTask; } }
         };
         if (CheatInstallButton.Visibility == Visibility.Visible)
@@ -732,11 +743,89 @@ public partial class NativeHostWindow : Window
         base.OnClosed(e);
     }
 
+    /// <summary>显式附加去重：同一游戏已有打开的 NativeHostWindow 时激活它而不是再开第二个。</summary>
+    internal static bool TryActivateOpenHost(string gameId)
+    {
+        try
+        {
+            var existing = _openHosts.FirstOrDefault(w => !w._hostClosed && w._game.Id == gameId);
+            if (existing is null) return false;
+            if (existing.WindowState == WindowState.Minimized) existing.WindowState = WindowState.Normal;
+            existing.Show();
+            existing.Activate();
+            existing.Topmost = true;
+            existing.Topmost = false;
+            existing.Focus();
+            return true;
+        }
+        catch { return false; }
+    }
+
+    /// <summary>显式附加专用：只接管已运行同 exe 游戏，不跑 Prep/写回/日区/新启动；失败记录后安全关闭，原游戏保持原样。</summary>
+    private async Task StartAdoptOnlyAsync()
+    {
+        try
+        {
+            Log("显式附加运行中游戏（仅接管窗口，不启动新进程、不写回）…");
+            using var attachCts = new CancellationTokenSource();
+            _startCts = attachCts;
+            NativeEmbedSession session;
+            try { session = await NativeEmbedSession.AttachExistingAsync(_game, TimeSpan.FromSeconds(3), attachCts.Token, _attachPid, _attachHwnd); }
+            finally { if (ReferenceEquals(_startCts, attachCts)) _startCts = null; }
+            if (_hostClosed || !IsLoaded || !IsVisible)
+            {
+                try { await Task.Run(() => session.Stop(false)); } catch { }
+                return;
+            }
+            _session = session;
+            var startedSession = session;
+            WatchGameProcess(session);
+            int adoptedPid = -1;
+            try { adoptedPid = startedSession.Process.Id; } catch { }
+            Log($"已附加运行中游戏 PID={adoptedPid} HWND=0x{startedSession.GameHwnd.ToInt64():X}（只接管现有窗口；不写回、不启动新进程、不结束原游戏）");
+            try { GTBox.Core.Log.Info($"显式附加宿主已接管：{_game.DisplayTitle}（PID {adoptedPid}，HWND 0x{startedSession.GameHwnd.ToInt64():X}，{_game.EngineId}）；仅接管窗口，不写回、不新启动、不结束原游戏。"); } catch { }
+            await TryEmbedAsync();
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
+            if (startedSession.IsEmbedded) ResizeSessionToHost();
+            Log("父窗口=0x" + GetParentOf(startedSession.GameHwnd).ToString("X") + "（宿主子窗口=0x" + _host!.Hwnd.ToString("X") + "）");
+            var noRelayout = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_NORELAYOUT"));
+            if (GTBox.Core.SettingsStore.Load().EmbedAutoRelayout && !noRelayout)
+            {
+                try
+                {
+                    await Task.Delay(1200);
+                    if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
+                    ResizeSessionToHost();
+                    var sent = startedSession.ForceRelayout(2);
+                    ResizeSessionToHost();
+                    Log($"自动重排完成：发了 {sent.Count} 次尺寸变化。");
+                }
+                catch (Exception ex) { Log("自动重排失败（可手动点「强制重排」）：" + ex.Message); }
+            }
+            if (!_hostClosed && _session is not null && ReferenceEquals(_session, startedSession) && startedSession.IsEmbedded && IsResolutionMatchMode())
+                await AlignHostToGameResolutionAsync(auto: true);
+        }
+        catch (OperationCanceledException) { if (!_hostClosed) Log("附加运行中游戏已取消；未启动新进程。"); }
+        catch (Exception ex)
+        {
+            var msg = "附加失败：" + ex.Message + "（未启动新进程；游戏保持原样）";
+            Log(msg);
+            try { GTBox.Core.Log.Warn(msg); } catch { }
+            try { _overlay?.ShowToast(msg, true); } catch { }
+            if (!_hostClosed) { try { Close(); } catch { } }
+        }
+    }
+
     private async Task StartAsync()
     {
         try
         {
             Log("启动游戏并等待主窗口…");
+            if (_adoptOnly)
+            {
+                await StartAdoptOnlyAsync();
+                return;
+            }
             if (RgssCheats.Supports(_game))
             {
                 try { if (File.Exists(RgssMapProbe.OutputPath(_game))) File.Delete(RgssMapProbe.OutputPath(_game)); } catch { }
@@ -1302,13 +1391,26 @@ private void SetActionButtons(bool enabled)
     private void OnStopGame(object sender, RoutedEventArgs e)
     {
         if (_session is null) return;
-        if (!ThemedDialog.Confirm(this, "结束游戏进程？", "确认")) return;
+        if (_session.AdoptedExisting)
+        {
+            if (!ThemedDialog.Confirm(this, "只解除嵌入并关闭宿主，不会结束你已打开的游戏。继续断开附加吗？", "断开附加")) return;
+        }
+        else if (!ThemedDialog.Confirm(this, "结束游戏进程？", "确认")) return;
         StopGameCore();
     }
 
     private void StopGameCore()
     {
         if (_session is null) return;
+        if (_session.AdoptedExisting)
+        {
+            // 附加的既有游戏绝不结束：只解绑并恢复其独立顶层窗口，再关闭宿主。
+            try { _session.Stop(false); } catch { }
+            _session = null;
+            Log("已断开附加：原游戏保持运行并恢复独立窗口");
+            Close();
+            return;
+        }
         _session.Stop(true);
         _session = null;
         Log("已结束游戏");
