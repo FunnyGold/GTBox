@@ -1,0 +1,9 @@
+Round42 H1.87.58 WOLF v2 corrected lightweight check summary (post timestamp/delta audit)
+Sources: raw checks.txt (kept as-is for transparency), state-s1..s5 JSON, settings snapshots, run-v2-short-console.txt, hostlog-*.log.
+s1 MANUAL MATCH: PASS - click 对齐游戏分辨率 actualName ok; host 976x578 / HostArea 960x540 / gameClient 960x540; main log new line [02:27:47] exactly 1; settings EmbedResolutionModePerGame["f4fb2f3f77c06f7ac88dbc9969d388e2"]="match".
+s2 RESTART AUTO MATCH: PASS - no click; pre host 976x578/area 960x540/game 960x540; new log [02:35:28]; settings match; close gameGone585/hostGone675/mainFg676, appAlive, residual0.
+s3 AUTO->FOLLOW: PASS - pre auto host976x578; click 跟随宿主面板 actualName ok; after host1280x860/area1264x822/game960x540 inside/centered, samePx=False; log [02:35:52] 已切回跟随宿主面板; settings cleared {}; close 570/772/665, residual0.
+s4 FOLLOW RESTART NO AUTO: PASS (raw checks.txt line [0] was a script logging bug: $auto4.Count used ALL cumulative daily log lines, not session delta). Evidence: H s4 start 02:36:00, embedded 02:36:05, pre state at 02:36:11 host1280x860/area1264x822/game960x540; align log entries before manual click are only [02:27:47] s1, [02:35:28] s2, [02:35:45] s3 = historical; NO new entry after 02:36:00 until manual click [02:36:15]. settings snapshot before click {} follow. Close 664/751/664, residual0. Thus no auto-align in follow restart.
+s4 MANUAL RE-ALIGN MATCH: PASS - click actualName ok; host976x578/area960x540/game960x540; new log [02:36:15]; settings match; close 664/751/664 residual0.
+s5 MATCH RESTART AUTO: PASS - no click; pre host976x578/area960x540/game960x540; new log [02:36:29]; settings match; close 586/680/680 residual0.
+Conclusion: s1/s2/s3/s4/s5 all PASS for WOLF H1.87.58; only raw checks.txt s4 line is automation false-negative, corrected here. UTW v2 not run by library; sOther other-game default not run; see report §4 for unverified.
