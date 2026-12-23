@@ -193,6 +193,7 @@ public sealed class NativeEmbedSession : IDisposable
                     if (proc is null)
                     {
                         // 明确超时：之后若这个启动任务才返回真实进程（它可能是本次创建的游戏本体），显式结束并释放，避免留下无人跟踪的孤儿。
+                        int lateSettled = 0, lateCleanupPending = 0;
                         _ = startTask.ContinueWith(t =>
                         {
                             try
@@ -208,12 +209,35 @@ public sealed class NativeEmbedSession : IDisposable
                                     catch (Exception ex) { lateDetail = "KillOwnedProcessNow 异常：" + ex.Message; }
                                     try { late.Dispose(); } catch { }
                                     if (lateOk) Log.Warn($"启动任务迟到返回：已结束该迟到进程（PID={latePid}；{lateDetail}）");
-                                    else Log.Warn($"启动任务迟到返回：迟到进程未能确认结束（PID={latePid}；{lateDetail}）");
+                                    else
+                                    {
+                                        Volatile.Write(ref lateCleanupPending, 1);
+                                        Log.Warn($"启动任务迟到返回：迟到进程未能确认结束（PID={latePid}；{lateDetail}），由周期重扫继续处理");
+                                    }
                                 }
                             }
                             catch (Exception ex) { try { Log.Warn("启动任务迟到返回清理异常：" + ex.Message); } catch { } }
+                            finally { Volatile.Write(ref lateSettled, 1); }
                         }, TaskScheduler.Default);
                         KillNewLaunchedProcess(game, exeName, snapshot, expectedGeneration: launchGeneration);
+                        // Round33：超时分支同样由周期重扫接力（只 PPID==本 GTBox、快照外/新建；startTask 完成 & lateSettled & !pending / 新 generation / 120s 软 deadline 退出）。
+                        var timeoutCleanupSw = Stopwatch.StartNew();
+                        _ = Task.Run(async () =>
+                        {
+                            try
+                            {
+                                while (true)
+                                {
+                                    await Task.Delay(CancelRescanIntervalMs).ConfigureAwait(false);
+                                    var terminalDone = IsLaunchCleanupTerminal(startTask.IsCompleted, Volatile.Read(ref lateSettled) != 0, Volatile.Read(ref lateCleanupPending) != 0);
+                                    if (!ShouldContinueCancelCleanup(terminalDone, launchGeneration, Volatile.Read(ref _launchGeneration),
+                                            timeoutCleanupSw.ElapsedMilliseconds, CancelRescanMaxMs)) break;
+                                    try { KillNewLaunchedProcess(game, exeName, snapshot, requireSelfParent: true, expectedGeneration: launchGeneration); }
+                                    catch (Exception ex) { Log.Warn("取消/超时清理周期重扫异常：" + ex.Message); }
+                                }
+                            }
+                            catch (Exception ex) { try { Log.Warn("取消/超时清理周期重扫循环结束异常：" + ex.Message); } catch { } }
+                        });
                         throw new TimeoutException("启动游戏进程超时（可能被安全软件扫描），请稍后重试");
                     }
                 }
@@ -258,16 +282,14 @@ public sealed class NativeEmbedSession : IDisposable
                         while (true)
                         {
                             await Task.Delay(CancelRescanIntervalMs).ConfigureAwait(false);
-                            var terminalDone = startTask.IsCompleted
-                                && Volatile.Read(ref lateSettled) != 0
-                                && Volatile.Read(ref lateCleanupPending) == 0;
+                            var terminalDone = IsLaunchCleanupTerminal(startTask.IsCompleted, Volatile.Read(ref lateSettled) != 0, Volatile.Read(ref lateCleanupPending) != 0);
                             if (!ShouldContinueCancelCleanup(terminalDone, launchGeneration, Volatile.Read(ref _launchGeneration),
                                     cancelCleanupSw.ElapsedMilliseconds, CancelRescanMaxMs)) break;
                             try { KillNewLaunchedProcess(game, exeName, snapshot, requireSelfParent: true, expectedGeneration: launchGeneration); }
-                            catch (Exception ex) { Log.Warn("取消清理周期重扫异常：" + ex.Message); }
+                            catch (Exception ex) { Log.Warn("取消/超时清理周期重扫异常：" + ex.Message); }
                         }
                     }
-                    catch (Exception ex) { try { Log.Warn("取消清理周期重扫循环结束异常：" + ex.Message); } catch { } }
+                    catch (Exception ex) { try { Log.Warn("取消/超时清理周期重扫循环结束异常：" + ex.Message); } catch { } }
                 });
                 throw;
             }
@@ -1059,6 +1081,13 @@ public sealed class NativeEmbedSession : IDisposable
            && expectedGeneration == currentGeneration
            && elapsedMs >= 0
            && elapsedMs < maxMs;
+
+    /// <summary>
+    /// 取消/超时后的迟到清理终点判定：仅当 startTask 已完成、迟到 ContinueWith 已 settled、且迟到清理未被标记 pending 时才算结束；
+    /// 任一不满足都由周期重扫继续接力，直到 ShouldContinueCancelCleanup 的 120s 软 deadline 或新 launch generation。
+    /// </summary>
+    internal static bool IsLaunchCleanupTerminal(bool startCompleted, bool lateSettled, bool latePending)
+        => startCompleted && lateSettled && !latePending;
 
     /// <summary>
     /// 读游戏进程的 DPI 感知级别（Win10 1703+ 的 GetProcessDpiAwareness）。

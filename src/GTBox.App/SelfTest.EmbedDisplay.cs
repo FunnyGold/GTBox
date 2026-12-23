@@ -232,6 +232,15 @@ public static partial class SelfTest
             && !NativeEmbedSession.ShouldContinueCancelCleanup(false, -1, -1, 500, 120000)
             && !NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, -1, 120000)
             && !NativeEmbedSession.ShouldContinueCancelCleanup(false, 7, 7, 0, 0), "ok");
+
+        // ⑭ Round33：取消/超时共用的迟到清理终点 = startTask 完成 && lateSettled && !latePending（仅三条件全满足才 terminal）
+        Check("关闭清理：取消/超时迟到清理终点仅当 startTask 完成且 lateSettled 且无 pending 时为 true",
+            NativeEmbedSession.IsLaunchCleanupTerminal(true, true, false)
+            && !NativeEmbedSession.IsLaunchCleanupTerminal(false, true, false)
+            && !NativeEmbedSession.IsLaunchCleanupTerminal(true, false, false)
+            && !NativeEmbedSession.IsLaunchCleanupTerminal(true, true, true)
+            && !NativeEmbedSession.IsLaunchCleanupTerminal(false, false, true)
+            && !NativeEmbedSession.IsLaunchCleanupTerminal(true, false, true), "ok");
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)
