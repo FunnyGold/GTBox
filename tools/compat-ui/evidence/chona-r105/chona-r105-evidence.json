@@ -1,6 +1,6 @@
 {
   "verifier": "chona-r105-move-buttons-opensource",
-  "selftest": "1564/1564 PASS (source 2026-12-25 02:54:13)",
+  "selftest": "1564/1564 PASS (after margin must-fix rebuild; source 2026-12-25 02:59:01)",
   "diff": "ConstructivistShellWindow.xaml +65/-2; ConstructivistShellWindow.xaml.cs +10; 2 files +75/-2 (approx; see git diff)",
   "realH": {
     "status": "completed",
@@ -54,5 +54,6 @@
     ],
     "aboutNamesCount": 130,
     "error": null
-  }
+  },
+  "marginMustFix": "AuditResidueButton & TrialTranslateButton Margin 0,0,8,8; real H UIA tops Retranslate/Audit/Trial all 268, height36, strict same-row <=1 pass"
 }

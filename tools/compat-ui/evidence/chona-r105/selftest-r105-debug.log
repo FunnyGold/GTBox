@@ -1,4 +1,4 @@
-GTBox 自测  2026-12-25 02:53:28
+GTBox 自测  2026-12-25 02:58:17
 工作目录：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work
 ========================================================================
 [PASS] MV 引擎识别  — 检测到 www/data/System.json
@@ -10,12 +10,12 @@ GTBox 自测  2026-12-25 02:53:28
 [PASS] MV 变量台词提取（去掉 JS 引号）  — 勇者の叫び
 [PASS] MV 控制码包着的正文不被当纯控制码丢弃  — \n<\c[4]男>
 [PASS] MV 翻译（回显引擎）  — 28/28
-[PASS] MV 回写  — 已更新 6 个文件、30 处文本（备份：20261225-025328-20d0d2）
+[PASS] MV 回写  — 已更新 6 个文件、30 处文本（备份：20261225-025817-fa5c9c）
 [PASS] MV 回写内容正确
 [PASS] MV 回写保留结构
 [PASS] MV 变量台词回写仍带 JS 引号  — 已写成 "台词" 形态
 [PASS] MV 插件注释标签回写  — 标签值已随整串翻译
-[PASS] MV 备份已创建  — 20261225-025328-20d0d2
+[PASS] MV 备份已创建  — 20261225-025817-fa5c9c
 [PASS] MV 还原备份  — 已还原 6 个文件
 [PASS] MV 运行时覆盖安装  — 已安装运行时覆盖：28 条译文，启动游戏即生效（不改 data）
 [PASS] MV 运行时覆盖卸载  — 已卸载运行时覆盖
@@ -57,7 +57,7 @@ GTBox 自测  2026-12-25 02:53:28
 [PASS] Ace 对白提取
 [PASS] Ace 选项提取  — choice=2
 [PASS] Ace 角色名提取
-[PASS] Ace 回写  — 已更新 4 个文件、16 处文本（备份：20261225-025329-1458af）
+[PASS] Ace 回写  — 已更新 4 个文件、16 处文本（备份：20261225-025818-099410）
 [PASS] 回写后仍可解析
 [PASS] 回写内容正确  — 译アリス / 译アリス / 译見習い魔法使い。 / 译ボブ
 [PASS] 回写保留结构  — Actor 字符串 6 条（期望 6）
@@ -82,7 +82,7 @@ GTBox 自测  2026-12-25 02:53:28
 [PASS] XP3 引擎识别  — 检测到 .xp3 封包
 [PASS] XP3 提取  — 扫描 1 个 Kirikiri 资源，提取 2 条文本
 [PASS] XP3 行号定位  — 3,6
-[PASS] XP3 回写（重打包）  — 已更新 1 个文件、2 处文本（备份：20261225-025329-7109c2）
+[PASS] XP3 回写（重打包）  — 已更新 1 个文件、2 处文本（备份：20261225-025818-44fd01）
 [PASS] XP3 重打包后可解析
 [PASS] XP3 译文写入正确  — *start\n#アリス\n译:こんにちは[p]\n[l]\n[cm]\n译:さようなら[p]\n
 [PASS] XP3 控制标签保留
@@ -179,7 +179,7 @@ GTBox 自测  2026-12-25 02:53:28
 [PASS] 队列：分组标签
 [PASS] 队列：重命名  — 改名后 · 翻译（3 张）
 [PASS] 队列：显示与状态  — 改名后 · 翻译（3 张） / 待处理
-[PASS] 地图：只回写单张地图  — 已更新 1 个文件、1 处文本（备份：20261225-025330-e47ed8）
+[PASS] 地图：只回写单张地图  — 已更新 1 个文件、1 处文本（备份：20261225-025818-a46563）
 [PASS] 地图：单图回写可还原  — 已还原 1 个文件
 [PASS] 术语提取：片假名人名  — 魔王城:2:地名:地名 · 出现 2 次 · 译文中仍保留 / アリス:3:人名:人名 · 出现 3 次 / ギルド:1:专有名词:专有名词 · 出现 1 次 · 译文中仍保留 / 王都:1:地名:地名 · 出现 1 次 · 译文中仍保留
 [PASS] 术语提取：汉字地名  — 魔王城 / アリス / ギルド / 王都
@@ -267,7 +267,7 @@ GTBox 自测  2026-12-25 02:53:28
 将成功的译文填入项目中的空白项？
 [PASS] DemoMv 采用同事件译文  — 试翻一段 · Map001.json · 4/4
 [PASS] DemoMv 预览与取消
-[PASS] DemoMv 本次备份与写回  — 已更新 1 个文件、3 处文本（备份：20261225-025331-a07e94）
+[PASS] DemoMv 本次备份与写回  — 已更新 1 个文件、3 处文本（备份：20261225-025820-0f70a9）
 [PASS] DemoMv 撤销绑定本次备份
 [PASS] DemoMv 撤销后逐文件比对  — 11 个文件
 [PASS] RGSS 脚本：读取段  — 2 段
@@ -320,10 +320,10 @@ k1→テスト→测试
 [PASS] Godot pck：Godot3 的 res:// 前缀能正常解包（不建非法目录）
 [PASS] Godot pck：重打包会还原 res:// 前缀  — res://sub/a.txt
 [PASS] Godot pck：真实样本读取（跳过：样本不存在）  — E:\Other\Game\F95Zon\未玩\ponedec-pinkie\pone.pck
-[PASS] 本机翻译服务：启动  — 已启动：http://127.0.0.1:57653
+[PASS] 本机翻译服务：启动  — 已启动：http://127.0.0.1:51980
 [PASS] 本机翻译服务：/health  — 167 字节
 [PASS] 本机翻译服务：GET /translate 返回纯文本  — 【译】こんにちは
-[PASS] 本机翻译服务：/v1/chat/completions  — 200 · {"id":"gtbox-3","object":"chat.completion","created":1798138412,"model":"gtbox-echo","choi…
+[PASS] 本机翻译服务：/v1/chat/completions  — 200 · {"id":"gtbox-3","object":"chat.completion","created":1798138701,"model":"gtbox-echo","choi…
 [PASS] 本机翻译服务：/v1/models  — 47 字节
 [PASS] 本机翻译服务：缺参数返回 400  — 400
 [PASS] 本机翻译服务：未知路径 404  — 404
@@ -354,8 +354,8 @@ k1→テスト→测试
 [PASS] 翻译中心：扫描重复原文  — 1 组重复 · 多出 1 条 · 可补齐 0 条（列表按重复次数排序，最多显示 200 组）
 [PASS] 翻译中心：补齐重复译文  — 重复项已有译文 0 条（组里原本都没译文）
 [PASS] 翻译中心：补齐生效  — 补了 1 条 / 1 组
-[PASS] 翻译中心：2 万条性能  — 载入 59ms · 筛日语 21ms · 取消 12ms · 显示 3000 条（上限 3000）
-[PASS] 重复扫描：2 万条性能  — 61ms · 450 组
+[PASS] 翻译中心：2 万条性能  — 载入 52ms · 筛日语 15ms · 取消 10ms · 显示 3000 条（上限 3000）
+[PASS] 重复扫描：2 万条性能  — 41ms · 450 组
 [PASS] 审查修复：PO 多行条目跳过  — 1 条（只应剩 single）
 [PASS] 审查修复：PO 只改目标行  — 多行条目原样保留
 [PASS] 审查修复：缓存并发安全  — 4000 条，异常 0 次
@@ -461,8 +461,8 @@ k1→テスト→测试
 [PASS] Electron模板UI：块注释里的旧赋值不覆盖真实常量  — Build v4.5.6
 [PASS] Electron模板UI：跨行赋值的字符串常量仍可折  — Build v0.38.2
 [PASS] Electron模板UI：HTML 实体只单次解码（&amp;lt;→&lt;，&lt;→<）  — Use &lt;b&gt; to make bold | Use <b> now
-[PASS] asar：写回成功且游戏文件已更新  — 已更新 1 个文件、1 处文本（备份：20261225-025337-3fc228）；含新译文=True
-[PASS] asar：写回前有备份  — 备份 20261225-025337-3fc228
+[PASS] asar：写回成功且游戏文件已更新  — 已更新 1 个文件、1 处文本（备份：20261225-025825-005c5b）；含新译文=True
+[PASS] asar：写回前有备份  — 备份 20261225-025825-005c5b
 [PASS] asar：写回后仍是合法 asar 且 i18n 未被改  — i18n 条目仍在
 [PASS] Electron附加解析：--remote-debugging-port=9333/空格9444/大小写/引号/多次取最后；0/65536/负数/非法/无值/缺省→null  — parser matrix
 [PASS] Electron附加候选筛选：只同exe全路径+非--type子进程+有效显式端口；其它exe/无端口/=0/子进程全跳过  — 候选=2 [11:9333,16:9444]
@@ -477,10 +477,10 @@ k1→テスト→测试
 [PASS] Godot：不把类名当文案  — The lamp is turned down low. | She lies on her side. | Start Game | Resume control of the player. | Short UI
 [PASS] Godot：文本条目可写回（CanPatch=true）  — CanPatch=True
 [PASS] Godot：识别为 godot  — godot
-[PASS] Godot：JSON 条目写回成功  — 已更新 2 个文件、2 处文本（备份：20261225-025337-963d09）
+[PASS] Godot：JSON 条目写回成功  — 已更新 2 个文件、2 处文本（备份：20261225-025826-a3c967）
 [PASS] Godot：.scn/.res 定长替换成功（长度不变）  — 含译文，长度 64/64
-[PASS] Godot：超长译文会被跳过并提醒  — 有 1 条 .scn/.res 译文比原文长（UTF-8 字节），定长替换放不下，已跳过（这些只能靠重建资源，风险太高，暂不做）。 | 已用定长替换改写 .scn/.res 里的 1 条文本（长度不变，多余部分补空格）。 | 已重打包 game.pck，改了 2 个文本文件。（备份：20261225-025337-963d09）
-[PASS] Godot：写回前有备份  — 备份 20261225-025337-963d09
+[PASS] Godot：超长译文会被跳过并提醒  — 有 1 条 .scn/.res 译文比原文长（UTF-8 字节），定长替换放不下，已跳过（这些只能靠重建资源，风险太高，暂不做）。 | 已用定长替换改写 .scn/.res 里的 1 条文本（长度不变，多余部分补空格）。 | 已重打包 game.pck，改了 2 个文本文件。（备份：20261225-025826-a3c967）
+[PASS] Godot：写回前有备份  — 备份 20261225-025826-a3c967
 [PASS] 还原包：备份能建出来  — 备份 2 个文件
 [PASS] 还原包：能导出 zip  — 2 个文件，1308 字节
 [PASS] 还原包：在新目录能恢复全部原文件  — 恢复 2 个文件，内容一致=True
@@ -555,7 +555,7 @@ k1→テスト→测试
 [PASS] 外挂：包能存能读  — 1 条
 [PASS] 外挂：注入脚本内容正确  — 2092 字符
 [PASS] 外挂：启动参数带调试端口、且去掉了 ELECTRON_RUN_AS_NODE  — --remote-debugging-port=12345
-[PASS] 外挂：能挑到空闲端口  — 57670 / 57671
+[PASS] 外挂：能挑到空闲端口  — 51987 / 51988
 [PASS] 外挂：界面命令都在  — LaunchOverlayCommand,ExportOverlayPackageCommand,StopOverlaySession
 [PASS] 路线B：能按 textKeys 配对译出 units  — units 3 / 原文 3 / 未匹配 0
 [PASS] 路线B：表 JSON 结构正确（format/version/units 配对）  — 350 字符
@@ -564,7 +564,7 @@ k1→テスト→测试
 [PASS] Twine：JS 字符串转义往返  — 引号\"和'斜杠\\换行\n
 [PASS] Twine：提取 passage 文案与脚本字符串  — 5 条：The Depot / You made it through the night. / Go north / Welcome to the wastes, traveler. / This line comes after a regex.
 [PASS] Twine：正文含内联 <script> 的段落会跳过并提醒  — 段落 Inline 里含内联 <script>/<style>，为安全起见没有改写
-[PASS] Twine：写回后结构完好、译文落盘  — 3 处 / 已更新 1 个文件、3 处文本（备份：20261225-025337-419333）
+[PASS] Twine：写回后结构完好、译文落盘  — 3 处 / 已更新 1 个文件、3 处文本（备份：20261225-025826-10be80）
 [PASS] Twine：检测能认出单文件 HTML  — 检测到 Twine/SugarCube 单文件 HTML
 [PASS] Twine：控件字符串（选择器/class/事件/键名/枚举）不进提取  — 2 条：Safe prose here. / Welcome to the wastes, traveler.
 [PASS] Twine：提取摘要会说明跳过了代码字符串  — Twine（SugarCube 2.37.3）：passage 文案 1 条、脚本字符串 1 条、属性 0 条、片段文本 0 条，跳过 4 条控件/代码字符串（选择器/class/事件/键名），共 2 条
@@ -576,7 +576,7 @@ k1→テスト→测试
 [PASS] Twine 片段：文本节点进提取，但不含标记  — Safe prose. / Got it / A real sentence to translate.
 [PASS] Twine 片段：真文案仍然提取  — Safe prose. / Got it / A real sentence to translate.
 [PASS] Twine 片段：只替换文本，标记与属性不动  — 替换 2 处
-[PASS] 备份去重：内容没变就复用同一份（不新建目录）  — m1=20261225-025337-1712d9 m2=20261225-025337-1712d9 复用=True 份数=1
+[PASS] 备份去重：内容没变就复用同一份（不新建目录）  — m1=20261225-025826-c3eec8 m2=20261225-025826-c3eec8 复用=True 份数=1
 [PASS] 备份去重：blob 只存一份  — blob 数=1
 [PASS] 备份：内容变了会新建一份、旧 blob 保留  — 份数=2 blob=2
 [PASS] 备份去重：去重后的备份仍能正确还原  — 已还原 1 个文件 | 内容=hello
@@ -587,11 +587,11 @@ k1→テスト→测试
 [PASS] 备份清空：整目录删除  — cleared=True
 [PASS] 备份安全：正常还原仍然成功  — 已还原 1 个文件
 [PASS] 备份安全：blob 缺失时还原必须判失败  — ok=False | 已还原 0 个文件，1 个备份文件缺失
-[PASS] 备份安全：blob 长度与清单不符时重新写入  — blob 长度=8 期望=8 新备份=20261225-025338-1c7982
-[PASS] 备份安全：同长度损坏 blob 不被去重复用，重写后备份可还原  — 重写=True 新备份=20261225-025338-755191 ok=True | 已还原 1 个文件
-[PASS] 备份安全：新清单复用同长度损坏 blob 前会校验并重写  — m5=20261225-025338-58c98f m6=20261225-025338-e1c41d ok=True | 已还原 2 个文件
+[PASS] 备份安全：blob 长度与清单不符时重新写入  — blob 长度=8 期望=8 新备份=20261225-025826-6f0f90
+[PASS] 备份安全：同长度损坏 blob 不被去重复用，重写后备份可还原  — 重写=True 新备份=20261225-025826-6fa8d0 ok=True | 已还原 1 个文件
+[PASS] 备份安全：新清单复用同长度损坏 blob 前会校验并重写  — m5=20261225-025826-dc64d8 m6=20261225-025826-265ce6 ok=True | 已还原 2 个文件
 [PASS] 备份安全：清单损坏时不回收 blob  — 回收前=2 回收后=2
-[PASS] 备份安全：清单 Id 与目录不一致的条目被列表忽略（不会露出空 Id）  — 列表 Id=[20261225-025338-e1c41d,20261225-025338-58c98f,20261225-025338-755191,20261225-025338-1c7982,20261225-025338-49aea1] rogue 仍在=True
+[PASS] 备份安全：清单 Id 与目录不一致的条目被列表忽略（不会露出空 Id）  — 列表 Id=[20261225-025826-265ce6,20261225-025826-dc64d8,20261225-025826-6fa8d0,20261225-025826-6f0f90,20261225-025826-241034] rogue 仍在=True
 [PASS] 备份安全：非法 backupId 的删除/还原全部拒绝且目录树不变  — delete 接受=[] restore 接受=[] 树不变=True
 [PASS] 备份安全：保留名 blobs（及大小写变体）不能删除/还原，blob 目录与备份树完整  — delete 接受=[] restore 接受=[] blob 目录=True blob 数=2 树不变=True
 [PASS] 备份并发：并行创建 + 清理循环全部无异常完成  — 成功创建 60/60，异常 0 条
@@ -617,12 +617,12 @@ k1→テスト→测试
 [PASS] 注入脚本：MV 消息窗整句/raw/bySentences 包装与解包恢复入口存在  — 消息窗包装 ok
 [PASS] 静态服务：能返回 index.html 与子目录文件  — index=34B js=10B
 [PASS] 静态服务：不存在的文件返回 404  — NotFound
-[PASS] 静态服务：端口随机且只监听本机  — http://127.0.0.1:57708/
+[PASS] 静态服务：端口随机且只监听本机  — http://127.0.0.1:51995/
 [PASS] 宿主规划：Twine 走 file:// 直开  — WebFile file:///H:/File/DeepSeek/gtbox-audit-20261224/r105-move-buttons-opensource/chona/selftest-data/selftest-runtime/twine/g.html
 [PASS] 宿主规划：MV 找到 www 目录走静态服务  — StaticHttp H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-runtime\mv\www
 [PASS] 宿主规划：Unity 缺 exe 时明确报缺 exe（而不是说不支持引擎）  — 找不到游戏 exe，无法启动与嵌入
 [PASS] 宿主规划：Electron 走 CDP 附加（不是嵌入）  — CdPAttach Electron：由 GTBox 启动后 CDP 附加注入（游戏窗口独立）
-[PASS] Electron：能拿到 1024~65535 的空闲端口  — 57712
+[PASS] Electron：能拿到 1024~65535 的空闲端口  — 51999
 [PASS] 运行页签：右栏折叠宽度切换 170 ↔ 0  — 0 / 170
 [PASS] 运行页签：左栏折叠宽度 220 ↔ 34  — 34 / 220
 [PASS] 运行页签：WebView2 不可用时有可读回退文案  — WebView2 不可用：初始化失败 （仍可用「提取 → 翻译 → 回写」）
@@ -652,7 +652,7 @@ k1→テスト→测试
 [PASS] 更新锁：第一个句柄能拿到独占锁  — Held=True Path=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-update-lock\update-global.lock
 [PASS] 更新锁：持锁期间第二个实例拿不到锁（不会进入下载/安装）  — 返回 null
 [PASS] 更新锁：IsBusy 能探测到另一个实例占用
-[PASS] 更新锁：等待预算内仍拿不到（超时返回 null，不无限阻塞）  — waited=False elapsed=207ms
+[PASS] 更新锁：等待预算内仍拿不到（超时返回 null，不无限阻塞）  — waited=False elapsed=205ms
 [PASS] 更新锁：释放后 IsBusy=false
 [PASS] 更新锁：释放后另一个实例能立即拿到（无残留死锁）  — Held=True
 [PASS] 更新锁：锁目录不可写/不可用时降级为不加锁运行、不崩  — Held=False Degraded=True
@@ -665,23 +665,23 @@ k1→テスト→测试
 [PASS] 更新窗口：目标版本已等于/低于当前 → 不视为进行中
 [PASS] 更新窗口：StartedAt 在未来/为 0/版本非法/pending 为空 → 不视为进行中
 [PASS] 更新窗口：结果标记（即时 FAIL/OK）已落盘 → 不算进行中，交回 TakePendingReport 立即报告
-[PASS] 新 pending：ReadPending 读回 AttemptDir/ResultPath  — AttemptDir=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\attempts\26c9f8f628974ad4a6f532cb5172141e ResultPath=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\attempts\26c9f8f628974ad4a6f532cb5172141e\update-result.txt
+[PASS] 新 pending：ReadPending 读回 AttemptDir/ResultPath  — AttemptDir=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\attempts\45f8774ab2134e19b086a42aa87a315e ResultPath=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\attempts\45f8774ab2134e19b086a42aa87a315e\update-result.txt
 [PASS] 新 pending：窗口内文件版判定为升级进行中
 [PASS] 更新窗口：进行中的 pending 与 attempt（Setup/脚本）不被 Peek/Take 清理，也不误报  — pending=True setup=True
 [PASS] 新 ResultPath：即时 FAIL 落盘后不算进行中（交回报告）
-[PASS] 新 ResultPath：即时 FAIL 仍按原规则立即报告失败（不吞报告）  — 上次自动升级到 1.87.73 失败（安装脚本结果：FAIL 7，当前仍是 v1.87.72）。
+[PASS] 新 ResultPath：即时 FAIL 仍按原规则立即报告失败（不吞报告）  — 上次自动升级到 1.87.74 失败（安装脚本结果：FAIL 7，当前仍是 v1.87.73）。
 [PASS] attempt 清理：报告后清理 pending 与对应 attempt（大 Setup/脚本/结果），不碰其他 attempt  — pending=False own=False other=True
-[PASS] 新 ResultPath/AttemptDir：从 attempt 内读取 OK，Peek 不消费标记  — 1.87.72
-[PASS] 新 ResultPath/AttemptDir：Take 报告成功并清理 pending + attempt（含 Setup）  — success=1.87.72 pending=False attempt=False
+[PASS] 新 ResultPath/AttemptDir：从 attempt 内读取 OK，Peek 不消费标记  — 1.87.73
+[PASS] 新 ResultPath/AttemptDir：Take 报告成功并清理 pending + attempt（含 Setup）  — success=1.87.73 pending=False attempt=False
 [PASS] 旧 pending 兼容：缺 AttemptDir/ResultPath 字段可读取，并回落旧固定结果路径  — AttemptDir='' ResultPath='' resolved=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\update-result.txt
 [PASS] 旧 pending 兼容：旧格式窗口内仍视为升级进行中
 [PASS] 旧 pending 兼容：固定路径里的即时 FAIL 不算进行中
-[PASS] 旧 pending 兼容：仍从固定 update-result.txt 读取即时失败并清除  — 上次自动升级到 1.87.73 失败（安装脚本结果：FAIL 9，当前仍是 v1.87.72）。
-[PASS] 旧 pending 兼容：固定路径 OK 仍报告成功并清除  — 1.87.72
+[PASS] 旧 pending 兼容：仍从固定 update-result.txt 读取即时失败并清除  — 上次自动升级到 1.87.74 失败（安装脚本结果：FAIL 9，当前仍是 v1.87.73）。
+[PASS] 旧 pending 兼容：固定路径 OK 仍报告成功并清除  — 1.87.73
 [PASS] 旧 pending：超窗后不再判定为进行中
-[PASS] 旧 pending：超窗仍按原失败逻辑报告并清除  — 上次自动升级到 1.87.73 没有成功（当前仍是 v1.87.72）。
-[PASS] 新 pending：只有 AttemptDir 没有 ResultPath 时回落到 attempt 内 update-result.txt  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\attempts\90795be8777c43e1ac1d8a47a843e258\update-result.txt
-[PASS] 新 pending：AttemptDir-only 仍能读取失败标记并清理 attempt  — 上次自动升级到 1.87.73 失败（安装脚本结果：FAIL 2，当前仍是 v1.87.72）。
+[PASS] 旧 pending：超窗仍按原失败逻辑报告并清除  — 上次自动升级到 1.87.74 没有成功（当前仍是 v1.87.73）。
+[PASS] 新 pending：只有 AttemptDir 没有 ResultPath 时回落到 attempt 内 update-result.txt  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\attempts\2c69fc15a374438aa0bf15e6730a34a2\update-result.txt
+[PASS] 新 pending：AttemptDir-only 仍能读取失败标记并清理 attempt  — 上次自动升级到 1.87.74 失败（安装脚本结果：FAIL 2，当前仍是 v1.87.73）。
 [PASS] 更新清理：ClearPending 删除 pending 与本次 attempt（含 Setup/脚本）  — pending=False attempt=False
 [PASS] 更新清理边界：只接受 attempts 根下的直接子目录，外部目录/attempts 根自身不删  — outside=True attemptsRoot=True resolved=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\updates\update-result.txt
 [PASS] 孤儿 attempt GC：只删超龄孤儿（含嵌套文件），返回删除数量且不夸大失败项  — removed=2 old=False boundaryOld=False
@@ -715,11 +715,11 @@ k1→テスト→测试
 [PASS] 恢复脚本：manifest 缺少 GTBox.exe 或不含有效哈希时拒绝生成  — 抛 InvalidDataException
 [PASS] 恢复脚本：manifest 只有 bin/GTBox.exe、缺 gtbox-cli.exe 时拒绝生成（成对替换）  — 抛 InvalidDataException 含 gtbox-cli.exe
 [PASS] 备份：要备份的文件不存在时必须报错（不能静默跳过）  — 抛异常
-[PASS] 备份：存在的文件确实复制且能在列表里看到  — 备份 20261225-025343-76731a，1 个文件
-[PASS] 更新：目标版本更高时提示上次升级失败  — 上次自动升级到 1.87.73 没有成功（当前仍是 v1.87.72）。
+[PASS] 备份：存在的文件确实复制且能在列表里看到  — 备份 20261225-025831-b9060b，1 个文件
+[PASS] 更新：目标版本更高时提示上次升级失败  — 上次自动升级到 1.87.74 没有成功（当前仍是 v1.87.73）。
 [PASS] 更新：刚安排完不到 10 分钟不误报  — null
 [PASS] 更新：目标版本等于当前时静默清掉标记  — null
-[PASS] 更新：升级成功后报告新版本号  — 1.87.72
+[PASS] 更新：升级成功后报告新版本号  — 1.87.73
 [PASS] 更新：安装包会在装完后自动重启（静默也算）  — 找不到 iss，跳过
 [PASS] 前端清理：旧 MainWindow 已删除，新 Shell 文件存在  — 安装包无源码树，跳过源码布局断言
 [PASS] 恢复展示：无 pending 标记时忽略长期残留的旧 restore-result（旧成功不展示）  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。
@@ -734,8 +734,8 @@ k1→テスト→测试
 [PASS] 启动恢复报告：本次进程内反复刷新 About 状态仍能看到同一次结果  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。；上次恢复结果：成功（OK v1.85.20）
 [PASS] 启动恢复报告：再次重启（无 marker、无内存快照）不再展示上次成功结果  — 暂无可恢复的旧版本：每次开始更新前会自动备份当前程序，校验通过后这里才可恢复。
 [PASS] 恢复标记：TryScheduleRestoreLastBackup 成功启动脚本前写 restore-pending.flag，启动失败时撤销  — 安装包无源码树，跳过源码静态断言
-[PASS] 性能：2000 条术语 × 500 段强制覆盖 < 10 秒  — 2394 ms，替换 20000 处
-[PASS] 性能：5000 段名词扫描 < 10 秒  — 17 ms，4 个候选
+[PASS] 性能：2000 条术语 × 500 段强制覆盖 < 10 秒  — 2443 ms，替换 20000 处
+[PASS] 性能：5000 段名词扫描 < 10 秒  — 21 ms，4 个候选
 [PASS] 术语翻译：没有项目也能用  — 勇者→【译】勇者、魔王→【译】魔王
 [PASS] 自愈：截断时自动放大 max_tokens  — 译了 4/4，提到 2048 tokens
 [PASS] 自愈：只吐思考时自动关思考  — 译了 4/4，UsedThinkingFallback=True
@@ -768,7 +768,7 @@ k1→テスト→测试
 [PASS] 审查：\% 转义受保护  — 確率は100⟦G1⟧です → 確率は100\%です
 [PASS] 审查：JSON 导出忽略控制码保护且能回填  — meta=False｜更新 1 条
 [PASS] 审查：关窗前保存未落盘的术语编辑  — 读回：守门人=看守
-[PASS] 审查：实时日志行  — [02:53:51] INFO  自测：日志行 自测标记
+[PASS] 审查：实时日志行  — [02:58:40] INFO  自测：日志行 自测标记
 [PASS] 整包：一份文件一个请求  — 2 个请求 / 首个 30 条（地图模式是 3 个请求）
 [PASS] 整包：带「同一份数据文件」的上下文提示  — 以下 30 行来自同一份数据文件（Map001.json），按游戏内出现顺序排列；它们属于同一段剧情/同一批数据，请保持上下文连贯、人称/称呼/术语一致，并按原顺序逐行输出。
 [PASS] 整包：翻译后全部落库  — 31/31 条
@@ -799,9 +799,9 @@ k1→テスト→测试
 [PASS] 更新：清单解析  — 1.48.1 / 50.2 MB
 [PASS] 更新：坏清单不崩  — 非法 JSON / 缺字段都返回 null
 [PASS] 更新：清单严格解析拒绝 size<=0/超限/缺失、短或非十六进制 sha256、畸形版本与缺失 url  — 坏清单样例 16 个全部返回 null=True
-[PASS] 更新：本地假服务器可启动  — 端口 52289
-[PASS] 更新：从本地服务器取到清单  — http://127.0.0.1:52289/pkg.exe
-[PASS] 更新：本地服务器清单显式传入 allowInsecureHttp=true 仍可取到  — http://127.0.0.1:52289/pkg.exe
+[PASS] 更新：本地假服务器可启动  — 端口 52019
+[PASS] 更新：从本地服务器取到清单  — http://127.0.0.1:52019/pkg.exe
+[PASS] 更新：本地服务器清单显式传入 allowInsecureHttp=true 仍可取到  — http://127.0.0.1:52019/pkg.exe
 [PASS] 更新源：清单重定向到非回环 HTTP 要拒绝且不跟随  — 回环 HTTP → http://example.com 被拦截
 [PASS] 更新源：安装包重定向到非回环 HTTP 要拒绝并清理半成品  — 回环 HTTP → http://example.com 安装包被拦截，无残留文件
 [PASS] 更新：下载并校验成功  — 4021 字节，sha 一致=True
@@ -809,47 +809,47 @@ k1→テスト→测试
 [PASS] 更新：清单缺失/非法 SHA 必须拒绝下载  — 返回 False
 [PASS] 更新：下载字节数与清单 size 不符要拒绝并删除  — 返回 False
 [PASS] 更新：直接构造的 UpdateInfo size<=0/超限必须拒绝下载（不落盘）  — zero=False negative=False overMax=False
-[PASS] 更新：当前版本可读  — v1.87.72
+[PASS] 更新：当前版本可读  — v1.87.73
 [PASS] 更新：安装形态识别正确  — IsInstalled=False，目录里有卸载器=False
 [PASS] 更新：默认清单地址是本仓库  — https://github.com/FunnyGold/GTBox/releases/latest/download/gtbox-update.json
 [PASS] 封面：MV 找到标题画面  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\CoverMv\www\img\titles1\MyTitle.png
 [PASS] 封面：能读出图片字节  — 标题画面 2088 字节
-[PASS] 封面：素材存成 jpg  — cover-mv-20261225025353081-6f7414cf.jpg
+[PASS] 封面：素材存成 jpg  — cover-mv-20261225025842915-4397fc38.jpg
 [PASS] 封面：超宽自动缩到 960  — 960x144
 [PASS] 封面：Godot 从 pck 取图标  — icon.png 450 字节
-[PASS] 封面：exe 图标可用  — cover-icon-20261225025353159-50795f53.png
-[PASS] 截图：能找到自己的窗口  — hwnd=9409BC
+[PASS] 封面：exe 图标可用  — cover-icon-20261225025843019-35690c6a.png
+[PASS] 截图：能找到自己的窗口  — hwnd=40FF4
 [PASS] 截图：抓到非黑画面  — 408x294 亮度 106 细节 2.7 变化 0%
-[PASS] 截图：画面稳定后取帧  — 稳定（6 次采样，1586 ms）；
-[PASS] 截图：存成封面文件  — cover-shot-20261225025356286-0c537848.jpg
+[PASS] 截图：画面稳定后取帧  — 稳定（6 次采样，1580 ms）；
+[PASS] 截图：存成封面文件  — cover-shot-20261225025846138-0a7bd6d7.jpg
 [PASS] 截图：纯黑判为空白  — 100x50 亮度 0 细节 0.0 变化 0%
-[PASS] 封面P11：添加新游戏自动使用素材封面并一次入库  — ff4a4c0271ee7f87755840c809930dd5-20261225025356435-e169df65.jpg
-[PASS] 封面P11：自动封面已写入 library.json（非仅内存）  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-5e63241775084f46979247e904071909\data\covers\ff4a4c0271ee7f87755840c809930dd5-20261225025356435-e169df65.jpg
-[PASS] 封面P11：已有封面不被自动生成覆盖或删除  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-5e63241775084f46979247e904071909\data\covers\cover-p11-sentinel-b-b0eb0c61-20261225025356507-c0cd1e17.png
+[PASS] 封面P11：添加新游戏自动使用素材封面并一次入库  — 57461ffcb0312ddbc1a95e2f941f827f-20261225025846305-634ff77a.jpg
+[PASS] 封面P11：自动封面已写入 library.json（非仅内存）  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-ebab662ab39043fda3d4200783e5970d\data\covers\57461ffcb0312ddbc1a95e2f941f827f-20261225025846305-634ff77a.jpg
+[PASS] 封面P11：已有封面不被自动生成覆盖或删除  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-ebab662ab39043fda3d4200783e5970d\data\covers\cover-p11-sentinel-b-aa4c98d9-20261225025846369-b812a8f8.png
 [PASS] 封面P11：无素材/图标时添加成功并保持无封面  — CoverPath=
-[PASS] 封面P11：手动合法图片成功并更新记录/缩到960宽  — ok=True err= width=960 path=ff4a4c0271ee7f87755840c809930dd5-20261225025356872-325f3e53.jpg
-[PASS] 封面P11：手动覆盖成功后旧封面文件被清理  — old=ff4a4c0271ee7f87755840c809930dd5-20261225025356435-e169df65.jpg
-[PASS] 封面P11：手动封面记录已落盘  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-5e63241775084f46979247e904071909\data\covers\ff4a4c0271ee7f87755840c809930dd5-20261225025356872-325f3e53.jpg
+[PASS] 封面P11：手动合法图片成功并更新记录/缩到960宽  — ok=True err= width=960 path=57461ffcb0312ddbc1a95e2f941f827f-20261225025846720-8232b349.jpg
+[PASS] 封面P11：手动覆盖成功后旧封面文件被清理  — old=57461ffcb0312ddbc1a95e2f941f827f-20261225025846305-634ff77a.jpg
+[PASS] 封面P11：手动封面记录已落盘  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-ebab662ab39043fda3d4200783e5970d\data\covers\57461ffcb0312ddbc1a95e2f941f827f-20261225025846720-8232b349.jpg
 [PASS] 封面P11：坏图片失败不抛异常、明确报错且不改记录/旧图  — ok=False err=图片读取失败：格式不支持、文件已损坏或封面写入失败
 [PASS] 封面P11：不存在图片明确失败且不改记录  — 找不到所选图片文件
-[PASS] 封面P11：库保存失败返回明确错误并回滚，旧记录仍指向存在且内容不变的旧图  — ok=False err=保存封面记录失败：保存游戏库失败：数据文件路径被目录占用：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-5e63241775084f46979247e904071909\data\library.json。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。
-[PASS] 封面P11：库保存失败后磁盘记录仍为旧封面且旧文件存在  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-5e63241775084f46979247e904071909\data\covers\ff4a4c0271ee7f87755840c809930dd5-20261225025356872-325f3e53.jpg
-[PASS] 封面P11：扫描新游戏在合并保存后自动补到素材封面  — s1=e86edc963f9d3312726dbb22a564927a-20261225025357223-061a8560.jpg s2=c564fd1b9a049d577bd8ecd5c6d0745b-20261225025357266-b2f6d022.jpg
-[PASS] 封面P11：扫描不改已有封面，后台补图不影响扫描完成与取消复位  — existing=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-5e63241775084f46979247e904071909\data\covers\cover-p11-sentinel-se-b0eb0c61-20261225025357118-e5ba74c9.png scanText=扫描完成，新增/更新 3 个游戏
-[PASS] 封面P11：扫描自动补的封面记录均已落盘  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-5e63241775084f46979247e904071909\data\covers\e86edc963f9d3312726dbb22a564927a-20261225025357223-061a8560.jpg
-[PASS] 封面P12：启动后后台自动为已有缺封面条目补到素材封面  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-dff2443859d14682aacfc67d3af56c23\data\covers\0d4d1fe0e0a14e7ef06fd5dedf327527-20261225025357509-b424b846.jpg
-[PASS] 封面P12：启动补全的封面已落盘，且已有封面条目/旧图原样保留  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-dff2443859d14682aacfc67d3af56c23\data\covers\cover-p12-sentinel-a9d20fb6-20261225025357411-0d5e2c57.png
+[PASS] 封面P11：库保存失败返回明确错误并回滚，旧记录仍指向存在且内容不变的旧图  — ok=False err=保存封面记录失败：保存游戏库失败：数据文件路径被目录占用：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-ebab662ab39043fda3d4200783e5970d\data\library.json。原游戏库未被覆盖，请检查 data 目录写入权限或磁盘空间。
+[PASS] 封面P11：库保存失败后磁盘记录仍为旧封面且旧文件存在  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-ebab662ab39043fda3d4200783e5970d\data\covers\57461ffcb0312ddbc1a95e2f941f827f-20261225025846720-8232b349.jpg
+[PASS] 封面P11：扫描新游戏在合并保存后自动补到素材封面  — s1=d1713f68ca8c7f7a67d8202294543249-20261225025847007-70667842.jpg s2=a0337646f38c67de01ffae826510e27b-20261225025847098-24cb47b6.jpg
+[PASS] 封面P11：扫描不改已有封面，后台补图不影响扫描完成与取消复位  — existing=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-ebab662ab39043fda3d4200783e5970d\data\covers\cover-p11-sentinel-se-aa4c98d9-20261225025846915-b7373ce4.png scanText=扫描完成，新增/更新 3 个游戏
+[PASS] 封面P11：扫描自动补的封面记录均已落盘  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p11-ebab662ab39043fda3d4200783e5970d\data\covers\d1713f68ca8c7f7a67d8202294543249-20261225025847007-70667842.jpg
+[PASS] 封面P12：启动后后台自动为已有缺封面条目补到素材封面  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-be10de72702b4a40a3d5f043ce7ebb71\data\covers\0dbc0d977aa7c278a0406cb9b8f972e8-20261225025847286-64dacb9e.jpg
+[PASS] 封面P12：启动补全的封面已落盘，且已有封面条目/旧图原样保留  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-be10de72702b4a40a3d5f043ce7ebb71\data\covers\cover-p12-sentinel-6b779699-20261225025847203-97436a71.png
 [PASS] 封面P12：无素材条目安静保持无封面，幽灵条目/缺失目录不参与、不生成文件  — noArt= ghost=
-[PASS] 封面P12：启动尝试记忆落盘（失败/无素材记 failed，成功项不保留，幽灵不记）  — {"Version":1,"Marks":{"3d02ffaaed89016d4c7e6fc44fe5393e":"failed"}}
+[PASS] 封面P12：启动尝试记忆落盘（失败/无素材记 failed，成功项不保留，幽灵不记）  — {"Version":1,"Marks":{"48312831682042e146239c67fce77a46":"failed"}}
 [PASS] 封面P12：再次启动对已失败/已有封面条目不排队、不无休止重试  — tail=RanToCompletion
 [PASS] 封面P12：关闭 AutoCoverOnLaunch 后启动不排队、不自动补全已有缺封面  — task=RanToCompletion
-[PASS] 封面P12：关闭启动自动补全时扫描新条目仍兼容自动补素材封面  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-dff2443859d14682aacfc67d3af56c23\data\covers\21d239709399d6189c3384d9dcbda83f-20261225025357784-ec57bb5e.jpg
-[PASS] 封面P12：关闭→开启设置后立即后台补全仍缺封面的已有条目  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-dff2443859d14682aacfc67d3af56c23\data\covers\31f529f8fc46215d6a18d63cd924a887-20261225025357817-e92424da.jpg
+[PASS] 封面P12：关闭启动自动补全时扫描新条目仍兼容自动补素材封面  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-be10de72702b4a40a3d5f043ce7ebb71\data\covers\bdd80602058ae1bfb0b536ea830a3a1b-20261225025847525-daf497a4.jpg
+[PASS] 封面P12：关闭→开启设置后立即后台补全仍缺封面的已有条目  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-be10de72702b4a40a3d5f043ce7ebb71\data\covers\696ae5aaaf68620792817343c8f86ced-20261225025847556-118fffa2.jpg
 [PASS] 封面P12：清除封面后记录清空/旧图删除并持久记为 cleared  — cleared= oldExists=False
 [PASS] 封面P12：清除后手动 Refresh 不立即重补（不新增后台任务、CoverPath 仍空）  — tailSame=True
 [PASS] 封面P12：清除后的下次启动不违背用户意愿重补（已失败条目同样跳过）  — task=RanToCompletion
 [PASS] 封面P12：公开补全接口强制重试 cleared+failed，返回准确计数并落盘新封面  — total=2 ok=1 nf=1 skip=0 fail=0
-[PASS] 封面P12：启动/清除/强制重试全程不覆盖已有封面旧图  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-dff2443859d14682aacfc67d3af56c23\data\covers\cover-p12-sentinel-a9d20fb6-20261225025357411-0d5e2c57.png
+[PASS] 封面P12：启动/清除/强制重试全程不覆盖已有封面旧图  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-cover-p12-be10de72702b4a40a3d5f043ce7ebb71\data\covers\cover-p12-sentinel-6b779699-20261225025847203-97436a71.png
 [PASS] 局域网：GET /v1/models  — qwen2.5-7b-instruct,llama-3.1-8b
 [PASS] 局域网：POST /v1/chat/completions  — 你好
 [PASS] 局域网：关闭思考参数  — 含 /no_think + seed
@@ -899,7 +899,7 @@ k1→テスト→测试
 [PASS] XUnity 安装文案：首次离线安装不再误报已装跳过  — 已随 BepInEx 一并复制安装完成
 [PASS] XUnity 后端：多条命中逐条入历史不丢行  — hits=3 drained=3
 [PASS] XUnity 后端：未命中 200 返回原文仍计 Misses（不停翻行为不变）  — r4=Not Translated misses=1
-[PASS] XUnity 后端：有界历史测试服务可启动  — http://127.0.0.1:52359/
+[PASS] XUnity 后端：有界历史测试服务可启动  — http://127.0.0.1:52069/
 [PASS] XUnity 后端：不消费的命中/未命中历史各限 512 条、保留最新且累计统计不变  — hits=520 misses=520 keptHits=512 keptMisses=512
 [PASS] XUnity 富文本 key 含 '=' 导出写成 \= 并导入还原  — matched=1 entries=1
 [PASS] XUnity 解析真实自缓存 \= 转义：回填完整富文本对话 key（不截断）  — added=1 original=<color=#B67844>Ben:</color> Oh. Well, there it is. 
@@ -975,10 +975,10 @@ k1→テスト→测试
 [PASS] 递归扫描：忽略 node_modules 里的伪游戏目录  — ok
 [PASS] 递归扫描：显式 maxDepth=2 仍被尊重，不返回深层结果  — ok
 [PASS] 递归扫描：同一目录多个候选 exe 只产出一条去重结果  — 1 条
-[PASS] 扫描结果字段：ScanFolder 每条结果的 ExePath 与 Title 都非空  — mv|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-rec-deab10ff91e44022b86a360c4cd6c6b0\层1\层2\层3\层4\深层MV游戏\Game.exe|层1
-[PASS] 扫描结果字段：深层 MV 的 EngineId/ExePath/RootDir 与 Detect(主程序) 一致，ScanFolder 标题取外层游戏文件夹  — mv|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-rec-deab10ff91e44022b86a360c4cd6c6b0\层1\层2\层3\层4\深层MV游戏\Game.exe|层1|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-rec-deab10ff91e44022b86a360c4cd6c6b0\层1\层2\层3\层4\深层MV游戏|direct=深层MV游戏
+[PASS] 扫描结果字段：ScanFolder 每条结果的 ExePath 与 Title 都非空  — mv|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-rec-51af4bac0c244e42a05617266bd7dff2\层1\层2\层3\层4\深层MV游戏\Game.exe|层1
+[PASS] 扫描结果字段：深层 MV 的 EngineId/ExePath/RootDir 与 Detect(主程序) 一致，ScanFolder 标题取外层游戏文件夹  — mv|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-rec-51af4bac0c244e42a05617266bd7dff2\层1\层2\层3\层4\深层MV游戏\Game.exe|层1|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-rec-51af4bac0c244e42a05617266bd7dff2\层1\层2\层3\层4\深层MV游戏|direct=深层MV游戏
 [PASS] 递归扫描：FindCandidateExes 仍按评分把 Game.exe 排在前面且返回两个候选  — Game.exe、Launcher.exe
-[PASS] 扫描结果字段：Twine HTML 的 EngineId/ExePath/Title/RootDir 与 Detect(html) 一致  — twine|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-twine-fc93f625e76d406c99538db557c3f090\Story.html|gtbox-scan-twine-fc93f625e76d406c99538db557c3f090
+[PASS] 扫描结果字段：Twine HTML 的 EngineId/ExePath/Title/RootDir 与 Detect(html) 一致  — twine|H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-twine-208a42f3545744089afbeb7c8bd44d3b\Story.html|gtbox-scan-twine-208a42f3545744089afbeb7c8bd44d3b
 [PASS] 新重载限深：maxDepth=4 不含第5层、maxDepth=5 含第5层  — depth4=0 depth5=1
 [PASS] 扫描进度：收到多条进度且最后一条为 100  — 3 条，最后 100.0% / 扫描完成 · 共扫描 8 个目录 · 找到 1 个游戏
 [PASS] 扫描进度：除最终条外 Percent 均 <100、数值与目录数单调不降  — ok
@@ -987,7 +987,7 @@ k1→テスト→测试
 [PASS] 取消：预取消令牌立即抛 OperationCanceledException、无进度产出  — threw=True reports=0
 [PASS] 取消：中途取消抛 OperationCanceledException 且不返回结果  — threw=True result=null
 [PASS] 取消：中途取消不补发 100，已扫描目录数小于总数  — 1 条，最后已扫描 1
-[PASS] 大目录：160 层嵌套候选目录 6 秒内完成且扫描计数为 161  — 1354ms，30 条进度，最后 扫描完成 · 共扫描 161 个目录 · 找到 0 个游戏
+[PASS] 大目录：160 层嵌套候选目录 6 秒内完成且扫描计数为 161  — 924ms，22 条进度，最后 扫描完成 · 共扫描 161 个目录 · 找到 0 个游戏
 [PASS] CountScannable 兼容：未识别引擎仍按递归文本数给 generic/30 置信度  — generic/30 未识别引擎，发现 7 个可扫描文本文件
 [PASS] 扫描 VM：初始非扫描态，CancelScanCommand 禁用  — ok
 [PASS] 扫描 VM：扫描中 IsScanInProgress/Busy 立即为 true，取消可用、重复扫描被禁用  — scan=True busy=True
@@ -995,10 +995,10 @@ k1→テスト→测试
 [PASS] 扫描 VM：取消后 StatusText=已取消扫描，状态与命令复位，不添加任何游戏  — status=已取消扫描 text=已取消扫描 pct=0 games=0
 [PASS] 扫描新语义：未识别/自定义引擎游戏可见（不再静默丢弃）  — generic|自定义/未识别引擎（通用文本）|未识别引擎，发现 3 个可扫描文本文件
 [PASS] 扫描新语义：明确暂不支持的引擎也可见且引擎名具体（pygame）  — generic|pygame / Python（暂不支持）
-[PASS] 扫描新语义：标题穿过 build 包装层取外层真实游戏文件夹名  — Title=Wrapped Game|RootDir=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-13bf142456a44d2bb4fafb8db63c3131\未玩\Wrapped Game\build
+[PASS] 扫描新语义：标题穿过 build 包装层取外层真实游戏文件夹名  — Title=Wrapped Game|RootDir=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-ff953870cf294774b65e28fc69d71449\未玩\Wrapped Game\build
 [PASS] 扫描新语义：版本/同名嵌套目录的标题取外层游戏文件夹（不取内层目录名）  — Abyss Test
-[PASS] 主程序选择：具体名真实主程序优先于更大的 nw.exe，notification_helper 被过滤  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-13bf142456a44d2bb4fafb8db63c3131\未玩\Abyss Test\Abyss Test\深淵の侵蝕.exe
-[PASS] 扫描新语义：游戏内部运行时/工具（MTool/nw.exe、bakinplayer.exe、python.exe）不被当作独立游戏  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-13bf142456a44d2bb4fafb8db63c3131\完结\PyGame Custom\PyGameCustom.exe；H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-13bf142456a44d2bb4fafb8db63c3131\未玩\Custom Quest\CustomQuest.exe；H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-13bf142456a44d2bb4fafb8db63c3131\未玩\Abyss Test\Abyss Test\深淵の侵蝕.exe；H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-13bf142456a44d2bb4fafb8db63c3131\未玩\Wrapped Game\build\Wrapped Game.exe
+[PASS] 主程序选择：具体名真实主程序优先于更大的 nw.exe，notification_helper 被过滤  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-ff953870cf294774b65e28fc69d71449\未玩\Abyss Test\Abyss Test\深淵の侵蝕.exe
+[PASS] 扫描新语义：游戏内部运行时/工具（MTool/nw.exe、bakinplayer.exe、python.exe）不被当作独立游戏  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-ff953870cf294774b65e28fc69d71449\完结\PyGame Custom\PyGameCustom.exe；H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-ff953870cf294774b65e28fc69d71449\未玩\Custom Quest\CustomQuest.exe；H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-ff953870cf294774b65e28fc69d71449\未玩\Abyss Test\Abyss Test\深淵の侵蝕.exe；H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-scan-generic-ff953870cf294774b65e28fc69d71449\未玩\Wrapped Game\build\Wrapped Game.exe
 [PASS] 扫描新语义：空 exe 占位不当作 generic 游戏；结果恰为 4 个真实游戏（无内部工具）  — count=4：PyGame Custom|generic；Custom Quest|generic；Abyss Test|mz；Wrapped Game|generic
 [PASS] Ren'Py 作弊：认得出 Ren'Py 引擎  — renpy
 [PASS] Ren'Py 作弊：找到 game 目录  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\RenpyCheatGame\game
@@ -1047,7 +1047,7 @@ k1→テスト→测试
 [PASS] 覆盖包安全闸：Godot 4.4 改 .gdc 放行
 [PASS] 覆盖包安全闸：禁用路径覆盖被拦下  — 这个游戏的导出构建禁用了路径覆盖（disable_path_overrides=yes），`--main-pack` 会被 Godot 直接拒绝。请改用常规「提取 → 翻译 → 回写」。
 [PASS] Godot 统计：Excluded 已填译文不写入、不计入 FilledTotal/Written，但保留在覆盖总量  — filled=2 written=1 excludedFilled=3 excludedUnsafe=1 values=1 warn=已重打包 game.pck，改了 1 个文本文件。 | 已填译文 2 条：实际写入 1 条，跳过/未匹配 1 条（译文与原文相同（无需写入） 1 条）。 | 已排除 3 条已填译文（不写入、不计入已填统计）。 | 安全文本模式项目条目按扩展名（全部 6 条）：.json 3 条、.tscn 2 条、i18n/*.json 1 条。 | 非安全写回白名单的条目共 2 条：文本场景 .tscn（文本格式，非 .gdc/.scn/.res，但需 Godot 资源系统重建） 2 条（其中已填译文 0 条，本次不写入、保持原文）。安全文本白名单只含 .json/.csv/.txt/.tsv/.po/.pot 等纯文本与 i18n 表；.tscn/.tres 是文本场景/资源格式（不是二进制 .gdc/.scn/.res，但需要 Godot 资源系统重建，安全副本不改写）；.gdc/.scn/.res 是编译脚本/二进制场景/二进制资源，同样不改写、不重压缩。 | 项目共 6 条，只有 2 条已填译文，其余 1 条尚未翻译（不写入）：其中非白名单类型 1 条（安全副本不会写回，即使以后翻译也需原生桥/专用方案）、白名单或 i18n 共 0 条（可安全写回，待翻译）。
-[PASS] GodotRunCopy 守卫：Byte 式必需旁置 DLL/data/Mods/Wallpapers/Licenses 全部保留且字节一致  — ok=True copied=True files=Object/8 ms=80 msg=已生成安全运行副本（原游戏不改）：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\godot-run\selftest-runcopy-guard-a；改了 1 个白名单纯文本文件、1 处译文；已填译文 1 条、实际写入 1 条、跳过/未匹配 0 条；未改动非白名单条目（.tscn/.tres 场景/资源需资源系统重建；.gdc/.scn/.res 二进制未改写未重压缩）。启动运行副本 exe 即可生效（仅白名单纯文本与 i18n 文案；启动兼容性以真实启动验证为准）。
+[PASS] GodotRunCopy 守卫：Byte 式必需旁置 DLL/data/Mods/Wallpapers/Licenses 全部保留且字节一致  — ok=True copied=True files=Object/8 ms=66 msg=已生成安全运行副本（原游戏不改）：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\godot-run\selftest-runcopy-guard-a；改了 1 个白名单纯文本文件、1 处译文；已填译文 1 条、实际写入 1 条、跳过/未匹配 0 条；未改动非白名单条目（.tscn/.tres 场景/资源需资源系统重建；.gdc/.scn/.res 二进制未改写未重压缩）。启动运行副本 exe 即可生效（仅白名单纯文本与 i18n 文案；启动兼容性以真实启动验证为准）。
 [PASS] GodotRunCopy 守卫：顶层 screenshots/logs/crashdumps/temp 与任意层 .log/.dmp/Monosnap* 被跳过并在告警/meta 明示（不静默）  — skippedDirsGone=True skippedFilesGone=True meta=[game.log,Monosnap 2026-12-22 20-00-00.png,crashdumps/,data_DesktopPets_windows_x86_64/debug.log,logs/,screenshots/,temp/] progress=  · 已跳过非运行旁置（截图/日志/崩溃转储/临时缓存，不复制、不改原目录）：game.log、Monosnap 2026-12-22 20-00-00.png、crashdumps/、data_DesktopPets_windows_x86_64/debug.log、logs/、screenshots/、temp/ | hello.json：1 处
 [PASS] GodotRunCopy 守卫：原有排除保留（.git/gtbox-run*/gtbox_overlay/.lnk/.tmp 不复制）且不修改原目录  — junctionCreated=True originalScreenshotStillThere=True
 [PASS] GodotRunCopy 守卫：旁置字节超限时在删旧副本前明确失败，列最大文件，旧副本保留且不半复制  — ok=False msg=Godot 旁置运行文件超出安全上限：待复制 1 个文件 / 1.5 MB，上限 100 个 / 1.0 MB（只计旁置文件，不含 exe/pck）。为避免占满磁盘或整份复制截图/日志/存档/Mods 等大目录，已中止：原目录与旧运行副本均未改动；最大待复制文件：data/huge-sidecar.bin 1.5 MB。请先清理/移走非运行大目录后重试（不会静默跳过必要旁置文件）。 oldSentinel=True oldExe=False
@@ -1122,17 +1122,17 @@ k1→テスト→测试
 [PASS] 项目备份：再次保存会留下一份旧版本  — 1 份
 [PASS] 项目备份：备份里是**旧**内容（第一版）  — 含第一版
 [PASS] 项目备份：轮转只保留 5 份  — 5 份
-[PASS] 项目备份：能恢复到最新备份  — 已恢复到 20261225-025408-082.json（覆盖前的版本也备份了）
+[PASS] 项目备份：能恢复到最新备份  — 已恢复到 20261225-025855-925.json（覆盖前的版本也备份了）
 [PASS] 项目备份：恢复后内容确实回退了  — 第10版 → 第9版
 [PASS] 项目备份：恢复前也备份了现状（可回退）  — 5 份
 [PASS] 项目备份：恢复到不存在的备份会明确报错  — 没找到备份 不存在的备份.json（用 --backups 看列表）
 [PASS] 项目备份排序：同毫秒 stamp/-1/-2/-10 按数值序号新→旧，恢复默认选 -10（最新）  — order=20260102-030405-006-10.json,20260102-030405-006-2.json,20260102-030405-006-1.json,20260102-030405-006.json restore=True(已恢复到 20260102-030405-006-10.json（当前项目原先不存在，无需备份）) restored=排序-10 disk=排序-10
-[PASS] 项目备份轮转：同毫秒数值序号下仅删最旧 stamp.json/-1，保留 -2/-10/-11/-12 且新备份为旧内容  — count=5 names=20261225-025408-168.json,20000101-000000-000-12.json,20000101-000000-000-11.json,20000101-000000-000-10.json,20000101-000000-000-2.json newest=20261225-025408-168.json
+[PASS] 项目备份轮转：同毫秒数值序号下仅删最旧 stamp.json/-1，保留 -2/-10/-11/-12 且新备份为旧内容  — count=5 names=20261225-025856-005.json,20000101-000000-000-12.json,20000101-000000-000-11.json,20000101-000000-000-10.json,20000101-000000-000-2.json newest=20261225-025856-005.json
 [PASS] 备份恢复歧义：短前缀/同 stamp 前缀命中多份必须明确报错、列出候选、不写盘不新增备份  — short=False:备份名“2026”不唯一，匹配到 4 份：20260305-060708-009.json、20260304-050607-008-2.json、20260304-050607-008-1.json、20260304-050607-008.json；请给出完整文件名或更具体的前缀（未改动当前项目） stamp=False:备份名“20260304-050607-008”不唯一，匹配到 3 份：20260304-050607-008-2.json、20260304-050607-008-1.json、20260304-050607-008.json；请给出完整文件名或更具体的前缀（未改动当前项目）
 [PASS] 备份恢复精确名：精确文件名优先于同前缀的更新备份（stamp.json 不被 stamp-1/-2 抢走）  — ok=True msg=已恢复到 20260304-050607-008.json（覆盖前的版本也备份了） disk=恢复-基础
 [PASS] 备份恢复唯一前缀：仅命中一份前缀时正常恢复  — ok=True msg=已恢复到 20260305-060708-009.json（覆盖前的版本也备份了） disk=恢复-唯一前缀
-[PASS] 备份恢复 null：which=null 仍选最新一份备份（不受多候选前缀规则影响）  — ok=True msg=已恢复到 20261225-025408-240.json（覆盖前的版本也备份了） disk=恢复-基础 expected=恢复-基础 latest=20261225-025408-240.json
-[PASS] 保存去重：内容未变重复 Save 不更新 UpdatedAt/不写无意义备份  — stamp=1798138448323/1798138448323
+[PASS] 备份恢复 null：which=null 仍选最新一份备份（不受多候选前缀规则影响）  — ok=True msg=已恢复到 20261225-025856-056.json（覆盖前的版本也备份了） disk=恢复-基础 expected=恢复-基础 latest=20261225-025856-056.json
+[PASS] 保存去重：内容未变重复 Save 不更新 UpdatedAt/不写无意义备份  — stamp=1798138736129/1798138736129
 [PASS] 后台保存队列：快照入队/合并/Flush 后磁盘为最新内容  — V4
 [PASS] 后台保存队列：语义未变快照跳过备份/写盘  — skip
 [PASS] 后台保存队列：非法 GameId 不入队不落盘且返回失败  — reject
@@ -1141,7 +1141,7 @@ k1→テスト→测试
 [PASS] 队列失败：写入抛异常被捕获且等待者收到 false，worker 不死  — done=True result=False
 [PASS] 队列失败：空闲后再次 Flush 不被历史失败永久污染（当次失败已由当次 Enqueue/Flush 返回）  — flush-idle-true
 [PASS] 队列恢复：故障后 worker 仍能保存成功，该游戏 FlushAsync 返回 true  — recover=True disk=RECOVER perGameFlush=True
-[PASS] 跨进程冲突：队列检测到外部修改，拒绝覆盖并保留外部版本副本/事件  — done=True disk=EXTERNAL diskCopy=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\.conflicts\selftest-queue-b5e8a853\disk-20261225-025408-436.json localCopy=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\.conflicts\selftest-queue-b5e8a853\local-20261225-025408-438.json
+[PASS] 跨进程冲突：队列检测到外部修改，拒绝覆盖并保留外部版本副本/事件  — done=True disk=EXTERNAL diskCopy=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\.conflicts\selftest-queue-5524b064\disk-20261225-025856-236.json localCopy=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\.conflicts\selftest-queue-5524b064\local-20261225-025856-238.json
 [PASS] 跨进程冲突：重新加载外部版本后保存可成功，不被误判冲突  — ok=True disk=GUI-AFTER-RELOAD
 [PASS] 跨进程冲突：同步 ProjectStore.Save 也拒绝覆盖外部修改  — syncOk=False disk=EXTERNAL-2
 [PASS] 跨进程冲突：无基线新对象遇磁盘已有项目默认冲突不覆盖  — ok=False disk=EXTERNAL-2
@@ -1164,7 +1164,7 @@ k1→テスト→测试
 [PASS] H1 回归：只读 Load 后再次修改 live 项目并 Enqueue 必须成功，磁盘到达最新内容且 live 基线同步  — queueOk=True disk=H1-QUEUE-3 diskRev=r6 liveRev=6 liveBaseRev=6
 [PASS] H1 回归：只读 Load 后同一 owner 租约仍保留（即使基线滞后也能凭 sameAsOwn 保存成功且落盘新内容）  — prime=True save=True disk=H1-LEASE-ONLY-SAVE
 [PASS] F2 回归：共享读句柄(FileShare.ReadWrite|FileShare.Delete)打开期间 Save 成功、磁盘内容更新可解析且无 .tmp 残留  — save=True rev=8->9 diskRev=9 diskText=SHARED-READ-SAVE-OK tmpLeft=False rawLen=548
-[PASS] F2 回归：共享读句柄期间 RestoreBackup 成功、恢复最新备份、修订递增且无 .tmp 残留  — backup=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\.backups\selftest-queue-b5e8a853\20261225-025408-800.json ok=True expected=H1-LEASE-ONLY-SAVE diskText=H1-LEASE-ONLY-SAVE rev=9/8->10 tmpLeft=False
+[PASS] F2 回归：共享读句柄期间 RestoreBackup 成功、恢复最新备份、修订递增且无 .tmp 残留  — backup=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\.backups\selftest-queue-5524b064\20261225-025856-604.json ok=True expected=H1-LEASE-ONLY-SAVE diskText=H1-LEASE-ONLY-SAVE rev=9/8->10 tmpLeft=False
 [PASS] 写入失败：目标被 FileShare.Read 句柄阻塞时 Save 返回 false、不破坏原文件且无 .tmp 残留  — save=False bytesPreserved=True diskRev=10 tmpLeft=False
 [PASS] 写入失败后恢复：阻塞句柄释放后同一对象 Save 成功、磁盘为新内容且无 .tmp 残留  — save=True disk=LOCKED-RELEASED-SAVE-OK rev=10->11 tmpLeft=False
 [PASS] F1 回归：RestoreBackup 遇 maxrev 备份在产生任何备份/轮转前失败，当前文件与备份列表/数量不变  — ok=False msg=恢复失败：项目修订号已达到上限 bytesPreserved=True backupsBefore=6 backupsAfter=6 namesSame=True tmpLeft=False
@@ -1174,7 +1174,7 @@ k1→テスト→测试
 [PASS] High2：真实队列写盘失败 → 翻译抛出 ProjectSaveFailedException，旧磁盘内容不被覆盖  — seed=True ex=ProjectSaveFailedException disk=OLD-DISK flush=True
 [PASS] High2：写盘故障恢复后同一队列可成功保存翻译结果  — ok=True disk=【译】セリフ 0
 [PASS] M1 回归：满备份恢复最旧备份遇目标写入失败 → 失败、当前文件不变、所有原备份仍在（被选备份未被删）、无新增备份残留、无 .tmp 残留  — ok=False msg=恢复失败：The process cannot access the file because it is being used by another process. backupsBefore=5 backupsAfter=5 namesSame=True originalAllStillThere=True oldestStillThere=True oldestIntact=True bytesPreserved=True tmpLeft=False
-[PASS] M1 回归：正常恢复成功仍先备份当前状态，并在成功后轮转至 KeepBackups、无 .tmp  — ok=True msg=已恢复到 20261225-025409-208.json（覆盖前的版本也备份了） diskTitle=QueueGame rev=6->7 backupsAfter=5 preRestoreBackedUp=True oldestRotatedOut=True tmpLeft=False
+[PASS] M1 回归：正常恢复成功仍先备份当前状态，并在成功后轮转至 KeepBackups、无 .tmp  — ok=True msg=已恢复到 20261225-025857-009.json（覆盖前的版本也备份了） diskTitle=QueueGame rev=6->7 backupsAfter=5 preRestoreBackedUp=True oldestRotatedOut=True tmpLeft=False
 [PASS] 运行方式：Unity 用嵌入模式（不是拒绝）  — Embed / Unity：窗口嵌进 GTBox，翻译由 XUnity 在运行时生效（需先 xunity --install）
 [PASS] 运行方式：Godot 用嵌入模式  — Godot：窗口嵌进 GTBox，翻译走覆盖包（构建受限时退回写回）
 [PASS] 运行方式：Ren'Py 用嵌入模式  — 原生引擎：窗口嵌进 GTBox（Ren'Py 走官方覆盖层，其它走启动前写回）
@@ -1226,14 +1226,14 @@ line3
 [PASS] 内嵌尺寸：极端比例下宽高不为 0  — 178×100
 [PASS] 关闭清理：已嵌入或加载中（未脱离/未失败/非接管）应结束本次启动的游戏  — ok
 [PASS] 关闭清理：接管的既存进程/用户脱离/嵌入失败不结束游戏  — ok
-[PASS] 关闭清理：不响应关闭的合成子进程在宽限后被结束进程树  — pid=43800 exited=True
+[PASS] 关闭清理：不响应关闭的合成子进程在宽限后被结束进程树  — pid=42940 exited=True
 [PASS] 关闭清理：已正常退出的合成子进程不被改动（exit=7）  — exit=7
 [PASS] 关闭清理：已正常退出的合成子进程 HasActuallyExited 为 true（Win32核验）  — Win32 WaitForSingleObject(0)=WAIT_OBJECT_0→确认已退出
 [PASS] 关闭清理：延迟重扫只认本进程子进程（不误杀 explorer 快速重启的同路径 exe）  — ok
 [PASS] 关闭清理：启动前既有/创建时间不可证明新建/不同路径的进程不清理（立即与延迟重扫一致）  — ok
-[PASS] 关闭清理：CREATE_SUSPENDED 创建挂起合成子进程（1 线程未运行）  — pid=42040 threads=1
-[PASS] 关闭清理：Win32 fallback 创建时间不符时拒绝终止挂起子进程（防 PID 复用）  — 创建时间不符（预期 134426120498244833 实际 134426120498244832），PID 可能已被复用，跳过
-[PASS] 关闭清理：Win32 fallback 终止挂起子进程并等待退出（TerminateProcess）  — Win32 TerminateProcess(PID=42040) 已调用，WaitForSingleObject=0x0（0=已退出，0x102=超时）
+[PASS] 关闭清理：CREATE_SUSPENDED 创建挂起合成子进程（1 线程未运行）  — pid=41748 threads=1
+[PASS] 关闭清理：Win32 fallback 创建时间不符时拒绝终止挂起子进程（防 PID 复用）  — 创建时间不符（预期 134426123376010380 实际 134426123376010379），PID 可能已被复用，跳过
+[PASS] 关闭清理：Win32 fallback 终止挂起子进程并等待退出（TerminateProcess）  — Win32 TerminateProcess(PID=41748) 已调用，WaitForSingleObject=0x0（0=已退出，0x102=超时）
 [PASS] 关闭清理：仍挂起运行的合成子进程 HasActuallyExited 为 false  — HasExited=False（仍在运行）
 [PASS] 关闭清理：宿主退出确认门拒绝仍挂起/未退出的进程（不自动关宿主）  — HasExited=False（仍在运行）
 [PASS] 关闭清理：KillOwnedProcessNow 终止挂起子进程（.NET Kill(true) 或 Win32 fallback）  — Process.Kill(true) 成功
@@ -1270,7 +1270,7 @@ line3
 [PASS] 动态分辨率宽高比：自改16:9→4:3(1024×768)GameAspect更新为4/3=1.333；同16:9(1024×576)保持；host-sized/无效不更新  — 43=1.333,same=1.778,invalid=1.778,host=1.778
 [PASS] 注入中文案：dict>0且Injecting→运行时翻译：正在注入…（大词典可能要十余秒）+正在下发词典并注入页面请稍候；Pending→尚未就绪；Installed开/关原文；dict0无译文原文  — injecting=运行时翻译：正在注入…（大词典可能要十余秒）|正在下发词典并注入页面，请稍候（大词典可能要十余秒）
 [PASS] 译文交换导出顺序：assetpack、gamepatch 最前，其后 csv、jsonl、split、json；导入顺序/格式ID保持原样  — export=assetpack,gamepatch,csv,jsonl,split,json import=csv,jsonl,split,json,assetpack,gamepatch
-[PASS] 导出默认目录helper：SelectedGame.RootDir存在→返回该目录；目录不存在/空RootDir/无选中→null（回退系统默认，不崩）  — existing=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-r103-exportdir-30ec4e56
+[PASS] 导出默认目录helper：SelectedGame.RootDir存在→返回该目录；目录不存在/空RootDir/无选中→null（回退系统默认，不崩）  — existing=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-home\Temp\gtbox-r103-exportdir-8a4d1336
 [PASS] 译文导入：六类格式自动识别（csv/jsonl/json/assetpack/gamepatch/旧zip manifest）  — csv=csv jsonl=jsonl json=json pack=assetpack patch=gamepatch legacyZip=gamepatch
 [PASS] 译文导入：未知/损坏 zip 与不存在的文件返回 null（绝不回退当 JSON 译文）  — null
 [PASS] 译文导入：仅 _index.csv 识别为分片整套（split），普通分片 CSV 识别为 csv  — split/csv
@@ -1318,7 +1318,7 @@ line3
 [PASS] 库维护：有效旧条目不被 Relink 改动（Id/标题/路径原样）  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-libops\AlreadyGood
 [PASS] 标签库：缺文件时安全默认空  — count=0
 [PASS] 标签库：拒绝空名称且不新增  — count=0
-[PASS] 标签库：创建合法标签并规范十六进制颜色  — 2400a80fd75b44fb895d71b038da769d / #12ABEF
+[PASS] 标签库：创建合法标签并规范十六进制颜色  — fbb6905364784448aea7221869d95a76 / #12ABEF
 [PASS] 标签库：保存后无 .tmp 残留  — tags.json, tags.json.lock
 [PASS] 标签库：忽略大小写拒绝重名  — count=1
 [PASS] 标签库：拒绝超过长度上限的名称  — count=1
@@ -1331,7 +1331,7 @@ line3
 [PASS] 标签库：容忍注释/尾逗号并补默认颜色  — count=1
 [PASS] 标签库：损坏文件留档 .corrupt-* 并安全默认空  — count=0 / archives=1
 [PASS] 标签库：损坏后仍可重建，不覆盖留档  — archives=2 / intact=True / count=1
-[PASS] 标签库：所有写入后均无 .tmp 残留  — tags.json, tags.json.corrupt-20261225-025411-217-6701ec7e, tags.json.corrupt-20261225-025411-226-ed3aee3e, tags.json.lock
+[PASS] 标签库：所有写入后均无 .tmp 残留  — tags.json, tags.json.corrupt-20261225-025858-891-d587cbb3, tags.json.corrupt-20261225-025858-899-c67900d4, tags.json.lock
 [PASS] 标签库编辑：空名/超20字/不存在 Id 明确拒绝且不改内存/磁盘  — empty=标签名称不能为空。 / long=标签名称不能超过 20 个字符。 / missing=标签不存在或已被删除。
 [PASS] 标签库编辑：非法颜色明确拒绝（不回退默认色），联合修改任一非法则两者都不改  — 标签颜色必须是 #RRGGBB 格式（例如 #2563EB）。
 [PASS] 标签库编辑：忽略大小写的重名明确拒绝，联合修改被拒时不偷偷改颜色  — second= / dup=标签「colortag」已存在（不区分大小写）。 / combo=标签「COLORTAG」已存在（不区分大小写）。
@@ -1342,7 +1342,7 @@ line3
 [PASS] 标签库编辑：多实例合并保留另一实例并发新增的标签与本次重命名  — add= / rename= / count=3
 [PASS] 标签库编辑：两实例同改一标签的不同字段（名称 vs 颜色）都保留  — name= / color=
 [PASS] 标签库编辑：保存失败返回 false/明确错误，内存与磁盘字段均回滚（不显示假成功）  — rename=写入标签库失败：The process cannot access the file because it is being used by another process.。原标签库未被覆盖，请检查 data 目录写入权限或磁盘空间。 / color=写入标签库失败：The process cannot access the file because it is being used by another process.。原标签库未被覆盖，请检查 data 目录写入权限或磁盘空间。
-[PASS] 标签库编辑：以上操作后无 .tmp 残留  — tags.json, tags.json.corrupt-20261225-025411-217-6701ec7e, tags.json.corrupt-20261225-025411-226-ed3aee3e, tags.json.lock
+[PASS] 标签库编辑：以上操作后无 .tmp 残留  — tags.json, tags.json.corrupt-20261225-025858-891-d587cbb3, tags.json.corrupt-20261225-025858-899-c67900d4, tags.json.lock
 [PASS] 标签库：GameEntry.TagIds 与标签库解耦（初始为空，不触碰磁盘）  — TagIds=0
 [PASS] own-locale：RunInJapanese 默认 false  — RunInJapanese=False
 [PASS] own-locale：切换 RunInJapanese 发出属性通知且 LaunchLocaleText 为「日区启动」  — changed=RunInJapanese,LaunchLocaleText
@@ -1365,7 +1365,7 @@ line3
 [PASS] own-locale：ARM64 等非 x86/x64 目标预检不支持并说明位数  — 不支持的目标程序位数（不支持的机器类型 0xAA64）：自研日区启动仅支持 x86 / x64（含 .NET 托管目标），不支持 ARM64 等其它架构。
 [PASS] own-locale：非 PE 文件预检不支持（不抛异常）  — 目标不是有效的 Windows PE 可执行文件，无法以日区启动：文件过小，不是 PE 可执行文件
 [PASS] own-locale：空 exe 路径预检不支持  — 游戏主程序路径为空，无法以日区启动。
-[PASS] own-locale：找不到 exe 预检不支持并给出路径  — 找不到游戏主程序：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-0f8153af\missing.exe
+[PASS] own-locale：找不到 exe 预检不支持并给出路径  — 找不到游戏主程序：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-e2365158\missing.exe
 [PASS] own-locale：Twine 路线预检不支持，原因说明内置宿主不启动 exe  — Twine 单 HTML 由 GTBox 内置运行时宿主（WebView2）直接加载，不启动游戏 exe，自研日区启动无法通过进程注入生效。
 [PASS] own-locale：Twine 的 TryGetUnavailableReason 返回 true 且原因非空  — Twine 单 HTML 由 GTBox 内置运行时宿主（WebView2）直接加载，不启动游戏 exe，自研日区启动无法通过进程注入生效。
 [PASS] own-locale：MV 路线预检不支持（内置 WebView2 宿主不启动 exe，即使 exe 是原生 x64）  — MV/MZ 在 GTBox 内置运行时宿主中由本地静态服务 + WebView2 加载，不启动游戏 exe，自研日区启动无法生效。
@@ -1373,14 +1373,14 @@ line3
 [PASS] own-locale：原生引擎（renpy）路线 + 原生 x64 → 预检支持，且 TryGetSupportedHint 给出回执提示  — 自研日区启动：注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功；当前目标：原生 x64。
 [PASS] own-locale：原生引擎 + x86 exe 路线预检支持（x86 已启用），Hint 写明原生 x86  — 自研日区启动：注入 GTBox 自带 Hook，收到目标进程内回执（ACP=932、LCID=0x0411）后才算成功；当前目标：原生 x86。
 [PASS] own-locale：LaunchProcess 对 ARM64 目标快速失败（Result=null，未尝试启动）  — 不支持的目标程序位数（不支持的机器类型 0xAA64）：自研日区启动仅支持 x86 / x64（含 .NET 托管目标），不支持 ARM64 等其它架构。
-[PASS] own-locale：LaunchProcess 找不到 exe 时明确失败  — 找不到游戏主程序：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-0f8153af\none.exe
+[PASS] own-locale：LaunchProcess 找不到 exe 时明确失败  — 找不到游戏主程序：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-e2365158\none.exe
 [PASS] own-locale：Electron 预检支持，能力为 ElectronLanguageArgs，提示只改界面语言、不改 ANSI 代码页  — Electron：由 GTBox 启动时附加 --lang=ja-JP --accept-lang=ja-JP,ja（日语界面语言）；不改变系统 ANSI 代码页，也没有进程内注入回执。
-[PASS] own-locale：Electron exe 缺失时预检不支持  — 找不到游戏主程序：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-0f8153af\missing-electron.exe
+[PASS] own-locale：Electron exe 缺失时预检不支持  — 找不到游戏主程序：H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-e2365158\missing-electron.exe
 [PASS] own-locale：Electron 日区启动附加 --remote-debugging-port 与 --lang=ja-JP/--accept-lang=ja-JP,ja  — --remote-debugging-port=9444 --lang=ja-JP --accept-lang=ja-JP,ja
-[PASS] own-locale：Electron 启动信息直接指向游戏 exe（不再出现 LEProc），UseShellExecute=false  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-0f8153af\NativeX64.exe
+[PASS] own-locale：Electron 启动信息直接指向游戏 exe（不再出现 LEProc），UseShellExecute=false  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-e2365158\NativeX64.exe
 [PASS] own-locale：Electron 启动环境移除 ELECTRON_RUN_AS_NODE
 [PASS] own-locale：Electron 普通启动不带 --lang 语言参数，仍带调试端口  — --remote-debugging-port=9444
-[PASS] own-locale：MvMzInjector.BuildStartInfo 只返回游戏 exe 的普通启动（FileName=exe、带调试端口、无 LEProc）  — FileName=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-0f8153af\NativeX64.exe; Args=--remote-debugging-port=9555
+[PASS] own-locale：MvMzInjector.BuildStartInfo 只返回游戏 exe 的普通启动（FileName=exe、带调试端口、无 LEProc）  — FileName=H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\build-debug\selftest-work\own-locale-tests-e2365158\NativeX64.exe; Args=--remote-debugging-port=9555
 [PASS] own-locale：MvMzInjector 普通启动信息移除 NW_JS_AS_NODE/ELECTRON_RUN_AS_NODE
 [PASS] own-locale：MvMzInjector 日区启动对不支持的 ARM64 目标在启动前返回明确错误（Process=null，不退化普通启动）  — 不支持的目标程序位数（不支持的机器类型 0xAA64）：自研日区启动仅支持 x86 / x64（含 .NET 托管目标），不支持 ARM64 等其它架构。
 [PASS] own-locale：MvMzInjector 日区启动对非 PE 目标在启动前返回明确错误（Process=null）  — 目标不是有效的 Windows PE 可执行文件，无法以日区启动：文件过小，不是 PE 可执行文件
@@ -1391,7 +1391,7 @@ line3
 [PASS] 校对安全网：替换文本引入 {name} 占位符 → 拒绝  — 替换会引入新的受保护标记（占位符 {name}），已跳过整条
 [PASS] 校对安全网：区分大小写生效  — 没有找到匹配项（扫描 1 条）。
 [PASS] 校对安全网：正则捕获组替换 + 超时保护选项存在  — ok
-[PASS] 校对安全网：隔离项目初始保存  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\selftest-proofread-7d9a71cac6.project.json
+[PASS] 校对安全网：隔离项目初始保存  — H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\projects\selftest-proofread-def9eff830.project.json
 [PASS] 校对安全网：默认范围是 VM 当前筛选后的 Segments，且预览不改磁盘/内存  — 命中 4 处，可替换 4 处，涉及 3 条（扫描 3 条）。 / visible=3
 [PASS] 校对安全网：预览后出现待应用状态，应用命令可用  — 命中 4 处，可替换 4 处，涉及 3 条（扫描 3 条）。 注意：当前范围仅是界面筛选后的 3 条（项目共 4 条）；如需处理全部译文请先清除筛选或恢复默认的整个项目范围。
 [PASS] 校对安全网：预览后改选项会使待应用预览失效  — 查找/替换选项已变化，请重新预览后再应用。
@@ -1457,12 +1457,12 @@ line3
 [PASS] 备份还原：只还原指定文件（a 回原文，b 保持不动）  — 已还原 1 个文件
 [PASS] 备份还原：整份还原仍正常  — 已还原 2 个文件
 [PASS] 存档备份：清单里记了每个文件的 SHA-256  — 2
-[PASS] 存档备份：backup.json 已落盘且内容与返回信息一致  — 已写入 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\save-backups\selftest-savebk2-28336-639337352526830347\20261225-025412\backup.json
+[PASS] 存档备份：backup.json 已落盘且内容与返回信息一致  — 已写入 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\save-backups\selftest-savebk2-39900-639337355403676516\20261225-025900\backup.json
 [PASS] 存档备份：列表从 backup.json 读回名称与完整条目  — unit / 2 条 / 30 B
-[PASS] 存档还原：两个存档回到原样  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：两个存档回到原样  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
 [PASS] 存档还原：恢复后文件哈希与清单期望一致  — file1.rpgsave=9b8d4a7dbffe; file2.rpgsave=5b85e5e232c8
-[PASS] 存档还原：备份之后产生的存档不会被删（只提示）  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
-[PASS] 存档还原：提示里带新增/覆盖统计  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：备份之后产生的存档不会被删（只提示）  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：提示里带新增/覆盖统计  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
 [PASS] 存档还原：备份内容校验失败时拒绝还原  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（file1.rpgsave：备份内容校验失败（SHA-256 不符））
 [PASS] 存档备份：第二份备份正常创建并列出  — 2 条
 [PASS] 存档备份：新格式缺文件时在列表标注不完整，不走旧格式回退  — 完整-v2（不完整：file2.rpgsave：备份文件缺失）
@@ -1472,20 +1472,20 @@ line3
 [PASS] 存档备份：单文件失败时返回 null、清理半成品且不列入备份列表  — info=null 备份目录数 3→3
 [PASS] 存档还原：空 Entries 清单标注不完整并拒绝恢复  — 备份清单没有文件条目（旧格式或不完整），拒绝还原
 [PASS] 存档还原：清单路径越界（../）拒绝且不写目标外文件  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（../evil.txt：路径越界或非法）
-[PASS] 存档还原：清单绝对路径拒绝还原  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\abs-evil.txt：路径越界或非法）
+[PASS] 存档还原：清单绝对路径拒绝还原  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\abs-evil.txt：路径越界或非法）
 [PASS] 存档还原：不信任调用方传入的 Entries（以磁盘清单为准，缺文件仍拒绝）  — 存档备份不完整或已损坏，拒绝还原（未改动任何目标文件）（file2.rpgsave：备份文件缺失）
 [PASS] 存档还原：备份目录不在存档备份根下时拒绝  — 备份目录不在该游戏的存档备份目录下，拒绝还原
-[PASS] 存档还原：恢复 A 后回到状态 A，且恢复前创建的 B 备份保留在列表中  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：恢复 A 后回到状态 A，且恢复前创建的 B 备份保留在列表中  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
 [PASS] 存档还原：状态 A 的文件哈希与 A 清单一致  — file1.rpgsave=3a3de8e8995f; file2.rpgsave=ef2cfb7e1d25
-[PASS] 存档还原：可用恢复前状态备份 B 回到 B  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档还原：可用恢复前状态备份 B 回到 B  — 已恢复 2 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\www\save（新增 0、覆盖 2）。注意：备份里没有的旧存档不会被删除。
 [PASS] 存档兼容：无 backup.json 的旧格式备份被列为“旧格式备份”而非不完整  — 20200101-000000-legacy（旧格式备份）
-[PASS] 存档兼容：旧格式备份可恢复，根文件与子目录结果正确且当前额外存档保留  — 已恢复 3 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\www\save（新增 1、覆盖 2）（旧格式备份：原备份没有 backup.json 与原始 SHA-256，已逐文件校验源与暂存副本大小一致并记录副本 SHA-256 后才替换）。注意：备份里没有的旧存档不会被删除。
-[PASS] 存档兼容：旧格式还原后源备份文件完整保留、不生成清单，提示不含原始 SHA  — 源文件 3→3；已恢复 3 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\www\save（新增 1、覆盖 2）（旧格式备份：原备份没有 backup.json 与原始 SHA-256，已逐文件校验源与暂存副本大小一致并记录副本 SHA-256 后才替换）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档兼容：旧格式备份可恢复，根文件与子目录结果正确且当前额外存档保留  — 已恢复 3 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\www\save（新增 1、覆盖 2）（旧格式备份：原备份没有 backup.json 与原始 SHA-256，已逐文件校验源与暂存副本大小一致并记录副本 SHA-256 后才替换）。注意：备份里没有的旧存档不会被删除。
+[PASS] 存档兼容：旧格式还原后源备份文件完整保留、不生成清单，提示不含原始 SHA  — 源文件 3→3；已恢复 3 个存档文件到 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\www\save（新增 1、覆盖 2）（旧格式备份：原备份没有 backup.json 与原始 SHA-256，已逐文件校验源与暂存副本大小一致并记录副本 SHA-256 后才替换）。注意：备份里没有的旧存档不会被删除。
 [PASS] 存档兼容：旧格式通过 ../ 指向备份根外时拒绝且不写目标  — 备份目录不在该游戏的存档备份目录下，拒绝还原
 [PASS] 存档兼容：backup.json 存在但损坏仍标不完整并拒绝，不回退旧格式  — corrupt-new-manifest（不完整：清单损坏） | 备份清单损坏，拒绝还原：'0xE8' is an invalid start of a property name. Expected a '"'. Path: $ | LineNumber: 0 | BytePositionInLine: 2.
 [PASS] 存档兼容：无清单空目录标不完整并拒绝恢复，目标不变  — legacy-empty-dir（不完整：旧格式备份为空目录） | 拒绝还原旧格式存档备份（未改动任何目标文件）：旧格式备份为空目录
-[PASS] 存档兼容：旧格式含联接点/重解析点时标不完整并拒绝，目标与外部文件不变  — 联接点=True（exit=0 为 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\save-backups\selftest-savebk2-28336-639337352526830347\legacy-reparse\linked-outside <<===>> H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-28336-639337352526830347\junction-target 创建的联接）| legacy-reparse（不完整：linked-outside：旧格式备份包含符号链接或重解析点） | 拒绝还原旧格式存档备份（未改动任何目标文件）：linked-outside：旧格式备份包含符号链接或重解析点
-[PASS] 存档兼容：旧格式任一文件读取失败时整体中止、当前存档不变  — 旧格式存档备份不完整或不可读，拒绝还原（未改动任何目标文件）（file2.rpgsave：读取备份文件失败（The process cannot access the file 'H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\save-backups\selftest-savebk2-28336-639337352526830347\legacy-read-failure\file2.rpgsave' because it is being used by another process.））
+[PASS] 存档兼容：旧格式含联接点/重解析点时标不完整并拒绝，目标与外部文件不变  — 联接点=True（exit=0 为 H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\save-backups\selftest-savebk2-39900-639337355403676516\legacy-reparse\linked-outside <<===>> H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\selftest-savebk2-39900-639337355403676516\junction-target 创建的联接）| legacy-reparse（不完整：linked-outside：旧格式备份包含符号链接或重解析点） | 拒绝还原旧格式存档备份（未改动任何目标文件）：linked-outside：旧格式备份包含符号链接或重解析点
+[PASS] 存档兼容：旧格式任一文件读取失败时整体中止、当前存档不变  — 旧格式存档备份不完整或不可读，拒绝还原（未改动任何目标文件）（file2.rpgsave：读取备份文件失败（The process cannot access the file 'H:\File\DeepSeek\gtbox-audit-20261224\r105-move-buttons-opensource\chona\selftest-data\save-backups\selftest-savebk2-39900-639337355403676516\legacy-read-failure\file2.rpgsave' because it is being used by another process.））
 [PASS] rpyc：pickle 操作码解析取到字符串  — hello world this is a test | Second line of dialogue here
 [PASS] rpyc：pickle 解析能走完整个流
 [PASS] rpyc：未知 opcode 时不谎报完成

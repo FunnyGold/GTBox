@@ -277,7 +277,7 @@
     },
     {
         "type":  "Text",
-        "name":  "v1.87.72",
+        "name":  "v1.87.73",
         "aid":  "",
         "cls":  "TextBlock",
         "offscreen":  false,
@@ -631,7 +631,7 @@
         "offscreen":  false,
         "enabled":  true,
         "left":  946,
-        "top":  272,
+        "top":  268,
         "width":  84,
         "height":  36
     },
@@ -643,7 +643,7 @@
         "offscreen":  false,
         "enabled":  true,
         "left":  962,
-        "top":  282,
+        "top":  278,
         "width":  52,
         "height":  16
     },
@@ -655,7 +655,7 @@
         "offscreen":  false,
         "enabled":  true,
         "left":  1038,
-        "top":  272,
+        "top":  268,
         "width":  84,
         "height":  36
     },
@@ -667,7 +667,7 @@
         "offscreen":  false,
         "enabled":  true,
         "left":  1054,
-        "top":  282,
+        "top":  278,
         "width":  52,
         "height":  16
     },

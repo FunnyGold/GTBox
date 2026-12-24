@@ -15,7 +15,7 @@
                     {
                         "aid":  "TrialTranslateButton",
                         "left":  1038,
-                        "top":  272,
+                        "top":  268,
                         "width":  84,
                         "height":  36
                     },
@@ -36,7 +36,7 @@
                     {
                         "aid":  "AuditResidueButton",
                         "left":  946,
-                        "top":  272,
+                        "top":  268,
                         "width":  84,
                         "height":  36
                     },
@@ -71,7 +71,7 @@
                        "06",
                        "更新与关于",
                        "本地优先 · 运行时注入",
-                       "v1.87.72",
+                       "v1.87.73",
                        "命令面板 Ctrl+K",
                        "命令面板 Ctrl+K",
                        "GTBox — 游戏翻译工作台",
@@ -146,7 +146,7 @@
                        "打开 Microsoft Edge WebView2 文档",
                        "打开 WebView2 文档",
                        "CURRENT BUILD · 当前版本",
-                       "v1.87.72",
+                       "v1.87.73",
                        "暂无可用更新",
                        "可手动检查更新",
                        "阶段：空闲",

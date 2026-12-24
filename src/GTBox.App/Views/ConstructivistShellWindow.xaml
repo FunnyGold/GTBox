@@ -917,10 +917,10 @@
                             <Button x:Name="RetranslateButton" Click="OnRetranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#C8251C" Margin="0,0,8,8" ToolTip="重新翻译已有译文：勾选/按住 Ctrl、Shift 可只重译所选；未选择时按当前筛选范围重译。会先备份项目并快照旧译文，失败/停止保留旧译文，可能消耗额度。" AutomationProperties.AutomationId="RetranslateButton" AutomationProperties.Name="重新翻译">
                                 <TextBlock x:Name="RetranslateButtonLabel" Text="重新翻译…" Foreground="#C8251C" FontWeight="Bold"/>
                             </Button>
-                            <Button Command="{Binding AuditResidueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="漏翻检查：扫描当前项目里残留的未译 / 漏翻条目（只检查并列出，不自动写回）" AutomationProperties.AutomationId="AuditResidueButton" AutomationProperties.Name="漏翻检查">
+                            <Button Command="{Binding AuditResidueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,8" ToolTip="漏翻检查：扫描当前项目里残留的未译 / 漏翻条目（只检查并列出，不自动写回）" AutomationProperties.AutomationId="AuditResidueButton" AutomationProperties.Name="漏翻检查">
                                 <TextBlock Text="漏翻检查" Foreground="#17140F"/>
                             </Button>
-                            <Button Command="{Binding TrialCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="试翻一段：先用少量条目试翻预览效果，确认质量后再开始整项目翻译" AutomationProperties.AutomationId="TrialTranslateButton" AutomationProperties.Name="试翻一段">
+                            <Button Command="{Binding TrialCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,8" ToolTip="试翻一段：先用少量条目试翻预览效果，确认质量后再开始整项目翻译" AutomationProperties.AutomationId="TrialTranslateButton" AutomationProperties.Name="试翻一段">
                                 <TextBlock Text="试翻一段" Foreground="#17140F"/>
                             </Button>
                             <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,8" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>

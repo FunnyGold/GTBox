@@ -277,7 +277,7 @@
     },
     {
         "type":  "Text",
-        "name":  "v1.87.72",
+        "name":  "v1.87.73",
         "aid":  "",
         "cls":  "TextBlock",
         "offscreen":  false,
@@ -1189,7 +1189,7 @@
     },
     {
         "type":  "Text",
-        "name":  "v1.87.72",
+        "name":  "v1.87.73",
         "aid":  "",
         "cls":  "TextBlock",
         "offscreen":  false,
