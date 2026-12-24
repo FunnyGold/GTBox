@@ -1,0 +1,73 @@
+{
+    "tool":  "tools/compat-ui-transfer/e2e-r38/run-export-e2e.ps1",
+    "phase":  "A-export",
+    "startedStamp":  "20261225-023339",
+    "finishedAt":  "2026-12-25T02:33:56.3570494+08:00",
+    "hexe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "hVersion":  "1.87.72.0",
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r104-sunmeadow-full\\data",
+    "outDir":  "E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64",
+    "results":  [
+                    {
+                        "aid":  "ExportFormatGamePatch",
+                        "key":  "gamepatch",
+                        "label":  "汉化补丁 .gtboxpatch",
+                        "startedAt":  "2026-12-25T02:33:50.9701728+08:00",
+                        "verdict":  "PASS",
+                        "exportPath":  "E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch-win32-x64.gtboxpatch",
+                        "nativeTitle":  "导出可分享汉化补丁包",
+                        "nativeHwnd":  "0x70EBA",
+                        "dialogTitle":  "GTBox 译文交换",
+                        "dialogButtons":  [
+                                              "导出为 资产包 .gtbpack|ExportFormatAssetPack",
+                                              "导出为 汉化补丁 .gtboxpatch|ExportFormatGamePatch",
+                                              "导出为 CSV 表格|ExportFormatCsv",
+                                              "导出为 JSONL 行式|ExportFormatJsonl",
+                                              "导出为 分片 CSV 索引|ExportFormatSplit",
+                                              "导出为 JSON 交换|ExportFormatJson",
+                                              "取消|TransferCancel"
+                                          ],
+                        "dialogTexts":  [
+                                            "GTBOX",
+                                            " · 译文交换",
+                                            "导出译文",
+                                            "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：",
+                                            "资产包 .gtbpack",
+                                            "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                                            "汉化补丁 .gtboxpatch",
+                                            "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                                            "CSV 表格",
+                                            "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                                            "JSONL 行式",
+                                            "每行一条、带 id；适合脚本与 AI 流式校对。",
+                                            "分片 CSV 索引",
+                                            "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                                            "JSON 交换",
+                                            "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                                            "取消"
+                                        ],
+                        "infoTitle":  "GTBOX  · 通知 GTBox 已导出可分享汉化补丁包：\nE:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch-win32-x64.gtboxpatch\n\n含 15695 条已译文本（只导出原文/译文与定位元数据，376,652 字节）。\n语言对：en → zh-CN；引擎：electron\n\n包内不包含游戏资源、可执行文件、存档、API Key、翻译缓存或任何绝对路径。\n导出不会修改游戏文件；接收方导入补丁后也需自行点「写回游戏文件…」。 知道了",
+                        "infoTexts":  [
+                                          "GTBOX",
+                                          " · 通知",
+                                          "GTBox",
+                                          "已导出可分享汉化补丁包：\nE:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch-win32-x64.gtboxpatch\n\n含 15695 条已译文本（只导出原文/译文与定位元数据，376,652 字节）。\n语言对：en → zh-CN；引擎：electron\n\n包内不包含游戏资源、可执行文件、存档、API Key、翻译缓存或任何绝对路径。\n导出不会修改游戏文件；接收方导入补丁后也需自行点「写回游戏文件…」。",
+                                          "知道了"
+                                      ],
+                        "infoButtons":  [
+                                            "知道了|OkButton"
+                                        ],
+                        "notes":  [
+                                      "infoDialogClosed=True",
+                                      "foundDefaultFile=Sunmeadow Ranch-win32-x64.gtboxpatch;"
+                                  ],
+                        "outputExists":  true,
+                        "outputBytes":  376652,
+                        "elapsedMs":  5149
+                    }
+                ],
+    "fatal":  null,
+    "existingOtherGtbox":  [
+
+                           ]
+}
