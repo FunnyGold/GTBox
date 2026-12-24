@@ -1,0 +1,1 @@
+rootPid=7412 hwnd=0xCA0B50 title='Sunmeadow Ranch' rect=160,90,1600,900 visible=True page=app://game/game.html?campaign=sunmeadow-ranch pageTitle=Sunmeadow Ranch pidsPre=[372,7412,21500,24736] cdpPre={"hasGtbox":"undefined","statsFn":"undefined","enabled":null,"installed":null,"hits":null,"dictType":"object","dictSize":0,"title":"Sunmeadow Ranch"}+

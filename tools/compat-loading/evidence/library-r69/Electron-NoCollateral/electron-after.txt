@@ -1,0 +1,1 @@
+13:05:08.413 R46 result status=completed triggerMs=1708 stage=启动游戏并等待主窗口… progress=30 cancelMethod=uia-button:取消启动|aid=LoadingCancelButton loaderGoneMs=897 gameGoneMs=897 residual=[] hostOnScreenEver=False overlay= mainAlive=True mainForeground=True mainForegroundMs=897
