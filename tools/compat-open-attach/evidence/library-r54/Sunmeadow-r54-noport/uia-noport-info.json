@@ -1,0 +1,86 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  701,
+        "top":  376,
+        "width":  58,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  " · 通知",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  764,
+        "top":  378,
+        "width":  41,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "GTBox",
+        "aid":  "TitleText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  821,
+        "top":  376,
+        "width":  43,
+        "height":  17
+    },
+    {
+        "type":  "Pane",
+        "name":  "检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n本次不会启动、结束或改动任何进程，也不会修改游戏文件。",
+        "aid":  "MessageScroll",
+        "cls":  "ScrollViewer",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  424,
+        "width":  510,
+        "height":  176
+    },
+    {
+        "type":  "Text",
+        "name":  "检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n本次不会启动、结束或改动任何进程，也不会修改游戏文件。",
+        "aid":  "MessageText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  424,
+        "width":  510,
+        "height":  176
+    },
+    {
+        "type":  "Button",
+        "name":  "知道了",
+        "aid":  "OkButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1129,
+        "top":  622,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "知道了",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1154,
+        "top":  633,
+        "width":  36,
+        "height":  15
+    }
+]

@@ -1,0 +1,87 @@
+{
+    "verifier":  "library-r54-electron-noport-honest-info",
+    "seedSegments":  12998,
+    "seedTranslatedNonEmpty":  61,
+    "seedGameId":  "b4c6a973c4d3b1de6d884b4e5ff12497",
+    "seedDst":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r54-electron-h18765\\work\\Sunmeadow-r54-noport\\data\\projects\\b07ed42e5377222ebb25b98a418a035c.project.json",
+    "seedBytes":  3473564,
+    "hostExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe",
+    "port":  9444,
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r54-electron-h18765\\work\\Sunmeadow-r54-noport\\data",
+    "startedAt":  "2026-12-24T09:10:35.620+08:00",
+    "checks":  {
+                   "noport-info-honest-not-confirm":  true,
+                   "noport-no-new-electron":  true,
+                   "noport-no-host-no-overlay-no-loading":  true,
+                   "noport-original-electron-alive-visible-kill-none-ack":  true,
+                   "h-exit-keeps-electron":  true
+               },
+    "events":  [
+                   "09:10:40.358 H Debug PID=21008 main=0x7E05CA",
+                   "09:10:40.435 启动自有 Electron(无端口普通) PID=18548 args=\u0027--user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r54-electron-h18765\\work\\Sunmeadow-r54-noport\\userdata-noport\"\u0027",
+                   "09:10:42.413 Electron无端口窗口 hwnd=0x670972 title=\u0027Sunmeadow Ranch\u0027 rect=160,90,1600,900",
+                   "09:10:42.910 点击附加运行…=True",
+                   "09:10:45.674 Info cls=HwndWrapper[GTBox;;e44d0a2a-d0e4-40ce-8f6a-db4a077e5c23] buttons=[知道了] isConfirm=False honest=True text=[GTBOX ||  · 通知 || GTBox || 检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n本次不会启动、结束或改动任何进程，也不会修改游戏文件。 || 检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点]",
+                   "09:10:51.284 无端口Info后 ack=True newPids=[] rootAlive=True windowVisible=True topTitle=Sunmeadow Ranch hostOrLoading=[] overlay=False appAlive=True mainVisible=True",
+                   "09:10:51.301 cleanup H PID=21008",
+                   "09:10:52.058 cleanup own Electron tree root PID=18548"
+               ],
+    "appPid":  21008,
+    "mainHwnd":  "0x7E05CA",
+    "preGame":  {
+                    "rootPid":  18548,
+                    "hwnd":  "0x670972",
+                    "title":  "Sunmeadow Ranch",
+                    "rect":  [
+                                 160,
+                                 90,
+                                 1600,
+                                 900
+                             ]
+                },
+    "pidsBeforeAttach":  [
+                             17736,
+                             18548,
+                             19588,
+                             20104
+                         ],
+    "dialogTitle":  "GTBox",
+    "dialogCls":  "HwndWrapper[GTBox;;e44d0a2a-d0e4-40ce-8f6a-db4a077e5c23]",
+    "infoText":  "GTBOX ||  · 通知 || GTBox || 检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n本次不会启动、结束或改动任何进程，也不会修改游戏文件。 || 检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n本次不会启动、结束或改动任何进程，也不会修改游戏文件。 || 知道了 || 知道了",
+    "infoButtons":  [
+                        "知道了"
+                    ],
+    "infoAckClicked":  true,
+    "afterInfo":  {
+                      "newElectronPids":  [
+
+                                          ],
+                      "pidsNow":  [
+                                      17736,
+                                      18548,
+                                      19588,
+                                      20104
+                                  ],
+                      "rootAlive":  true,
+                      "windowVisible":  true,
+                      "topTitle":  "Sunmeadow Ranch",
+                      "hostOrLoadingWins":  [
+
+                                            ],
+                      "overlayVisible":  false,
+                      "appAlive":  true,
+                      "mainVisible":  true
+                  },
+    "status":  "completed",
+    "afterHExitRootAlive":  true,
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalElectron":  [
+
+                                      ]
+                },
+    "finishedAt":  "2026-12-24T09:10:53.880+08:00"
+}

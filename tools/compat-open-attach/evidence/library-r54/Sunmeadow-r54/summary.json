@@ -1,0 +1,173 @@
+{
+    "verifier":  "library-r54-electron-attach-installed",
+    "seedSegments":  12998,
+    "seedTranslatedNonEmpty":  61,
+    "seedGameId":  "b4c6a973c4d3b1de6d884b4e5ff12497",
+    "seedDst":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r54-electron-h18765\\work\\Sunmeadow-r54\\data\\projects\\b07ed42e5377222ebb25b98a418a035c.project.json",
+    "seedBytes":  3473564,
+    "hostExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe",
+    "port":  9444,
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r54-electron-h18765\\work\\Sunmeadow-r54\\data",
+    "startedAt":  "2026-12-24T09:08:32.158+08:00",
+    "checks":  {
+                   "confirm-lists-pid-port-title":  true,
+                   "confirm-lists-page":  true,
+                   "confirm-capability-honest":  true,
+                   "cdp-attach-logged":  true,
+                   "overlay-attached-disconnect-label":  true,
+                   "seed-dictionary-loaded":  true,
+                   "overlay-runtime-translation-on-and-stats-action":  true,
+                   "no-new-electron-from-attach":  true,
+                   "seed-injected-runtime-dict-nonempty-cdp":  true,
+                   "stats-action-clickable-and-cdp-stats-present":  true,
+                   "runtime-toggle-off-overlay-and-cdp-enabled-false":  true,
+                   "runtime-toggle-on-again-overlay-and-cdp-enabled-true":  true,
+                   "dedup-activates-existing-no-second":  true,
+                   "disconnect-keeps-existing-electron-alive":  true,
+                   "disconnect-returns-main":  true,
+                   "reattach-same-instance":  true,
+                   "h-exit-keeps-electron":  true
+               },
+    "events":  [
+                   "09:08:37.192 H Debug PID=19656 main=0x6F0730",
+                   "09:08:37.271 启动自有 Electron(带端口) PID=3904 args=\u0027--remote-debugging-port=9444 --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r54-electron-h18765\\work\\Sunmeadow-r54\\userdata-ported\"\u0027",
+                   "09:08:39.039 Electron窗口 hwnd=0x7D0994 title=\u0027Sunmeadow Ranch\u0027 rect=160,90,1600,900",
+                   "09:08:39.552 点击附加运行…=True",
+                   "09:08:42.507 确认框含PID=True 含端口=True 含不嵌入=True 含断开不杀=True 含CDP=True",
+                   "09:08:42.538 确认附加 确定=True",
+                   "09:09:00.700 日志: [09:08:42] INFO  显式附加已运行 Electron：Sunmeadow Ranch（PID 3904，端口 9444，页面 app://game/game.html?campaign=sunmeadow-ranch）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。",
+                   "09:09:02.771 overlay可见=True 名字含断开附加=True 含结束游戏=False 含无可用译文=",
+                   "09:09:02.779 overlay翻译动作: 显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件） | 运行时翻译：开（点击关闭） | 运行时统计",
+                   "09:09:04.982 CDP注入后: {\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":true,\"installed\":true,\"hits\":13,\"sentenceHits\":8,\"subHits\":0,\"uiHits\":14,\"looked\":2446,\"enNodes\":190,\"enHits\":11,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"}",
+                   "09:09:09.195 关闭运行时翻译 clicked=True overlay=运行时翻译：关（点击开启）|运行时翻译已关闭，已恢复原文 cdp={\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":false,\"installed\":true,\"hits\":13,\"sentenceHits\":8,\"subHits\":0,\"uiHits\":14,\"looked\":2657,\"enNodes\":190,\"enHits\":11,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"}",
+                   "09:09:11.526 再次开启运行时翻译 clicked=True overlay=运行时翻译：开（点击关闭）|运行时翻译已开启 cdp={\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":true,\"installed\":true,\"hits\":13,\"sentenceHits\":10,\"subHits\":0,\"uiHits\":16,\"looked\":2879,\"enNodes\":197,\"enHits\":11,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"}",
+                   "09:09:12.841 重复点击去重 clicked=True textMatch=True ok=True",
+                   "09:09:13.327 点击overlay断开附加=True",
+                   "09:09:14.189 断开确认 btn=是(Y) 文本=是(Y) || 否(N) || 只断开 CDP / 停止运行时翻译，不会结束你已经打开的游戏。\n\n确定断开附加吗？",
+                   "09:09:15.230 断开后 overlayGoneMs=394 原Electron rootAlive=True windowVisible=True 同进程集=True appAlive=True mainVisible=True",
+                   "09:09:19.126 再次附加同实例 clicked=True confirm=True overlay=True",
+                   "09:09:19.150 cleanup H PID=19656",
+                   "09:09:19.943 cleanup own Electron tree root PID=3904"
+               ],
+    "appPid":  19656,
+    "mainHwnd":  "0x6F0730",
+    "preGame":  {
+                    "rootPid":  3904,
+                    "hwnd":  "0x7D0994",
+                    "title":  "Sunmeadow Ranch",
+                    "rect":  [
+                                 160,
+                                 90,
+                                 1600,
+                                 900
+                             ]
+                },
+    "pidsBeforeAttach":  [
+                             2392,
+                             3904,
+                             9440,
+                             17192
+                         ],
+    "confirmText":  "GTBOX ||  · 通知 || 确认 || 检测到正在运行且带调试端口的 Electron 游戏（将附加第一个候选，其余保持运行）：\n1. PID 3904 · 端口 9444 · 页面 app://game/game.html?campaign=sunmeadow-ranch · Sunmeadow Ranch · 启动于 09:08:37\n\n已运行 Electron / CDP：只连接本地调试端口注入运行时译文（可开关），不嵌入窗口、不重写游戏文件、不启动新进程；断开附加不会结束你已经打开的游戏。\n若项目里还没有可用译文，会先只连接（不伪造译文）；日区启动只对 GTBox 新建进程生效，附加已运行 Electron 不适用日区启动。\n确认后将固定只附加上面列出的页面；页面关闭/跳转导致匹配不到时会失败，不会改连其它页面。\n普通双击 / Steam 没有 --remote-debugging-port 调试端口无法事后发现；需以 --remote-debugging-port=NNNN --user-data-dir=… 启动后再附加。\n\n继续附加…？ || 检测到正在运行且带调试端口的 Electron 游戏（将附加第一个候选，其余保持运行）：\n1. PID 3904 · 端口 9444 · 页面 app://game/game.html?campaign=sunmeadow-ranch · Sunmeadow Ranch · 启动于 09:08:37\n\n已运行 Electron / CDP：只连接本地调试端口注入运行时译文（可开关），不嵌入窗口、不重写游戏文件、不启动新进程；断开附加不会结束你已经打开的游戏。\n若项目里还没有可用译文，会先只连接（不伪造译文）；日区启动只对 GTBox 新建进程生效，附加已运行 Electron 不适用日区启动。\n确认后将固定只附加上面列出的页面；页面关闭/跳转导致匹配不到时会失败，不会改连其它页面。\n普通双击 / Steam 没有 --remote-debugging-port 调试端口无法事后发现；需以 --remote-debugging-port=NNNN --user-data-dir=… 启动后再附加。\n\n继续附加…？ || 取消 || 取消 || 确定 || 确定",
+    "dialogTitle":  "GTBox",
+    "hostLogKey":  [
+                       "[09:08:42] INFO  显式附加已运行 Electron：Sunmeadow Ranch（PID 3904，端口 9444，页面 app://game/game.html?campaign=sunmeadow-ranch）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。"
+                   ],
+    "overlayGtVisible":  true,
+    "overlayGtRect":  [
+                          1674,
+                          175,
+                          64,
+                          44
+                      ],
+    "overlayNames":  [
+                         "GTBOX · 运行覆盖层",
+                         "Sunmeadow Ranch",
+                         "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）",
+                         "关闭 ×",
+                         "运行",
+                         "状态",
+                         "修改",
+                         "日志",
+                         "运行时翻译：开（点击关闭）",
+                         "运行时统计",
+                         "截图",
+                         "断开附加",
+                         "关闭工具栏",
+                         "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                     ],
+    "overlayTranslationNames":  [
+                                    "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）",
+                                    "运行时翻译：开（点击关闭）",
+                                    "运行时统计"
+                                ],
+    "cdpAfterInject":  "{\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":true,\"installed\":true,\"hits\":13,\"sentenceHits\":8,\"subHits\":0,\"uiHits\":14,\"looked\":2446,\"enNodes\":190,\"enHits\":11,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"}",
+    "cdpAfterInjectParsed":  {
+                                 "hasGtbox":  "object",
+                                 "statsFn":  "function",
+                                 "enabled":  true,
+                                 "installed":  true,
+                                 "hits":  13,
+                                 "sentenceHits":  8,
+                                 "subHits":  0,
+                                 "uiHits":  14,
+                                 "looked":  2446,
+                                 "enNodes":  190,
+                                 "enHits":  11,
+                                 "dictType":  "object",
+                                 "dictSize":  12,
+                                 "title":  "Sunmeadow Ranch"
+                             },
+    "statsClicked":  true,
+    "overlayAfterStatsText":  [
+                                  "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）",
+                                  "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":13,\"sentenceHits\":8,\"subHits\":0,\"attrHits\":0,\"enNodes\":190,\"enHits\":11,\"uiHits\":14,\"looked\":2446,\"misses\":2335,\"nodes\":961,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"typewriterHits\":0,\"typewriterOverlay\":false,\"cheatInstalled\":false,\"cheatPanelOpened\":false}"
+                              ],
+    "toggleOffClicked":  true,
+    "overlayAfterOff":  [
+                            "运行时翻译：关（点击开启）",
+                            "运行时统计",
+                            "运行时翻译已关闭，已恢复原文"
+                        ],
+    "cdpAfterOff":  "{\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":false,\"installed\":true,\"hits\":13,\"sentenceHits\":8,\"subHits\":0,\"uiHits\":14,\"looked\":2657,\"enNodes\":190,\"enHits\":11,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"}",
+    "toggleOnClicked":  true,
+    "overlayAfterOn":  [
+                           "运行时翻译：开（点击关闭）",
+                           "运行时统计",
+                           "运行时翻译已开启"
+                       ],
+    "cdpAfterOn":  "{\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":true,\"installed\":true,\"hits\":13,\"sentenceHits\":10,\"subHits\":0,\"uiHits\":16,\"looked\":2879,\"enNodes\":197,\"enHits\":11,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"}",
+    "dedupText":  "GTBOX ||  · 通知 || GTBox || 该游戏已有打开的 Electron 悬浮工具栏，已切到前台，不会重复附加。 || 该游戏已有打开的 Electron 悬浮工具栏，已切到前台，不会重复附加。 || 知道了 || 知道了",
+    "disconnectDialog":  "是(Y) || 否(N) || 只断开 CDP / 停止运行时翻译，不会结束你已经打开的游戏。\n\n确定断开附加吗？",
+    "afterDisconnect":  {
+                            "overlayGone":  true,
+                            "rootAlive":  true,
+                            "pids":  [
+                                         2392,
+                                         3904,
+                                         9440,
+                                         17192
+                                     ],
+                            "windowVisible":  true,
+                            "sameProcessSet":  true,
+                            "appAlive":  true,
+                            "mainVisible":  true
+                        },
+    "reattach":  {
+                     "clicked":  true,
+                     "confirm":  true,
+                     "overlayVisible":  true
+                 },
+    "status":  "completed",
+    "afterHExitRootAlive":  true,
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalElectron":  [
+
+                                      ]
+                },
+    "finishedAt":  "2026-12-24T09:09:21.770+08:00"
+}
