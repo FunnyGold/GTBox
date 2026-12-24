@@ -1,0 +1,18 @@
+verifier=library-r63-electron-honesty-A-race
+status=completed
+startedAt=2026-12-24T10:56:34.7035854+08:00
+finishedAt=2026-12-24T10:57:08.8333954+08:00
+H.productVersion=1.87.67+04ced97496fa74d7e408bd4d9f59f81c577c1121
+H.sha256=71BF401F0D39CE9BD5A8A7E309A73ACA6F3F4758EAB26B00ECEC3605BEC90103
+port=9555
+game=Sunmeadow Ranch
+appPid=19520
+ownElectronRootPid=10816
+ownElectronWindowHwnd=0x650A3E
+confirmClicked=confirm-ok-clicked-after-target-exited=True :: ok=True clickMs=18
+electronExitBeforeConfirmMs=243
+overlayFirstMs=0
+overlayGoneAtMs=-1
+checksFile=checks.txt
+eventsFile=events.log
+summaryLogs=overlay-observation.txt/overlay-first-names.txt/overlay-failure-names.txt/overlay-log-tab.txt

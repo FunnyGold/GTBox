@@ -1,0 +1,26 @@
+verifier=library-r63-electron-honesty-edge
+mode=PortZero
+status=completed
+error=
+appPid=7804
+rootPid=15020
+hwnd=0xBC0674
+title=Sunmeadow Ranch
+args=--remote-debugging-port=0 --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r63-h18767-honesty\work\Sunmeadow-r63-PortZero\userdata-ported"
+listeners=[]
+nonLoopback=
+jsonListOk=
+actualDynamicPort=55830
+devToolsActivePortExists=True
+isConfirm=False
+infoHonest=True
+infoAck=True
+infoButtons=[知道了]
+infoText=GTBOX ||  · 通知 || GTBox || 检测到正在运行的同款 Electron 游戏带 --remote-debugging-port，但端口为 0 或无效（0 表示动态端口，GTBox 不猜测、不自动扫描端口）；请用 1..65535 的固定端口（如 9222）重新启动后再点「附加运行…」。 /  / 本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。 || 检测到正在运行的同款 Electron 游戏带 --remote-debugging-port，但端口为 0 或无效（0 表示动态端口，GTBox 不猜测、不自动扫描端口）；请用 1..65535 的固定端口（如 9222）重新启动后再点「附加运行…」。 /  / 本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。 || 知道了 || 知道了
+afterAttach={"newElectronPids":[],"pidsNow":[5576,15020,19896,20576],"rootAlive":true,"windowVisible":true,"topTitle":"Sunmeadow Ranch","overlayVisible":false,"hostOrLoadingWins":[],"appAlive":true,"mainVisible":true}
+CHECK edge-own-electron-launched-and-cdp-actually-listening=True
+CHECK edge-info-honest-not-confirm=True
+CHECK edge-no-new-electron-no-cdp-attach-no-overlay-no-host-loading=True
+CHECK edge-original-electron-alive-visible-H-alive-main-visible=True
+CHECK h-exit-keeps-electron=True
+cleanup={"finalGtbox":[],"finalElectron":[]}

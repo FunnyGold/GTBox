@@ -1,0 +1,26 @@
+verifier=library-r63-electron-honesty-edge
+mode=UnsafeAddress
+status=completed
+error=
+appPid=20636
+rootPid=16248
+hwnd=0xA50994
+title=Sunmeadow Ranch
+args=--remote-debugging-port=9544 --remote-debugging-address=0.0.0.0 --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r63-h18767-honesty\work\Sunmeadow-r63-UnsafeAddress\userdata-ported"
+listeners=[127.0.0.1:9544 pid=16248]
+nonLoopback=False
+jsonListOk=True
+actualDynamicPort=
+devToolsActivePortExists=
+isConfirm=False
+infoHonest=True
+infoAck=True
+infoButtons=[知道了]
+infoText=GTBOX ||  · 通知 || GTBox || 检测到正在运行的同款 Electron 游戏带调试端口，但命令行使用了不受支持/非本机的调试地址（--remote-debugging-address），为安全已拒绝连接；仅允许本机回环 127.0.0.1。 /  / 请以 --remote-debugging-port=9222 --user-data-dir=… 启动（勿带不安全调试地址）后再点「附加运行…」。 /  / 本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。 || 检测到正在运行的同款 Electron 游戏带调试端口，但命令行使用了不受支持/非本机的调试地址（--remote-debugging-address），为安全已拒绝连接；仅允许本机回环 127.0.0.1。 /  / 请以 --remote-debugging-port=9222 --user-data-dir=… 启动（勿带不安全调试地址）后再点「附加运行…」。 /  / 本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。 || 知道了 || 知道了
+afterAttach={"newElectronPids":[],"pidsNow":[15364,15468,16248,16520],"rootAlive":true,"windowVisible":true,"topTitle":"Sunmeadow Ranch","overlayVisible":false,"hostOrLoadingWins":[],"appAlive":true,"mainVisible":true}
+CHECK edge-own-electron-launched-and-cdp-actually-listening=True
+CHECK edge-info-honest-not-confirm=True
+CHECK edge-no-new-electron-no-cdp-attach-no-overlay-no-host-loading=True
+CHECK edge-original-electron-alive-visible-H-alive-main-visible=True
+CHECK h-exit-keeps-electron=True
+cleanup={"finalGtbox":[],"finalElectron":[]}

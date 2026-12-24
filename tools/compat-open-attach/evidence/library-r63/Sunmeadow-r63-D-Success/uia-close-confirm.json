@@ -1,0 +1,50 @@
+[
+    {
+        "type":  "Pane",
+        "name":  "是(Y)",
+        "aid":  "6",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  983,
+        "top":  621,
+        "width":  88,
+        "height":  28
+    },
+    {
+        "type":  "Pane",
+        "name":  "否(N)",
+        "aid":  "7",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1081,
+        "top":  621,
+        "width":  88,
+        "height":  28
+    },
+    {
+        "type":  "Pane",
+        "name":  "",
+        "aid":  "20",
+        "cls":  "Static",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  773,
+        "top":  533,
+        "width":  32,
+        "height":  32
+    },
+    {
+        "type":  "Pane",
+        "name":  "关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。\n\n确定关闭悬浮工具栏吗？",
+        "aid":  "65535",
+        "cls":  "Static",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  813,
+        "top":  533,
+        "width":  338,
+        "height":  50
+    }
+]

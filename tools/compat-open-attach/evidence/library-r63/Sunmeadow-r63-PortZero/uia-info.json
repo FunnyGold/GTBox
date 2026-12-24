@@ -1,0 +1,86 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  701,
+        "top":  409,
+        "width":  58,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  " · 通知",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  764,
+        "top":  411,
+        "width":  41,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "GTBox",
+        "aid":  "TitleText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  821,
+        "top":  409,
+        "width":  43,
+        "height":  17
+    },
+    {
+        "type":  "Pane",
+        "name":  "检测到正在运行的同款 Electron 游戏带 --remote-debugging-port，但端口为 0 或无效（0 表示动态端口，GTBox 不猜测、不自动扫描端口）；请用 1..65535 的固定端口（如 9222）重新启动后再点「附加运行…」。\n\n本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。",
+        "aid":  "MessageScroll",
+        "cls":  "ScrollViewer",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  457,
+        "width":  510,
+        "height":  110
+    },
+    {
+        "type":  "Text",
+        "name":  "检测到正在运行的同款 Electron 游戏带 --remote-debugging-port，但端口为 0 或无效（0 表示动态端口，GTBox 不猜测、不自动扫描端口）；请用 1..65535 的固定端口（如 9222）重新启动后再点「附加运行…」。\n\n本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。",
+        "aid":  "MessageText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  457,
+        "width":  510,
+        "height":  110
+    },
+    {
+        "type":  "Button",
+        "name":  "知道了",
+        "aid":  "OkButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1129,
+        "top":  589,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "知道了",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1154,
+        "top":  600,
+        "width":  36,
+        "height":  15
+    }
+]
