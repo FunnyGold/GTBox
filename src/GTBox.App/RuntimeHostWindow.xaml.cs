@@ -538,11 +538,13 @@ public partial class RuntimeHostWindow : Window
         var on = _translateOn;
         var installed = _injectState == InjectionState.Installed && _stats is { Installed: true };
         var canTranslate = _ready && !_initFailed && _dict.Count > 0 && installed;
+        var injectInProgress = _injectState == InjectionState.Injecting || _injecting;
+        var translateCopy = TwineInjectStatusCopy.TranslateAction(_dict.Count > 0, installed, injectInProgress, on);
         var list = new List<HostOverlayAction>
         {
-            new() { Label = _dict.Count == 0 ? "运行时翻译：无可用译文" : (!installed ? "运行时翻译：尚未就绪" : (on ? "运行时翻译：开（点击关闭）" : "运行时翻译：关（点击开启）")), Category = "run",
+            new() { Label = translateCopy.Label, Category = "run",
                     Visual = installed && on ? "primary" : "normal", Enabled = canTranslate,
-                    DisabledReason = _dict.Count == 0 ? "还没有可用译文：先提取并翻译/导入" : "尚未成功注入或正在注入：先重新注入/重新加载页面",
+                    DisabledReason = translateCopy.DisabledReason,
                     Execute = () => { TranslateToggle.IsChecked = !on; return Task.CompletedTask; } },
             new() { Label = "重新加载页面", Category = "run", Enabled = _ready && !_initFailed,
                     DisabledReason = "正在加载或初始化失败",
@@ -1792,5 +1794,17 @@ const string posJs = """
         _server = null;
         try { _web?.Dispose(); } catch { }
         _web = null;
+    }
+}
+
+/// <summary>Round91：运行时宿主翻译动作在“注入进行中（大词典耗时长）”不再显示“尚未就绪”；纯文案策略供 overlay/selftest 共用。</summary>
+internal static class TwineInjectStatusCopy
+{
+    public static (string Label, string DisabledReason) TranslateAction(bool hasDict, bool installed, bool injecting, bool translateOn)
+    {
+        if (!hasDict) return ("运行时翻译：无可用译文", "还没有可用译文：先提取并翻译/导入");
+        if (installed) return (translateOn ? "运行时翻译：开（点击关闭）" : "运行时翻译：关（点击开启）", "尚未成功注入或正在注入：先重新注入/重新加载页面");
+        if (injecting) return ("运行时翻译：正在注入…（大词典可能要十余秒）", "正在下发词典并注入页面，请稍候（大词典可能要十余秒）");
+        return ("运行时翻译：尚未就绪", "尚未成功注入或正在注入：先重新注入/重新加载页面");
     }
 }

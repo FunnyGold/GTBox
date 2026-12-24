@@ -1,0 +1,19 @@
+{
+  "verifier": "chona-r91-twine-injecting-status",
+  "selftest": "1562/1562 PASS (source 2026-12-24 20:56:47)",
+  "diff": "RuntimeHostWindow.xaml.cs +18/-2; SelfTest.EmbedDisplay.cs +19; 2 files +35/-2",
+  "realH": "not run by chona; delegated to library H1.87.69 verification",
+  "copy": {
+    "injecting": {
+      "label": "运行时翻译：正在注入…（大词典可能要十余秒）",
+      "reason": "正在下发词典并注入页面，请稍候（大词典可能要十余秒）"
+    },
+    "pending": {
+      "label": "运行时翻译：尚未就绪",
+      "reason": "尚未成功注入或正在注入：先重新注入/重新加载页面"
+    },
+    "installedOn": "运行时翻译：开（点击关闭）",
+    "installedOff": "运行时翻译：关（点击开启）",
+    "noDict": "运行时翻译：无可用译文"
+  }
+}

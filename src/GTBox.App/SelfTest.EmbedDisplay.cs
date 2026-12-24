@@ -505,6 +505,25 @@ public static partial class SelfTest
                 $"43={aspect43:0.000},same={aspectSame:0.000},invalid={aspectInvalid:0.000},host={aspectHostSized:0.000}");
         }
         catch (Exception ex) { Check("动态分辨率：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // Round91：Twine/WebView 大词典注入进行中动作文案（不再“尚未就绪”）；Pending/Installed/无译文原文案不变
+        try
+        {
+            var injecting = TwineInjectStatusCopy.TranslateAction(hasDict: true, installed: false, injecting: true, translateOn: false);
+            var pending = TwineInjectStatusCopy.TranslateAction(true, false, false, false);
+            var installedOn = TwineInjectStatusCopy.TranslateAction(true, true, false, true);
+            var installedOff = TwineInjectStatusCopy.TranslateAction(true, true, true, false);
+            var noDict = TwineInjectStatusCopy.TranslateAction(false, false, true, false);
+            Check("注入中文案：dict>0且Injecting→运行时翻译：正在注入…（大词典可能要十余秒）+正在下发词典并注入页面请稍候；Pending→尚未就绪；Installed开/关原文；dict0无译文原文",
+                injecting.Label.Contains("正在注入") && injecting.Label.Contains("大词典") && !injecting.Label.Contains("尚未就绪")
+                && injecting.DisabledReason.Contains("正在下发词典并注入页面") && injecting.DisabledReason.Contains("大词典")
+                && pending.Label == "运行时翻译：尚未就绪" && pending.DisabledReason == "尚未成功注入或正在注入：先重新注入/重新加载页面"
+                && installedOn.Label == "运行时翻译：开（点击关闭）" && installedOff.Label == "运行时翻译：关（点击开启）"
+                && installedOn.DisabledReason == "尚未成功注入或正在注入：先重新注入/重新加载页面"
+                && noDict.Label == "运行时翻译：无可用译文" && noDict.DisabledReason == "还没有可用译文：先提取并翻译/导入",
+                $"injecting={injecting.Label}|{injecting.DisabledReason}");
+        }
+        catch (Exception ex) { Check("注入中文案：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)
