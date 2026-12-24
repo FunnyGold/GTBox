@@ -1,0 +1,119 @@
+GT
+GTBox
+游戏翻译工作台
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+01
+游戏库
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+02
+翻译中心
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+03
+术语表
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+04
+工具箱
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+05
+设置
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+06
+更新与关于
+本地优先 · 运行时注入
+v1.87.74
+命令面板 Ctrl+K
+命令面板 Ctrl+K
+GTBox — 游戏翻译工作台
+折叠到任务栏
+—
+放大或还原窗口
+□
+关闭窗口
+✕
+TRANSLATION · 翻译
+翻译中心
+当前游戏
+Going Flat
+ · 翻译中心正在使用此游戏
+未找到：可点「选择翻译文件…」或提取文本新建
+选择翻译文件…
+选择翻译文件…
+导入译文
+导入译文
+导出译文
+导出译文
+提取文本
+提取文本
+开始翻译
+开始翻译
+停止翻译
+停止
+暂停或继续翻译
+暂停 / 继续
+重新翻译
+重新翻译…
+漏翻检查
+漏翻检查
+试翻一段
+试翻一段
+翻译任务状态
+写回游戏文件
+写回游戏文件…
+撤销上次写回
+撤销上次写回
+还原最近备份
+还原最近备份…
+整包翻译
+整包翻译…
+扫描重复原文
+扫描重复原文
+补齐重复译文
+补齐重复译文
+还没扫描
+展开地图与队列面板
+地图与队列…
+展开查找替换面板
+查找替换…
+剪贴板翻译
+剪贴板翻译
+OCR 语言
+截图OCR语言
+截图取词翻译
+截图取词…
+预估翻译费用
+预估费用…
+翻译费用预估结果
+汉化补丁导入仅精确匹配
+补丁仅精确匹配
+启用翻译记忆
+启用翻译记忆
+空 · 在下方「翻译队列」里加入地图后再执行
+全部 0
+全部 0
+待翻译 0
+待翻译 0
+已翻译 0
+已翻译 0
+失败 0
+失败 0
+搜索原文或译文
+#
+原文 · ORIGINAL
+译文 · TRANSLATION
+状态
+没有匹配的条目
+当前搜索或筛选条件下没有译文条目，可清除条件后查看全部。
+清除搜索与筛选
+清除搜索与筛选
+PROGRESS · 进度
+0%
+总条目
+已译
+0
+待译
+0
+失败
+下一步
+· 翻译完成后点「导出译文」选择格式导出/备份
+· 默认走注入运行，不再自动回写游戏文件
+仅本地模型 · 文本不离开本机
