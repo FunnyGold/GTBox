@@ -40,3 +40,7 @@
 - **如实未验/下一步**：代理为Win32改嵌入式子窗外框/客户区，**未验证游戏内菜单/F4真实切分辨率、帧缓冲重建/全屏切换**；ReShade/自绘边框outer-only、高DPI unaware outer/planned容差、多显示器、快速拖拽/异步settle瞬态、Kirikiri特例、只改内部渲染分辨率窗口不变无法检测；自改只刷新目标，不自动重排host/自动对齐；本次未真机验宿主拖拽/ForceRelayout/FitTimer后新Initial保持（入口均先刷新+静态审查）；整体Objective未完成；继续多引擎/边界测试。
 
 - **最终归档（07:57）**：library报告resolution-align-dynamic-library-2026-12-24.md **11,318B**；轻证据library-r50清理后最终**45文件/223,727B**（先前46文件229KB为清理前）；WOLF回归Success-WOLF-r9日志`logTimeoutHit=True`（本次warm启动慢触发设计内12s就绪等待超时兜底后仍正常上屏/对齐/关闭，非动态修复回归）；无产品异常/无自有残留；任务板in_progress空，旧pending仅task-174；docs/证据提交并ff镜像。
+
+
+## 5. Round51边界补测（2026-12-24 08:09，无代码改动/H1.87.64）
+- library报告`docs\evidence\resolution-align-dynamic-edge-2026-12-24.md`8993B+轻证据`tools\compat-resolution-align\evidence\library-r51\`44文件232,932B+脚本r51-common.ps1/run-r51-edge.ps1：**A1强制重排入口先Refresh保留新Initial 5/5 PASS**（UTW自改1024×768→真实点强制重排→child fit1096×822=新4:3比例并日志检测自改1520×825→1024×768/宿主上次1264×686→已刷新；再点对齐host1040×806/area+game1024×768 inside+centered+samePx/日志1:1；恢复child1264×686；正常关2894/2896/2896残0；首轮脚本误期望强制重排保留原client判False已修正重跑，非产品bug）；**A2宿主移动/缩放后保留新Initial 5/5 PASS**（自改1280×720→对齐1296×758/1280×720→SetWindowPos host至250,80,1200×800触发Resize→child fit1184×666→再点对齐仍1296×758/1280×720/两次日志1:1；关3260/3262/3262残0）；**B来回切+恢复旧尺寸+幂等6/6 PASS**（1024×768→对齐1040×806/1024×768→自改回1264×686→对齐1280×724/1264×686/日志1:1→幂等仍1280×724；关3092/3093/3093残0）；**C WOLF真实F4未跑**如实列未验（避免全屏/持久设置风险）；代理仍是Win32改子窗几何非游戏内菜单/F4帧缓冲重建；H/镜像仍1.87.64 clean未push/Release/签名。

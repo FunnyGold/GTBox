@@ -1,0 +1,59 @@
+verifier=r51-dynamic-edge
+case=A2
+status=completed
+error=
+startedAt=2026-12-24T08:04:37.9661315+08:00
+finishedAt=2026-12-24T08:05:19.9758785+08:00
+H.productVersion=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1
+H.sha256=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+initialClient=1264×686
+initialOuter=1264×686
+childHwnd=0x5D08A2
+childPid=14928
+childClass=UnrealWindow
+childTitle=UTW_Gothic  
+initial_host=320,110,1280x860
+initial_area=328,140,1264x822
+initial_game=328,208,1264x686 client=1264x686
+initial_inside=True
+initial_centered=True
+initial_samePx=False
+initial_actualChildClient=1264×686
+after-resize_host=320,110,1280x860
+after-resize_area=328,140,1264x822
+after-resize_game=328,208,1280x720 client=1280x720
+after-resize_inside=False
+after-resize_centered=False
+after-resize_samePx=False
+after-resize_actualChildClient=1280×720
+after-align1_host=312,161,1296x758
+after-align1_area=320,191,1280x720
+after-align1_game=320,191,1280x720 client=1280x720
+after-align1_inside=True
+after-align1_centered=True
+after-align1_samePx=True
+after-align1_actualChildClient=1280×720
+after-host-resize_host=250,80,1200x800
+after-host-resize_area=258,110,1184x762
+after-host-resize_game=258,158,1184x666 client=1184x666
+after-host-resize_inside=True
+after-host-resize_centered=True
+after-host-resize_samePx=False
+after-host-resize_actualChildClient=1184×666
+after-align2_host=312,161,1296x758
+after-align2_area=320,191,1280x720
+after-align2_game=320,191,1280x720 client=1280x720
+after-align2_inside=True
+after-align2_centered=True
+after-align2_samePx=True
+after-align2_actualChildClient=1280×720
+alignLog2=[08:05:04] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1 | [08:05:11] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1
+restoreClient=1264×686 original=1264×686
+closeHost=sent=True;gameGoneMs=3260;hostGoneMs=3262;mainForegroundMs=3262;appAlive=True;residualPids=[]
+cleanup=gtboxPids=[];gamePids=[]
+CHECK utw-self-resize-1280x720-verified-GetClientRect=True :: actualGetClientRect=1280×720 MeasureGame=1280x720
+CHECK align1-1280x720-host1296x758-inside-centered-samePx=True :: clicked=True host=1296x758 area=1280x720 game=1280x720 inside=True centered=True samePx=True
+CHECK host-moved-resized-to-1200x800-triggered-resize-session=True :: hostRect=250,80,1200x800 MeasureHost=1200x800 MeasureArea=1184x762 MeasureGame=1184x666 actualChildClient=1184x666
+CHECK after-host-moved-resized-align-again-still-1296x758-area-game-1280x720=True :: clicked=True hostAfterMove=1200x800 childActualAfterHostResize=1184x666; align2 host=1296x758 area=1280x720 game=1280x720 actualChild=1280x720 inside=True centered=True samePx=True alignLog=[[08:05:04] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1 || [08:05:11] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1]
+CHECK restore-child-client-original-before-close=True :: restoredActualClient=1264x686 original=1264×686
+CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=3260;hostGoneMs=3262;mainForegroundMs=3262;appAlive=True;residualPids=[]

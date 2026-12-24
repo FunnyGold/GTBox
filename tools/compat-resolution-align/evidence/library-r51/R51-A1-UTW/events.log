@@ -1,0 +1,12 @@
+08:05:59.932 [R51-A1-UTW] H=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1 sha=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+08:06:02.841 [R51-A1-UTW] H PID=15584 main=0x820722 title=GTBox — 游戏翻译工作台
+08:06:04.212 [R51-A1-UTW] 点注入运行 clicked=True
+08:06:20.472 [R51-A1-UTW] host ready t+16252ms host=0x3F0AB6 child=0xA60984 pid=7412 client=1264x686 outer=1264x686
+08:06:22.778 [R51-A1-UTW] self-resize -> GetClientRect=1024x768
+08:06:22.804 CHECK utw-self-resize-1024x768-verified-GetClientRect=True :: target=1024×768 actualGetClientRect=1024×768 MeasureGame=1024x768
+08:06:24.159 [R51-A1-UTW] 真实点 强制重排 clicked=True reason=
+08:06:26.178 CHECK force-relayout-clicked-fits-new-4to3-aspect-and-refresh-log-keeps-new-target=True :: clicked=True afterRelayoutActualClient=1096x822 aspect=1.333 (新4:3 fit) afterRelayoutHost=1280x860 afterRelayoutArea=1264x822 afterRelayoutGame=1096x822 logRefreshHit=True log=[[08:06:23] INFO  检测到游戏自行改变分辨率：1520×825 → 1024×768（当前窗口 1024×768，宿主上次摆放 1264×686）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。]
+08:06:27.497 [R51-A1-UTW] 真实点 对齐游戏分辨率 clicked=True reason=
+08:06:29.979 CHECK after-force-relayout-align-1024x768-host1040x806-no-blackbar-inside-centered-samePx=True :: clicked=True host=1040x806 expected=1040x806 area=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True alignLog=[[08:06:27] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+08:06:30.403 CHECK restore-child-client-original-before-close=True :: restoredActualClient=1264x686 original=1264×686
+08:06:34.092 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=2894;hostGoneMs=2896;mainForegroundMs=2896;appAlive=True;residualPids=[]

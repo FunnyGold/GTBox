@@ -1,0 +1,6 @@
+B-step1-self-1024x768-align-host1040x806-area-game-1024x768=True :: preActualClient=1024x768 clicked=True host=1040x806 area=1024x768 game=1024x768 inside=True centered=True samePx=True
+B-step2-self-change-back-1264x686-verified=True :: actualGetClientRect=1264x686 MeasureGame=1264x686
+B-step3-align-back-1264x686-host1280x724-area-game-1264x686=True :: clicked=True host=1280x724 expected1280x724 area=1264x686 game=1264x686 actualChild=1264x686 inside=True centered=True samePx=True alignLog=[[08:07:04] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1 || [08:07:09] INFO  已对齐游戏分辨率：游戏 1264×686 → 宿主窗口 1280×724 DIP，面板 1264×686 DIP（实际 1264×686px），1:1]
+B-step4-align-again-idempotent-same-1280x724-area1264x686=True :: clicked=True host1=1280x724 host2=1280x724 area=1264x686 game=1264x686 actualChild=1264x686 inside=True centered=True samePx=True
+restore-child-client-original-before-close=True :: restoredActualClient=1264x686 original=1264×686
+normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=3092;hostGoneMs=3093;mainForegroundMs=3093;appAlive=True;residualPids=[]

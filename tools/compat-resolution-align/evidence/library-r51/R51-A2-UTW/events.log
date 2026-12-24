@@ -1,0 +1,13 @@
+08:04:39.140 [R51-A2-UTW] H=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1 sha=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+08:04:42.057 [R51-A2-UTW] H PID=10916 main=0xA203EA title=GTBox — 游戏翻译工作台
+08:04:43.664 [R51-A2-UTW] 点注入运行 clicked=True
+08:05:00.243 [R51-A2-UTW] host ready t+16573ms host=0x3E0AB6 child=0x5D08A2 pid=14928 client=1264x686 outer=1264x686
+08:05:02.429 CHECK utw-self-resize-1280x720-verified-GetClientRect=True :: actualGetClientRect=1280×720 MeasureGame=1280x720
+08:05:04.394 [R51-A2-UTW] 真实点 对齐游戏分辨率 clicked=True reason=
+08:05:06.896 CHECK align1-1280x720-host1296x758-inside-centered-samePx=True :: clicked=True host=1296x758 area=1280x720 game=1280x720 inside=True centered=True samePx=True
+08:05:09.119 [R51-A2-UTW] Win32 moved/resized host -> GetWindowRect=250,80,1200x800 childClient=1184x666
+08:05:09.121 CHECK host-moved-resized-to-1200x800-triggered-resize-session=True :: hostRect=250,80,1200x800 MeasureHost=1200x800 MeasureArea=1184x762 MeasureGame=1184x666 actualChildClient=1184x666
+08:05:11.117 [R51-A2-UTW] 真实点 对齐游戏分辨率 clicked=True reason=
+08:05:13.639 CHECK after-host-moved-resized-align-again-still-1296x758-area-game-1280x720=True :: clicked=True hostAfterMove=1200x800 childActualAfterHostResize=1184x666; align2 host=1296x758 area=1280x720 game=1280x720 actualChild=1280x720 inside=True centered=True samePx=True alignLog=[[08:05:04] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1 || [08:05:11] INFO  已对齐游戏分辨率：游戏 1280×720 → 宿主窗口 1296×758 DIP，面板 1280×720 DIP（实际 1280×720px），1:1]
+08:05:14.058 CHECK restore-child-client-original-before-close=True :: restoredActualClient=1264x686 original=1264×686
+08:05:18.092 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=3260;hostGoneMs=3262;mainForegroundMs=3262;appAlive=True;residualPids=[]
