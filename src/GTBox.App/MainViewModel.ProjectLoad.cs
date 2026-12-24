@@ -57,6 +57,7 @@ public partial class MainViewModel
         previousLoadBusy?.Dispose();
 
         _selectedGame = value;
+        var fileReady = PrepareProjectFileForLoad(value);
         _project = null;
         _justApplied = false;
         Segments.Clear();
@@ -91,6 +92,13 @@ public partial class MainViewModel
         var srcSnap = Settings.SourceLang;
         var tgtSnap = Settings.TargetLang;
         var gameId = value.Id;
+        if (!fileReady)
+        {
+            SetProjectLoading(false);
+            _projectLoadTask = Task.CompletedTask;
+            RefreshCommands();
+            return;
+        }
         _projectLoadTask = LoadProjectCoreAsync(gameId, version, cts, srcSnap, tgtSnap, loadBusy);
     }
 

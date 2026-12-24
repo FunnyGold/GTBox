@@ -1,0 +1,27 @@
+{
+  "verifier": "chona-r106-gtbproj-core",
+  "selftest": "1575/1575 PASS (source 2026-12-25 04:19:39; prior 1564 +11 R106 checks)",
+  "build": "external audit Debug 0 errors",
+  "files": [
+    "src/GTBox.Core/Models.cs",
+    "src/GTBox.Core/Storage/ProjectSaveQueue.cs",
+    "src/GTBox.Core/Storage/Stores.cs",
+    "src/GTBox.Core/Storage/ProjectFiles.cs (new)",
+    "src/GTBox.App/SelfTest.ProjectFiles.cs (new)",
+    "src/GTBox.App/SelfTest.cs"
+  ],
+  "apis": {
+    "format": "ProjectFileFormat.Name=gtbox-translation Version=1 Extension=.gtbproj",
+    "register": "ProjectStore.RegisterGameRoot(gameId,rootDir,title,targetLang) / ProjectStore.RegisterGame(GameEntry,targetLang) / ProjectFileService.RegisterGame",
+    "path": "ProjectStore.PathFor(gameId) registered->root/DefaultFileName or active override; unregistered->legacy",
+    "scan": "ProjectFileService.ScanCandidates(GameEntry) -> IReadOnlyList<ProjectCandidate>",
+    "resolve": "ProjectFileService.ResolveActive(GameEntry) -> ProjectResolveResult(State=NotFound|Corrupt|AutoUse|UseRemembered|UseExternal|NeedsChoice)",
+    "select": "SaveSelection(game,path[,out error]); UseExternal(game,path[,out error]); ClearSelection; RecordMigrated;",
+    "migration": "ListLegacyProjects(library?,targetLang?) -> LegacyProjectInfo; MigrateLegacyProjects(library?,selectedLegacyPaths?,confirm=false,targetLang?) -> LegacyMigrationResult"
+  },
+  "notDone": [
+    "UI/CLI wiring not changed (per Phase1 scope)",
+    "cache/TM/project backups still internal data (Phase2)",
+    "no version bump/commit/push"
+  ]
+}

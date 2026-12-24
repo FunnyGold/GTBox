@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using GTBox.Core.Translation;
+using GTBox.Core.Storage;
 
 namespace GTBox.Core.Assets;
 
@@ -72,11 +73,18 @@ public sealed class TranslationMemoryStore
     private long _hitCount;
     // 非空表示最近一次读取因瞬时 IO/权限错误失败：保留上次成功载入的内存表，拒绝写入以免用空表/旧表覆盖原库。
     private string? _lastReadFailure;
+    // R106：存储模式为 off 时不读写磁盘，查询恒不命中、写入安全空操作（不崩）。
+    private bool _storageOff;
 
     /// <summary>显式路径的独立库（测试/多数据目录用）。</summary>
-    public TranslationMemoryStore(string? explicitPath) { _explicitPath = string.IsNullOrWhiteSpace(explicitPath) ? null : Path.GetFullPath(explicitPath); }
+    public TranslationMemoryStore(string? explicitPath = null) { _explicitPath = string.IsNullOrWhiteSpace(explicitPath) ? null : Path.GetFullPath(explicitPath); }
 
-    public string FilePath => _explicitPath ?? Path.Combine(AppPaths.DataDir, FileName);
+    /// <summary>
+    /// 显式路径固定不变；Shared 动态按 GameStorage 当前活动游戏解析（game→.gtbox\tm\，appdata→旧数据目录），
+    /// off 时为空串（不读写磁盘、查询关闭）。切换游戏/模式后 EnsureFreshLocked 发现路径变化自动重载新路径，
+    /// 旧路径内存不写入新路径；累计 HitCount 为进程内统计不重置。
+    /// </summary>
+    public string FilePath => _explicitPath ?? GameStorage.ResolveMemoryFile() ?? string.Empty;
 
     /// <summary>累计命中次数（仅真实查找命中时递增，进程内统计，不落盘）。</summary>
     public long HitCount => Interlocked.Read(ref _hitCount);
@@ -84,12 +92,13 @@ public sealed class TranslationMemoryStore
     /// <summary>TM 总开关，默认开启；关闭后 TryLookup 恒为 false（翻译服务照常走 provider）。开关状态持久化到库文件。</summary>
     public bool Enabled
     {
-        get { lock (_gate) { EnsureFreshLocked(); return _enabled; } }
+        get { lock (_gate) { EnsureFreshLocked(); return !_storageOff && _enabled; } }
         set
         {
             lock (_gate)
             {
                 EnsureWritableLocked();
+                if (_storageOff) return; // off：TM 已关闭，不写盘且不崩
                 if (_enabled == value) return;
                 _enabled = value;
                 try { PersistLocked(_map); }
@@ -101,7 +110,7 @@ public sealed class TranslationMemoryStore
     /// <summary>当前库内条目数（只统计有效条目）。</summary>
     public int Count
     {
-        get { lock (_gate) { EnsureFreshLocked(); return _map.Count; } }
+        get { lock (_gate) { EnsureFreshLocked(); return _storageOff ? 0 : _map.Count; } }
     }
 
     /// <summary>库的最近一次落盘时间（毫秒）——便于自测/诊断。</summary>
@@ -193,6 +202,17 @@ public sealed class TranslationMemoryStore
     private void EnsureFreshLocked()
     {
         var path = FilePath;
+        if (path.Length == 0)
+        {
+            // off：不探测/不读文件，关闭查询；内存条目不再作为命中（切回有路径的库时会按路径变化重载）。
+            _storageOff = true;
+            _lastReadFailure = null;
+            _map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
+            _loadedOnce = true;
+            _loadedPath = "";
+            return;
+        }
+        _storageOff = false;
         if (!TryReadStamp(path, out var exists, out var ticks, out var length))
         {
             _lastReadFailure = "无法读取翻译记忆库文件状态";
@@ -262,7 +282,7 @@ public sealed class TranslationMemoryStore
         lock (_gate)
         {
             EnsureFreshLocked();
-            if (!_enabled) return false;
+            if (_storageOff || !_enabled) return false;
             var gid = (gameId ?? "").Trim();
             TranslationMemoryEntry? found = null;
             if (gid.Length > 0)
@@ -292,6 +312,7 @@ public sealed class TranslationMemoryStore
         lock (_gate)
         {
             EnsureFreshLocked();
+            if (_storageOff) return list;
             var gid = (gameId ?? "").Trim();
             if (gid.Length > 0 && _map.TryGetValue(KeyOf(sourceLang ?? "", targetLang ?? "", gid, original), out var own) && IsUsable(own))
                 list.Add(Clone(own));
@@ -306,6 +327,7 @@ public sealed class TranslationMemoryStore
     private void PersistLocked(Dictionary<string, TranslationMemoryEntry> map)
     {
         var path = FilePath;
+        if (path.Length == 0) return; // off：安全空操作，不读写磁盘
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
         var dto = new TmFileDto
@@ -345,6 +367,7 @@ public sealed class TranslationMemoryStore
         lock (_gate)
         {
             if (dryRun) EnsureFreshLocked(); else EnsureWritableLocked();
+            if (_storageOff) return stats; // off：不修改内存/磁盘，返回零变更，不崩
             var map = new Dictionary<string, TranslationMemoryEntry>(_map, StringComparer.Ordinal);
             foreach (var raw in incoming)
             {
@@ -381,6 +404,7 @@ public sealed class TranslationMemoryStore
         lock (_gate)
         {
             EnsureWritableLocked();
+            if (_storageOff) return; // off：不读写磁盘
             var map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
             foreach (var raw in entries ?? Enumerable.Empty<TranslationMemoryEntry>())
             {
@@ -399,6 +423,7 @@ public sealed class TranslationMemoryStore
         lock (_gate)
         {
             EnsureWritableLocked();
+            if (_storageOff) return; // off：不读写磁盘
             PersistLocked(new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal));
         }
     }

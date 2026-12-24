@@ -153,6 +153,8 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
         PreviewKeyDown += OnGlobalKeyDown;
         Loaded += (_, _) =>
         {
+            // Round106：旧工程首次确认迁移必须先于 LastGameId 恢复/首次 LoadProject（RestoreLast 在 ApplicationIdle）。
+            _vm.CheckLegacyMigrationOnFirstLoad();
             if (_vm.HasStorageWarning && !string.IsNullOrWhiteSpace(_vm.StorageWarning))
                 ThemedDialog.Error(this, _vm.StorageWarning, "数据文件警告");
             UpdateGlossaryActionButtons();
@@ -1786,6 +1788,21 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
     {
         var d = new TranslationTransferDialog(mode, suggested, detail) { Owner = this };
         return d.ShowDialog() == true ? d.SelectedFormat : null;
+    }
+    public string? ChooseTranslationProjectFile(GameEntry game, IReadOnlyList<GTBox.Core.Storage.ProjectCandidate> candidates, string? rememberedPath)
+    {
+        var d = new TranslationProjectChoiceDialog(game, candidates, rememberedPath) { Owner = this };
+        return d.ShowDialog() == true ? d.SelectedPath : null;
+    }
+    public bool? ChooseLegacyMigration(IReadOnlyList<GTBox.Core.Storage.LegacyProjectInfo> items)
+    {
+        var d = new LegacyMigrationDialog(items) { Owner = this };
+        return d.ShowDialog() == true;
+    }
+    private async void OnSwitchTranslationFileClick(object sender, RoutedEventArgs e)
+    {
+        try { await _vm.SwitchTranslationFileAsync(); }
+        catch (Exception ex) { ThemedDialog.Error(this, "选择翻译文件失败：" + ex.Message); }
     }
     public void Info(string message) => ThemedDialog.Info(this, message);
     public void Error(string message) => ThemedDialog.Error(this, message);

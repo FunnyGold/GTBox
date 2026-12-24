@@ -24,6 +24,8 @@ public partial class MainViewModel
         BusyText = "检查漏翻与未提取文本…";
         try
         {
+            // Round106：漏翻检查属于固定游戏后台任务，开始前 pin 存储上下文，避免切游戏后写错缓存/TM。
+            GameStorage.SetActiveGame(game.Id, game.RootDir);
             await ProjectSaveQueue.FlushAsync(game.Id);
             var project = await Task.Run(() => ProjectStore.Load(game.Id));
             var report = await Task.Run(() => ResidueScanner.Scan(game, project));

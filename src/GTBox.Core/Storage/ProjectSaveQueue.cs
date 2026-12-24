@@ -15,6 +15,10 @@ public sealed record SegmentSnapshot(
 /// <summary>项目不可变快照（调用线程只做引用复制；JSON 序列化/备份/写盘都在后台单写线程）。</summary>
 public sealed record ProjectSnapshot
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Format { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? FormatVersion { get; init; }
     public string? LastPatchBackupId { get; init; }
     public string GameId { get; init; } = "";
     public string GameTitle { get; init; } = "";
@@ -30,6 +34,8 @@ public sealed record ProjectSnapshot
     [JsonIgnore] public string? BaselineHash { get; init; }
     [JsonIgnore] public long BaselineRevision { get; init; }
     [JsonIgnore] public string? OwnerId { get; init; }
+    /// <summary>Round106 must-fix：入队/捕获时固定目标路径；之后切换活动工程/legacy/外部路径不得改变旧 pending 快照的写入目标。</summary>
+    [JsonIgnore] public string? ProjectPath { get; init; }
     /// <summary>仅内存：本快照写意图在 gameId+ownerId 租约内单调递增的序号；不写入 JSON。</summary>
     [JsonIgnore] public long LeaseSeq { get; init; }
     /// <summary>仅内存：捕获来源对象，供后台成功写出后把最新基线/修订回写到 live 项目；不写入 JSON。</summary>
@@ -55,10 +61,12 @@ public sealed record ProjectSnapshot
         p.OwnerSeq = leaseSeq;
         return new ProjectSnapshot
         {
+            Format = p.Format, FormatVersion = p.FormatVersion,
             LastPatchBackupId = p.LastPatchBackupId, GameId = p.GameId, GameTitle = p.GameTitle,
             EngineId = p.EngineId, SourceLang = p.SourceLang, TargetLang = p.TargetLang,
             ProviderId = p.ProviderId, CreatedAt = p.CreatedAt, UpdatedAt = p.UpdatedAt, Revision = p.Revision,
             Segments = segs, BaselineHash = p.BaselineHash, BaselineRevision = p.BaselineRevision, OwnerId = p.WriteOwnerId,
+            ProjectPath = ProjectStore.PathFor(p.GameId),
             LeaseSeq = leaseSeq,
             LiveProject = p,
             AllowLegacyOverwrite = p.AllowLegacyOverwrite,

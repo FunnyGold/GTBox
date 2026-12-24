@@ -55,7 +55,10 @@ public sealed class BackupService
         }
     }
 
-    private static string GameDir(string gameId) => Path.Combine(AppPaths.BackupsDir, gameId);
+    // R106：回写备份根随 BackupStorageMode 解析（game→<GameRoot>\.gtbox\patch-backups\<gameId>，appdata→旧目录，off→null）。
+    // 回退路径仅作 off 之外的兜底；off 的公开操作入口均先检查 IsPatchBackupDisabled，不读写磁盘。
+    private sealed class NoopBackupLockScope : IDisposable { public static readonly NoopBackupLockScope Instance = new(); public void Dispose() { } }
+    private static string GameDir(string gameId) => GameStorage.ResolveGameBackupsDir(gameId) ?? Path.Combine(AppPaths.BackupsDir, gameId);
     private static string BlobsDir(string gameId) => Path.Combine(GameDir(gameId), "blobs");
     private static string BlobPath(string gameId, string sha) => Path.Combine(BlobsDir(gameId), sha.ToLowerInvariant());
 
@@ -84,9 +87,12 @@ public sealed class BackupService
         }
     }
 
-    private static IDisposable AcquireBackupLock()
+    private static IDisposable AcquireBackupLock(string? gameId = null, bool saveArea = false)
     {
-        var lockPath = Path.GetFullPath(Path.Combine(AppPaths.BackupsDir, ".backup.lock"));
+        // 锁文件必须与实际读写根一致：回写备份跟随 GameStorage；存档备份仍固定在 SaveBackupsDir。
+        var lockRoot = saveArea ? AppPaths.SaveBackupsDir : GameStorage.ResolvePatchBackupsRoot(gameId);
+        if (lockRoot is null) return NoopBackupLockScope.Instance; // off：不创建锁文件/备份目录，不进入 Monitor
+        var lockPath = Path.GetFullPath(Path.Combine(lockRoot, ".backup.lock"));
         Monitor.Enter(BackupLockGate);
         // 同线程重入（Create → Prune → GcBlobs 等）：只加深度，不重复打开锁文件。
         if (_backupLockDepth > 0)
@@ -165,8 +171,14 @@ public sealed class BackupService
 
     public BackupManifest Create(GameEntry game, IEnumerable<string> relativeFiles, string kind = "patch", string note = "")
     {
+        if (GameStorage.IsPatchBackupDisabled)
+        {
+            // off：不生成历史备份、不创建目录；返回空清单（Id 为空），写回流程继续，不崩。
+            Log.Warn("回写备份存储已关闭（BackupStorageMode=off），本次不创建历史备份；游戏文件写回/冲突副本保护继续执行");
+            return new BackupManifest { GameId = game.Id, GameTitle = game.DisplayTitle, Kind = kind, Note = note };
+        }
         // 从读源文件到 blob 落盘、清单原子提交、以及随后的裁剪，全程持有备份根互斥锁。
-        using var _backupLock = AcquireBackupLock();
+        using var _backupLock = AcquireBackupLock(game.Id);
         var manifest = new BackupManifest
         {
             // 与 SaveBackup 同样的坑：只用「秒 + 3 位随机数」时，同一秒内连续备份有概率撞名，
@@ -318,6 +330,7 @@ public sealed class BackupService
     {
         parseFailed = false;
         var result = new List<BackupManifest>();
+        if (GameStorage.IsPatchBackupDisabled) return result;
         var dir = GameDir(gameId);
         if (!Directory.Exists(dir)) return result;
         foreach (var sub in Directory.GetDirectories(dir))
@@ -357,7 +370,8 @@ public sealed class BackupService
     /// <param name="onlyPaths">只还原这些相对路径（大小写/分隔符不敏感）；null = 整份还原。</param>
     public (bool ok, string message) Restore(GameEntry game, string backupId, IReadOnlyCollection<string>? onlyPaths = null)
     {
-        using var _backupLock = AcquireBackupLock();
+        if (GameStorage.IsPatchBackupDisabled) return (false, "回写备份存储已关闭（off），未执行备份还原");
+        using var _backupLock = AcquireBackupLock(game.Id);
         var dir = ResolveBackupDir(game.Id, backupId);
         if (dir is null) return (false, "非法的备份标识");
         var mf = Path.Combine(dir, "manifest.json");
@@ -485,6 +499,7 @@ public sealed class BackupService
     {
         var list = List(gameId);
         long blobs = 0;
+        if (GameStorage.IsPatchBackupDisabled) return new BackupUsage(0, 0, 0);
         var bd = BlobsDir(gameId);
         if (Directory.Exists(bd))
         {
@@ -516,13 +531,14 @@ public sealed class BackupService
     /// <summary>删除一份备份（引用计数：没人引用的 blob 才删）。</summary>
     public bool DeleteBackup(string gameId, string backupId)
     {
+        if (GameStorage.IsPatchBackupDisabled) return false;
         // L3：backupId 必须是单个非空、无路径分隔符、无 .. 的合法目录段。
         if (!IsValidBackupId(backupId))
         {
             Log.Warn("拒绝删除备份：非法的备份标识");
             return false;
         }
-        using var _backupLock = AcquireBackupLock();
+        using var _backupLock = AcquireBackupLock(gameId);
         var dir = ResolveBackupDir(gameId, backupId);
         if (dir is null)
         {
@@ -547,7 +563,8 @@ public sealed class BackupService
     /// <summary>清空某游戏的所有回写备份（含 blob）。</summary>
     public bool DeleteAll(string gameId)
     {
-        using var _backupLock = AcquireBackupLock();
+        if (GameStorage.IsPatchBackupDisabled) return false;
+        using var _backupLock = AcquireBackupLock(gameId);
         var dir = GameDir(gameId);
         if (!Directory.Exists(dir)) return false;
         try
@@ -566,8 +583,9 @@ public sealed class BackupService
     /// <summary>删除不再被任何清单引用的 blob。</summary>
     public void GcBlobs(string gameId)
     {
+        if (GameStorage.IsPatchBackupDisabled) return;
         // 与 Create/DeleteBackup/Prune 同一把锁：只会在没有"blob 已写但清单尚未提交"的写入者时回收。
-        using var _backupLock = AcquireBackupLock();
+        using var _backupLock = AcquireBackupLock(gameId);
         var bd = BlobsDir(gameId);
         if (!Directory.Exists(bd)) return;
         var list = ListCore(gameId, out var parseFailed);
@@ -596,7 +614,8 @@ public sealed class BackupService
     public void Prune(string gameId, int keep)
     {
         if (keep <= 0) return;
-        using var _backupLock = AcquireBackupLock();
+        if (GameStorage.IsPatchBackupDisabled) return;
+        using var _backupLock = AcquireBackupLock(gameId);
         var list = ListCore(gameId, out var parseFailed);
         if (parseFailed)
         {
@@ -645,7 +664,7 @@ public sealed class BackupService
     /// <summary>把存档目录整体复制到数据区，返回备份信息。</summary>
     public SaveBackupInfo? CreateSaveBackup(GameEntry game, string sourceDir, string name)
     {
-        using var _backupLock = AcquireBackupLock();
+        using var _backupLock = AcquireBackupLock(game.Id, saveArea: true);
         if (string.IsNullOrWhiteSpace(sourceDir) || !Directory.Exists(sourceDir)) return null;
         var gameRoot = Path.Combine(AppPaths.SaveBackupsDir, game.Id);
         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
@@ -803,7 +822,7 @@ public sealed class BackupService
 
     public (bool ok, string message) RestoreSaveBackup(GameEntry game, SaveBackupInfo info, string targetDir)
     {
-        using var _backupLock = AcquireBackupLock();
+        using var _backupLock = AcquireBackupLock(game.Id, saveArea: true);
         if (info is null) return (false, "备份信息为空，拒绝还原");
         if (string.IsNullOrWhiteSpace(targetDir)) return (false, "还原目标目录为空，拒绝还原");
         if (string.IsNullOrWhiteSpace(info.Path) || !Directory.Exists(info.Path))

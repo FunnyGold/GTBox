@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using GTBox.Core.Models;
+using GTBox.Core.Storage;
 
 namespace GTBox.Core.Translation;
 
@@ -878,11 +879,53 @@ public sealed class TranslationCache
     private long _generation;
     // Clear 时若拿不到命名锁：记住“待清空”，下次 Save 拿到锁后先推进代次并删文件，避免旧条目被合并回来。
     private bool _clearPending;
-    private static string GenerationPath => AppPaths.CacheFile + ".gen";
+    // R106：显式路径构造（测试/多数据目录）固定不变；未显式时每个操作按 GameStorage 当前解析结果切换路径。
+    private readonly string? _explicitPath;
+    private string? _currentPath;
+    private bool _loadedOnce;
+    private string GenerationPath => (_currentPath ?? "") + ".gen";
 
-    private static bool TryReadGeneration(out long generation)
+    public TranslationCache(string? filePath = null)
+    {
+        _explicitPath = string.IsNullOrWhiteSpace(filePath) ? null : Path.GetFullPath(filePath);
+        _currentPath = null; // 首次 Load/访问时才对齐路径；此前不读盘，保持新实例仅内存的旧语义
+    }
+
+    /// <summary>当前生效的缓存文件路径；off 模式为 null（不读写磁盘，仅保留内存）。</summary>
+    public string? FilePath => _explicitPath ?? GameStorage.ResolveCacheFile();
+
+    private static bool SamePath(string? a, string? b)
+        => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>调用方持锁。切换存储路径时丢弃旧路径的内存/待写/代次/待清空状态，防止跨游戏串写。</summary>
+    private void ResetPathStateLocked()
+    {
+        _map = new Dictionary<string, string>(StringComparer.Ordinal);
+        _pendingWrites.Clear();
+        _dirty = false;
+        _clearPending = false;
+        _generation = 0;
+        _lastSave = DateTime.MinValue;
+    }
+
+    /// <summary>
+    /// 调用方持锁。路径变化时丢弃旧路径内存并切换；本实例此前 Load 过则自动载入新路径，
+    /// 否则保持新实例仅内存（未 Load）的旧语义，避免 Count/TryGet 把磁盘旧条目混入。
+    /// </summary>
+    private void SyncPathLocked()
+    {
+        var resolved = FilePath;
+        if (SamePath(_currentPath, resolved)) return;
+        var hadLoaded = _loadedOnce;
+        ResetPathStateLocked();
+        _currentPath = resolved;
+        if (hadLoaded && resolved is not null) LoadPathLocked(resolved);
+    }
+
+    private bool TryReadGeneration(out long generation)
     {
         generation = 0;
+        if (_currentPath is null) return true;
         try
         {
             var p = GenerationPath;
@@ -893,7 +936,7 @@ public sealed class TranslationCache
         catch { return false; }   // 瞬时读失败：不要误判成代次回退到 0
     }
 
-    private static void WriteGeneration(long generation)
+    private void WriteGeneration(long generation)
         => TranslationFileIo.WriteTextAtomic(GenerationPath, generation.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
     /// <summary>换代（Clear）后丢掉本实例的旧内存，只保留本次 Set 过、尚未落盘的新 key。</summary>
@@ -910,6 +953,7 @@ public sealed class TranslationCache
     /// <summary>读写入口顺手观察清空代次：发现别的实例 Clear 过就立刻作废旧内存（避免旧实例继续命中/写回旧键）。</summary>
     private void ObserveGeneration()
     {
+        if (_currentPath is null) return;
         if (!TryReadGeneration(out var diskGen)) return;
         if (diskGen == _generation) return;
         DropStaleAfterGenerationChange();
@@ -931,7 +975,7 @@ public sealed class TranslationCache
         }
     }
 
-    public int Count { get { lock (_gate) return _map.Count; } }
+    public int Count { get { lock (_gate) { SyncPathLocked(); return _map.Count; } } }
 
     private static Dictionary<string, string> ParseCache(string text)
     {
@@ -969,66 +1013,83 @@ public sealed class TranslationCache
     {
         lock (_gate)
         {
-            var path = AppPaths.CacheFile;
-            bool acquired;
-            try
-            {
-                acquired = TranslationFileIo.RunLocked("Cache", path, () =>
-                {
-                    // 先看代次：别的实例 Clear 过（或本机服务持有的旧实例）→ 旧内存作废，不能继续当缓存命中/写回。
-                    if (TryReadGeneration(out var diskGen) && diskGen != _generation)
-                    {
-                        _map.Clear();
-                        _pendingWrites.Clear();
-                        _dirty = false;
-                        _generation = diskGen;
-                    }
-                    if (!File.Exists(path)) return;   // 首次运行或刚被清空：保持（已按代次清理过的）内存现状
-                    string text;
-                    try { text = File.ReadAllText(path, Encoding.UTF8); }
-                    catch (Exception ex)
-                    {
-                        Log.Warn("读取翻译缓存失败：" + ex.Message);
-                        _map = new Dictionary<string, string>();
-                        _pendingWrites.Clear();
-                        _dirty = false;
-                        return;
-                    }
-                    try
-                    {
-                        _map = ParseCache(text);
-                        _pendingWrites.Clear();
-                        _dirty = false;
-                    }
-                    catch (Exception ex) when (ex is JsonException or InvalidDataException or NotSupportedException or ArgumentException or InvalidOperationException)
-                    {
-                        // 损坏：记录警告并把原样内容留档（copy 保留原文件）；当作空缓存，后续 Save 创建新有效缓存。
-                        Log.Warn("读取翻译缓存失败（文件损坏）：" + ex.Message);
-                        QuarantineCorrupt(path, "加载时解析失败：" + ex.Message);
-                        _map = new Dictionary<string, string>();
-                        _pendingWrites.Clear();
-                        _dirty = false;
-                    }
-                });
-            }
-            catch (Exception ex)
-            {
-                Log.Warn("读取翻译缓存失败：" + ex.Message);
-                acquired = false;
-            }
-            if (!acquired) Log.Warn("读取翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
+            var resolved = FilePath;
+            if (!SamePath(_currentPath, resolved)) { ResetPathStateLocked(); _currentPath = resolved; }
+            _loadedOnce = true;
+            if (_currentPath is not null) LoadPathLocked(_currentPath);
         }
+    }
+
+    /// <summary>调用方持锁；从指定路径载入缓存（代次跟随同一路径）。</summary>
+    private void LoadPathLocked(string path)
+    {
+        _loadedOnce = true;
+        bool acquired;
+        try
+        {
+            acquired = TranslationFileIo.RunLocked("Cache", path, () =>
+            {
+                // 先看代次：别的实例 Clear 过（或本机服务持有的旧实例）→ 旧内存作废，不能继续当缓存命中/写回。
+                if (TryReadGeneration(out var diskGen) && diskGen != _generation)
+                {
+                    _map.Clear();
+                    _pendingWrites.Clear();
+                    _dirty = false;
+                    _generation = diskGen;
+                }
+                if (!File.Exists(path)) return;   // 首次运行或刚被清空：保持（已按代次清理过的）内存现状
+                string text;
+                try { text = File.ReadAllText(path, Encoding.UTF8); }
+                catch (Exception ex)
+                {
+                    Log.Warn("读取翻译缓存失败：" + ex.Message);
+                    _map = new Dictionary<string, string>();
+                    _pendingWrites.Clear();
+                    _dirty = false;
+                    return;
+                }
+                try
+                {
+                    _map = ParseCache(text);
+                    _pendingWrites.Clear();
+                    _dirty = false;
+                }
+                catch (Exception ex) when (ex is JsonException or InvalidDataException or NotSupportedException or ArgumentException or InvalidOperationException)
+                {
+                    // 损坏：记录警告并把原样内容留档（copy 保留原文件）；当作空缓存，后续 Save 创建新有效缓存。
+                    Log.Warn("读取翻译缓存失败（文件损坏）：" + ex.Message);
+                    QuarantineCorrupt(path, "加载时解析失败：" + ex.Message);
+                    _map = new Dictionary<string, string>();
+                    _pendingWrites.Clear();
+                    _dirty = false;
+                }
+            });
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("读取翻译缓存失败：" + ex.Message);
+            acquired = false;
+        }
+        if (!acquired) Log.Warn("读取翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
     }
 
     public void Save(bool force = false)
     {
         lock (_gate)
         {
+            SyncPathLocked();
+            if (_currentPath is null)
+            {
+                // off：不读写磁盘；内存保持可用，待写状态在进程内不落盘。
+                _dirty = false;
+                _clearPending = false;
+                return;
+            }
             if (!_dirty && !force && !_clearPending) return;
             if (!force && !_clearPending && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
             try
             {
-                var path = AppPaths.CacheFile;
+                var path = _currentPath;
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 // GUI 与 CLI 共用同一缓存文件：命名互斥锁内“读磁盘最新有效表 → 按 key 合并 → 原子替换”。
                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
@@ -1087,13 +1148,21 @@ public sealed class TranslationCache
     {
         lock (_gate)
         {
+            // 先对齐当前存储路径：切换到新游戏后 Clear 只清当前路径，不碰旧游戏缓存。
+            SyncPathLocked();
             _map.Clear();
             _pendingWrites.Clear();
             _dirty = false;
+            if (_currentPath is null)
+            {
+                // off：只清内存，不读写任何磁盘文件。
+                _clearPending = false;
+                return;
+            }
             try
             {
                 // Clear 是显式清空：先推进代次（让其它仍持有旧内存的实例在下次 Load/Save 时作废旧键），再删除缓存文件。
-                var path = AppPaths.CacheFile;
+                var path = _currentPath;
                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
                 {
                     var next = Math.Max(TryReadGeneration(out var seenGen) ? seenGen : 0, _generation) + 1;
@@ -1131,6 +1200,7 @@ public sealed class TranslationCache
     {
         lock (_gate)
         {
+            SyncPathLocked();
             ObserveGeneration();
             return _map.TryGetValue(key, out value!);
         }
@@ -1140,6 +1210,7 @@ public sealed class TranslationCache
     {
         lock (_gate)
         {
+            SyncPathLocked();
             ObserveGeneration();
             _map[key] = value;
             _pendingWrites.Add(key);

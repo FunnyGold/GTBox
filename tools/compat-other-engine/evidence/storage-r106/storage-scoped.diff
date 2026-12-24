@@ -1,0 +1,603 @@
+﻿diff --git a/src/GTBox.App/SelfTest.cs b/src/GTBox.App/SelfTest.cs
+index 2a545e52..20822626 100644
+--- a/src/GTBox.App/SelfTest.cs
++++ b/src/GTBox.App/SelfTest.cs
+@@ -221,6 +221,7 @@ public static partial class SelfTest
+             TestTranslationSanitizer();
+             TestCleanPlanner();
+             TestProjectBackup();
++            TestProjectFiles();
+             TestProjectSaveQueue();
+             TestRuntimeHostPlanner(root);
+             TestLzGuard(root);
+@@ -256,6 +257,7 @@ public static partial class SelfTest
+             TestEngineBoundaryPreflight();
+             TestTranslationUsage();
+             TestCommandPaletteLogic();
++            TestStorageRelocation();
+         }
+         catch (Exception ex)
+         {
+diff --git a/src/GTBox.Core/AppEnvironment.cs b/src/GTBox.Core/AppEnvironment.cs
+index 2be64079..2a2b35cc 100644
+--- a/src/GTBox.Core/AppEnvironment.cs
++++ b/src/GTBox.Core/AppEnvironment.cs
+@@ -352,6 +352,15 @@ public sealed class AppSettings
+     /// <summary>上下文范围：off / event（同一事件）/ map（整张地图）。</summary>
+     public string ContextScope { get; set; } = "event";
+     public bool CacheEnabled { get; set; } = true;
++    /// <summary>
++    /// R106：机翻缓存存储位置。game=随游戏根（默认，&lt;GameRoot&gt;\.gtbox\cache\）；appdata=旧 GTBox 数据目录；off=不读写磁盘。
++    /// 旧 settings 缺字段时反序列化为 "game"；非法值按 "game" 处理（GameStorage.NormalizeMode）。
++    /// </summary>
++    public string CacheStorageMode { get; set; } = GameStorage.ModeGame;
++    /// <summary>R106：人工翻译记忆存储位置。game=随游戏根（默认，.gtbox\tm\）；appdata=旧数据目录；off=关闭 TM（不读写磁盘）。</summary>
++    public string TmStorageMode { get; set; } = GameStorage.ModeGame;
++    /// <summary>R106：回写历史备份存储位置。game=随游戏根（默认，.gtbox\patch-backups\）；appdata=旧 backups 目录；off=不创建历史备份（游戏文件冲突副本保护不在此开关内）。</summary>
++    public string BackupStorageMode { get; set; } = GameStorage.ModeGame;
+     public List<ProviderSettings> Providers { get; set; } = new();
+ 
+     public ProviderSettings GetProvider(string id)
+@@ -436,6 +445,7 @@ public static class SettingsStore
+             if (raw is null)
+             {
+                 var created = AppSettings.CreateDefault();
++                GameStorage.ApplySettings(created);
+                 States.AddOrUpdate(created, new LoadState { HasBaseline = false, Blocked = false });
+                 return created;
+             }
+@@ -457,6 +467,11 @@ public static class SettingsStore
+                     s.Providers = AppSettings.CreateDefault().Providers;
+                 // H4：旧设置缺字段或显式写了 null 都归一为空列表，保证回退默认关闭、后续保存不丢其它字段。
+                 if (s.FallbackProviderIds is null) s.FallbackProviderIds = new();
++                // R106：旧 settings 缺字段（默认 game）或写了非法值，统一规范化后再交给存储路径解析。
++                s.CacheStorageMode = GameStorage.NormalizeMode(s.CacheStorageMode);
++                s.TmStorageMode = GameStorage.NormalizeMode(s.TmStorageMode);
++                s.BackupStorageMode = GameStorage.NormalizeMode(s.BackupStorageMode);
++                GameStorage.ApplySettings(s);
+                 States.AddOrUpdate(s, new LoadState
+                 {
+                     HasBaseline = true,
+@@ -481,6 +496,7 @@ public static class SettingsStore
+                     Log.Warn("损坏的设置已唯一留档：" + archived);
+                     // Load 的历史行为会在恢复默认后落盘默认值；必须在留档成功之后。
+                     StorageFiles.WriteTextAtomic(file, JsonSerializer.Serialize(def, Options));
++                    GameStorage.ApplySettings(def);
+                     States.AddOrUpdate(def, new LoadState
+                     {
+                         HasBaseline = true,
+@@ -560,6 +576,8 @@ public static class SettingsStore
+                 state.HasBaseline = true;
+                 state.Blocked = false;
+                 state.BaselineJson = JsonSerializer.Serialize(settings, Options);
++                // R106：保存成功后让 Core 的路径解析立即反映新的存储位置设置。
++                GameStorage.ApplySettings(settings);
+             }
+         }
+     }
+diff --git a/src/GTBox.Core/Assets/TranslationMemoryStore.cs b/src/GTBox.Core/Assets/TranslationMemoryStore.cs
+index 7d9ae7b7..bd3d7322 100644
+--- a/src/GTBox.Core/Assets/TranslationMemoryStore.cs
++++ b/src/GTBox.Core/Assets/TranslationMemoryStore.cs
+@@ -2,6 +2,7 @@ using System.Text;
+ using System.Text.Json;
+ using System.Text.Json.Serialization;
+ using GTBox.Core.Translation;
++using GTBox.Core.Storage;
+ 
+ namespace GTBox.Core.Assets;
+ 
+@@ -72,11 +73,18 @@ public sealed class TranslationMemoryStore
+     private long _hitCount;
+     // 非空表示最近一次读取因瞬时 IO/权限错误失败：保留上次成功载入的内存表，拒绝写入以免用空表/旧表覆盖原库。
+     private string? _lastReadFailure;
++    // R106：存储模式为 off 时不读写磁盘，查询恒不命中、写入安全空操作（不崩）。
++    private bool _storageOff;
+ 
+     /// <summary>显式路径的独立库（测试/多数据目录用）。</summary>
+-    public TranslationMemoryStore(string? explicitPath) { _explicitPath = string.IsNullOrWhiteSpace(explicitPath) ? null : Path.GetFullPath(explicitPath); }
++    public TranslationMemoryStore(string? explicitPath = null) { _explicitPath = string.IsNullOrWhiteSpace(explicitPath) ? null : Path.GetFullPath(explicitPath); }
+ 
+-    public string FilePath => _explicitPath ?? Path.Combine(AppPaths.DataDir, FileName);
++    /// <summary>
++    /// 显式路径固定不变；Shared 动态按 GameStorage 当前活动游戏解析（game→.gtbox\tm\，appdata→旧数据目录），
++    /// off 时为空串（不读写磁盘、查询关闭）。切换游戏/模式后 EnsureFreshLocked 发现路径变化自动重载新路径，
++    /// 旧路径内存不写入新路径；累计 HitCount 为进程内统计不重置。
++    /// </summary>
++    public string FilePath => _explicitPath ?? GameStorage.ResolveMemoryFile() ?? string.Empty;
+ 
+     /// <summary>累计命中次数（仅真实查找命中时递增，进程内统计，不落盘）。</summary>
+     public long HitCount => Interlocked.Read(ref _hitCount);
+@@ -84,12 +92,13 @@ public sealed class TranslationMemoryStore
+     /// <summary>TM 总开关，默认开启；关闭后 TryLookup 恒为 false（翻译服务照常走 provider）。开关状态持久化到库文件。</summary>
+     public bool Enabled
+     {
+-        get { lock (_gate) { EnsureFreshLocked(); return _enabled; } }
++        get { lock (_gate) { EnsureFreshLocked(); return !_storageOff && _enabled; } }
+         set
+         {
+             lock (_gate)
+             {
+                 EnsureWritableLocked();
++                if (_storageOff) return; // off：TM 已关闭，不写盘且不崩
+                 if (_enabled == value) return;
+                 _enabled = value;
+                 try { PersistLocked(_map); }
+@@ -101,7 +110,7 @@ public sealed class TranslationMemoryStore
+     /// <summary>当前库内条目数（只统计有效条目）。</summary>
+     public int Count
+     {
+-        get { lock (_gate) { EnsureFreshLocked(); return _map.Count; } }
++        get { lock (_gate) { EnsureFreshLocked(); return _storageOff ? 0 : _map.Count; } }
+     }
+ 
+     /// <summary>库的最近一次落盘时间（毫秒）——便于自测/诊断。</summary>
+@@ -193,6 +202,17 @@ public sealed class TranslationMemoryStore
+     private void EnsureFreshLocked()
+     {
+         var path = FilePath;
++        if (path.Length == 0)
++        {
++            // off：不探测/不读文件，关闭查询；内存条目不再作为命中（切回有路径的库时会按路径变化重载）。
++            _storageOff = true;
++            _lastReadFailure = null;
++            _map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
++            _loadedOnce = true;
++            _loadedPath = "";
++            return;
++        }
++        _storageOff = false;
+         if (!TryReadStamp(path, out var exists, out var ticks, out var length))
+         {
+             _lastReadFailure = "无法读取翻译记忆库文件状态";
+@@ -262,7 +282,7 @@ public sealed class TranslationMemoryStore
+         lock (_gate)
+         {
+             EnsureFreshLocked();
+-            if (!_enabled) return false;
++            if (_storageOff || !_enabled) return false;
+             var gid = (gameId ?? "").Trim();
+             TranslationMemoryEntry? found = null;
+             if (gid.Length > 0)
+@@ -292,6 +312,7 @@ public sealed class TranslationMemoryStore
+         lock (_gate)
+         {
+             EnsureFreshLocked();
++            if (_storageOff) return list;
+             var gid = (gameId ?? "").Trim();
+             if (gid.Length > 0 && _map.TryGetValue(KeyOf(sourceLang ?? "", targetLang ?? "", gid, original), out var own) && IsUsable(own))
+                 list.Add(Clone(own));
+@@ -306,6 +327,7 @@ public sealed class TranslationMemoryStore
+     private void PersistLocked(Dictionary<string, TranslationMemoryEntry> map)
+     {
+         var path = FilePath;
++        if (path.Length == 0) return; // off：安全空操作，不读写磁盘
+         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+         var now = DateTimeOffset.Now.ToUnixTimeMilliseconds();
+         var dto = new TmFileDto
+@@ -345,6 +367,7 @@ public sealed class TranslationMemoryStore
+         lock (_gate)
+         {
+             if (dryRun) EnsureFreshLocked(); else EnsureWritableLocked();
++            if (_storageOff) return stats; // off：不修改内存/磁盘，返回零变更，不崩
+             var map = new Dictionary<string, TranslationMemoryEntry>(_map, StringComparer.Ordinal);
+             foreach (var raw in incoming)
+             {
+@@ -381,6 +404,7 @@ public sealed class TranslationMemoryStore
+         lock (_gate)
+         {
+             EnsureWritableLocked();
++            if (_storageOff) return; // off：不读写磁盘
+             var map = new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal);
+             foreach (var raw in entries ?? Enumerable.Empty<TranslationMemoryEntry>())
+             {
+@@ -399,6 +423,7 @@ public sealed class TranslationMemoryStore
+         lock (_gate)
+         {
+             EnsureWritableLocked();
++            if (_storageOff) return; // off：不读写磁盘
+             PersistLocked(new Dictionary<string, TranslationMemoryEntry>(StringComparer.Ordinal));
+         }
+     }
+diff --git a/src/GTBox.Core/Storage/BackupService.cs b/src/GTBox.Core/Storage/BackupService.cs
+index d7f8cf9a..595e6c74 100644
+--- a/src/GTBox.Core/Storage/BackupService.cs
++++ b/src/GTBox.Core/Storage/BackupService.cs
+@@ -55,7 +55,10 @@ public sealed class BackupService
+         }
+     }
+ 
+-    private static string GameDir(string gameId) => Path.Combine(AppPaths.BackupsDir, gameId);
++    // R106：回写备份根随 BackupStorageMode 解析（game→<GameRoot>\.gtbox\patch-backups\<gameId>，appdata→旧目录，off→null）。
++    // 回退路径仅作 off 之外的兜底；off 的公开操作入口均先检查 IsPatchBackupDisabled，不读写磁盘。
++    private sealed class NoopBackupLockScope : IDisposable { public static readonly NoopBackupLockScope Instance = new(); public void Dispose() { } }
++    private static string GameDir(string gameId) => GameStorage.ResolveGameBackupsDir(gameId) ?? Path.Combine(AppPaths.BackupsDir, gameId);
+     private static string BlobsDir(string gameId) => Path.Combine(GameDir(gameId), "blobs");
+     private static string BlobPath(string gameId, string sha) => Path.Combine(BlobsDir(gameId), sha.ToLowerInvariant());
+ 
+@@ -84,9 +87,12 @@ public sealed class BackupService
+         }
+     }
+ 
+-    private static IDisposable AcquireBackupLock()
++    private static IDisposable AcquireBackupLock(string? gameId = null, bool saveArea = false)
+     {
+-        var lockPath = Path.GetFullPath(Path.Combine(AppPaths.BackupsDir, ".backup.lock"));
++        // 锁文件必须与实际读写根一致：回写备份跟随 GameStorage；存档备份仍固定在 SaveBackupsDir。
++        var lockRoot = saveArea ? AppPaths.SaveBackupsDir : GameStorage.ResolvePatchBackupsRoot(gameId);
++        if (lockRoot is null) return NoopBackupLockScope.Instance; // off：不创建锁文件/备份目录，不进入 Monitor
++        var lockPath = Path.GetFullPath(Path.Combine(lockRoot, ".backup.lock"));
+         Monitor.Enter(BackupLockGate);
+         // 同线程重入（Create → Prune → GcBlobs 等）：只加深度，不重复打开锁文件。
+         if (_backupLockDepth > 0)
+@@ -165,8 +171,14 @@ public sealed class BackupService
+ 
+     public BackupManifest Create(GameEntry game, IEnumerable<string> relativeFiles, string kind = "patch", string note = "")
+     {
++        if (GameStorage.IsPatchBackupDisabled)
++        {
++            // off：不生成历史备份、不创建目录；返回空清单（Id 为空），写回流程继续，不崩。
++            Log.Warn("回写备份存储已关闭（BackupStorageMode=off），本次不创建历史备份；游戏文件写回/冲突副本保护继续执行");
++            return new BackupManifest { GameId = game.Id, GameTitle = game.DisplayTitle, Kind = kind, Note = note };
++        }
+         // 从读源文件到 blob 落盘、清单原子提交、以及随后的裁剪，全程持有备份根互斥锁。
+-        using var _backupLock = AcquireBackupLock();
++        using var _backupLock = AcquireBackupLock(game.Id);
+         var manifest = new BackupManifest
+         {
+             // 与 SaveBackup 同样的坑：只用「秒 + 3 位随机数」时，同一秒内连续备份有概率撞名，
+@@ -318,6 +330,7 @@ public sealed class BackupService
+     {
+         parseFailed = false;
+         var result = new List<BackupManifest>();
++        if (GameStorage.IsPatchBackupDisabled) return result;
+         var dir = GameDir(gameId);
+         if (!Directory.Exists(dir)) return result;
+         foreach (var sub in Directory.GetDirectories(dir))
+@@ -357,7 +370,8 @@ public sealed class BackupService
+     /// <param name="onlyPaths">只还原这些相对路径（大小写/分隔符不敏感）；null = 整份还原。</param>
+     public (bool ok, string message) Restore(GameEntry game, string backupId, IReadOnlyCollection<string>? onlyPaths = null)
+     {
+-        using var _backupLock = AcquireBackupLock();
++        if (GameStorage.IsPatchBackupDisabled) return (false, "回写备份存储已关闭（off），未执行备份还原");
++        using var _backupLock = AcquireBackupLock(game.Id);
+         var dir = ResolveBackupDir(game.Id, backupId);
+         if (dir is null) return (false, "非法的备份标识");
+         var mf = Path.Combine(dir, "manifest.json");
+@@ -485,6 +499,7 @@ public sealed class BackupService
+     {
+         var list = List(gameId);
+         long blobs = 0;
++        if (GameStorage.IsPatchBackupDisabled) return new BackupUsage(0, 0, 0);
+         var bd = BlobsDir(gameId);
+         if (Directory.Exists(bd))
+         {
+@@ -516,13 +531,14 @@ public sealed class BackupService
+     /// <summary>删除一份备份（引用计数：没人引用的 blob 才删）。</summary>
+     public bool DeleteBackup(string gameId, string backupId)
+     {
++        if (GameStorage.IsPatchBackupDisabled) return false;
+         // L3：backupId 必须是单个非空、无路径分隔符、无 .. 的合法目录段。
+         if (!IsValidBackupId(backupId))
+         {
+             Log.Warn("拒绝删除备份：非法的备份标识");
+             return false;
+         }
+-        using var _backupLock = AcquireBackupLock();
++        using var _backupLock = AcquireBackupLock(gameId);
+         var dir = ResolveBackupDir(gameId, backupId);
+         if (dir is null)
+         {
+@@ -547,7 +563,8 @@ public sealed class BackupService
+     /// <summary>清空某游戏的所有回写备份（含 blob）。</summary>
+     public bool DeleteAll(string gameId)
+     {
+-        using var _backupLock = AcquireBackupLock();
++        if (GameStorage.IsPatchBackupDisabled) return false;
++        using var _backupLock = AcquireBackupLock(gameId);
+         var dir = GameDir(gameId);
+         if (!Directory.Exists(dir)) return false;
+         try
+@@ -566,8 +583,9 @@ public sealed class BackupService
+     /// <summary>删除不再被任何清单引用的 blob。</summary>
+     public void GcBlobs(string gameId)
+     {
++        if (GameStorage.IsPatchBackupDisabled) return;
+         // 与 Create/DeleteBackup/Prune 同一把锁：只会在没有"blob 已写但清单尚未提交"的写入者时回收。
+-        using var _backupLock = AcquireBackupLock();
++        using var _backupLock = AcquireBackupLock(gameId);
+         var bd = BlobsDir(gameId);
+         if (!Directory.Exists(bd)) return;
+         var list = ListCore(gameId, out var parseFailed);
+@@ -596,7 +614,8 @@ public sealed class BackupService
+     public void Prune(string gameId, int keep)
+     {
+         if (keep <= 0) return;
+-        using var _backupLock = AcquireBackupLock();
++        if (GameStorage.IsPatchBackupDisabled) return;
++        using var _backupLock = AcquireBackupLock(gameId);
+         var list = ListCore(gameId, out var parseFailed);
+         if (parseFailed)
+         {
+@@ -645,7 +664,7 @@ public sealed class BackupService
+     /// <summary>把存档目录整体复制到数据区，返回备份信息。</summary>
+     public SaveBackupInfo? CreateSaveBackup(GameEntry game, string sourceDir, string name)
+     {
+-        using var _backupLock = AcquireBackupLock();
++        using var _backupLock = AcquireBackupLock(game.Id, saveArea: true);
+         if (string.IsNullOrWhiteSpace(sourceDir) || !Directory.Exists(sourceDir)) return null;
+         var gameRoot = Path.Combine(AppPaths.SaveBackupsDir, game.Id);
+         var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+@@ -803,7 +822,7 @@ public sealed class BackupService
+ 
+     public (bool ok, string message) RestoreSaveBackup(GameEntry game, SaveBackupInfo info, string targetDir)
+     {
+-        using var _backupLock = AcquireBackupLock();
++        using var _backupLock = AcquireBackupLock(game.Id, saveArea: true);
+         if (info is null) return (false, "备份信息为空，拒绝还原");
+         if (string.IsNullOrWhiteSpace(targetDir)) return (false, "还原目标目录为空，拒绝还原");
+         if (string.IsNullOrWhiteSpace(info.Path) || !Directory.Exists(info.Path))
+diff --git a/src/GTBox.Core/Translation/TranslationService.cs b/src/GTBox.Core/Translation/TranslationService.cs
+index 287e4eb4..0313cca2 100644
+--- a/src/GTBox.Core/Translation/TranslationService.cs
++++ b/src/GTBox.Core/Translation/TranslationService.cs
+@@ -2,6 +2,7 @@ using System.Security.Cryptography;
+ using System.Text;
+ using System.Text.Json;
+ using GTBox.Core.Models;
++using GTBox.Core.Storage;
+ 
+ namespace GTBox.Core.Translation;
+ 
+@@ -878,11 +879,53 @@ public sealed class TranslationCache
+     private long _generation;
+     // Clear 时若拿不到命名锁：记住“待清空”，下次 Save 拿到锁后先推进代次并删文件，避免旧条目被合并回来。
+     private bool _clearPending;
+-    private static string GenerationPath => AppPaths.CacheFile + ".gen";
++    // R106：显式路径构造（测试/多数据目录）固定不变；未显式时每个操作按 GameStorage 当前解析结果切换路径。
++    private readonly string? _explicitPath;
++    private string? _currentPath;
++    private bool _loadedOnce;
++    private string GenerationPath => (_currentPath ?? "") + ".gen";
+ 
+-    private static bool TryReadGeneration(out long generation)
++    public TranslationCache(string? filePath = null)
++    {
++        _explicitPath = string.IsNullOrWhiteSpace(filePath) ? null : Path.GetFullPath(filePath);
++        _currentPath = null; // 首次 Load/访问时才对齐路径；此前不读盘，保持新实例仅内存的旧语义
++    }
++
++    /// <summary>当前生效的缓存文件路径；off 模式为 null（不读写磁盘，仅保留内存）。</summary>
++    public string? FilePath => _explicitPath ?? GameStorage.ResolveCacheFile();
++
++    private static bool SamePath(string? a, string? b)
++        => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
++
++    /// <summary>调用方持锁。切换存储路径时丢弃旧路径的内存/待写/代次/待清空状态，防止跨游戏串写。</summary>
++    private void ResetPathStateLocked()
++    {
++        _map = new Dictionary<string, string>(StringComparer.Ordinal);
++        _pendingWrites.Clear();
++        _dirty = false;
++        _clearPending = false;
++        _generation = 0;
++        _lastSave = DateTime.MinValue;
++    }
++
++    /// <summary>
++    /// 调用方持锁。路径变化时丢弃旧路径内存并切换；本实例此前 Load 过则自动载入新路径，
++    /// 否则保持新实例仅内存（未 Load）的旧语义，避免 Count/TryGet 把磁盘旧条目混入。
++    /// </summary>
++    private void SyncPathLocked()
++    {
++        var resolved = FilePath;
++        if (SamePath(_currentPath, resolved)) return;
++        var hadLoaded = _loadedOnce;
++        ResetPathStateLocked();
++        _currentPath = resolved;
++        if (hadLoaded && resolved is not null) LoadPathLocked(resolved);
++    }
++
++    private bool TryReadGeneration(out long generation)
+     {
+         generation = 0;
++        if (_currentPath is null) return true;
+         try
+         {
+             var p = GenerationPath;
+@@ -893,7 +936,7 @@ public sealed class TranslationCache
+         catch { return false; }   // 瞬时读失败：不要误判成代次回退到 0
+     }
+ 
+-    private static void WriteGeneration(long generation)
++    private void WriteGeneration(long generation)
+         => TranslationFileIo.WriteTextAtomic(GenerationPath, generation.ToString(System.Globalization.CultureInfo.InvariantCulture));
+ 
+     /// <summary>换代（Clear）后丢掉本实例的旧内存，只保留本次 Set 过、尚未落盘的新 key。</summary>
+@@ -910,6 +953,7 @@ public sealed class TranslationCache
+     /// <summary>读写入口顺手观察清空代次：发现别的实例 Clear 过就立刻作废旧内存（避免旧实例继续命中/写回旧键）。</summary>
+     private void ObserveGeneration()
+     {
++        if (_currentPath is null) return;
+         if (!TryReadGeneration(out var diskGen)) return;
+         if (diskGen == _generation) return;
+         DropStaleAfterGenerationChange();
+@@ -931,7 +975,7 @@ public sealed class TranslationCache
+         }
+     }
+ 
+-    public int Count { get { lock (_gate) return _map.Count; } }
++    public int Count { get { lock (_gate) { SyncPathLocked(); return _map.Count; } } }
+ 
+     private static Dictionary<string, string> ParseCache(string text)
+     {
+@@ -969,66 +1013,83 @@ public sealed class TranslationCache
+     {
+         lock (_gate)
+         {
+-            var path = AppPaths.CacheFile;
+-            bool acquired;
+-            try
++            var resolved = FilePath;
++            if (!SamePath(_currentPath, resolved)) { ResetPathStateLocked(); _currentPath = resolved; }
++            _loadedOnce = true;
++            if (_currentPath is not null) LoadPathLocked(_currentPath);
++        }
++    }
++
++    /// <summary>调用方持锁；从指定路径载入缓存（代次跟随同一路径）。</summary>
++    private void LoadPathLocked(string path)
++    {
++        _loadedOnce = true;
++        bool acquired;
++        try
++        {
++            acquired = TranslationFileIo.RunLocked("Cache", path, () =>
+             {
+-                acquired = TranslationFileIo.RunLocked("Cache", path, () =>
++                // 先看代次：别的实例 Clear 过（或本机服务持有的旧实例）→ 旧内存作废，不能继续当缓存命中/写回。
++                if (TryReadGeneration(out var diskGen) && diskGen != _generation)
+                 {
+-                    // 先看代次：别的实例 Clear 过（或本机服务持有的旧实例）→ 旧内存作废，不能继续当缓存命中/写回。
+-                    if (TryReadGeneration(out var diskGen) && diskGen != _generation)
+-                    {
+-                        _map.Clear();
+-                        _pendingWrites.Clear();
+-                        _dirty = false;
+-                        _generation = diskGen;
+-                    }
+-                    if (!File.Exists(path)) return;   // 首次运行或刚被清空：保持（已按代次清理过的）内存现状
+-                    string text;
+-                    try { text = File.ReadAllText(path, Encoding.UTF8); }
+-                    catch (Exception ex)
+-                    {
+-                        Log.Warn("读取翻译缓存失败：" + ex.Message);
+-                        _map = new Dictionary<string, string>();
+-                        _pendingWrites.Clear();
+-                        _dirty = false;
+-                        return;
+-                    }
+-                    try
+-                    {
+-                        _map = ParseCache(text);
+-                        _pendingWrites.Clear();
+-                        _dirty = false;
+-                    }
+-                    catch (Exception ex) when (ex is JsonException or InvalidDataException or NotSupportedException or ArgumentException or InvalidOperationException)
+-                    {
+-                        // 损坏：记录警告并把原样内容留档（copy 保留原文件）；当作空缓存，后续 Save 创建新有效缓存。
+-                        Log.Warn("读取翻译缓存失败（文件损坏）：" + ex.Message);
+-                        QuarantineCorrupt(path, "加载时解析失败：" + ex.Message);
+-                        _map = new Dictionary<string, string>();
+-                        _pendingWrites.Clear();
+-                        _dirty = false;
+-                    }
+-                });
+-            }
+-            catch (Exception ex)
+-            {
+-                Log.Warn("读取翻译缓存失败：" + ex.Message);
+-                acquired = false;
+-            }
+-            if (!acquired) Log.Warn("读取翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
++                    _map.Clear();
++                    _pendingWrites.Clear();
++                    _dirty = false;
++                    _generation = diskGen;
++                }
++                if (!File.Exists(path)) return;   // 首次运行或刚被清空：保持（已按代次清理过的）内存现状
++                string text;
++                try { text = File.ReadAllText(path, Encoding.UTF8); }
++                catch (Exception ex)
++                {
++                    Log.Warn("读取翻译缓存失败：" + ex.Message);
++                    _map = new Dictionary<string, string>();
++                    _pendingWrites.Clear();
++                    _dirty = false;
++                    return;
++                }
++                try
++                {
++                    _map = ParseCache(text);
++                    _pendingWrites.Clear();
++                    _dirty = false;
++                }
++                catch (Exception ex) when (ex is JsonException or InvalidDataException or NotSupportedException or ArgumentException or InvalidOperationException)
++                {
++                    // 损坏：记录警告并把原样内容留档（copy 保留原文件）；当作空缓存，后续 Save 创建新有效缓存。
++                    Log.Warn("读取翻译缓存失败（文件损坏）：" + ex.Message);
++                    QuarantineCorrupt(path, "加载时解析失败：" + ex.Message);
++                    _map = new Dictionary<string, string>();
++                    _pendingWrites.Clear();
++                    _dirty = false;
++                }
++            });
++        }
++        catch (Exception ex)
++        {
++            Log.Warn("读取翻译缓存失败：" + ex.Message);
++            acquired = false;
+         }
++        if (!acquired) Log.Warn("读取翻译缓存失败：等待其他 GTBox 进程释放翻译缓存文件锁超时");
+     }
+ 
+     public void Save(bool force = false)
+     {
+         lock (_gate)
+         {
++            SyncPathLocked();
++            if (_currentPath is null)
++            {
++                // off：不读写磁盘；内存保持可用，待写状态在进程内不落盘。
++                _dirty = false;
++                _clearPending = false;
++                return;
++            }
+             if (!_dirty && !force && !_clearPending) return;
+             if (!force && !_clearPending && (DateTime.UtcNow - _lastSave).TotalSeconds < 5) return;
+             try
+             {
+-                var path = AppPaths.CacheFile;
++                var path = _currentPath;
+                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                 // GUI 与 CLI 共用同一缓存文件：命名互斥锁内“读磁盘最新有效表 → 按 key 合并 → 原子替换”。
+                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
+@@ -1087,13 +1148,21 @@ public sealed class TranslationCache
+     {
+         lock (_gate)
+         {
++            // 先对齐当前存储路径：切换到新游戏后 Clear 只清当前路径，不碰旧游戏缓存。
++            SyncPathLocked();
+             _map.Clear();
+             _pendingWrites.Clear();
+             _dirty = false;
++            if (_currentPath is null)
++            {
++                // off：只清内存，不读写任何磁盘文件。
++                _clearPending = false;
++                return;
++            }
+             try
+             {
+                 // Clear 是显式清空：先推进代次（让其它仍持有旧内存的实例在下次 Load/Save 时作废旧键），再删除缓存文件。
+-                var path = AppPaths.CacheFile;
++                var path = _currentPath;
+                 var acquired = TranslationFileIo.RunLocked("Cache", path, () =>
+                 {
+                     var next = Math.Max(TryReadGeneration(out var seenGen) ? seenGen : 0, _generation) + 1;
+@@ -1131,6 +1200,7 @@ public sealed class TranslationCache
+     {
+         lock (_gate)
+         {
++            SyncPathLocked();
+             ObserveGeneration();
+             return _map.TryGetValue(key, out value!);
+         }
+@@ -1140,6 +1210,7 @@ public sealed class TranslationCache
+     {
+         lock (_gate)
+         {
++            SyncPathLocked();
+             ObserveGeneration();
+             _map[key] = value;
+             _pendingWrites.Add(key);

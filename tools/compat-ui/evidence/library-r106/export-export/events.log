@@ -1,0 +1,22 @@
+﻿05:43:19.746 H PID=14348 hwnd=0x3B0644
+05:43:24.439 click game entry Going Flat rect=662,434,83x21
+05:43:27.356 main relevant(main)=[aid=LibraryTranslationFileStatusText name=自动读取：Alpha.zh-CN.gtbproj · 2/3]
+05:43:28.017 invoke 打开翻译中心=True
+05:43:30.560 main relevant(in-center)=[aid=TranslationFileStatusText name=自动读取：Alpha.zh-CN.gtbproj · 2/3 || aid=SwitchTranslationFileButton name=选择翻译文件… || aid=ExportTranslationButton name=导出译文]
+05:43:30.803 invoke 导出译文=True
+05:43:32.069 format names=[GTBOX |  · 译文交换 | 导出译文 | 选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）： | 导出为 翻译工程 .gtbproj（推荐） | 翻译工程 .gtbproj（推荐） | 完整可编辑翻译工程（原文/译文/定位/状态），注入与后续读取默认使用；推荐作为主格式。 | 导出为 资产包 .gtbpack | 资产包 .gtbpack | 术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。 | 导出为 汉化补丁 .gtboxpatch | 汉化补丁 .gtboxpatch | 只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。 | 导出为 CSV 表格 | CSV 表格 | 带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。 | 导出为 JSONL 行式 | JSONL 行式 | 每行一条、带 id；适合脚本与 AI 流式校对。 | 导出为 分片 CSV 索引 | 分片 CSV 索引 | 整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。 | 导出为 JSON 交换 | JSON 交换 | {原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。]
+05:43:32.076 format aids order=[ExportFormatGtbProj:导出为 翻译工程 .gtbproj（推荐） | ExportFormatAssetPack:导出为 资产包 .gtbpack | ExportFormatGamePatch:导出为 汉化补丁 .gtboxpatch | ExportFormatCsv:导出为 CSV 表格 | ExportFormatJsonl:导出为 JSONL 行式 | ExportFormatSplit:导出为 分片 CSV 索引 | ExportFormatJson:导出为 JSON 交换]
+05:43:32.445 invoke ExportFormatGtbProj by name=True
+05:43:33.759 native save title='保存翻译工程 .gtbproj（推荐；注入/后续读取用）' cls=#32770
+05:43:34.251 native key=[aid=SaveDialogLabel cls=CIDLabel name=文件名: || aid=FileNameControlHost cls=AppControlHost name=文件名: || aid=1 cls=Button name=保存(S) || aid=1001 cls=ToolbarWindow32 name=地址: H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\export\game-root]
+05:43:36.545 after ENTER windows=[GTBox] text=[GTBOX ||  · 通知 || GTBox || 已保存完整翻译工程（.gtbproj）：
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\export\game-root\Going Flat.zh-CN.gtbproj
+
+后续可继续用 GTBox 打开/导入该工程。 || 已保存完整翻译工程（.gtbproj）：
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\export\game-root\Going Flat.zh-CN.gtbproj
+
+后续可继续用 GTBox 打开/导入该工程。 || 知道了 || 知道了]
+05:43:36.570 clicked 知道了
+05:43:37.300 GTBPROJ file=H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\export\game-root\Alpha.zh-CN.gtbproj bytes=1158 sha256=E576039B9B533174DE7633480458E70828BF0EE9C5804649DEAF7BD110CC1F27
+05:43:37.308 GTBPROJ file=H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\export\game-root\Going Flat.zh-CN.gtbproj bytes=1176 sha256=42095308DB5191FA49DA5CAA0AD762424B5094C9795C2C4CB01172E2D013BFE3
+05:43:38.800 cleanup GTBoxPids=

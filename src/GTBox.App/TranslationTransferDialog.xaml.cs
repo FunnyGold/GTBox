@@ -11,6 +11,7 @@ public partial class TranslationTransferDialog : Window
     private sealed record Format(string Key, string Label, string Desc, string ExportId, string ImportId, bool PrimaryLabel);
     private static readonly Format[] Formats =
     {
+        new("gtbproj", "翻译工程 .gtbproj（推荐）", "完整可编辑翻译工程（原文/译文/定位/状态），注入与后续读取默认使用；推荐作为主格式。", "ExportFormatGtbProj", "ImportFormatGtbProj", true),
         new("csv", "CSV 表格", "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。", "ExportFormatCsv", "ImportFormatCsv", false),
         new("jsonl", "JSONL 行式", "每行一条、带 id；适合脚本与 AI 流式校对。", "ExportFormatJsonl", "ImportFormatJsonl", false),
         new("split", "分片 CSV 索引", "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。", "ExportFormatSplit", "ImportFormatSplit", false),
@@ -18,9 +19,9 @@ public partial class TranslationTransferDialog : Window
         new("assetpack", "资产包 .gtbpack", "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。", "ExportFormatAssetPack", "ImportFormatAssetPack", false),
         new("gamepatch", "汉化补丁 .gtboxpatch", "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。", "ExportFormatGamePatch", "ImportFormatGamePatch", true),
     };
-    // 导出顺序：资产包、汉化补丁优先，其余保持原顺序；导入自动识别/手动回退仍用 Formats 原顺序。
+    // 导出顺序：完整翻译工程 .gtbproj 第一，其后资产包、汉化补丁、其余原顺序；导入顺序保持原样。
     private static readonly Format[] ExportFormats =
-        new[] { "assetpack", "gamepatch", "csv", "jsonl", "split", "json" }
+        new[] { "gtbproj", "assetpack", "gamepatch", "csv", "jsonl", "split", "json" }
             .Select(k => Formats.Single(f => f.Key == k)).ToArray();
 
     internal static IReadOnlyList<string> ExportFormatKeysForTest => ExportFormats.Select(f => f.Key).ToArray();

@@ -108,7 +108,10 @@ public static partial class SelfTest
         vm.TrialAsync().GetAwaiter().GetResult();
         var segments = vm.Project!.Segments.Where(s => s.HasTranslation).ToList();
         segments[0].Original += "（旧原文）";
+        // Round106：外置 .gtbproj 工程在游戏根目录；写回/撤销会合法更新工程的 LastPatchBackupId/Revision，不属于游戏文件改动，比较时排除工程元数据。
         var before = Directory.GetFiles(folder, "*", SearchOption.AllDirectories)
+            .Where(f => !f.EndsWith(".gtbproj", StringComparison.OrdinalIgnoreCase)
+                        && !f.Contains(Path.DirectorySeparatorChar + ".gtbox" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
             .ToDictionary(f => f, File.ReadAllBytes);
         ui.Adopt = false;
         vm.ApplyCoreAsync(null, "DemoMv", true).GetAwaiter().GetResult();

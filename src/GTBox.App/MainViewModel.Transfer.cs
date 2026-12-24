@@ -1,4 +1,5 @@
-﻿using System.IO;
+using System.IO;
+using GTBox.Core.Models;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
 
@@ -10,11 +11,13 @@ public partial class MainViewModel
     private async Task ImportTranslationAsync()
     {
         if (Busy) return;
-        var path = Ui.PickFile("译文文件|*.csv;*.jsonl;*.ndjson;*.json;*.gtbpack;*.gtboxpatch;*.zip|所有文件|*.*",
+        var path = Ui.PickFile("译文/翻译工程|*.gtbproj;*.csv;*.jsonl;*.ndjson;*.json;*.gtbpack;*.gtboxpatch;*.zip|所有文件|*.*",
             "选择要导入的译文文件（分片整套导入请选择 _index.csv；只导入单张分片 CSV 直接选该文件）");
         if (string.IsNullOrWhiteSpace(path)) return;
         // 只读探测放后台线程；不执行、不解压到磁盘、不改任何数据。
-        var detected = await Task.Run(() => PortableText.DetectTranslationFormat(path));
+        var detected = path.EndsWith(ProjectFileFormat.Extension, StringComparison.OrdinalIgnoreCase)
+            ? "gtbproj"
+            : await Task.Run(() => PortableText.DetectTranslationFormat(path));
         // 弹窗确认/手选在 UI 线程（await 已回到 UI 上下文）。
         var chosen = Ui.ChooseTranslationTransferFormat("import", detected, path);
         if (string.IsNullOrWhiteSpace(chosen)) return;
@@ -36,6 +39,9 @@ public partial class MainViewModel
                 case "gamepatch":
                     await ImportGamePatchInteractiveAsync(path);
                     break;
+                case "gtbproj":
+                    await ImportTranslationProjectAsync(path);
+                    break;
                 default:
                     Ui.Error("不支持的译文格式：" + chosen);
                     break;
@@ -54,6 +60,7 @@ public partial class MainViewModel
         if (string.IsNullOrWhiteSpace(format)) return;
         switch (format)
         {
+            case "gtbproj": await ExportTranslationProjectAsync(); break;
             case "csv": await ExportCsvAsync(); break;
             case "jsonl": await ExportJsonLinesAsync(); break;
             case "split": await ExportSplitAsync(); break;
@@ -62,6 +69,71 @@ public partial class MainViewModel
             case "gamepatch": await ExportGamePatchInteractiveAsync(); break;
             default: Ui.Error("不支持的导出格式：" + format); break;
         }
+    }
+
+    /// <summary>Round106：导出完整 .gtbproj 工程；默认文件名与目录=当前游戏 RootDir。当前活动工程走队列原子保存，另存路径写完整工程不改变活动基线。</summary>
+    private async Task ExportTranslationProjectAsync()
+    {
+        var project = Project; var game = SelectedGame;
+        if (project is null) { Ui.Info("先选一个游戏并提取文本。"); return; }
+        var defaultName = ProjectFileFormat.DefaultFileName(project.GameTitle, project.TargetLang);
+        var path = Ui.SaveFile("GTBox 翻译工程 (*.gtbproj)|*.gtbproj", defaultName, "保存翻译工程 .gtbproj（推荐；注入/后续读取用）", ExportDefaultDirectory);
+        if (string.IsNullOrWhiteSpace(path)) return;
+        if (!path.EndsWith(ProjectFileFormat.Extension, StringComparison.OrdinalIgnoreCase)) path += ProjectFileFormat.Extension;
+        try
+        {
+            if (game is not null && ProjectStore.GetActiveProjectPath(game.Id) is { Length: > 0 } active
+                && string.Equals(Path.GetFullPath(path), Path.GetFullPath(active), StringComparison.OrdinalIgnoreCase))
+            {
+                var ok = await ProjectSaveQueue.Enqueue(project, "export-gtbproj");
+                if (!ok) { Ui.Error("保存翻译工程失败：当前工程版本冲突或文件不可写。\n可点「选择翻译文件…」或再次导出到其他位置（外部工程）。"); return; }
+            }
+            else if (!ProjectStore.SaveCopyToPath(project, path, out var error))
+            {
+                Ui.Error("保存翻译工程失败：" + error + "\n可重新选择其他位置（外部工程）保存。");
+                return;
+            }
+            if (game is not null) { RefreshTranslationFileStatusForGame(game); }
+            StatusText = "已保存翻译工程：" + path;
+            Ui.Info("已保存完整翻译工程（.gtbproj）：\n" + path + "\n\n后续可继续用 GTBox 打开/导入该工程。");
+        }
+        catch (Exception ex) { Ui.Error("保存翻译工程失败：" + ex.Message); }
+    }
+
+    /// <summary>Round106：导入 .gtbproj 校验签名/版本/语言/段落；不匹配需确认；作为当前活动工程（外部则记住外部路径，不覆盖文件内容）。</summary>
+    private async Task ImportTranslationProjectAsync(string path)
+    {
+        var game = SelectedGame;
+        if (game is null) { Ui.Info("先在游戏库选一个游戏，再导入翻译工程。"); return; }
+        TranslationProject? incoming; string error;
+        try
+        {
+            var raw = await Task.Run(() => File.ReadAllText(path));
+            if (!ProjectFileFormat.TryReadValidProject(raw, out incoming, out error) || incoming is null)
+            { Ui.Error("导入翻译工程失败：" + error + "\n未修改当前项目/未记住该文件。"); return; }
+        }
+        catch (Exception ex) { Ui.Error("读取翻译工程失败：" + ex.Message); return; }
+        if ((!string.IsNullOrWhiteSpace(incoming.GameId) && !string.Equals(incoming.GameId, game.Id, StringComparison.OrdinalIgnoreCase))
+            || !string.Equals(incoming.TargetLang, Settings.TargetLang, StringComparison.OrdinalIgnoreCase))
+        {
+            if (!Ui.Confirm($"所选工程与当前游戏/目标语言不一致：\n\n工程游戏：{incoming.GameTitle}（{incoming.GameId}）\n当前游戏：{game.DisplayTitle}（{game.Id}）\n工程目标语言：{incoming.TargetLang} / 当前：{Settings.TargetLang}\n\n仍要作为当前外部工程使用吗？", "翻译工程不匹配"))
+                return;
+        }
+        try { await ProjectSaveQueue.FlushAllAsync(); } catch { }
+        if (!ReferenceEquals(SelectedGame, game)) return;
+        if (!ProjectFileService.SaveSelection(game, path, out var selErr)) { Ui.Error("使用翻译工程失败：" + selErr); return; }
+        _unmigratedLegacyGameIds.Remove(game.Id);
+        ProjectStore.SetActiveProjectPath(game.Id, path);
+        TranslationProject? loaded;
+        try { loaded = ProjectStore.Load(game.Id); } catch { loaded = null; }
+        if (loaded is null) { Ui.Error("读取翻译工程失败：无法按有效工程加载。"); return; }
+        Settings.SourceLang = loaded.SourceLang;
+        Settings.TargetLang = loaded.TargetLang;
+        OnPropertyChanged(nameof(SelectedSourceLang));
+        OnPropertyChanged(nameof(SelectedTargetLang));
+        Project = loaded;
+        RefreshTranslationFileStatusForGame(game);
+        StatusText = "已导入翻译工程：" + Path.GetFileName(path);
     }
 
     private async Task ImportTextAsync(string path, string format)

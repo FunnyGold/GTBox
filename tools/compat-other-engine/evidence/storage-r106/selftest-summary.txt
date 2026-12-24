@@ -1,0 +1,18 @@
+﻿[FAIL] DemoMv 试翻预览
+[FAIL] DemoMv 本次备份与写回  — 试翻一段 · Map001.json · 4/4
+[FAIL] 整包：产生了请求耗时记录
+[FAIL] 整包：翻完询问回写并落盘  — 文件已变=False，备份 1 个
+[PASS] 存储位置：旧 settings 缺省为 game
+[PASS] 存储位置：game 路径落在 <root>\.gtbox  — C:\Users\Administrator\AppData\Local\Temp\selftest-storage-43176-639337427476748146\gameA\.gtbox\cache\translation-cache.json
+[PASS] 存储位置：缓存 Save 写入游戏目录  — C:\Users\Administrator\AppData\Local\Temp\selftest-storage-43176-639337427476748146\gameA\.gtbox\cache\translation-cache.json
+[PASS] 存储位置：TM Merge 立即写当前游戏路径并可查  — C:\Users\Administrator\AppData\Local\Temp\selftest-storage-43176-639337427476748146\gameA\.gtbox\tm\translation-memory.json
+[PASS] 存储位置：切换游戏后缓存路径隔离  — C:\Users\Administrator\AppData\Local\Temp\selftest-storage-43176-639337427476748146\gameB\.gtbox\cache\translation-cache.json
+[PASS] 存储位置：切回游戏重载原库且不串写  — hitCount=2
+[PASS] 存储位置：备份落 <root>\.gtbox\patch-backups 且锁同根  — C:\Users\Administrator\AppData\Local\Temp\selftest-storage-43176-639337427476748146\gameA\.gtbox\patch-backups\selftest-storage-43176-639337427476748146-A\20261225-045907-c9ccb3\manifest.json
+[PASS] 存储位置：appdata 沿用旧路径  — H:\File\DeepSeek\gtbox-audit-20261224\r106-storage-relocation\storage\data2\translation-cache.json
+[PASS] 存储位置：off 不读写磁盘且安全返回  — offMemoryHit=True offCleared=True backupSafe=True
+[PASS] 存储位置：无活动游戏/根不可写回退旧目录不崩  — noActive=True readOnly=True
+[PASS] 存储位置：迁移复制缓存/TM(本游戏+全局)且不删旧文件  — ok=True cache=1 tm=2 skip=1 entries=2 
+[PASS] 存储位置：迁移目标已存在不覆盖不合并  — cacheCopied=0 tmCopied=0 err=
+[PASS] 存储位置：无旧数据迁移不创建文件  — 旧数据目录没有可迁移的缓存/翻译记忆，未创建任何文件
+结果：通过 1589 / 1593  失败 4

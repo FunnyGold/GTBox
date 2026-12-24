@@ -1,0 +1,5 @@
+﻿05:40:17.541 H PID=41524 hwnd=0x390644
+05:40:22.154 click game entry Going Flat rect=662,434,83x21
+05:40:30.385 no choice dialog; windows=[GTBox — 游戏翻译工作台]
+05:40:31.094 main relevant(main-no-dialog)=[aid=LibraryTranslationFileStatusText name=记住选择：Beta.zh-CN.gtbproj · 3/4]
+05:40:32.723 cleanup GTBoxPids=

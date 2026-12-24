@@ -345,7 +345,81 @@ public sealed class ProjectStore
         PropertyNameCaseInsensitive = true
     };
 
-    public static string PathFor(string gameId) => Path.Combine(AppPaths.ProjectsDir, gameId + ".project.json");
+    private sealed class GameRootRegistration
+    {
+        public string RootDir = "";
+        public string Title = "";
+        public string TargetLang = "zh-CN";
+    }
+    private static readonly object RegistryGate = new();
+    private static readonly Dictionary<string, GameRootRegistration> GameRoots = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, string?> ActiveProjectPaths = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Round106：注册真实游戏根目录/标题/目标语言；仅注册后 PathFor 走游戏根首层 .gtbproj，未注册（如 fake selftest id）保持 legacy data\projects。</summary>
+    public static void RegisterGameRoot(string gameId, string rootDir, string? title = null, string? targetLang = null)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        lock (RegistryGate)
+        {
+            var oldDefault = GameRoots.TryGetValue(gameId, out var old)
+                ? Path.Combine(old.RootDir, ProjectFileFormat.DefaultFileName(old.Title, old.TargetLang)) : null;
+            var reg = new GameRootRegistration
+            {
+                RootDir = string.IsNullOrWhiteSpace(rootDir) ? "" : rootDir,
+                Title = string.IsNullOrWhiteSpace(title) ? (old?.Title ?? gameId) : title!,
+                TargetLang = string.IsNullOrWhiteSpace(targetLang) ? (old?.TargetLang ?? "zh-CN") : targetLang!
+            };
+            GameRoots[gameId] = reg;
+            var newDefault = string.IsNullOrWhiteSpace(reg.RootDir) ? null : Path.Combine(reg.RootDir, ProjectFileFormat.DefaultFileName(reg.Title, reg.TargetLang));
+            if (ActiveProjectPaths.TryGetValue(gameId, out var active) && active is not null && oldDefault is not null
+                && string.Equals(Path.GetFullPath(active), Path.GetFullPath(oldDefault), StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(oldDefault, newDefault, StringComparison.OrdinalIgnoreCase))
+                ActiveProjectPaths[gameId] = null;
+        }
+    }
+
+    public static void RegisterGame(GameEntry game, string? targetLang = null)
+    {
+        if (game is null || string.IsNullOrWhiteSpace(game.Id)) return;
+        // Round106 must-fix：与迁移/列表/DefaultFileName 统一使用 DisplayTitle 规则（TitleTranslated 优先，空则 Title）。
+        RegisterGameRoot(game.Id, game.RootDir, game.DisplayTitle, targetLang);
+    }
+
+    public static void UnregisterGameRoot(string gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        lock (RegistryGate) { GameRoots.Remove(gameId); ActiveProjectPaths.Remove(gameId); }
+    }
+
+    /// <summary>显式外部工程/已选工程路径覆盖（仅影响已注册真实游戏）；null 恢复默认根目录路径。</summary>
+    public static void SetActiveProjectPath(string gameId, string? path)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        lock (RegistryGate)
+        {
+            if (string.IsNullOrWhiteSpace(path)) ActiveProjectPaths[gameId] = null;
+            else ActiveProjectPaths[gameId] = path;
+        }
+    }
+
+    public static string? GetActiveProjectPath(string gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return null;
+        lock (RegistryGate) return ActiveProjectPaths.TryGetValue(gameId, out var p) ? p : null;
+    }
+
+    public static string PathFor(string gameId)
+    {
+        lock (RegistryGate)
+        {
+            if (GameRoots.TryGetValue(gameId, out var reg) && !string.IsNullOrWhiteSpace(reg.RootDir))
+            {
+                if (ActiveProjectPaths.TryGetValue(gameId, out var active) && !string.IsNullOrWhiteSpace(active)) return active!;
+                return Path.Combine(reg.RootDir, ProjectFileFormat.DefaultFileName(reg.Title, reg.TargetLang));
+            }
+        }
+        return Path.Combine(AppPaths.ProjectsDir, gameId + ".project.json");
+    }
 
     private sealed class LeaseState
     {
@@ -460,6 +534,11 @@ public sealed class ProjectStore
             var f = PathFor(gameId);
             if (!File.Exists(f)) return null;
             var raw = ReadAllTextShared(f);
+            if (ProjectFileFormat.IsGtbprojPath(f) && !ProjectFileFormat.TryReadValidProject(raw, out _, out var fmtErr))
+            {
+                Log.Warn("读取 .gtbproj 失败（格式签名/版本/必要段落无效）：" + fmtErr);
+                return null;
+            }
             if (!TryReadProjectState(raw, out var hash, out var rev) || hash is null)
             {
                 Log.Warn("读取翻译项目失败：JSON 损坏或 Revision 非法，未加载且原文件保留");
@@ -511,6 +590,8 @@ public sealed class ProjectStore
             }
             if (!TryReadProjectState(raw, out currentHash, out currentRev) || currentHash is null)
                 return new(ProjectExactLoadStatus.Corrupt, null, 0, null, "当前项目文件 JSON 损坏或 Revision 非法，已拒绝按期望版本加载（原文件未改动）");
+            if (ProjectFileFormat.IsGtbprojPath(f) && !ProjectFileFormat.TryReadValidProject(raw, out _, out var fmtErr))
+                return new(ProjectExactLoadStatus.Corrupt, null, currentRev, currentHash, "当前 .gtbproj 格式签名/版本无效：" + fmtErr + "（原文件未改动）");
             var expected = (expectedHash ?? "").Trim();
             if (currentRev != expectedRevision)
                 return new(ProjectExactLoadStatus.RevisionMismatch, null, currentRev, currentHash,
@@ -547,7 +628,8 @@ public sealed class ProjectStore
         try
         {
             var raw = ReadAllTextShared(f);
-            if (TryReadProjectState(raw, out var hash, out var rev) && hash is not null)
+            if (TryReadProjectState(raw, out var hash, out var rev) && hash is not null
+                && (!ProjectFileFormat.IsGtbprojPath(f) || ProjectFileFormat.TryReadValidProject(raw, out _, out _)))
                 return new ProjectDiskVersion(true, true, rev, hash);
         }
         catch { }
@@ -778,7 +860,10 @@ public sealed class ProjectStore
         try
         {
             using var fileGate = ProjectFileGate.Enter(gameId);
-            var f = PathFor(gameId);
+            // Round106 must-fix：优先使用快照捕获时固定的路径；避免切工程/改active后旧pending写到新工程或legacy。
+            var f = !string.IsNullOrWhiteSpace(snapshot.ProjectPath) ? snapshot.ProjectPath! : PathFor(gameId);
+            bool gtbproj = ProjectFileFormat.IsGtbprojPath(f);
+            if (gtbproj) snapshot = snapshot with { Format = ProjectFileFormat.Name, FormatVersion = ProjectFileFormat.Version };
             bool diskExists = File.Exists(f);
             string? diskHash = null; long diskRev = 0; bool diskCorrupt = false;
             if (diskExists)
@@ -786,7 +871,7 @@ public sealed class ProjectStore
                 try
                 {
                     var raw = ReadAllTextShared(f);
-                    if (TryReadProjectState(raw, out diskHash, out diskRev)) { }
+                    if (TryReadProjectState(raw, out diskHash, out diskRev) && (!gtbproj || ProjectFileFormat.TryReadValidProject(raw, out _, out _))) { }
                     else diskCorrupt = true;
                 }
                 catch { diskCorrupt = true; }
@@ -874,6 +959,8 @@ public sealed class ProjectStore
                 // 与后台队列的基线回写共用 project 锁，避免旧快照的延迟回写覆盖较新同步 Save 的基线。
                 lock (project)
                 {
+                    var writtenPath = !string.IsNullOrWhiteSpace(snapshot.ProjectPath) ? snapshot.ProjectPath! : PathFor(project.GameId);
+                    if (ProjectFileFormat.IsGtbprojPath(writtenPath)) { project.Format = ProjectFileFormat.Name; project.FormatVersion = ProjectFileFormat.Version; }
                     project.BaselineHash = outcome.Hash ?? snapshot.BaselineHash;
                     project.BaselineRevision = outcome.Revision;
                     project.Revision = outcome.Revision;
@@ -888,6 +975,23 @@ public sealed class ProjectStore
             Log.Warn("保存翻译项目失败：" + ex.Message);
             return false;
         }
+    }
+
+    /// <summary>Round106：导出/另存完整工程到指定路径（原子写；.gtbproj 强制格式签名；不改变当前活动工程/租约基线）。</summary>
+    public static bool SaveCopyToPath(TranslationProject project, string path, out string error)
+    {
+        error = "";
+        try
+        {
+            if (project is null || string.IsNullOrWhiteSpace(path)) { error = "工程或目标路径为空"; return false; }
+            var target = Path.GetFullPath(path);
+            if (ProjectFileFormat.IsGtbprojPath(target)) { project.Format = ProjectFileFormat.Name; project.FormatVersion = ProjectFileFormat.Version; }
+            var dir = Path.GetDirectoryName(target);
+            if (!string.IsNullOrWhiteSpace(dir)) Directory.CreateDirectory(dir);
+            WriteTextAtomic(target, JsonSerializer.Serialize(project, Options));
+            return true;
+        }
+        catch (Exception ex) { error = "保存工程失败：" + ex.Message; Log.Warn(error); return false; }
     }
 
 

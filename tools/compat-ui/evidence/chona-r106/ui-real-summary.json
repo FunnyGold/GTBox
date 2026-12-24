@@ -1,0 +1,11 @@
+{
+    "status":  "completed",
+    "checks":  {
+                   "status-auto-reads-gtbproj":  false,
+                   "switch-button-present-36":  true,
+                   "project-loaded-segments":  true
+               },
+    "cleanup":  [
+
+                ]
+}

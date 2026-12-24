@@ -1,0 +1,45 @@
+aid=FolderBandModuleInner cls=FolderBandModuleInner name=命令模块
+aid=HelpButton cls=Button3d name=帮助(&H)
+aid=ViewControl cls=ViewControl name=详细信息
+aid=SplitMenuButton cls=Button3d name=视图滑块
+aid={7DDC1264-7E4D-4F74-BBC0-D191987C8D0F} cls=AJOSplitButton name=组织​​
+aid={E44616AD-6DF1-4B94-85A4-E465AE8A19DB} cls=AJOSplitButton name=新建​​文件夹​​
+aid=ProperTreeHost cls=ProperTreeHost name=控制项宿主
+aid=100 cls=SysTreeView32 name=导航窗格
+aid=listview cls=DUIListView name=Shell 文件夹视图
+aid= cls=UIItemsView name=项目视图
+aid= cls=UIViewHeader name=标题
+aid=System.ItemNameDisplay cls=UIColumnHeader name=名称
+aid=DropDown cls=Button name=筛选器下拉列表
+aid=System.DateModified cls=UIColumnHeader name=修改日期
+aid=DropDown cls=Button name=筛选器下拉列表
+aid=System.ItemTypeText cls=UIColumnHeader name=类型
+aid=DropDown cls=Button name=筛选器下拉列表
+aid=System.Size cls=UIColumnHeader name=大小
+aid=DropDown cls=Button name=筛选器下拉列表
+aid=0 cls=UIItem name=.gtbox
+aid=System.ItemNameDisplay cls=UIProperty name=名称
+aid=System.DateModified cls=UIProperty name=修改日期
+aid=System.ItemTypeText cls=UIProperty name=类型
+aid=System.Size cls=UIProperty name=大小
+aid=1 cls=UIItem name=Alpha.zh-CN.gtbproj
+aid=System.ItemNameDisplay cls=UIProperty name=名称
+aid=System.DateModified cls=UIProperty name=修改日期
+aid=System.ItemTypeText cls=UIProperty name=类型
+aid=System.Size cls=UIProperty name=大小
+aid=SaveDialogLabel cls=CIDLabel name=文件名:
+aid=FileNameControlHost cls=AppControlHost name=文件名:
+aid=1001 cls=Edit name=Going Flat.zh-CN
+aid=SaveDialogLabel cls=CIDLabel name=保存类型:
+aid=FileTypeControlHost cls=AppControlHost name=保存类型:
+aid=SaveDialogPreviewMetadataInner cls=SaveDialogPreviewMetadataInner name=保存字段
+aid=1 cls=Button name=保存(S)
+aid=2 cls=Button name=取消
+aid=40965 cls=ReBarWindow32 name=
+aid= cls=ToolbarWindow32 name=导航按钮
+aid= cls=ToolbarWindow32 name=上区段
+aid=41477 cls=Address Band Root name=
+aid=1001 cls=ToolbarWindow32 name=地址: H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\export\game-root
+aid= cls=ToolbarWindow32 name=地址区段
+aid=SearchEditBox cls=SearchEditBox name=搜索框
+aid=SearchBoxSearchButton cls=Button name=搜索

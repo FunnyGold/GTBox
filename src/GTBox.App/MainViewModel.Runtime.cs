@@ -193,6 +193,8 @@ public sealed partial class MainViewModel
         var project = Project;
         if (project is null)
         {
+            // Round106：进入固定游戏宿主前 pin 缓存/TM/回写备份存储上下文到该游戏，避免沿用上一个选中游戏。
+            GameStorage.SetActiveGame(game.Id, game.RootDir);
             await ProjectSaveQueue.FlushAsync(game.Id);
             if (!ReferenceEquals(SelectedGame, game)) return;
             project = await Task.Run(() => ProjectStore.Load(game.Id));
@@ -304,6 +306,7 @@ public sealed partial class MainViewModel
                     var loaded = project;
                     if (loaded is null)
                     {
+                        GameStorage.SetActiveGame(game.Id, game.RootDir);
                         await ProjectSaveQueue.FlushAsync(game.Id);
                         if (!ReferenceEquals(SelectedGame, game))
                             return (false, "当前选择的游戏已变化，已取消写回");
@@ -372,6 +375,7 @@ public sealed partial class MainViewModel
         var plan = RuntimeHostPlanner.Plan(g);
         if (!plan.Supported) { Ui.Info(plan.Reason); return; }
         if (_loadProjectsInBackground && IsProjectLoading && SelectedGame?.Id == g.Id) await WaitForProjectLoadAsync();
+        GameStorage.SetActiveGame(g.Id, g.RootDir);
         await ProjectSaveQueue.FlushAsync(g.Id);
         var project = await Task.Run(() => ProjectStore.Load(g.Id));
         await ShowHostWindowAsync(g, project, plan);

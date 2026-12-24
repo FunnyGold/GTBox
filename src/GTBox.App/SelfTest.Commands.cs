@@ -33,20 +33,26 @@ public static partial class SelfTest
     {
         var ui = new TrialUi();
         var vm = new MainViewModel(ui);
-        var folder = FindFixture("DemoMv");
-        vm.SelectedGame = new GameEntry { Id = Guid.NewGuid().ToString("N"), Title = "DemoMv",
-            EngineId = "mv", RootDir = folder, ExePath = Path.Combine(folder, "Game.exe") };
-        vm.Settings.ProviderId = "echo";
-        vm.Settings.SourceLang = "ja";
-        vm.Settings.TargetLang = "zh-CN";
-        vm.Settings.AutoScanGlossary = false;
-        vm.TrialAsync().GetAwaiter().GetResult();
-        Check("DemoMv 试翻预览", ui.Comparison.Contains("旅の人") && vm.Project?.DoneCount == 0, ui.Comparison);
-        ui.Adopt = true;
-        vm.TrialAsync().GetAwaiter().GetResult();
-        var adopted = vm.Project!.Segments.Where(s => s.HasTranslation).ToList();
-        Check("DemoMv 采用同事件译文", adopted.Count is >= 2 and <= 5
-            && adopted.All(s => s.File == adopted[0].File), vm.StatusText);
+        // Round106：外置工程后试翻会把新工程保存到所选游戏根目录；不得直接在 tests/fixtures/DemoMv 上跑（会生成.gtbproj污染后续自检），改用临时副本。
+        var folder = Path.Combine(Path.GetTempPath(), "gtbox-trial-demo-" + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            CopyDir(FindFixture("DemoMv"), folder);
+            vm.SelectedGame = new GameEntry { Id = Guid.NewGuid().ToString("N"), Title = "DemoMv",
+                EngineId = "mv", RootDir = folder, ExePath = Path.Combine(folder, "Game.exe") };
+            vm.Settings.ProviderId = "echo";
+            vm.Settings.SourceLang = "ja";
+            vm.Settings.TargetLang = "zh-CN";
+            vm.Settings.AutoScanGlossary = false;
+            vm.TrialAsync().GetAwaiter().GetResult();
+            Check("DemoMv 试翻预览", ui.Comparison.Contains("旅の人") && vm.Project?.DoneCount == 0, ui.Comparison);
+            ui.Adopt = true;
+            vm.TrialAsync().GetAwaiter().GetResult();
+            var adopted = vm.Project!.Segments.Where(s => s.HasTranslation).ToList();
+            Check("DemoMv 采用同事件译文", adopted.Count is >= 2 and <= 5
+                && adopted.All(s => s.File == adopted[0].File), vm.StatusText);
+        }
+        finally { try { if (Directory.Exists(folder)) Directory.Delete(folder, true); } catch { } }
     }
 
     private static void TestCommandRefresh()

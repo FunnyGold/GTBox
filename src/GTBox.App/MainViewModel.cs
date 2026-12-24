@@ -26,6 +26,10 @@ public interface IUiService
     string? SaveFile(string filter, string defaultName, string title, string? initialDirectory = null);
     /// <summary>导入/导出译文统一弹窗：mode="import"|"export"；suggested 为自动识别格式 key 或 null；detail 为文件路径/说明；返回格式 key 或 null=取消。默认 null，绝不自动确认。</summary>
     string? ChooseTranslationTransferFormat(string mode, string? suggested, string? detail) => null;
+    /// <summary>Round106：多份有效 .gtbproj 选择（返回路径或 null=取消）；默认 null 不自动选择。</summary>
+    string? ChooseTranslationProjectFile(GameEntry game, IReadOnlyList<ProjectCandidate> candidates, string? rememberedPath) => null;
+    /// <summary>Round106：旧工程迁移首次确认（true=立即迁移，false/null=暂不迁移）；默认 false 不自动迁移。</summary>
+    bool? ChooseLegacyMigration(IReadOnlyList<LegacyProjectInfo> items) => false;
     bool Confirm(string message, string title = "确认");
     bool ConfirmPatch(string scope, PatchResult preview, IReadOnlyList<string> skipped) =>
         Confirm(string.Join("\n", preview.ChangedPaths.Concat(preview.Warnings).Concat(skipped)), scope);
@@ -761,6 +765,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         set
         {
             if (ReferenceEquals(_selectedGame, value)) return;
+            // Round106：跨游戏active安全——有翻译/保存/加载等后台任务进行中时禁止切换，避免后台任务把A的缓存/TM/备份写到B或切换全局GameStorage。
+            if (_selectedGame is not null && !ReferenceEquals(_selectedGame, value) && (Busy || IsProjectLoading))
+            {
+                Ui.Info("当前有翻译、保存或项目加载等后台任务正在进行；请先停止/等待完成后再切换游戏，避免后台任务与当前游戏存储串写。");
+                OnPropertyChanged(nameof(SelectedGame));
+                return;
+            }
             if (_loadProjectsInBackground && _uiDispatcher is not null)
             {
                 BeginBackgroundSelect(value);
@@ -804,8 +815,9 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         Backups.Clear();
         SaveBackups.Clear();
         OnPropertyChanged(nameof(HasPatchBackup));
-        if (SelectedGame is null) { OnPropertyChanged(nameof(Project)); RefreshStats(); return; }
+        if (SelectedGame is null) { GameStorage.ClearActiveGame(); OnPropertyChanged(nameof(StorageLocationHint)); OnPropertyChanged(nameof(Project)); RefreshStats(); return; }
 
+        if (!PrepareProjectFileForLoad(SelectedGame)) { OnPropertyChanged(nameof(Project)); RefreshStats(); return; }
         _project = ProjectStore.Load(SelectedGame.Id);
         if (_project != null)
         {
@@ -2150,11 +2162,13 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             project.SourceLang = Settings.SourceLang;
             project.TargetLang = Settings.TargetLang;
             project.ProviderId = Settings.ProviderId;
+            EnsureExtractionProjectTarget(game);
             var saved = await ProjectSaveQueue.Enqueue(project, "extract");
             if (!saved || !ReferenceEquals(SelectedGame, game) || loadVersionAtStart != _projectLoadVersion
                 || (Project is not null && !ReferenceEquals(Project, project)))
                 return;
             Project = project;
+            RefreshTranslationFileStatusForGame(game);
 
             ApplyFilter();
             PageIndex = 1;
@@ -2862,18 +2876,27 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
 
         BusyText = "正在备份并写回…";
         // 文件夹内的无效条目可能属于完全不会修改的文件，只备份预演确认的物理文件。
+        var backupDisabled = GameStorage.IsPatchBackupDisabled;
         var manifest = await Task.Run(() => Backup.Create(game, preview.ChangedPaths, "patch", "翻译回写前备份"));
-        if (manifest.Files.Count != preview.ChangedPaths.Count)
-            throw new IOException("预览后部分文件已消失，请重新预览。");
-        project.LastPatchBackupId = manifest.Id;
-        if (!await ProjectSaveQueue.Enqueue(project, "before-patch"))
-            throw new IOException("保存项目回写备份标记失败，已中止写回（未改游戏文件）。");
-        if (SelectedGame == game) RefreshBackupList();
+        if (!string.IsNullOrWhiteSpace(manifest.Id))
+        {
+            if (manifest.Files.Count != preview.ChangedPaths.Count)
+                throw new IOException("预览后部分文件已消失，请重新预览。");
+            project.LastPatchBackupId = manifest.Id;
+            if (!await ProjectSaveQueue.Enqueue(project, "before-patch"))
+                throw new IOException("保存项目回写备份标记失败，已中止写回（未改游戏文件）。");
+            if (SelectedGame == game) RefreshBackupList();
+        }
+        else if (!backupDisabled)
+        {
+            throw new IOException("备份失败：未生成有效回写备份（未改游戏文件）。可在设置切回 game/appdata 或检查数据目录写入权限。");
+        }
+        // BackupStorageMode=off：manifest.Id 为空，不写 LastPatchBackupId、不把空 Id 当有效备份；写回继续，当前内存回滚快照仍由 adapter/预览保护。
         var result = await Task.Run(() => adapter.Apply(game, target, new PatchOptions
         {
             CreateBackup = false, PreparedBackupId = manifest.Id, ApprovedPaths = preview.ChangedPaths
         }, null, CancellationToken.None));
-        if (result.FilesChanged > 0)
+        if (result.FilesChanged > 0 && !string.IsNullOrWhiteSpace(manifest.Id))
         {
             result.BackupId = manifest.Id;
         }

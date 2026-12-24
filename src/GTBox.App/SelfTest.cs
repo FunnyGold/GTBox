@@ -221,6 +221,7 @@ public static partial class SelfTest
             TestTranslationSanitizer();
             TestCleanPlanner();
             TestProjectBackup();
+            TestProjectFiles();
             TestProjectSaveQueue();
             TestRuntimeHostPlanner(root);
             TestLzGuard(root);
@@ -256,6 +257,7 @@ public static partial class SelfTest
             TestEngineBoundaryPreflight();
             TestTranslationUsage();
             TestCommandPaletteLogic();
+            TestStorageRelocation();
         }
         catch (Exception ex)
         {

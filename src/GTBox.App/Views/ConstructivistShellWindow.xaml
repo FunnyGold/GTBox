@@ -245,6 +245,9 @@
                             <TextBlock Text="游戏库" Foreground="#17140F" FontFamily="Arial Black, Microsoft YaHei UI, Microsoft YaHei"
                                        FontWeight="Bold" FontSize="44" Margin="0,4,0,0"/>
                             <TextBlock Text="{Binding DesignLibrarySummary}" Foreground="#6E6758" FontSize="12" Margin="0,2,0,0"/>
+                            <TextBlock Text="{Binding TranslationFileStatusText}" Foreground="#6E6758" FontSize="10.5" Margin="0,2,0,0" MaxWidth="520"
+                                       HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationFileStatusTooltip}"
+                                       AutomationProperties.AutomationId="LibraryTranslationFileStatusText" AutomationProperties.Name="{Binding TranslationFileStatusText}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
                             <TextBox Width="190" Style="{StaticResource CSearchBox}" Margin="0,0,10,0"
@@ -880,6 +883,17 @@
                                            AutomationProperties.Name="{Binding GameTitle}"/>
                                 <TextBlock Text=" · 翻译中心正在使用此游戏" Foreground="#6E6758" FontSize="11.5"
                                            Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TranslationFileStatusText}" Foreground="#6E6758" FontSize="10.5" MaxWidth="420"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationFileStatusTooltip}"
+                                           AutomationProperties.AutomationId="TranslationFileStatusText" AutomationProperties.Name="{Binding TranslationFileStatusText}"/>
+                                <Button Click="OnSwitchTranslationFileClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"
+                                        Height="36" MinHeight="36" Padding="10,0" Margin="10,0,0,0" FontSize="11"
+                                        ToolTip="手动选择其他 .gtbproj 翻译工程（可游戏目录外；记住路径指针，不复制不覆盖）"
+                                        AutomationProperties.AutomationId="SwitchTranslationFileButton" AutomationProperties.Name="选择翻译文件…">
+                                    <TextBlock Text="选择翻译文件…" Foreground="#17140F"/>
+                                </Button>
                             </StackPanel>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
@@ -1902,7 +1916,30 @@
                                             <CheckBox Style="{StaticResource CCheck}" IsChecked="{Binding AutoBackup, Mode=TwoWay}" VerticalAlignment="Center" ToolTip="写回游戏文件前自动备份可还原（强烈建议保持开启）；关闭后仍可手动备份"><TextBlock Text="回写前自动备份（可撤销本次回写）" Foreground="#17140F"/></CheckBox>
                                             <TextBlock Text="备份保留份数" Style="{StaticResource SettingsLabel}" Margin="22,0,0,0"/>
                                             <TextBox Style="{StaticResource SettingsField}" Text="{Binding BackupKeep, UpdateSourceTrigger=PropertyChanged}" Width="84" Margin="8,0,0,0" VerticalAlignment="Center" ToolTip="每个游戏最多保留几份回写备份（0=不自动清理）" AutomationProperties.Name="备份保留份数"/>
-                                        </WrapPanel>
+                                </WrapPanel>
+                                    <Border Height="2" Background="#17140F" Margin="0,12,0,12"/>
+                                    <!-- Round106：缓存/TM/回写备份存储位置（game=游戏目录 .gtbox 默认；appdata=旧数据目录；off=不写盘） -->
+                                    <TextBlock Text="缓存 / 翻译记忆 / 回写备份存储位置" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
+                                    <TextBlock Text="game=游戏目录下 .gtbox（默认；首次选中游戏自动复制旧缓存/TM/旧回写备份到游戏目录，保留旧源不删；旧回写备份复制失败时保留旧源并可切 appdata 查看）。appdata=旧 GTBox 数据目录；off=不写磁盘。修改即时生效并保存。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,6" TextWrapping="Wrap"/>
+                                    <WrapPanel Margin="0,0,0,4">
+                                        <StackPanel Margin="0,0,14,6">
+                                            <TextBlock Text="译文缓存" Style="{StaticResource SettingsLabel}"/>
+                                            <ComboBox Style="{StaticResource SettingsCombo}" Width="220" Height="36" Margin="0,4,0,0" ItemsSource="{Binding StorageModeChoices}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding CacheStorageMode, Mode=TwoWay}"
+                                                      ToolTip="{Binding StorageLocationHint}" AutomationProperties.AutomationId="StorageCacheModeCombo" AutomationProperties.Name="译文缓存存储位置"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,14,6">
+                                            <TextBlock Text="翻译记忆 (TM)" Style="{StaticResource SettingsLabel}"/>
+                                            <ComboBox Style="{StaticResource SettingsCombo}" Width="220" Height="36" Margin="0,4,0,0" ItemsSource="{Binding StorageModeChoices}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding TmStorageMode, Mode=TwoWay}"
+                                                      ToolTip="{Binding StorageLocationHint}" AutomationProperties.AutomationId="StorageTmModeCombo" AutomationProperties.Name="翻译记忆存储位置"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,6">
+                                            <TextBlock Text="回写备份" Style="{StaticResource SettingsLabel}"/>
+                                            <ComboBox Style="{StaticResource SettingsCombo}" Width="220" Height="36" Margin="0,4,0,0" ItemsSource="{Binding StorageModeChoices}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding BackupStorageMode, Mode=TwoWay}"
+                                                      ToolTip="{Binding StorageLocationHint}" AutomationProperties.AutomationId="StorageBackupModeCombo" AutomationProperties.Name="回写备份存储位置"/>
+                                        </StackPanel>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding StorageLocationHint}" Foreground="#6E6758" FontSize="10" Margin="0,2,0,8" TextWrapping="Wrap" ToolTip="{Binding StorageLocationHint}"
+                                               AutomationProperties.AutomationId="StorageLocationHintText" AutomationProperties.Name="{Binding StorageLocationHint}"/>
                                     <Border Height="2" Background="#17140F" Margin="0,12,0,12"/>
                                         <Grid>
                                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>

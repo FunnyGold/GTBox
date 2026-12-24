@@ -1,0 +1,21 @@
+TRANSLATION FILE · 选择翻译工程
+当前游戏目录有多份有效 .gtbproj，请选择要使用的一份
+翻译工程候选列表
+Alpha.zh-CN.gtbproj
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\multiple\game-root\Alpha.zh-CN.gtbproj
+修改时间 2026-12-25 05:31 · 语言 zh-CN · 已译 2/3 · 失败 0
+Alpha.zh-CN.gtbproj
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\multiple\game-root\Alpha.zh-CN.gtbproj
+修改时间 2026-12-25 05:31 · 语言 zh-CN · 已译 2/3 · 失败 0
+Beta.zh-CN.gtbproj
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\multiple\game-root\Beta.zh-CN.gtbproj
+修改时间 2026-12-25 05:31 · 语言 zh-CN · 已译 3/4 · 失败 0
+Beta.zh-CN.gtbproj
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\multiple\game-root\Beta.zh-CN.gtbproj
+修改时间 2026-12-25 05:31 · 语言 zh-CN · 已译 3/4 · 失败 0
+使用所选
+使用所选
+手动选择其他文件…
+手动选择其他文件…
+取消
+取消

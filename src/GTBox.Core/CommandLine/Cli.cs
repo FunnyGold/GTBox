@@ -160,6 +160,38 @@ public static class Cli
             EngineName = EngineCatalog.Get(engineId).Name,
             Title = det.Title
         };
+        // Round106 Phase2A CLI 接线：真实游戏先注册 .gtbproj 路由/GameStorage，再按 ResolveActive 决定项目；非交互多份不默选。
+        var cliTargetLang = o.TryGetValue("to", out var toLang) && !string.IsNullOrWhiteSpace(toLang) ? toLang : null;
+        ProjectStore.RegisterGame(game, cliTargetLang);
+        GameStorage.SetActiveGame(game.Id, game.RootDir);
+        var resolved = ProjectFileService.ResolveActive(game);
+        switch (resolved.State)
+        {
+            case ProjectResolveState.AutoUse:
+            case ProjectResolveState.UseRemembered:
+            case ProjectResolveState.UseExternal:
+                ProjectStore.SetActiveProjectPath(game.Id, resolved.Path);
+                break;
+            case ProjectResolveState.NeedsChoice:
+                Console.WriteLine("✗ 游戏目录有多份有效 .gtbproj 翻译工程；非交互 CLI 不会自动选择或挑最新。请先移走多余工程/用 GTBox 选择记住后重试：");
+                foreach (var c in resolved.Candidates)
+                    Console.WriteLine($"  · {c.Path}  （{c.Language} · 已译 {c.Done}/{c.Total} · 修改 {c.ModifiedAt.ToLocalTime():yyyy-MM-dd HH:mm}）");
+                return null;
+            case ProjectResolveState.Corrupt:
+                Console.WriteLine("✗ 游戏目录的 .gtbproj 翻译工程损坏/格式无效（原文件保留，未加载）：");
+                foreach (var c in resolved.AllCandidates.Where(c => !c.Valid))
+                    Console.WriteLine($"  · {c.Path}：{c.Error}");
+                return null;
+            default:
+                var legacy = Path.Combine(AppPaths.ProjectsDir, game.Id + ".project.json");
+                if (File.Exists(legacy))
+                {
+                    // 未迁移旧工程：本次保持 legacy 读取/写入并警告，避免 CLI 旧流程丢失项目；不自动迁移。
+                    ProjectStore.UnregisterGameRoot(game.Id);
+                    Console.WriteLine("警告：该游戏尚未迁移旧翻译工程，本次暂用旧路径（建议在 GTBox 确认迁移生成游戏目录 .gtbproj）：" + legacy);
+                }
+                break;
+        }
         return (game, EngineRegistry.Get(engineId));
     }
 

@@ -531,10 +531,10 @@ public static partial class SelfTest
             var exportKeys = TranslationTransferDialog.ExportFormatKeysForTest;
             var importKeys = TranslationTransferDialog.ImportFormatKeysForTest;
             var exportIds = TranslationTransferDialog.ExportFormatIdsForTest;
-            Check("译文交换导出顺序：assetpack、gamepatch 最前，其后 csv、jsonl、split、json；导入顺序/格式ID保持原样",
-                exportKeys.Count == 6 && exportKeys.SequenceEqual(new[] { "assetpack", "gamepatch", "csv", "jsonl", "split", "json" })
-                && importKeys.SequenceEqual(new[] { "csv", "jsonl", "split", "json", "assetpack", "gamepatch" })
-                && exportIds.SequenceEqual(new[] { "ExportFormatAssetPack", "ExportFormatGamePatch", "ExportFormatCsv", "ExportFormatJsonl", "ExportFormatSplit", "ExportFormatJson" }),
+        Check("译文交换导出顺序：完整工程 .gtbproj 置顶，其后 assetpack、gamepatch、csv、jsonl、split、json；导入顺序保持原样",
+            exportKeys.Count == 7 && exportKeys.SequenceEqual(new[] { "gtbproj", "assetpack", "gamepatch", "csv", "jsonl", "split", "json" })
+            && importKeys.SequenceEqual(new[] { "gtbproj", "csv", "jsonl", "split", "json", "assetpack", "gamepatch" })
+            && exportIds.SequenceEqual(new[] { "ExportFormatGtbProj", "ExportFormatAssetPack", "ExportFormatGamePatch", "ExportFormatCsv", "ExportFormatJsonl", "ExportFormatSplit", "ExportFormatJson" }),
                 "export=" + string.Join(",", exportKeys) + " import=" + string.Join(",", importKeys));
         }
         catch (Exception ex) { Check("译文交换导出顺序：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }

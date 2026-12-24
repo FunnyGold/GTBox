@@ -246,6 +246,8 @@ public partial class MainViewModel
             return;
         }
 
+        // Round106：Godot 覆盖包构造属于固定游戏任务，任务开始 pin 存储上下文到该游戏。
+        GameStorage.SetActiveGame(game.Id, game.RootDir);
         await ProjectSaveQueue.FlushAsync(game.Id);
         var project = await Task.Run(() => ProjectStore.Load(game.Id));
         if (project is null || project.DoneCount == 0)

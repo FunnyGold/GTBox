@@ -1,0 +1,5 @@
+﻿05:39:19.478 H PID=6220 hwnd=0x210BDE
+05:39:24.638 click game entry Going Flat rect=707,466,90x16
+05:39:27.543 main relevant(probe)=[aid=LibraryTranslationFileStatusText name=自动读取：Alpha.zh-CN.gtbproj · 2/3]
+05:39:27.721 files: game-root=[Alpha.zh-CN.gtbproj] externalRootExists=False
+05:39:29.212 cleanup GTBoxPids=

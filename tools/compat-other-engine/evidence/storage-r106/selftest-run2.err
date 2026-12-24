@@ -1,0 +1,2 @@
+未知 native-memory 子命令: gtbox-invalid-subcommand
+用法: gtbox-cli native-memory roundtrip-auto <pid> <gold> <steps> <newGold>

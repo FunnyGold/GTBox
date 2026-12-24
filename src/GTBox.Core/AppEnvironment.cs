@@ -352,6 +352,15 @@ public sealed class AppSettings
     /// <summary>上下文范围：off / event（同一事件）/ map（整张地图）。</summary>
     public string ContextScope { get; set; } = "event";
     public bool CacheEnabled { get; set; } = true;
+    /// <summary>
+    /// R106：机翻缓存存储位置。game=随游戏根（默认，&lt;GameRoot&gt;\.gtbox\cache\）；appdata=旧 GTBox 数据目录；off=不读写磁盘。
+    /// 旧 settings 缺字段时反序列化为 "game"；非法值按 "game" 处理（GameStorage.NormalizeMode）。
+    /// </summary>
+    public string CacheStorageMode { get; set; } = GameStorage.ModeGame;
+    /// <summary>R106：人工翻译记忆存储位置。game=随游戏根（默认，.gtbox\tm\）；appdata=旧数据目录；off=关闭 TM（不读写磁盘）。</summary>
+    public string TmStorageMode { get; set; } = GameStorage.ModeGame;
+    /// <summary>R106：回写历史备份存储位置。game=随游戏根（默认，.gtbox\patch-backups\）；appdata=旧 backups 目录；off=不创建历史备份（游戏文件冲突副本保护不在此开关内）。</summary>
+    public string BackupStorageMode { get; set; } = GameStorage.ModeGame;
     public List<ProviderSettings> Providers { get; set; } = new();
 
     public ProviderSettings GetProvider(string id)
@@ -436,6 +445,7 @@ public static class SettingsStore
             if (raw is null)
             {
                 var created = AppSettings.CreateDefault();
+                GameStorage.ApplySettings(created);
                 States.AddOrUpdate(created, new LoadState { HasBaseline = false, Blocked = false });
                 return created;
             }
@@ -457,6 +467,11 @@ public static class SettingsStore
                     s.Providers = AppSettings.CreateDefault().Providers;
                 // H4：旧设置缺字段或显式写了 null 都归一为空列表，保证回退默认关闭、后续保存不丢其它字段。
                 if (s.FallbackProviderIds is null) s.FallbackProviderIds = new();
+                // R106：旧 settings 缺字段（默认 game）或写了非法值，统一规范化后再交给存储路径解析。
+                s.CacheStorageMode = GameStorage.NormalizeMode(s.CacheStorageMode);
+                s.TmStorageMode = GameStorage.NormalizeMode(s.TmStorageMode);
+                s.BackupStorageMode = GameStorage.NormalizeMode(s.BackupStorageMode);
+                GameStorage.ApplySettings(s);
                 States.AddOrUpdate(s, new LoadState
                 {
                     HasBaseline = true,
@@ -481,6 +496,7 @@ public static class SettingsStore
                     Log.Warn("损坏的设置已唯一留档：" + archived);
                     // Load 的历史行为会在恢复默认后落盘默认值；必须在留档成功之后。
                     StorageFiles.WriteTextAtomic(file, JsonSerializer.Serialize(def, Options));
+                    GameStorage.ApplySettings(def);
                     States.AddOrUpdate(def, new LoadState
                     {
                         HasBaseline = true,
@@ -560,6 +576,8 @@ public static class SettingsStore
                 state.HasBaseline = true;
                 state.Blocked = false;
                 state.BaselineJson = JsonSerializer.Serialize(settings, Options);
+                // R106：保存成功后让 Core 的路径解析立即反映新的存储位置设置。
+                GameStorage.ApplySettings(settings);
             }
         }
     }

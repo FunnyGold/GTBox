@@ -1,0 +1,11 @@
+{
+    "status":  "completed",
+    "checks":  {
+                   "three-mode-combos-and-hint-present":  true,
+                   "hint-game-path-or-off":  true,
+                   "mode-labels-visible":  true
+               },
+    "cleanup":  [
+
+                ]
+}

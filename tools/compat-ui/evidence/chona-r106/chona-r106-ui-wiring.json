@@ -1,0 +1,97 @@
+{
+  "verifier": "chona-r106-phase2a-ui-wiring",
+  "build": "external audit Debug 0 errors (2026-12-25 04:45, includes concurrent Phase2B state)",
+  "selftest": {
+    "total": 1576,
+    "passed": 1573,
+    "failed": [
+      "DemoMv 试翻预览",
+      "DemoMv 本次备份与写回",
+      "缓存损坏：Load 不崩且原样留档"
+    ],
+    "r106_checks": "12/12 PASS including must-fix path pin; core-only before Phase2B concurrent edits was 1575/1575",
+    "log": "selftest-r106-debug.log source 2026-12-25 04:45:20"
+  },
+  "newFiles": [
+    "src/GTBox.App/MainViewModel.ProjectFiles.cs",
+    "src/GTBox.App/ProjectFileDialogs.cs",
+    "src/GTBox.App/SelfTest.ProjectFiles.cs",
+    "src/GTBox.Core/Storage/ProjectFiles.cs"
+  ],
+  "mustFix": {
+    "ProjectSnapshot.ProjectPath": "Captured in ProjectSnapshot.Capture via ProjectStore.PathFor; WriteSnapshotJsonGuarded uses pinned path for gate/hash/header/format; Save Format回写 uses actual writtenPath; VM Prepare flush queue before active changes",
+    "TryReadValidProject": "case-insensitive root property lookup, exact signature value",
+    "DisplayTitle": "RegisterGame and ListLegacyProjects/migration use DisplayTitle",
+    "migration": "verify GameId/SourceLang/TargetLang/segments/ContentFingerprint before deleting legacy; unique location tmp"
+  },
+  "uiWired": [
+    "export/import gtbproj handlers",
+    "LoadProjectForSelected/BeginBackgroundSelect RegisterGame+ResolveActive/status/multi-choice dialog",
+    "SwitchTranslationFileAsync manual external .gtbproj + SaveSelection",
+    "CheckLegacyMigrationOnFirstLoad dialog + explicit confirm migration",
+    "status TextBlocks + 36px Switch button; dialogs IDs"
+  ],
+  "notDone": [
+    "CLI Resolve registration/multi-choice non-zero exit",
+    "real Debug H UI/screenshots for Phase2A",
+    "readonly save failure redirect path beyond error text suggestion",
+    "real migration dialog confirmation"
+  ],
+  "realH_unique_autoload": {
+    "build": "04:45 build",
+    "file": "Going Flat.zh-CN.gtbproj",
+    "switch_button_36": true,
+    "segments_loaded": true,
+    "status_uia_after_binding_fix": "not_verified_due_concurrent_build_failure"
+  },
+  "remaining": [
+    "CLI Resolve not wired",
+    "UI dialogs/multi-choice/migration not real-H tested",
+    "readonly save external-save guidance partial",
+    "3 non-R106 selftest failures in Phase2B concurrent state",
+    "final XAML status binding fix not rebuilt after Phase2B edit"
+  ],
+  "final_joint_selftest": {
+    "passed": 1589,
+    "total": 1589,
+    "source": "selftest-20261225-053054.log 05:30:54",
+    "build": "external Debug 0 errors 05:30:49",
+    "fixture_clean": true
+  },
+  "root_cause_4failures": "untracked tests/fixtures/DemoMv/DemoMv.zh-CN.gtbproj auto-loaded by ResolveActive for random GameId; removed stray file; not path-pin; after removal 1589/1589",
+  "production_wiring_done": [
+    "SyncActiveGameStorageFor selected library game: GameStorage.SetActiveGame / ClearActiveGame; MigrateLegacyStorageForGame once preserves old source",
+    "Settings page 3 mode combos 36px + StorageLocationHint + VM properties ApplySettings/SaveSettingsDebounced",
+    "Backup off empty manifest.Id: no LastPatchBackupId write, no backup success claim, write continues",
+    "Real H settings UIA 4 ids present + hint shows root .gtbox paths; migrated cache file exists"
+  ],
+  "remaining_after_wiring": [
+    "Runtime/Server/CLI/Retranslate fixed-context SetActiveGame not wired",
+    "CLI Resolve/registration/nonzero on multiple not implemented",
+    "generic concurrency: global static active can affect background A/B; not fixed",
+    "legacy patch backups require appdata mode/reminder only; no auto fallback",
+    "other Backup.Create empty Id paths not all audited",
+    "real H mode switch/off writeback and final status visible binding not reverified"
+  ],
+  "test_isolation_fixes": [
+    "TestTrialDemo uses temp copy of DemoMv fixture + cleanup",
+    "TestPatchPreview excludes root .gtbproj and .gtbox metadata from game-file diff"
+  ],
+  "cli": {
+    "unique_info_exit": 0,
+    "unique_loaded": "436/436",
+    "multi_info_exit": 1,
+    "multi_printed_candidates": [
+      "One.zh-CN.gtbproj",
+      "Two.zh-CN.gtbproj"
+    ],
+    "not_auto_selected": true,
+    "corrupt_legacy_translate_apply_export_not_smoke_tested": true
+  },
+  "final_wiring": [
+    "Cli.Resolve RegisterGame+GameStorage+ResolveActive; NeedsChoice/Corrupt null+list; legacy fallback warn+unregister",
+    "Runtime/Server/Audit pin SetActiveGame at task start",
+    "SelectedGame setter guards switching if Busy||IsProjectLoading (not host/server state)",
+    "first activation copies legacy patch backups to root\\.gtbox\\patch-backups\\gameId preserving old; no BackupService cross-dir fallback"
+  ]
+}

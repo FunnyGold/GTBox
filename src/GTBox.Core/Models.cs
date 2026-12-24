@@ -138,6 +138,10 @@ public sealed class LibraryTag
 
 public sealed class TranslationProject
 {
+    /// <summary>Round106：.gtbproj 格式签名（gtbox-translation）；旧 .project.json 缺省为 null，仍可读。</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public string? Format { get; set; }
+    /// <summary>.gtbproj 格式版本（当前 1）；仅 .gtbproj 强制签名，旧工程保存为 legacy 时不写 null 字段。</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public int? FormatVersion { get; set; }
     public string? LastPatchBackupId { get; set; }
     public string GameId { get; set; } = "";
     public string GameTitle { get; set; } = "";
