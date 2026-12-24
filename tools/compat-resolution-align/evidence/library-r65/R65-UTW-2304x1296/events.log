@@ -1,0 +1,15 @@
+12:23:35.084 [R65-UTW-2304x1296] H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 sha=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF
+12:23:37.876 [R65-UTW-2304x1296] H PID=5108 main=0xBF0B50 title=GTBox — 游戏翻译工作台
+12:23:39.245 [R65-UTW-2304x1296] 点注入运行 clicked=True aim=2304×1296
+12:24:05.548 [R65-UTW-2304x1296] host ready t+26295ms host=0x20C12 child=0x30C24 pid=23840 cls=UnrealWindow title='UTW_Gothic  '
+12:24:10.483 CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x20C12 child=0x30C24 pid=23840 cls=UnrealWindow initialGetClientRect=1264x686 initialOuter=1264x686 MeasureHost=1280×860 MeasureArea=1264×822 MeasureGame=1264×686
+12:24:11.046 CHECK proxy-SetWindowPos-child-actual-GetClientRect-target=True :: target=2304×1296 actualGetClientRect=2304×1296 outer=2304×1296 original=1264×686 outerOriginal=1264×686 responding=True snaps=[try1: client=2304x1296 outer=2304x1296 at=328,208 responding=True]
+12:24:14.885 [R65-UTW-2304x1296] 真实点 对齐游戏分辨率 clicked=True reason=
+12:24:17.828 CHECK oversized-client-actually-gt-workarea-via-proxy-GetClientRect=True :: targetClient=2304×1296 actualGetClientRect=2304x1296 WorkArea=0,0,1920x1080 Screen=0,0,1920x1080 greaterThanWA=True
+12:24:17.830 CHECK oversized-align-log-detects-self-resize-and-honestly-says-workarea-clamped=True :: selfLog=[[12:24:14] INFO  检测到游戏自行改变分辨率：1520×825 → 2304×1296（当前窗口 2304×1296，宿主上次摆放 1264×686）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。] alignLog=[[12:24:15] INFO  已对齐游戏分辨率：游戏 2304×1296 → 宿主窗口 1868×1080 DIP，面板 1852×1042 DIP（实际 1852×1042px），受工作区限制等比缩放]
+12:24:17.839 CHECK oversized-align-host-rect-entirely-within-WorkArea-centered-no-offscreen=True :: clicked=True hostRect=26,0,1868x1080 WorkArea=0,0,1920x1080 hostWithinWA=True overflow=[L0 T0 R0 B0] centerOffset=0,0 hostCenteredWA=True
+12:24:17.844 CHECK oversized-align-area-aspect-preserved-and-fills-clamped-workarea=True :: areaRect=34,30,1852x1042 areaAspect=1.7774 targetAspect=1.7778 aspectDiff=0.0004 expectedClampedArea=1852×1042 expectedClampedHost=1868×1080 actualHost=1868×1080
+12:24:17.849 CHECK oversized-align-game-inside-host-area-centered-responding-and-child-fits=True :: gameRect=34,30,1852x1042 gameClient=1852x1042 gameAspect=1.7774 inside=True centeredInArea=True samePx=True actualChild=1852x1042 area=1852x1042 gameChildFitsArea=True responding=True
+12:24:22.741 CHECK oversized-align-again-idempotent-same-clamped-geometry=True :: clicked=True host1=1868x1080 host2=1868x1080 area1=1852x1042 area2=1852x1042 game1=1852x1042 game2=1852x1042 child1=1852x1042 child2=1852x1042 inside=True centered=True idemLog=[[12:24:15] INFO  已对齐游戏分辨率：游戏 2304×1296 → 宿主窗口 1868×1080 DIP，面板 1852×1042 DIP（实际 1852×1042px），受工作区限制等比缩放 || [12:24:20] INFO  已对齐游戏分辨率：游戏 2304×1296 → 宿主窗口 1868×1080 DIP，面板 1852×1042 DIP（实际 1852×1042px），受工作区限制等比缩放（已在 1px 内对齐）]
+12:24:23.204 CHECK restore-child-client-original=True :: restoredGetClientRect=1264x686 original=1264×686
+12:24:27.363 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=3241;hostGoneMs=3243;mainForegroundMs=3243;appAlive=True;residualPids=[]

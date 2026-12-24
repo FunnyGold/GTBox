@@ -3,7 +3,7 @@
 $ErrorActionPreference='Stop'
 . 'H:\File\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
 $NoPixels=$true; $AlignText='对齐游戏分辨率'
-$script:OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r52-dynamic-multiengine'
+$script:OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r65-utw-oversized'
 if(-not(Test-Path $script:OutRoot)){ [void](New-Item -ItemType Directory -Force -Path $script:OutRoot) }
 $script:notes=New-Object System.Collections.ArrayList
 function N47([string]$m){ $line=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m; [void]$script:notes.Add($line); Write-Host $line }
@@ -34,3 +34,4 @@ function Save-DesktopFile($path){ try{ Add-Type -AssemblyName System.Drawing; Ad
 function Stop-R47Force($env){ try{ if($env.app -and -not $env.app.HasExited){ Stop-Process -Id $env.pid -Force -ErrorAction SilentlyContinue } }catch{}; Start-Sleep -Milliseconds 250; foreach($p in @(Get-R47Games $env)){ try{ Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }catch{} } }
 function Save-R47Ev($env,$summary){ $summary.events=@($script:notes); $summary.finishedAt=(Get-Date).ToString('o'); $summary.hMeta=$env.hMeta; Save-Json (Join-Path $env.ev 'summary.json') $summary 15; Write-Utf8 (Join-Path $env.ev 'events.log') (($script:notes -join "`n")+"`n"); N47 "[$($env.tag)] SUMMARY status=$($summary.status) error=$($summary.error)" }
 function Ack47($checks,[string]$id,[bool]$ok,[string]$detail){ [void]$checks.Add([ordered]@{id=$id;ok=$ok;detail=$detail}); N47 "CHECK $id=$ok :: $detail" }
+

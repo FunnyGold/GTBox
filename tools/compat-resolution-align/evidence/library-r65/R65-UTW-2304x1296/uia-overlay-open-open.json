@@ -1,0 +1,122 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX · 运行覆盖层",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1162,
+        "top":  205,
+        "width":  364,
+        "height":  11
+    },
+    {
+        "type":  "Text",
+        "name":  "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1162,
+        "top":  216,
+        "width":  364,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  "原生嵌入 · 自定义/未识别引擎（通用文本）",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1162,
+        "top":  236,
+        "width":  364,
+        "height":  11
+    },
+    {
+        "type":  "Text",
+        "name":  "关闭 ×",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1534,
+        "top":  205,
+        "width":  32,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "运行",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1174,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "状态",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1230,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "修改",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1286,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Text",
+        "name":  "日志",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1342,
+        "top":  272,
+        "width":  22,
+        "height":  14
+    },
+    {
+        "type":  "Pane",
+        "name":  "",
+        "aid":  "",
+        "cls":  "ScrollViewer",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1160,
+        "top":  311,
+        "width":  406,
+        "height":  409
+    },
+    {
+        "type":  "Text",
+        "name":  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1160,
+        "top":  735,
+        "width":  406,
+        "height":  12
+    }
+]
