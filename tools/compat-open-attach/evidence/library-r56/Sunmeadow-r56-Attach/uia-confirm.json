@@ -1,0 +1,110 @@
+[
+    {
+        "type":  "Text",
+        "name":  "GTBOX",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  701,
+        "top":  299,
+        "width":  58,
+        "height":  17
+    },
+    {
+        "type":  "Text",
+        "name":  " · 通知",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  764,
+        "top":  301,
+        "width":  41,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "确认",
+        "aid":  "TitleText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  821,
+        "top":  299,
+        "width":  26,
+        "height":  17
+    },
+    {
+        "type":  "Pane",
+        "name":  "检测到正在运行且带调试端口的 Electron 游戏（将附加第一个候选，其余保持运行）：\n1. PID 12296 · 端口 9444 · 页面 app://game/game.html?campaign=sunmeadow-ranch · Sunmeadow Ranch · 启动于 09:30:40\n\n已运行 Electron / CDP：只连接本地调试端口注入运行时译文（可开关），不嵌入窗口、不重写游戏文件、不启动新进程；断开附加不会结束你已经打开的游戏。\n若项目里还没有可用译文，会先只连接（不伪造译文）；日区启动只对 GTBox 新建进程生效，附加已运行 Electron 不适用日区启动。\n确认后将固定只附加上面列出的页面；页面关闭/跳转导致匹配不到时会失败，不会改连其它页面。\n普通双击 / Steam 没有 --remote-debugging-port 调试端口无法事后发现；需以 --remote-debugging-port=NNNN --user-data-dir=… 启动后再附加。\n\n继续附加…？",
+        "aid":  "MessageScroll",
+        "cls":  "ScrollViewer",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  347,
+        "width":  510,
+        "height":  330
+    },
+    {
+        "type":  "Text",
+        "name":  "检测到正在运行且带调试端口的 Electron 游戏（将附加第一个候选，其余保持运行）：\n1. PID 12296 · 端口 9444 · 页面 app://game/game.html?campaign=sunmeadow-ranch · Sunmeadow Ranch · 启动于 09:30:40\n\n已运行 Electron / CDP：只连接本地调试端口注入运行时译文（可开关），不嵌入窗口、不重写游戏文件、不启动新进程；断开附加不会结束你已经打开的游戏。\n若项目里还没有可用译文，会先只连接（不伪造译文）；日区启动只对 GTBox 新建进程生效，附加已运行 Electron 不适用日区启动。\n确认后将固定只附加上面列出的页面；页面关闭/跳转导致匹配不到时会失败，不会改连其它页面。\n普通双击 / Steam 没有 --remote-debugging-port 调试端口无法事后发现；需以 --remote-debugging-port=NNNN --user-data-dir=… 启动后再附加。\n\n继续附加…？",
+        "aid":  "MessageText",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  705,
+        "top":  347,
+        "width":  510,
+        "height":  330
+    },
+    {
+        "type":  "Button",
+        "name":  "取消",
+        "aid":  "CancelButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1035,
+        "top":  699,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "取消",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1066,
+        "top":  710,
+        "width":  24,
+        "height":  15
+    },
+    {
+        "type":  "Button",
+        "name":  "确定",
+        "aid":  "OkButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1129,
+        "top":  699,
+        "width":  86,
+        "height":  36
+    },
+    {
+        "type":  "Text",
+        "name":  "确定",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1160,
+        "top":  710,
+        "width":  24,
+        "height":  15
+    }
+]
