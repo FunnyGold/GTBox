@@ -1,0 +1,45 @@
+{
+    "H":  "1.87.69+fb2a9fd1ed81ec4167949f7f3c50b838da24f99a",
+    "sha":  "92F0E7E360FEB51D2098C434696AEE405D33EBE93E8EE33D5147D25D6EB0D1B5",
+    "rootPid":  34144,
+    "pidsPre":  [
+                    10192,
+                    25020,
+                    27688,
+                    34144
+                ],
+    "pidsAfterAttach":  [
+                            10192,
+                            25020,
+                            27688,
+                            34144
+                        ],
+    "electronWindowTitle":  "Sunmeadow Ranch",
+    "domBefore":  "{\"hasGtbox\":\"undefined\",\"statsFn\":\"undefined\",\"installed\":null,\"enabled\":null,\"installedFlag\":null,\"hits\":null,\"sentenceHits\":null,\"uiHits\":null,\"looked\":null,\"dictType\":\"object\",\"dictSize\":0,\"docTitle\":\"Sunmeadow Ranch\",\"ready\":\"complete\",\"bodyLen\":256,\"bodyStart\":\"SUNMEADOW RANCH\\nBuilding the village\\n17:12\\nGolden Hour\\nCONTROLS\\nWASD\\nMove\\nShift\\nRun\\nSpace\\nTalk / Confirm\\nF\\nEnter\\nChoose an answer\\nQ\\nE\\nRotate camera\\nZ\\nX\\nZoom (or wheel)\\nN\\nTab\\nWorld map\\nT\\nTime of day\\nR\\nWeather\\nP\\nPhoto mode\\nM\\nMusic\\nDebug panel\\nH\\nHide controls\",\"containsPrefix\":false,\"counts\":{\"【GT测试】\":0,\"阳光牧场\":0,\"春春丸\":0},\"prefixContext\":\"\",\"htmlContainsSunmeadow\":true,\"htmlContainsTranslation\":false}",
+    "domAfter":  "{\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"installed\":true,\"enabled\":true,\"installedFlag\":true,\"hits\":12,\"sentenceHits\":4,\"uiHits\":4,\"looked\":846,\"dictType\":\"object\",\"dictSize\":12,\"docTitle\":\"Sunmeadow Ranch\",\"ready\":\"complete\",\"bodyLen\":249,\"bodyStart\":\"【GT测试】阳光牧场标题\\n【GT测试】你的农场\\n08:00\\nMorning\\nN\\n【GT测试】春春丸开发 · v0.38.2版\\n【GT测试】阳光牧场标题\\n【GT测试】感谢游玩\\n【GT测试】Sunmeadow Ranch 由独立开发者制作。【GT测试】每次更新、每个场景、每个新功能都在业余时间完成。\\n【GT测试】在 Patreon 关注开发，第一时间看到更新，并帮助改善制作游戏的硬件。\\n【GT测试】赞助开发者\\n【GT测试】继续游戏\\nwww.patreon.com/c/ChunchunmaruDev\",\"containsPrefix\":true,\"counts\":{\"【GT测试】\":10,\"阳光牧场\":2,\"春春丸\":1},\"prefixContext\":\"【GT测试】阳光牧场标题\\n【GT测试】你的农场\\n08:00\\nMorning\\nN\\n【GT测试】春春丸开发 · v0.38.2版\\n【GT测试】阳光牧场标题\\n【GT测试】感谢游玩\\n【GT测试】Sunmeadow Ranch 由独立开发者制作。【GT测试】每次更新、每个场景、每个新功能都在业余时间完成。\\n【GT测试】在 Patreon 关注开发，第一时间看到更新，并帮助改善制作游戏的硬件。\\n【GT测试】赞助开发者\\n【GT测试】继续游戏\\nwww.patreon.com/c/Chunch\",\"htmlContainsSunmeadow\":true,\"htmlContainsTranslation\":true}",
+    "overlayAfterNames":  [
+                              "GTBOX · 运行覆盖层",
+                              "Sunmeadow Ranch",
+                              "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）",
+                              "关闭 ×",
+                              "运行",
+                              "状态",
+                              "修改",
+                              "日志",
+                              "运行时翻译：开（点击关闭）",
+                              "运行时统计",
+                              "截图",
+                              "断开附加",
+                              "关闭工具栏",
+                              "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                          ],
+    "appliedClicked":  false,
+    "overlayStatus":  "installed/enabled",
+    "disconnect":  "yes=False goneMs=8315 pidsSame=True rootAlive=True windowVisible=True",
+    "afterHOtherElectron":  [
+                                10192,
+                                25020,
+                                27688
+                            ],
+    "finishedAt":  "2026-12-24T21:36:26.2165526+08:00"
+}

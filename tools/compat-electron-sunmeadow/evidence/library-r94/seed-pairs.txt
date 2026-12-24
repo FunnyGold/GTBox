@@ -1,0 +1,244 @@
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=0
+
+ORIGINAL='SUNMEADOW RANCH'
+TRANSLATED=【GT测试】阳光牧场标题
+KIND=message LOCATOR=2
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=30
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=121
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=203
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=295
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=374
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=604
+
+ORIGINAL='Your farm'
+TRANSLATED=【GT测试】你的农场
+KIND=message LOCATOR=605
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=606
+
+ORIGINAL='SUNMEADOW RANCH'
+TRANSLATED=【GT测试】阳光牧场标题
+KIND=message LOCATOR=610
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=992
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=998
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=1002
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=1006
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=1014
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=1017
+
+ORIGINAL='Your farm'
+TRANSLATED=【GT测试】你的农场
+KIND=message LOCATOR=1018
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=1038
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=1416
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=2617
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=2699
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=2794
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=2893
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=2989
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=3081
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=3177
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=3261
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=3351
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=3874
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=4080
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=4231
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=4389
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=4519
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=4520
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=4689
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=4703
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=4784
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=4976
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5090
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5182
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5326
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5440
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5525
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5612
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5705
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5832
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=5982
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=6167
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=6822
+
+ORIGINAL='Chunchunmaru Dev'
+TRANSLATED=【GT测试】春春丸开发
+KIND=message LOCATOR=6823
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=message LOCATOR=6909
+
+ORIGINAL='Sunmeadow Ranch'
+TRANSLATED=【GT测试】阳光牧场
+KIND=runtime LOCATOR=html:1
+
+ORIGINAL='Loading'
+TRANSLATED=【GT测试】载入中
+KIND=runtime LOCATOR=html:3
+
+ORIGINAL='Continue'
+TRANSLATED=【GT测试】继续游戏
+KIND=message LOCATOR=manual-1
+
+ORIGINAL='Support on Patreon'
+TRANSLATED=【GT测试】赞助开发者
+KIND=message LOCATOR=manual-2
+
+ORIGINAL='Thank you for playing!'
+TRANSLATED=【GT测试】感谢游玩
+KIND=message LOCATOR=manual-3
+
+ORIGINAL='A GAME BY CHUNCHUNMARU DEV · v0.38.2'
+TRANSLATED=【GT测试】春春丸开发 · v0.38.2版
+KIND=message LOCATOR=manual-4
+
+ORIGINAL='Sunmeadow Ranch is made by a solo developer.'
+TRANSLATED=【GT测试】Sunmeadow Ranch 由独立开发者制作。
+KIND=message LOCATOR=manual-5
+
+ORIGINAL='Every update, every scene and every new feature is built in my spare time.'
+TRANSLATED=【GT测试】每次更新、每个场景、每个新功能都在业余时间完成。
+KIND=message LOCATOR=manual-6
+
+ORIGINAL='Follow the development on Patreon to see the newest updates first, and to help fund better hardware for making this game — and the ones after it.'
+TRANSLATED=【GT测试】在 Patreon 关注开发，第一时间看到更新，并帮助改善制作游戏的硬件。
+KIND=message LOCATOR=manual-7
+
