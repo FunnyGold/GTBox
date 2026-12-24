@@ -1,0 +1,18 @@
+verifier=library-r59-electron-fail-ux-h18766
+status=completed
+startedAt=2026-12-24T10:09:44.8924459+08:00
+finishedAt=2026-12-24T10:10:18.9862980+08:00
+H.productVersion=1.87.66+7d2e0cfabe26ac021a5c87b3d60f43ce16a04088
+H.sha256=30849C1B7E9C1FA162EDC798F3AA49EA2708287EC19295861AFD5A615223F277
+port=9555
+game=Sunmeadow Ranch
+appPid=4252
+ownElectronRootPid=14220
+ownElectronWindowHwnd=0x590B12
+confirmClicked=confirm-ok-clicked-after-target-exited=True :: ok=True clickMs=16
+electronExitBeforeConfirmMs=254
+overlayFirstMs=0
+overlayGoneAtMs=-1
+checksFile=checks.txt
+eventsFile=events.log
+summaryLogs=overlay-observation.txt/overlay-first-names.txt/overlay-failure-names.txt/overlay-log-tab.txt

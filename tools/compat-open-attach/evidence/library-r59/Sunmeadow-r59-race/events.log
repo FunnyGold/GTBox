@@ -1,0 +1,20 @@
+10:09:44.853 seed copied 3.47MB
+10:09:45.958 R59 race start H=1.87.66+7d2e0cfabe26ac021a5c87b3d60f43ce16a04088 SHA=30849C1B7E9C1FA162EDC798F3AA49EA2708287EC19295861AFD5A615223F277 out=H:\File\DeepSeek\gtbox-audit-20261224\r59-electron-fail-ux-h18766 port=9555 seed=True size=3473564
+10:09:50.685 H PID=4252 main=0xC109B8 title=GTBox — 游戏翻译工作台
+10:09:50.816 start own Electron(ported) rootPID=14220 args='--remote-debugging-port=9555 --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r59-electron-fail-ux-h18766\work\Sunmeadow-r59-race\userdata-ported"'
+10:09:52.624 Electron window hwnd=0x590B12 title='Sunmeadow Ranch' rect=160,90,1600,900 pids=[1788,14220,20524,21112]
+10:09:53.108 clicked AttachButton=True
+10:09:57.370 confirm dialog cls=HwndWrapper[GTBox;;b2607d7f-ec52-4768-8e29-d62a009f32ea] title=GTBox isConfirm=True hasPID=True hasPort=True page=True
+10:09:58.380 external PostMessage WM_CLOSE to own Electron hwnd=0x590B12 posted=True -> electronGoneMs=254 remaining=[]
+10:09:58.401 clicked confirm 确定=True after target exited (clickMs=16)
+10:10:14.620 after confirm observation totalMs=16216 overlayEver=True overlayFirstMs=0 overlayGoneAtMs=-1 firstNamesMs=0 hAlive=True hResponding=True mainVisible=True newElectronPids=[] otherDialogs=[]
+10:10:14.876 overlayFailureTextSeen=False overlayEver=True overlayStillVisible=True overlayGoneAtMs=-1 firstNames=[GTBOX · 运行覆盖层 | Sunmeadow Ranch | 显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：尚未就绪 | 运行时统计 | 截图 | 断开附加 | 关闭工具栏 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+10:10:17.767 clicked overlay close pattern=^关闭工具栏$
+10:10:18.504 overlay close confirm cls=#32770 buttonsAck=True text=[是(Y) || 否(N) || 附加失败：当前未建立 CDP 连接，也不会启动、结束或改动任何游戏进程。
+
+确定关闭悬浮工具栏吗？]
+10:10:18.752 overlay close result gone=True afterMs=147
+10:10:18.950 final after race: overlayVisible=False closedByUs=True closeGoneMs=147 HAlive=True HResponding=True mainVisible=True mainForeground=True logTabRead=True ownElectronResidual=[]
+10:10:18.982 hostlog bytes=257 lines=2
+10:10:19.400 cleanup H PID=4252
+10:10:20.831 final cleanup gtbox=[] electron=[]
