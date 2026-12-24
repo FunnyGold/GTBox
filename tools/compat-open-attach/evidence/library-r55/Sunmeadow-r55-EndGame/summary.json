@@ -1,0 +1,136 @@
+{
+    "verifier":  "library-r55-electron-selflaunch-oldpath",
+    "action":  "EndGame",
+    "seedSegments":  12998,
+    "seedTranslatedNonEmpty":  61,
+    "seedGameId":  "b4c6a973c4d3b1de6d884b4e5ff12497",
+    "seedDst":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r55-electron-oldpath\\work\\Sunmeadow-r55-EndGame\\data\\projects\\b07ed42e5377222ebb25b98a418a035c.project.json",
+    "seedBytes":  3473564,
+    "hostExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe",
+    "port":  9444,
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r55-electron-oldpath\\work\\Sunmeadow-r55-EndGame\\data",
+    "startedAt":  "2026-12-24T09:19:27.355+08:00",
+    "checks":  {
+                   "oldpath-overlay-has-endgame-close-toolbar-not-disconnect":  true,
+                   "oldpath-overlay-runtime-translation-on-and-stats":  true,
+                   "oldpath-H-selflaunched-electron-with-debug-port":  true,
+                   "oldpath-CDP-seed-dict-nonempty-installed-enabled-hits-gt0":  true,
+                   "oldpath-hostlog-selflaunch-attach-or-inject":  false,
+                   "oldpath-endgame-confirm-and-own-electron-tree-all-gone":  true,
+                   "oldpath-endgame-H-alive-main-visible":  true
+               },
+    "events":  [
+                   "09:19:32.239 H Debug PID=11708 main=0x8A09B2",
+                   "09:19:32.679 点击注入运行=True",
+                   "09:19:33.502 H已自启Electron root PID=3064 port=52232 cmd=\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --remote-debugging-port=52232",
+                   "09:19:34.667 自启Electron窗口 hwnd=0x90068A title=\u0027Sunmeadow Ranch\u0027 rect=160,90,1600,900 pids=[1604,3064,9500,12528]",
+                   "09:19:37.795 overlay可见=True 名字含结束游戏=True 含关闭工具栏=True 含断开附加=False 翻译动作=运行时翻译：开（点击关闭） | 运行时统计 | 结束游戏 | 关闭工具栏",
+                   "09:19:38.516 CDP注入后: {\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":true,\"installed\":true,\"hits\":5,\"sentenceHits\":0,\"subHits\":0,\"uiHits\":0,\"looked\":496,\"enNodes\":261,\"enHits\":5,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"} (port=52232)",
+                   "09:19:39.048 主日志key: ",
+                   "09:19:39.061 隔离home顶层目录(证实Electron用户数据重定向audit临时): ",
+                   "09:19:39.564 点击overlay结束游戏=True",
+                   "09:19:40.453 结束游戏确认 cls=#32770 buttons=[] ack=True text=[是(Y) || 否(N) || 结束游戏进程？]",
+                   "09:19:41.574 结束游戏后 allOwnElectronGoneMs=236 residualPids=[] appAlive=True mainVisible=True overlayGone=True",
+                   "09:19:41.590 cleanup H PID=11708"
+               ],
+    "appPid":  11708,
+    "mainHwnd":  "0x8A09B2",
+    "pidsBefore":  [
+                       1604,
+                       3064,
+                       9500,
+                       12528
+                   ],
+    "preGame":  {
+                    "rootPid":  3064,
+                    "port":  52232,
+                    "hwnd":  "0x90068A",
+                    "title":  "Sunmeadow Ranch",
+                    "rect":  [
+                                 160,
+                                 90,
+                                 1600,
+                                 900
+                             ],
+                    "commandLine":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --remote-debugging-port=52232"
+                },
+    "overlayNames":  [
+                         "GTBOX · 运行覆盖层",
+                         "Sunmeadow Ranch",
+                         "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+                         "关闭 ×",
+                         "运行",
+                         "状态",
+                         "修改",
+                         "日志",
+                         "运行时翻译：开（点击关闭）",
+                         "运行时统计",
+                         "截图",
+                         "结束游戏",
+                         "关闭工具栏",
+                         "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                     ],
+    "overlayGtVisible":  true,
+    "overlayGtRect":  [
+                          1308,
+                          175,
+                          430,
+                          560
+                      ],
+    "cdpAfterInject":  "{\"hasGtbox\":\"object\",\"statsFn\":\"function\",\"enabled\":true,\"installed\":true,\"hits\":5,\"sentenceHits\":0,\"subHits\":0,\"uiHits\":0,\"looked\":496,\"enNodes\":261,\"enHits\":5,\"dictType\":\"object\",\"dictSize\":12,\"title\":\"Sunmeadow Ranch\"}",
+    "cdpAfterInjectParsed":  {
+                                 "hasGtbox":  "object",
+                                 "statsFn":  "function",
+                                 "enabled":  true,
+                                 "installed":  true,
+                                 "hits":  5,
+                                 "sentenceHits":  0,
+                                 "subHits":  0,
+                                 "uiHits":  0,
+                                 "looked":  496,
+                                 "enNodes":  261,
+                                 "enHits":  5,
+                                 "dictType":  "object",
+                                 "dictSize":  12,
+                                 "title":  "Sunmeadow Ranch"
+                             },
+    "hostLogFull":  [
+                        "[09:19:31] INFO  列表只显示前 3000 条（当前筛选共 12998 条）；请用搜索缩小范围"
+                    ],
+    "hostLogKey":  [
+
+                   ],
+    "isolatedHomeRoaming":  [
+                                "Sunmeadow Ranch"
+                            ],
+    "isolatedHomeLocal":  [
+
+                          ],
+    "endConfirmText":  "是(Y) || 否(N) || 结束游戏进程？",
+    "endConfirmButtons":  [
+
+                          ],
+    "endgame":  {
+                    "confirmShown":  true,
+                    "confirmAck":  true,
+                    "allOwnElectronGoneMs":  236,
+                    "residualPids":  [
+
+                                     ],
+                    "appAlive":  true,
+                    "mainVisible":  true,
+                    "overlayGone":  true
+                },
+    "status":  "completed",
+    "afterHExitRootAlive":  false,
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalElectron":  [
+
+                                      ]
+                },
+    "finishedAt":  "2026-12-24T09:19:43.834+08:00"
+}
