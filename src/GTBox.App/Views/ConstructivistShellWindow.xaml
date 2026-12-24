@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.72" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.73" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -883,8 +883,6 @@
                             </StackPanel>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,30,0,0">
-                            <Button Command="{Binding AuditResidueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="漏翻检查" Foreground="#17140F"/></Button>
-                            <Button Command="{Binding TrialCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="试翻一段" Foreground="#17140F"/></Button>
                             <Button Command="{Binding ImportTranslationCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"
                                     ToolTip="统一导入译文：自动识别 CSV / JSONL / 分片 CSV / JSON / 资产包 .gtbpack / 汉化补丁 .gtboxpatch（兼容旧 .zip），确认或手选格式后导入当前项目" AutomationProperties.AutomationId="ImportTranslationButton" AutomationProperties.Name="导入译文">
                                 <TextBlock Text="导入译文" Foreground="#17140F" FontWeight="Bold"/>
@@ -918,6 +916,12 @@
                             </Button>
                             <Button x:Name="RetranslateButton" Click="OnRetranslateClick" Style="{StaticResource CButtonPaper}" Foreground="#C8251C" Margin="0,0,8,8" ToolTip="重新翻译已有译文：勾选/按住 Ctrl、Shift 可只重译所选；未选择时按当前筛选范围重译。会先备份项目并快照旧译文，失败/停止保留旧译文，可能消耗额度。" AutomationProperties.AutomationId="RetranslateButton" AutomationProperties.Name="重新翻译">
                                 <TextBlock x:Name="RetranslateButtonLabel" Text="重新翻译…" Foreground="#C8251C" FontWeight="Bold"/>
+                            </Button>
+                            <Button Command="{Binding AuditResidueCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="漏翻检查：扫描当前项目里残留的未译 / 漏翻条目（只检查并列出，不自动写回）" AutomationProperties.AutomationId="AuditResidueButton" AutomationProperties.Name="漏翻检查">
+                                <TextBlock Text="漏翻检查" Foreground="#17140F"/>
+                            </Button>
+                            <Button Command="{Binding TrialCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0" ToolTip="试翻一段：先用少量条目试翻预览效果，确认质量后再开始整项目翻译" AutomationProperties.AutomationId="TrialTranslateButton" AutomationProperties.Name="试翻一段">
+                                <TextBlock Text="试翻一段" Foreground="#17140F"/>
                             </Button>
                             <TextBlock Text="{Binding TranslationTaskStateText}" Foreground="#6E6758" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,8,8" MaxWidth="220" TextTrimming="CharacterEllipsis" ToolTip="{Binding TranslationTaskStateText}" AutomationProperties.Name="翻译任务状态"/>
                         </WrapPanel>
@@ -2075,6 +2079,63 @@
                                             <Button Command="{Binding OpenLogFolderCommand}" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,0,8,0"><TextBlock Text="打开日志目录" Foreground="#17140F" FontWeight="Bold"/></Button>
                                             <Button Click="OnCopyDiagnosticsClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F"><TextBlock Text="复制诊断信息" Foreground="#17140F" FontWeight="Bold"/></Button>
                                         </StackPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Round105：实际使用并核实的开源组件/许可证/用途/真实上游地址；WebView2 为专有组件，单独诚实说明不列为开源。 -->
+                                <Border x:Name="OpenSourceComponentsCard" Background="#F5EEE0" BorderBrush="#17140F" BorderThickness="2" Padding="16,14" Margin="0,8,0,0"
+                                        AutomationProperties.AutomationId="OpenSourceComponentsCard" AutomationProperties.Name="开源组件">
+                                    <StackPanel>
+                                        <TextBlock Text="OPEN SOURCE · 开源组件" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
+                                        <TextBlock Text="GTBox 使用下列开源组件；版本/许可证/用途/上游地址如下（仅列实际使用并经核实的组件）。" Foreground="#6E6758" FontSize="11" Margin="0,5,0,0" TextWrapping="Wrap"/>
+
+                                        <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text=".NET 10 Runtime / WPF — MIT" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
+                                                <TextBlock Text="用途：GTBox 运行时 / 桌面 UI" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://github.com/dotnet/runtime" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://github.com/dotnet/wpf" Foreground="#17140F" FontSize="11" Margin="0,1,0,0" TextWrapping="Wrap"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                    <Button Content="打开 .NET Runtime" Tag="https://github.com/dotnet/runtime" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,0,6,0" ToolTip="https://github.com/dotnet/runtime" AutomationProperties.AutomationId="OpenSourceDotnetRuntimeButton" AutomationProperties.Name="打开 .NET Runtime 上游"/>
+                                                    <Button Content="打开 WPF" Tag="https://github.com/dotnet/wpf" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" ToolTip="https://github.com/dotnet/wpf" AutomationProperties.AutomationId="OpenSourceDotnetWpfButton" AutomationProperties.Name="打开 WPF 上游"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="System.Drawing.Common 10.0.0 — MIT" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
+                                                <TextBlock Text="用途：图标 / 图像处理" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://github.com/dotnet/winforms" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                <Button Content="打开项目主页" Tag="https://github.com/dotnet/winforms" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="NuGet projectUrl：https://github.com/dotnet/winforms" AutomationProperties.AutomationId="OpenSourceSystemDrawingButton" AutomationProperties.Name="打开 System.Drawing.Common 上游"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="ZstdSharp.Port 0.9.1 — MIT" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
+                                                <TextBlock Text="用途：Zstandard 解压（Godot 等资源）" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://github.com/oleg-st/ZstdSharp" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                <Button Content="打开项目主页" Tag="https://github.com/oleg-st/ZstdSharp" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="nuget projectUrl：https://github.com/oleg-st/ZstdSharp" AutomationProperties.AutomationId="OpenSourceZstdSharpButton" AutomationProperties.Name="打开 ZstdSharp.Port 上游"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="LLVM libunwind（来自 LLVM-MinGW 工具链，静态链接进 own-locale x64/x86 gtbox_locale_hook.dll）— Apache-2.0 WITH LLVM-exception" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
+                                                <TextBlock Text="用途：own-locale 原生栈回溯 / 异常展开支持" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://github.com/llvm/llvm-project/tree/main/libunwind" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                <Button Content="打开 libunwind 源码目录" Tag="https://github.com/llvm/llvm-project/tree/main/libunwind" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://github.com/llvm/llvm-project/tree/main/libunwind" AutomationProperties.AutomationId="OpenSourceLibunwindButton" AutomationProperties.Name="打开 LLVM libunwind 上游"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="Microsoft Edge WebView2 SDK/Runtime：微软专有组件（按 Microsoft 许可，不是开源组件）" Foreground="#17140F" FontSize="11" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://learn.microsoft.com/microsoft-edge/webview2/" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                <Button Content="打开 WebView2 文档" Tag="https://learn.microsoft.com/microsoft-edge/webview2/" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://learn.microsoft.com/microsoft-edge/webview2/" AutomationProperties.AutomationId="OpenSourceWebView2Button" AutomationProperties.Name="打开 Microsoft Edge WebView2 文档"/>
+                                            </StackPanel>
+                                        </Border>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>

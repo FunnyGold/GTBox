@@ -1,0 +1,58 @@
+{
+  "verifier": "chona-r105-move-buttons-opensource",
+  "selftest": "1564/1564 PASS (source 2026-12-25 02:54:13)",
+  "diff": "ConstructivistShellWindow.xaml +65/-2; ConstructivistShellWindow.xaml.cs +10; 2 files +75/-2 (approx; see git diff)",
+  "realH": {
+    "status": "completed",
+    "checks": {
+      "audit-trial-right-of-retranslate-same-row": true,
+      "audit-trial-not-in-header-high-row": true,
+      "header-keeps-import-export-extract": true,
+      "status-after-trial": true,
+      "about-opensource-card-visible": true,
+      "about-four-components-licenses": true,
+      "about-urls-and-webview2-note": true,
+      "about-open-buttons": true,
+      "about-nav-clicked": true
+    },
+    "buttons": [
+      {
+        "aid": "TrialTranslateButton",
+        "left": 1038,
+        "top": 272,
+        "width": 84,
+        "height": 36
+      },
+      {
+        "aid": "ExtractTextButton",
+        "left": 1486,
+        "top": 200,
+        "width": 84,
+        "height": 36
+      },
+      {
+        "aid": "RetranslateButton",
+        "left": 842,
+        "top": 268,
+        "width": 96,
+        "height": 36
+      },
+      {
+        "aid": "AuditResidueButton",
+        "left": 946,
+        "top": 272,
+        "width": 84,
+        "height": 36
+      },
+      {
+        "aid": "ExportTranslationButton",
+        "left": 1394,
+        "top": 200,
+        "width": 84,
+        "height": 36
+      }
+    ],
+    "aboutNamesCount": 130,
+    "error": null
+  }
+}

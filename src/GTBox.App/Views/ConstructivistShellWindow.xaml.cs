@@ -1724,6 +1724,16 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
 
     private void OnOpenGitHubIssuesClick(object sender, RoutedEventArgs e) => OpenExternalUrl("https://github.com/FunnyGold/GTBox/issues");
 
+    /// <summary>Round105：开源组件卡片各上游地址打开按钮（Tag=URL；不自动打开，失败提示）。</summary>
+    private void OnOpenOpenSourceClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string url } && !string.IsNullOrWhiteSpace(url))
+        {
+            try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+            catch (Exception ex) { ThemedDialog.Error(this, "打开链接失败：" + ex.Message); }
+        }
+    }
+
     private void OpenExternalUrl(string url)
     {
         try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
