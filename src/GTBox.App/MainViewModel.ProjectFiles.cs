@@ -11,6 +11,8 @@ public partial class MainViewModel
     private string _translationFileStatusText = "未选择翻译文件";
     private string _translationFileStatusTooltip = "";
     private bool _legacyMigrationChecked;
+    private bool _suppressAutoRestoreUntilMigration;
+    private string? _deferredLastGameId;
     private readonly HashSet<string> _unmigratedLegacyGameIds = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _storageMigratedGameIds = new(StringComparer.OrdinalIgnoreCase);
 
@@ -106,6 +108,10 @@ public partial class MainViewModel
     {
         if (_legacyMigrationChecked) return;
         _legacyMigrationChecked = true;
+        // Round106：Loaded 模态期间禁止 RestoreLast 抢跑设置 SelectedGame/异步NotFound；记录延迟恢复 id，待迁移/通知结束后统一重载。
+        _suppressAutoRestoreUntilMigration = true;
+        var migratedGames = new List<(GameEntry Game, string Target)>();
+        var migratedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         try
         {
             var all = ProjectFileService.ListLegacyProjects(Games);
@@ -115,7 +121,6 @@ public partial class MainViewModel
             if (go == true)
             {
                 var res = ProjectFileService.MigrateLegacyProjects(Games, candidates.Select(c => c.LegacyPath), confirm: true);
-                var migratedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var it in res.Items)
                 {
                     var info = candidates.FirstOrDefault(c => string.Equals(c.LegacyPath, it.LegacyPath, StringComparison.OrdinalIgnoreCase));
@@ -129,6 +134,7 @@ public partial class MainViewModel
                             // 迁移成功当次会话即刷新注册/active，避免用户再点游戏时仍走旧状态/未找到。
                             if (mg is not null && !string.IsNullOrWhiteSpace(it.TargetPath))
                             {
+                                migratedGames.Add((mg, it.TargetPath!));
                                 ProjectFileService.RegisterGame(mg);
                                 ProjectStore.SetActiveProjectPath(mg.Id, it.TargetPath);
                             }
@@ -138,11 +144,6 @@ public partial class MainViewModel
                     {
                         if (info is not null) _unmigratedLegacyGameIds.Add(info.GameId);
                     }
-                }
-                if (SelectedGame is { } sg && migratedIds.Contains(sg.Id) && !Busy && !IsProjectLoading)
-                {
-                    if (_loadProjectsInBackground && _uiDispatcher is not null) BeginBackgroundSelect(sg);
-                    else LoadProjectForSelected();
                 }
                 var sb = new System.Text.StringBuilder();
                 sb.AppendLine($"旧工程迁移完成：成功 {res.Migrated}，冲突 {res.Conflicts}，失败 {res.Failed}。");
@@ -156,6 +157,40 @@ public partial class MainViewModel
             }
         }
         catch (Exception ex) { GTBox.Core.Log.Warn("旧工程迁移检查失败：" + ex.Message); }
+        finally
+        {
+            _suppressAutoRestoreUntilMigration = false;
+            // 迁移/通知（Ui.Info 模态）全部结束后，再刷新注册/active 并恢复 LastGameId 或强制重载已迁移的当前游戏；即使旧 IsProjectLoading=true 也会由 BeginBackgroundSelect 取消旧 task 重开。
+            foreach (var (mg, target) in migratedGames)
+            {
+                try
+                {
+                    ProjectFileService.RegisterGame(mg);
+                    ProjectStore.SetActiveProjectPath(mg.Id, target);
+                    _unmigratedLegacyGameIds.Remove(mg.Id);
+                }
+                catch (Exception ex) { GTBox.Core.Log.Warn("刷新迁移后工程注册失败：" + ex.Message); }
+                OnPropertyChanged(nameof(TranslationFileStatusText));
+            }
+            var deferred = _deferredLastGameId;
+            _deferredLastGameId = null;
+            var targetGame = SelectedGame
+                ?? Games.FirstOrDefault(g => !string.IsNullOrWhiteSpace(deferred) && string.Equals(g.Id, deferred, StringComparison.OrdinalIgnoreCase))
+                ?? Games.FirstOrDefault(g => string.Equals(g.Id, Settings.LastGameId, StringComparison.OrdinalIgnoreCase));
+            if (targetGame is not null)
+            {
+                if (SelectedGame is null)
+                {
+                    SelectedGame = targetGame; // 正常路径：迁移后首次 RestoreLast，走 Prepare→ResolveActive→记住选择/自动读取
+                }
+                else if (migratedIds.Contains(targetGame.Id) || string.Equals(SelectedGame.Id, targetGame.Id, StringComparison.OrdinalIgnoreCase))
+                {
+                    // 已加载的旧状态/迁移前抢跑的 NotFound：强制重新装载（后台模式 BeginBackgroundSelect 自增 version+取消旧任务/释放旧Busy租约）。
+                    if (_loadProjectsInBackground && _uiDispatcher is not null) BeginBackgroundSelect(targetGame);
+                    else LoadProjectForSelected();
+                }
+            }
+        }
     }
 
     /// <summary>加载当前所选游戏前解析/注册权威工程；返回 false 表示不加载（未找到/损坏/多份取消），Project 应为 null。</summary>

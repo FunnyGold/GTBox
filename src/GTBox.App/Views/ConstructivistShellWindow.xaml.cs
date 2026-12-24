@@ -1428,6 +1428,20 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
         if (sender is ListBox { SelectedItem: LibraryCard card }) _vm.SelectedGame = card.Game;
     }
 
+    /// <summary>Round106：同卡已选中时 ListBox 不再触发 SelectionChanged；若当前 Project 为空/空闲，点击同卡显式走 VM 的重试加载路径（不拦截卡片按钮）。</summary>
+    private void OnLibraryListPreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (_vm.SelectedGame is null || _vm.Project is not null || _vm.Busy || _vm.IsProjectLoading) return;
+        DependencyObject? d = e.OriginalSource as DependencyObject;
+        while (d is not null && d is not ListBoxItem)
+        {
+            if (d is Button) return;
+            d = VisualTreeHelper.GetParent(d);
+        }
+        if (d is ListBoxItem { DataContext: LibraryCard card } && ReferenceEquals(card.Game, _vm.SelectedGame))
+            _vm.SelectedGame = card.Game; // same reference：VM SelectedGame setter 的 Project==null 空闲重试分支
+    }
+
     private void OnOpenTranslationForSelectedClick(object sender, RoutedEventArgs e)
     {
         if (_vm.HasGame) _vm.PageIndex = 1;

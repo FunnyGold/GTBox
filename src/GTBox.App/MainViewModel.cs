@@ -229,6 +229,8 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             // 大项目 JSON 同步解析可达数十 MB，不放在窗口构造前阻塞首帧；窗口显示后再恢复上次选中。
             void RestoreLast()
             {
+                // Round106：Loaded 的旧工程确认模态期间 ApplicationIdle 可能抢跑；先记下 LastGameId，待模态结束/迁移完成后恢复。
+                if (_suppressAutoRestoreUntilMigration) { _deferredLastGameId = lastId; return; }
                 // 延后恢复期间用户可能已经自己点了别的游戏：绝不覆盖用户的新选择。
                 if (SelectedGame is null) SelectedGame = Games.FirstOrDefault(g => g.Id == lastId);
             }
@@ -774,10 +776,11 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 }
                 return;
             }
-            // Round106：跨游戏active安全——有翻译/保存/加载等后台任务进行中时禁止切换，避免后台任务把A的缓存/TM/备份写到B或切换全局GameStorage。
-            if (_selectedGame is not null && !ReferenceEquals(_selectedGame, value) && (Busy || IsProjectLoading))
-            {
-                Ui.Info("当前有翻译、保存或项目加载等后台任务正在进行；请先停止/等待完成后再切换游戏，避免后台任务与当前游戏存储串写。");
+        // Round106：跨游戏active安全——后台任务、运行中的内嵌宿主或本机翻译服务活跃时禁止切换，避免全局存储上下文被切到另一游戏。
+        var runningHost = RuntimeHostWindow.OpenWindows.Count > 0 || NativeHostWindow.AnyOpenHost;
+        if (_selectedGame is not null && !ReferenceEquals(_selectedGame, value) && (Busy || IsProjectLoading || runningHost || LocalServerRunning))
+        {
+            Ui.Info("当前有翻译、保存、项目加载、内嵌宿主或本机翻译服务正在运行；请先停止/关闭并等待完成后再切换游戏，避免后台任务与当前游戏存储串写。");
                 OnPropertyChanged(nameof(SelectedGame));
                 return;
             }

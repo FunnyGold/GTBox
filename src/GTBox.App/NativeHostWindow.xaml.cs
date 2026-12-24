@@ -35,6 +35,7 @@ public partial class NativeHostWindow : Window
     private bool _startupCanceled;
     private bool _startupFailureHandled;
     private static readonly List<NativeHostWindow> _openHosts = new();
+    internal static bool AnyOpenHost => _openHosts.Any(w => !w._hostClosed);
     private NativeEmbedSession? _session;
     private CancellationTokenSource? _startCts;
     private bool _actionBusy;

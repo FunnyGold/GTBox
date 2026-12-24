@@ -96,3 +96,13 @@
 - **未验**：迁移当次会话修复仅编译+逻辑/旧核心/全量selftest，未在lead的legacyyes真机world重新跑点击（需library复验；审计world已迁移无法复现原桌面状态，可新建副本world验证）；PortableRestoreKit off时Export抛错未有专门断言（代码显式）；其它前节未验项仍列。
 
 - **generic复核补充（06:15）**：PortableRestoreKit.Export 同源修复与迁移刷新逻辑通过；提醒：WPF ListBox 单击已选中同一卡片不会触发 SelectionChanged，`SelectedGame` 同引用重试分支在正常卡片 UI 可能不被调用；迁移成功后已有自动即时重载，若该自动重载失败/跳过后用户点同卡可能不重试（需真机或卡片点击显式重试，本轮未改）；off 时 Export 异常未加专门断言；R106 整体仍按阶段 Ship 保留并发/真机/旧备份/迁移等限制。
+
+---
+
+## 9. 06:26 legacy真机复现修复：迁移模态期间抑制RestoreLast抢跑 + 完成后统一恢复/强制重载 + 同卡点击重试
+- 根因（lead定位）：`Loaded` 中 `CheckLegacyMigrationOnFirstLoad` 弹 `Ui.ChooseLegacyMigration` 模态时消息泵让 `ApplicationIdle RestoreLast` 抢跑 → `SelectedGame` 在迁移执行前加载，ResolveActive NotFound；迁移完成时旧 reload 可能被 IsProjectLoading/SelectedGame null 跳过，关闭通知后点击同卡不触发ListBox SelectionChanged→一直未找到。
+- 修复（MainViewModel.ProjectFiles.cs/MainViewModel.cs）：`CheckLegacyMigrationOnFirstLoad` 开始即 `_suppressAutoRestoreUntilMigration=true`；`RestoreLast` 若标志置位只记录 `_deferredLastGameId=lastId` 并返回，不设置 SelectedGame/不加载。所有分支（无候选、取消、暂不、异常、迁移）统一在 `finally` 清标志；迁移/`Ui.Info`通知结束后：对每个成功迁移游戏再次 `RegisterGame`+`SetActiveProjectPath(target)`、确保从 `_unmigratedLegacyGameIds` 移除；取 `SelectedGame ?? deferred ?? Settings.LastGameId`：若 SelectedGame为空→设 SelectedGame=目标（正常走Prepare→ResolveActive→记住选择/自动读取）；若 SelectedGame已是目标或已迁移游戏（旧任务/NotFound）→强制 `BeginBackgroundSelect(target)`（后台模式自增version、取消旧cts、释放旧Busy租约）或同步 `LoadProjectForSelected()` 重载。即RestoreLast在模态后正常恢复，不被迁移前加载污染。
+- **同卡点击重试**：`LibraryListBox` 加 `PreviewMouseLeftButtonUp="OnLibraryListPreviewMouseLeftButtonUp"`；当 SelectedGame非空、Project==null、!Busy&&!IsProjectLoading，且鼠标源在已选中的同一 ListBoxItem 内（不拦截 Button 子控件）→`_vm.SelectedGame=card.Game` 触发 VM same-reference 的空闲重试分支（迁移后自动重载失败/跳过时用户再点同卡可恢复）。
+- **验证**：外部audit Debug **0错误**（06:26:30）；完整隔离selftest **1590/1590 PASS**（exit=0，源 `selftest-20261225-062646.log` 06:26:46；已刷 `chona-r106\selftest-r106-joint.log` 与 `tools\compat-other-engine\evidence\chona-r106\selftest-r106-joint.log`）；fixture干净；未bump/未commit/push；无残留进程。
+- **未验**：真机 legacyyes fresh world 需 library 用最新 `r106-gtbproj-core/chona/build-debug`（06:26 build）复测“Loaded直接立即迁移→自动加载/出现记住选择、不再未找到”；本轮仅逻辑修复+编译+全量selftest，未自己跑H模态脚本。其余限制同§4–8。
+- **generic复核（06:29）**：legacy时序修复通过可Ship，无新增must-fix；提醒 finally 中 `targetGame=SelectedGame` 时 `else if` 恒真，模态结束后当前已选非迁移游戏也会被重载一次（通常无害/模态阻塞交互，真机留意）；§9未真机模态与§4–8限制如实；待library复测legacyyes。

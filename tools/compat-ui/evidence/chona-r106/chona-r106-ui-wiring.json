@@ -54,8 +54,8 @@
   "final_joint_selftest": {
     "passed": 1590,
     "total": 1590,
-    "source": "selftest-20261225-061231.log 06:12:31",
-    "build": "external Debug 0 errors 06:12:15",
+    "source": "selftest-20261225-062646.log 06:26:46",
+    "build": "external Debug 0 errors 06:26:30",
     "fixture_clean": true
   },
   "root_cause_4failures": "untracked tests/fixtures/DemoMv/DemoMv.zh-CN.gtbproj auto-loaded by ResolveActive for random GameId; removed stray file; not path-pin; after removal 1589/1589",
@@ -112,5 +112,6 @@
   "not_reverified": [
     "legacyyes real H click after migration needs fresh world/library re-test",
     "PortableRestoreKit off Export explicit error not separately asserted"
-  ]
+  ],
+  "legacy_modal_timing_fix": "suppress AutoRestore during migration modal + defer LastGameId; clear in finally; after Ui.Info re-register/active migrated games; restore deferred or force reload selected migrated (BeginBackgroundSelect cancels old task); same-card click retry handler added"
 }

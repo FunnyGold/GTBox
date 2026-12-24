@@ -1,0 +1,9 @@
+旧工程迁移结果
+
+旧工程迁移完成：成功 1，冲突 0，失败 0。
+· Migrated：d106dcdd787afe4d8daecfd4b8d80d93.project.json → H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacyfix2\game-root\Going Flat.zh-CN.gtbproj
+
+旧工程迁移结果
+
+旧工程迁移完成：成功 1，冲突 0，失败 0。
+· Migrated：d106dcdd787afe4d8daecfd4b8d80d93.project.json → H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacyfix2\game-root\Going Flat.zh-CN.gtbproj
