@@ -1,0 +1,9 @@
+{
+  "sourceProject": "H:\\Game\\Other\\GTBox\\data\\projects\\6491e4d96d1e22c555b4f48249b057c3.project.json",
+  "sha256": "8a584d32c4191a9e16ab4191735eeb23e937a4947ab65de7c06de3d31bae0d27",
+  "bytes": 6244032,
+  "total": 16838,
+  "translatedNonEmpty": 16838,
+  "libraryOriginalSha256": "8a584d32c4191a9e16ab4191735eeb23e937a4947ab65de7c06de3d31bae0d27",
+  "note": "H real library/project copied to audit data; audit library.json filtered to exact Ashfall entry only for unambiguous GUI selection; library.full.json keeps full copy; H real data untouched."
+}

@@ -1,0 +1,36 @@
+{
+    "H":  "1.87.68+f4283edffd85f42d9a786a9e3a65764bc6bb2af1",
+    "sha":  "31298EA85469D2EDA29D676B20CAB97C86A25CEE5A9A81955F221FE5D3420A8E",
+    "appPid":  27916,
+    "mainHwnd":  "0xFD0C18",
+    "buttonName":  "注入运行",
+    "buttonEnabled":  true,
+    "seenHost":  true,
+    "hostFirstMs":  1702,
+    "hostTitle":  "GTBox · Ashfall RPG v0.6.4",
+    "hostClass":  "HwndWrapper[GTBox;;da879d3d-f273-4603-b4b0-e70c92879200]",
+    "hostRect":  [
+                     320,
+                     110,
+                     1280,
+                     860
+                 ],
+    "seenOwnWebview":  true,
+    "ownWebviewPids":  [
+                           29660,
+                           33024
+                       ],
+    "runtimeHostNames":  [
+                             "GTBox 覆盖层",
+                             "GT",
+                             "GT",
+                             "Ashfall RPG v0.6.4",
+                             "单文件直开",
+                             "最小化",
+                             "最大化",
+                             "关闭",
+                             "Ashfall RPG",
+                             "Ashfall RPG - Web 内容"
+                         ],
+    "finishedAt":  "2026-12-24T20:20:44.6406409+08:00"
+}

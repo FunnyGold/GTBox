@@ -1,0 +1,18 @@
+Ashfall project real translations (H real data read-only)
+GameId=6491e4d96d1e22c555b4f48249b057c3 EngineId=twine total=16838 translatedNonEmpty=16838
+ORIGINAL='I am 18 or older, and I understand'
+TRANSLATED=我18岁或以上，且理解
+ID=tw-js-4581208 LOCATOR=js:4581208:36
+
+ORIGINAL="Barber's Corner"
+TRANSLATED=理发店
+ID=tw-pg-1-0 LOCATOR=pg:1:0
+
+ORIGINAL='Who survived?'
+TRANSLATED=谁活下来了？
+ID=tw-pg-7-0 LOCATOR=pg:7:0
+
+ORIGINAL='New Game'
+TRANSLATED=新游戏
+ID=tw-js-4578775 LOCATOR=js:4578775:10
+
