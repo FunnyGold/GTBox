@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core;
 using GTBox.Core.Assets;
 using GTBox.Core.Models;
@@ -150,7 +150,7 @@ public partial class MainViewModel
         if (project is null) return;
         var title = SelectedGame?.DisplayTitle ?? project.GameTitle;
         var safeTitle = string.Join("_", (string.IsNullOrWhiteSpace(title) ? "GTBox" : title).Split(Path.GetInvalidFileNameChars()));
-        var path = Ui.SaveFile("GTBox 资产包 (*.gtbpack)|*.gtbpack", safeTitle + ".gtbpack", "导出翻译记忆+术语资产包");
+        var path = Ui.SaveFile("GTBox 资产包 (*.gtbpack)|*.gtbpack", safeTitle + ".gtbpack", "导出翻译记忆+术语资产包", ExportDefaultDirectory);
         if (string.IsNullOrWhiteSpace(path)) return;
 
         using var busy = AcquireBusy("导出资产包");

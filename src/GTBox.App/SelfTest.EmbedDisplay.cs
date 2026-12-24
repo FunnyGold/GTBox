@@ -538,6 +538,29 @@ public static partial class SelfTest
                 "export=" + string.Join(",", exportKeys) + " import=" + string.Join(",", importKeys));
         }
         catch (Exception ex) { Check("译文交换导出顺序：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // Round103：导出/选择输出目录默认定位到当前选中游戏 RootDir（存在才用；不存在/空/无选中回退系统默认 null）
+        try
+        {
+            var exportDir = Path.Combine(Path.GetTempPath(), "gtbox-r103-exportdir-" + Guid.NewGuid().ToString("N")[..8]);
+            Directory.CreateDirectory(exportDir);
+            try
+            {
+                var existing = new GTBox.Core.Models.GameEntry { Id = "r103a", Title = "r103a", EngineId = "generic", RootDir = exportDir, ExePath = Path.Combine(exportDir, "game.exe") };
+                var missing = new GTBox.Core.Models.GameEntry { Id = "r103b", Title = "r103b", EngineId = "generic", RootDir = Path.Combine(exportDir, "missing"), ExePath = Path.Combine(exportDir, "missing", "game.exe") };
+                var emptyRoot = new GTBox.Core.Models.GameEntry { Id = "r103c", Title = "r103c", EngineId = "generic", RootDir = "", ExePath = "" };
+                Check("导出默认目录helper：SelectedGame.RootDir存在→返回该目录；目录不存在/空RootDir/无选中→null（回退系统默认，不崩）",
+                    MainViewModel.ResolveExportDefaultDirectory(existing) == exportDir
+                    && MainViewModel.ResolveExportDefaultDirectory(missing) is null
+                    && MainViewModel.ResolveExportDefaultDirectory(emptyRoot) is null
+                    && MainViewModel.ResolveExportDefaultDirectory(null) is null
+                    && MainViewModel.BuildPortableRestoreDefaultName("Going Flat") == "Going Flat-GTBox还原包.zip"
+                    && !Path.IsPathRooted(MainViewModel.BuildPortableRestoreDefaultName("Going Flat")),
+                    "existing=" + MainViewModel.ResolveExportDefaultDirectory(existing));
+            }
+            finally { try { Directory.Delete(exportDir, true); } catch { } }
+        }
+        catch (Exception ex) { Check("导出默认目录helper：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

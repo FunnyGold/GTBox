@@ -1,4 +1,4 @@
-﻿using System.Net.Http;
+using System.Net.Http;
 using System.Windows.Input;
 using System.IO;
 using System.Text;
@@ -22,8 +22,8 @@ namespace GTBox.App;
 public interface IUiService
 {
     string? PickFile(string filter, string title);
-    string? PickFolder(string title);
-    string? SaveFile(string filter, string defaultName, string title);
+    string? PickFolder(string title, string? initialDirectory = null);
+    string? SaveFile(string filter, string defaultName, string title, string? initialDirectory = null);
     /// <summary>导入/导出译文统一弹窗：mode="import"|"export"；suggested 为自动识别格式 key 或 null；detail 为文件路径/说明；返回格式 key 或 null=取消。默认 null，绝不自动确认。</summary>
     string? ChooseTranslationTransferFormat(string mode, string? suggested, string? detail) => null;
     bool Confirm(string message, string title = "确认");

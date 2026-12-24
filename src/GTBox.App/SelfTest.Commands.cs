@@ -9,8 +9,8 @@ public static partial class SelfTest
     private class NullUi : IUiService
     {
         public string? PickFile(string filter, string title) => null;
-        public string? PickFolder(string title) => null;
-        public string? SaveFile(string filter, string defaultName, string title) => null;
+    public string? PickFolder(string title, string? initialDirectory = null) => null;
+    public string? SaveFile(string filter, string defaultName, string title, string? initialDirectory = null) => null;
         public virtual bool Confirm(string message, string title = "确认") => false;
         public void Info(string message) { }
         public void Error(string message) { }

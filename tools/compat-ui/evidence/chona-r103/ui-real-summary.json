@@ -1,0 +1,96 @@
+{
+    "status":  "completed",
+    "checks":  {
+                   "selection-clicked-second":  true,
+                   "all-card-rects-identical-before-after":  true,
+                   "selected-badge-visible-one":  true,
+                   "banner-shows-second":  true,
+                   "save-dialog-opened":  true,
+                   "save-initial-dir-game-root":  true
+               },
+    "cardsBefore":  [
+                        {
+                            "left":  579,
+                            "top":  471,
+                            "width":  298,
+                            "height":  215
+                        },
+                        {
+                            "left":  889,
+                            "top":  471,
+                            "width":  298,
+                            "height":  215
+                        }
+                    ],
+    "cardsAfter":  [
+                       {
+                           "left":  579,
+                           "top":  471,
+                           "width":  298,
+                           "height":  215
+                       },
+                       {
+                           "left":  889,
+                           "top":  471,
+                           "width":  298,
+                           "height":  215
+                       }
+                   ],
+    "saveDialog":  {
+                       "title":  "导出 CSV（Excel 编辑）",
+                       "rect":  [
+                                    320,
+                                    110,
+                                    960,
+                                    540
+                                ],
+                       "names":  [
+                                     "命令模块",
+                                     "帮助(\u0026H)",
+                                     "详细信息",
+                                     "视图滑块",
+                                     "组织​​",
+                                     "新建​​文件夹​​",
+                                     "控制项宿主",
+                                     "导航窗格",
+                                     "Shell 文件夹视图",
+                                     "项目视图",
+                                     "标题",
+                                     "名称",
+                                     "筛选器下拉列表",
+                                     "修改日期",
+                                     "筛选器下拉列表",
+                                     "类型",
+                                     "筛选器下拉列表",
+                                     "大小",
+                                     "筛选器下拉列表",
+                                     "licenses",
+                                     "名称",
+                                     "修改日期",
+                                     "类型",
+                                     "大小",
+                                     "文件名:",
+                                     "文件名:",
+                                     "Going Flat_译文",
+                                     "保存类型:",
+                                     "保存类型:",
+                                     "保存字段",
+                                     "保存(S)",
+                                     "取消",
+                                     "导航按钮",
+                                     "上区段",
+                                     "地址: E:\\Other\\Game\\F95Zon\\完结\\Going Flat",
+                                     "地址区段",
+                                     "搜索框",
+                                     "搜索"
+                                 ]
+                   },
+    "cleanup":  {
+                    "gtbox":  [
+
+                              ],
+                    "goingflat":  [
+
+                                  ]
+                }
+}

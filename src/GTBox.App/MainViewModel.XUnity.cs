@@ -34,7 +34,7 @@ public partial class MainViewModel
         if (project is null) return;
         if (project.DoneCount == 0) { Ui.Info("还没有已翻译的条目。"); return; }
 
-        var dir = Ui.PickFolder("选择 Translation 目录（建议放到 BepInEx\\Translation\\ 下）");
+        var dir = Ui.PickFolder("选择 Translation 目录（建议放到 BepInEx\\Translation\\ 下）", ExportDefaultDirectory);
         if (string.IsNullOrWhiteSpace(dir)) return;
 
         try

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core;
 using GTBox.Core.Assets;
 using GTBox.Core.Models;
@@ -132,7 +132,7 @@ public partial class MainViewModel
         if (project is null) return;
         var title = SelectedGame?.DisplayTitle ?? project.GameTitle;
         var safeTitle = string.Join("_", (string.IsNullOrWhiteSpace(title) ? "GTBox" : title).Split(Path.GetInvalidFileNameChars()));
-        var path = Ui.SaveFile("GTBox 汉化补丁包 (*.gtboxpatch)|*.gtboxpatch", safeTitle + ".gtboxpatch", "导出可分享汉化补丁包");
+        var path = Ui.SaveFile("GTBox 汉化补丁包 (*.gtboxpatch)|*.gtboxpatch", safeTitle + ".gtboxpatch", "导出可分享汉化补丁包", ExportDefaultDirectory);
         if (string.IsNullOrWhiteSpace(path)) return;
 
         using var busy = AcquireBusy("导出汉化补丁包");

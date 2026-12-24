@@ -1755,15 +1755,19 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
         return d.ShowDialog(this) == true ? d.FileName : null;
     }
 
-    public string? PickFolder(string title)
+    public string? PickFolder(string title, string? initialDirectory = null)
     {
         var d = new Microsoft.Win32.OpenFolderDialog { Title = title };
+        if (!string.IsNullOrWhiteSpace(initialDirectory) && Directory.Exists(initialDirectory))
+            d.InitialDirectory = initialDirectory;
         return d.ShowDialog(this) == true ? d.FolderName : null;
     }
 
-    public string? SaveFile(string filter, string defaultName, string title)
+    public string? SaveFile(string filter, string defaultName, string title, string? initialDirectory = null)
     {
         var d = new Microsoft.Win32.SaveFileDialog { Filter = filter, FileName = defaultName, Title = title };
+        if (!string.IsNullOrWhiteSpace(initialDirectory) && Directory.Exists(initialDirectory))
+            d.InitialDirectory = initialDirectory;
         return d.ShowDialog(this) == true ? d.FileName : null;
     }
 

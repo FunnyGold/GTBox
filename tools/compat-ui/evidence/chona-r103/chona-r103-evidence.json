@@ -1,0 +1,62 @@
+{
+  "verifier": "chona-r103-selection-reflow-exportdir",
+  "selftest": "1564/1564 PASS (after Portable must-fix rebuild; source 2026-12-25 01:32:08)",
+  "diff": "11 files +84/-37: ShellWindow.xaml/.cs; MainViewModel.cs interface optional; Export.cs helper+calls; AssetPack/GamePatch/XUnity/Portable calls (Portable defaultName pure filename + BuildPortableRestoreDefaultName helper); SelfTest stubs; SelfTest.EmbedDisplay +1 assertion extended",
+  "realH": {
+    "status": "completed",
+    "checks": {
+      "selection-clicked-second": true,
+      "all-card-rects-identical-before-after": true,
+      "selected-badge-visible-one": true,
+      "banner-shows-second": true,
+      "save-dialog-opened": true,
+      "save-initial-dir-game-root": true
+    },
+    "cardsBefore": [
+      {
+        "left": 579,
+        "top": 471,
+        "width": 298,
+        "height": 215
+      },
+      {
+        "left": 889,
+        "top": 471,
+        "width": 298,
+        "height": 215
+      }
+    ],
+    "cardsAfter": [
+      {
+        "left": 579,
+        "top": 471,
+        "width": 298,
+        "height": 215
+      },
+      {
+        "left": 889,
+        "top": 471,
+        "width": 298,
+        "height": 215
+      }
+    ],
+    "saveDialog": {
+      "title": "导出 CSV（Excel 编辑）",
+      "rect": [
+        320,
+        110,
+        960,
+        540
+      ],
+      "addressEvidence": [
+        "文件名:",
+        "文件名:",
+        "Going Flat_译文",
+        "地址: E:\\Other\\Game\\F95Zon\\完结\\Going Flat",
+        "地址区段"
+      ]
+    },
+    "error": null
+  },
+  "portableMustFix": "defaultName now pure filename Going Flat-GTBox还原包.zip; no parent absolute path; SaveFile InitialDirectory=RootDir; helper asserted; real UI Portable dialog not run"
+}

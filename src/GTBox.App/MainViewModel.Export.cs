@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Windows.Threading;
 using GTBox.Core;
 using GTBox.Core.Models;
@@ -10,6 +10,19 @@ namespace GTBox.App;
 /// <summary>导出/导入交换文件：只导当前筛选结果（可以只导某一种源语言）。</summary>
 public partial class MainViewModel
 {
+    /// <summary>Round103：导出/选择输出目录的默认起始目录=当前所选游戏 RootDir（非空且真实存在），否则 null 交给系统默认。纯解析，不改筛选/文件名/用户路径。</summary>
+    internal static string? ResolveExportDefaultDirectory(GameEntry? game)
+    {
+        try
+        {
+            var root = game?.RootDir;
+            return !string.IsNullOrWhiteSpace(root) && Directory.Exists(root) ? root : null;
+        }
+        catch { return null; }
+    }
+
+    public string? ExportDefaultDirectory => ResolveExportDefaultDirectory(SelectedGame);
+
     public bool ExportOnlyUntranslated
     {
         get => Settings.ExportOnlyUntranslated;
@@ -101,7 +114,7 @@ public partial class MainViewModel
         }
 
         var name = SafeName(Project.GameTitle) + "_译文" + ext;
-        var path = Ui.SaveFile(filter, name, title);
+        var path = Ui.SaveFile(filter, name, title, ExportDefaultDirectory);
         if (string.IsNullOrWhiteSpace(path)) return;
 
         try
@@ -147,7 +160,7 @@ public partial class MainViewModel
             return;
         }
 
-        var dir = Ui.PickFolder("选择导出目录（每份数据文件会生成一个 CSV）");
+        var dir = Ui.PickFolder("选择导出目录（每份数据文件会生成一个 CSV）", ExportDefaultDirectory);
         if (string.IsNullOrWhiteSpace(dir)) return;
         var target = Path.Combine(dir, SafeName(Project.GameTitle) + "_分片_" +
                                             DateTime.Now.ToString("yyyyMMdd-HHmmss"));

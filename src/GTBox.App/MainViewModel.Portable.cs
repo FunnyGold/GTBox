@@ -7,6 +7,13 @@ namespace GTBox.App;
 /// <summary>便携还原包：导出/导入（解决"换台电脑就还原不了"）。</summary>
 public partial class MainViewModel
 {
+    /// <summary>Round103 must-fix：便携还原包保存框只传纯文件名（绝对路径会覆盖 InitialDirectory 回到游戏父目录）。</summary>
+    internal static string BuildPortableRestoreDefaultName(string? displayTitle)
+    {
+        var safeTitle = string.Join("_", (displayTitle ?? "").Split(Path.GetInvalidFileNameChars()));
+        return $"{safeTitle}-GTBox还原包.zip";
+    }
+
     public AsyncRelayCommand ExportRestoreKitCommand { get; private set; } = null!;
     public AsyncRelayCommand ImportRestoreKitCommand { get; private set; } = null!;
 
@@ -28,11 +35,10 @@ public partial class MainViewModel
             return;
         }
 
-        // 默认放在游戏目录旁边，方便跟着游戏一起拷走
-        var parent = Directory.GetParent(SelectedGame.RootDir)?.FullName ?? SelectedGame.RootDir;
-        var safeTitle = string.Join("_", SelectedGame.DisplayTitle.Split(Path.GetInvalidFileNameChars()));
-        var defaultName = Path.Combine(parent, $"{safeTitle}-GTBox还原包.zip");
-        var path = Ui.SaveFile("还原包 (*.zip)|*.zip", defaultName, "导出便携还原包");
+        // Round103 must-fix：默认定位到当前所选游戏目录（InitialDirectory=ExportDefaultDirectory）；
+        // SaveFileDialog 的 FileName 必须是纯文件名，不能带绝对路径（否则会覆盖 InitialDirectory 回到游戏父目录）。
+        var defaultName = BuildPortableRestoreDefaultName(SelectedGame.DisplayTitle);
+        var path = Ui.SaveFile("还原包 (*.zip)|*.zip", defaultName, "导出便携还原包", ExportDefaultDirectory);
         if (string.IsNullOrWhiteSpace(path)) return;
 
         using var exportKitBusy = AcquireBusy("导出还原包");

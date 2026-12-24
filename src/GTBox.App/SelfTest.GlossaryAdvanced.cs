@@ -14,8 +14,8 @@ public static partial class SelfTest
     {
         public List<string> Infos { get; } = new();
         public string? PickFile(string filter, string title) => null;
-        public string? PickFolder(string title) => null;
-        public string? SaveFile(string filter, string defaultName, string title) => null;
+    public string? PickFolder(string title, string? initialDirectory = null) => null;
+    public string? SaveFile(string filter, string defaultName, string title, string? initialDirectory = null) => null;
         public bool Confirm(string message, string title = "确认") => true;
         public void Info(string message) => Infos.Add(message);
         public void Error(string message) => Infos.Add("ERR " + message);

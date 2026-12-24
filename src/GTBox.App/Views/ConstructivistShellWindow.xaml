@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.71" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.72" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -481,7 +481,6 @@
                                                 <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                                                     <Setter Property="Background" Value="#FFE1A6"/>
                                                     <Setter Property="BorderBrush" Value="#C8251C"/>
-                                                    <Setter Property="BorderThickness" Value="3"/>
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -504,6 +503,22 @@
                                                     <TextBlock Text="{Binding EngineName}" Foreground="#A69A82" FontWeight="Bold"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="4"/>
                                                     <Image Source="{Binding CoverPath, Converter={StaticResource Cover}}" Stretch="UniformToFill"/>
+                                                    <!-- Round103：选中徽标覆盖在固定100×100封面的左上角（Grid overlay，不占StackPanel/不加高卡片；选中仅改颜色与显示，不改变任何卡片几何）。 -->
+                                                    <Border Background="#C8251C" Padding="5,1" Margin="4"
+                                                            HorizontalAlignment="Left" VerticalAlignment="Top"
+                                                            AutomationProperties.AutomationId="CardSelectedBadge" AutomationProperties.Name="已选中">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock Text="✓ 已选中" Foreground="#FFFFFF" FontWeight="Bold" FontSize="10.5"/>
+                                                    </Border>
                                                     <!-- 已隐藏卡片封面底部的红色标记条；只在 Hidden=true 且开启「显示已隐藏」时可见。 -->
                                                     <Border VerticalAlignment="Bottom" Background="#C8251C" Padding="0,1"
                                                             Visibility="{Binding HiddenBadgeVisibility}"
@@ -514,20 +529,6 @@
                                                 </Grid>
                                             </Border>
                                             <StackPanel Grid.Column="2">
-                                                <Border Background="#C8251C" Padding="7,2" Margin="0,0,0,6" HorizontalAlignment="Left"
-                                                        AutomationProperties.AutomationId="CardSelectedBadge" AutomationProperties.Name="已选中">
-                                                    <Border.Style>
-                                                        <Style TargetType="Border">
-                                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </Border.Style>
-                                                    <TextBlock Text="✓ 已选中" Foreground="#FFFFFF" FontWeight="Bold" FontSize="11"/>
-                                                </Border>
                                                 <Border Background="#17140F" Padding="8,2" HorizontalAlignment="Left">
                                                     <TextBlock Text="{Binding EngineName}" Foreground="#F5EEE0" FontFamily="Consolas" FontWeight="Bold"/>
                                                 </Border>
