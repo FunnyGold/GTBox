@@ -1,0 +1,8 @@
+13:18:50.689 [Cancel-UTW-mid-r72] H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 sha=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF envOverride=''
+13:18:53.536 [Cancel-UTW-mid-r72] H PID=24124 main=0x180C34
+13:18:55.319 [Cancel-UTW-mid-r72] 注入运行 clicked=True timing=mid envOverride=''
+13:18:56.735 [Cancel-UTW-mid-r72] 加载窗首次可见 ms=1373 title='GTBox · 启动加载' rect=720,416,480,248 stage='启动游戏并等待主窗口…' progress=30 cancel=取消启动 gamePids=[25364]
+13:19:00.626 [Cancel-UTW-mid-r72] 触发取消 ms=4412 stage='启动游戏并等待主窗口…' progress=65 gamePids=[25364] method=uia-button:取消启动|aid=LoadingCancelButton
+13:19:06.314 CHECK cancel-triggered-at-requested-stage=True :: timing=mid triggerMs=4412 stage='启动游戏并等待主窗口…' progress=65 gamePids=[25364] method=uia-button:取消启动|aid=LoadingCancelButton
+13:19:06.316 CHECK cancel-no-nativehost-on-screen-during-loading=True :: hostOnScreenEver=False hostOnScreenDuringLoading=False
+13:19:06.331 CHECK cancel-closes-loading-own-game-no-residual-main-alive-foreground=True :: loaderGoneMs=4268 gameGoneMs=3453 loaderStill=False residual=[] mainAlive=True mainFg=True hostVisible=False overlayVisible=False
