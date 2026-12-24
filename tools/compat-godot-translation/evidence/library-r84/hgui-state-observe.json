@@ -1,0 +1,94 @@
+{
+    "inject":  {
+                   "clicked":  true,
+                   "at":  "2026-12-24T18:41:41.868+08:00",
+                   "ms":  1798108901868
+               },
+    "totalObserveMs":  122137,
+    "loaderShownMs":  -1,
+    "loadingClosedMs":  -1,
+    "hostOnScreenFirstMs":  -1,
+    "gameFirstMs":  -1,
+    "loadingClosedAfterHostMs":  null,
+    "hostOnScreenDuringLoading":  false,
+    "firstLoading":  null,
+    "stages":  [
+
+               ],
+    "timeline":  [
+                     {
+                         "ms":  977,
+                         "loading":  false,
+                         "loadingTitle":  "",
+                         "loadingRect":  null,
+                         "stage":  "",
+                         "progress":  null,
+                         "cancelButton":  null,
+                         "loadingTexts":  {
+
+                                          },
+                         "hostVisible":  false,
+                         "hostOnScreen":  false,
+                         "hostWindows":  [
+
+                                         ],
+                         "hostOnScreenWindows":  [
+
+                                                 ],
+                         "mainVisible":  true,
+                         "overlayVisible":  false,
+                         "loadingIsForeground":  false,
+                         "foregroundIsMain":  true,
+                         "foregroundHwnd":  "0x380CA0",
+                         "gamePids":  [
+
+                                      ],
+                         "workArea":  [
+                                          0,
+                                          0,
+                                          1920,
+                                          1080
+                                      ]
+                     }
+                 ],
+    "finalSample":  {
+                        "ms":  121691,
+                        "loading":  false,
+                        "loadingTitle":  "",
+                        "loadingRect":  null,
+                        "stage":  "",
+                        "progress":  null,
+                        "cancelButton":  null,
+                        "loadingTexts":  {
+
+                                         },
+                        "hostVisible":  false,
+                        "hostOnScreen":  false,
+                        "hostWindows":  [
+
+                                        ],
+                        "hostOnScreenWindows":  [
+
+                                                ],
+                        "mainVisible":  true,
+                        "overlayVisible":  false,
+                        "loadingIsForeground":  false,
+                        "foregroundIsMain":  true,
+                        "foregroundHwnd":  "0x380CA0",
+                        "gamePids":  [
+
+                                     ],
+                        "workArea":  [
+                                         0,
+                                         0,
+                                         1920,
+                                         1080
+                                     ]
+                    },
+    "hostVisibleAfter":  false,
+    "hostWindow":  null,
+    "overlayVisible":  false,
+    "loadingShotSaved":  false,
+    "readyShotSaved":  false,
+    "timedOut":  true
+}

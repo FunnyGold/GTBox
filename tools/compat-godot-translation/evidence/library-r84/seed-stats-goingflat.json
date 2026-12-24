@@ -1,0 +1,12 @@
+{
+  "sourceProject": "H:\\Game\\Other\\GTBox\\data\\projects\\9e57bbece93ff0ec01e558f6a1fdc309.project.json",
+  "sourceSha256": "6a5b13cef6528087be594852ee4a60e6ad4d5ca75cc97e4650b460ec424c675e",
+  "segments": 22204,
+  "filled": 22204,
+  "samplePrefix": "【译】",
+  "projectAliases": [
+    "9e57bbece93ff0ec01e558f6a1fdc309",
+    "2666dcdd787afe4d8daecfd4b8d80d93"
+  ],
+  "note": "Synthetic test translations only; 2666 alias added in audit data because GoingFlat.exe ComputeId=2666... matches library entry; original project file 9e57... name differs; real H data untouched."
+}

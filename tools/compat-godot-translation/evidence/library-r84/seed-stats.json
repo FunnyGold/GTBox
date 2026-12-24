@@ -1,0 +1,14 @@
+{
+  "sourceProject": "H:\\Game\\Other\\GTBox\\data\\projects\\ad1b90b0512e6f42ec45fbe6f7fb72a6.project.json",
+  "sourceSha256": "8bb4054e10938c964c808f752ac738d7228dad18e656510735772d5df550f0dd",
+  "segments": 436,
+  "validOriginalNonExcluded": 436,
+  "filled": 436,
+  "alreadyNonEmpty": 0,
+  "samplePrefix": "【译】",
+  "projectAliases": [
+    "ad1b90b0512e6f42ec45fbe6f7fb72a6",
+    "2198a9e68d7151f2355b4544e596b6c8"
+  ],
+  "note": "Synthetic test translations only; not human translation. 2198 alias added in audit data because installed library entry Id for exe Project Hadal V0.3141.exe = MD5(path)=2198..., while H project ad1b90 is MD5(path of Project Hadal V0.2.5.exe); real H data untouched."
+}

@@ -1,0 +1,122 @@
+{
+    "verifier":  "r45-startup-loading",
+    "mode":  "Success",
+    "engine":  "GODOT",
+    "round":  "84",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T18:41:35.404+08:00",
+    "envOverride":  "",
+    "checks":  [
+                   {
+                       "id":  "loading-window-visible-with-stage-progress-cancel",
+                       "ok":  false,
+                       "detail":  "firstLoading ms= title=\u0027\u0027 rect= onScreen=False stage=\u0027\u0027 progress= cancel=null mainVisible="
+                   },
+                   {
+                       "id":  "nativehost-not-on-screen-while-loading",
+                       "ok":  true,
+                       "detail":  "hostOnScreenDuringLoading=False firstLoading.hostOnScreen=null firstLoading.hostWindows="
+                   },
+                   {
+                       "id":  "loading-stages-or-progress-changed",
+                       "ok":  false,
+                       "detail":  "distinctStages=[] stageEvents="
+                   },
+                   {
+                       "id":  "loading-closed-and-nativehost-visible-onscreen-after-ready",
+                       "ok":  false,
+                       "detail":  "hostOnScreenFirstMs=-1 loadingClosedMs=-1 loadingClosedAfterHostMs= finalLoading=False host=none"
+                   }
+               ],
+    "observe":  {
+                    "loaderShownMs":  -1,
+                    "loadingClosedMs":  -1,
+                    "hostOnScreenFirstMs":  -1,
+                    "gameFirstMs":  -1,
+                    "totalObserveMs":  122137,
+                    "loadingClosedAfterHostMs":  null,
+                    "hostOnScreenDuringLoading":  false,
+                    "stages":  [
+
+                               ],
+                    "hostWindow":  null,
+                    "overlayVisible":  false,
+                    "loadingShotSaved":  false,
+                    "readyShotSaved":  false,
+                    "timedOut":  true,
+                    "firstLoading":  null,
+                    "timeline":  [
+                                     {
+                                         "ms":  977,
+                                         "loading":  false,
+                                         "loadingTitle":  "",
+                                         "loadingRect":  null,
+                                         "stage":  "",
+                                         "progress":  null,
+                                         "cancelButton":  null,
+                                         "loadingTexts":  {
+
+                                                          },
+                                         "hostVisible":  false,
+                                         "hostOnScreen":  false,
+                                         "hostWindows":  [
+
+                                                         ],
+                                         "hostOnScreenWindows":  [
+
+                                                                 ],
+                                         "mainVisible":  true,
+                                         "overlayVisible":  false,
+                                         "loadingIsForeground":  false,
+                                         "foregroundIsMain":  true,
+                                         "foregroundHwnd":  "0x380CA0",
+                                         "gamePids":  [
+
+                                                      ],
+                                         "workArea":  [
+                                                          0,
+                                                          0,
+                                                          1920,
+                                                          1080
+                                                      ]
+                                     }
+                                 ]
+                },
+    "overlay":  {
+
+                },
+    "aligned":  {
+
+                },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGtbox":  [
+
+                                   ],
+                    "otherGame":  [
+
+                                  ]
+                },
+    "logTimeoutHit":  false,
+    "events":  [
+                   "18:41:37.258 [Success-GODOT-r84] H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 sha=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF envOverride=\u0027\u0027",
+                   "18:41:40.199 [Success-GODOT-r84] H PID=32448 main=0x380CA0",
+                   "18:43:44.117 CHECK loading-window-visible-with-stage-progress-cancel=False :: firstLoading ms= title=\u0027\u0027 rect= onScreen=False stage=\u0027\u0027 progress= cancel=null mainVisible=",
+                   "18:43:44.120 CHECK nativehost-not-on-screen-while-loading=True :: hostOnScreenDuringLoading=False firstLoading.hostOnScreen=null firstLoading.hostWindows=",
+                   "18:43:44.122 CHECK loading-stages-or-progress-changed=False :: distinctStages=[] stageEvents=",
+                   "18:43:44.126 CHECK loading-closed-and-nativehost-visible-onscreen-after-ready=False :: hostOnScreenFirstMs=-1 loadingClosedMs=-1 loadingClosedAfterHostMs= finalLoading=False host=none"
+               ],
+    "finishedAt":  "2026-12-24T18:43:46.194+08:00",
+    "hMeta":  {
+                  "fileVersion":  "1.87.67.0",
+                  "productVersion":  "1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461",
+                  "sha256":  "6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF",
+                  "mtime":  "2026-12-24 11:58:06"
+              }
+}

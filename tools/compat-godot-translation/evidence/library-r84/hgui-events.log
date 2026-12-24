@@ -1,0 +1,6 @@
+18:41:37.258 [Success-GODOT-r84] H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 sha=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF envOverride=''
+18:41:40.199 [Success-GODOT-r84] H PID=32448 main=0x380CA0
+18:43:44.117 CHECK loading-window-visible-with-stage-progress-cancel=False :: firstLoading ms= title='' rect= onScreen=False stage='' progress= cancel=null mainVisible=
+18:43:44.120 CHECK nativehost-not-on-screen-while-loading=True :: hostOnScreenDuringLoading=False firstLoading.hostOnScreen=null firstLoading.hostWindows=
+18:43:44.122 CHECK loading-stages-or-progress-changed=False :: distinctStages=[] stageEvents=
+18:43:44.126 CHECK loading-closed-and-nativehost-visible-onscreen-after-ready=False :: hostOnScreenFirstMs=-1 loadingClosedMs=-1 loadingClosedAfterHostMs= finalLoading=False host=none

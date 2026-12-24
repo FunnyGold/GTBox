@@ -1,0 +1,12 @@
+r84 overlay artifacts
+time=2026-12-24T18:54:15.3648011+08:00
+Hadal exe=1.0.0.0
+Hadal overlay exists=False
+GoingFlat overlay path=E:\Other\Game\F95Zon\完结\Going Flat\gtbox_overlay.pck
+GoingFlat overlay bytes=584895520
+GoingFlat overlay SHA256=6366457447448E3EBA2F8853C076CE443E23214B330A943DB7B0A52A5E813C47
+GoingFlat overlay mtime=2026-12-24T18:39:01.7315749+08:00
+GoingFlat exe original untouched length=682295936 mtime=2026-12-21T12:46:58.1043437+08:00
+screenshots=external audit PNG only (desktop, no game screen verified)
+visual effect OCR=NOT VERIFIED; only CLI --launch printed 已用覆盖包启动 + Godot banner; H GUI normal attempt did not trigger loading/launch; Hdata project loaded 22204 filter line only.
+finalProcs GTBox=0 GoingFlat=0 UTW=0 Game=0
