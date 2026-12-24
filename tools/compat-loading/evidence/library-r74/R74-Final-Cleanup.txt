@@ -1,0 +1,6 @@
+R74 final cleanup verification
+checkedAt=2026-12-24T13:37:38.4411490+08:00
+Attempt1 orphan ownUTW=10700 cleaned by taskkill /PID 10700 /T /F (H PID14724 already exited)
+Attempt2 orphan ownUTW=12128 cleaned by taskkill /PID 12128 /T /F (H PID22956 already exited)
+GTBox=0 UTW=0 Game=0
+Note=Final@81 real cancel NOT achieved/verified; host appeared before cancel; no product bug claimed; no more retry.

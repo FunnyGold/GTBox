@@ -1,0 +1,49 @@
+{
+    "verifier":  "r45-startup-loading",
+    "mode":  "Cancel",
+    "timing":  "late",
+    "engine":  "UTW",
+    "round":  "74",
+    "status":  "error",
+    "error":  "取消未在加载窗仍可见时触发 timing=late hostOnScreenEver=True loaderFirst=1452 gameFirst=1452",
+    "startedAt":  "2026-12-24T13:31:19.417+08:00",
+    "envOverride":  "",
+    "checks":  [
+
+               ],
+    "trigger":  null,
+    "cancelAction":  "",
+    "afterCancel":  {
+
+                    },
+    "retry":  null,
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+                                    10700
+                                ],
+                    "otherGtbox":  [
+
+                                   ],
+                    "otherGame":  [
+                                      10700
+                                  ]
+                },
+    "unrelated":  null,
+    "events":  [
+                   "13:31:21.076 [Cancel-UTW-late-r74] H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 sha=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF envOverride=\u0027\u0027",
+                   "13:31:23.902 [Cancel-UTW-late-r74] H PID=14724 main=0x220C68",
+                   "13:31:25.733 [Cancel-UTW-late-r74] 注入运行 clicked=True timing=late envOverride=\u0027\u0027",
+                   "13:31:27.231 [Cancel-UTW-late-r74] 加载窗首次可见 ms=1452 title=\u0027GTBox · 启动加载\u0027 rect=720,416,480,248 stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 cancel=取消启动 gamePids=[10700]",
+                   "13:31:41.791 [Cancel-UTW-late-r74] ERROR 取消未在加载窗仍可见时触发 timing=late hostOnScreenEver=True loaderFirst=1452 gameFirst=1452"
+               ],
+    "finishedAt":  "2026-12-24T13:31:44.298+08:00",
+    "hMeta":  {
+                  "fileVersion":  "1.87.67.0",
+                  "productVersion":  "1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461",
+                  "sha256":  "6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF",
+                  "mtime":  "2026-12-24 11:58:06"
+              }
+}
