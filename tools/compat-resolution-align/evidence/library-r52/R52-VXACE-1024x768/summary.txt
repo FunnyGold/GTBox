@@ -1,0 +1,51 @@
+verifier=r52-dynamic-multiengine
+engine=VXACE
+status=completed
+error=
+startedAt=2026-12-24T08:18:02.8947510+08:00
+finishedAt=2026-12-24T08:18:39.3072716+08:00
+H.productVersion=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1
+H.sha256=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+sample=sayoko
+targetClient=1024×768
+initialClient=1075×822
+initialOuter=1075×822
+childHwnd=0x140B76
+childPid=20652
+childClass=RGSS Player
+childTitle=Sayoko ~ The Summer we Wished Upon the Stars ~
+proxyApplicable=True
+afterResizeActual=1024×768
+afterResizeOuter=1024×768
+afterAlignHost=1040×806
+afterAlignArea=1024×768
+afterAlignGame=1024×768
+afterAlignActualChild=1024×768
+afterAlignInside=True
+afterAlignCentered=True
+afterAlignSamePx=True
+afterAlign2Host=1040×806
+afterAlign2Area=1024×768
+afterAlign2Game=1024×768
+afterAlign2ActualChild=1024×768
+alignLogLines=[08:18:28] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1
+selfResizeLogLines=[08:18:28] INFO  检测到游戏自行改变分辨率：544×416 → 1024×768（当前窗口 1024×768，宿主上次摆放 1075×822）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。
+restoreClient=1075×822 (original=1075×822)
+closeHost=sent=True;gameGoneMs=553;hostGoneMs=554;mainForegroundMs=554;appAlive=True;residualPids=[]
+cleanup=gtboxPids=[];gamePids=[]
+nonClientEstimate=0×0
+originalChildRect=422,140,1075x822
+initialMeasuredHost=1280×860
+initialMeasuredArea=1264×822
+initialMeasuredGame=1075×822
+targetOuter=1024×768
+resizeSnaps=try1: client=1024x768 outer=1024x768 at=422,140 responding=True
+respondingAfterResize=True
+afterResizeMeasuredGame=1024×768
+CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x610ABE child=0x140B76 pid=20652 cls=RGSS Player initialGetClientRect=1075x822 initialOuter=1075x822 MeasureHost=1280×860 MeasureArea=1264×822 MeasureGame=1075×822
+CHECK proxy-SetWindowPos-child-actual-GetClientRect-target=True :: target=1024×768 actualGetClientRect=1024×768 outer=1024×768 original=1075×822 outerOriginal=1075×822 responding=True snaps=[try1: client=1024x768 outer=1024x768 at=422,140 responding=True]
+CHECK align-after-self-resize-log-detects-and-refreshes-target=True :: selfLog=[[08:18:28] INFO  检测到游戏自行改变分辨率：544×416 → 1024×768（当前窗口 1024×768，宿主上次摆放 1075×822）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。] alignLog=[[08:18:28] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+CHECK align-after-self-resize-host-client-plus-16x38-area-game-client-inside-centered-samePx=True :: clicked=True target=1024×768 actualGetClientBeforeClick=1024x768 afterAlignHost=1040x806 expectedHost=1040x806 afterAlignArea=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True alignLog=[[08:18:28] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+CHECK align-again-idempotent-same-geometry=True :: clicked=True host1=1040x806 host2=1040x806 area=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True
+CHECK restore-child-client-original=True :: restoredGetClientRect=1075x822 original=1075×822
+CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=553;hostGoneMs=554;mainForegroundMs=554;appAlive=True;residualPids=[]

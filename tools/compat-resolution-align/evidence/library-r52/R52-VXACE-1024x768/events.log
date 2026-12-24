@@ -1,0 +1,12 @@
+08:18:03.972 [R52-VXACE-1024x768] H=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1 sha=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+08:18:06.895 [R52-VXACE-1024x768] H PID=18012 main=0xA703EA title=GTBox — 游戏翻译工作台
+08:18:08.280 [R52-VXACE-1024x768] 点注入运行 clicked=True aim=1024×768
+08:18:19.257 [R52-VXACE-1024x768] host ready t+10971ms host=0x610ABE child=0x140B76 pid=20652 cls=RGSS Player title='Sayoko ~ The Summer we Wished Upon the Stars ~'
+08:18:23.912 CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x610ABE child=0x140B76 pid=20652 cls=RGSS Player initialGetClientRect=1075x822 initialOuter=1075x822 MeasureHost=1280×860 MeasureArea=1264×822 MeasureGame=1075×822
+08:18:24.444 CHECK proxy-SetWindowPos-child-actual-GetClientRect-target=True :: target=1024×768 actualGetClientRect=1024×768 outer=1024×768 original=1075×822 outerOriginal=1075×822 responding=True snaps=[try1: client=1024x768 outer=1024x768 at=422,140 responding=True]
+08:18:28.459 [R52-VXACE-1024x768] 真实点 对齐游戏分辨率 clicked=True reason=
+08:18:32.019 CHECK align-after-self-resize-log-detects-and-refreshes-target=True :: selfLog=[[08:18:28] INFO  检测到游戏自行改变分辨率：544×416 → 1024×768（当前窗口 1024×768，宿主上次摆放 1075×822）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。] alignLog=[[08:18:28] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+08:18:32.022 CHECK align-after-self-resize-host-client-plus-16x38-area-game-client-inside-centered-samePx=True :: clicked=True target=1024×768 actualGetClientBeforeClick=1024x768 afterAlignHost=1040x806 expectedHost=1040x806 afterAlignArea=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True alignLog=[[08:18:28] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+08:18:35.617 CHECK align-again-idempotent-same-geometry=True :: clicked=True host1=1040x806 host2=1040x806 area=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True
+08:18:36.065 CHECK restore-child-client-original=True :: restoredGetClientRect=1075x822 original=1075×822
+08:18:37.460 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=553;hostGoneMs=554;mainForegroundMs=554;appAlive=True;residualPids=[]

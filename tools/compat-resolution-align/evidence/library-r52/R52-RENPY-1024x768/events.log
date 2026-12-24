@@ -1,0 +1,12 @@
+08:15:42.420 [R52-RENPY-1024x768] H=1.87.64+ccdb3070c0f8cabddf5ed3d0da81aae83217def1 sha=05BF0C5CC700B509ED42330A54BAA17A627E999403CA33D1BC5DE0A1B5263FEF
+08:15:45.076 [R52-RENPY-1024x768] H PID=18944 main=0x790882 title=GTBox — 游戏翻译工作台
+08:15:46.453 [R52-RENPY-1024x768] 点注入运行 clicked=True aim=1024×768
+08:15:55.346 [R52-RENPY-1024x768] host ready t+8887ms host=0x310AE8 child=0x460A40 pid=20028 cls=SDL_app title='The Heroine's Vendetta'
+08:15:59.471 CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x310AE8 child=0x460A40 pid=20028 cls=SDL_app initialGetClientRect=1264x711 initialOuter=1264x711 MeasureHost=1280×860 MeasureArea=1264×822 MeasureGame=1264×711
+08:16:00.021 CHECK proxy-SetWindowPos-child-actual-GetClientRect-target=True :: target=1024×768 actualGetClientRect=1024×768 outer=1024×768 original=1264×711 outerOriginal=1264×711 responding=True snaps=[try1: client=1024x768 outer=1024x768 at=328,195 responding=True]
+08:16:02.811 [R52-RENPY-1024x768] 真实点 对齐游戏分辨率 clicked=True reason=
+08:16:06.058 CHECK align-after-self-resize-log-detects-and-refreshes-target=True :: selfLog=[[08:16:02] INFO  检测到游戏自行改变分辨率：1264×711 → 1024×768（当前窗口 1024×768，宿主上次摆放 1264×711）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。] alignLog=[[08:16:02] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+08:16:06.060 CHECK align-after-self-resize-host-client-plus-16x38-area-game-client-inside-centered-samePx=True :: clicked=True target=1024×768 actualGetClientBeforeClick=1024x768 afterAlignHost=1040x806 expectedHost=1040x806 afterAlignArea=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True alignLog=[[08:16:02] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+08:16:09.321 CHECK align-again-idempotent-same-geometry=True :: clicked=True host1=1040x806 host2=1040x806 area=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True
+08:16:09.765 CHECK restore-child-client-original=True :: restoredGetClientRect=1264x711 original=1264×711
+08:16:11.490 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=974;hostGoneMs=975;mainForegroundMs=975;appAlive=True;residualPids=[]
