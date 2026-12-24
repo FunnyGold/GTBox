@@ -1,0 +1,265 @@
+{
+    "verifier":  "r45-startup-loading",
+    "mode":  "Cancel",
+    "timing":  "early",
+    "engine":  "UTW",
+    "round":  "70",
+    "status":  "completed",
+    "error":  "",
+    "startedAt":  "2026-12-24T13:11:02.044+08:00",
+    "envOverride":  "",
+    "checks":  [
+                   {
+                       "id":  "cancel-triggered-at-requested-stage",
+                       "ok":  true,
+                       "detail":  "timing=early triggerMs=1305 stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 gamePids=[23656] method=uia-button:正在取消…|aid=LoadingCancelButton"
+                   },
+                   {
+                       "id":  "cancel-no-nativehost-on-screen-during-loading",
+                       "ok":  true,
+                       "detail":  "hostOnScreenEver=False hostOnScreenDuringLoading=False"
+                   },
+                   {
+                       "id":  "cancel-closes-loading-own-game-no-residual-main-alive-foreground",
+                       "ok":  true,
+                       "detail":  "loaderGoneMs=723 gameGoneMs=723 loaderStill=False residual=[] mainAlive=True mainFg=True hostVisible=False overlayVisible=False"
+                   },
+                   {
+                       "id":  "retry-after-cancel-succeeds-loading-host-visible",
+                       "ok":  true,
+                       "detail":  "loaderMs=1138 hostFirstMs=16425 loadingClosedMs=16425 timedOut=False"
+                   },
+                   {
+                       "id":  "retry-host-overlay-align-close-normal-resid0",
+                       "ok":  true,
+                       "detail":  "hasEnd=True alignOK=True close=3075/3075/3075 residual=0"
+                   }
+               ],
+    "trigger":  {
+                    "ms":  1305,
+                    "timing":  "early",
+                    "loadingTitle":  "GTBox · 启动加载",
+                    "loadingRect":  [
+                                        720,
+                                        416,
+                                        480,
+                                        248
+                                    ],
+                    "stage":  "启动游戏并等待主窗口…",
+                    "progress":  30,
+                    "cancelButton":  {
+                                         "name":  "取消启动",
+                                         "aid":  "LoadingCancelButton",
+                                         "type":  "Button",
+                                         "cls":  "Button",
+                                         "enabled":  true,
+                                         "left":  1086,
+                                         "top":  616,
+                                         "width":  96,
+                                         "height":  32
+                                     },
+                    "gamePids":  [
+                                     23656
+                                 ],
+                    "loaderFirstMs":  1305,
+                    "gameFirstMs":  1305,
+                    "stages":  [
+                                   {
+                                       "ms":  1305,
+                                       "stage":  "启动游戏并等待主窗口…",
+                                       "progress":  30
+                                   }
+                               ]
+                },
+    "cancelAction":  "uia-button:正在取消…|aid=LoadingCancelButton",
+    "afterCancel":  {
+                        "loaderGoneMs":  723,
+                        "gameGoneMs":  723,
+                        "mainForegroundMs":  723,
+                        "loaderStillVisible":  false,
+                        "residualGamePids":  [
+
+                                             ],
+                        "hostOnScreenEver":  false,
+                        "hostOnScreenDuringLoading":  false,
+                        "finalHostOnScreen":  false,
+                        "mainAlive":  true,
+                        "mainForeground":  true,
+                        "unrelatedAlive":  null
+                    },
+    "retry":  {
+                  "observe":  {
+                                  "loaderShownMs":  0,
+                                  "loadingClosedMs":  16425,
+                                  "hostOnScreenFirstMs":  16425,
+                                  "hostOnScreenDuringLoading":  false,
+                                  "stages":  [
+                                                 {
+                                                     "ms":  1138,
+                                                     "stage":  "启动游戏并等待主窗口…",
+                                                     "progress":  30
+                                                 },
+                                                 {
+                                                     "ms":  4201,
+                                                     "stage":  "嵌入游戏窗口…",
+                                                     "progress":  65
+                                                 },
+                                                 {
+                                                     "ms":  11251,
+                                                     "stage":  "等待游戏启动就绪…",
+                                                     "progress":  80
+                                                 },
+                                                 {
+                                                     "ms":  14684,
+                                                     "stage":  "等待游戏画面稳定…",
+                                                     "progress":  81
+                                                 }
+                                             ],
+                                  "hostWindow":  {
+                                                     "hwnd":  "0x120036C",
+                                                     "title":  "GTBox · UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                     "rect":  [
+                                                                  320,
+                                                                  110,
+                                                                  1280,
+                                                                  860
+                                                              ]
+                                                 },
+                                  "timedOut":  false
+                              },
+                  "alignClose":  {
+                                     "names":  [
+                                                   "GTBOX · 运行覆盖层",
+                                                   "UTW Kuros Room 0.5.2 (Unreal Shipping)",
+                                                   "原生嵌入 · 自定义/未识别引擎（通用文本）",
+                                                   "关闭 ×",
+                                                   "运行",
+                                                   "状态",
+                                                   "修改",
+                                                   "日志",
+                                                   "应用译文",
+                                                   "还原最近备份",
+                                                   "重新嵌入",
+                                                   "对齐游戏分辨率",
+                                                   "跟随宿主面板",
+                                                   "脱离窗口",
+                                                   "强制重排",
+                                                   "截图",
+                                                   "结束游戏",
+                                                   "关闭宿主",
+                                                   "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                                               ],
+                                     "hasEndGame":  true,
+                                     "hasDisconnect":  false,
+                                     "mode":  "align",
+                                     "aligned":  [
+                                                     192,
+                                                     109,
+                                                     1536,
+                                                     863
+                                                 ],
+                                     "area":  [
+                                                  200,
+                                                  139,
+                                                  1520,
+                                                  825
+                                              ],
+                                     "game":  [
+                                                  200,
+                                                  139,
+                                                  1520,
+                                                  825,
+                                                  1520,
+                                                  825
+                                              ],
+                                     "inside":  true,
+                                     "centered":  true,
+                                     "samePx":  true,
+                                     "gamePid":  8532,
+                                     "alignOK":  true,
+                                     "defaultOK":  null,
+                                     "clicked":  true,
+                                     "closeSent":  true,
+                                     "gameGoneMs":  3075,
+                                     "hostGoneMs":  3075,
+                                     "mainForegroundMs":  3075,
+                                     "appAlive":  true,
+                                     "residualPids":  [
+
+                                                      ],
+                                     "cleanup":  {
+
+                                                 }
+                                 }
+              },
+    "cleanup":  {
+                    "ownGtbox":  [
+
+                                 ],
+                    "ownGame":  [
+
+                                ],
+                    "otherGtbox":  [
+
+                                   ],
+                    "otherGame":  [
+
+                                  ]
+                },
+    "unrelated":  null,
+    "timeline":  [
+                     {
+                         "ms":  719,
+                         "loading":  false,
+                         "loadingTitle":  "",
+                         "loadingRect":  null,
+                         "stage":  "",
+                         "progress":  null,
+                         "cancelButton":  null,
+                         "loadingTexts":  {
+
+                                          },
+                         "hostVisible":  false,
+                         "hostOnScreen":  false,
+                         "hostWindows":  [
+
+                                         ],
+                         "hostOnScreenWindows":  [
+
+                                                 ],
+                         "mainVisible":  true,
+                         "overlayVisible":  false,
+                         "loadingIsForeground":  false,
+                         "foregroundIsMain":  true,
+                         "foregroundHwnd":  "0xF6089A",
+                         "gamePids":  [
+
+                                      ],
+                         "workArea":  [
+                                          0,
+                                          0,
+                                          1920,
+                                          1080
+                                      ]
+                     }
+                 ],
+    "events":  [
+                   "13:11:03.844 [Cancel-UTW-early-r70] H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 sha=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF envOverride=\u0027\u0027",
+                   "13:11:06.654 [Cancel-UTW-early-r70] H PID=21212 main=0xF6089A",
+                   "13:11:08.268 [Cancel-UTW-early-r70] 注入运行 clicked=True timing=early envOverride=\u0027\u0027",
+                   "13:11:09.617 [Cancel-UTW-early-r70] 加载窗首次可见 ms=1305 title=\u0027GTBox · 启动加载\u0027 rect=720,416,480,248 stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 cancel=取消启动 gamePids=[23656]",
+                   "13:11:10.152 [Cancel-UTW-early-r70] 触发取消 ms=1305 stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 gamePids=[23656] method=uia-button:正在取消…|aid=LoadingCancelButton",
+                   "13:11:12.281 CHECK cancel-triggered-at-requested-stage=True :: timing=early triggerMs=1305 stage=\u0027启动游戏并等待主窗口…\u0027 progress=30 gamePids=[23656] method=uia-button:正在取消…|aid=LoadingCancelButton",
+                   "13:11:12.284 CHECK cancel-no-nativehost-on-screen-during-loading=True :: hostOnScreenEver=False hostOnScreenDuringLoading=False",
+                   "13:11:12.297 CHECK cancel-closes-loading-own-game-no-residual-main-alive-foreground=True :: loaderGoneMs=723 gameGoneMs=723 loaderStill=False residual=[] mainAlive=True mainFg=True hostVisible=False overlayVisible=False",
+                   "13:11:43.455 CHECK retry-after-cancel-succeeds-loading-host-visible=True :: loaderMs=1138 hostFirstMs=16425 loadingClosedMs=16425 timedOut=False",
+                   "13:11:43.479 CHECK retry-host-overlay-align-close-normal-resid0=True :: hasEnd=True alignOK=True close=3075/3075/3075 residual=0"
+               ],
+    "finishedAt":  "2026-12-24T13:11:45.478+08:00",
+    "hMeta":  {
+                  "fileVersion":  "1.87.67.0",
+                  "productVersion":  "1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461",
+                  "sha256":  "6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF",
+                  "mtime":  "2026-12-24 11:58:06"
+              }
+}
