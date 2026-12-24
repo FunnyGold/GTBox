@@ -1,0 +1,19 @@
+confirm-lists-own-pid-port-page-before-target-exit=True :: dialog=GTBox PID=19684 port=9555 confirmText=GTBOX
+ · 通知
+确认
+检测到正在运行且带调试端口的 Electron 游戏（将附加第一个候选，其余保持运行）：
+1. PID 19684 · 端口 9555 · 页面 app://game/game.html?campaign=sunmeadow-ranch · Sunmeadow Ranch · 启动于 09:53:42
+
+已运行 Electron / CDP：只连接本地调试端口注入运行时译文（可开关），不嵌入窗口、不重写游戏文件、不启动新进程；断开附加不会结束你已经打开的游戏。
+若项目里还没有可用译文，会先只连接（不伪造译文）；日区启动只对 GTBox 新建进程生效，附加已运行 Electron 不适用日区启动。
+确认后将固定只附加上面列出的页面；页面关闭/跳转导致匹配不到时会失败，不会改连其它页面
+external-WM-CLOSE-own-electron-tree-all-exited-before-confirm=True :: posted=True electronGoneMs=237 remaining=[]
+confirm-ok-clicked-after-target-exited=True :: ok=True clickMs=17
+race-confirm-after-exit-no-new-electron-no-kill=True :: confirmOk=True newElectronPids=[] currentOwnElectron=[] originalExitedBeforeConfirm=True
+race-H-alive-responding-main-visible-not-hung=True :: obsMs=16244 hAlive=True hResponding=True mainVisible=True appExited=False
+race-overlay-auto-gone-or-clear-failure-and-really-closable=True :: overlayEver=True overlayFirstMs=0 overlayGoneAtMs=-1 stillVisible=False closedByUs=True closeGoneMs=152 clearFailureText=True logTabRead=True overlayNamesFirst=[GTBOX · 运行覆盖层 | Sunmeadow Ranch | 显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：尚未就绪 | 运行时统计 | 截图 | 断开附加 | 关闭工具栏 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接] overlayNamesFinal=[GTBOX · 运行覆盖层 | Sunmeadow Ranch | 显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：尚未就绪 | 运行时统计 | 截图 | 断开附加 | 关闭工具栏 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接] logNames=[GTBOX · 运行覆盖层 | Sunmeadow Ranch | 显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件） | 关闭 × | 运行 | 状态 | 修改 | 日志 | [09:53:49] 显式附加已运行 Electron：PID 19684，端口 9555（只连接本地调试端口注入；不嵌入、不启动、不写回）
+[09:53:49] 附加失败：进程 PID 19684 已不存在，无法附加。
+ | [09:53:49] 显式附加已运行 Electron：PID 19684，端口 9555（只连接本地调试端口注入；不嵌入、不启动、不写回）
+[09:53:49] 附加失败：进程 PID 19684 已不存在，无法附加。
+ | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+race-H-alive-main-visible-after-overlay-close-or-failure=True :: HAlive=True responding=True mainVisible=True

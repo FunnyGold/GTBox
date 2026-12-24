@@ -219,6 +219,17 @@ public static partial class SelfTest
                 && !ElectronRuntimeSession.ShouldKillOnStop(true, true) && !ElectronRuntimeSession.ShouldKillOnStop(true, false)
                 && ElectronRuntimeSession.ShouldKillOnStop(false, true) && !ElectronRuntimeSession.ShouldKillOnStop(false, false),
                 $"file={okFile},http={okHttp},app={okApp},wsHost={badWsHost},wsPort={badWsPort},page={badPage},remote={badRemoteHttp},blank={badBlank}");
+            var adoptFailCopy = ElectronOverlayCopy.CloseToolbarConfirm(adoptExisting: true, startFailed: true);
+            var defaultCopy = ElectronOverlayCopy.CloseToolbarConfirmDefault;
+            Check("Electron关闭工具栏确认：adopt失败态=附加失败/未建立CDP/不会启动结束改动且不含游戏会继续运行；normal/adopt成功原文逐字不变",
+                adoptFailCopy.Contains("附加失败") && adoptFailCopy.Contains("当前未建立 CDP 连接")
+                && adoptFailCopy.Contains("不会启动、结束或改动任何游戏进程")
+                && !adoptFailCopy.Contains("游戏会继续运行") && !adoptFailCopy.Contains("仅断开 CDP 连接")
+                && ElectronOverlayCopy.CloseToolbarConfirm(true, false) == defaultCopy
+                && ElectronOverlayCopy.CloseToolbarConfirm(false, false) == defaultCopy
+                && ElectronOverlayCopy.CloseToolbarConfirm(false, true) == defaultCopy
+                && defaultCopy == "关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。\n\n确定关闭悬浮工具栏吗？",
+                adoptFailCopy.Replace("\n", " | "));
         }
         catch (Exception ex) { Check("Electron附加解析：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

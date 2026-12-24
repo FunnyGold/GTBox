@@ -1,0 +1,18 @@
+verifier=chona-r58b-electron-failure-ux
+status=completed
+startedAt=2026-12-24T09:58:27.9536593+08:00
+finishedAt=2026-12-24T09:59:00.4408364+08:00
+H.productVersion=1.87.65+07f5ea72f8ba6c53e2781481b096d600e12f1288
+H.sha256=51F7CBE71099CDB2163FAD24C2E1454B5FA2EAD04EBA28D9617BDF3DBA49D7C0
+port=9555
+game=Sunmeadow Ranch
+appPid=20088
+ownElectronRootPid=19180
+ownElectronWindowHwnd=0xD102D8
+confirmClicked=confirm-ok-clicked-after-target-exited=True :: ok=True clickMs=19
+electronExitBeforeConfirmMs=246
+overlayFirstMs=0
+overlayGoneAtMs=-1
+checksFile=checks.txt
+eventsFile=events.log
+summaryLogs=overlay-observation.txt/overlay-first-names.txt/overlay-failure-names.txt/overlay-log-tab.txt

@@ -130,6 +130,7 @@ public sealed class ElectronHostController
                     {
                         _startFailed = true;
                         Log("附加失败：" + ex.Message);
+                        try { _overlay.ShowToast("附加失败：" + ex.Message, true); } catch { }
                         try { GTBox.Core.Log.Warn($"显式附加已运行 Electron 失败：{_game.DisplayTitle}（PID {_attachPid}，端口 {_attachPort}）：{ex.Message}"); } catch { }
                     }
                     return;
@@ -490,7 +491,7 @@ public sealed class ElectronHostController
             {
                 Label = "关闭工具栏", Category = "run", Enabled = !_ending && !_overlayClosed,
                 DisabledReason = _ending ? "正在关闭" : "已关闭",
-                Confirm = "关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。\n\n确定关闭悬浮工具栏吗？",
+                Confirm = ElectronOverlayCopy.CloseToolbarConfirm(_adoptExisting, _startFailed),
                 Execute = CloseToolbarAsync
             }
         };
@@ -560,4 +561,14 @@ public sealed class ElectronHostController
                    ? "这里的翻译通过 CDP 注入到显式附加的已运行 Electron 窗口（--remote-debugging-port），不改写游戏文件，断开附加不会结束游戏。"
                    : "这里的翻译通过 CDP 注入到由 GTBox 启动的游戏窗口，不改写游戏文件。");
     }
+}
+
+/// <summary>Round58b：Electron 悬浮层文案纯策略（失败态关闭工具栏确认不谎称“游戏会继续运行”）。</summary>
+internal static class ElectronOverlayCopy
+{
+    public const string CloseToolbarConfirmDefault = "关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。\n\n确定关闭悬浮工具栏吗？";
+    public const string CloseToolbarConfirmAttachFailed = "附加失败：当前未建立 CDP 连接，也不会启动、结束或改动任何游戏进程。\n\n确定关闭悬浮工具栏吗？";
+
+    public static string CloseToolbarConfirm(bool adoptExisting, bool startFailed)
+        => adoptExisting && startFailed ? CloseToolbarConfirmAttachFailed : CloseToolbarConfirmDefault;
 }

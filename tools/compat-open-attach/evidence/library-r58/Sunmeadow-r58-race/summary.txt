@@ -1,0 +1,18 @@
+verifier=library-r58-electron-attach-race
+status=completed
+startedAt=2026-12-24T09:53:36.2122905+08:00
+finishedAt=2026-12-24T09:54:10.4184781+08:00
+H.productVersion=1.87.65+9a20ca025fd0e6893e41fce5813388fdf72f22d4
+H.sha256=59EBD45185A2A0B7460EDC1D803782603BB7E905BBD7176D357BD9402023C7D2
+port=9555
+game=Sunmeadow Ranch
+appPid=14064
+ownElectronRootPid=19684
+ownElectronWindowHwnd=0x7F0730
+confirmClicked=confirm-ok-clicked-after-target-exited=True :: ok=True clickMs=17
+electronExitBeforeConfirmMs=237
+overlayFirstMs=0
+overlayGoneAtMs=-1
+checksFile=checks.txt
+eventsFile=events.log
+summaryLogs=overlay-observation.txt/overlay-first-names.txt/overlay-failure-names.txt/overlay-log-tab.txt
