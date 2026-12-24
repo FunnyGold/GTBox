@@ -272,7 +272,11 @@ public partial class MainViewModel
     /// <summary>“选择翻译文件…”入口：手动选择外部/根内 .gtbproj；校验格式，游戏/语言不匹配需确认；记住路径指针并加载（不覆盖文件）。</summary>
     public async Task SwitchTranslationFileAsync()
     {
-        if (Busy) return;
+        if (Busy || IsProjectLoading)
+        {
+            Ui.Info("当前有翻译、保存或项目加载任务正在进行，请先停止或等待完成后再选择翻译文件。");
+            return;
+        }
         var game = SelectedGame;
         if (game is null) { Ui.Info("先选择一个游戏。"); return; }
         var picked = Ui.PickFile("GTBox 翻译工程 (*.gtbproj)|*.gtbproj|所有文件|*.*", "选择翻译工程文件（.gtbproj）");
