@@ -94,6 +94,13 @@ public partial class MainViewModel
         var gameId = value.Id;
         if (!fileReady)
         {
+            // Round106：未找到/损坏/多份取消/旧工程未迁移时不会进入 LoadProjectCoreAsync，必须在这里释放“项目加载”Busy 租约，否则 Busy 永久为真、后续手动选择翻译文件或其他操作被卡住。
+            try
+            {
+                if (ReferenceEquals(_projectLoadBusyLease, loadBusy)) _projectLoadBusyLease = null;
+                loadBusy?.Dispose();
+            }
+            catch { }
             SetProjectLoading(false);
             _projectLoadTask = Task.CompletedTask;
             RefreshCommands();
