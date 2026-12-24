@@ -143,7 +143,22 @@ function Get-MainWindow {
             $r = New-Object GtboxTransferNative+RECT
             if (-not [GtboxTransferNative]::GetWindowRect($h, [ref]$r)) { continue }
             $w = $r.Right - $r.Left; $hgt = $r.Bottom - $r.Top
-            if ($w -ge 600 -and $hgt -ge 400 -and ([GtboxTransferNative]::TitleOf($h) -like '*GTBox*')) { return $h }
+            if ($w -ge 600 -and $hgt -ge 400) {
+                $title = [GtboxTransferNative]::TitleOf($h)
+                if ($title -like '*旧翻译工程迁移确认*') {
+                    try {
+                        $dlg = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+                        $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, '暂不迁移')
+                        $btn = $dlg.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+                        if ($null -ne $btn) {
+                            $inv = $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+                            $inv.Invoke()
+                        }
+                    } catch { }
+                    continue
+                }
+                if ($title -like '*GTBox*') { return $h }
+            }
         }
         Start-Sleep -Milliseconds 200
     }

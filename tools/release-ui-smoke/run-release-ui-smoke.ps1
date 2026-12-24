@@ -192,6 +192,19 @@ function Get-MainWindow {
             $w = $r.Right - $r.Left; $hgt = $r.Bottom - $r.Top
             if ($w -ge 600 -and $hgt -ge 400) {
                 $title = [GtboxSmokeNative]::TitleOf($h)
+                # Round106：测试数据夹具仍含旧工程，首次启动会弹迁移确认；门禁选择暂不迁移，迁移真机验收另行见 library-r106。
+                if ($title -like '*旧翻译工程迁移确认*') {
+                    try {
+                        $dlg = [System.Windows.Automation.AutomationElement]::FromHandle($h)
+                        $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, '暂不迁移')
+                        $btn = $dlg.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+                        if ($null -ne $btn) {
+                            $inv = $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+                            $inv.Invoke()
+                        }
+                    } catch { }
+                    continue
+                }
                 if ($title -like '*GTBox*') { return $h }
             }
         }
