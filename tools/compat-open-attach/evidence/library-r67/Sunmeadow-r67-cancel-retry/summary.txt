@@ -1,0 +1,22 @@
+verifier=library-r67-electron-adopt-cancel-retry
+status=completed
+startedAt=2026-12-24T12:50:31.4514304+08:00
+finishedAt=2026-12-24T12:51:03.9558700+08:00
+H.productVersion=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461
+H.sha256=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF
+appPid=24096
+mainHwnd=0x1910B12
+rootPid=9756
+port=9444
+pidsBefore=[9756,12824,23708,25596]
+pidsAfterCancel=[9756,12824,23708,25596]
+pidsAfterRetry=[9756,12824,23708,25596]
+pidsAfterDisconnect=[9756,12824,23708,25596]
+pidsAfterHExit=[9756,12824,23708,25596]
+cdpBeforeAttach={"hasGtbox":"undefined","statsFn":"undefined","enabled":null,"installed":null,"hits":null,"sentenceHits":null,"uiHits":null,"looked":null,"dictType":"object","dictSize":0,"title":"Sunmeadow Ranch"}
+cdpAfterCancel={"hasGtbox":"undefined","statsFn":"undefined","enabled":null,"installed":null,"hits":null,"sentenceHits":null,"uiHits":null,"looked":null,"dictType":"object","dictSize":0,"title":"Sunmeadow Ranch"}
+cdpAfterRetry={"hasGtbox":"object","statsFn":"function","enabled":true,"installed":true,"hits":11,"sentenceHits":2,"uiHits":2,"looked":422,"dictType":"object","dictSize":12,"title":"Sunmeadow Ranch"}
+successAttachLog=[[12:50:53] INFO  显式附加已运行 Electron：Sunmeadow Ranch（PID 9756，端口 9444，页面 app://game/game.html?campaign=sunmeadow-ranch）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。]
+finalGtbox=[]
+finalElectron=[]
+artifacts=confirm-cancel.txt confirm-retry.txt cdp-before-attach.txt cdp-after-cancel.txt cdp-after-retry.txt hostlog-after-cancel.txt hostlog-after-retry.txt overlay-open-retry.txt disconnect-confirm.txt

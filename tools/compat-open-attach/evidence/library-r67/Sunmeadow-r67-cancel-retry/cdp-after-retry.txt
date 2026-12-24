@@ -1,0 +1,1 @@
+{"hasGtbox":"object","statsFn":"function","enabled":true,"installed":true,"hits":11,"sentenceHits":2,"uiHits":2,"looked":422,"dictType":"object","dictSize":12,"title":"Sunmeadow Ranch"}
