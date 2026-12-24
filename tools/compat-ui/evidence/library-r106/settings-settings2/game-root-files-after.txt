@@ -1,0 +1,2 @@
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\Alpha.zh-CN.gtbproj
+H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\GoingFlat.exe

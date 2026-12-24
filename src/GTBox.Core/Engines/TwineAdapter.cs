@@ -376,7 +376,7 @@ public sealed class TwineAdapter : IEngineAdapter
             try
             {
                 var rel = Path.GetRelativePath(game.RootDir, html).Replace('\\', '/');
-                backupId = new BackupService().Create(game, new[] { rel }, "patch", "写回 Twine HTML 前备份").Id;
+                backupId = BackupService.NormalizeBackupId(new BackupService().Create(game, new[] { rel }, "patch", "写回 Twine HTML 前备份").Id);
             }
             catch (Exception ex)
             {
@@ -412,7 +412,7 @@ public sealed class TwineAdapter : IEngineAdapter
 
         result.FilesChanged = 1;
         result.ValuesChanged = edits.Count;
-        result.BackupId = backupId;
+        result.BackupId = BackupService.NormalizeBackupId(backupId);
         progress?.Report($"Twine 写回：{edits.Count} 处（备份 {backupId ?? "无"}）");
         return result;
     }

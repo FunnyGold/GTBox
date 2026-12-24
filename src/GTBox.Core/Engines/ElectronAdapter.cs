@@ -547,7 +547,7 @@ public sealed class ElectronAdapter : IEngineAdapter
                 var relAsar = Path.GetRelativePath(game.RootDir, asarPath).Replace('\\', '/');
                 var manifest = new GTBox.Core.Storage.BackupService()
                     .Create(game, new[] { relAsar }, "patch", "Electron 写回前备份 app.asar");
-                result.BackupId = manifest.Id;
+            result.BackupId = GTBox.Core.Storage.BackupService.NormalizeBackupId(manifest.Id);
                 if (manifest.Files.Count == 0)
                 {
                     result.Warnings.Add("备份 app.asar 失败（没有文件被复制），已中止写回。");

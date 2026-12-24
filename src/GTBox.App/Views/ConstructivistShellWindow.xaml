@@ -1920,7 +1920,7 @@
                                     <Border Height="2" Background="#17140F" Margin="0,12,0,12"/>
                                     <!-- Round106：缓存/TM/回写备份存储位置（game=游戏目录 .gtbox 默认；appdata=旧数据目录；off=不写盘） -->
                                     <TextBlock Text="缓存 / 翻译记忆 / 回写备份存储位置" Foreground="#17140F" FontWeight="Bold" FontSize="12.5"/>
-                                    <TextBlock Text="game=游戏目录下 .gtbox（默认；首次选中游戏自动复制旧缓存/TM/旧回写备份到游戏目录，保留旧源不删；旧回写备份复制失败时保留旧源并可切 appdata 查看）。appdata=旧 GTBox 数据目录；off=不写磁盘。修改即时生效并保存。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,6" TextWrapping="Wrap"/>
+                                    <TextBlock Text="game=游戏目录下 .gtbox（默认；首次选中游戏自动复制旧缓存/TM/项目历史备份/回写备份到游戏目录 .gtbox\project-backups|patch-backups，保留旧源不删；失败时保留旧源并可切 appdata 查看）。appdata=旧 GTBox 数据目录；off=不写磁盘。修改即时生效并保存。" Foreground="#6E6758" FontSize="10.5" Margin="0,3,0,6" TextWrapping="Wrap"/>
                                     <WrapPanel Margin="0,0,0,4">
                                         <StackPanel Margin="0,0,14,6">
                                             <TextBlock Text="译文缓存" Style="{StaticResource SettingsLabel}"/>

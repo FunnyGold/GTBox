@@ -181,8 +181,8 @@ public sealed class GenericAdapter : IEngineAdapter
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
         if (!options.PreviewOnly && options.CreateBackup)
-            result.BackupId = new BackupService().Create(game,
-                groups.Select(g => g.Key).Where(GenericTextFilter.IsAllowedFile), "patch", "通用文本回写前备份").Id;
+            result.BackupId = BackupService.NormalizeBackupId(new BackupService().Create(game,
+                groups.Select(g => g.Key).Where(GenericTextFilter.IsAllowedFile), "patch", "通用文本回写前备份").Id);
 
         foreach (var group in groups)
         {

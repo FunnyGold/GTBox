@@ -1,0 +1,5 @@
+﻿05:56:59.971 H PID=34544 hwnd=0xDB092C
+05:57:04.684 click game entry Going Flat rect=707,466,90x16
+05:57:07.801 main relevant(probe)=[aid=LibraryTranslationFileStatusText name=未找到：可点「选择翻译文件…」或提取文本新建]
+05:57:07.987 files: game-root=[] externalRootExists=True
+05:57:09.499 cleanup GTBoxPids=

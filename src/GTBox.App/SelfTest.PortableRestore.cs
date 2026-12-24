@@ -41,6 +41,28 @@ public static partial class SelfTest
             Check("还原包：能导出 zip", exported == 2 && File.Exists(zip),
                 $"{exported} 个文件，{new FileInfo(zip).Length} 字节");
 
+            // Round106 must-fix：默认 game 模式新备份落游戏根 .gtbox\patch-backups，Export 必须同源解析读取成功
+            var prevActive = GameStorage.ActiveGame;
+            var prevCacheMode = GameStorage.CacheStorageMode; var prevTmMode = GameStorage.TmStorageMode; var prevBackupMode = GameStorage.BackupStorageMode;
+            try
+            {
+                GameStorage.ApplySettings(new GTBox.Core.AppSettings { CacheStorageMode = prevCacheMode, TmStorageMode = prevTmMode, BackupStorageMode = GameStorage.ModeGame });
+                GameStorage.SetActiveGame(gameId, gameDir);
+                var newBackup = new BackupService().Create(game, new[] { "data/Map001.json", "data/System.json" }, "patch", "默认game新目录");
+                var expectedDir = Path.Combine(gameDir, ".gtbox", "patch-backups", gameId, newBackup.Id);
+                var zipNew = Path.Combine(root, "还原包game模式.zip");
+                var exportedNew = PortableRestoreKit.Export(game, newBackup, zipNew);
+                Check("还原包：默认game模式新备份落<root>\\.gtbox\\patch-backups→PortableRestoreKit.Export同源解析成功导出",
+                    !string.IsNullOrWhiteSpace(newBackup.Id) && Directory.Exists(expectedDir) && exportedNew == 2 && File.Exists(zipNew) && new FileInfo(zipNew).Length > 100,
+                    $"id={newBackup.Id} dir={expectedDir} exported={exportedNew}");
+            }
+            finally
+            {
+                GameStorage.ApplySettings(new GTBox.Core.AppSettings { CacheStorageMode = prevCacheMode, TmStorageMode = prevTmMode, BackupStorageMode = prevBackupMode });
+                if (prevActive.GameId is not null && prevActive.RootDir is not null) GameStorage.SetActiveGame(prevActive.GameId, prevActive.RootDir);
+                else GameStorage.ClearActiveGame();
+            }
+
             // 3) 模拟换电脑：把游戏目录拷到新位置、改坏文件、删掉本机备份
             File.WriteAllText(fileA, """{"text":"【已经汉化过的版本】"}""", new System.Text.UTF8Encoding(false));
             var newDir = Path.Combine(root, "另一台电脑", "game");

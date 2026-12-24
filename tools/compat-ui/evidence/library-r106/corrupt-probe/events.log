@@ -1,0 +1,5 @@
+﻿05:57:16.080 H PID=24740 hwnd=0xCC0882
+05:57:20.792 click game entry Going Flat rect=752,491,86x33
+05:57:23.983 main relevant(probe)=[aid=LibraryTranslationFileStatusText name=损坏：Broken.zh-CN.gtbproj（可点「选择翻译文件…」或重新提取）]
+05:57:24.441 files: game-root=[Broken.zh-CN.gtbproj] externalRootExists=False
+05:57:26.085 cleanup GTBoxPids=

@@ -123,7 +123,7 @@ public sealed class BsscriptAdapter : IEngineAdapter
         if (groups.Count == 0) { result.Warnings.Add("没有需要回写的译文"); return result; }
 
         if (!options.PreviewOnly && options.CreateBackup)
-            result.BackupId = new BackupService().Create(game, groups.Select(g => g.Key), "patch", "BSScript 回写前备份").Id;
+            result.BackupId = BackupService.NormalizeBackupId(new BackupService().Create(game, groups.Select(g => g.Key), "patch", "BSScript 回写前备份").Id);
 
         foreach (var group in groups)
         {

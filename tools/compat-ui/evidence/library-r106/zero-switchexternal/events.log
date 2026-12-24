@@ -1,0 +1,8 @@
+﻿05:58:21.957 H PID=23784 hwnd=0x10D068A
+05:58:26.663 click game entry Going Flat rect=662,434,83x21
+05:58:30.257 main relevant(main-before)=[aid=LibraryTranslationFileStatusText name=未找到：可点「选择翻译文件…」或提取文本新建]
+05:58:30.898 invoke 打开翻译中心=True
+05:58:33.284 main relevant(in-center)=[aid=TranslationFileStatusText name=未找到：可点「选择翻译文件…」或提取文本新建 || aid=SwitchTranslationFileButton name=选择翻译文件… || aid=ExportTranslationButton name=导出译文]
+05:58:33.492 invoke 选择翻译文件=True
+05:58:41.430 ERROR 打开文件对话框未出现
+05:58:42.252 cleanup GTBoxPids=27928

@@ -40,9 +40,13 @@ public static class PortableRestoreKit
     /// <summary>从一条备份导出 zip。返回导出的文件数。</summary>
     public static int Export(GameEntry game, BackupManifest backup, string destZip)
     {
-        var backupDir = Path.Combine(AppPaths.BackupsDir, backup.GameId, backup.Id);
+        // Round106 must-fix：与 BackupService 同源解析（game→<root>\.gtbox\patch-backups\<gameId>；appdata→旧目录；off→明确错误）。
+        var backupsRoot = GameStorage.ResolveGameBackupsDir(backup.GameId);
+        if (string.IsNullOrWhiteSpace(backupsRoot))
+            throw new InvalidOperationException("回写备份存储已关闭（off）或游戏根目录不可用，无法导出还原包；请在设置中切回 game/appdata 或检查游戏目录写入权限。");
+        var backupDir = Path.Combine(backupsRoot, backup.Id);
         var legacyDir = Path.Combine(backupDir, "files");
-        var blobsDir = Path.Combine(AppPaths.BackupsDir, backup.GameId, "blobs");
+        var blobsDir = Path.Combine(backupsRoot, "blobs");
         if (!Directory.Exists(backupDir))
             throw new DirectoryNotFoundException("找不到这条备份目录：" + backupDir);
 
@@ -137,7 +141,7 @@ public static class PortableRestoreKit
         string? backupId = null;
         var existing = targets.Where(t => File.Exists(t.dest)).Select(t => t.rel).ToList();
         if (existing.Count > 0)
-            backupId = new BackupService().Create(game, existing, "restore-kit", "导入还原包前备份").Id;
+            backupId = BackupService.NormalizeBackupId(new BackupService().Create(game, existing, "restore-kit", "导入还原包前备份").Id);
 
         var count = 0;
         try

@@ -1,0 +1,16 @@
+﻿05:53:22.795 start H PID=41124 data=H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacy\data
+05:53:25.178 windows at T=2377ms = ['旧翻译工程迁移确认' cls=HwndWrapper[GTBox;;d827d10a-4ba1-4f22-a0d3-ca4b40a7d263] hwnd=0xD5092C rect=550,260,820,560]
+05:53:25.723 dialog title='旧翻译工程迁移确认' cls=HwndWrapper[GTBox;;d827d10a-4ba1-4f22-a0d3-ca4b40a7d263] hwnd=0xD5092C names=[LEGACY PROJECTS · 旧翻译工程迁移 | 发现 GTBox 数据目录里的旧翻译工程。迁移会把完整工程复制到各游戏根目录 .gtbproj，校验通过后删除 GTBox 本地旧工程；缓存/TM/备份后续另行处理。
+点「暂不迁移」不会移动/删除任何文件，本次启动仍可读取旧工程。 | 待迁移旧工程列表 | Going Flat（d106dcdd787afe4d8daecfd4b8d80d93） · 3 条 · 已译 2
+旧：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacy\data\projects\d106dcdd787afe4d8daecfd4b8d80d93.project.json
+目标：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacy\game-root\Going Flat.zh-CN.gtbproj | Going Flat（d106dcdd787afe4d8daecfd4b8d80d93） · 3 条 · 已译 2
+旧：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacy\data\projects\d106dcdd787afe4d8daecfd4b8d80d93.project.json
+目标：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacy\game-root\Going Flat.zh-CN.gtbproj | 立即迁移 | 立即迁移 | 暂不迁移 | 暂不迁移]
+05:53:25.813 clicked '暂不迁移' dispatched=True
+05:53:28.240 post windows = ['GTBox — 游戏翻译工作台' cls=HwndWrapper[GTBox;;1c7a2808-c955-4b8c-852f-cd6c012760e4] hwnd=0xEB072E] main=0xEB072E
+05:53:30.622 clicked game entry Going Flat rect=707,466,90x16
+05:53:33.326 main post status=[aid=LibraryTranslationFileStatusText name=旧工程尚未迁移：d106dcdd787afe4d8daecfd4b8d80d93.project.json]
+05:53:33.342 main names matching status=[旧工程尚未迁移：d106dcdd787afe4d8daecfd4b8d80d93.project.json]
+05:53:33.356 FILES oldLegacyExists=True targetExists=False gameRootFiles=[]
+05:53:33.468 OLD still exists bytes=1158 sha256=E576039B9B533174DE7633480458E70828BF0EE9C5804649DEAF7BD110CC1F27
+05:53:34.234 cleanup GTBoxPids=

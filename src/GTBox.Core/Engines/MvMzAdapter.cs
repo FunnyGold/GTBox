@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using GTBox.Core.Models;
@@ -375,7 +375,7 @@ public sealed class MvMzAdapter : IEngineAdapter, IRuntimeOverlay
         if (!options.PreviewOnly && options.CreateBackup)
         {
             var backup = new BackupService().Create(game, fileList, "patch", "翻译回写前备份");
-            result.BackupId = backup.Id;
+            result.BackupId = BackupService.NormalizeBackupId(backup.Id);
         }
 
         // 全局"原文 → 译文"表：提取时同一句只保留一条（合并重复），回写必须按原文把所有出现位置补齐

@@ -1,0 +1,75 @@
+GT
+GTBox
+游戏翻译工作台
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+01
+游戏库
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+02
+翻译中心
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+03
+术语表
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+04
+工具箱
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+05
+设置
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+06
+更新与关于
+本地优先 · 运行时注入
+v1.87.73
+命令面板 Ctrl+K
+命令面板 Ctrl+K
+GTBox — 游戏翻译工作台
+折叠到任务栏
+—
+放大或还原窗口
+□
+关闭窗口
+✕
+SETTINGS · 设置
+设置
+翻译引擎、运行参数、数据与备份、外观字体、本地服务。
+翻译引擎
+翻译引擎
+运行参数
+运行参数
+数据与备份
+数据与备份
+外观与字体
+外观与字体
+本地服务
+本地服务
+翻译引擎
+选择翻译服务并填写连接参数；测试连接成功后再开始批量翻译。
+不联网，把原文加上前缀返回，用于验证流程
+API Key
+模型（OpenAI 兼容接口用）
+接口地址（Base URL）
+输入单价 / 1M tokens
+输出单价 / 1M tokens
+累计 token 预算上限（0=不限）
+关闭模型的思考过程（并非所有模型都支持）
+关闭模型的思考过程（并非所有模型都支持）
+允许此引擎参与备用回退链（取消勾选则回退时跳过它）
+允许此引擎参与备用回退链（取消勾选则回退时跳过它）
+额外参数（JSON，可留空）
+备用引擎回退链（按尝试顺序；引擎 ID 用逗号分隔，如 echo, mymemory；留空=不回退）
+备用引擎回退链
+允许回退到可能产生额外费用的引擎（默认关）
+允许回退到可能产生额外费用的引擎（默认关）
+主引擎：本地测试（回显）（echo）；未配置可用的备用引擎
+测试连接
+测试连接
+获取模型
+获取模型
+检查主备连通性
+检查主备连通性
+局域网预设
+局域网预设
+恢复默认参数
+恢复默认参数
+主备连通性检查结果

@@ -31,6 +31,7 @@ public static class GameStorage
     public const string CacheDirName = "cache";
     public const string TmDirName = "tm";
     public const string PatchBackupsDirName = "patch-backups";
+    public const string ProjectBackupsDirName = "project-backups";
 
     private static readonly object Gate = new();
     private static string _cacheMode = ModeGame;
@@ -297,6 +298,67 @@ public static class GameStorage
         get { lock (Gate) return _backupMode == ModeOff; }
     }
 
+    /// <summary>Round106：项目历史备份目录（.backups）。off→null；appdata→旧 ProjectsDir\.backups\gameId；game→&lt;root&gt;\.gtbox\project-backups\gameId（无法使用游戏根回退旧目录）。</summary>
+    public static string? ResolveProjectBackupsDir(string gameId, string? rootDir = null)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return null;
+        var legacy = Path.Combine(AppPaths.ProjectsDir, ".backups", gameId.Trim());
+        var cfg = Snapshot();
+        if (cfg.BackupMode == ModeOff) return null;
+        if (cfg.BackupMode == ModeAppData) return legacy;
+        if (TryResolveGameRoot(gameId, rootDir, requireGameId: true, out var root, out _, out var why))
+            return Path.Combine(root, GameDataDirName, ProjectBackupsDirName, gameId.Trim());
+        LogFallbackOnce("project-backup:" + why, $"项目历史备份无法使用游戏目录（{why}），已回退旧项目备份目录：{legacy}");
+        return legacy;
+    }
+
+    /// <summary>Round106：目录级原子复制（同父级 .tmp-guid 完成+校验文件数/大小后 Directory.Move；目标已存在只校验不覆盖；保留旧源；失败清理临时目录）。</summary>
+    public static bool TryCopyDirectoryAtomic(string sourceDir, string destDir, out string error)
+    {
+        error = "";
+        string? tmp = null;
+        try
+        {
+            if (!Directory.Exists(sourceDir)) { error = "源目录不存在"; return false; }
+            if (Directory.Exists(destDir))
+            {
+                var sFiles = Directory.GetFiles(sourceDir, "*", SearchOption.AllDirectories);
+                var dFiles = Directory.GetFiles(destDir, "*", SearchOption.AllDirectories);
+                if (sFiles.Length != dFiles.Length) { error = "目标目录已存在但文件数不一致，跳过不覆盖"; return false; }
+                foreach (var sf in sFiles)
+                {
+                    var rel = Path.GetRelativePath(sourceDir, sf);
+                    var df = Path.Combine(destDir, rel);
+                    if (!File.Exists(df) || new FileInfo(df).Length != new FileInfo(sf).Length) { error = "目标目录已存在但关键文件大小不一致，跳过不覆盖：" + rel; return false; }
+                }
+                return true;
+            }
+            var parent = Path.GetDirectoryName(Path.GetFullPath(destDir));
+            if (string.IsNullOrWhiteSpace(parent)) { error = "目标父目录无效"; return false; }
+            Directory.CreateDirectory(parent);
+            tmp = Path.Combine(parent, "." + Path.GetFileName(destDir) + ".tmp-" + Guid.NewGuid().ToString("N")[..8]);
+            Directory.CreateDirectory(tmp);
+            var sourceFiles = Directory.GetFiles(sourceDir, "*", SearchOption.AllDirectories);
+            long total = 0;
+            foreach (var sf in sourceFiles)
+            {
+                var rel = Path.GetRelativePath(sourceDir, sf);
+                var df = Path.Combine(tmp, rel);
+                Directory.CreateDirectory(Path.GetDirectoryName(df)!);
+                File.Copy(sf, df, false);
+                if (new FileInfo(df).Length != new FileInfo(sf).Length) throw new IOException("复制后大小不一致：" + rel);
+                total += new FileInfo(sf).Length;
+            }
+            var copied = Directory.GetFiles(tmp, "*", SearchOption.AllDirectories);
+            if (copied.Length != sourceFiles.Length) throw new IOException("复制后文件数不一致");
+            Directory.Move(tmp, destDir);
+            tmp = null;
+            return true;
+        }
+        catch (Exception ex) { error = ex.Message; return false; }
+        finally { if (tmp is not null) { try { if (Directory.Exists(tmp)) Directory.Delete(tmp, true); } catch { } } }
+    }
+
     private sealed class LegacyTmFileDto
     {
         public int Version { get; set; } = TranslationMemoryStore.StoreVersion;
@@ -430,11 +492,6 @@ public static class GameStorage
 
             var cacheSource = AppPaths.CacheFile;
             var tmSource = Path.Combine(AppPaths.DataDir, TranslationMemoryStore.FileName);
-            if (!File.Exists(cacheSource) && !File.Exists(tmSource))
-            {
-                result.Messages.Add("旧数据目录没有可迁移的缓存/翻译记忆，未创建任何文件");
-                return result;
-            }
 
             // 1) 缓存（整份复制；kernel 键不含 gameId）
             if (File.Exists(cacheSource))
@@ -529,6 +586,24 @@ public static class GameStorage
                             }
                         }
                     }
+                }
+            }
+            // 3) Round106：项目历史备份 + 回写备份目录级原子复制到游戏根 .gtbox（仅game模式；旧源保留；已存在目标校验一致则跳过；失败不标记成功）。
+            if (Snapshot().BackupMode == ModeGame)
+            {
+                var oldProj = Path.Combine(AppPaths.ProjectsDir, ".backups", gid);
+                var newProj = Path.Combine(fullRoot, GameDataDirName, ProjectBackupsDirName, gid);
+                if (Directory.Exists(oldProj))
+                {
+                    if (TryCopyDirectoryAtomic(oldProj, newProj, out var pErr)) result.Messages.Add("已迁移项目历史备份：" + newProj + "（旧源保留）");
+                    else { result.Messages.Add("未迁移项目历史备份：" + pErr); Log.Warn("迁移项目历史备份失败（旧源保留）：" + pErr); }
+                }
+                var oldPatch = Path.Combine(AppPaths.BackupsDir, gid);
+                var newPatch = Path.Combine(fullRoot, GameDataDirName, PatchBackupsDirName, gid);
+                if (Directory.Exists(oldPatch))
+                {
+                    if (TryCopyDirectoryAtomic(oldPatch, newPatch, out var bErr)) result.Messages.Add("已迁移回写备份：" + newPatch + "（旧源保留）");
+                    else { result.Messages.Add("未迁移回写备份：" + bErr); Log.Warn("迁移回写备份失败（旧源保留）：" + bErr); }
                 }
             }
             return result;

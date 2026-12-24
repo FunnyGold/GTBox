@@ -1,0 +1,3 @@
+缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)

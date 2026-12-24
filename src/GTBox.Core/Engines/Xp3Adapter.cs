@@ -136,7 +136,7 @@ public sealed class Xp3Adapter : IEngineAdapter
             .Concat(looseGroups.Select(g => g.Key)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
         if (!options.PreviewOnly && options.CreateBackup)
-            result.BackupId = new BackupService().Create(game, backupFiles, "patch", "XP3 回写前备份").Id;
+            result.BackupId = BackupService.NormalizeBackupId(new BackupService().Create(game, backupFiles, "patch", "XP3 回写前备份").Id);
 
         foreach (var group in archiveGroups)
         {

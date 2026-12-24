@@ -1,0 +1,110 @@
+[
+    {
+        "type":  "Text",
+        "name":  "LEGACY PROJECTS · 旧翻译工程迁移",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  597,
+        "top":  326,
+        "width":  726,
+        "height":  13
+    },
+    {
+        "type":  "Text",
+        "name":  "发现 GTBox 数据目录里的旧翻译工程。迁移会把完整工程复制到各游戏根目录 .gtbproj，校验通过后删除 GTBox 本地旧工程；缓存/TM/备份后续另行处理。\n点「暂不迁移」不会移动/删除任何文件，本次启动仍可读取旧工程。",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  597,
+        "top":  347,
+        "width":  726,
+        "height":  46
+    },
+    {
+        "type":  "List",
+        "name":  "待迁移旧工程列表",
+        "aid":  "LegacyMigrationList",
+        "cls":  "ListBox",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  597,
+        "top":  405,
+        "width":  726,
+        "height":  339
+    },
+    {
+        "type":  "ListItem",
+        "name":  "Going Flat（d106dcdd787afe4d8daecfd4b8d80d93） · 3 条 · 已译 2\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r106-gtbproj-library\\worlds\\legacyyes\\data\\projects\\d106dcdd787afe4d8daecfd4b8d80d93.project.json\n目标：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r106-gtbproj-library\\worlds\\legacyyes\\game-root\\Going Flat.zh-CN.gtbproj",
+        "aid":  "",
+        "cls":  "ListBoxItem",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  599,
+        "top":  407,
+        "width":  942,
+        "height":  53
+    },
+    {
+        "type":  "Text",
+        "name":  "Going Flat（d106dcdd787afe4d8daecfd4b8d80d93） · 3 条 · 已译 2\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r106-gtbproj-library\\worlds\\legacyyes\\data\\projects\\d106dcdd787afe4d8daecfd4b8d80d93.project.json\n目标：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r106-gtbproj-library\\worlds\\legacyyes\\game-root\\Going Flat.zh-CN.gtbproj",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  604,
+        "top":  409,
+        "width":  932,
+        "height":  49
+    },
+    {
+        "type":  "Button",
+        "name":  "立即迁移",
+        "aid":  "LegacyMigrationConfirmButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1111,
+        "top":  756,
+        "width":  96,
+        "height":  21
+    },
+    {
+        "type":  "Text",
+        "name":  "立即迁移",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1133,
+        "top":  758,
+        "width":  52,
+        "height":  17
+    },
+    {
+        "type":  "Button",
+        "name":  "暂不迁移",
+        "aid":  "LegacyMigrationCancelButton",
+        "cls":  "Button",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1217,
+        "top":  756,
+        "width":  96,
+        "height":  21
+    },
+    {
+        "type":  "Text",
+        "name":  "暂不迁移",
+        "aid":  "",
+        "cls":  "TextBlock",
+        "offscreen":  false,
+        "enabled":  true,
+        "left":  1239,
+        "top":  758,
+        "width":  52,
+        "height":  17
+    }
+]

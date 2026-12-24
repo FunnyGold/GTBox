@@ -1,0 +1,19 @@
+GTBOX
+ · 通知
+GTBox
+旧工程迁移结果
+
+旧工程迁移完成：成功 0，冲突 1，失败 0。
+· ConflictTargetExists：d106dcdd787afe4d8daecfd4b8d80d93.project.json → H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacyconflict\game-root\Going Flat.zh-CN.gtbproj
+
+冲突/失败项旧文件均保留，可在确认后手动处理或继续使用旧工程。
+
+旧工程迁移结果
+
+旧工程迁移完成：成功 0，冲突 1，失败 0。
+· ConflictTargetExists：d106dcdd787afe4d8daecfd4b8d80d93.project.json → H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\legacyconflict\game-root\Going Flat.zh-CN.gtbproj
+
+冲突/失败项旧文件均保留，可在确认后手动处理或继续使用旧工程。
+
+知道了
+知道了

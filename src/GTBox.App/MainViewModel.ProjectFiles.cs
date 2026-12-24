@@ -24,7 +24,8 @@ public partial class MainViewModel
             string cache = GameStorage.ResolveCacheFile() ?? "(off/不可写，未启用)";
             string tm = GameStorage.ResolveMemoryFile() ?? "(off/不可写，未启用)";
             string backups = GameStorage.IsPatchBackupDisabled ? "(off，不生成回写备份)" : (GameStorage.ResolveGameBackupsDir(SelectedGame?.Id ?? "") ?? "(未选择游戏，回退数据目录)");
-            return "缓存：" + cache + "\n翻译记忆：" + tm + "\n回写备份：" + backups;
+            string projBackups = GameStorage.IsPatchBackupDisabled ? "(off，不生成项目历史备份)" : (GameStorage.ResolveProjectBackupsDir(SelectedGame?.Id ?? "") ?? "(未选择游戏，回退数据目录)");
+            return "缓存：" + cache + "\n翻译记忆：" + tm + "\n项目历史备份：" + projBackups + "\n回写备份：" + backups;
         }
     }
     public IReadOnlyList<KeyValuePair<string, string>> StorageModeChoices { get; } = new[]
@@ -70,23 +71,7 @@ public partial class MainViewModel
             {
                 var mig = GameStorage.MigrateLegacyStorageForGame(game.Id, game.RootDir);
                 if (!mig.Ok) GTBox.Core.Log.Warn("迁移旧缓存/TM 失败（不删除旧文件）：" + mig.Error);
-                // Round106：旧回写备份首次激活安全复制到 <root>\.gtbox\patch-backups\<gameId>（保留旧源；不覆盖已有目标；失败只Warn，可切 appdata 查看旧备份）。
-                try
-                {
-                    var oldBackups = Path.Combine(AppPaths.BackupsDir, game.Id);
-                    var newBackups = Path.Combine(game.RootDir, GameStorage.GameDataDirName, GameStorage.PatchBackupsDirName, game.Id);
-                    if (Directory.Exists(oldBackups) && !Directory.Exists(newBackups))
-                    {
-                        foreach (var src in Directory.EnumerateFiles(oldBackups, "*", SearchOption.AllDirectories))
-                        {
-                            var rel = Path.GetRelativePath(oldBackups, src);
-                            var dst = Path.Combine(newBackups, rel);
-                            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                            File.Copy(src, dst, overwrite: false);
-                        }
-                    }
-                }
-                catch (Exception exBak) { GTBox.Core.Log.Warn("复制旧回写备份到游戏目录失败（旧源保留；可切 appdata 查看）：" + exBak.Message); }
+                // 旧回写备份/旧项目历史备份现在由 GameStorage.MigrateLegacyStorageForGame 统一目录级原子复制（保留旧源、校验文件数/大小；失败只Warn不标成功）。
             }
             catch (Exception ex) { GTBox.Core.Log.Warn("迁移旧缓存/TM 异常（不删除旧文件）：" + ex.Message); }
         }
@@ -130,12 +115,35 @@ public partial class MainViewModel
             if (go == true)
             {
                 var res = ProjectFileService.MigrateLegacyProjects(Games, candidates.Select(c => c.LegacyPath), confirm: true);
+                var migratedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var it in res.Items)
-                    if (it.Status != "Migrated" && it.Status != "MigratedLegacyRetained")
+                {
+                    var info = candidates.FirstOrDefault(c => string.Equals(c.LegacyPath, it.LegacyPath, StringComparison.OrdinalIgnoreCase));
+                    if (it.Status == "Migrated" || it.Status == "MigratedLegacyRetained")
                     {
-                        var info = candidates.FirstOrDefault(c => string.Equals(c.LegacyPath, it.LegacyPath, StringComparison.OrdinalIgnoreCase));
+                        if (info is not null)
+                        {
+                            migratedIds.Add(info.GameId);
+                            _unmigratedLegacyGameIds.Remove(info.GameId);
+                            var mg = Games.FirstOrDefault(g => string.Equals(g.Id, info.GameId, StringComparison.OrdinalIgnoreCase));
+                            // 迁移成功当次会话即刷新注册/active，避免用户再点游戏时仍走旧状态/未找到。
+                            if (mg is not null && !string.IsNullOrWhiteSpace(it.TargetPath))
+                            {
+                                ProjectFileService.RegisterGame(mg);
+                                ProjectStore.SetActiveProjectPath(mg.Id, it.TargetPath);
+                            }
+                        }
+                    }
+                    else
+                    {
                         if (info is not null) _unmigratedLegacyGameIds.Add(info.GameId);
                     }
+                }
+                if (SelectedGame is { } sg && migratedIds.Contains(sg.Id) && !Busy && !IsProjectLoading)
+                {
+                    if (_loadProjectsInBackground && _uiDispatcher is not null) BeginBackgroundSelect(sg);
+                    else LoadProjectForSelected();
+                }
                 var sb = new System.Text.StringBuilder();
                 sb.AppendLine($"旧工程迁移完成：成功 {res.Migrated}，冲突 {res.Conflicts}，失败 {res.Failed}。");
                 foreach (var it in res.Items) sb.AppendLine("· " + it.Status + "：" + Path.GetFileName(it.LegacyPath) + (string.IsNullOrWhiteSpace(it.TargetPath) ? "" : " → " + it.TargetPath));

@@ -646,9 +646,10 @@ public sealed class ProjectStore
     /// <summary>每个项目保留几份历史备份（轮转，最旧的删掉）。</summary>
     public const int KeepBackups = 5;
 
-    /// <summary>备份目录：data\projects\.backups\&lt;gameId&gt;\</summary>
+    /// <summary>Round106：项目历史备份目录走 GameStorage（game→&lt;root&gt;\.gtbox\project-backups\gameId；appdata→旧 data\projects\.backups\gameId；off→不写；未注册/无活动回退旧目录）。</summary>
     public static string BackupDirFor(string gameId) =>
-        Path.Combine(AppPaths.ProjectsDir, ".backups", gameId);
+        GameStorage.ResolveProjectBackupsDir(gameId) ?? Path.Combine(AppPaths.ProjectsDir, ".backups", gameId);
+    public static bool IsProjectBackupDisabled => GameStorage.IsPatchBackupDisabled;
 
     /// <summary>同一项目文件的跨进程命名互斥锁（GUI 后台队列与 CLI 同时写时防止抢同一个 .tmp / 备份轮转交错）。</summary>
     private sealed class ProjectFileGate : IDisposable
@@ -682,7 +683,7 @@ public sealed class ProjectStore
     {
         try
         {
-            if (!File.Exists(currentFile)) return null;
+            if (IsProjectBackupDisabled || !File.Exists(currentFile)) return null;
             var dir = Path.Combine(AppPaths.ProjectsDir, ".conflicts", gameId);
             Directory.CreateDirectory(dir);
             var baseName = "disk-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
@@ -1007,7 +1008,7 @@ public sealed class ProjectStore
         error = null;
         try
         {
-            if (!File.Exists(currentFile)) return null;
+            if (IsProjectBackupDisabled || !File.Exists(currentFile)) return null;
             var dir = BackupDirFor(gameId);
             Directory.CreateDirectory(dir);
             var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
@@ -1036,6 +1037,7 @@ public sealed class ProjectStore
     {
         try
         {
+            if (IsProjectBackupDisabled) return;
             var dir = BackupDirFor(gameId);
             if (!Directory.Exists(dir)) return;
             // 轮转：按“时间戳 + 数值序号”排序（stamp.json=0，stamp-1=1，stamp-2=2，stamp-10=10），删最旧。
@@ -1054,6 +1056,7 @@ public sealed class ProjectStore
         var list = new List<(string, DateTime)>();
         try
         {
+            if (IsProjectBackupDisabled) return list;
             var dir = BackupDirFor(gameId);
             if (!Directory.Exists(dir)) return list;
             foreach (var p in Directory.GetFiles(dir, "*.json"))
@@ -1089,6 +1092,7 @@ public sealed class ProjectStore
         try
         {
             using var fileGate = ProjectFileGate.Enter(gameId);
+            if (IsProjectBackupDisabled) return (false, "项目历史备份已关闭（存储位置 off），未恢复", null);
             var backups = ListBackups(gameId);
             if (backups.Count == 0) return (false, "这个项目还没有历史备份", null);
             (string path, DateTime time) pick;

@@ -23,6 +23,9 @@ public sealed record BackupUsage(int Count, long UniqueBytes, long TotalBytes)
 
 public sealed class BackupService
 {
+    /// <summary>Round106：统一规范化回写备份 Id（复用已有 IsValidBackupId；off 模式 Create 返回空 Id，不得当有效备份/写入 LastPatchBackupId）。</summary>
+    public static string? NormalizeBackupId(string? id) => IsValidBackupId(id) ? id!.Trim() : null;
+
     private static readonly JsonSerializerOptions Options = new()
     {
         WriteIndented = true,

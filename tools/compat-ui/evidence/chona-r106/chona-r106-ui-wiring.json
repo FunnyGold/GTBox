@@ -52,10 +52,10 @@
     "final XAML status binding fix not rebuilt after Phase2B edit"
   ],
   "final_joint_selftest": {
-    "passed": 1589,
-    "total": 1589,
-    "source": "selftest-20261225-053054.log 05:30:54",
-    "build": "external Debug 0 errors 05:30:49",
+    "passed": 1590,
+    "total": 1590,
+    "source": "selftest-20261225-061231.log 06:12:31",
+    "build": "external Debug 0 errors 06:12:15",
     "fixture_clean": true
   },
   "root_cause_4failures": "untracked tests/fixtures/DemoMv/DemoMv.zh-CN.gtbproj auto-loaded by ResolveActive for random GameId; removed stray file; not path-pin; after removal 1589/1589",
@@ -93,5 +93,24 @@
     "Runtime/Server/Audit pin SetActiveGame at task start",
     "SelectedGame setter guards switching if Busy||IsProjectLoading (not host/server state)",
     "first activation copies legacy patch backups to root\\.gtbox\\patch-backups\\gameId preserving old; no BackupService cross-dir fallback"
+  ],
+  "round2_changes": [
+    "GameStorage.ResolveProjectBackupsDir + ProjectStore backups route/off guards",
+    "GameStorage.TryCopyDirectoryAtomic; project/patch legacy backup dirs migrated atomically preserving source; VM manual recursive copy removed",
+    "BackupService.NormalizeBackupId + adapters/PortableRestoreKit BackupId assignments normalized"
+  ],
+  "remaining_round2": [
+    "no new selftests for project backup migration/off",
+    "real H not reverified for project-backups/off writeback",
+    "optional guard for independent RuntimeHost/Server active state not done",
+    "other Backup.Create call chains not individually runtime-tested"
+  ],
+  "final_mustfixes": [
+    "PortableRestoreKit.Export resolves GameStorage.ResolveGameBackupsDir(backup.GameId) same source as BackupService.Create/List; off explicit error; new default-game export selftest PASS",
+    "migration success same-session: remove _unmigrated, RegisterGame + SetActiveProjectPath target, reload selected if idle; same SelectedGame click retries load when Project null idle"
+  ],
+  "not_reverified": [
+    "legacyyes real H click after migration needs fresh world/library re-test",
+    "PortableRestoreKit off Export explicit error not separately asserted"
   ]
 }

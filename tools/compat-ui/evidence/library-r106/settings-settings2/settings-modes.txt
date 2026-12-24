@@ -1,0 +1,30 @@
+INITIAL cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageCacheModeCombo want=appdata actual=[[appdata, appdata · 旧 GTBox 数据目录]] cache=[[appdata, appdata · 旧 GTBox 数据目录]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageCacheModeCombo want=off actual=[[off, off · 不写磁盘]] cache=[[off, off · 不写磁盘]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：(off/不可写，未启用)
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageCacheModeCombo want=game actual=[[game, game · 游戏目录 .gtbox（默认）]] cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageTmModeCombo want=appdata actual=[[appdata, appdata · 旧 GTBox 数据目录]] cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[appdata, appdata · 旧 GTBox 数据目录]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageTmModeCombo want=off actual=[[off, off · 不写磁盘]] cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[off, off · 不写磁盘]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：(off/不可写，未启用)
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageTmModeCombo want=game actual=[[game, game · 游戏目录 .gtbox（默认）]] cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageBackupModeCombo want=appdata actual=[[appdata, appdata · 旧 GTBox 数据目录]] cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[appdata, appdata · 旧 GTBox 数据目录]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]
+combo=StorageBackupModeCombo want=off actual=[[off, off · 不写磁盘]] cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[off, off · 不写磁盘]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(off，不生成回写备份)]
+combo=StorageBackupModeCombo want=game actual=[[game, game · 游戏目录 .gtbox（默认）]] cache=[[game, game · 游戏目录 .gtbox（默认）]] tm=[[game, game · 游戏目录 .gtbox（默认）]] backup=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-memory.json
+回写备份：(未选择游戏，回退数据目录)]

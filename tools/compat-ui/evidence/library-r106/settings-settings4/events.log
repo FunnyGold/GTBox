@@ -1,0 +1,18 @@
+﻿06:04:22.442 H PID=25996 hwnd=0xC10B28
+06:04:25.727 clicked Going Flat
+06:04:26.152 invoke 设置=True
+06:04:28.602 after settings relevant=[设置 | SETTINGS · 设置 | 设置 | 翻译引擎、运行参数、数据与备份、外观字体、本地服务。 | 数据与备份 | 数据与备份]
+06:04:28.803 clicked 数据与备份 rect=578,373,132x36
+06:04:30.544 hint-active-initial=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\cache\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\tm\translation-memory.json
+回写备份：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\patch-backups\d106dcdd787afe4d8daecfd4b8d80d93]
+06:04:32.180 cache=appdata selected=[[appdata, appdata · 旧 GTBox 数据目录]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\data\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\tm\translation-memory.json
+回写备份：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\patch-backups\d106dcdd787afe4d8daecfd4b8d80d93]
+06:04:33.196 cache=off selected=[[off, off · 不写磁盘]] hint=[缓存：(off/不可写，未启用)
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\tm\translation-memory.json
+回写备份：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\patch-backups\d106dcdd787afe4d8daecfd4b8d80d93]
+06:04:34.224 cache=game selected=[[game, game · 游戏目录 .gtbox（默认）]] hint=[缓存：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\cache\translation-cache.json
+翻译记忆：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\tm\translation-memory.json
+回写备份：H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library\worlds\settings\game-root\.gtbox\patch-backups\d106dcdd787afe4d8daecfd4b8d80d93]
+06:04:35.022 cleanup=

@@ -764,7 +764,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         get => _selectedGame;
         set
         {
-            if (ReferenceEquals(_selectedGame, value)) return;
+            if (ReferenceEquals(_selectedGame, value))
+            {
+                // 迁移/存储状态刷新后再次点击同一游戏（当前 Project 为空且空闲）应重试加载，不因 ReferenceEquals 永久卡在“未找到”。
+                if (value is not null && _project is null && !Busy && !IsProjectLoading)
+                {
+                    if (_loadProjectsInBackground && _uiDispatcher is not null) BeginBackgroundSelect(value);
+                    else LoadProjectForSelected();
+                }
+                return;
+            }
             // Round106：跨游戏active安全——有翻译/保存/加载等后台任务进行中时禁止切换，避免后台任务把A的缓存/TM/备份写到B或切换全局GameStorage。
             if (_selectedGame is not null && !ReferenceEquals(_selectedGame, value) && (Busy || IsProjectLoading))
             {
