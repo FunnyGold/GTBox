@@ -1,0 +1,28 @@
+{
+    "H":  "1.87.68+f4283edffd85f42d9a786a9e3a65764bc6bb2af1",
+    "sha":  "31298EA85469D2EDA29D676B20CAB97C86A25CEE5A9A81955F221FE5D3420A8E",
+    "appPid":  35044,
+    "maxWaitSec":  50,
+    "pollMs":  59207,
+    "initialStatus":  "(status label not found)",
+    "finalStatus":  "(missing)",
+    "ready":  false,
+    "readyAtMs":  -1,
+    "reloadedOnce":  false,
+    "reInjectedOnce":  false,
+    "finalOverlayNames":  [
+                              "GTBOX · 运行覆盖层",
+                              "Ashfall RPG v0.6.4",
+                              "运行时宿主 · Twine / SugarCube（HTML） · 单文件直开",
+                              "关闭 ×",
+                              "运行",
+                              "状态",
+                              "修改",
+                              "日志",
+                              "[20:39:21] WebView2 159.0.4402.78\n[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html\n[20:39:22] 导航完成 success=True\n[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译\n",
+                              "[20:39:21] WebView2 159.0.4402.78\n[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html\n[20:39:22] 导航完成 success=True\n[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译\n",
+                              "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接"
+                          ],
+    "lastLog":  "[20:39:21] WebView2 159.0.4402.78\n[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html\n[20:39:22] 导航完成 success=True\n[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译\n\n[20:39:21] WebView2 159.0.4402.78\n[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html\n[20:39:22] 导航完成 success=True\n[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译\n",
+    "finishedAt":  "2026-12-24T20:40:20.0316846+08:00"
+}

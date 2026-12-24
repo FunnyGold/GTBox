@@ -1,0 +1,19 @@
+GTBOX · 运行覆盖层
+Ashfall RPG v0.6.4
+运行时宿主 · Twine / SugarCube（HTML） · 单文件直开
+关闭 ×
+运行
+状态
+修改
+日志
+[20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译
+
+[20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译
+
+新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接

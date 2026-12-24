@@ -1,0 +1,41 @@
+﻿20:39:13.684 R89 longwait start H=1.87.68+f4283edffd85f42d9a786a9e3a65764bc6bb2af1 SHA=31298EA85469D2EDA29D676B20CAB97C86A25CEE5A9A81955F221FE5D3420A8E data=H:\File\DeepSeek\gtbox-audit-20261224\r89-twine-longwait\data MaxWaitSec=50
+20:39:16.742 H PID=35044 main=0x110CEA
+20:39:20.452 button 注入运行 enabled=True rect=695,574,80x36
+20:39:20.820 RealClick 注入运行 done
+20:39:21.848 runtime host first totalMs=1019 title='GTBox · Ashfall RPG v0.6.4' rect=320,110,1280,860
+20:39:21.854 overlay window first totalMs=1029 rect=1514,194,64,44
+20:39:23.913 overlay expanded namesCount=11
+20:39:23.921 overlay initial names=[日志 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+20:39:24.155 T+3106ms STATUS '' -> '(status label not found)' actions=[日志 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+20:39:28.509 T+6101ms OVERLAY LOG CHANGED: [20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+ || [20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+
+20:39:40.605 T+18786ms OVERLAY LOG CHANGED: [20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译
+ || [20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译
+
+20:40:11.756 poll end totalHostPollMs=50931 finalStatus='(missing)' ready=False readyAtMs=-1 reloadedOnce=False reInjectedOnce=False
+20:40:15.296 final notready screenshot=H:\File\DeepSeek\gtbox-audit-20261224\r89-twine-longwait\evidence\H18768-Twine-LongWait\desktop-final-notready.png bytes=576704
+20:40:15.972 host capture=True file=H:\File\DeepSeek\gtbox-audit-20261224\r89-twine-longwait\evidence\H18768-Twine-LongWait\host-final.png bytes=464661
+20:40:19.013 final overlay log names count=11 translines=[运行时宿主 · Twine / SugarCube（HTML） · 单文件直开 || [20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译
+ || [20:39:21] WebView2 159.0.4402.78
+[20:39:21] 加载 file:///E:/Other/Game/F95Zon/%E6%9C%AA%E7%8E%A9/Ashfall%20RPG%20v0.6.4/Ashfall%20RPG%20v0.6.4.html
+[20:39:22] 导航完成 success=True
+[20:39:37] 注入完成：回执 installed=true，翻译=开，DOM 文本翻译
+]
+20:40:19.047 H main log tail=[[20:20:20] INFO  列表只显示前 3000 条（当前筛选共 16838 条）；请用搜索缩小范围 || [20:35:07] INFO  列表只显示前 3000 条（当前筛选共 16838 条）；请用搜索缩小范围 || [20:39:18] INFO  列表只显示前 3000 条（当前筛选共 16838 条）；请用搜索缩小范围]
+20:40:20.082 closed runtimehost WM_CLOSE
+20:40:21.300 closed H main WM_CLOSE
+20:40:24.699 final GTBox=0 msedgewebview2=6 ownWebview=0

@@ -45,3 +45,9 @@
 | 外部完整审计 | `H:\File\DeepSeek\gtbox-audit-20261224\r88-twine-translation\`（含desktop-runtimehost.png） |
 | 相关前序 | `docs\evidence\godot-translation-repro-r84-2026-12-24.md`（Godot Hadal gate/GoingFlat构建）；`docs\evidence\godot-overlay-language-advisory-h18768-2026-12-24.md`（R87 GoingFlat默认英文/警告）；R88本报告Twine真实译文未生效 |
 | H版本 | FileVersion1.87.68.0；ProductVersion1.87.68+f4283edffd85f42d9a786a9e3a65764bc6bb2af1；SHA25631298EA85469D2EDA29D676B20CAB97C86A25CEE5A9A81955F221FE5D3420A8E |
+
+---
+
+## 重要更正（由 R89 长等待复核修订，2026-12-24 20:41）
+
+**本报告 §0 中“运行时翻译尚未就绪/未注入、未生效”的初步结论已被 R89 更正。** R88 只观察到 Host 启动后约 11~20s 的页面状态（截图/读日志时注入尚未完成）；R89 将等待延长到 ≥130s 并持续轮询：H1.87.68 同一 audit data/Ashfall 项目在 WebView 导航后约 15~19s 真实完成注入，overlay 日志原文：`注入完成：回执 installed=true，翻译=开，DOM 文本翻译`；R89b 的 RuntimeHost 窗口 PrintWindow 截图 OCR 已读到已译成人确认按钮中文`我岁或以上，且理解`（对应项目`我18岁或以上，且理解`；OCR 漏掉数字18），而项目无译文的 warning 正文仍英文。故 Twine 运行时注入**实际有效但异步较慢（约15~19s）**，并非完全未注入；R88 观测到的是过早阶段（缺条目 warning 正文仍英文真实存在，属项目译条目覆盖，不是运行时注入完全失效）。详见 `docs\evidence\twine-translation-r89-longwait-2026-12-24.md` 与 `tools\compat-other-engine\evidence\library-r89`。
