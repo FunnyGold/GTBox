@@ -1,0 +1,214 @@
+{
+    "status":  "completed",
+    "checks":  {
+                   "order-assetpack-gamepatch-first":  true,
+                   "all-labels-left-indented-consistently":  true,
+                   "jsonl-label-desc-inside-button-left-aligned":  false
+               },
+    "order":  [
+                  "ExportFormatAssetPack",
+                  "ExportFormatGamePatch",
+                  "ExportFormatCsv",
+                  "ExportFormatJsonl",
+                  "ExportFormatSplit",
+                  "ExportFormatJson"
+              ],
+    "dialogRect":  [
+                       600,
+                       306,
+                       720,
+                       468
+                   ],
+    "buttons":  [
+                    {
+                        "aid":  "ExportFormatAssetPack",
+                        "name":  "导出为 资产包 .gtbpack",
+                        "left":  625,
+                        "top":  443,
+                        "width":  327,
+                        "height":  78
+                    },
+                    {
+                        "aid":  "ExportFormatGamePatch",
+                        "name":  "导出为 汉化补丁 .gtboxpatch",
+                        "left":  960,
+                        "top":  443,
+                        "width":  327,
+                        "height":  78
+                    },
+                    {
+                        "aid":  "ExportFormatCsv",
+                        "name":  "导出为 CSV 表格",
+                        "left":  625,
+                        "top":  529,
+                        "width":  327,
+                        "height":  78
+                    },
+                    {
+                        "aid":  "ExportFormatJsonl",
+                        "name":  "导出为 JSONL 行式",
+                        "left":  960,
+                        "top":  529,
+                        "width":  327,
+                        "height":  78
+                    },
+                    {
+                        "aid":  "ExportFormatSplit",
+                        "name":  "导出为 分片 CSV 索引",
+                        "left":  625,
+                        "top":  615,
+                        "width":  327,
+                        "height":  78
+                    },
+                    {
+                        "aid":  "ExportFormatJson",
+                        "name":  "导出为 JSON 交换",
+                        "left":  960,
+                        "top":  615,
+                        "width":  327,
+                        "height":  78
+                    }
+                ],
+    "labelRows":  [
+                      {
+                          "aid":  "ExportFormatAssetPack",
+                          "label":  "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                          "labelLeft":  639,
+                          "buttonLeft":  625,
+                          "indent":  14,
+                          "labelTop":  478
+                      },
+                      {
+                          "aid":  "ExportFormatGamePatch",
+                          "label":  "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                          "labelLeft":  974,
+                          "buttonLeft":  960,
+                          "indent":  14,
+                          "labelTop":  478
+                      },
+                      {
+                          "aid":  "ExportFormatCsv",
+                          "label":  "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回填。",
+                          "labelLeft":  639,
+                          "buttonLeft":  625,
+                          "indent":  14,
+                          "labelTop":  564
+                      },
+                      {
+                          "aid":  "ExportFormatJsonl",
+                          "label":  "每行一条、带 id；适合脚本与 AI 流式校对。",
+                          "labelLeft":  974,
+                          "buttonLeft":  960,
+                          "indent":  14,
+                          "labelTop":  571
+                      },
+                      {
+                          "aid":  "ExportFormatSplit",
+                          "label":  "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分片请直接选该 CSV（自动识别为 CSV）。",
+                          "labelLeft":  639,
+                          "buttonLeft":  625,
+                          "indent":  14,
+                          "labelTop":  650
+                      },
+                      {
+                          "aid":  "ExportFormatJson",
+                          "label":  "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效）。",
+                          "labelLeft":  974,
+                          "buttonLeft":  960,
+                          "indent":  14,
+                          "labelTop":  650
+                      }
+                  ],
+    "indentSpread":  0,
+    "descEls":  [
+                    {
+                        "aid":  "ExportFormatAssetPack",
+                        "name":  "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。",
+                        "left":  639,
+                        "buttonLeft":  625,
+                        "width":  292
+                    },
+                    {
+                        "aid":  "ExportFormatAssetPack",
+                        "name":  "资产包 .gtbpack",
+                        "left":  639,
+                        "buttonLeft":  625,
+                        "width":  100
+                    },
+                    {
+                        "aid":  "ExportFormatGamePatch",
+                        "name":  "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。",
+                        "left":  974,
+                        "buttonLeft":  960,
+                        "width":  294
+                    },
+                    {
+                        "aid":  "ExportFormatGamePatch",
+                        "name":  "汉化补丁 .gtboxpatch",
+                        "left":  974,
+                        "buttonLeft":  960,
+                        "width":  135
+                    },
+                    {
+                        "aid":  "ExportFormatCsv",
+                        "name":  "带 id / 原文 / 译文，可用 Excel 编辑；按 id 优先、原文兜底回",
+                        "left":  639,
+                        "buttonLeft":  625,
+                        "width":  295
+                    },
+                    {
+                        "aid":  "ExportFormatCsv",
+                        "name":  "CSV 表格",
+                        "left":  639,
+                        "buttonLeft":  625,
+                        "width":  56
+                    },
+                    {
+                        "aid":  "ExportFormatJsonl",
+                        "name":  "每行一条、带 id；适合脚本与 AI 流式校对。",
+                        "left":  974,
+                        "buttonLeft":  960,
+                        "width":  209
+                    },
+                    {
+                        "aid":  "ExportFormatJsonl",
+                        "name":  "JSONL 行式",
+                        "left":  974,
+                        "buttonLeft":  960,
+                        "width":  73
+                    },
+                    {
+                        "aid":  "ExportFormatSplit",
+                        "name":  "整套导入：读取 _index.csv 的导出文件列一次导入全部分片；只导入单张分",
+                        "left":  639,
+                        "buttonLeft":  625,
+                        "width":  291
+                    },
+                    {
+                        "aid":  "ExportFormatSplit",
+                        "name":  "分片 CSV 索引",
+                        "left":  639,
+                        "buttonLeft":  625,
+                        "width":  86
+                    },
+                    {
+                        "aid":  "ExportFormatJson",
+                        "name":  "{原文: 译文}，体积小；不带 id，按原文回填（控制码保护对 JSON 不生效",
+                        "left":  974,
+                        "buttonLeft":  960,
+                        "width":  280
+                    },
+                    {
+                        "aid":  "ExportFormatJson",
+                        "name":  "JSON 交换",
+                        "left":  974,
+                        "buttonLeft":  960,
+                        "width":  65
+                    }
+                ],
+    "cleanup":  {
+                    "gtbox":  [
+
+                              ]
+                }
+}

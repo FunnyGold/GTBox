@@ -1,0 +1,49 @@
+{
+  "verifier": "chona-r102-export-dialog",
+  "selftest": "1563/1563 PASS (2026-12-25 00:27:02)",
+  "diff": "TranslationTransferDialog.xaml +32/-1; TranslationTransferDialog.xaml.cs +22/-5; SelfTest.EmbedDisplay.cs +14; 3 files +61/-7",
+  "realH": {
+    "dialogTitle": "GTBox 译文交换",
+    "dialogRect": [
+      600,
+      306,
+      720,
+      468
+    ],
+    "order": [
+      "ExportFormatAssetPack",
+      "ExportFormatGamePatch",
+      "ExportFormatCsv",
+      "ExportFormatJsonl",
+      "ExportFormatSplit",
+      "ExportFormatJson"
+    ],
+    "buttonLefts": [
+      625,
+      960,
+      625,
+      960,
+      625,
+      960
+    ],
+    "labelLefts": [
+      639,
+      974,
+      639,
+      974,
+      639,
+      974
+    ],
+    "indentPx": 14,
+    "indentSpread": 0,
+    "jsonlLabelLeft": 974,
+    "jsonlDescLeft": 974,
+    "jsonlButtonLeft": 960,
+    "checks": {
+      "order-assetpack-gamepatch-first": true,
+      "all-labels-left-indented-consistently": true,
+      "jsonl-label-desc-inside-button-left-aligned": true
+    },
+    "screenshot": "external audit evidence/ui-real/export-dialog.png; copied chona-r102/export-dialog.png"
+  }
+}

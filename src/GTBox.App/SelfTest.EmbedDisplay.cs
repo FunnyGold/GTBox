@@ -524,6 +524,20 @@ public static partial class SelfTest
                 $"injecting={injecting.Label}|{injecting.DisabledReason}");
         }
         catch (Exception ex) { Check("注入中文案：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+
+        // Round102：译文交换弹窗导出顺序（资产包/汉化补丁优先），导入自动识别/手动回退仍保持原顺序
+        try
+        {
+            var exportKeys = TranslationTransferDialog.ExportFormatKeysForTest;
+            var importKeys = TranslationTransferDialog.ImportFormatKeysForTest;
+            var exportIds = TranslationTransferDialog.ExportFormatIdsForTest;
+            Check("译文交换导出顺序：assetpack、gamepatch 最前，其后 csv、jsonl、split、json；导入顺序/格式ID保持原样",
+                exportKeys.Count == 6 && exportKeys.SequenceEqual(new[] { "assetpack", "gamepatch", "csv", "jsonl", "split", "json" })
+                && importKeys.SequenceEqual(new[] { "csv", "jsonl", "split", "json", "assetpack", "gamepatch" })
+                && exportIds.SequenceEqual(new[] { "ExportFormatAssetPack", "ExportFormatGamePatch", "ExportFormatCsv", "ExportFormatJsonl", "ExportFormatSplit", "ExportFormatJson" }),
+                "export=" + string.Join(",", exportKeys) + " import=" + string.Join(",", importKeys));
+        }
+        catch (Exception ex) { Check("译文交换导出顺序：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 
     private static Process? StartSuspended(string exePath, out PROCESS_INFORMATION pi)

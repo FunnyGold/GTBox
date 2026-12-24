@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -18,6 +18,14 @@ public partial class TranslationTransferDialog : Window
         new("assetpack", "资产包 .gtbpack", "术语 + 已译句子，独立人工翻译记忆；只新增/按策略，不碰机翻缓存。", "ExportFormatAssetPack", "ImportFormatAssetPack", false),
         new("gamepatch", "汉化补丁 .gtboxpatch", "只含已译句子与定位元数据；导入只合并到当前项目，不写游戏文件。", "ExportFormatGamePatch", "ImportFormatGamePatch", true),
     };
+    // 导出顺序：资产包、汉化补丁优先，其余保持原顺序；导入自动识别/手动回退仍用 Formats 原顺序。
+    private static readonly Format[] ExportFormats =
+        new[] { "assetpack", "gamepatch", "csv", "jsonl", "split", "json" }
+            .Select(k => Formats.Single(f => f.Key == k)).ToArray();
+
+    internal static IReadOnlyList<string> ExportFormatKeysForTest => ExportFormats.Select(f => f.Key).ToArray();
+    internal static IReadOnlyList<string> ImportFormatKeysForTest => Formats.Select(f => f.Key).ToArray();
+    internal static IReadOnlyList<string> ExportFormatIdsForTest => ExportFormats.Select(f => f.ExportId).ToArray();
 
     public string? SelectedFormat { get; private set; }
 
@@ -35,7 +43,7 @@ public partial class TranslationTransferDialog : Window
             TitleText.Text = "导出译文";
             LeadText.Text = "选择要导出的译文格式（当前筛选、只导未译、控制码与术语旁文件设置照常生效）：";
             OptionsGrid.Visibility = Visibility.Visible;
-            foreach (var f in Formats) AddOption(f, isExport: true);
+            foreach (var f in ExportFormats) AddOption(f, isExport: true);
             Loaded += (_, _) => OptionsGrid.Children.OfType<Button>().FirstOrDefault()?.Focus();
             return;
         }
@@ -75,7 +83,7 @@ public partial class TranslationTransferDialog : Window
     {
         var btn = new Button
         {
-            Style = (Style)FindResource("CButtonPaper"),
+            Style = (Style)FindResource("TransferOptionButton"),
             Height = double.NaN,
             Margin = new Thickness(0, 0, 8, 8),
             Padding = new Thickness(12, 9, 12, 9),
@@ -83,9 +91,11 @@ public partial class TranslationTransferDialog : Window
             HorizontalAlignment = HorizontalAlignment.Stretch,
             MinHeight = 78
         };
-        var panel = new StackPanel();
-        panel.Children.Add(new TextBlock { Text = f.Label, Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x17, 0x14, 0x0F)), FontWeight = FontWeights.Bold, FontSize = 13 });
-        panel.Children.Add(new TextBlock { Text = f.Desc, Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58)), FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        var panel = new StackPanel { HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Center };
+        panel.Children.Add(new TextBlock { Text = f.Label, Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x17, 0x14, 0x0F)), FontWeight = FontWeights.Bold, FontSize = 13,
+                                           HorizontalAlignment = HorizontalAlignment.Left, TextAlignment = TextAlignment.Left, TextWrapping = TextWrapping.Wrap });
+        panel.Children.Add(new TextBlock { Text = f.Desc, Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x6E, 0x67, 0x58)), FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0),
+                                           HorizontalAlignment = HorizontalAlignment.Left, TextAlignment = TextAlignment.Left });
         btn.Content = panel;
         AutomationProperties.SetAutomationId(btn, isExport ? f.ExportId : f.ImportId);
         AutomationProperties.SetName(btn, isExport ? "导出为 " + f.Label : "导入 " + f.Label + " 译文");
