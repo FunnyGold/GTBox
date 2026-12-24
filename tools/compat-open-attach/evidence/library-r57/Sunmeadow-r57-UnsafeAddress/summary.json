@@ -1,0 +1,108 @@
+{
+    "verifier":  "library-r57-electron-attach-edge",
+    "mode":  "UnsafeAddress",
+    "seedSegments":  12998,
+    "seedTranslatedNonEmpty":  61,
+    "seedGameId":  "b4c6a973c4d3b1de6d884b4e5ff12497",
+    "seedDst":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r57-electron-attach-edge\\work\\Sunmeadow-r57-UnsafeAddress\\data\\projects\\b07ed42e5377222ebb25b98a418a035c.project.json",
+    "seedBytes":  3473564,
+    "hostExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "gameExe":  "E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe",
+    "port":  9444,
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r57-electron-attach-edge\\work\\Sunmeadow-r57-UnsafeAddress\\data",
+    "startedAt":  "2026-12-24T09:39:40.669+08:00",
+    "checks":  {
+                   "edge-own-electron-launched-and-cdp-actually-listening":  false,
+                   "edge-info-honest-not-confirm":  true,
+                   "edge-no-new-electron-no-cdp-attach-no-overlay-no-host-loading":  true,
+                   "edge-original-electron-alive-visible-H-alive-main-visible":  true,
+                   "h-exit-keeps-electron":  true
+               },
+    "events":  [
+                   "09:39:45.641 H Debug PID=17816 main=0x9608F2",
+                   "09:39:45.716 启动自有 Electron(UnsafeAddress) PID=21184 args=\u0027--remote-debugging-port=9544 --remote-debugging-address=0.0.0.0 --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r57-electron-attach-edge\\work\\Sunmeadow-r57-UnsafeAddress\\userdata-ported\"\u0027",
+                   "09:39:47.783 Electron窗口 hwnd=0xA1068A title=\u0027Sunmeadow Ranch\u0027 rect=160,90,1600,900",
+                   "09:39:50.233 CDP实际监听/probe: Mode=UnsafeAddress listeners=[127.0.0.1:9544 pid=21184] nonLoopback=False jsonListOk=True dynamicPort= detail=GET http://127.0.0.1:9544/json/list OK page=app://game/game.html?campaign=sunmeadow-ranch title=Sunmeadow Ranch",
+                   "09:39:50.717 点击附加运行…=True",
+                   "09:39:59.713 Info cls=HwndWrapper[GTBox;;bbc74d64-1de0-428b-bbd9-a9252809c802] title=GTBox isConfirm=False honest=True ack=True text=[GTBOX ||  · 通知 || GTBox || 未检测到正在运行的 Electron 游戏。\n\n请先自行以 --remote-debugging-port=9222 --user-data-dir=… 启动该游戏（或由 GTBox「注入运行」自启），再点「附加运行…」。\n\n本次不会自动启动新游戏，也不会改动任何进程。\n || 未检测到正在运行的 Electron 游戏。\n\n请先自行以 --remote-debugging-port=9222 --user-data-dir=… 启动该游戏（或由 GTBox「注入运行」自启），再点「附加运行…」。\n\n本次不会自动启动新游戏，也不会改动任何进程。\n || 知道了 || 知道了]",
+                   "09:39:59.718 Info后 newPids=[] rootAlive=True windowVisible=True topTitle=Sunmeadow Ranch overlay=False hostOrLoading=[] appAlive=True mainVisible=True",
+                   "09:39:59.740 cleanup H PID=17816",
+                   "09:40:00.534 cleanup own Electron tree root PID=21184"
+               ],
+    "appPid":  17816,
+    "mainHwnd":  "0x9608F2",
+    "preGame":  {
+                    "rootPid":  21184,
+                    "hwnd":  "0xA1068A",
+                    "title":  "Sunmeadow Ranch",
+                    "rect":  [
+                                 160,
+                                 90,
+                                 1600,
+                                 900
+                             ],
+                    "launcherArgs":  "--remote-debugging-port=9544 --remote-debugging-address=0.0.0.0 --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r57-electron-attach-edge\\work\\Sunmeadow-r57-UnsafeAddress\\userdata-ported\""
+                },
+    "pidsBeforeAttach":  [
+                             2284,
+                             15636,
+                             20660,
+                             21184
+                         ],
+    "listeners":  [
+                      "127.0.0.1:9544 pid=21184"
+                  ],
+    "unsafeListenNonLoopback":  false,
+    "cdpJsonListOk":  true,
+    "cdpPageUrl":  "app://game/game.html?campaign=sunmeadow-ranch",
+    "cdpTitle":  "Sunmeadow Ranch",
+    "cdpProbeResult":  "GET http://127.0.0.1:9544/json/list OK page=app://game/game.html?campaign=sunmeadow-ranch title=Sunmeadow Ranch",
+    "cdpProbeSnippet":  "[ {\r\n   \"description\": \"\",\r\n   \"devtoolsFrontendUrl\": \"/devtools/inspector.html?ws=127.0.0.1:9544/devtools/page/FDB780BD248FA558ACC352D2FBA81374\",\r\n   \"id\": \"FDB780BD248FA558ACC352D2FBA81374\",\r\n   \"title\": \"Sunmeadow Ranch\",\r\n   \"type\": \"page\",\r\n   \"url\": \"app://game/game.html?campaign=sunmeadow-ranch\",\r\n   \"webSocketDebuggerUrl\": \"ws://127.0.0.1:9544/devtools/page/FDB780BD248FA558ACC352D2FBA81374",
+    "dialogTitle":  "GTBox",
+    "dialogCls":  "HwndWrapper[GTBox;;bbc74d64-1de0-428b-bbd9-a9252809c802]",
+    "infoText":  "GTBOX ||  · 通知 || GTBox || 未检测到正在运行的 Electron 游戏。\n\n请先自行以 --remote-debugging-port=9222 --user-data-dir=… 启动该游戏（或由 GTBox「注入运行」自启），再点「附加运行…」。\n\n本次不会自动启动新游戏，也不会改动任何进程。\n || 未检测到正在运行的 Electron 游戏。\n\n请先自行以 --remote-debugging-port=9222 --user-data-dir=… 启动该游戏（或由 GTBox「注入运行」自启），再点「附加运行…」。\n\n本次不会自动启动新游戏，也不会改动任何进程。\n || 知道了 || 知道了",
+    "infoButtons":  [
+                        "知道了"
+                    ],
+    "infoAllNames":  [
+                         "GTBOX",
+                         " · 通知",
+                         "GTBox",
+                         "未检测到正在运行的 Electron 游戏。\n\n请先自行以 --remote-debugging-port=9222 --user-data-dir=… 启动该游戏（或由 GTBox「注入运行」自启），再点「附加运行…」。\n\n本次不会自动启动新游戏，也不会改动任何进程。\n",
+                         "知道了"
+                     ],
+    "isConfirmDialog":  false,
+    "infoHonest":  true,
+    "infoAckClicked":  true,
+    "afterAttach":  {
+                        "newElectronPids":  [
+
+                                            ],
+                        "pidsNow":  [
+                                        2284,
+                                        15636,
+                                        20660,
+                                        21184
+                                    ],
+                        "rootAlive":  true,
+                        "windowVisible":  true,
+                        "topTitle":  "Sunmeadow Ranch",
+                        "overlayVisible":  false,
+                        "hostOrLoadingWins":  [
+
+                                              ],
+                        "appAlive":  true,
+                        "mainVisible":  true
+                    },
+    "status":  "completed",
+    "afterHExitRootAlive":  true,
+    "cleanup":  {
+                    "finalGtbox":  [
+
+                                   ],
+                    "finalElectron":  [
+
+                                      ]
+                },
+    "finishedAt":  "2026-12-24T09:40:02.360+08:00"
+}

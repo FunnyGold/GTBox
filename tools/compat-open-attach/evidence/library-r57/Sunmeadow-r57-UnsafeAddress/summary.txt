@@ -1,0 +1,18 @@
+verifier=library-r57-electron-attach-edge; mode=UnsafeAddress; source=script summary.json (existing)
+status="completed"
+appPid=17816
+mainHwnd="0x9608F2"
+preGame={"rootPid": 21184, "hwnd": "0xA1068A", "title": "Sunmeadow Ranch", "rect": [160, 90, 1600, 900], "launcherArgs": "--remote-debugging-port=9544 --remote-debugging-address=0.0.0.0 --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r57-electron-attach-edge\\work\\Sunmeadow-r57-UnsafeAddress\\userdata-ported\""}
+pidsBeforeAttach=[2284, 15636, 20660, 21184]
+listeners=["127.0.0.1:9544 pid=21184"]
+unsafeListenNonLoopback=false
+cdpJsonListOk=true
+cdpPageUrl="app://game/game.html?campaign=sunmeadow-ranch"
+cdpTitle="Sunmeadow Ranch"
+cdpProbeResult="GET http://127.0.0.1:9544/json/list OK page=app://game/game.html?campaign=sunmeadow-ranch title=Sunmeadow Ranch"
+isConfirmDialog=false
+infoHonest=true
+infoAckClicked=true
+afterAttach={"newElectronPids": [], "pidsNow": [2284, 15636, 20660, 21184], "rootAlive": true, "windowVisible": true, "topTitle": "Sunmeadow Ranch", "overlayVisible": false, "hostOrLoadingWins": [], "appAlive": true, "mainVisible": true}
+checks={"edge-own-electron-launched-and-cdp-actually-listening": false, "edge-info-honest-not-confirm": true, "edge-no-new-electron-no-cdp-attach-no-overlay-no-host-loading": true, "edge-original-electron-alive-visible-H-alive-main-visible": true, "h-exit-keeps-electron": true}
+cleanup={"finalGtbox": [], "finalElectron": []}

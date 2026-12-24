@@ -1,0 +1,15 @@
+verifier=library-r57-electron-attach-edge; mode=PortZero; summarySource=reconstructed from complete run-r57-b-portzero-console.txt and uia-info.json; original script Save-Json finalization hung (script issue, non-product) and was terminated by lead; no code/product change
+status=completed (functional observations complete; script finalizer hung after cleanup lines)
+H.productVersion=1.87.65+9a20ca025fd0e6893e41fce5813388fdf72f22d4
+H.sha256=59EBD45185A2A0B7460EDC1D803782603BB7E905BBD7176D357BD9402023C7D2
+mode=PortZero
+launcherArgs=--remote-debugging-port=0 --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r57-electron-attach-edge\work\Sunmeadow-r57-PortZero\userdata-ported"
+rootPid=11572 hwnd=0x8605CA title=Sunmeadow Ranch rect=160,90,1600x900
+devToolsActivePortFileExists=True actualDynamicPort=50649 devToolsActivePort=[50649 / /devtools/browser/0b453e9a-2359-417d-aed1-a36b6634283a]
+H.appPid=4628 mainHwnd=0x830674 (from console H Debug PID=4628 main=0x830674)
+clickedAttach=True; dialogCls=HwndWrapper[GTBox;;54872988-329d-4902-af75-299a62cbc2da]; dialogTitle=GTBox; isConfirm=False; infoButtons=[知道了]; infoHonest=True; infoAckClicked=True
+infoText=检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。本次不会启动、结束或改动任何进程，也不会修改游戏文件。
+afterInfo: newElectronPids=[]; rootAlive=True; windowVisible=True; topTitle=Sunmeadow Ranch; overlayVisible=False; hostOrLoadingWins=[]; appAlive=True; mainVisible=True
+cleanup: H PID=4628 cleanup; own Electron tree root PID=11572 cleanup; final GTBox=0/Sunmeadow Ranch=0 verified after run (current also 0)
+functionalChecks=own-electron-port0-launched-with-DevToolsActivePort(50649)=True; info-honest-not-confirm=True; no-new-electron/no-CDP-attach/no-overlay/no-host-loading=True; original-Electron-alive-visible/H-alive-main-visible=True
+scriptNote=PowerShell final Save-Json hung after cleanup (lead terminated PID1108); no product bug; evidence complete in console/uia-info
