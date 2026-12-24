@@ -1,0 +1,11 @@
+{
+    "H":  "1.87.72+8888ddc1d797918858e924f8cda4317f1bc1ffad",
+    "sha":  "05E789E1617CEEE6D901B68E2991325FF32FAA7AEDC2262C1FD9103DEFAA1370",
+    "appPid":  42172,
+    "gfPid":  42368,
+    "gfPort":  50805,
+    "domAfter":  "{\"hasGtbox\":\"object\",\"installed\":true,\"enabled\":true,\"hits\":66,\"sentenceHits\":0,\"uiHits\":0,\"looked\":678,\"dictType\":\"object\",\"dictSize\":4136,\"title\":\"暖阳草甸牧场\",\"ready\":\"complete\",\"bodyLen\":144,\"chineseCount\":59,\"body\":\"暖阳草甸牧场\\n正在唤醒村民\\n17:12\\n黄金时刻\\n操作\\nWASD\\n移动\\nShift\\nRun\\nSpace\\nTalk / Confirm\\nF\\n进入\\n选择答案\\nQ\\nE\\n旋转视角\\nZ\\nX\\n缩放（或滚轮）\\nN\\nTab\\n世界地图\\nT\\n时段\\nR\\n天气\\nP\\n拍照模式\\nM\\n音乐\\n调试面板\\nH\\n隐藏操作提示\",\"hasA\":false,\"hasThank\":false,\"hasContinue\":false,\"hasSupport\":false}",
+    "overlayNames":  "GT",
+    "readyTimeMs":  1812,
+    "finishedAt":  "2026-12-25T02:15:28.9245067+08:00"
+}

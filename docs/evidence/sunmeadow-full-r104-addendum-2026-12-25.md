@@ -1,0 +1,9 @@
+# Round104 追加：补入漏提取的 Run / Talk / Confirm 后 H1.87.72 注入运行 Title屏全中文验证
+
+## 问题发现与修正
+- 首轮 H1.87.72 注入运行后 gameplay 控件提示多数中文，但 `Run`→`奔跑`、`Talk / Confirm`→`交谈 / 确认`：查全量项目原本完全没有这两条（Extractor 对 `engine-*.js` 中带引号 key 的模板字符串漏提；不是运行时替换丢弃）。真实 JS 上下文：`"control.run":`Run`,"control.talk":`Talk / Confirm``。
+- 已在 audit项目手工补充两条 `Kind=runtime`（File app.asar|game/assets/engine-BEE8ngog.js，Locator manual:control.run/talk，Original Run/Talk / Confirm，Translated 奔跑/交谈 / 确认）；项目 15689→**15691段/15691已译/0失败**；H重开加载dictSize **4138**（4136+2）；`.gtboxpatch` 实际导出含15691条，376,583B SHA256 `5188E6D7AA524BFD4A6AD14F8B77163C70939E6072C0A6B5953AE5DF6E5F81CD`，在真实游戏目录。
+- **补验 H1.87.72 注入运行至 Title屏（H PID42820，Sunmeadow PID42116 port53546；audit独立APPDATA）**：CDP `installed=true enabled=true hits=139 looked=1779 dictSize=4138 title=暖阳草甸牧场`；DOM最终body（bodyLen247,chineseCount138）：
+  `暖阳草甸牧场 / 准备就绪 / 暖阳草甸牧场 / 你的农场 / 08:00 / 早晨 / N / CHUNCHUNMARU DEV 出品 · v0.38.2 / 暖阳草甸牧场 / 感谢游玩！ / 《阳光草甸牧场》由一位独立开发者制作。每一次更新、每一个场景和每一项新功能，都是我在业余时间里亲手打造的。 / 欢迎在 Patreon 上关注开发进度… / 在 Patreon 上支持 / 继续 / www.patreon.com/c/ChunchunmaruDev`
+  → title屏此前未验的 JS 硬编码 `Ready→准备就绪`、`Morning→早晨`、`A GAME BY...→CHUNCHUNMARU DEV 出品 · v0.38.2`、`SUNMEADOW RANCH→暖阳草甸牧场`、`Thank you for playing!→感谢游玩！`、`Sunmeadow Ranch is made by...→《阳光草甸牧场》由一位独立开发者制作…`、`Follow...→欢迎在 Patreon 上关注…`、`Support on Patreon→在 Patreon 上支持`、`Continue→继续` **全部中文生效**；URL保持原文；窗口标题中文。证据 `evidence/HInjectRuntime-Title15691/dom-after-inject.txt,summary.json,events.log,ocr,PNG`；脚本`run-r104b-hinject-title.ps1`；外部audit r104-sunmeadow-full。
+- 仍未在本轮新DOM逐项读取 gameplay 的 `Run/Talk` 两行（按字典已含两条且其它同类全部命中，高置信；不正声称逐项已抓）。持久化边界：app.asar JSON消息15,691项目中有1,692处JSON文本写回；JS 2,732条硬编码是GTBox设计上只读、通过`注入运行`/CDP运行时 DOM翻译即时生效，未写进app.asar；`.gtboxpatch`保存完整16k译文在游戏目录。E2E导出默认目录实测地址=RootDir，文件名默认Sunmeadow Ranch-win32-x64；首次脚本SendKeys中文路径乱码为脚本问题，改用默认ENTER成功。

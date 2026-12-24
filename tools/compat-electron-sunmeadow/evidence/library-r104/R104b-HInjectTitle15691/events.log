@@ -1,0 +1,14 @@
+﻿02:27:19.076 HInject start H=1.87.72+8888ddc1d797918858e924f8cda4317f1bc1ffad SHA=05E789E1617CEEE6D901B68E2991325FF32FAA7AEDC2262C1FD9103DEFAA1370 data=H:\File\DeepSeek\gtbox-audit-20261224\r104-sunmeadow-full\data
+02:27:22.135 H PID=42820 main=0xB0E82
+02:27:25.720 main names relevant=[1 个游戏 · 1 个可运行 · 拖入游戏文件夹或 Game.exe 即添加 | 可运行（目录存在） | 不可运行 0 | 不可运行 0 | Sunmeadow Ranch-win32-x64 | Sunmeadow Ranch-win32-x64 | 可运行 | 附加运行… | 附加运行… | 注入运行 | 注入运行]
+02:27:25.755 click 注入运行 enabled=True rect=695,636,80x36
+02:27:26.797 H-launched Sunmeadow first ms=620 PID=42116 port=53546 cmd="E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch.exe" --remote-debugging-port=53546
+02:27:27.557 overlay first ms=1380 rect=1842,54,64,44
+02:27:29.036 overlay names=[GT]
+02:27:31.092 t=2050ms overlay='' installed=True enabled=True hits=59 dict=4138 chineseCount=65 hasA=False hasThank=False hasContinue=False hasSupport=False
+02:27:33.562 t=4521ms overlay='' installed=True enabled=True hits=71 dict=4138 chineseCount=65 hasA=False hasThank=False hasContinue=False hasSupport=False
+02:27:36.036 t=6995ms overlay='' installed=True enabled=True hits=129 dict=4138 chineseCount=75 hasA=False hasThank=False hasContinue=False hasSupport=False
+02:27:38.520 t=9479ms overlay='' raw=CDP_ERR:no response
+02:27:41.012 t=11970ms overlay='' installed=True enabled=True hits=139 dict=4138 chineseCount=138 hasA=False hasThank=False hasContinue=False hasSupport=False
+02:27:44.463 screenshot=H:\File\DeepSeek\gtbox-audit-20261224\r104-sunmeadow-full\evidence\HInjectRuntime-Title15691\hinject-desktop.png bytes=166798 OCR done
+02:27:48.364 final GTBox=0 Sunmeadow=0

@@ -1,0 +1,11 @@
+02:18:18.350 EXPORT E2E start H=H:\Game\Other\GTBox\GTBox.exe ver=1.87.72.0 prod=1.87.72+8888ddc1d797918858e924f8cda4317f1bc1ffad sha=05E789E1617CEEE6D901B68E2991325FF32FAA7AEDC2262C1FD9103DEFAA1370 data=H:\File\DeepSeek\gtbox-audit-20261224\r104-sunmeadow-full\data out=E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64
+02:18:18.482 started own H PID=42860
+02:18:29.398 main hwnd=0x50E5C title='GTBox — 游戏翻译工作台' elements=178
+02:18:29.462 --- [gamepatch] click ExportTranslationButton
+02:18:32.469   native UIA lines=44
+02:18:32.480   native dialog: 导出可分享汉化补丁包 #32770 960x540
+02:18:34.457   typed path; edit shows 'editAid=1001 editClass=Edit name=玩一半E:\Other\Game\F95Zon\\Sunmeadow'
+02:18:42.618   [FAIL] gamepatch: 保存对话框未关闭(title=导出可分享汉化补丁包)
+02:18:43.255   [gamepatch] verdict=FAIL path= exists=False bytes=0 elapsedMs=13161 notes=filenameEditAfterTyping=editAid=1001 editClass=Edit name=玩一半E:\Other\Game\F95Zon\\Sunmeadow; ERROR=保存对话框未关闭(title=导出可分享汉化补丁包)
+02:18:43.421 stopped own H PID=42860
+02:18:43.478 EXPORT E2E done verdict=FAIL results=System.Object[]

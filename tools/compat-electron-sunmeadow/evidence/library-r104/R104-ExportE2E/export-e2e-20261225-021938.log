@@ -1,0 +1,18 @@
+02:19:39.936 EXPORT E2E start H=H:\Game\Other\GTBox\GTBox.exe ver=1.87.72.0 prod=1.87.72+8888ddc1d797918858e924f8cda4317f1bc1ffad sha=05E789E1617CEEE6D901B68E2991325FF32FAA7AEDC2262C1FD9103DEFAA1370 data=H:\File\DeepSeek\gtbox-audit-20261224\r104-sunmeadow-full\data out=E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64
+02:19:40.080 started own H PID=39828
+02:19:51.241 main hwnd=0x3D0EC6 title='GTBox — 游戏翻译工作台' elements=178
+02:19:51.305 --- [gamepatch] click ExportTranslationButton
+02:19:54.396   native UIA lines=44
+02:19:54.406   native dialog: 导出可分享汉化补丁包 #32770 960x540
+02:19:54.409   accept DEFAULT filename via ENTER (initial address/file edit captured in native-dialog-uia.txt)
+02:19:55.510   info dialog: buttons=[知道了|OkButton] texts=[GTBOX /  · 通知 / GTBox / 已导出可分享汉化补丁包：
+E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch-win32-x64.gtboxpatch
+
+含 15691 条已译文本（只导出原文/译文与定位元数据，376,583 字节）。
+语言对：en → zh-CN；引擎：electron
+
+包内不包含游戏资源、可执行文件、存档、API Key、翻译缓存或任何绝对路径。
+导出不会修改游戏文件；接收方导入补丁后也需自行点「写回游戏文件…」。 / 知道了]
+02:19:56.176   [gamepatch] verdict=PASS path=E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch-win32-x64.gtboxpatch exists=True bytes=376583 elapsedMs=4852 notes=infoDialogClosed=True; foundDefaultFile=Sunmeadow Ranch-win32-x64.gtboxpatch;
+02:19:56.353 stopped own H PID=39828
+02:19:56.409 EXPORT E2E done verdict=PASS results=System.Object[]
