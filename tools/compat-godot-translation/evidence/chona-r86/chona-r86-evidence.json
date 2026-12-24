@@ -1,0 +1,13 @@
+{
+  "verifier": "chona-r86-godot-language-advisory",
+  "selftest": "1561/1561 PASS (source 2026-12-24 19:45:49)",
+  "hAttempt": {
+    "status": "incomplete-timebox",
+    "observed": "UIA clicked 注入运行=True; host log 启动加载窗已启用; no Host/overlay/GoingFlat within 10s observation",
+    "notVerified": [
+      "Summary/Hint/InfoText visible in real overlay",
+      "Going Flat launch",
+      "OCR default English"
+    ]
+  }
+}

@@ -1148,6 +1148,19 @@ public partial class NativeHostWindow : Window
                     (string.IsNullOrWhiteSpace(_prep.Hint) ? "" : " —— " + _prep.Hint);
                 _boundaryHints = _boundaryHints.Append(hint).ToArray();
             }
+            else if (GTBox.Core.Engines.GodotLanguageAdvisory.ShouldShowHostAdvisory(
+                         _prep.Failure == GTBox.Core.Runtime.RuntimeTranslationPrep.GodotFailure.None,
+                         _prep.RunCopyGame is not null, _prep.ExtraArgs, _prep.Summary, _prep.Hint))
+            {
+                // Round86：覆盖包生成成功但英文内置需游戏内切语言——不能只写日志，边界提示/详情/主界面都要直显可操作提示。
+                var advisory = GTBox.Core.Engines.GodotLanguageAdvisory.HostAdvisory;
+                if (!_boundaryHints.Any(h => h.Contains(GTBox.Core.Engines.GodotLanguageAdvisory.SettingsMarker, StringComparison.Ordinal)
+                                             && h.Contains("英文为内置", StringComparison.Ordinal)))
+                    _boundaryHints = _boundaryHints.Append(advisory).ToArray();
+                if (!InfoText.Text.Contains(advisory, StringComparison.Ordinal))
+                    InfoText.Text = InfoText.Text.TrimEnd() + "\n\n" + advisory;
+                Log("语言提示：" + advisory);
+            }
         }
 
         // 启动分辨率：默认跟随宿主面板（物理像素），也可在设置里钉死。

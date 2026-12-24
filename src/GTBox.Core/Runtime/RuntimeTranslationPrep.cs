@@ -250,11 +250,15 @@ public static class RuntimeTranslationPrep
                 {
                     var overlay = GodotOverlay.OverlayPath(game);
                     if (overlay is not null && File.Exists(overlay))
+                    {
+                        var manualSwitch = GodotLanguageAdvisory.HasManualLanguageSwitchWarning(msg);
                         return new Result
                         {
                             ExtraArgs = $"--main-pack \"{overlay}\"",
-                            Summary = "Godot：已生成覆盖包（原文件不动），启动时带 --main-pack"
+                            Summary = GodotLanguageAdvisory.SummaryFor(manualSwitch),
+                            Hint = GodotLanguageAdvisory.HintFor(manualSwitch)
                         };
+                    }
                     failure = GodotFailure.BuildFailed;
                     overlayProblem = "覆盖包构建报告成功但文件不存在（检查游戏目录是否可写）";
                 }

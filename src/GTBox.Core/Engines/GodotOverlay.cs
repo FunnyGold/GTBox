@@ -198,8 +198,13 @@ public static class GodotOverlay
             // 3) 复制成覆盖包
             File.Copy(tmpPck, overlay, overwrite: true);
             var size = new FileInfo(overlay).Length;
-            return (true, $"已生成 {FileName}（{size / 1048576.0:0.#} MB，改了 {patch.ValuesChanged} 处文本；" +
-                          $"启动时加 --main-pack 使用，删掉该文件即卸载）");
+            var message = $"已生成 {FileName}（{size / 1048576.0:0.#} MB，改了 {patch.ValuesChanged} 处文本；" +
+                          $"启动时加 --main-pack 使用，删掉该文件即卸载）";
+            // Round86：ApplyCore 的警告以前被丢弃（尤其“英文为内置需游戏内切语言”），成功消息必须把 warning 带给上层/CLI。
+            var warnings = patch.Warnings.Where(w => !string.IsNullOrWhiteSpace(w)).ToList();
+            if (warnings.Count > 0)
+                message += "\n警告：" + string.Join("\n警告：", warnings);
+            return (true, message);
         }
         catch (Exception ex)
         {
@@ -277,5 +282,44 @@ public static class GodotOverlay
             return (true, "已删除 " + FileName);
         }
         catch (Exception ex) { return (false, "删除失败：" + ex.Message); }
+    }
+}
+
+/// <summary>Round86：Godot 覆盖包“英文内置需游戏内切语言”提示的纯识别/文案策略（CLI 成功消息→运行时准备→宿主可见提示共用）。</summary>
+public static class GodotLanguageAdvisory
+{
+    public const string OriginalSummary = "Godot：已生成覆盖包（原文件不动），启动时带 --main-pack";
+    public const string SettingsMarker = "Settings → Language";
+    public const string AdvisorySummary = "Godot：已生成覆盖包（原文件不动），启动时带 --main-pack；注意：该游戏英文为内置，默认英文界面仍显示原文；请进入游戏 Settings → Language 选择简体中文后再显示译文；启动参数 --language 不会自动切换此游戏。";
+    public const string AdvisoryHint = "进入游戏后请打开 Settings → Language 选择简体中文（默认英文仍显示原文，启动参数 --language 不会自动切换此游戏；切换后核对画面）。";
+    public const string HostAdvisory = "注意：Godot 覆盖包已生成，但该游戏英文为内置，默认英文界面仍显示原文；请进入游戏 Settings → Language 选择简体中文后再显示译文；启动参数 --language 不会自动切换此游戏。";
+
+    /// <summary>识别 GodotAdapter “英文为内置 / English=built-in / 需在游戏内切语言”的 warning（普通覆盖包成功消息返回 false）。</summary>
+    public static bool HasManualLanguageSwitchWarning(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var builtin = text.Contains("英文为内置", StringComparison.Ordinal)
+                      || text.Contains("英文内置", StringComparison.Ordinal)
+                      || text.Contains("English=built-in", StringComparison.OrdinalIgnoreCase);
+        var needsSwitch = text.Contains(SettingsMarker, StringComparison.Ordinal)
+                          || (text.Contains("Settings", StringComparison.OrdinalIgnoreCase) && text.Contains("Language", StringComparison.OrdinalIgnoreCase))
+                          || text.Contains("需在游戏内", StringComparison.Ordinal)
+                          || text.Contains("选择目标语言", StringComparison.Ordinal)
+                          || text.Contains("切换语言", StringComparison.Ordinal);
+        return builtin && needsSwitch;
+    }
+
+    public static string SummaryFor(bool manualSwitchWarning) => manualSwitchWarning ? AdvisorySummary : OriginalSummary;
+    public static string HintFor(bool manualSwitchWarning) => manualSwitchWarning ? AdvisoryHint : "";
+
+    /// <summary>
+    /// Round86 must-fix：只有真正的 --main-pack 覆盖包成功准备才追加宿主“覆盖包已生成”提示；
+    /// GodotRunCopy 安全运行副本的 Summary 也可能含同一英文内置 warning，绝不能误当覆盖包来源（不谎称、不改 run-copy 流程）。
+    /// </summary>
+    public static bool ShouldShowHostAdvisory(bool failureIsNone, bool hasRunCopyGame, string? extraArgs, string? summary, string? hint)
+    {
+        if (!failureIsNone || hasRunCopyGame) return false;
+        if (string.IsNullOrWhiteSpace(extraArgs) || !extraArgs.Contains("--main-pack", StringComparison.Ordinal)) return false;
+        return HasManualLanguageSwitchWarning((summary ?? "") + "\n" + (hint ?? ""));
     }
 }
