@@ -2096,8 +2096,8 @@
                                                 <TextBlock Text="https://github.com/dotnet/runtime" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                                 <TextBlock Text="https://github.com/dotnet/wpf" Foreground="#17140F" FontSize="11" Margin="0,1,0,0" TextWrapping="Wrap"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
-                                                    <Button Content="打开 .NET Runtime" Tag="https://github.com/dotnet/runtime" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,0,6,0" ToolTip="https://github.com/dotnet/runtime" AutomationProperties.AutomationId="OpenSourceDotnetRuntimeButton" AutomationProperties.Name="打开 .NET Runtime 上游"/>
-                                                    <Button Content="打开 WPF" Tag="https://github.com/dotnet/wpf" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" ToolTip="https://github.com/dotnet/wpf" AutomationProperties.AutomationId="OpenSourceDotnetWpfButton" AutomationProperties.Name="打开 WPF 上游"/>
+                                                    <Button Content="打开 .NET Runtime" Tag="https://github.com/dotnet/runtime" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,0,6,0" ToolTip="https://github.com/dotnet/runtime" AutomationProperties.AutomationId="OpenSourceDotnetRuntimeButton" AutomationProperties.Name="打开 .NET Runtime 上游"/>
+                                                    <Button Content="打开 WPF" Tag="https://github.com/dotnet/wpf" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" ToolTip="https://github.com/dotnet/wpf" AutomationProperties.AutomationId="OpenSourceDotnetWpfButton" AutomationProperties.Name="打开 WPF 上游"/>
                                                 </StackPanel>
                                             </StackPanel>
                                         </Border>
@@ -2107,7 +2107,7 @@
                                                 <TextBlock Text="System.Drawing.Common 10.0.0 — MIT" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
                                                 <TextBlock Text="用途：图标 / 图像处理" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                                 <TextBlock Text="https://github.com/dotnet/winforms" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                                <Button Content="打开项目主页" Tag="https://github.com/dotnet/winforms" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="NuGet projectUrl：https://github.com/dotnet/winforms" AutomationProperties.AutomationId="OpenSourceSystemDrawingButton" AutomationProperties.Name="打开 System.Drawing.Common 上游"/>
+                                                <Button Content="打开项目主页" Tag="https://github.com/dotnet/winforms" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="NuGet projectUrl：https://github.com/dotnet/winforms" AutomationProperties.AutomationId="OpenSourceSystemDrawingButton" AutomationProperties.Name="打开 System.Drawing.Common 上游"/>
                                             </StackPanel>
                                         </Border>
 
@@ -2116,7 +2116,7 @@
                                                 <TextBlock Text="ZstdSharp.Port 0.9.1 — MIT" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
                                                 <TextBlock Text="用途：Zstandard 解压（Godot 等资源）" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                                 <TextBlock Text="https://github.com/oleg-st/ZstdSharp" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                                <Button Content="打开项目主页" Tag="https://github.com/oleg-st/ZstdSharp" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="nuget projectUrl：https://github.com/oleg-st/ZstdSharp" AutomationProperties.AutomationId="OpenSourceZstdSharpButton" AutomationProperties.Name="打开 ZstdSharp.Port 上游"/>
+                                                <Button Content="打开项目主页" Tag="https://github.com/oleg-st/ZstdSharp" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="nuget projectUrl：https://github.com/oleg-st/ZstdSharp" AutomationProperties.AutomationId="OpenSourceZstdSharpButton" AutomationProperties.Name="打开 ZstdSharp.Port 上游"/>
                                             </StackPanel>
                                         </Border>
 
@@ -2125,7 +2125,7 @@
                                                 <TextBlock Text="LLVM libunwind（来自 LLVM-MinGW 工具链，静态链接进 own-locale x64/x86 gtbox_locale_hook.dll）— Apache-2.0 WITH LLVM-exception" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
                                                 <TextBlock Text="用途：own-locale 原生栈回溯 / 异常展开支持" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                                 <TextBlock Text="https://github.com/llvm/llvm-project/tree/main/libunwind" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                                <Button Content="打开 libunwind 源码目录" Tag="https://github.com/llvm/llvm-project/tree/main/libunwind" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://github.com/llvm/llvm-project/tree/main/libunwind" AutomationProperties.AutomationId="OpenSourceLibunwindButton" AutomationProperties.Name="打开 LLVM libunwind 上游"/>
+                                                <Button Content="打开 libunwind 源码目录" Tag="https://github.com/llvm/llvm-project/tree/main/libunwind" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://github.com/llvm/llvm-project/tree/main/libunwind" AutomationProperties.AutomationId="OpenSourceLibunwindButton" AutomationProperties.Name="打开 LLVM libunwind 上游"/>
                                             </StackPanel>
                                         </Border>
 
@@ -2133,7 +2133,7 @@
                                             <StackPanel>
                                                 <TextBlock Text="Microsoft Edge WebView2 SDK/Runtime：微软专有组件（按 Microsoft 许可，不是开源组件）" Foreground="#17140F" FontSize="11" TextWrapping="Wrap"/>
                                                 <TextBlock Text="https://learn.microsoft.com/microsoft-edge/webview2/" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
-                                                <Button Content="打开 WebView2 文档" Tag="https://learn.microsoft.com/microsoft-edge/webview2/" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Height="28" MinHeight="28" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://learn.microsoft.com/microsoft-edge/webview2/" AutomationProperties.AutomationId="OpenSourceWebView2Button" AutomationProperties.Name="打开 Microsoft Edge WebView2 文档"/>
+                                                <Button Content="打开 WebView2 文档" Tag="https://learn.microsoft.com/microsoft-edge/webview2/" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://learn.microsoft.com/microsoft-edge/webview2/" AutomationProperties.AutomationId="OpenSourceWebView2Button" AutomationProperties.Name="打开 Microsoft Edge WebView2 文档"/>
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>
