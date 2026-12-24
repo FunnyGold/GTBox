@@ -1,0 +1,2 @@
+firstPort=9444 firstExpectedPid=22264 raw={"hasGtbox":"object","statsFn":"function","enabled":true,"installed":true,"hits":12,"sentenceHits":1,"uiHits":1,"looked":213,"dictType":"object","dictSize":12,"title":"Sunmeadow Ranch"}
+secondPort=9445 secondExpectedPid=23376 raw=CDP_ERR:no response; raw=

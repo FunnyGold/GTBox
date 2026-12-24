@@ -1,0 +1,19 @@
+verifier=library-r66-electron-multi-instance-attach
+status=completed
+startedAt=2026-12-24T12:37:24.5550408+08:00
+finishedAt=2026-12-24T12:38:08.6265398+08:00
+H.productVersion=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461
+H.sha256=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF
+appPid=2392
+mainHwnd=0x190C6A
+root9444Pid=22264
+root9445Pid=23376
+pidsBefore=[2128,4688,17684,18228,21856,21992,22264,23376]
+pidsAfterAttach=[2128,4688,17684,18228,21856,21992,22264,23376]
+pidsAfterDisconnect=[2128,4688,17684,18228,21856,21992,22264,23376]
+pidsAfterHExit=[2128,4688,17684,18228,21856,21992,22264,23376]
+firstCandidate=PID22264 port9444 page=app://game/game.html?campaign=sunmeadow-ranch
+secondCandidate=PID23376 port9445 page=app://game/game.html?campaign=sunmeadow-ranch
+checksFile=checks.txt
+eventsFile=events.log
+artifacts=confirm.txt overlay-open.txt cdp-first.txt hostlog-attach.txt disconnect-confirm.txt

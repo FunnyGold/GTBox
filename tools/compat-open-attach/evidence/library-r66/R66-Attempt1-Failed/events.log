@@ -1,0 +1,5 @@
+12:32:07.373 R66 multi-instance start H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 SHA=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF out=H:\File\DeepSeek\gtbox-audit-20261224\r66-electron-multi seed=3473564
+12:32:12.313 H PID=8796 main=0x11A0B76 title=GTBox — 游戏翻译工作台
+12:33:22.583 ERROR 实例9444 未出现主窗口
+12:33:22.668 final cleanup H PID=8796
+12:33:24.328 final cleanup gtbox=[] electron=[20728]

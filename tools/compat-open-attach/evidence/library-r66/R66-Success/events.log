@@ -1,0 +1,19 @@
+12:40:07.462 R66 multi-instance start H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 SHA=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF out=H:\File\DeepSeek\gtbox-audit-20261224\r66-electron-multi seed=3473564
+12:40:12.202 H PID=19592 main=0x260BB2 title=GTBox — 游戏翻译工作台
+12:40:14.455 实例1 port9444 rootPID=8296 hwnd=0x20CD6 title=Sunmeadow Ranch rect=160,90,1600,900 visible=True page=app://game/game.html?campaign=sunmeadow-ranch pageTitle=Sunmeadow Ranch
+12:40:16.972 实例2 port9445 rootPID=20688 hwnd=0xBE099E title=Sunmeadow Ranch rect=160,90,1600,900 visible=True page=app://game/game.html?campaign=sunmeadow-ranch pageTitle=Sunmeadow Ranch
+12:40:17.755 两实例自pidsBefore=[6140,8296,10404,20688,24444,25336,25400,25424] root1=8296 root2=20688
+12:40:18.237 clicked AttachButton=True
+12:40:23.890 confirm cls=HwndWrapper[GTBox;;f66414ab-2120-44e4-93d7-cc7af8e1baf9] title=GTBox first=[PID8296 port9444 app://game/game.html?campaign=sunmeadow-ranch] second=[PID20688 port9445 app://game/game.html?campaign=sunmeadow-ranch] mentionsKeep=True hasBothPids=True hasBothPorts=True confirmOk=True
+12:40:23.928 clicked confirm 确定=True (parsed first PID8296 port9444)
+12:40:32.169 overlay ready-wait ms=384 readyHit=True readyNamesActions=[运行时翻译：开（点击关闭） | 运行时统计 | 断开附加 | 关闭工具栏]
+12:40:33.011 after attach: overlayVisible=True overlayNames=[GTBOX · 运行覆盖层 | Sunmeadow Ranch | 显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：开（点击关闭） | 运行时统计 | 截图 | 断开附加 | 关闭工具栏 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接] firstPort=9444 firstCDP={"hasGtbox":"object","statsFn":"function","enabled":true,"installed":true,"hits":12,"sentenceHits":1,"uiHits":1,"looked":213,"dictType":"object","dictSize":12,"title":"Sunmeadow Ranch"} secondPort=9445 secondCDP={"hasGtbox":"undefined","statsFn":"undefined","enabled":null,"installed":null,"hits":null,"sentenceHits":null,"uiHits":null,"looked":null,"dictType":"object","dictSize":0,"title":"Sunmeadow Ranch"} attachLine=[[12:40:27] INFO  显式附加已运行 Electron：Sunmeadow Ranch（PID 8296，端口 9444，页面 app://game/game.html?campaign=sunmeadow-ranch）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。] pidsAfterAttach=[6140,8296,10404,20688,24444,25336,25400,25424] sameAsBefore=True new=[] firstRootAlive=True secondRootAlive=True firstWindowVisible=True secondWindowVisible=True
+12:40:33.769 clicked overlay 断开附加 attempt=1 viaRealClick=True
+12:40:34.694 H windows after disconnect click attempt1: 
+12:40:36.851 after disconnect: mbYes=True mbText=[是(Y) || 否(N) || 只断开 CDP / 停止运行时翻译，不会结束你已经打开的游戏。
+
+确定断开附加吗？] overlayGoneMs=533 overlayGone=True pidsAfterDisc=[6140,8296,10404,20688,24444,25336,25400,25424] sameAsBefore=True new=[] root1Alive=True root2Alive=True w1Visible=True w2Visible=True HAlive=True HResp=True mainVisible=True
+12:40:36.934 cleanup H PID=19592 (after disconnect)
+12:40:38.155 cleanup own Electron tree root PID=20688
+12:40:38.583 cleanup own Electron tree root PID=8296
+12:40:41.809 final cleanup gtbox=[] electron=[]

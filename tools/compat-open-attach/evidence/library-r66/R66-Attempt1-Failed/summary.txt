@@ -1,0 +1,19 @@
+verifier=library-r66-electron-multi-instance-attach
+status=error
+startedAt=2026-12-24T12:32:07.3607399+08:00
+finishedAt=2026-12-24T12:33:24.3333075+08:00
+H.productVersion=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461
+H.sha256=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF
+appPid=8796
+mainHwnd=0x11A0B76
+root9444Pid=0
+root9445Pid=0
+pidsBefore=[]
+pidsAfterAttach=[]
+pidsAfterDisconnect=[]
+pidsAfterHExit=[]
+firstCandidate=PID port page=
+secondCandidate=PID port page=
+checksFile=checks.txt
+eventsFile=events.log
+artifacts=confirm.txt overlay-open.txt cdp-first.txt hostlog-attach.txt disconnect-confirm.txt

@@ -1,0 +1,16 @@
+12:37:24.576 R66 multi-instance start H=1.87.67+2adc568f812966ba8f9f5084d2c429796a6bb461 SHA=6F040EF0F45B22785EA2988FE0ADCC70ECCD448ADDD0259325B6B1318DE88EDF out=H:\File\DeepSeek\gtbox-audit-20261224\r66-electron-multi seed=3473564
+12:37:29.466 H PID=2392 main=0x190C6A title=GTBox — 游戏翻译工作台
+12:37:31.754 实例1 port9444 rootPID=22264 hwnd=0x50C6C title=Sunmeadow Ranch rect=160,90,1600,900 visible=True page=app://game/game.html?campaign=sunmeadow-ranch pageTitle=Sunmeadow Ranch
+12:37:34.494 实例2 port9445 rootPID=23376 hwnd=0x340B78 title=Sunmeadow Ranch rect=160,90,1600,900 visible=True page=app://game/game.html?campaign=sunmeadow-ranch pageTitle=Sunmeadow Ranch
+12:37:35.266 两实例自pidsBefore=[2128,4688,17684,18228,21856,21992,22264,23376] root1=22264 root2=23376
+12:37:35.752 clicked AttachButton=True
+12:37:41.550 confirm cls=HwndWrapper[GTBox;;f6758fbe-058d-4daa-a5d1-310eb3eb02bf] title=GTBox first=[PID22264 port9444 app://game/game.html?campaign=sunmeadow-ranch] second=[PID23376 port9445 app://game/game.html?campaign=sunmeadow-ranch] mentionsKeep=True hasBothPids=True hasBothPorts=True confirmOk=True
+12:37:41.622 clicked confirm 确定=True (parsed first PID22264 port9444)
+12:37:48.206 after attach: overlayVisible=True overlayNames=[GTBOX · 运行覆盖层 | Sunmeadow Ranch | 显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：尚未就绪 | 运行时统计 | 截图 | 断开附加 | 关闭工具栏 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接] firstPort=9444 firstCDP={"hasGtbox":"object","statsFn":"function","enabled":true,"installed":true,"hits":12,"sentenceHits":1,"uiHits":1,"looked":213,"dictType":"object","dictSize":12,"title":"Sunmeadow Ranch"} secondPort=9445 secondCDP=CDP_ERR:no response; raw= attachLine=[[12:37:46] INFO  显式附加已运行 Electron：Sunmeadow Ranch（PID 22264，端口 9444，页面 app://game/game.html?campaign=sunmeadow-ranch）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。] pidsAfterAttach=[2128,4688,17684,18228,21856,21992,22264,23376] sameAsBefore=True new=[] firstRootAlive=True secondRootAlive=True firstWindowVisible=True secondWindowVisible=True
+12:37:48.228 ANOMALY detected during attach; preserve evidence and continue disconnect observation
+12:37:48.622 clicked overlay 断开附加=True
+12:38:05.269 after disconnect: mbYes=False mbText=[] overlayGoneMs=10197 overlayGone=False pidsAfterDisc=[2128,4688,17684,18228,21856,21992,22264,23376] sameAsBefore=True new=[] root1Alive=True root2Alive=True w1Visible=True w2Visible=True HAlive=True HResp=True mainVisible=True
+12:38:05.350 cleanup H PID=2392 (after disconnect)
+12:38:06.574 cleanup own Electron tree root PID=23376
+12:38:07.001 cleanup own Electron tree root PID=22264
+12:38:08.620 final cleanup gtbox=[] electron=[4688]

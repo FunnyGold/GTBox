@@ -1,0 +1,2 @@
+firstPort=9444 firstExpectedPid=8296 raw={"hasGtbox":"object","statsFn":"function","enabled":true,"installed":true,"hits":12,"sentenceHits":1,"uiHits":1,"looked":213,"dictType":"object","dictSize":12,"title":"Sunmeadow Ranch"}
+secondPort=9445 secondExpectedPid=20688 raw={"hasGtbox":"undefined","statsFn":"undefined","enabled":null,"installed":null,"hits":null,"sentenceHits":null,"uiHits":null,"looked":null,"dictType":"object","dictSize":0,"title":"Sunmeadow Ranch"}
