@@ -1,0 +1,1 @@
+81ms client=960x540 outer=960x540 at=480,281 style=0x56000000 ex=0x0 resp=True fg=0x50B90 overlay=True dialogs=0 gameCount=1

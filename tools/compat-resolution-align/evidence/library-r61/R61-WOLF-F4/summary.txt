@@ -1,0 +1,40 @@
+verifier=r50-dynamic-resolution
+test=dynamic-resize-then-align-WOLF
+status=completed
+error=
+startedAt=2026-12-24T10:33:01.4717640+08:00
+finishedAt=2026-12-24T10:33:32.4215968+08:00
+H.productVersion=1.87.66+7d2e0cfabe26ac021a5c87b3d60f43ce16a04088
+H.sha256=30849C1B7E9C1FA162EDC798F3AA49EA2708287EC19295861AFD5A615223F277
+engine=WOLF
+targetNewClient=1280×720
+childHwnd=0x6D099E
+initialClient=960×540
+afterResizeBeforeAlign=
+afterSetWindowPosActual=
+alignState={}
+afterAlignActualClient=
+alignLogLines=
+gapEvidence={}
+restore={}
+closeHost={"sent":true,"gameGoneMs":1055,"hostGoneMs":1055,"mainForegroundMs":1055,"appAlive":true,"residualPids":[]}
+cleanup={"gtboxPids":[],"gamePids":[]}
+childPid=13648
+childClass=怴婯僎乕儉  System Start-up. This process could take a few moments.
+childTitle=怴婯僎乕儉          F4:Change Display / F8:Change Info
+initialOuter=960×540
+initialChildWindowRect=480,281,960x540
+beforeMeasure={"host":"1280×860","area":"1264×822","gameClient":"960×540"}
+preF4={"client":"960×540","outer":"960×540","outerAt":"480,281","style":"0x56000000","exStyle":"0x0","responding":true,"host":"-32000,-32000,1280x860","beforeMeasureHost":"1280×860","beforeMeasureArea":"1264×822","beforeMeasureGame":"960×540"}
+focusBeforeF4=activatedHost=True foreground=0x50B90 hostHwnd=0x50B90 foregroundIsHost=True childHwnd=0x6D099E
+f4Sent={"vk":"VK_F4 0x73","via":"Win32 keybd_event down/up once","altUsed":false,"sentAt":"10:33:22.639","foregroundAtSend":"0x50B90","foregroundIsHost":true}
+afterF4={"observationMs":4641,"client":"960×540","outer":"960×540","outerAt":"480,281","style":"0x56000000","exStyle":"0x0","responding":true,"foreground":"0x50B90","overlayPresent":true,"dialogsSeen":[],"changed":false,"firstChangeAtMs":-1,"firstChange":"","gameProcessCount":1,"hostAlive":true,"hAppAlive":true}
+selfResizeLogAfterF4=
+gameDirSnapshot={"dir":"E:\\Other\\Game\\SLG\\[Kimochi] 変態兎頭巾 2026-08-12","beforeCount":6,"afterCount":6,"diffCount":2,"diff":["=\u003e Game.ini|156|2026-12-24T02:33:28.7778024Z","\u003c= Game.ini|156|2026-12-24T02:20:56.9434083Z"]}
+CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x50B90 child=0x6D099E pid=13648 GetClientRect=960×540 outer=960×540 beforeHost=1280×860 beforeArea=1264×822
+CHECK pre-F4-default-follow-game-960x540-style-responding-recorded=True :: GetClientRect=960x540 outer=960x540 style=0x56000000 exStyle=0x0 responding=True MeasureStateBefore=960×540/host=1280×860/area=1264×822
+CHECK real-VK-F4-once-keybd_event-no-Alt-recorded=True :: VK=0x73 via=keybd_event down/up sentOnce=True altUsed=False foregroundAtSend=0x50B90 foregroundIsHost=True
+CHECK F4-outcome-observed-4s-H-alive-game-responding-no-dialogs-crash=True :: obsMs=4641 changed=False client=960x540 outer=960x540 style=0x56000000 responding=True gameCount=1 HAlive=True overlay=True dialogs=[]
+CHECK F4-no-client-outer-style-change-one-shot-not-applicable=True :: one VK_F4 sent; after 4150ms client 960x540 unchanged; outer 960x540; style unchanged; responding=True; no more F4 pressed; recorded as no geometry change/not applicable
+CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=1055 hostGoneMs=1055 mainFgMs=1055 appAlive=True residual=[]
+CHECK game-dir-top-files-before-after-recorded-transparent=True :: dir=E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12 beforeCount=6 afterCount=6 diffCount=2 diff=[=> Game.ini|156|2026-12-24T02:33:28.7778024Z ;; <= Game.ini|156|2026-12-24T02:20:56.9434083Z]

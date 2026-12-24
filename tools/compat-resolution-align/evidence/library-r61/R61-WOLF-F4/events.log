@@ -1,0 +1,16 @@
+10:33:01.543 [R61-WOLF-F4] 游戏目录顶层文件快照before count=6 dir=E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12
+10:33:02.602 [R61-WOLF-F4] H=1.87.66+7d2e0cfabe26ac021a5c87b3d60f43ce16a04088 sha=30849C1B7E9C1FA162EDC798F3AA49EA2708287EC19295861AFD5A615223F277
+10:33:05.479 [R61-WOLF-F4] H PID=3884 main=0x20BAE title=GTBox — 游戏翻译工作台
+10:33:06.888 [R61-WOLF-F4] 点注入运行 clicked=True
+10:33:15.606 [R61-WOLF-F4] host ready t+8716ms host=0x50B90 child=0x6D099E pid=13648 cls=怴婯僎乕儉  System Start-up. This process could take a few moments. title='怴婯僎乕儉          F4:Change Display / F8:Change Info'
+10:33:21.129 CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x50B90 child=0x6D099E pid=13648 GetClientRect=960×540 outer=960×540 beforeHost=1280×860 beforeArea=1264×822
+10:33:21.163 CHECK pre-F4-default-follow-game-960x540-style-responding-recorded=True :: GetClientRect=960x540 outer=960x540 style=0x56000000 exStyle=0x0 responding=True MeasureStateBefore=960×540/host=1280×860/area=1264×822
+10:33:22.561 [R61-WOLF-F4] F4前焦点: activatedHost=True foreground=0x50B90 hostHwnd=0x50B90 foregroundIsHost=True childHwnd=0x6D099E
+10:33:22.643 [R61-WOLF-F4] 已真实发送 VK_F4 一次（keybd_event，无Alt）at=10:33:22.639 foreground=0x50B90 host=0x50B90
+10:33:28.225 [R61-WOLF-F4] F4后4.15s观察: client=960x540 outer=960x540 at=480,281 style=0x56000000 ex=0x0 changed=False firstChangeAtMs=-1 responding=True gameCount=1 foreground=0x50B90 overlay=True dialogs=[] HAlive=True
+10:33:28.240 CHECK real-VK-F4-once-keybd_event-no-Alt-recorded=True :: VK=0x73 via=keybd_event down/up sentOnce=True altUsed=False foregroundAtSend=0x50B90 foregroundIsHost=True
+10:33:28.248 CHECK F4-outcome-observed-4s-H-alive-game-responding-no-dialogs-crash=True :: obsMs=4641 changed=False client=960x540 outer=960x540 style=0x56000000 responding=True gameCount=1 HAlive=True overlay=True dialogs=[]
+10:33:28.271 [R61-WOLF-F4] F4后主日志自改行=[]
+10:33:28.273 CHECK F4-no-client-outer-style-change-one-shot-not-applicable=True :: one VK_F4 sent; after 4150ms client 960x540 unchanged; outer 960x540; style unchanged; responding=True; no more F4 pressed; recorded as no geometry change/not applicable
+10:33:30.661 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=1055 hostGoneMs=1055 mainFgMs=1055 appAlive=True residual=[]
+10:33:30.681 CHECK game-dir-top-files-before-after-recorded-transparent=True :: dir=E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12 beforeCount=6 afterCount=6 diffCount=2 diff=[=> Game.ini|156|2026-12-24T02:33:28.7778024Z ;; <= Game.ini|156|2026-12-24T02:20:56.9434083Z]
