@@ -1,0 +1,9 @@
+10:20:23.985 [Success-WOLF-r60] H=1.87.66+7d2e0cfabe26ac021a5c87b3d60f43ce16a04088 sha=30849C1B7E9C1FA162EDC798F3AA49EA2708287EC19295861AFD5A615223F277 envOverride=''
+10:20:26.967 [Success-WOLF-r60] H PID=13268 main=0x5A0B02
+10:20:48.614 CHECK loading-window-visible-with-stage-progress-cancel=True :: firstLoading ms=1129 title='GTBox · 启动加载' rect=720,416,480,248 onScreen=True stage='启动游戏并等待主窗口…' progress=30 cancel=取消启动|enabled=True mainVisible=True
+10:20:48.621 CHECK nativehost-not-on-screen-while-loading=True :: hostOnScreenDuringLoading=False firstLoading.hostOnScreen=False firstLoading.hostWindows=
+10:20:48.631 CHECK loading-stages-or-progress-changed=True :: distinctStages=[启动游戏并等待主窗口… | 等待游戏完成启动（响应中…）…] stageEvents=1129ms:启动游戏并等待主窗口…@30; 5084ms:等待游戏完成启动（响应中…）…@80
+10:20:48.652 CHECK loading-closed-and-nativehost-visible-onscreen-after-ready=True :: hostOnScreenFirstMs=18180 loadingClosedMs=18180 loadingClosedAfterHostMs=0 finalLoading=False host=GTBox · 変態兎頭巾 rect=320,110,1280,860
+10:20:58.064 CHECK ready-host-overlay-visible-has-endgame=True :: overlayVisibleAfterObserve=True names=[GTBOX · 运行覆盖层 | 変態兎頭巾 | 原生嵌入 · 自定义/未识别引擎（通用文本） | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 结束游戏 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+10:20:58.065 CHECK ready-host-align-1to1=True :: aligned=472,251,976,578 area=480,281,960,540 game=480,281,960,540,960,540 inside=True centered=True samePx=True namesHasEnd=True
+10:20:58.067 CHECK normal-close-ends-own-game-returns-main-resid0=True :: sent=True gameGoneMs=2045 hostGoneMs=2045 mainFgMs=2045 appAlive=True residual=[]

@@ -1,0 +1,12 @@
+10:21:21.002 [R60-UTW-1024x768] H=1.87.66+7d2e0cfabe26ac021a5c87b3d60f43ce16a04088 sha=30849C1B7E9C1FA162EDC798F3AA49EA2708287EC19295861AFD5A615223F277
+10:21:23.990 [R60-UTW-1024x768] H PID=1092 main=0x20BA6 title=GTBox — 游戏翻译工作台
+10:21:25.568 [R60-UTW-1024x768] 点注入运行 clicked=True aim=1024×768
+10:21:41.816 [R60-UTW-1024x768] host ready t+16236ms host=0x20BD0 child=0xE0B7E pid=16592 cls=UnrealWindow title='UTW_Gothic  '
+10:21:46.951 CHECK normal-self-start-host-ready-embedded-own-game=True :: host=0x20BD0 child=0xE0B7E pid=16592 cls=UnrealWindow initialGetClientRect=1264x686 initialOuter=1264x686 MeasureHost=1280×860 MeasureArea=1264×822 MeasureGame=1264×686
+10:21:47.525 CHECK proxy-SetWindowPos-child-actual-GetClientRect-target=True :: target=1024×768 actualGetClientRect=1024×768 outer=1024×768 original=1264×686 outerOriginal=1264×686 responding=True snaps=[try1: client=1024x768 outer=1024x768 at=328,208 responding=True]
+10:21:50.962 [R60-UTW-1024x768] 真实点 对齐游戏分辨率 clicked=True reason=
+10:21:54.427 CHECK align-after-self-resize-log-detects-and-refreshes-target=True :: selfLog=[[10:21:50] INFO  检测到游戏自行改变分辨率：1520×825 → 1024×768（当前窗口 1024×768，宿主上次摆放 1264×686）→ 已刷新对齐目标，后续「对齐游戏分辨率」/Resize 按新尺寸计算。] alignLog=[[10:21:50] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+10:21:54.431 CHECK align-after-self-resize-host-client-plus-16x38-area-game-client-inside-centered-samePx=True :: clicked=True target=1024×768 actualGetClientBeforeClick=1024x768 afterAlignHost=1040x806 expectedHost=1040x806 afterAlignArea=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True alignLog=[[10:21:50] INFO  已对齐游戏分辨率：游戏 1024×768 → 宿主窗口 1040×806 DIP，面板 1024×768 DIP（实际 1024×768px），1:1]
+10:21:58.354 CHECK align-again-idempotent-same-geometry=True :: clicked=True host1=1040x806 host2=1040x806 area=1024x768 game=1024x768 actualChild=1024x768 inside=True centered=True samePx=True
+10:21:58.812 CHECK restore-child-client-original=True :: restoredGetClientRect=1264x686 original=1264×686
+10:22:03.075 CHECK normal-close-host-ends-own-game-returns-main-resid0=True :: sent=True;gameGoneMs=2885;hostGoneMs=3475;mainForegroundMs=2887;appAlive=True;residualPids=[]
