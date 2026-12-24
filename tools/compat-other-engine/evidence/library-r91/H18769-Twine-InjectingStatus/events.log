@@ -1,0 +1,27 @@
+﻿21:10:27.373 R91 start H=1.87.69+fb2a9fd1ed81ec4167949f7f3c50b838da24f99a SHA=92F0E7E360FEB51D2098C434696AEE405D33EBE93E8EE33D5147D25D6EB0D1B5 data=H:\File\DeepSeek\gtbox-audit-20261224\r91-twine-inject-status\data observeSec=40
+21:10:30.455 H PID=32064 main=0x180CC6
+21:10:34.005 button 注入运行 enabled=True rect=695,574,80x36
+21:10:34.349 RealClick 注入运行 done
+21:10:35.334 runtimehost first afterClickMs=980 title='GTBox · Ashfall RPG v0.6.4' rect=320,110,1280,860
+21:10:35.338 overlay first afterClickMs=989 rect=1514,194,64,44
+21:10:37.273 overlay initial afterClickMs=2923 namesCount=15 raw=[GTBOX · 运行覆盖层 | Ashfall RPG v0.6.4 | 运行时宿主 · Twine / SugarCube（HTML） · 单文件直开 | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：尚未就绪 | 重新加载页面 | 截图 | 运行时统计 | 打开游戏目录 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:37.563 t=2935ms STATUS CHANGE -> '运行时翻译：尚未就绪' relevant=[日志 | 运行时翻译：尚未就绪 | 重新加载页面 | 运行时统计 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:38.123 t=3581ms STATUS CHANGE -> '运行时翻译：正在注入…（大词典可能要十余秒）' relevant=[日志 | 运行时翻译：正在注入…（大词典可能要十余秒） | 重新加载页面 | 运行时统计 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:38.130 DURING INJECTING RAW at t=3581ms status='运行时翻译：正在注入…（大词典可能要十余秒）' names=[GTBOX · 运行覆盖层 | Ashfall RPG v0.6.4 | 运行时宿主 · Twine / SugarCube（HTML） · 单文件直开 | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：正在注入…（大词典可能要十余秒） | 重新加载页面 | 截图 | 运行时统计 | 打开游戏目录 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:38.143 snapshot uia-t4s.txt at t=3581ms status='运行时翻译：正在注入…（大词典可能要十余秒）'
+21:10:40.695 t=4659ms STATUS CHANGE -> '' relevant=[日志 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:41.230 t=6705ms STATUS CHANGE -> '运行时翻译：正在注入…（大词典可能要十余秒）' relevant=[日志 | 运行时翻译：正在注入…（大词典可能要十余秒） | 重新加载页面 | 运行时统计 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:42.055 snapshot uia-t8s.txt at t=7238ms status='运行时翻译：正在注入…（大词典可能要十余秒）'
+21:10:43.915 t=8067ms STATUS CHANGE -> '' relevant=[日志 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:44.877 t=10396ms STATUS CHANGE -> '运行时翻译：正在注入…（大词典可能要十余秒）' relevant=[日志 | 运行时翻译：正在注入…（大词典可能要十余秒） | 重新加载页面 | 运行时统计 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:51.929 t=17461ms STATUS CHANGE -> '运行时翻译：开（点击关闭）' relevant=[日志 | 运行时翻译：开（点击关闭） | 重新加载页面 | 运行时统计 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:53.365 t=18882ms STATUS CHANGE -> '' relevant=[日志 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:53.846 t=19376ms STATUS CHANGE -> '运行时翻译：开（点击关闭）' relevant=[日志 | 运行时翻译：开（点击关闭） | 重新加载页面 | 运行时统计 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:10:56.677 INSTALLED RAW at t=22208ms status='运行时翻译：开（点击关闭）' names=[GTBOX · 运行覆盖层 | Ashfall RPG v0.6.4 | 运行时宿主 · Twine / SugarCube（HTML） · 单文件直开 | 关闭 × | 运行 | 状态 | 修改 | 日志 | 运行时翻译：开（点击关闭） | 重新加载页面 | 截图 | 运行时统计 | 打开游戏目录 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:11:00.060 observe end t=25711ms finalStatus='运行时翻译：开（点击关闭）' injectingSeen=True injectingAt=3581 installedSeen=True installedAt=22208 pendingSeen=True
+21:11:01.029 overlay log read namesCount=15 logText=[新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:11:02.398 host capture=True bytes=466962
+21:11:06.602 desktop screenshot=H:\File\DeepSeek\gtbox-audit-20261224\r91-twine-inject-status\evidence\H18769-Twine-InjectingStatus\desktop-after.png bytes=576198
+21:11:07.749 closed runtimehost WM_CLOSE
+21:11:08.953 closed H main WM_CLOSE
+21:11:12.365 final GTBox=0 msedgewebview2=6 ownWebview=0
