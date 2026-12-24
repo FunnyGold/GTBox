@@ -26,6 +26,7 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
     private readonly Dictionary<string, ProjectCardStats> _projectStats = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, LibraryCard> _libraryCardCache = new(StringComparer.OrdinalIgnoreCase);
     private bool _libraryRefreshQueued;
+    private bool _syncingLibrarySelection;
     private bool _translateRefreshQueued;
     private bool _statsWorkerRunning;
     private readonly DispatcherTimer _translateSearchDebounce = new() { Interval = TimeSpan.FromMilliseconds(180) };
@@ -169,9 +170,15 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
                 _vm.SelectedGame = _vm.FilteredGames[0];
                 return;
             }
+            if (e.PropertyName == nameof(MainViewModel.PageIndex) && _vm.PageIndex == 0)
+                Dispatcher.BeginInvoke(new Action(SyncLibrarySelection), DispatcherPriority.Loaded);
             if (e.PropertyName is nameof(MainViewModel.Project) or nameof(MainViewModel.SelectedGame))
             {
-                if (e.PropertyName == nameof(MainViewModel.SelectedGame)) FlushPendingProjectSave();
+                if (e.PropertyName == nameof(MainViewModel.SelectedGame))
+                {
+                    FlushPendingProjectSave();
+                    SyncLibrarySelection();
+                }
                 UpdateTranslateMetrics();
                 RefreshTranslateRows();
             }
@@ -356,8 +363,29 @@ public partial class ConstructivistShellWindow : Window, IUiService, System.Comp
             if (LibraryEmptyState is not null)
                 LibraryEmptyState.Visibility = wanted.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             RefreshTagFilters();
+            SyncLibrarySelection();
         }
         catch { }
+    }
+
+    /// <summary>Round101：让 LibraryListBox 的选中项始终跟随 VM.SelectedGame（程序改选/从翻译中心返回/筛选或删除后同步；防重入）。</summary>
+    private void SyncLibrarySelection()
+    {
+        if (LibraryListBox is null) return;
+        var selectedId = _vm.SelectedGame?.Id;
+        LibraryCard? target = selectedId is null
+            ? null
+            : LibraryCards.FirstOrDefault(c => string.Equals(c.Game.Id, selectedId, StringComparison.OrdinalIgnoreCase));
+        var current = LibraryListBox.SelectedItem as LibraryCard;
+        if (ReferenceEquals(current, target)) return;
+        _syncingLibrarySelection = true;
+        try
+        {
+            LibraryListBox.SelectedItem = target;
+            if (target is not null) LibraryListBox.ScrollIntoView(target);
+        }
+        catch { }
+        finally { _syncingLibrarySelection = false; }
     }
 
     private ProjectCardStats? TryGetProjectStats(string gameId)
@@ -1394,7 +1422,13 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
 
     private void OnCardSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (_syncingLibrarySelection) return;
         if (sender is ListBox { SelectedItem: LibraryCard card }) _vm.SelectedGame = card.Game;
+    }
+
+    private void OnOpenTranslationForSelectedClick(object sender, RoutedEventArgs e)
+    {
+        if (_vm.HasGame) _vm.PageIndex = 1;
     }
 
     private void OnToolboxTabClick(object sender, RoutedEventArgs e)

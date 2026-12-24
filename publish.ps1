@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "1.87.69",
+    [string]$Version = "1.87.70",
     [switch]$SkipZip,
     # 仅本地实验：允许脏工作树构建；产物会写入 sourceTreeClean=false，发布脚本必然拒绝。
     [switch]$AllowDirtyBuild

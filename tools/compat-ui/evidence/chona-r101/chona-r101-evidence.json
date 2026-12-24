@@ -1,0 +1,21 @@
+{
+  "verifier": "chona-r101-ui-selection-progress",
+  "selftest": "1562/1562 PASS (source 2026-12-24 22:51:34)",
+  "realDebugH": {
+    "status": "completed",
+    "checks": {
+      "library-banner-visible": true,
+      "library-card-selected-badge": true,
+      "library-open-translation-button": true,
+      "library-click-second-updates-banner": true,
+      "library-click-goingflat-banner": true,
+      "translate-header-current-game": true,
+      "extract-right-of-export": true,
+      "metrics-four-labels": true,
+      "no-old-left-metrics-duplicate": true,
+      "metrics-inside-progress-card": true
+    },
+    "screenshots": "external audit evidence/ui-real: library-initial.png, library-selected-second.png, translate-center.png (copied? see audit)",
+    "uia": "uia-library-initial.json/uia-library-second.json/uia-library-back-goingflat.json/uia-translate-center.json copied to this folder"
+  }
+}
