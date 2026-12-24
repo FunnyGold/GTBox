@@ -1,0 +1,18 @@
+verifier=chona-r62-electron-honesty
+status=completed
+startedAt=2026-12-24T10:44:27.8383835+08:00
+finishedAt=2026-12-24T10:45:00.7273200+08:00
+H.productVersion=1.87.66+406bda6cb9a9dce740b6741dc8f4bd583d07d52b
+H.sha256=5AC6278CB41B0D2A492D4E77DAE32B1837A2F09BBC27D8962FDF73C4A7504757
+port=9555
+game=Sunmeadow Ranch
+appPid=6852
+ownElectronRootPid=2288
+ownElectronWindowHwnd=0x2C0A4E
+confirmClicked=confirm-ok-clicked-after-target-exited=True :: ok=True clickMs=23
+electronExitBeforeConfirmMs=237
+overlayFirstMs=0
+overlayGoneAtMs=-1
+checksFile=checks.txt
+eventsFile=events.log
+summaryLogs=overlay-observation.txt/overlay-first-names.txt/overlay-failure-names.txt/overlay-log-tab.txt

@@ -15,8 +15,14 @@ public sealed record ElectronAttachCandidate(int Pid, int Port, string Title, Da
 public sealed class ElectronDiscoveryResult
 {
     public int SameExeCount { get; set; }
+    public int UnsafeAddressCount { get; set; }
+    public int InvalidPortZeroCount { get; set; }
     public List<ElectronAttachCandidate> Candidates { get; } = new();
 }
+
+public enum ElectronAttachUnavailable { None, UnsafeAddress, InvalidPort, NoPort, NoProcess }
+
+public sealed record ElectronRowsDiagnostics(int SameExeCount, int UnsafeAddressCount, int InvalidPortZeroCount, int CandidateCount);
 
 /// <summary>
 /// Round53：显式附加已运行 Electron 的纯解析/校验 + 一次隐藏 CIM 只读发现（不扫描端口、不启动、不杀）。
@@ -114,6 +120,54 @@ public static class ElectronAttachDiscovery
             }
         }
         return false;
+    }
+
+    /// <summary>命令行是否含 --remote-debugging-port（含=0/非法/无值），用于把不可附加原因与“完全无端口”区分。</summary>
+    public static bool HasRemoteDebuggingPortSwitch(string? commandLine)
+    {
+        if (string.IsNullOrWhiteSpace(commandLine)) return false;
+        foreach (var raw in Tokenize(commandLine))
+        {
+            var t = raw.Trim();
+            if (t.Equals(Switch, StringComparison.OrdinalIgnoreCase) || t.StartsWith(Switch + "=", StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>纯统计同 exe 主进程的诊断计数（unsafe地址 / 无效或0端口 / 普通无端口），与发现过滤口径保持一致。</summary>
+    public static ElectronRowsDiagnostics AnalyzeRows(string gameExePath, IEnumerable<(int Pid, string? ExePath, string? CommandLine)> processes)
+    {
+        int same = 0, unsafeCount = 0, invalidPort = 0, candidates = 0;
+        string target;
+        try { target = Path.GetFullPath(gameExePath); } catch { return new ElectronRowsDiagnostics(0, 0, 0, 0); }
+        foreach (var row in processes)
+        {
+            if (row.Pid <= 0 || string.IsNullOrWhiteSpace(row.ExePath)) continue;
+            string full;
+            try { full = Path.GetFullPath(row.ExePath); } catch { continue; }
+            if (!string.Equals(full, target, StringComparison.OrdinalIgnoreCase)) continue;
+            if (IsChromiumChildProcess(row.CommandLine)) continue;
+            same++;
+            if (HasUnsafeDebugAddress(row.CommandLine)) { unsafeCount++; continue; }
+            var port = ParseRemoteDebuggingPort(row.CommandLine);
+            if (port is null)
+            {
+                if (HasRemoteDebuggingPortSwitch(row.CommandLine)) invalidPort++;
+                continue;
+            }
+            candidates++;
+        }
+        return new ElectronRowsDiagnostics(same, unsafeCount, invalidPort, candidates);
+    }
+
+    /// <summary>纯选择不可附加原因：unsafe地址 &gt; 0/无效端口 &gt; 同exe无端口 &gt; 未检测到（有可连接候选则 None）。</summary>
+    public static ElectronAttachUnavailable DiagnoseUnavailable(int candidateCount, int sameExeCount, int unsafeAddressCount, int invalidPortZeroCount)
+    {
+        if (candidateCount > 0) return ElectronAttachUnavailable.None;
+        if (unsafeAddressCount > 0) return ElectronAttachUnavailable.UnsafeAddress;
+        if (invalidPortZeroCount > 0) return ElectronAttachUnavailable.InvalidPort;
+        if (sameExeCount > 0) return ElectronAttachUnavailable.NoPort;
+        return ElectronAttachUnavailable.NoProcess;
     }
 
     /// <summary>纯筛选：同 exe 全路径、非 Chromium 子进程、命令行显式带有效 --remote-debugging-port。</summary>
@@ -250,11 +304,14 @@ public static class ElectronAttachDiscovery
                 if (pid > 0) rows.Add((pid, exe, cmd, created));
             }
             var byPid = rows.ToDictionary(r => r.Pid, r => r);
+            var diag = AnalyzeRows(exe, rows.Select(r => (r.Pid, (string?)r.ExePath, r.CommandLine)));
+            result.SameExeCount = diag.SameExeCount;
+            result.UnsafeAddressCount = diag.UnsafeAddressCount;
+            result.InvalidPortZeroCount = diag.InvalidPortZeroCount;
             foreach (var r in rows)
             {
                 if (IsChromiumChildProcess(r.CommandLine)) continue;
                 if (HasUnsafeDebugAddress(r.CommandLine)) continue;
-                result.SameExeCount++;
                 var port = ParseRemoteDebuggingPort(r.CommandLine);
                 if (port is null) continue;
                 var title = "";

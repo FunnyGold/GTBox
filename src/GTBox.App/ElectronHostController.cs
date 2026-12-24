@@ -131,6 +131,7 @@ public sealed class ElectronHostController
                         _startFailed = true;
                         Log("附加失败：" + ex.Message);
                         try { _overlay.ShowToast("附加失败：" + ex.Message, true); } catch { }
+                        try { _overlay.SetEngineLabel("显式附加失败：未连接 CDP（详见日志或关闭工具栏）"); } catch { }
                         try { GTBox.Core.Log.Warn($"显式附加已运行 Electron 失败：{_game.DisplayTitle}（PID {_attachPid}，端口 {_attachPort}）：{ex.Message}"); } catch { }
                     }
                     return;
@@ -161,6 +162,7 @@ public sealed class ElectronHostController
                 {
                     _startFailed = true;
                     Log("附加失败：" + ex.Message);
+                    try { _overlay.SetEngineLabel("Electron 启动/附加失败：未建立 CDP 连接（详见日志或关闭工具栏）"); } catch { }
                 }
                 return;
             }
@@ -210,7 +212,11 @@ public sealed class ElectronHostController
         {
             if (!_closed)
             {
-                if (_session is null) _startFailed = true;
+                if (_session is null)
+                {
+                    _startFailed = true;
+                    try { _overlay.SetEngineLabel(_adoptExisting ? "显式附加失败：未连接 CDP（详见日志或关闭工具栏）" : "Electron 启动/附加失败：未建立 CDP 连接（详见日志或关闭工具栏）"); } catch { }
+                }
                 Log("启动失败：" + ex.Message);
             }
         }
@@ -570,5 +576,5 @@ internal static class ElectronOverlayCopy
     public const string CloseToolbarConfirmAttachFailed = "附加失败：当前未建立 CDP 连接，也不会启动、结束或改动任何游戏进程。\n\n确定关闭悬浮工具栏吗？";
 
     public static string CloseToolbarConfirm(bool adoptExisting, bool startFailed)
-        => adoptExisting && startFailed ? CloseToolbarConfirmAttachFailed : CloseToolbarConfirmDefault;
+        => startFailed ? CloseToolbarConfirmAttachFailed : CloseToolbarConfirmDefault;
 }

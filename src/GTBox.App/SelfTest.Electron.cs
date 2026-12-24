@@ -221,15 +221,35 @@ public static partial class SelfTest
                 $"file={okFile},http={okHttp},app={okApp},wsHost={badWsHost},wsPort={badWsPort},page={badPage},remote={badRemoteHttp},blank={badBlank}");
             var adoptFailCopy = ElectronOverlayCopy.CloseToolbarConfirm(adoptExisting: true, startFailed: true);
             var defaultCopy = ElectronOverlayCopy.CloseToolbarConfirmDefault;
-            Check("Electron关闭工具栏确认：adopt失败态=附加失败/未建立CDP/不会启动结束改动且不含游戏会继续运行；normal/adopt成功原文逐字不变",
+            Check("Electron关闭工具栏确认：startFailed(adopt/normal)失败态=附加失败/未建立CDP/不会启动结束改动且不含游戏会继续运行；startFailed=false(adopt/normal)原文逐字不变",
                 adoptFailCopy.Contains("附加失败") && adoptFailCopy.Contains("当前未建立 CDP 连接")
                 && adoptFailCopy.Contains("不会启动、结束或改动任何游戏进程")
                 && !adoptFailCopy.Contains("游戏会继续运行") && !adoptFailCopy.Contains("仅断开 CDP 连接")
                 && ElectronOverlayCopy.CloseToolbarConfirm(true, false) == defaultCopy
                 && ElectronOverlayCopy.CloseToolbarConfirm(false, false) == defaultCopy
-                && ElectronOverlayCopy.CloseToolbarConfirm(false, true) == defaultCopy
+                && ElectronOverlayCopy.CloseToolbarConfirm(false, true) == adoptFailCopy
+                && ElectronOverlayCopy.CloseToolbarConfirm(true, true) == adoptFailCopy
                 && defaultCopy == "关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。\n\n确定关闭悬浮工具栏吗？",
                 adoptFailCopy.Replace("\n", " | "));
+            var rowsDiag = new (int Pid, string? ExePath, string? CommandLine)[]
+            {
+                (21, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --remote-debugging-port=9222 --remote-debugging-address=0.0.0.0"),
+                (22, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --remote-debugging-port=0"),
+                (23, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --user-data-dir=x"),
+                (24, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --type=renderer --remote-debugging-port=9222"),
+                (25, @"C:\Other\Game.exe", "\"C:\\Other\\Game.exe\" --remote-debugging-port=9333")
+            };
+            var diag = ElectronAttachDiscovery.AnalyzeRows(@"C:\Games\App\Game.exe", rowsDiag);
+            Check("Electron不可附加诊断：同exe计数=3（跳过子进程/它exe），unsafe地址=1、port0=1、候选=0；原因优先级unsafe>port0>无端口>未检测到且无端口原文保留",
+                diag.SameExeCount == 3 && diag.UnsafeAddressCount == 1 && diag.InvalidPortZeroCount == 1 && diag.CandidateCount == 0
+                && ElectronAttachDiscovery.HasRemoteDebuggingPortSwitch("--remote-debugging-port=0")
+                && !ElectronAttachDiscovery.HasRemoteDebuggingPortSwitch("--user-data-dir=x")
+                && ElectronAttachDiscovery.DiagnoseUnavailable(0, 3, 1, 1) == ElectronAttachUnavailable.UnsafeAddress
+                && ElectronAttachDiscovery.DiagnoseUnavailable(0, 3, 0, 1) == ElectronAttachUnavailable.InvalidPort
+                && ElectronAttachDiscovery.DiagnoseUnavailable(0, 3, 0, 0) == ElectronAttachUnavailable.NoPort
+                && ElectronAttachDiscovery.DiagnoseUnavailable(0, 0, 0, 0) == ElectronAttachUnavailable.NoProcess
+                && ElectronAttachDiscovery.DiagnoseUnavailable(1, 3, 1, 1) == ElectronAttachUnavailable.None,
+                $"diag=same{diag.SameExeCount}/unsafe{diag.UnsafeAddressCount}/invalid{diag.InvalidPortZeroCount}/cand{diag.CandidateCount}");
         }
         catch (Exception ex) { Check("Electron附加解析：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

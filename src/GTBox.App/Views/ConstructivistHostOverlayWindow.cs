@@ -36,7 +36,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly IHostOverlayAnchor _anchor;
     private readonly string _gameId;
     private readonly string _gameTitle;
-    private readonly string _engineLabel;
+    private string _engineLabel;
     private readonly Func<IReadOnlyList<HostOverlayAction>> _actionsProvider;
     private readonly Func<string> _stateSummary;
     private readonly Func<string> _stateDetails;
@@ -121,6 +121,19 @@ public sealed class ConstructivistHostOverlayWindow : Window
     public bool IsPanelOpen => _panelOpen;
     public string GameTitle => _gameTitle;
     public string EngineLabel => _engineLabel;
+
+    /// <summary>Round62：最小动态更新头图引擎/模式说明（失败时首屏直显失败提示；不影响其它布局/标题/调用）。</summary>
+    public void SetEngineLabel(string? label)
+    {
+        try
+        {
+            var text = string.IsNullOrWhiteSpace(label) ? "" : label.Trim();
+            _engineLabel = text;
+            if (_engineText.Dispatcher.CheckAccess()) _engineText.Text = text;
+            else _engineText.Dispatcher.BeginInvoke(new Action(() => { try { _engineText.Text = text; } catch { } }));
+        }
+        catch { }
+    }
 
     public ConstructivistHostOverlayWindow(Window host, FrameworkElement hostArea, string gameId, string gameTitle, string engineLabel,
         Func<IReadOnlyList<HostOverlayAction>> actionsProvider,

@@ -135,7 +135,21 @@ public sealed partial class MainViewModel
         var discovery = await ElectronAttachDiscovery.DiscoverAsync(game);
         if (discovery.Candidates.Count == 0)
         {
-            if (discovery.SameExeCount > 0)
+            var unavailable = ElectronAttachDiscovery.DiagnoseUnavailable(0, discovery.SameExeCount, discovery.UnsafeAddressCount, discovery.InvalidPortZeroCount);
+            if (unavailable == ElectronAttachUnavailable.UnsafeAddress)
+            {
+                Ui.Info("检测到正在运行的同款 Electron 游戏带调试端口，但命令行使用了不受支持/非本机的调试地址（--remote-debugging-address），为安全已拒绝连接；仅允许本机回环 127.0.0.1。\n\n" +
+                    "请以 --remote-debugging-port=9222 --user-data-dir=… 启动（勿带不安全调试地址）后再点「附加运行…」。\n\n" +
+                    "本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。" +
+                    (game.RunInJapanese ? "\n（日区启动只对 GTBox 新建的进程生效；附加已运行实例不适用日区启动。）" : ""));
+            }
+            else if (unavailable == ElectronAttachUnavailable.InvalidPort)
+            {
+                Ui.Info("检测到正在运行的同款 Electron 游戏带 --remote-debugging-port，但端口为 0 或无效（0 表示动态端口，GTBox 不猜测、不自动扫描端口）；请用 1..65535 的固定端口（如 9222）重新启动后再点「附加运行…」。\n\n" +
+                    "本次未连接、未启动、未结束或改动任何游戏进程，也未改动游戏文件。" +
+                    (game.RunInJapanese ? "\n（日区启动只对 GTBox 新建的进程生效；附加已运行实例不适用日区启动。）" : ""));
+            }
+            else if (unavailable == ElectronAttachUnavailable.NoPort)
             {
                 Ui.Info("检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n" +
                     "普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n" +
