@@ -1,0 +1,9 @@
+﻿R90 Ashfall Twine coverage/stale-project check (read-only H real data; fresh extraction in isolated audit data)
+H CLI 1.87.68 gtbox-cli --cli extract --game "E:\Other\Game\F95Zon\未玩\Ashfall RPG v0.6.4\Ashfall RPG v0.6.4.html" env GTBOX_DATA_DIR=external r90-twine-extract\data; exit0 elapsed4.1s
+Extract output: passages160 scripts43; Twine/SugarCube2.37.3 passage文案100 + 脚本字符串14984 + 属性0 + 片段文本1215，跳过11322控件/代码字符串，共16299条
+Old H real project: 16838 unique16838, Translated nonempty16838 real Chinese (New Game→新游戏; I am 18 or older and I understand→我18岁或以上且理解)
+Fresh project: 16299 segments, translated0, unique16299
+Unique overlap common15149; old-only1689 (mostly SVG/CSS garbage: '" flood-opacity="', '<g class="sbreath"', '" stroke-width="2.4" ...'); new-only1150 includes warning paragraph and UI strings (Complications.../For sale/empty/Random name/Next: wave 1)
+New warning: locator jsf:4580706:1 len320 ExcludedFalse Original begins 'Ashfall RPG is a survival horror game for adults. It contains graphic violence and gore, body horror, death, disease, captivity, sexual content between adults, and references to sexual violence and pregnancy resulting from it. Nothing explicit is drawn, but the subject matter is treated seriously...'
+Query hits fresh: survival horror True / graphic violence True / Nothing explicit True / I am 18 or older True / BEFORE WE START False / Barber True
+Conclusion: Ashfall warning paragraph still English in R89 is stale-project coverage gap (old extracted project) not runtime injection failure; H1.87.68 fresh extract now includes it (and removes old SVG garbage), but translated0 until re-extract+translate/import; H real data untouched. Twine runtime injection itself verified R89 installed=true/DOM翻译/中文按钮OCR after15-16s.
