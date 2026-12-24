@@ -1,0 +1,15 @@
+﻿21:59:25.078 R98 start H=1.87.69+fb2a9fd1ed81ec4167949f7f3c50b838da24f99a SHA=92F0E7E360FEB51D2098C434696AEE405D33EBE93E8EE33D5147D25D6EB0D1B5 overlaySha=6366457447448E3EBA2F8853C076CE443E23214B330A943DB7B0A52A5E813C47
+21:59:34.104 GF original launched direct: PID=34608 hwnd=0x13809F0 title='Going Flat' cmd=["E:\Other\Game\F95Zon\完结\Going Flat\GoingFlat.exe"] hasMainPack=False windows=[0x13809F0:682,29,556,999]
+21:59:36.401 before screenshot=H:\File\DeepSeek\gtbox-audit-20261224\r98-godot-explicit-attach-honesty\evidence\H18769-Godot-ExplicitAttachHonesty\desktop-gf-english-before.png bytes=199316
+21:59:40.014 H PID=35360 main=0x1C108EC
+21:59:43.690 main names=[1 个游戏 · 1 个可运行 · 拖入游戏文件夹或 Game.exe 即添加 | 可运行（目录存在） | 不可运行 0 | 不可运行 0 | Going Flat | 附加运行… | 附加运行… | 注入运行 | 注入运行]
+21:59:43.719 click 附加运行… enabled=True rect=614,574,75x36
+21:59:45.051 confirm cls=HwndWrapper[GTBox;;a460a19c-e147-4556-bdd7-bcd7ccb5151f] title=GTBox hasExactRuntimeNote=True hasNoGuarantee=True hasTakeover=True hasNoKill=True hasPid=True hasGoingFlat=True textPreview=[GTBOX |  · 通知 | 确认 | 检测到正在运行的游戏（将附加第一个候选，其余保持运行）： | 1. PID 34608 · Going Flat · 启动于 21:59:25 |  | 提示：若游戏仍停在启动/Loading/黑屏阶段，请先等它进入标题或主菜单后再附加，避免接管到尚未就绪的窗口。 |  | 只会接管现有窗口和悬浮工具栏，不会重写游戏文件； | 该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。 | 运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。 | 取消或关闭只解除附加，不结束你已经打开的游戏。 |  | 继续附加…？ | 检测到正在运行的游戏（将附加第一个候选，其余保持运行）： | 1. PID 34608 · Going Flat · 启动于 21:59:25 |  | 提示：若游戏仍停在启动/Loading/黑屏阶段，请先等它进入标题或主菜单后再附加，避免接管到尚未就绪的窗口。 |  | 只会接管现有窗口和悬浮工具栏，不会重写游戏文件； | 该引擎的运行时译文通常依赖启动前准备/写回；单纯附加不会注入译文。 | 运行时翻译仅在游戏已写回译文 / 已由 GTBox 启动前准备时生效，单纯附加不保证注入译文。 | 取消或关闭只解除附加，不结束你已经打开的游戏。 |  | 继续附加…？ | 取消 | 取消 | 确定 | 确定]
+21:59:45.137 confirm clicked 确定=True
+21:59:48.119 after attach: host hwnd=0x300C9C title='GTBox · Going Flat' rect=320,110,1280,860 GFalive=True samePid=True gfTopCount=0 gfWindows=[] allGoingFlatPids=[34608]
+21:59:49.492 adopted overlay names=[GTBOX · 运行覆盖层 | Going Flat | 原生嵌入 · Godot | 关闭 × | 运行 | 状态 | 修改 | 日志 | 应用译文 | 还原最近备份 | 重新嵌入 | 对齐游戏分辨率 | 跟随宿主面板 | 脱离窗口 | 强制重排 | 截图 | 断开附加 | 关闭宿主 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+21:59:51.631 adopted screenshot=H:\File\DeepSeek\gtbox-audit-20261224\r98-godot-explicit-attach-honesty\evidence\H18769-Godot-ExplicitAttachHonesty\desktop-gf-adopted.png OCR saved
+21:59:52.714 overlay log relevant=[原生嵌入 · Godot || 应用译文 || 断开附加]
+21:59:53.653 about to click 断开附加 enabled= rect=,,x
+22:00:09.691 disconnect: mbYes=False mbText=[] overlayGoneMs=-1 hostGoneMs=-1 ms=] GFalive=True samePid=True restoredSameHwndTopLevel=False HAlive=True HmainVisible=True
+22:00:20.400 final GTBox=0 GoingFlat=0

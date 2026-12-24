@@ -1,0 +1,6 @@
+PID=26324
+hwnd=0x2C708AE
+title=Going Flat
+cmd="E:\Other\Game\F95Zon\完结\Going Flat\GoingFlat.exe"
+hasMainPack=False
+overlayShaBefore=6366457447448E3EBA2F8853C076CE443E23214B330A943DB7B0A52A5E813C47
