@@ -20,11 +20,11 @@
 ## 导出/CLI/门禁
 - 译文交换导出格式顺序：**翻译工程 .gtbproj（推荐）→ 资产包 .gtbpack → 汉化补丁 .gtboxpatch → CSV → JSONL → 分片CSV → JSON**；真实H验证第一项、默认文件名 `Going Flat.zh-CN`、默认地址=RootDir、保存生成有效工程（1176B）。导入 `.gtbproj` 校验后记住并作为活动外部工程加载，不覆盖原文件。
 - CLI `Resolve` 接 `.gtbproj`：唯一自动加载（`--cli info` exit0 436/436）；多份打印候选中止 exit1 不默选；损坏非零；未迁移 legacy 回退并警告。
-- 测试：完整隔离selftest **1590/1590 PASS**（Debug源码06:26:46，后仅测试门禁脚本改）；H1.87.74 `prod 1.87.74+3341f909919d8ea9b4808025673ba730e91a5fc7`；H selftest **1593/1593 PASS**（`h18774-selftest\logs\selftest-20261225-063859.log`）；库80/0；H UIA97/97、6/6 PASS（门禁脚本已适配首弹迁移确认选择暂不迁移）；聚焦UIA46/46 PASS；Setup **96,156,756B** / zip **105,589,425B**；H dist仅1.87.74；镜像删69保留 **70–74五版**。
+- 测试：完整隔离selftest **1590/1590 PASS**（Debug源码06:26:46，后仅测试门禁脚本改）；H1.87.74 最终 `prod 1.87.74+ae248e2ab51e21e23302e21467d1266a7e67f687`（含Busy早退释放修复1f6451b5）；H selftest **1593/1593 PASS**（`h18774b-selftest\logs\selftest-20261225-070408.log`）；库80/0；H UIA97/97、6/6 PASS（门禁脚本已适配首弹迁移确认选择暂不迁移）；聚焦UIA46/46 PASS；Setup **96,163,441B** / zip **105,595,104B**；H dist仅1.87.74；镜像删69保留 **70–74五版**。
 - 报告：`docs\evidence\gtbproj-core-r106-2026-12-25.md`、`gtbproj-ui-r106.md`、`gtbproj-e2e-r106-2026-12-25.md`、`storage-relocation-r106-2026-12-25.md`；轻证据 `tools\compat-ui\evidence\chona-r106`、`library-r106`、`tools\compat-other-engine\evidence\chona-r106`、`storage-r106`；外部audit r106-*。
 
 ## 已知限制（如实保留）
-- 手动外部工程：真实H用UIAutomation Invoke后脚本未捕获打开文件框，外部加载/记住/失效/删除改名未完成逐项真机验收（代码/Selftest外未宣称真机通过）。
+- 手动外部工程：初版发现0工程状态异步早退未释放项目加载Busy租约，导致按钮被Info阻挡；已修为释放租约（1f6451b5）并重装真机验证：UIA Invoke后约1.3s弹出原生打开框 `选择翻译工程文件（.gtbproj）`，不再弹Info Busy。脚本填路径/加载/记住/失效改名仍未完成逐项真机（UIA原生edit聚焦/ValuePattern限制），不判产品bug；代码/Selftest外不宣称全部真机通过。
 - 设置真实H仅Cache三模式完整路径切换PASS；TM/Backup在active game下逐一切换的实时路径仅值/文案验证；off真实写回与各适配器未逐个实际演练。
 - 独立RuntimeHost/Server/NativeHost/本机Server运行期间已由切换guard阻止换游戏，但全局静态活动上下文架构未消除；跨进程/CLI并行共享同一数据的边界未验证；Retranslate未单独pin。
 - 旧备份复制失败保留旧源、需切 appdata 查看，无跨目录只读fallback；项目备份/off新路径未专项真机，仅旧断言+静态/编译；项目备份old `.backups` 旧源保留。
