@@ -1,0 +1,5 @@
+R76 final cleanup verification
+checkedAt=2026-12-24T13:46:22.8926718+08:00
+Attempt single only; own UTW PID25588 cleanup by taskkill /PID 25588 /T /F (if present at check; before/after observed)
+afterCleanup GTBox=0 UTW=0 Game=0
+Note=Final@81 Esc NOT achieved/verified; at sendMs=14163 loadingInfoPresentAtSend=False (host already on screen); no product bug claimed; no retries/param tuning.
