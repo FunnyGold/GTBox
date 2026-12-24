@@ -9,7 +9,7 @@ namespace GTBox.Core.Runtime;
 
 /// <summary>
 /// Electron 游戏的运行时会话：带 --remote-debugging-port 启动 → 找到页面 target → CDP 附加 → 注入词典。
-/// 只支持"由 GTBox 启动"的实例；游戏已经在跑时无法附加（没有调试端口）。
+/// 支持"由 GTBox 启动"的实例，以及显式附加已运行且带 --remote-debugging-port 的实例（AdoptedExisting：只断开，永不杀）。
 /// </summary>
 public sealed class ElectronRuntimeSession : IAsyncDisposable
 {
@@ -23,6 +23,11 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
     public CdpClient Cdp => _cdp;
     public string? PageUrl { get; private set; }
     public int ProcessId { get; }
+    /// <summary>显式附加的既有进程：StopAsync/DisposeAsync 对它永不 Kill，只断 CDP/释放句柄。</summary>
+    public bool AdoptedExisting { get; }
+
+    /// <summary>纯决策：只有非既有进程且调用方要求 killGame 时才允许结束进程；AdoptedExisting 永远 false。</summary>
+    public static bool ShouldKillOnStop(bool adoptedExisting, bool killGame) => !adoptedExisting && killGame;
 
     /// <summary>只读观察面：进程是否已经退出；进程对象已释放/异常时按已退出处理。</summary>
     public bool HasExited
@@ -49,7 +54,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         }
     }
 
-    private ElectronRuntimeSession(GameEntry game, Process process, int port, CdpClient cdp, string pageUrl)
+    private ElectronRuntimeSession(GameEntry game, Process process, int port, CdpClient cdp, string pageUrl, bool adoptedExisting = false)
     {
         Game = game;
         _process = process;
@@ -57,6 +62,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         _cdp = cdp;
         PageUrl = pageUrl;
         ProcessId = process.Id;
+        AdoptedExisting = adoptedExisting;
     }
 
     /// <summary>
@@ -168,6 +174,97 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
 
     public Task InjectAsync(RuntimeDictionary dict) => _cdp.EvaluateRawAsync(RuntimeInjection.BuildScript(dict));
 
+    /// <summary>
+    /// 显式附加已运行 Electron：只连接本机 127.0.0.1:{port} 的调试端口；校验 /json/list 页面与 ws 都属本地/游戏目录。
+    /// 任何失败只释放 CDP/Process 句柄并抛中文原因，绝不 Kill 既有进程。
+    /// </summary>
+    public static async Task<ElectronRuntimeSession> ConnectExistingAsync(GameEntry game, Process existingProcess, int port,
+        TimeSpan? timeout = null, CancellationToken ct = default, string? expectedPageUrl = null, string? expectedTargetId = null)
+    {
+        if (existingProcess is null) throw new ArgumentNullException(nameof(existingProcess));
+        if (port < 1 || port > 65535)
+        {
+            try { existingProcess.Dispose(); } catch { }
+            throw new InvalidOperationException($"调试端口无效：{port}（必须为 1..65535），未连接也未结束现有进程。");
+        }
+        try
+        {
+            existingProcess.Refresh();
+            if (existingProcess.HasExited) throw new InvalidOperationException("目标 Electron 进程已退出，无法附加。");
+        }
+        catch (InvalidOperationException ex)
+        {
+            try { existingProcess.Dispose(); } catch { }
+            if (ex.Message.Contains("已退出")) throw;
+            throw new InvalidOperationException("无法访问目标 Electron 进程：" + ex.Message + "（未结束任何进程）", ex);
+        }
+
+        var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(8));
+        string? wsUrl = null;
+        string? pageUrl = null;
+        CdpClient? cdp = null;
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
+            while (DateTime.UtcNow < deadline)
+            {
+                ct.ThrowIfCancellationRequested();
+                var exited = false;
+                try { existingProcess.Refresh(); exited = existingProcess.HasExited; } catch { exited = true; }
+                if (exited) throw new InvalidOperationException("目标 Electron 进程已退出，无法附加。");
+                try
+                {
+                    var json = await http.GetStringAsync($"http://127.0.0.1:{port}/json/list", ct);
+                    if (JsonNode.Parse(json) is JsonArray arr)
+                    {
+                        foreach (var t in arr)
+                        {
+                            if (t?["type"]?.GetValue<string>() != "page") continue;
+                            var tid = t["id"]?.GetValue<string>() ?? "";
+                            var url = t["url"]?.GetValue<string>() ?? "";
+                            var ws = t["webSocketDebuggerUrl"]?.GetValue<string>() ?? "";
+                            if (string.IsNullOrWhiteSpace(ws)) continue;
+                            // 确认后固定页面：指定了 targetId/URL 时只接受匹配页，找不到即失败，绝不回退到其它页面。
+                            if (!string.IsNullOrWhiteSpace(expectedTargetId) && !string.Equals(tid, expectedTargetId, StringComparison.OrdinalIgnoreCase)) continue;
+                            if (!string.IsNullOrWhiteSpace(expectedPageUrl) && !string.Equals(url, expectedPageUrl, StringComparison.Ordinal)) continue;
+                            if (!ElectronAttachDiscovery.IsValidAttachTarget(game.RootDir ?? "", port, url, ws, out _)) continue;
+                            wsUrl = ws;
+                            pageUrl = url;
+                            break;
+                        }
+                    }
+                }
+                catch (HttpRequestException) { }
+                catch (TaskCanceledException) { }
+                catch (System.Text.Json.JsonException) { }
+                if (wsUrl is not null) break;
+                await Task.Delay(400, ct);
+            }
+            if (wsUrl is null)
+                throw new TimeoutException(string.IsNullOrWhiteSpace(expectedPageUrl) && string.IsNullOrWhiteSpace(expectedTargetId)
+                    ? $"等不到端口 {port} 的可附加 Electron 页面（请确认进程以 --remote-debugging-port={port} 启动且页面属于该游戏；不会结束现有进程）。"
+                    : $"确认时固定的页面已不在端口 {port} 的调试列表（可能页面已关闭/跳转；不会改连其它页面，也不会结束现有进程）。");
+
+            cdp = await CdpClient.ConnectAsync(new Uri(wsUrl), ct);
+            await cdp.SendAsync("Runtime.enable");
+            try { await cdp.SendAsync("Page.enable"); } catch { }
+            return new ElectronRuntimeSession(game, existingProcess, port, cdp, pageUrl ?? "", adoptedExisting: true);
+        }
+        catch (OperationCanceledException)
+        {
+            if (cdp is not null) { try { await cdp.DisposeAsync(); } catch { } }
+            try { existingProcess.Dispose(); } catch { }
+            throw;
+        }
+        catch (Exception ex)
+        {
+            if (cdp is not null) { try { await cdp.DisposeAsync(); } catch { } }
+            try { existingProcess.Dispose(); } catch { }
+            // 显式附加失败绝不结束既有进程；只返回可读原因。
+            throw new InvalidOperationException("显式附加已运行 Electron 失败：" + ex.Message + "（原游戏进程保持运行，未结束）", ex);
+        }
+    }
+
     public Task<string?> StatsAsync() => _cdp.EvaluateStringAsync(
         "window.__gtboxStats ? window.__gtboxStats() : ''");
 
@@ -179,13 +276,12 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
     /// <summary>结束游戏进程（killGame=false 时只断开 CDP）。</summary>
     public async Task StopAsync(bool killGame)
     {
-        if (killGame)
+        if (ShouldKillOnStop(AdoptedExisting, killGame))
         {
             try { if (!_process.HasExited) { _process.Kill(true); _process.WaitForExit(5000); } } catch { }
         }
         await _cdp.DisposeAsync();
-        if (!killGame) return;
-        _process.Dispose();
+        if (AdoptedExisting || killGame) _process.Dispose();
     }
 
     public async ValueTask DisposeAsync()
@@ -193,7 +289,10 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         if (_disposed) return;
         _disposed = true;
         try { await _cdp.DisposeAsync(); } catch { }
-        try { if (!_process.HasExited) { _process.Kill(true); } } catch { }
+        if (!AdoptedExisting)
+        {
+            try { if (!_process.HasExited) { _process.Kill(true); } } catch { }
+        }
         _process.Dispose();
     }
 

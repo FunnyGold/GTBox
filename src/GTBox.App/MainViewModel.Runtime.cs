@@ -69,6 +69,11 @@ public sealed partial class MainViewModel
             if (!ReferenceEquals(SelectedGame, game) || IsProjectLoading) return;
         }
         var plan = RuntimeHostPlanner.Plan(game);
+        if (plan.Mode == RuntimeHostMode.CdPAttach)
+        {
+            await AttachRunningElectronAsync(game);
+            return;
+        }
         if (!NativeEmbedSession.SupportsExplicitAttach(plan.Mode))
         {
             Ui.Info("该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n" +
@@ -114,6 +119,75 @@ public sealed partial class MainViewModel
         var native = new NativeHostWindow(game, null, null, adoptExistingOnly: true, attachPid: candidate.Pid, attachHwnd: candidate.WindowHandle) { Owner = Application.Current?.MainWindow };
         native.Show();
         StatusText = $"正在附加运行中游戏：{game.DisplayTitle}（仅接管窗口，PID {candidate.Pid}）";
+    }
+
+    /// <summary>Round53：显式附加已运行 Electron（带 --remote-debugging-port）：只连接本地 CDP 注入，不嵌入/不启动/不写回/不结束原游戏。</summary>
+    private async Task AttachRunningElectronAsync(GameEntry game)
+    {
+        var existingHost = ElectronHostController.OpenHosts.FirstOrDefault(h => h.Game.Id == game.Id && !h.IsClosed);
+        if (existingHost is not null)
+        {
+            existingHost.Activate();
+            StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（已打开）";
+            Ui.Info("该游戏已有打开的 Electron 悬浮工具栏，已切到前台，不会重复附加。");
+            return;
+        }
+        var discovery = await ElectronAttachDiscovery.DiscoverAsync(game);
+        if (discovery.Candidates.Count == 0)
+        {
+            if (discovery.SameExeCount > 0)
+            {
+                Ui.Info("检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n" +
+                    "普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n" +
+                    "本次不会启动、结束或改动任何进程，也不会修改游戏文件。" +
+                    (game.RunInJapanese ? "\n（日区启动只对 GTBox 新建的进程生效；附加已运行实例不适用日区启动。）" : ""));
+            }
+            else
+            {
+                Ui.Info("未检测到正在运行的 Electron 游戏。\n\n" +
+                    "请先自行以 --remote-debugging-port=9222 --user-data-dir=… 启动该游戏（或由 GTBox「注入运行」自启），再点「附加运行…」。\n\n" +
+                    "本次不会自动启动新游戏，也不会改动任何进程。\n" +
+                    (game.RunInJapanese ? "（日区启动只对 GTBox 新建的进程生效；附加已运行实例不适用日区启动。）" : ""));
+            }
+            return;
+        }
+        var candidates = discovery.Candidates.Where(c => c.Page is not null).ToList();
+        if (candidates.Count == 0)
+        {
+            var raw = string.Join("\n", discovery.Candidates.Select(c => $"PID {c.Pid} · 端口 {c.Port}"));
+            Ui.Info("检测到带 --remote-debugging-port 的 Electron 进程，但未找到可附加的合法页面（需属于该游戏目录的 file 页面或本地 loopback http 页面）。\n\n" +
+                raw + "\n\n请确认游戏已进入页面/标题后再试；本次未建立 CDP 连接、未注入、未启动或结束任何进程。");
+            return;
+        }
+        var list = string.Join("\n", candidates.Select((c, i) =>
+            $"{i + 1}. PID {c.Pid} · 端口 {c.Port} · 页面 {c.Page!.Url} · {c.Title}" + (c.StartedAt is { } t ? $" · 启动于 {t:HH:mm:ss}" : "")));
+        var note = "已运行 Electron / CDP：只连接本地调试端口注入运行时译文（可开关），不嵌入窗口、不重写游戏文件、不启动新进程；断开附加不会结束你已经打开的游戏。\n" +
+                   "若项目里还没有可用译文，会先只连接（不伪造译文）；日区启动只对 GTBox 新建进程生效，附加已运行 Electron 不适用日区启动。\n" +
+                   "确认后将固定只附加上面列出的页面；页面关闭/跳转导致匹配不到时会失败，不会改连其它页面。\n" +
+                   "普通双击 / Steam 没有 --remote-debugging-port 调试端口无法事后发现；需以 --remote-debugging-port=NNNN --user-data-dir=… 启动后再附加。";
+        var ok = Ui.Confirm($"检测到正在运行且带调试端口的 Electron 游戏（将附加第一个候选，其余保持运行）：\n{list}\n\n{note}\n\n继续附加…？");
+        if (!ok || !ReferenceEquals(SelectedGame, game)) return;
+        var again = ElectronHostController.OpenHosts.FirstOrDefault(h => h.Game.Id == game.Id && !h.IsClosed);
+        if (again is not null)
+        {
+            again.Activate();
+            StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（已打开）";
+            Ui.Info("该游戏已有打开的 Electron 悬浮工具栏，已切到前台，不会重复附加。");
+            return;
+        }
+        var candidate = candidates[0];
+        var project = Project;
+        if (project is null)
+        {
+            await ProjectSaveQueue.FlushAsync(game.Id);
+            if (!ReferenceEquals(SelectedGame, game)) return;
+            project = await Task.Run(() => ProjectStore.Load(game.Id));
+            if (!ReferenceEquals(SelectedGame, game)) return;
+        }
+        var page = candidate.Page!;
+        var electron = new ElectronHostController(game, project, candidate.Pid, candidate.Port, page.Url, page.TargetId);
+        electron.Start();
+        StatusText = $"正在附加运行中 Electron（CDP）：{game.DisplayTitle}（PID {candidate.Pid}，端口 {candidate.Port}）";
     }
 
     private async Task RunInHostCoreAsync(bool injectOnly)

@@ -1,4 +1,5 @@
 using System.IO;
+using System.Diagnostics;
 using System.Text;
 using System.Threading;
 using GTBox.Core;
@@ -18,6 +19,12 @@ public sealed class ElectronHostController
     private readonly RuntimeDictionary _dict;
     private readonly ElectronWindowAnchor _anchor;
     private readonly ConstructivistHostOverlayWindow _overlay;
+    private readonly bool _adoptExisting;
+    private readonly int _attachPid;
+    private readonly int _attachPort;
+    private readonly string _attachPageUrl;
+    private readonly string _attachTargetId;
+    private readonly bool _attachConfigValid;
 
     private ElectronRuntimeSession? _session;
     private string _log = "";
@@ -40,12 +47,20 @@ public sealed class ElectronHostController
     public static readonly List<ElectronHostController> OpenHosts = new();
 
     public GameEntry Game => _game;
+    public bool AdoptedExisting => _adoptExisting;
     public bool IsClosed => _closed || _overlayClosed;
     public event EventHandler? Closed;
 
-    public ElectronHostController(GameEntry game, TranslationProject? project)
+    public ElectronHostController(GameEntry game, TranslationProject? project, int attachExistingPid = 0, int attachExistingPort = 0,
+        string? attachPageUrl = null, string? attachTargetId = null)
     {
         _game = game;
+        _adoptExisting = attachExistingPid > 0 || attachExistingPort != 0 || !string.IsNullOrWhiteSpace(attachPageUrl);
+        _attachConfigValid = attachExistingPid > 0 && attachExistingPort is >= 1 and <= 65535 && !string.IsNullOrWhiteSpace(attachPageUrl);
+        _attachPid = _adoptExisting ? attachExistingPid : 0;
+        _attachPort = _adoptExisting ? attachExistingPort : 0;
+        _attachPageUrl = attachPageUrl ?? "";
+        _attachTargetId = attachTargetId ?? "";
         _dict = project is null
             ? RuntimeDictionary.FromSegments(Array.Empty<Segment>())
             : RuntimeDictionary.FromSegments(project.Segments);
@@ -54,7 +69,7 @@ public sealed class ElectronHostController
             _anchor,
             game.Id,
             game.DisplayTitle,
-            "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+            _adoptExisting ? "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）" : "Electron 独立窗口 · CDP 附加（不改游戏文件）",
             BuildActions, OverlaySummary, OverlayDetails, () => _log,
             OverlayDiagnostics, OverlayCheatText);
         _overlay.Closed += OnOverlayClosed;
@@ -86,10 +101,55 @@ public sealed class ElectronHostController
     {
         try
         {
+            ElectronRuntimeSession? session = null;
+            if (_adoptExisting)
+            {
+                Log($"显式附加已运行 Electron：PID {_attachPid}，端口 {_attachPort}（只连接本地调试端口注入；不嵌入、不启动、不写回）");
+                Process? existing = null;
+                try
+                {
+                    if (!_attachConfigValid) throw new InvalidOperationException("显式附加参数无效（需要 PID、1..65535 调试端口与确认页面）");
+                    try { existing = Process.GetProcessById(_attachPid); }
+                    catch { throw new InvalidOperationException($"进程 PID {_attachPid} 已不存在，无法附加。"); }
+                    try
+                    {
+                        var actualPath = existing.MainModule?.FileName;
+                        if (!string.IsNullOrWhiteSpace(actualPath) && !string.Equals(Path.GetFullPath(actualPath), Path.GetFullPath(_game.ExePath), StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidOperationException("PID 对应的可执行文件路径与游戏不符（可能已被复用），拒绝附加。");
+                    }
+                    catch (InvalidOperationException) { throw; }
+                    catch { }
+                    _port = _attachPort;
+                    session = await ElectronRuntimeSession.ConnectExistingAsync(_game, existing, _attachPort, TimeSpan.FromSeconds(8),
+                        ct: default, expectedPageUrl: _attachPageUrl, expectedTargetId: _attachTargetId);
+                }
+                catch (Exception ex)
+                {
+                    try { existing?.Dispose(); } catch { }
+                    if (!_closed)
+                    {
+                        _startFailed = true;
+                        Log("附加失败：" + ex.Message);
+                        try { GTBox.Core.Log.Warn($"显式附加已运行 Electron 失败：{_game.DisplayTitle}（PID {_attachPid}，端口 {_attachPort}）：{ex.Message}"); } catch { }
+                    }
+                    return;
+                }
+                if (_closed)
+                {
+                    await StopQuietlyAsync(session, killGame: false);
+                    return;
+                }
+                _session = session;
+                _pageUrl = session.PageUrl ?? "";
+                _anchor.Bind(session.ProcessId, () => session.HasExited, () => session.MainWindowHandle);
+                if (_closed) return;
+                Log($"已显式附加：{_pageUrl}（PID {session.ProcessId}，端口 {_attachPort}）");
+                try { GTBox.Core.Log.Info($"显式附加已运行 Electron：{_game.DisplayTitle}（PID {session.ProcessId}，端口 {_attachPort}，页面 {_pageUrl}）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。"); } catch { }
+                goto Injection;
+            }
             Log("启动游戏并等待调试端口…");
             var port = ElectronRuntimeSession.FreePort();
             _port = port;
-            ElectronRuntimeSession session;
             try
             {
                 session = await ElectronRuntimeSession.StartAsync(_game, port, TimeSpan.FromSeconds(90));
@@ -117,19 +177,21 @@ public sealed class ElectronHostController
             if (_closed) return;
             Log($"已附加：{_pageUrl}（端口 {port}）");
 
+        Injection:
+            var activeSession = session!;
             if (_dict.Count > 0)
             {
-                try { await session.InjectAsync(_dict); }
+                try { await activeSession.InjectAsync(_dict); }
                 catch (Exception ex)
                 {
-                    if (!_closed && ReferenceEquals(_session, session))
+                    if (!_closed && ReferenceEquals(_session, activeSession))
                     {
                         _injectionFailed = true;
                         Log("注入失败：" + ex.Message);
                     }
                     return;
                 }
-                if (_closed || !ReferenceEquals(_session, session)) return;
+                if (_closed || !ReferenceEquals(_session, activeSession)) return;
                 _injected = true;
                 _injectionFailed = false;
                 _translationEnabled = true;
@@ -140,8 +202,8 @@ public sealed class ElectronHostController
                 Log("项目里还没有译文，先只附加；翻译开关不可用。");
             }
 
-            if (_closed || !ReferenceEquals(_session, session)) return;
-            await RefreshStatsCoreAsync(session);
+            if (_closed || !ReferenceEquals(_session, activeSession)) return;
+            await RefreshStatsCoreAsync(activeSession);
         }
         catch (Exception ex)
         {
@@ -275,8 +337,16 @@ public sealed class ElectronHostController
         _translationEnabled = false;
         try
         {
-            await session.StopAsync(killGame: true);
-            Log("已结束游戏");
+            if (_adoptExisting)
+            {
+                await session.StopAsync(killGame: false);
+                Log("已断开附加（原游戏继续运行）");
+            }
+            else
+            {
+                await session.StopAsync(killGame: true);
+                Log("已结束游戏");
+            }
         }
         catch (Exception ex) { Log("结束失败：" + ex.Message); }
         finally { CloseOverlaySafely(); }
@@ -406,7 +476,12 @@ public sealed class ElectronHostController
                 Label = "截图", Category = "run", Enabled = canUseSession,
                 DisabledReason = SessionDisabledReason(), Execute = TakeScreenshotAsync
             },
-            new()
+            _adoptExisting ? new()
+            {
+                Label = "断开附加", Category = "run", Visual = "danger", Enabled = canUseSession,
+                DisabledReason = SessionDisabledReason(),
+                Confirm = "只断开 CDP / 停止运行时翻译，不会结束你已经打开的游戏。\n\n确定断开附加吗？", Execute = EndGameAsync
+            } : new()
             {
                 Label = "结束游戏", Category = "run", Visual = "danger", Enabled = canUseSession,
                 DisabledReason = SessionDisabledReason(), Confirm = "结束游戏进程？", Execute = EndGameAsync
@@ -425,18 +500,18 @@ public sealed class ElectronHostController
     {
         if (_ending) return "正在关闭";
         if (_startFailed) return "附加失败，详见状态页日志";
-        if (_session is null) return _starting ? "正在启动游戏并等待 CDP 附加" : "游戏尚未附加";
+        if (_session is null) return _starting ? (_adoptExisting ? "正在连接已运行 Electron 调试端口" : "正在启动游戏并等待 CDP 附加") : "游戏尚未附加";
         if (_actionBusy) return "正在处理上一个操作";
         return "当前不可用";
     }
 
     private string OverlaySummary()
     {
-        if (_closed || _overlayClosed || _ending) return "已结束";
+        if (_closed || _overlayClosed || _ending) return _adoptExisting ? "已断开附加" : "已结束";
         if (_startFailed) return "附加失败";
         if (_starting)
             return _session is null
-                ? "正在启动 Electron 游戏并等待调试端口…"
+                ? (_adoptExisting ? "正在连接已运行 Electron 的调试端口…" : "正在启动 Electron 游戏并等待调试端口…")
                 : (_dict.Count == 0 ? "已附加 · 正在读取统计…" : "已附加 · 正在注入运行时翻译…");
         if (_injectionFailed) return "已附加 · 注入失败";
         if (_dict.Count == 0) return "已附加 · 未加载译文（先只附加）";
@@ -448,14 +523,18 @@ public sealed class ElectronHostController
     {
         var sb = new StringBuilder();
         sb.AppendLine($"引擎：{_game.EngineName}（{_game.EngineId}）");
-        sb.AppendLine("宿主：Electron 独立窗口 · CDP 附加注入（不改游戏文件）");
+        sb.AppendLine(_adoptExisting
+            ? "宿主：Electron 独立窗口 · 显式附加已运行实例（CDP 注入，不嵌入/不启动/不写回）"
+            : "宿主：Electron 独立窗口 · CDP 附加注入（不改游戏文件）");
         sb.AppendLine("状态：" + OverlaySummary());
         sb.AppendLine("最后错误：" + (string.IsNullOrWhiteSpace(_lastError) ? "无" : _lastError));
         sb.AppendLine("端口：" + (_port > 0 ? _port.ToString() : "—"));
         sb.AppendLine("页面：" + (string.IsNullOrWhiteSpace(_pageUrl) ? "—" : _pageUrl));
         sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{(_dict.Count == 0 ? "无可用译文" : (_injected ? (_translationEnabled ? "开" : "关") : "未就绪"))}");
         sb.AppendLine("能力：运行 ✓ · 翻译 " + (_dict.Count > 0 ? "✓" : "—") + " · 截图 ✓ · 修改器 — · 实时地图 —");
-        sb.AppendLine("提示：仅支持由 GTBox 启动的实例；已有游戏实例请先退出，且游戏需支持 --remote-debugging-port。");
+        sb.AppendLine(_adoptExisting
+            ? "提示：显式附加仅连接已运行 Electron 的 --remote-debugging-port 本地调试端口注入运行时译文（可开关）；不嵌入、不改文件、不启动新进程；断开附加不会结束游戏。日区启动仅对 GTBox 新建进程生效，附加不适用。"
+            : "提示：仅支持由 GTBox 启动的实例；已有游戏实例请先退出，且游戏需支持 --remote-debugging-port。");
         sb.AppendLine("统计：" + (string.IsNullOrWhiteSpace(_stats) ? "暂无" : _stats));
         sb.AppendLine("目录：" + _game.RootDir);
         return sb.ToString().TrimEnd();
@@ -477,6 +556,8 @@ public sealed class ElectronHostController
     private string OverlayCheatText()
     {
         return "Electron 通道当前只提供运行时翻译、统计、截图与诊断，未接入修改器或实时地图。\n\n" +
-               "这里的翻译通过 CDP 注入到由 GTBox 启动的游戏窗口，不改写游戏文件。";
+               (_adoptExisting
+                   ? "这里的翻译通过 CDP 注入到显式附加的已运行 Electron 窗口（--remote-debugging-port），不改写游戏文件，断开附加不会结束游戏。"
+                   : "这里的翻译通过 CDP 注入到由 GTBox 启动的游戏窗口，不改写游戏文件。");
     }
 }

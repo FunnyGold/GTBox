@@ -3,6 +3,7 @@ using System.Text;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
+using GTBox.Core.Runtime;
 using GTBox.Core.Storage;
 
 namespace GTBox.App;
@@ -160,5 +161,65 @@ public static partial class SelfTest
         {
             try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { }
         }
+        TestElectronAttachDiscovery();
+    }
+
+    /// <summary>Round53：显式附加已运行 Electron 的纯解析/校验/所有权决策（不启动任何进程）。</summary>
+    private static void TestElectronAttachDiscovery()
+    {
+        try
+        {
+            Check("Electron附加解析：--remote-debugging-port=9333/空格9444/大小写/引号/多次取最后；0/65536/负数/非法/无值/缺省→null",
+                ElectronAttachDiscovery.ParseRemoteDebuggingPort("Game.exe --remote-debugging-port=9333 --user-data-dir=C:\\x") == 9333
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("\"C:\\G\\Game.exe\" --remote-debugging-port 9444") == 9444
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--REMOTE-DEBUGGING-PORT=9555") == 9555
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port=\"9666\"") == 9666
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port=9222 --remote-debugging-port=9333") == 9333
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port=9333 --remote-debugging-port=0") == null
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port=0") == null
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port=65536") == null
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port=-1") == null
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port=abc") == null
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("--remote-debugging-port --user-data-dir=x") == null
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("Game.exe --remote-debugging-port=9333 --remote-debugging-address=0.0.0.0") == 9333
+                && ElectronAttachDiscovery.HasUnsafeDebugAddress("--remote-debugging-address=0.0.0.0")
+                && !ElectronAttachDiscovery.HasUnsafeDebugAddress("--remote-debugging-address=127.0.0.1")
+                && ElectronAttachDiscovery.ParseRemoteDebuggingPort("Game.exe --user-data-dir=x") == null, "parser matrix");
+            var rows = new (int Pid, string? ExePath, string? CommandLine)[]
+            {
+                (11, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --remote-debugging-port=9333"),
+                (12, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --type=renderer --remote-debugging-port=9333"),
+                (13, @"C:\Games\Other\Game.exe", "\"C:\\Games\\Other\\Game.exe\" --remote-debugging-port=9222"),
+                (14, @"c:\games\app\game.exe", "\"C:\\Games\\App\\Game.exe\" --user-data-dir=x"),
+                (15, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --remote-debugging-port=0"),
+                (16, @"C:\Games\App\Game.exe", "\"C:\\Games\\App\\Game.exe\" --remote-debugging-port 9444 --user-data-dir=y")
+            };
+            var got = ElectronAttachDiscovery.FilterSameExeWithPort(@"C:\Games\App\Game.exe", rows);
+            Check("Electron附加候选筛选：只同exe全路径+非--type子进程+有效显式端口；其它exe/无端口/=0/子进程全跳过",
+                got.Count == 2 && got.Any(g => g.Pid == 11 && g.Port == 9333) && got.Any(g => g.Pid == 16 && g.Port == 9444)
+                && got.All(g => g.Pid != 12 && g.Pid != 13 && g.Pid != 14 && g.Pid != 15), $"候选={got.Count} [{string.Join(",", got.Select(g => g.Pid + ":" + g.Port))}]");
+            var okFile = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "file:///C:/Games/App/resources/app.asar/index.html", "ws://127.0.0.1:9333/devtools/page/ABC", out _);
+            var okHttp = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "http://127.0.0.1:5173/index.html", "ws://localhost:9333/devtools/page/ABC", out _);
+            var okApp = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "app://game/game.html?campaign=sunmeadow-ranch", "ws://127.0.0.1:9333/devtools/page/ABC", out _);
+            var badWsHost = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "file:///C:/Games/App/resources/app.asar/index.html", "ws://192.168.1.5:9333/devtools/page/ABC", out _);
+            var badWsPort = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "file:///C:/Games/App/resources/app.asar/index.html", "ws://127.0.0.1:9444/devtools/page/ABC", out _);
+            var badPage = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "file:///C:/Windows/win.ini", "ws://127.0.0.1:9333/devtools/page/ABC", out _);
+            var badRemoteHttp = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "https://example.com/", "ws://127.0.0.1:9333/devtools/page/ABC", out _);
+            var badBlank = ElectronAttachDiscovery.IsValidAttachTarget(@"C:\Games\App", 9333,
+                "about:blank", "ws://127.0.0.1:9333/devtools/page/ABC", out _);
+            Check("Electron附加目标校验：本地ws端口+游戏目录file/loopback http/Electron app://通过；非loopback/错端口/目录外file/远程http/about拒绝；AdoptedExisting停止永不杀",
+                okFile && okHttp && okApp && !badWsHost && !badWsPort && !badPage && !badRemoteHttp && !badBlank
+                && !ElectronRuntimeSession.ShouldKillOnStop(true, true) && !ElectronRuntimeSession.ShouldKillOnStop(true, false)
+                && ElectronRuntimeSession.ShouldKillOnStop(false, true) && !ElectronRuntimeSession.ShouldKillOnStop(false, false),
+                $"file={okFile},http={okHttp},app={okApp},wsHost={badWsHost},wsPort={badWsPort},page={badPage},remote={badRemoteHttp},blank={badBlank}");
+        }
+        catch (Exception ex) { Check("Electron附加解析：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
 }
