@@ -1,0 +1,49 @@
+﻿20:02:06.233 R87 start H=1.87.68+f4283edffd85f42d9a786a9e3a65764bc6bb2af1 SHA=31298EA85469D2EDA29D676B20CAB97C86A25CEE5A9A81955F221FE5D3420A8E data=H:\File\DeepSeek\gtbox-audit-20261224\r84-godot-translation\work\Hdata
+20:02:09.292 H PID=22252 main=0x4A0C46
+20:02:12.526 main names count=91 buttons=[不翻译也可直接走运行时注入/嵌入运行 | 不翻译也可直接走运行时注入/嵌入运行 | 本地优先 · 运行时注入 | 1 个游戏 · 1 个可运行 · 拖入游戏文件夹或 Game.exe 即添加 | 可运行（目录存在） | 不可运行 0 | 不可运行 0 | 排序：收藏优先 · 最近启动 ↓ | Going Flat | 可运行 | 附加运行… | 附加运行… | 注入运行 | 注入运行]
+20:02:12.552 button 注入运行 enabled=True rect=695,574,80x36
+20:02:13.017 RealClick 注入运行 done
+20:02:13.294 HLOG [18:41:42] INFO  列表只显示前 3000 条（当前筛选共 22204 条）；请用搜索缩小范围
+20:02:13.298 HLOG [20:01:07] INFO  列表只显示前 3000 条（当前筛选共 22204 条）；请用搜索缩小范围
+20:02:13.303 HLOG [20:01:09] INFO  启动加载窗已启用：Topmost=True，全局Esc热键注册=True
+20:02:13.307 HLOG [20:02:11] INFO  列表只显示前 3000 条（当前筛选共 22204 条）；请用搜索缩小范围
+20:02:14.065 loading first ms=937 title='GTBox · 启动加载' names=[GTBox · 启动加载 | 正在准备运行时与游戏窗口；全部就绪后才会显示主窗口。取消只会清理本次由 GTBox 启动的游戏，不会结束你已打开的游戏。 | 取消启动 | 取消启动]
+20:02:14.073 HLOG [20:02:13] INFO  启动加载窗已启用：Topmost=True，全局Esc热键注册=True
+20:02:35.261 GoingFlat process first ms=22234 pids=[34252]
+20:02:35.269 HLOG [20:02:34] INFO  [接管检查] 扫描 281 个进程，可读路径 265，同名 0，未命中 GoingFlat.exe
+20:02:35.275 HLOG [20:02:34] INFO  [启动器追踪] 启动前快照：可见进程 281 个，其中位于游戏根目录 0 个（PID+创建时间已记录，既有进程不作为本次候选）
+20:02:40.158 HLOG [20:02:40] INFO  嵌入宽高比：客户区 1.778，窗口 1.707，启动 1.778 → 按设计比例等比处理
+20:02:50.972 host first ms=37950 title='GTBox · Going Flat' rect=320,110,1280,860
+20:02:50.977 overlay first ms=37954 title='GTBox 覆盖层' rect=1514,194,64,44
+20:02:50.984 HLOG [20:02:50] INFO  启动加载完成：宿主已显示（Going Flat，窗口 1280×860 DIP，位置 320,110）。
+20:02:50.988 wait done elapsedMs=37967 loading=True host=True overlay=True game=True loaderFirst=937 hostFirst=37950 gameFirst=22234
+20:02:53.613 overlay names=[GTBOX · 运行覆盖层 | 原生嵌入 · Godot | 日志 | 应用译文 | 结束游戏 | 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接]
+20:02:55.045 overlay log tab names count=11 warnLines=[原生嵌入 · Godot || [20:02:13] 启动游戏并等待主窗口…
+[20:02:13] 启动加载窗：Topmost=True，全局Esc热键注册=True
+[20:02:34] 翻译准备：Godot：已生成覆盖包（原文件不动），启动时带 --main-pack；注意：该游戏英文为内置，默认英文界面仍显示原文；请进入游戏 Settings → Language 选择简体中文后再显示译文；启动参数 --language 不会自动切换此游戏。
+[20:02:34]   → 进入游戏后请打开 Settings → Language 选择简体中文（默认英文仍显示原文，启动参数 --language 不会自动切换此游戏；切换后核对画面）。
+[20:02:34] 语言提示：注意：Godot 覆盖包已生成，但该游戏英文为内置，默认英文界面仍显示原文；请进入游戏 Settings → Language 选择简体中文后再显示译文；启动参数 --language 不会自动切换此游戏。
+[20:02:34] 游戏比例：1.778（auto）→ 启动 1264×711，面板 1264×822
+[20:02:34] 启动分辨率：1264×711（游戏原生比例）
+[20:02:40] 游戏主窗口 HWND=0x810B0A
+[20:02:47] 已嵌入游戏窗口
+[20:02:47] 显式诊断：游戏是 DPI 感知进程，本期 DPI 缩放 100%
+[20:02:47] 父窗口=0x7D0A62（宿主子窗口=0x7D0A62）
+[20:02:49] 自动重排完成：发了 4 次尺寸变化。
+ || [20:02:13] 启动游戏并等待主窗口…
+[20:02:13] 启动加载窗：Topmost=True，全局Esc热键注册=True
+[20:02:34] 翻译准备：Godot：已生成覆盖包（原文件不动），启动时带 --main-pack；注意：该游戏英文为内置，默认英文界面仍显示原文；请进入游戏 Settings → Language 选择简体中文后再显示译文；启动参数 --language 不会自动切换此游戏。
+[20:02:34]   → 进入游戏后请打开 Settings → Language 选择简体中文（默认英文仍显示原文，启动参数 --language 不会自动切换此游戏；切换后核对画面）。
+[20:02:34] 语言提示：注意：Godot 覆盖包已生成，但该游戏英文为内置，默认英文界面仍显示原文；请进入游戏 Settings → Language 选择简体中文后再显示译文；启动参数 --language 不会自动切换此游戏。
+[20:02:34] 游戏比例：1.778（auto）→ 启动 1264×711，面板 1264×822
+[20:02:34] 启动分辨率：1264×711（游戏原生比例）
+[20:02:40] 游戏主窗口 HWND=0x810B0A
+[20:02:47] 已嵌入游戏窗口
+[20:02:47] 显式诊断：游戏是 DPI 感知进程，本期 DPI 缩放 100%
+[20:02:47] 父窗口=0x7D0A62（宿主子窗口=0x7D0A62）
+[20:02:49] 自动重排完成：发了 4 次尺寸变化。
+]
+20:02:57.822 screenshot=H:\File\DeepSeek\gtbox-audit-20261224\r87-h18768-godot-advisory\evidence\H18768-Godot-Advisory\desktop-after.png bytes=474076 OCR saved
+20:02:59.111 closed host WM_CLOSE
+20:03:00.331 closed H main WM_CLOSE
+20:03:03.078 final GTBox=0 GoingFlat=0
