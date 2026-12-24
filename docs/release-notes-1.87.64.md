@@ -44,3 +44,5 @@
 
 ## 5. Round51边界补测（2026-12-24 08:09，无代码改动/H1.87.64）
 - library报告`docs\evidence\resolution-align-dynamic-edge-2026-12-24.md`8993B+轻证据`tools\compat-resolution-align\evidence\library-r51\`44文件232,932B+脚本r51-common.ps1/run-r51-edge.ps1：**A1强制重排入口先Refresh保留新Initial 5/5 PASS**（UTW自改1024×768→真实点强制重排→child fit1096×822=新4:3比例并日志检测自改1520×825→1024×768/宿主上次1264×686→已刷新；再点对齐host1040×806/area+game1024×768 inside+centered+samePx/日志1:1；恢复child1264×686；正常关2894/2896/2896残0；首轮脚本误期望强制重排保留原client判False已修正重跑，非产品bug）；**A2宿主移动/缩放后保留新Initial 5/5 PASS**（自改1280×720→对齐1296×758/1280×720→SetWindowPos host至250,80,1200×800触发Resize→child fit1184×666→再点对齐仍1296×758/1280×720/两次日志1:1；关3260/3262/3262残0）；**B来回切+恢复旧尺寸+幂等6/6 PASS**（1024×768→对齐1040×806/1024×768→自改回1264×686→对齐1280×724/1264×686/日志1:1→幂等仍1280×724；关3092/3093/3093残0）；**C WOLF真实F4未跑**如实列未验（避免全屏/持久设置风险）；代理仍是Win32改子窗几何非游戏内菜单/F4帧缓冲重建；H/镜像仍1.87.64 clean未push/Release/签名。
+
+- **08:11最终口径**：library task-231 A1 **5/5**、A2 **6/6**、B **6/6** PASS；报告resolution-align-dynamic-edge-2026-12-24.md8,993B+evidence library-r51 44文件232,932B；C WOLF真实F4未跑如实未验；docs提交d51074bc已镜像。
