@@ -1,0 +1,12 @@
+{
+  "sourceProject": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r90-twine-extract\\data\\projects\\6491e4d96d1e22c555b4f48249b057c3.project.json",
+  "sourceSha256": "7e836312c48a8029498dbff29380a15d5f5c461a190dab3cc54338fd33fc279c",
+  "sourceBytes": 5341596,
+  "segments": 16299,
+  "validOriginalNonEmpty": 16299,
+  "filled": 16299,
+  "alreadyNonEmpty": 0,
+  "samplePrefix": "【译】",
+  "outputSha256": "d9d0fc3c9fd7644734686d7d9561eba6f3d7587886568ff4c02f839fc4b22d71",
+  "note": "New R90 re-extract project 16299 segments; synthetic test translation only; audit data only; H real data/project untouched"
+}

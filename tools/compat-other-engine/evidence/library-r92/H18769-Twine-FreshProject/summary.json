@@ -1,0 +1,32 @@
+{
+    "H":  "1.87.69+fb2a9fd1ed81ec4167949f7f3c50b838da24f99a",
+    "sha":  "92F0E7E360FEB51D2098C434696AEE405D33EBE93E8EE33D5147D25D6EB0D1B5",
+    "appPid":  31072,
+    "observeMs":  36046,
+    "initialStatus":  "t=2786ms status=\u0027运行时翻译：尚未就绪\u0027",
+    "statusTransitions":  [
+                              "t=2786ms status=\u0027运行时翻译：尚未就绪\u0027",
+                              "t=3347ms status=\u0027\u0027",
+                              "t=3827ms status=\u0027运行时翻译：正在注入…（大词典可能要十余秒）\u0027",
+                              "t=4608ms status=\u0027\u0027",
+                              "t=5332ms status=\u0027运行时翻译：正在注入…（大词典可能要十余秒）\u0027",
+                              "t=10860ms status=\u0027\u0027",
+                              "t=11738ms status=\u0027运行时翻译：正在注入…（大词典可能要十余秒）\u0027",
+                              "t=12749ms status=\u0027\u0027",
+                              "t=13238ms status=\u0027运行时翻译：正在注入…（大词典可能要十余秒）\u0027",
+                              "t=18858ms status=\u0027运行时翻译：开（点击关闭）\u0027",
+                              "t=20282ms status=\u0027\u0027",
+                              "t=20768ms status=\u0027运行时翻译：开（点击关闭）\u0027"
+                          ],
+    "injectingSeen":  true,
+    "injectingAtMs":  3827,
+    "injectingRaw":  "运行时翻译：正在注入…（大词典可能要十余秒）",
+    "pendingSeen":  true,
+    "pendingRaw":  "运行时翻译：尚未就绪",
+    "installedSeen":  true,
+    "installedAtMs":  22190,
+    "installedRaw":  "运行时翻译：开（点击关闭）",
+    "finalStatus":  "运行时翻译：开（点击关闭）",
+    "logComplete":  false,
+    "finishedAt":  "2026-12-24T21:21:27.4194610+08:00"
+}
