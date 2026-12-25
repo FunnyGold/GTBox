@@ -1,0 +1,140 @@
+﻿=== brokensky Total=21841 EngineId=renpy SourceLang=en TargetLang=zh-CN
+--- by Kind
+message x20709
+choice x755
+runtime x256
+ui x121
+--- by File (top 40)
+game/script.rpy x4696
+game/gallery_screen.rpy x4025
+game/Mission 2 script.rpy x3569
+game/nadir_events.rpy x3469
+game/main_city_events.rpy x2600
+game/Mission 1 script.rpy x1400
+game/extreme_gallery.rpy x604
+game/phone_calls.rpy x325
+game/dream_sequences.rpy x304
+game/popup_screens.rpy x183
+game/combat_tutorial.rpy x167
+rpyc|game/screens.rpy x120
+game/fl_events.rpy x69
+game/event_notifs.rpy x62
+game/maps.rpy x43
+game/Ai_screens2.rpy x41
+game/l_pentup_events.rpy x39
+game/world map tutorial.rpy x34
+game/safeword.rpy x31
+game/pinups.rpy x17
+game/startup.rpy x15
+game/tutorials.rpy x11
+game/world_map_events.rpy x8
+game/screens.rpy x6
+game/skill_screens.rpy x2
+rpyc|game/options.rpy x1
+--- Language: withCJK=0 withoutCJK=21841 empty=0
+--- Length: min=2 p25=44 median=79 p75=120 p90=160 max=2086
+--- ui samples (up to 60)
+  rpyc|game/options.rpy#ui16392 :: Broken Sky
+  rpyc|game/screens.rpy#ui16949 :: Back
+  rpyc|game/screens.rpy#ui16950 :: History
+  rpyc|game/screens.rpy#ui16951 :: Skip
+  rpyc|game/screens.rpy#ui16952 :: Auto
+  rpyc|game/screens.rpy#ui16953 :: Save
+  rpyc|game/screens.rpy#ui16954 :: Q.Save
+  rpyc|game/screens.rpy#ui16955 :: Q.Load
+  rpyc|game/screens.rpy#ui16956 :: Prefs
+  rpyc|game/screens.rpy#ui16957 :: Change name
+  rpyc|game/screens.rpy#ui16958 :: {size=20}[lr] first blowjob{/size}
+  rpyc|game/screens.rpy#ui16960 :: {size=20}[lr] first cum swap{/size}
+  rpyc|game/screens.rpy#ui16963 :: {size=20}[lr] first cowgirl{/size}
+  rpyc|game/screens.rpy#ui16965 :: {size=20}[lr] first drinks cum{/size}
+  rpyc|game/screens.rpy#ui16967 :: {size=20}[lr] first face sit{/size}
+  rpyc|game/screens.rpy#ui16969 :: {size=20}Wistalas office masturbation{/size}
+  rpyc|game/screens.rpy#ui16972 :: Pinups collection
+  rpyc|game/screens.rpy#ui16973 :: {size=20}[K]'s newest toy{/size}
+  rpyc|game/screens.rpy#ui16975 :: {size=20}[lr] bathroom anal{/size}
+  rpyc|game/screens.rpy#ui16977 :: {size=20}[Vd]'s Bar Blowjob{/size}
+  rpyc|game/screens.rpy#ui16979 :: {size=20}Wistala X Shoshi oral 1{/size}
+  rpyc|game/screens.rpy#ui16981 :: {size=20}Peach Counter Blowjob{/size}
+  rpyc|game/screens.rpy#ui16983 :: {size=20}[lr] x Corrupted Wolf{/size}
+  rpyc|game/screens.rpy#ui16987 :: {size=20}Artemis Bathroom Handjob{/size}
+  rpyc|game/screens.rpy#ui16989 :: {size=20}Scyalla In The Shower{/size}
+  rpyc|game/screens.rpy#ui16991 :: {size=20}Taz and Wistala Recording{/size}
+  rpyc|game/screens.rpy#ui16993 :: {size=20}Lilly and Player Shower Rimjob{/size}
+  rpyc|game/screens.rpy#ui16995 :: {size=20}Juniper Footjob{/size}
+  rpyc|game/screens.rpy#ui16998 :: {size=20}[lr] Blows Vordruth Behind Bar{/size}
+  rpyc|game/screens.rpy#ui17002 :: {size=20}Sade x Eirronth Voyeur{/size}
+  rpyc|game/screens.rpy#ui17004 :: {size=20}[lr]'s debt repayment 1.{/size}
+  rpyc|game/screens.rpy#ui17007 :: {size=20}[lr]'s upside down throatfuck{/size}
+  rpyc|game/screens.rpy#ui17009 :: {size=20}[lr] solo masturbation{/size}
+  rpyc|game/screens.rpy#ui17011 :: {size=20}[Fl] and his slave 1.{/size}
+  rpyc|game/screens.rpy#ui17012 :: {size=20}[Fl] and his slave 1{/size}
+  rpyc|game/screens.rpy#ui17014 :: {size=20}[Jl]'s 'party'.{/size}
+  rpyc|game/screens.rpy#ui17018 :: {size=20}Avra Office Groping{/size}
+  rpyc|game/screens.rpy#ui17020 :: {size=20}Submitting to Tommy 1.{/size}
+  rpyc|game/screens.rpy#ui17023 :: {size=20}Corrupting Shoshi 1.{/size}
+  rpyc|game/screens.rpy#ui17026 :: {size=20}Kasweha's first reward{/size}
+  rpyc|game/screens.rpy#ui17029 :: {size=20}Failing Kasweha's first challenge{/size}
+  rpyc|game/screens.rpy#ui17034 :: {size=20}Scylla's shrinking drug.{/size}
+  rpyc|game/screens.rpy#ui17038 :: {size=20}Peach and Valk Rimming{/size}
+  rpyc|game/screens.rpy#ui17040 :: {size=20}Lilly and Taz first cucking.{/size}
+  rpyc|game/screens.rpy#ui17044 :: {size=20}Kasweha 1{/size}
+  rpyc|game/screens.rpy#ui17048 :: Scene gallery
+  rpyc|game/screens.rpy#ui17049 :: Version [config.version!t]
+  rpyc|game/screens.rpy#ui17050 :: Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only]. \n  \n [renpy.license!t]
+  rpyc|game/screens.rpy#ui17051 :: Page {}
+  rpyc|game/screens.rpy#ui17052 :: Automatic saves
+  rpyc|game/screens.rpy#ui17053 :: Quick saves
+  rpyc|game/screens.rpy#ui17054 :: empty slot
+  rpyc|game/screens.rpy#ui17055 :: {#auto_page}A
+  rpyc|game/screens.rpy#ui17056 :: {#quick_page}Q
+  rpyc|game/screens.rpy#ui17057 :: Upload Sync
+  rpyc|game/screens.rpy#ui17058 :: Download Sync
+  rpyc|game/screens.rpy#ui17059 :: {color=#78ebff}{size=40}Display{/size}{/color}
+  rpyc|game/screens.rpy#ui17060 :: Window
+  rpyc|game/screens.rpy#ui17061 :: Fullscreen
+  rpyc|game/screens.rpy#ui17062 :: {color=#78ebff}{size=40}Skip{/size}{/color}
+--- shortest 30
+  [choice] game/phone_calls.rpy|L448 (2): No
+  [choice] game/script.rpy|L7459 (2): No
+  [choice] game/Mission 1 script.rpy|L2137 (2): No
+  [choice] game/script.rpy|L6543 (2): No
+  [choice] game/script.rpy|L1885 (2): No
+  [choice] game/gallery_screen.rpy|L1245 (2): No
+  [ui] rpyc|game/screens.rpy#ui17149 (2): No
+  [ui] rpyc|game/screens.rpy#ui17150 (2): OK
+  [choice] game/gallery_screen.rpy|L1965 (2): No
+  [choice] game/main_city_events.rpy|L2120 (3): No.
+  [ui] rpyc|game/screens.rpy#ui17115 (3): Tab
+  [choice] game/script.rpy|L8635 (3): No.
+  [ui] rpyc|game/screens.rpy#ui17148 (3): Yes
+  [message] game/Mission 1 script.rpy|L1306 (3): Me?
+  [choice] game/extreme_gallery.rpy|L103 (3): No.
+  [message] game/Mission 2 script.rpy|L2548 (3): Go!
+  [choice] game/Mission 2 script.rpy|L5756 (3): No.
+  [ui] rpyc|game/screens.rpy#ui17066 (3): NTR
+  [choice] game/nadir_events.rpy|L529 (3): No.
+  [message] game/Mission 2 script.rpy|L2619 (3): NO!
+  [message] game/Mission 2 script.rpy|L3904 (3): NO!
+  [ui] rpyc|game/screens.rpy#ui17084 (3): CNC
+  [choice] game/gallery_screen.rpy|L4513 (3): No.
+  [choice] game/gallery_screen.rpy|L4458 (3): No.
+  [choice] game/script.rpy|L1883 (3): Yes
+  [choice] game/nadir_events.rpy|L3862 (3): No.
+  [choice] game/gallery_screen.rpy|L4336 (3): No.
+  [choice] game/gallery_screen.rpy|L1242 (3): Yes
+  [choice] game/gallery_screen.rpy|L4444 (3): No.
+  [choice] game/nadir_events.rpy|L3743 (3): No.
+--- first 12 message samples
+  game/combat_tutorial.rpy|L4 :: Hello! And welcome to the combat tutorial!
+  game/combat_tutorial.rpy|L5 :: Uhh...[W]? What do you mean tutorial? I think we know how to fight already.
+  game/combat_tutorial.rpy|L6 :: Shush, I'm not talking to you [P].
+  game/combat_tutorial.rpy|L7 :: Now then, if you've done this tutorial before, feel free to skip it but if this is your first time, I {i}HIGHLY{/i} recommend you play through it.
+  game/combat_tutorial.rpy|L9 :: Do you want to skip the tutorial?
+  game/combat_tutorial.rpy|L17 :: Excellent! Let's jump straight into it then.
+  game/combat_tutorial.rpy|L18 :: This system is loosely based on DnD 5E so if you have played before a lot of this will come quickly. If you haven't played, I'll do my best to explain…
+  game/combat_tutorial.rpy|L19 :: Beind me right now is the pre-combat party management screen.
+  game/combat_tutorial.rpy|L21 :: I know you have Eirronth with you at the moment, but we'll leave him out for this tutorial. You'll get him back later!
+  game/combat_tutorial.rpy|L25 :: You'll notice that the combat field has a few distinct zones to it.
+  game/combat_tutorial.rpy|L26 :: On your far left is your teams command zone. The character assigned to the command zone can only perform actions specific to that zone (unless your cl…
+  game/combat_tutorial.rpy|L27 :: One step to the right is the ranged zone. Characters placed in this zone can only make ranged attacks against enemies.

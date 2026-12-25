@@ -1,0 +1,116 @@
+﻿=== heroine Total=1261 EngineId=renpy SourceLang=en TargetLang=zh-CN
+--- by Kind
+message x1135
+ui x126
+--- by File (top 40)
+rpyc|archive.rpa|script.rpyc x1178
+rpyc|archive.rpa|screens.rpyc x78
+rpyc|archive.rpa|gallery.rpyc x4
+rpyc|archive.rpa|options.rpyc x1
+--- Language: withCJK=1254 withoutCJK=7 empty=0
+--- Length: min=2 p25=12 median=20 p75=29 p90=35 max=79
+--- ui samples (up to 60)
+  rpyc|archive.rpa|gallery.rpyc#ui1 :: 珍藏影像
+  rpyc|archive.rpa|gallery.rpyc#ui2 :: 影像总数 [len(video_gallery_data)]
+  rpyc|archive.rpa|gallery.rpyc#ui3 :: ← 返回
+  rpyc|archive.rpa|options.rpyc#ui4 :: The Heroine's Vendetta
+  rpyc|archive.rpa|screens.rpyc#ui5 :: 回退
+  rpyc|archive.rpa|screens.rpyc#ui6 :: 历史
+  rpyc|archive.rpa|screens.rpyc#ui7 :: 快进
+  rpyc|archive.rpa|screens.rpyc#ui8 :: 自动
+  rpyc|archive.rpa|screens.rpyc#ui9 :: 保存
+  rpyc|archive.rpa|screens.rpyc#ui10 :: 快存
+  rpyc|archive.rpa|screens.rpyc#ui11 :: 快读
+  rpyc|archive.rpa|screens.rpyc#ui12 :: 设置
+  rpyc|archive.rpa|screens.rpyc#ui13 :: 开始游戏
+  rpyc|archive.rpa|screens.rpyc#ui14 :: 读取游戏
+  rpyc|archive.rpa|screens.rpyc#ui15 :: 画廊
+  rpyc|archive.rpa|screens.rpyc#ui16 :: 结束回放
+  rpyc|archive.rpa|screens.rpyc#ui17 :: 标题菜单
+  rpyc|archive.rpa|screens.rpyc#ui18 :: 关于
+  rpyc|archive.rpa|screens.rpyc#ui19 :: 帮助
+  rpyc|archive.rpa|screens.rpyc#ui20 :: 退出
+  rpyc|archive.rpa|screens.rpyc#ui21 :: 返回
+  rpyc|archive.rpa|screens.rpyc#ui22 :: 版本 [config.version!t]
+  rpyc|archive.rpa|screens.rpyc#ui23 :: 引擎：{a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only] \n  \n [renpy.license!t]
+  rpyc|archive.rpa|screens.rpyc#ui24 :: 第 {} 页
+  rpyc|archive.rpa|screens.rpyc#ui25 :: 自动存档
+  rpyc|archive.rpa|screens.rpyc#ui26 :: 快速存档
+  rpyc|archive.rpa|screens.rpyc#ui27 :: 空存档位
+  rpyc|archive.rpa|screens.rpyc#ui28 :: {#auto_page}A
+  rpyc|archive.rpa|screens.rpyc#ui29 :: {#quick_page}Q
+  rpyc|archive.rpa|screens.rpyc#ui30 :: 上传同步
+  rpyc|archive.rpa|screens.rpyc#ui31 :: 下载同步
+  rpyc|archive.rpa|screens.rpyc#ui32 :: 显示
+  rpyc|archive.rpa|screens.rpyc#ui33 :: 窗口
+  rpyc|archive.rpa|screens.rpyc#ui34 :: 全屏
+  rpyc|archive.rpa|screens.rpyc#ui35 :: 未读文本
+  rpyc|archive.rpa|screens.rpyc#ui36 :: 选项后继续
+  rpyc|archive.rpa|screens.rpyc#ui37 :: 忽略转场
+  rpyc|archive.rpa|screens.rpyc#ui38 :: Language / 语言
+  rpyc|archive.rpa|screens.rpyc#ui39 :: 文字速度
+  rpyc|archive.rpa|screens.rpyc#ui40 :: 自动前进时间
+  rpyc|archive.rpa|screens.rpyc#ui41 :: 音乐音量
+  rpyc|archive.rpa|screens.rpyc#ui42 :: 音效音量
+  rpyc|archive.rpa|screens.rpyc#ui43 :: 测试
+  rpyc|archive.rpa|screens.rpyc#ui44 :: 语音音量
+  rpyc|archive.rpa|screens.rpyc#ui45 :: 全部静音
+  rpyc|archive.rpa|screens.rpyc#ui46 :: 尚无对话历史记录。
+  rpyc|archive.rpa|screens.rpyc#ui47 :: 键盘
+  rpyc|archive.rpa|screens.rpyc#ui48 :: 鼠标
+  rpyc|archive.rpa|screens.rpyc#ui49 :: 手柄
+  rpyc|archive.rpa|screens.rpyc#ui50 :: 回车
+  rpyc|archive.rpa|screens.rpyc#ui51 :: 推进对话并激活界面。
+  rpyc|archive.rpa|screens.rpyc#ui52 :: 空格
+  rpyc|archive.rpa|screens.rpyc#ui53 :: 在没有选择的情况下推进对话。
+  rpyc|archive.rpa|screens.rpyc#ui54 :: 方向键
+  rpyc|archive.rpa|screens.rpyc#ui55 :: 导航界面。
+  rpyc|archive.rpa|screens.rpyc#ui56 :: Esc
+  rpyc|archive.rpa|screens.rpyc#ui57 :: 访问游戏菜单。
+  rpyc|archive.rpa|screens.rpyc#ui58 :: 按住时快进对话。
+  rpyc|archive.rpa|screens.rpyc#ui59 :: Tab
+  rpyc|archive.rpa|screens.rpyc#ui60 :: 切换对话快进。
+--- shortest 30
+  [ui] rpyc|archive.rpa|screens.rpyc#ui32 (2): 显示
+  [ui] rpyc|archive.rpa|script.rpyc#ui1236 (2): 师傅
+  [ui] rpyc|archive.rpa|screens.rpyc#ui34 (2): 全屏
+  [ui] rpyc|archive.rpa|screens.rpyc#ui33 (2): 窗口
+  [ui] rpyc|archive.rpa|script.rpyc#ui1235 (2): 秦风
+  [ui] rpyc|archive.rpa|screens.rpyc#ui21 (2): 返回
+  [ui] rpyc|archive.rpa|screens.rpyc#ui20 (2): 退出
+  [ui] rpyc|archive.rpa|script.rpyc#ui1256 (2): 剑法
+  [ui] rpyc|archive.rpa|script.rpyc#ui1257 (2): 博学
+  [ui] rpyc|archive.rpa|screens.rpyc#ui43 (2): 测试
+  [ui] rpyc|archive.rpa|screens.rpyc#ui80 (2): 取消
+  [ui] rpyc|archive.rpa|screens.rpyc#ui52 (2): 空格
+  [ui] rpyc|archive.rpa|screens.rpyc#ui78 (2): 校准
+  [ui] rpyc|archive.rpa|screens.rpyc#ui79 (2): 确定
+  [ui] rpyc|archive.rpa|screens.rpyc#ui82 (2): 菜单
+  [ui] rpyc|archive.rpa|screens.rpyc#ui48 (2): 鼠标
+  [ui] rpyc|archive.rpa|screens.rpyc#ui47 (2): 键盘
+  [ui] rpyc|archive.rpa|screens.rpyc#ui50 (2): 回车
+  [ui] rpyc|archive.rpa|screens.rpyc#ui49 (2): 手柄
+  [ui] rpyc|archive.rpa|screens.rpyc#ui19 (2): 帮助
+  [ui] rpyc|archive.rpa|screens.rpyc#ui11 (2): 快读
+  [ui] rpyc|archive.rpa|screens.rpyc#ui10 (2): 快存
+  [ui] rpyc|archive.rpa|script.rpyc#ui1258 (2): 雄辩
+  [ui] rpyc|archive.rpa|screens.rpyc#ui12 (2): 设置
+  [ui] rpyc|archive.rpa|screens.rpyc#ui5 (2): 回退
+  [ui] rpyc|archive.rpa|screens.rpyc#ui8 (2): 自动
+  [ui] rpyc|archive.rpa|screens.rpyc#ui9 (2): 保存
+  [ui] rpyc|archive.rpa|screens.rpyc#ui6 (2): 历史
+  [ui] rpyc|archive.rpa|screens.rpyc#ui7 (2): 快进
+  [ui] rpyc|archive.rpa|script.rpyc#ui1259 (2): 倾城
+--- first 12 message samples
+  rpyc|archive.rpa|gallery.rpyc#0 :: CG ARCHIVE SYSTEM v11
+  rpyc|archive.rpa|script.rpyc#83 :: 苏子凝的行囊与妆容
+  rpyc|archive.rpa|script.rpyc#84 :: 雨点落在青石街面上，发出了清脆悦耳的声响。
+  rpyc|archive.rpa|script.rpyc#85 :: 雨声淅沥，如丝如缕，又似是一条条银色的线。
+  rpyc|archive.rpa|script.rpyc#86 :: 在雨中，一个婴儿被一位面容憔悴的女人，缓缓的放在潮湿的门阶上。
+  rpyc|archive.rpa|script.rpyc#87 :: 然而，可怜的呼唤并没有得到回应，女人就这样慢慢的离开了，消失在街道之中。
+  rpyc|archive.rpa|script.rpyc#88 :: 岁月荏苒，流年在指尖匆匆滑落。
+  rpyc|archive.rpa|script.rpyc#89 :: 那时啼哭的婴儿已经从娇小之躯成长为聪明伶俐，嘴甜乖巧的妙龄少女。
+  rpyc|archive.rpa|script.rpyc#90 :: 因为身世不明，所以师父亲自取名，得名苏子凝。
+  rpyc|archive.rpa|script.rpyc#91 :: 苏子凝从小在师父所创立的门派之中生活，师父将其当做亲生女儿般抚养。
+  rpyc|archive.rpa|script.rpyc#92 :: 在这18年中，苏子凝有哪些经历？
+  rpyc|archive.rpa|script.rpyc#93 :: 这天如往常一样，苏子凝在闺房中悠然地看着书籍。

@@ -1,0 +1,30 @@
+﻿Total=16299
+--- by Kind
+message x15084
+ui x1215
+--- by Id prefix (first two tokens)
+tw-js x14984
+tw-frag x1215
+tw-pg x100
+--- by File
+Ashfall RPG v0.6.4.html x16299
+--- Original CJK/empty/latin stats
+withCJK=0 empty=0 translatedNonEmpty=0
+--- Length percentiles
+min=2 p25=15 median=29 p75=57 max=502
+--- Samples per prefix
+== tw-js x14984
+  [message] tw-js-1161591: Ashfall RPG
+  [message] tw-js-1169979: The sky is open and clear.
+  [message] tw-js-1170097: Clouds crowd the sky, shifting slowly.
+  [message] tw-js-1170226: A flat grey ceiling of cloud hangs over everything.
+== tw-frag x1215
+  [ui] tw-frag-1549221-0: Length decides how deep you reach her: more pleasure for her, and more chance of a child. Ball size decides how much you hold and how fast it comes back.
+  [ui] tw-frag-2159196-0: MERIDIAN
+  [ui] tw-frag-2162734-0: THEY CAME UP FROM BELOW
+  [ui] tw-frag-2207842-0: A survival simulation at the end of the world.
+== tw-pg x100
+  [message] tw-pg-1-0: Barber's Corner
+  [message] tw-pg-7-0: Who survived?
+  [message] tw-pg-7-1: Build the man who is about to inherit whatever is left of the world.
+  [message] tw-pg-8-0: Nobody agreed on where it started. A lab, a bat, a soldier, a sin. By the time it mattered, it didn't matter anymore.

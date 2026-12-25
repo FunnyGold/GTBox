@@ -1,0 +1,17 @@
+06:18:56.306 start H ProductVersion=1.87.87+6bffec5cf079ab6ff58e78d70e1e9af55239f3d0 FileVersion=1.87.87.0 sha256=25A32157B8DC9FE9492DB7EB979E72D14549DC74B6DD4D8BC0E45D54466F9303 exe=H:\Game\Other\GTBox\GTBox.exe
+06:19:26.426 ERROR H main window not found
+06:19:26.535 force stopped own H PID=3976
+06:19:27.880 final GTBox count=0 msedgewebview2 count=6 ownHAlive=False
+06:20:53.897 start H ProductVersion=1.87.87+6bffec5cf079ab6ff58e78d70e1e9af55239f3d0 FileVersion=1.87.87.0 sha256=25A32157B8DC9FE9492DB7EB979E72D14549DC74B6DD4D8BC0E45D54466F9303 exe=H:\Game\Other\GTBox\GTBox.exe
+06:20:57.482 H PID=16528 mainHwnd=2492502 title=[GTBox — 游戏翻译工作台] rect=320,110,1280,860 firstMs=3462
+06:21:01.262 ERROR enabled inject button not found in main window
+06:21:01.278 closed H main WM_CLOSE
+06:21:03.084 own H PID=16528 already exited
+06:21:04.398 final GTBox count=0 msedgewebview2 count=6 ownHAlive=False
+06:23:14.421 start H ProductVersion=1.87.87+6bffec5cf079ab6ff58e78d70e1e9af55239f3d0 FileVersion=1.87.87.0 sha256=25A32157B8DC9FE9492DB7EB979E72D14549DC74B6DD4D8BC0E45D54466F9303 exe=H:\Game\Other\GTBox\GTBox.exe
+06:23:18.290 H PID=20708 mainHwnd=4130106 title=[GTBox — 游戏翻译工作台] rect=320,110,1280,860 firstMs=3747
+06:23:22.014 inject button not on library page; clicking run button rect=733,651,42x36
+06:23:26.296 ERROR enabled inject button not found in main window
+06:23:26.311 closed H main WM_CLOSE
+06:23:28.131 own H PID=20708 already exited
+06:23:29.427 final GTBox count=0 msedgewebview2 count=6 ownHAlive=False
