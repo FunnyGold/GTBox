@@ -261,14 +261,22 @@ test('R107 动态属性复用：title 更新为新文案后按新值翻译，不
   env.document.body.setAttribute = (name, value) => { attrs[name] = String(value); };
   assert.equal(run(env, DICT_A, false), 'ok');
   assert.equal(attrs.title, '选项');
-  const catchTimer = [...env.__intervals.values()].find((t) => t.ms === 1500);
-  assert.ok(catchTimer, '应存在 1500ms 兜底补扫');
+  const observer = env.__observers[0];
+  // 走与生产 MutationObserver 相同的 attributes 回调，而不是依赖 12s 后停止的兜底定时器。
   attrs.title = 'Start Game';
-  catchTimer.fn();
+  observer.cb([{ type: 'attributes', target: env.document.body }]);
   assert.equal(attrs.title, '开始游戏');
+  // 首次未收录英文→改成可译新值：不能被旧的未命中 map 卡死。
   attrs.title = 'Unlisted attr';
-  catchTimer.fn();
+  observer.cb([{ type: 'attributes', target: env.document.body }]);
   assert.equal(attrs.title, 'Unlisted attr');
+  attrs.title = 'Options';
+  observer.cb([{ type: 'attributes', target: env.document.body }]);
+  assert.equal(attrs.title, '选项');
+  env.__gtboxSetEnabled(false);
+  assert.equal(attrs.title, 'Options');
+  env.__gtboxSetEnabled(true);
+  assert.equal(attrs.title, '选项');
 });
 
 test('重新注入：拆除旧观察器/定时器与引擎补丁，改用新词典（不是 already no-op）', () => {

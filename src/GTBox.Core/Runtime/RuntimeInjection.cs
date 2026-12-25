@@ -389,9 +389,10 @@ let map = attrOrig.get(el);
 if (!map) { map = Object.create(null); attrOrig.set(el, map); }
 let owned = attrOwned.get(el);
 if (!owned) { owned = Object.create(null); attrOwned.set(el, owned); }
-// 属性被游戏更新成新文案（不是我们上次写入值，也不是旧原文）时释放旧缓存，避免反复写回过期译文。
-if (owned[name] !== undefined && current !== owned[name] && current !== map[name]) {
-delete map[name]; delete owned[name];
+// 属性被游戏更新成新文案（既不是我们上次写入值，也不是旧原文）时释放旧缓存，避免反复写回过期译文；
+// 首次未命中（owned 未设）后改为可译新值也必须更新 map，否则会一直拿旧未命中原文查词典。
+if (map[name] !== current && current !== owned[name]) {
+map[name] = current; delete owned[name];
 }
 if (map[name] === undefined) map[name] = current;
 if (!stats.enabled) { if (current !== map[name]) el.setAttribute(name, map[name]); owned[name] = map[name]; continue; }
@@ -482,17 +483,18 @@ stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
     try { updateTypeOverlay(); } catch (e) { }
     domObserver = new MutationObserver((muts) => {
       if (!stats.enabled) return;
-      for (const m of muts) {
-        // 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
-        if (m.type === 'characterData') { applyNode(m.target); continue; }
-        for (const a of m.addedNodes) {
+for (const m of muts) {
+// 引擎直接改写已有文本节点的内容（characterData）：childList 观察不到，要单独处理
+if (m.type === 'characterData') { applyNode(m.target); continue; }
+if (m.type === 'attributes') { applyAttr(m.target); continue; }
+for (const a of m.addedNodes) {
           if (a.nodeType === 1) { walk(a); walkAttrs(a); }
           else if (a.nodeType === 3) applyNode(a);
         }
       }
       try { updateTypeOverlay(); } catch (e) { }
     });
-    domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+domObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label', 'placeholder', 'alt'] });
 
     // 兜底补扫：MutationObserver 覆盖不到的情况（比如引擎整块换掉再塞回来）。
     // 有 characterData 观察之后不需要再扫 40 轮全量 DOM（每轮都很贵），降到 8 轮。
