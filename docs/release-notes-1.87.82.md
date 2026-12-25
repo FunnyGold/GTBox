@@ -20,3 +20,11 @@ Electron 完整化目标 `goal-d022eb30-7a1e-42fd-90f0-7ed7114f91bc` 第二增�
 
 ## 门禁
 - 本地1.87.82：Node24/24、App/Core编译0错；H selftest/UIA/真实H结果见归档；未签名未推送（需新授权发布）。
+
+
+## 最终安装版验收补记（H1.87.82+eea5941c93858e0acfd1745b1374c49a8c0a93ce；本地构建安装，未push/Release）
+- Node vm **24/24 PASS**（旧17+M2 Canvas 7）；Core/App编译0错；H selftest **1594/1594 PASS**（`r114-build-1.87.82\selftest\logs\selftest-20261225-232026.log`）；全页UIA **97/97、6/6 PASS**（`r114-uia-smoke-H1882`）。
+- 真实安装版 H1.87.82 + 隔离world启动Sunmeadow（port60952）CDP到HUD：DOM HUD全中文（`周一 · 春季 1`/`饲料 6/0 背包 0/10`/`水量 0/12 I：背包 · B：日志`/`▶ 进屋去见克莱尔。`）；`__gtboxStats()`：`installed=true enabled=true hits=171 decoratedHits=3 fragmentHits=24 templateHits=2 templateMisses=1713 looked=1711`；`canvasHookInstalled=true canvasCalls=356 canvasHits=0 canvasFillHits=0 canvasStrokeHits=0 canvasMisses=88 canvasMeasureHits=159`。
+- 解读：Sunmeadow没有Canvas2D fill/stroke绘制文本（canvasHits0），但 measureText 被调用356次；hook把可译文本的测量改为译文宽度（canvasMeasureHits159），DOM HUD显示仍正确、无异常；真实Canvas2D绘制翻译由Node vm 24/24合成验证，不代表Sunmeadow Canvas实测翻译。measureText参与DOM/CSS布局的观感未做像素级前后对比，保留风险监测；若后续发现布局偏差可考虑只翻译fill/stroke或按ctx标记策略。
+- M1集成：真实ElectronAdapter探针runtimeTemplates196=目标196/196；TemplatePlaceholderGuard经临时15/15测试；绕过TranslationService的手工编辑/导入未统一guard、其它Provider依赖下游校验仍是已知缺口。
+- Setup96,242,305B / zip105,717,738B；H安装1.87.82；H dist仅1.87.82；镜像78–82五版；未签名未推送（需新授权发布）。
