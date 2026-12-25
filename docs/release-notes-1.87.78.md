@@ -30,3 +30,15 @@
 ## 验证/产物
 - Debug selftest（UI可读性+去按钮）：**1591/1591 PASS**（chona 17:33:50）；Node vm **13/13 PASS**。
 - 最终H1.87.78安装版 selftest/UIA/聚焦、真实游戏HUD中文核验以最终归档结果为准；未签名；**未 push/未 Release**。
+
+
+## 最终安装版验收补记（H1.87.78+61b747a418c823d8a9718d2b017077e0da83ba16；本地构建安装，未push/Release）
+- H selftest **1594/1594 PASS**（`r110-build-1.87.78\selftest\logs\selftest-20261225-181350.log`）；CLI info读取真实Sunmeadow工程 **16485条，已译16485，待译0**；全页UIA **97/97、6/6 PASS**（`r110-uia-smoke-H18778`）；聚焦UIA **46/46 PASS**（`r110-focused-H18778`）；Node vm **13/13 PASS**；Debug1591。
+- 最终安装版真实Sunmeadow注入（audit `r110-sunmeadow-english`，H1.87.78真实启动端口62847，CDP点击继续+Enter推进到HUD）实测HUD DOM 原四句英文均已中文：
+  - `Mon · Spring 1` → **`周一 · 春季 1`**
+  - `Feed 6/0   Bag 0/10` → **`饲料 6/0 背包 0/10`**
+  - `Water 0/12   I: bag · B: journal` → **`水量 0/12 I：背包 · B：日志`**
+  - `▶ Go inside the house and meet Claire.` → **`▶ 进屋去见克莱尔。`**
+  - HUD可见英文仅余键位名 `WASD / Shift（轻按） / Space / Tab` 与专名；`__gtboxStats` installed=true enabled=true hits=171 attrHits=54 looked=1711。说明新片段/前缀兜底真实生效。
+- 运行方式弹窗新可读性：UIA真读标题/说明/三选项/禁用原因/按钮全部完整（真实点击启动后附加运行成功）；截图 `tools/compat-ui/evidence/chona-r110/`；选中banner无“打开翻译中心”元素、卡片“开始翻译”可进入翻译中心。
+- 未闭环（不粉饰）：约606散文样动态`${}`模板（589唯一）的占位符模式全链路仍未实现；复杂运行时拼接句未来仍可能漏译；Canvas/WebGL自绘文本边界仍在；Twine/嵌入等其它引擎本轮未回归；未签名未推送。
