@@ -797,6 +797,16 @@ public partial class NativeHostWindow : Window
         catch { return false; }
     }
 
+    /// <summary>Round109：普通打开游戏前关闭该游戏由 GTBox 打开的宿主/覆盖层；adopted 外部窗口只解除附加不杀原游戏。</summary>
+    internal static void CloseHostsForGame(string gameId)
+    {
+        if (string.IsNullOrWhiteSpace(gameId)) return;
+        foreach (var w in _openHosts.Where(w => !w._hostClosed && string.Equals(w._game.Id, gameId, StringComparison.OrdinalIgnoreCase)).ToList())
+        {
+            try { w.Close(); } catch { }
+        }
+    }
+
     /// <summary>显式附加专用：只接管已运行同 exe 游戏，不跑 Prep/写回/日区/新启动；失败记录后安全关闭，原游戏保持原样。</summary>
     private async Task StartAdoptOnlyAsync()
     {

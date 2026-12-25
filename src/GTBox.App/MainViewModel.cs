@@ -2016,49 +2016,53 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
         await Task.CompletedTask;
     }
 
-    private async void LaunchGame()
+    private async void LaunchGame() { await LaunchGameOnlyAsync(SelectedGame); }
+
+    /// <summary>Round109：普通启动（无注入调试参数、无宿主/工具栏）；LaunchCommand 与原 LaunchGame 行为共用，并供运行方式弹窗「仅打开游戏」调用。</summary>
+    public async Task<bool> LaunchGameOnlyAsync(GameEntry? target)
     {
-        if (SelectedGame is null) return;
-        if (SelectedGame.RunInJapanese)
+        if (target is null) return false;
+        GameStorage.SetActiveGame(target.Id, target.RootDir);
+        if (target.RunInJapanese)
         {
-            var launching = SelectedGame;
-            StatusText = $"正在以日区启动《{launching.Title}》…";
+            StatusText = $"正在以日区启动《{target.Title}》…";
             try
             {
-                var (ok, localeMessage) = await TryLaunchGameInJapaneseAsync(launching);
+                var (ok, localeMessage) = await TryLaunchGameInJapaneseAsync(target);
                 if (!ok)
                 {
                     StatusText = "以日区启动失败";
                     Ui.Error(localeMessage);
-                    return;
+                    return false;
                 }
                 StatusText = localeMessage;
+                return true;
             }
             catch (Exception ex)
             {
                 StatusText = "以日区启动失败";
                 Ui.Error("以日区启动失败：" + ex.Message);
+                return false;
             }
-            return;
         }
         try
         {
-            if (!File.Exists(SelectedGame.ExePath)) { Ui.Error("找不到游戏主程序：" + SelectedGame.ExePath); return; }
-            NaninovelEmptySettingsGuard.TryHeal(SelectedGame.ExePath);
-            var psi = new ProcessStartInfo(SelectedGame.ExePath)
+            if (!File.Exists(target.ExePath)) { Ui.Error("找不到游戏主程序：" + target.ExePath); return false; }
+            NaninovelEmptySettingsGuard.TryHeal(target.ExePath);
+            var psi = new ProcessStartInfo(target.ExePath)
             {
-                WorkingDirectory = SelectedGame.RootDir,
+                WorkingDirectory = target.RootDir,
                 UseShellExecute = true
             };
-            if (SelectedGame.EngineId == "electron")
+            if (target.EngineId == "electron")
             {
                 // 从宿主继承来的 ELECTRON_RUN_AS_NODE=1 会让 Electron 游戏以 Node 模式启动后直接退出；
-                // UseShellExecute=true 时改不了环境变量，所以这类游戏走直接启动
+                // UseShellExecute=true 时改不了环境变量，所以这类游戏走直接启动（不带任何 --remote-debugging-port）
                 psi.UseShellExecute = false;
                 psi.Environment.Remove("ELECTRON_RUN_AS_NODE");
             }
             Process.Start(psi);
-            var launchGame = SelectedGame;
+            var launchGame = target;
             var oldLastLaunchAt = launchGame.LastLaunchAt;
             launchGame.LastLaunchAt = DateTimeOffset.Now.ToUnixTimeMilliseconds();
             if (!TrySaveLibrary("保存启动记录"))
@@ -2067,14 +2071,16 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
                 launchGame.LastLaunchAt = oldLastLaunchAt;
                 OnPropertyChanged(nameof(SelectedGame));
                 StatusText = $"游戏《{launchGame.Title}》已启动，但启动记录未保存（原游戏库未被覆盖）";
-                return;
+                return true;
             }
             OnPropertyChanged(nameof(SelectedGame));
             StatusText = "已启动《" + launchGame.Title + "》";
+            return true;
         }
         catch (Exception ex)
         {
             Ui.Error("启动失败：" + ex.Message);
+            return false;
         }
     }
 

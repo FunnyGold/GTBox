@@ -56,7 +56,9 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>Round108：「附加运行/注入…」——已有运行实例优先显式附加（不重启/不结束原游戏）；无运行候选/普通双击无调试端口时由 GTBox 正常启动并注入。</summary>
-    public async Task AttachRunningGameAsync(GameEntry game)
+    public async Task AttachExistingGameAsync(GameEntry game) => await AttachRunningGameAsync(game, explicitOnly: true);
+
+    public async Task AttachRunningGameAsync(GameEntry game, bool explicitOnly = false)
     {
         if (game is null || Busy) return;
         SelectedGame = game;
@@ -68,18 +70,18 @@ public sealed partial class MainViewModel
         var plan = RuntimeHostPlanner.Plan(game);
         if (plan.Mode == RuntimeHostMode.CdPAttach)
         {
-            await AttachRunningElectronAsync(game);
+            await AttachRunningElectronAsync(game, explicitOnly);
             return;
         }
         if (!NativeEmbedSession.SupportsExplicitAttach(plan.Mode))
         {
-            if (plan.Supported)
+            if (!explicitOnly && plan.Supported)
             {
                 await FallbackStartFromAttachAsync(game, "该引擎不使用原生窗口附加，将按 GTBox 正常启动/注入流程处理");
                 return;
             }
-            Ui.Info("该引擎当前不支持「附加运行/注入…」。\n\n" +
-                "原因：" + plan.Reason + "\n\n请先写回译文后正常启动，或使用支持运行时注入的运行方式。");
+            Ui.Info("该引擎当前不支持显式「附加到已打开的游戏…」" + (plan.Supported ? "（可使用嵌入模式或仅打开游戏）。" : "。") + "\n\n" +
+                "原因：" + (plan.Supported ? $"该引擎（{game.EngineName}）不支持接管已打开的原生窗口" : plan.Reason) + "\n\n本次未启动、未结束、未改动任何游戏进程。");
             return;
         }
         // 先去重：GTBox 自己已打开的宿主其游戏窗口是子窗，不在顶层候选扫描中；必须先激活已有宿主的同一游戏。
@@ -92,6 +94,11 @@ public sealed partial class MainViewModel
         var candidates = NativeEmbedSession.FindRunningCandidates(game);
         if (candidates.Count == 0)
         {
+            if (explicitOnly)
+            {
+                Ui.Info("未检测到正在运行的游戏窗口。\n\n本入口只附加已经打开的同款游戏实例，不会自动启动、结束或改动任何游戏进程（也可能当前权限无法枚举进程/窗口）。\n如需启动游戏，请选择「嵌入模式」或「仅打开游戏」。");
+                return;
+            }
             await FallbackStartFromAttachAsync(game, "未检测到正在运行的游戏窗口（也可能当前权限无法枚举）");
             return;
         }
@@ -118,6 +125,96 @@ public sealed partial class MainViewModel
         StatusText = $"正在附加运行中游戏：{game.DisplayTitle}（仅接管窗口，PID {candidate.Pid}）";
     }
 
+    private async Task<bool> SelectGameForRunAsync(GameEntry game)
+    {
+        if (game is null || Busy) return false;
+        SelectedGame = game;
+        if (_loadProjectsInBackground)
+        {
+            await WaitForProjectLoadAsync();
+            if (!ReferenceEquals(SelectedGame, game) || IsProjectLoading) return false;
+        }
+        return ReferenceEquals(SelectedGame, game);
+    }
+
+    /// <summary>Round109 运行方式1「嵌入模式」：仅非 Electron 的可嵌入引擎（Embed/WebFile/StaticHttp）走 GTBox 宿主内运行；不写回。</summary>
+    public async Task RunInEmbedModeAsync(GameEntry game)
+    {
+        if (game is null || Busy) return;
+        var plan = RuntimeHostPlanner.Plan(game);
+        if (plan.Mode == RuntimeHostMode.CdPAttach)
+        {
+            Ui.Info("Electron 引擎不支持「嵌入模式」：它使用独立游戏窗口，请选择「启动游戏后附加运行」或「仅打开游戏」。");
+            return;
+        }
+        if (!plan.Supported)
+        {
+            Ui.Info("该引擎当前不支持嵌入模式：" + plan.Reason + "\n\n未启动新进程、未改动任何游戏文件。");
+            return;
+        }
+        if (!await SelectGameForRunAsync(game)) return;
+        await RunInHostCoreAsync(true);
+        if (ReferenceEquals(SelectedGame, game)) StatusText = "嵌入模式（GTBox 窗口内运行 + 运行时注入）：" + game.DisplayTitle;
+    }
+
+    /// <summary>Round109 运行方式2「启动游戏后附加运行」：仅 Electron CdPAttach——GTBox 启动独立窗口 + CDP 注入 + Topmost [GT] 工具栏。</summary>
+    public async Task LaunchAndAttachAsync(GameEntry game)
+    {
+        if (game is null || Busy) return;
+        var plan = RuntimeHostPlanner.Plan(game);
+        if (plan.Mode != RuntimeHostMode.CdPAttach)
+        {
+            Ui.Info("该引擎不支持由 GTBox 独立启动后通过 CDP/运行时附加注入；请选择嵌入模式或仅打开游戏。");
+            return;
+        }
+        if (!await SelectGameForRunAsync(game)) return;
+        var existing = ElectronHostController.OpenHosts.FirstOrDefault(h => h.Game.Id == game.Id && !h.IsClosed);
+        if (existing is not null)
+        {
+            existing.Activate();
+            StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（已打开）";
+            return;
+        }
+        var project = Project;
+        if (project is null)
+        {
+            GameStorage.SetActiveGame(game.Id, game.RootDir);
+            await ProjectSaveQueue.FlushAsync(game.Id);
+            if (!ReferenceEquals(SelectedGame, game)) return;
+            project = await Task.Run(() => ProjectStore.Load(game.Id));
+            if (!ReferenceEquals(SelectedGame, game)) return;
+        }
+        var electron = new ElectronHostController(game, project);
+        electron.Start();
+        StatusText = $"启动游戏后附加运行（GTBox 启动独立窗口 + CDP 运行时注入）：{game.DisplayTitle}";
+    }
+
+    /// <summary>Round109「仅打开游戏（无注入）」：先安全断开同游戏 GTBox 注入宿主/工具栏（绝不杀外部游戏），再复用现有普通启动路径（RunInJapanese/工作目录/去ELECTRON_RUN_AS_NODE，不带调试参数）。</summary>
+    public async Task OpenGameNormallyAsync(GameEntry game)
+    {
+        if (game is null || Busy) return;
+        foreach (var h in ElectronHostController.OpenHosts.Where(h => h.Game.Id == game.Id && !h.IsClosed).ToList())
+        {
+            try { await h.CloseForNormalLaunchAsync(); } catch { }
+        }
+        foreach (var w in RuntimeHostWindow.OpenWindows.Where(w => string.Equals(w.Game.Id, game.Id, StringComparison.OrdinalIgnoreCase)).ToList())
+        {
+            try { w.Close(); } catch { }
+        }
+        NativeHostWindow.CloseHostsForGame(game.Id);
+        if (SelectedGame is null || !string.Equals(SelectedGame.Id, game.Id, StringComparison.OrdinalIgnoreCase))
+        {
+            SelectedGame = game;
+            if (_loadProjectsInBackground)
+            {
+                await WaitForProjectLoadAsync();
+                if (!ReferenceEquals(SelectedGame, game)) return;
+            }
+        }
+        var ok = await LaunchGameOnlyAsync(game);
+        if (ok) StatusText = "仅打开游戏（无注入）：" + game.DisplayTitle;
+    }
+
     /// <summary>Round108：附加入口无运行实例时的统一回退——调用现有正常启动/注入路径，不弹写回确认、不启动不支持的引擎。</summary>
     private async Task FallbackStartFromAttachAsync(GameEntry game, string reason)
     {
@@ -136,7 +233,7 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>Round53：显式附加已运行 Electron（带 --remote-debugging-port）：只连接本地 CDP 注入，不嵌入/不启动/不写回/不结束原游戏。</summary>
-    private async Task AttachRunningElectronAsync(GameEntry game)
+    private async Task AttachRunningElectronAsync(GameEntry game, bool explicitOnly = false)
     {
         var existingHost = ElectronHostController.OpenHosts.FirstOrDefault(h => h.Game.Id == game.Id && !h.IsClosed);
         if (existingHost is not null)
@@ -165,11 +262,21 @@ public sealed partial class MainViewModel
             }
             else if (unavailable == ElectronAttachUnavailable.NoPort)
             {
+                if (explicitOnly)
+                {
+                    Ui.Info("检测到同款 Electron 正在运行，但命令行未带 --remote-debugging-port；本入口只附加已打开且带调试端口的实例，不会自动启动、结束或改动任何游戏进程。\n如需由 GTBox 启动并注入，请选择「启动游戏后附加运行」。");
+                    return;
+                }
                 await FallbackStartFromAttachAsync(game, "检测到同款 Electron 正在运行但未带 --remote-debugging-port（普通双击/Steam 无法事后附加）");
                 return;
             }
             else
             {
+                if (explicitOnly)
+                {
+                    Ui.Info("未检测到已打开的带调试端口的 Electron 实例。\n\n本入口只附加已运行实例，不会自动启动、结束或改动任何游戏进程；如需由 GTBox 启动并注入，请选择「启动游戏后附加运行」。");
+                    return;
+                }
                 await FallbackStartFromAttachAsync(game, "未检测到正在运行的 Electron 实例");
                 return;
             }

@@ -221,6 +221,7 @@ public static partial class SelfTest
             TestTranslationSanitizer();
             TestCleanPlanner();
             TestProjectBackup();
+            TestRunModeChoices();
             TestProjectFiles();
             TestProjectSaveQueue();
             TestRuntimeHostPlanner(root);

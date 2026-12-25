@@ -379,6 +379,17 @@ public sealed class ElectronHostController
         CloseOverlaySafely();
     }
 
+    /// <summary>Round109：仅打开游戏前断开此 GTBox Electron 注入宿主/覆盖层，绝不结束已有游戏进程（含 GTBox 启动/外部实例）。</summary>
+    public async Task CloseForNormalLaunchAsync()
+    {
+        try
+        {
+            if (_closed || _overlayClosed) { return; }
+            await CloseToolbarAsync();
+        }
+        catch { }
+    }
+
     private void CloseOverlaySafely()
     {
         if (_overlayClosed) return;

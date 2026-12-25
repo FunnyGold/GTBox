@@ -1413,6 +1413,28 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
             await _vm.AttachRunningGameAsync(card.Game);
     }
 
+    /// <summary>Round109：卡片「运行方式…」→选择弹窗→按独立模式路由（嵌入/启动后附加/仅打开/显式附加已打开）。</summary>
+    private async void OnCardRunModeClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: LibraryCard card }) return;
+        var game = card.Game;
+        var plan = GTBox.Core.Runtime.RuntimeHostPlanner.Plan(game);
+        var choices = RunModeChoices.Build(plan, game);
+        var dlg = new RunModeDialog(game, choices) { Owner = this };
+        if (dlg.ShowDialog() != true || dlg.SelectedMode is not { } mode) return;
+        try
+        {
+            switch (mode)
+            {
+                case GameRunMode.Embed: await _vm.RunInEmbedModeAsync(game); break;
+                case GameRunMode.LaunchAttach: await _vm.LaunchAndAttachAsync(game); break;
+                case GameRunMode.OpenOnly: await _vm.OpenGameNormallyAsync(game); break;
+                case GameRunMode.AttachExisting: await _vm.AttachExistingGameAsync(game); break;
+            }
+        }
+        catch (Exception ex) { ThemedDialog.Error(this, "运行方式执行失败：" + ex.Message); }
+    }
+
     private void OnCardTranslateClick(object sender, RoutedEventArgs e)
     {
         if (sender is FrameworkElement { Tag: LibraryCard card })
