@@ -1,8 +1,18 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Runtime;
+
+/// <summary>M1 运行时动态模板规则：Original/Translated 均使用 ⟦n⟧ 占位符，编号一一对应。</summary>
+public sealed class RuntimeTemplateRule
+{
+    public string Original { get; init; } = "";
+    public string Translated { get; init; } = "";
+    public string Id { get; init; } = "";
+    public int PlaceholderCount { get; init; }
+}
 
 /// <summary>
 /// 运行时翻译词典：原文 → 译文（只收已翻译、且译文非空的条目）。
@@ -18,6 +28,11 @@ public sealed class RuntimeDictionary
 
     /// <summary>中文键按首字分组，用于"包含替换"（键里不能有空白，长度 ≥2）。</summary>
     private readonly Dictionary<char, List<string>> _cjkByFirstChar = new();
+    private readonly List<RuntimeTemplateRule> _templates = new();
+    private static readonly Regex TemplateMarkerRx = new(@"⟦(\d+)⟧", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex AnyTemplateBracketRx = new(@"[⟦⟧]", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private const int MaxTemplatePlaceholders = 8;
+    private const int MaxTemplateLength = 1200;
 
     public int Count => _map.Count;
 
@@ -26,12 +41,20 @@ public sealed class RuntimeDictionary
 
     /// <summary>原始键表（只读）。</summary>
     public IReadOnlyDictionary<string, string> RawEntries => _rawMap;
+    public IReadOnlyList<RuntimeTemplateRule> TemplateRules => _templates;
+    /// <summary>占位符校验失败/超限而被跳过的 runtime-template 数（诊断用，不抛异常）。</summary>
+    public int RejectedTemplates { get; private set; }
 
     public static RuntimeDictionary FromSegments(IEnumerable<Segment> segments)
     {
         var d = new RuntimeDictionary();
         foreach (var s in segments)
         {
+            if (string.Equals(s.Kind, "runtime-template", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!d.TryAddTemplate(s)) d.RejectedTemplates++;
+                continue; // 模板绝不进入 literal 整句词典/rawMap
+            }
             if (string.IsNullOrWhiteSpace(s.Original) || string.IsNullOrWhiteSpace(s.Translated)) continue;
             if (string.Equals(s.Original.Trim(), s.Translated.Trim(), StringComparison.Ordinal)) continue;
             var key = Normalize(s.Original);
@@ -41,6 +64,46 @@ public sealed class RuntimeDictionary
         }
         d.BuildCjkIndex();
         return d;
+    }
+
+    private bool TryAddTemplate(Segment s)
+    {
+        if (string.IsNullOrWhiteSpace(s.Original) || string.IsNullOrWhiteSpace(s.Translated)) return false;
+        var original = Normalize(s.Original);
+        var translated = Normalize(s.Translated);
+        if (original.Length == 0 || translated.Length == 0
+            || original.Length > MaxTemplateLength || translated.Length > MaxTemplateLength) return false;
+        if (string.Equals(original, translated, StringComparison.Ordinal)) return false;
+        // 任何未配对的 ⟦/⟧ 都拒绝，避免回填后在页面残留占位标记。
+        if (TemplateMarkerRx.Replace(original, "").IndexOfAny(new[] { '⟦', '⟧' }) >= 0) return false;
+        if (TemplateMarkerRx.Replace(translated, "").IndexOfAny(new[] { '⟦', '⟧' }) >= 0) return false;
+        var oms = TemplateMarkerRx.Matches(original);
+        var tms = TemplateMarkerRx.Matches(translated);
+        if (oms.Count is < 1 or > MaxTemplatePlaceholders || tms.Count != oms.Count) return false;
+        var oset = new HashSet<int>();
+        foreach (Match m in oms)
+        {
+            if (!int.TryParse(m.Groups[1].Value, out int idx) || idx < 0 || idx >= MaxTemplatePlaceholders || !oset.Add(idx)) return false;
+        }
+        // Original 编号必须连续 0..n-1（不要求出现顺序，但不得重复/跳号）。
+        for (int k = 0; k < oset.Count; k++) if (!oset.Contains(k)) return false;
+        var tset = new HashSet<int>();
+        foreach (Match m in tms)
+        {
+            if (!int.TryParse(m.Groups[1].Value, out int idx) || !oset.Contains(idx) || !tset.Add(idx)) return false; // 缺失/重复/多余均拒绝
+        }
+        if (tset.Count != oset.Count) return false;
+        string id = (s.File ?? "") + "|" + (s.Locator ?? "");
+        // 同模板多译文：保留首条，避免不确定选择（与普通词典 first-wins 一致，首条须已通过安全校验）。
+        if (_templates.Any(t => string.Equals(t.Original, original, StringComparison.Ordinal))) return false;
+        _templates.Add(new RuntimeTemplateRule
+        {
+            Original = original,
+            Translated = translated,
+            Id = id,
+            PlaceholderCount = oms.Count
+        });
+        return true;
     }
 
     private static bool HasCjk(char c) => c is >= '\u3400' and <= '\u9FFF';
@@ -203,6 +266,13 @@ public sealed class RuntimeDictionary
 
     public string ToJson()
         => JsonSerializer.Serialize(_map, new JsonSerializerOptions
+        {
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        });
+
+    /// <summary>模板规则 JSON array: [{original,translated}]；与普通词典分开传，旧调用方默认空数组。</summary>
+    public string ToJsonTemplates()
+        => JsonSerializer.Serialize(_templates.Select(t => new { original = t.Original, translated = t.Translated }).ToList(), new JsonSerializerOptions
         {
             Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         });

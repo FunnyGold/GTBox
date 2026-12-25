@@ -237,7 +237,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --selftest
 src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 ```
 
-仓库的 [tools/](tools) 下另有运行时注入的 Node VM 回归、兼容性测试与本地验收脚本；大量实测记录在 [docs/evidence](docs/evidence)，按引擎和版本归档，结论中会区分“已验证 / 未验证 / 受限”。版本说明见 [release-notes-1.87.80.md](docs/release-notes-1.87.80.md)，运行方式设计见 [运行方式弹窗与路由记录](docs/evidence/run-mode-dialog-r109-2026-12-25.md)。
+仓库的 [tools/](tools) 下另有运行时注入的 Node VM 回归、兼容性测试与本地验收脚本；大量实测记录在 [docs/evidence](docs/evidence)，按引擎和版本归档，结论中会区分“已验证 / 未验证 / 受限”。版本说明见 [release-notes-1.87.81.md](docs/release-notes-1.87.81.md)，运行方式设计见 [运行方式弹窗与路由记录](docs/evidence/run-mode-dialog-r109-2026-12-25.md)。
 
 **参与方式**：欢迎通过 [GitHub Issues](https://github.com/FunnyGold/GTBox/issues) 反馈问题、通过 Pull Request 提交改进。提交问题时请尽量附上：游戏引擎与版本、打包方式、复现步骤、GTBox 日志（已脱敏）、是否使用运行时 / 注入 / 外部工具；**不要上传受版权保护的游戏原文或整包、API Key 或隐私数据**。涉及写回、备份、运行时注入或作弊功能的改动，请同时补充自测或实测证据，并在 PR 中说明未验证的边界。
 

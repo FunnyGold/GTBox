@@ -9,14 +9,15 @@ namespace GTBox.Core.Runtime;
 /// </summary>
 public static class RuntimeInjection
 {
-    /// <summary>生成注入脚本（含归一化词典 + 原始键词典）。</summary>
+    /// <summary>生成注入脚本（含归一化词典 + 原始键词典 + M1 动态模板规则）。</summary>
     public static string BuildScript(RuntimeDictionary dict, bool enginePatch = false)
-        => BuildScript(dict.ToJson(), dict.ToJsonRaw(), enginePatch);
+        => BuildScript(dict.ToJson(), dict.ToJsonRaw(), enginePatch, dict.ToJsonTemplates());
 
-public static string BuildScript(string dictionaryJson, string rawJson = "{}", bool enginePatch = false) => $$"""
+    public static string BuildScript(string dictionaryJson, string rawJson = "{}", bool enginePatch = false, string templatesJson = "[]") => $$"""
 (() => {
   const raw = {{dictionaryJson}};
   const rawDict = {{rawJson}};
+  const rawTemplates = {{(string.IsNullOrWhiteSpace(templatesJson) ? "[]" : templatesJson)}};
   const enginePatch = {{(enginePatch ? "true" : "false")}};
 
   // —— P0-3：重新注入不是 already no-op ——
@@ -63,7 +64,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
 
   // installed 只有整个脚本装完才置 true；主机以该回执（而不是日志/引擎名）判断注入成功。
   const stats = window.__gtbox = {
-    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
+    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, templateHits: 0, templateMisses: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
 const orig = new WeakMap();
@@ -211,6 +212,89 @@ const translatedOwned = new WeakMap();
     }
     return null;
   };
+  // R113/M1：动态模板规则（Original/Translated 用 ⟦n⟧；锚定匹配、捕获值仅查词一次，占位不残留）。
+  const escapeTemplateRegex = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const templateRules = [];
+  const templateCache = new Map();
+  const MAX_TEMPLATE_ATTEMPTS = 300;
+  const MAX_TEMPLATE_CAPTURE = 120;
+  if (Array.isArray(rawTemplates)) {
+    for (const item of rawTemplates) {
+      try {
+        if (!item || typeof item.original !== 'string' || typeof item.translated !== 'string') continue;
+        const orig = norm(item.original);
+        const trans = String(item.translated).trim();
+        if (!orig || !trans || orig.length > 1200 || trans.length > 1200) continue;
+        const oms = Array.from(orig.matchAll(/⟦(\d+)⟧/g));
+        if (oms.length < 1 || oms.length > 8) continue;
+        const os = new Set();
+        let validOrig = true;
+        for (const om of oms) {
+          const idx = Number(om[1]);
+          if (!Number.isInteger(idx) || idx < 0 || idx >= oms.length || os.has(idx)) { validOrig = false; break; }
+          os.add(idx);
+        }
+        if (!validOrig || os.size !== oms.length) continue;
+        const tms = Array.from(trans.matchAll(/⟦(\d+)⟧/g));
+        if (tms.length !== oms.length) continue;
+        const ts = new Set();
+        let validTrans = true;
+        for (const tm of tms) {
+          const idx = Number(tm[1]);
+          if (!os.has(idx) || ts.has(idx)) { validTrans = false; break; }
+          ts.add(idx);
+        }
+        if (!validTrans || ts.size !== os.size) continue;
+        if (/[⟦⟧]/.test(orig.replace(/⟦(\d+)⟧/g, '')) || /[⟦⟧]/.test(trans.replace(/⟦(\d+)⟧/g, ''))) continue;
+        let re = '^';
+        let last = 0;
+        let groupNo = 1;
+        let literalLength = 0;
+        const captureGroup = Object.create(null);
+        for (const om of oms) {
+          const literal = orig.slice(last, om.index);
+          re += escapeTemplateRegex(literal).replace(/ /g, '\\s+');
+          literalLength += literal.replace(/\s+/g, '').length;
+          captureGroup[Number(om[1])] = groupNo++;
+          // 允许空捕获：HUD 模板末尾可选 ${u} 可能为空；限制单占位≤120，防跨句贪吞。
+          re += '(.{0,' + MAX_TEMPLATE_CAPTURE + '}?)';
+          last = om.index + om[0].length;
+        }
+        re += escapeTemplateRegex(orig.slice(last)).replace(/ /g, '\\s+') + '$';
+        templateRules.push({ rx: new RegExp(re), trans, captureGroup, literalLength, holes: oms.length, origLength: orig.length });
+      } catch (e) { }
+    }
+    templateRules.sort((a, b) => (b.literalLength - a.literalLength) || (a.holes - b.holes) || (b.origLength - a.origLength));
+  }
+  const matchTemplate = (key) => {
+    if (!key || !templateRules.length) return null;
+    if (templateCache.has(key)) return templateCache.get(key);
+    let result = null;
+    if (key.length <= 1200) {
+      let attempts = 0;
+      for (const rule of templateRules) {
+        if (++attempts > MAX_TEMPLATE_ATTEMPTS) break;
+        const m = rule.rx.exec(key);
+        if (!m) continue;
+        result = rule.trans.replace(/⟦(\d+)⟧/g, (all, d) => {
+          const gi = rule.captureGroup[Number(d)];
+          if (gi === undefined) return all;
+          const val = m[gi];
+          if (val === undefined) return all;
+          // 捕获值保持原文为默认；仅当是未含中文的英文且普通词典命中一次时回填译名，不递归模板/片段。
+          if (/[A-Za-z]{2,}/.test(val) && !/[\u3400-\u9fff]/.test(val)) {
+            const lv = lookupWord(val);
+            if (lv !== null && lv !== val) return lv;
+          }
+          return val;
+        });
+        break;
+      }
+    }
+    if (templateCache.size >= 500) templateCache.clear();
+    templateCache.set(key, result);
+    return result;
+  };
   // 只在整句/弱/逐句/中文子串都失败后使用；仅替换有译文的拉丁片段，数字/标点/未知词保持。
   // 保守门槛：非 HUD 结构文本必须所有有效词均命中；带数字/分隔符的 HUD 至少 75% 有效词命中才采用，防止整句乱译。
   const translateFragments = (t) => {
@@ -276,6 +360,10 @@ const translatedOwned = new WeakMap();
       const coreHit = translateText(core);
       if (coreHit !== null) { stats.decoratedHits++; return t.replace(rawTrim, prefix + coreHit); }
     }
+    // M1：整句/弱/UI/rules/前导装饰都未命中时，才尝试锚定模板；模板优先于逐句/片段兜底。
+    const tplHit = matchTemplate(key);
+    if (tplHit !== null) { stats.templateHits++; return t.replace(t.trim(), tplHit); }
+    if (templateRules.length) stats.templateMisses++;
     const s = bySentences(t);
     if (s !== null) { stats.sentenceHits++; return s; }
     const sub = bySubstring(t);
@@ -759,6 +847,8 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
     scriptVersion: 'p0-3',
     hits: stats.hits, sentenceHits: stats.sentenceHits, subHits: stats.subHits, attrHits: stats.attrHits,
     enNodes: stats.enNodes, enHits: stats.enHits, uiHits: stats.uiHits,
+    decoratedHits: stats.decoratedHits || 0, fragmentHits: stats.fragmentHits || 0,
+    templateHits: stats.templateHits || 0, templateMisses: stats.templateMisses || 0,
     looked: stats.looked, misses: stats.misses,
     nodes: document.querySelectorAll('*').length,
     enginePatched: engineHooksPresent(),
@@ -814,6 +904,8 @@ public sealed class RuntimeInjectionStats
     public int EnNodes { get; init; }
     public int EnHits { get; init; }
     public int UiHits { get; init; }
+    public int TemplateHits { get; init; }
+    public int TemplateMisses { get; init; }
     public int Looked { get; init; }
     public int Misses { get; init; }
     public int Nodes { get; init; }
@@ -932,6 +1024,8 @@ public static class RuntimeInjectionReceipt
                 EnNodes = Number("enNodes"),
                 EnHits = Number("enHits"),
                 UiHits = Number("uiHits"),
+                TemplateHits = Number("templateHits"),
+                TemplateMisses = Number("templateMisses"),
                 Looked = Number("looked"),
                 Misses = Number("misses"),
                 Nodes = Number("nodes"),

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const csPath = path.resolve(here, '..', '..', 'src', 'GTBox.Core', 'Runtime', 'RuntimeInjection.cs');
 const cs = fs.readFileSync(csPath, 'utf8');
-const marker = 'public static string BuildScript(string dictionaryJson, string rawJson = "{}", bool enginePatch = false) => $$"""';
+const marker = 'public static string BuildScript(string dictionaryJson, string rawJson = "{}", bool enginePatch = false, string templatesJson = "[]") => $$"""';
 const at = cs.indexOf(marker);
 if (at < 0) throw new Error('找不到 BuildScript 模板起点，源码结构可能已变化');
 const bodyStart = cs.indexOf('\n', at) + 1;
@@ -18,9 +18,10 @@ const bodyEnd = cs.indexOf('\n""";', bodyStart);
 if (bodyEnd < 0) throw new Error('找不到 BuildScript 模板终点');
 const template = cs.slice(bodyStart, bodyEnd);
 
-function buildScript(dict, raw, enginePatch) {
+function buildScript(dict, raw, enginePatch, templates = []) {
   let s = template.replace('{{dictionaryJson}}', () => JSON.stringify(dict));
   s = s.replace('{{rawJson}}', () => JSON.stringify(raw));
+  s = s.replace('{{(string.IsNullOrWhiteSpace(templatesJson) ? "[]" : templatesJson)}}', () => JSON.stringify(templates));
   s = s.replace('{{(enginePatch ? "true" : "false")}}', () => (enginePatch ? 'true' : 'false'));
   if (/\{\{/.test(s)) throw new Error('脚本模板还有未替换的插值：' + s.match(/\{\{[^}]*\}\}/)?.[0]);
   return s;
@@ -38,6 +39,11 @@ const DICT_B = {
   'Hello there, traveler.': '你好，旅人B。',
   'Options': '选项B'
 };
+const TEMPLATES_M1 = [
+  { original: 'You need an axe to ⟦0⟧. Bram the blacksmith in Willowbrook forges one.', translated: '你需要一把斧头才能⟦0⟧。铁匠Bram在Willowbrook为你打造。' },
+  { original: 'Feed ⟦0⟧ Bag ⟦1⟧/10⟦2⟧', translated: '饲料 ⟦0⟧ 背包 ⟦1⟧/10⟦2⟧' },
+  { original: '⟦0⟧ is filthy from the coop. Time for a clean shirt.', translated: '⟦0⟧浑身脏兮兮的，是鸡舍弄的。该换件干净衬衫了。' }
+];
 
 function makeEngine() {
   class Window_Base {
@@ -117,8 +123,8 @@ function makeEnv({ withEngine = true } = {}) {
   return context;
 }
 
-function run(env, dict, enginePatch, raw = dict) {
-  return vm.runInContext(buildScript(dict, raw, enginePatch), env, { filename: 'RuntimeInjection.generated.js' });
+function run(env, dict, enginePatch, raw = dict, templates = []) {
+  return vm.runInContext(buildScript(dict, raw, enginePatch, templates), env, { filename: 'RuntimeInjection.generated.js' });
 }
 
 function stats(env) {
@@ -314,6 +320,74 @@ test('R110 HUD 组合片段兜底：星期/季节、饲料/背包、水量/快�
     'The farm looks just like I remember.');
   assert.equal(translateDomText(env, 'Pick 2/3'), '镐 2/3');
   assert.equal(translateDomText(env, 'Stash 0/10'), '储藏 0/10');
+});
+
+test('R113/M1 动态模板：axe整句捕获、Feed三占位含空捕获、捕获值Ethan查词一次', () => {
+  const env = makeEnv();
+  const dict = { 'Ethan': '伊森' };
+  assert.equal(run(env, dict, false, dict, TEMPLATES_M1), 'ok');
+  const axe = translateDomText(env, 'You need an axe to chop down the old oak. Bram the blacksmith in Willowbrook forges one.');
+  assert.ok(axe.startsWith('你需要一把斧头才能'), axe);
+  assert.ok(axe.includes('chop down the old oak'), axe);
+  assert.ok(axe.includes('Bram'), axe);
+  assert.ok(!/[⟦⟧]/.test(axe), '回填后不应残留占位符：' + axe);
+  const feed = translateDomText(env, 'Feed 6 Bag 3/10');
+  assert.equal(feed, '饲料 6 背包 3/10');
+  const ethan = translateDomText(env, 'Ethan is filthy from the coop. Time for a clean shirt.');
+  assert.ok(ethan.startsWith('伊森'), '捕获值 Ethan 应经一次普通查词回填伊森，不递归：' + ethan);
+  assert.ok(!/[⟦⟧]/.test(ethan), ethan);
+  assert.ok(stats(env).templateHits >= 3, JSON.stringify(stats(env)));
+});
+
+test('R113/M1 模板：▶前导装饰保留、旧整句优先、未知长句/缺少后半句不匹配', () => {
+  const env = makeEnv();
+  const dict = { 'You have 5 apples.': '旧整句优先', 'Ethan': '伊森' };
+  const templates = TEMPLATES_M1.concat([
+    { original: 'You have ⟦0⟧ apples.', translated: '模板 ⟦0⟧ 苹果' }
+  ]);
+  assert.equal(run(env, dict, false, dict, templates), 'ok');
+  const decorated = translateDomText(env, '▶ You need an axe to chop down the old oak. Bram the blacksmith in Willowbrook forges one.');
+  assert.equal(decorated, '▶ 你需要一把斧头才能chop down the old oak。铁匠Bram在Willowbrook为你打造。');
+  assert.equal(translateDomText(env, 'You have 5 apples.'), '旧整句优先');
+  const beforeHits = stats(env).templateHits;
+  translateDomText(env, 'You have 5 apples.');
+  assert.equal(stats(env).templateHits, beforeHits, '旧整句命中时不应尝试/命中模板');
+  assert.equal(translateDomText(env, 'The farm looks just like I remember.'), 'The farm looks just like I remember.');
+  assert.equal(translateDomText(env, 'You need an axe to chop down the old oak.'), 'You need an axe to chop down the old oak.');
+});
+
+test('R113/M1 模板译文非法（缺失/重复占位）被拒绝；模板不参与片段兜底', () => {
+  const env = makeEnv();
+  const templates = [
+    { original: 'Bad ⟦0⟧ ⟦1⟧ here.', translated: '坏 ⟦0⟧ ⟦0⟧ 这里' },
+    { original: 'Missing ⟦0⟧ ⟦1⟧ here.', translated: '缺 ⟦0⟧ 这里' },
+    { original: 'Extra ⟦0⟧ here.', translated: '多 ⟦0⟧ ⟦1⟧ 这里' },
+    { original: 'Broken ⟦0⟧ here.', translated: '断 ⟦0⟧ ⟦ 这里' }
+  ];
+  assert.equal(run(env, {}, false, {}, templates), 'ok');
+  assert.equal(translateDomText(env, 'Bad one two here.'), 'Bad one two here.');
+  assert.equal(translateDomText(env, 'Missing one two here.'), 'Missing one two here.');
+  assert.equal(translateDomText(env, 'Extra one here.'), 'Extra one here.');
+  assert.equal(translateDomText(env, 'Broken one here.'), 'Broken one here.');
+});
+
+test('R113/M1 模板禁用恢复/重开/重注入移除模板：R107 ownership 保持', () => {
+  const env = makeEnv();
+  const dict = { 'Start Game': '开始游戏', 'Ethan': '伊森' };
+  assert.equal(run(env, dict, false, dict, TEMPLATES_M1), 'ok');
+  const input = 'You need an axe to chop down the old oak. Bram the blacksmith in Willowbrook forges one.';
+  const zh = translateDomText(env, input);
+  assert.ok(zh.startsWith('你需要一把斧头才能'), zh);
+  env.__gtboxSetEnabled(false);
+  assert.equal(env.__textNode.nodeValue, input, '禁用应恢复本轮原文');
+  env.__gtboxSetEnabled(true);
+  assert.equal(env.__textNode.nodeValue, zh, '重开应恢复模板译文');
+  // 重新注入空模板：旧模板译文先还原成原文，新脚本不再应用模板。
+  const reply = run(env, dict, false, dict, []);
+  assert.equal(reply, 'ok');
+  assert.equal(env.__textNode.nodeValue, input, '重注入无模板应还原原文且不残留模板译文');
+  const s = stats(env);
+  assert.equal(s.templateHits, 0);
 });
 
 test('重新注入：拆除旧观察器/定时器与引擎补丁，改用新词典（不是 already no-op）', () => {

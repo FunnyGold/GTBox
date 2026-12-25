@@ -1,0 +1,19 @@
+﻿PASS 安装：enginePatch=true 时挂上 Window_Base/Bitmap/Window_Message 且回执 installed=true
+PASS 审计 High：关闭→开启后 canvas（Window_Base/Bitmap/Window_Message）重新挂载并恢复译文
+PASS 连续 3 轮关→开不叠加包装（链式词典只翻译一层，命中数每次 +1）
+PASS 关闭后 DOM 文本恢复原文；重新开启恢复翻译
+PASS R107 动态文本节点复用：游戏写入新原文/未知英文时不能覆盖回旧译文
+PASS R107 动态属性复用：title 更新为新文案后按新值翻译，不被旧原文缓存写回旧译文
+PASS R110 前导装饰：▶ 目标整句剥离后按同一词典翻译并保留符号
+PASS R110 HUD 组合片段兜底：星期/季节、饲料/背包、水量/快捷键标签、Unlisted 拒译不乱译
+PASS R113/M1 动态模板：axe整句捕获、Feed三占位含空捕获、捕获值Ethan查词一次
+PASS R113/M1 模板：▶前导装饰保留、旧整句优先、未知长句/缺少后半句不匹配
+PASS R113/M1 模板译文非法（缺失/重复占位）被拒绝；模板不参与片段兜底
+PASS R113/M1 模板禁用恢复/重开/重注入移除模板：R107 ownership 保持
+PASS 重新注入：拆除旧观察器/定时器与引擎补丁，改用新词典（不是 already no-op）
+PASS 旧版半状态（只有 window.__gtbox 与原型补丁标记、无 dispose）可被新脚本清理并重装
+PASS enginePatch=false（Twine/Electron 等）：始终不挂 canvas 补丁，只翻译 DOM
+PASS 引擎晚于脚本加载：重试定时器在加载完成后自动挂上补丁
+PASS 未加载引擎时关闭→开启不会抛错，稍后加载可立即补挂
+
+17/17 passed
