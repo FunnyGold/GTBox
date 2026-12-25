@@ -1,0 +1,12 @@
+﻿H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs(53,33): error CS1061: “Segment”未包含“Kind”的定义，并且找不到可接受第一个“Segment”类型参数的可访问扩展方法“Kind”(是否缺少 using 指令或程序集引用?) [H:\File\DeepSeek\GTBox\tools\runtime-injection-p0-tests\RuntimeInjectionP0.Tests.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs(96,24): error CS1061: “Segment”未包含“File”的定义，并且找不到可接受第一个“Segment”类型参数的可访问扩展方法“File”(是否缺少 using 指令或程序集引用?) [H:\File\DeepSeek\GTBox\tools\runtime-injection-p0-tests\RuntimeInjectionP0.Tests.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs(96,47): error CS1061: “Segment”未包含“Locator”的定义，并且找不到可接受第一个“Segment”类型参数的可访问扩展方法“Locator”(是否缺少 using 指令或程序集引用?) [H:\File\DeepSeek\GTBox\tools\runtime-injection-p0-tests\RuntimeInjectionP0.Tests.csproj]
+dotnet : 
+所在位置 行:1 字符: 129
++ ... ew($false); dotnet run --project tools/runtime-injection-p0-tests/Run ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+生成失败。请修复生成错误并重新运行。
+

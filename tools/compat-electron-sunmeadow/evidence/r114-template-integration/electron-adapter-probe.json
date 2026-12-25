@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-25 23:03:45",
+  "totalSegments": 16153,
+  "staticSegments": 15957,
+  "projectStaticSegments": 16485,
+  "staticDelta": -528,
+  "runtimeTemplates": 196,
+  "projectRuntimeTemplates": 196,
+  "targetMatched": 196,
+  "missingTarget": 0,
+  "extra": 0,
+  "duplicateIds": 0,
+  "duplicateLocators": 0,
+  "invalidPlaceholderSegments": 0,
+  "nonEmptyTemplateTranslated": 0,
+  "byFile": {
+    "app.asar|game/assets/CombatSystem-GdeOsoqG.js": 3,
+    "app.asar|game/assets/RanchSystem-DEdHLsp6.js": 193
+  },
+  "extraSamples": [],
+  "missingSamples": [],
+  "sampleSegments": [
+    {
+      "Id": "el-js-tpl-dyn-dc35eff2980e-382441-41",
+      "File": "app.asar|game/assets/CombatSystem-GdeOsoqG.js",
+      "Locator": "js-tpl-dynamic:382441:41",
+      "Kind": "runtime-template",
+      "Original": "Press any key to rise at ⟦0⟧",
+      "Translated": ""
+    },
+    {
+      "Id": "el-js-tpl-dyn-dc35eff2980e-382500-28",
+      "File": "app.asar|game/assets/CombatSystem-GdeOsoqG.js",
+      "Locator": "js-tpl-dynamic:382500:28",
+      "Kind": "runtime-template",
+      "Original": "You rise at ⟦0⟧",
+      "Translated": ""
+    },
+    {
+      "Id": "el-js-tpl-dyn-dc35eff2980e-382697-26",
+      "File": "app.asar|game/assets/CombatSystem-GdeOsoqG.js",
+      "Locator": "js-tpl-dynamic:382697:26",
+      "Kind": "runtime-template",
+      "Original": "Rested at ⟦0⟧",
+      "Translated": ""
+    },
+    {
+      "Id": "el-js-tpl-dyn-586444fb5b04-40060-35",
+      "File": "app.asar|game/assets/RanchSystem-DEdHLsp6.js",
+      "Locator": "js-tpl-dynamic:40060:35",
+      "Kind": "runtime-template",
+      "Original": "kept cold (⟦0⟧h left)",
+      "Translated": ""
+    }
+  ],
+  "warnings": [
+    "跳过 23 个非源语言的 game/i18n 语言包（那是译文，不是原文）。",
+    "Electron 的写回会重打包 app.asar（写前自动备份、写后校验）；游戏语言若仍显示原文，检查游戏内语言设置或 i18n 表是否优先。"
+  ]
+}

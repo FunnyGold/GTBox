@@ -49,6 +49,26 @@ public static class RuntimeInjection
   } else if (window.__gtbox) {
     restoreStaleEngine();
   }
+  // M2：旧版本/半状态若遗留 Canvas2D 原型 hook（没有 dispose 可调用），按原型上的 ownership 标记还原。
+  // 正常重新注入会先走 __gtboxDispose 恢复并清除标记，这里就什么都不做。
+  const restoreStaleCanvas = () => {
+    try {
+      const restoreProto = (proto) => {
+        if (!proto || !proto.__gtboxCanvasPatched) return;
+        const state = proto.__gtboxCanvasState;
+        if (state && state.originals && state.wrappers) {
+          for (const name of ['fillText', 'strokeText', 'measureText']) {
+            if (typeof state.originals[name] === 'function' && proto[name] === state.wrappers[name]) proto[name] = state.originals[name];
+          }
+        }
+        try { delete proto.__gtboxCanvasState; delete proto.__gtboxCanvasPatched; } catch (e) { }
+        if (proto.__gtboxCanvasPatched) { try { proto.__gtboxCanvasPatched = false; } catch (e) { } }
+      };
+      if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D) restoreProto(CanvasRenderingContext2D.prototype);
+      if (typeof OffscreenCanvasRenderingContext2D !== 'undefined' && OffscreenCanvasRenderingContext2D) restoreProto(OffscreenCanvasRenderingContext2D.prototype);
+    } catch (e) { }
+  };
+  restoreStaleCanvas();
 
   const norm = (s) => {
     if (s == null) return '';
@@ -65,6 +85,7 @@ public static class RuntimeInjection
   // installed 只有整个脚本装完才置 true；主机以该回执（而不是日志/引擎名）判断注入成功。
   const stats = window.__gtbox = {
     hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, templateHits: 0, templateMisses: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
+    canvasHits: 0, canvasMisses: 0, canvasCalls: 0, canvasFillHits: 0, canvasStrokeHits: 0, canvasMeasureHits: 0, canvasHookInstalled: false,
     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
 const orig = new WeakMap();
@@ -75,6 +96,7 @@ const translatedOwned = new WeakMap();
   let domTimer = null;
   let engineTimer = null;
   let engineTries = 0;
+  let disposeCanvasHook = null;
 
   // 拆除入口：清观察器/定时器/引擎补丁并移除全局，供下一次注入或人工停用。
   window.__gtboxDispose = () => {
@@ -82,6 +104,7 @@ const translatedOwned = new WeakMap();
     try { if (catchTimer !== null) clearInterval(catchTimer); } catch (e) { }
     try { if (domTimer !== null) clearInterval(domTimer); } catch (e) { }
     try { if (engineTimer !== null) clearInterval(engineTimer); } catch (e) { }
+    try { if (disposeCanvasHook) disposeCanvasHook(); } catch (e) { }
     domObserver = null; catchTimer = null; domTimer = null; engineTimer = null;
     try { if (typeHost) typeHost.remove(); } catch (e) { }
     typeHost = null; typeBox = null; typeKey = '';
@@ -372,6 +395,102 @@ const translatedOwned = new WeakMap();
     if (frag !== null) { stats.fragmentHits++; return frag; }
     return null;
   };
+
+  // —— M2：通用 Canvas2D fillText/strokeText/measureText 运行时翻译 hook ——
+  // 边界：仅 enginePatch === false（Electron/Twine 等）安装。MV/MZ 走 Window_Base/Bitmap/Window_Message 引擎补丁，
+  // 不在其 Canvas2D 原型上再叠 hook，避免与引擎补丁重复翻译或回归。只替换传入文本，不碰字体/颜色/对齐/阴影等状态。
+  // 已画出的像素无法撤回：__gtboxSetEnabled(false) 仅让后续新调用直通原文；dispose 恢复原型原始函数。
+  if (!enginePatch) {
+    const CANVAS_METHODS = ['fillText', 'strokeText', 'measureText'];
+    const canvasProtos = [];
+    try {
+      if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D && CanvasRenderingContext2D.prototype) canvasProtos.push(CanvasRenderingContext2D.prototype);
+      if (typeof OffscreenCanvasRenderingContext2D !== 'undefined' && OffscreenCanvasRenderingContext2D && OffscreenCanvasRenderingContext2D.prototype) canvasProtos.push(OffscreenCanvasRenderingContext2D.prototype);
+    } catch (e) { }
+    // 高频直通过滤：非字符串/空串/纯数字/纯标点不进入 translateText；含拉丁字母必查，有模板时额外放行"含数字且含普通字符"的候补。
+    const canvasMayTranslate = (t) => {
+      if (typeof t !== 'string' || !t) return false;
+      if (/[A-Za-z]/.test(t)) return true;
+      return templateRules.length > 0 && /\d/.test(t) && /[^\d\s.,:;+\-/%°×()]/.test(t);
+    };
+    const canvasHooks = [];
+    for (const proto of canvasProtos) {
+      if (!proto || proto.__gtboxCanvasPatched) continue;
+      const originals = Object.create(null);
+      const wrappers = Object.create(null);
+      // 安装时捕获当前原型函数（可能是其他库/插件已有的 wrapper）；包装内只调用捕获值，绝不通过 ctx.fillText 等属性分发。
+      for (const name of CANVAS_METHODS) {
+        if (typeof proto[name] === 'function') originals[name] = proto[name];
+      }
+      const translateCanvasArg = (text) => {
+        if (!canvasMayTranslate(text)) return null;
+        let hit = null;
+        try { hit = translateText(text); } catch (e) { hit = null; }
+        // 译文缺失/为空/与原文相同都不改写入参，也不算替换成功。
+        if (typeof hit !== 'string' || hit === '' || hit === text) {
+          if (/[A-Za-z]/.test(text)) stats.canvasMisses++;
+          return null;
+        }
+        return hit;
+      };
+      const countCanvasHit = (name) => {
+        // canvasHits 只计实际改变绘制文本的成功替换（fillText/strokeText）；
+        // measureText 只参与布局测量、不产生像素，译文测量成功单列 canvasMeasureHits，避免被误读为“Canvas 画出了译文”。
+        if (name === 'fillText') { stats.canvasHits++; stats.canvasFillHits++; }
+        else if (name === 'strokeText') { stats.canvasHits++; stats.canvasStrokeHits++; }
+        else stats.canvasMeasureHits++;
+      };
+      for (const name of CANVAS_METHODS) {
+        const raw = originals[name];
+        if (!raw) continue;
+        wrappers[name] = function (text) {
+          stats.canvasCalls++;
+          if (!stats.enabled) return raw.apply(this, arguments);
+          const hit = translateCanvasArg(text);
+          if (hit === null) return raw.apply(this, arguments);
+          countCanvasHit(name);
+          // 只有真正命中才复制参数并替换首参：x/y/maxWidth 及其余参数原样保留。
+          const args = Array.prototype.slice.call(arguments);
+          args[0] = hit;
+          return raw.apply(this, args);
+        };
+      }
+      let installedAny = false;
+      for (const name of CANVAS_METHODS) {
+        if (!wrappers[name]) continue;
+        proto[name] = wrappers[name];
+        installedAny = true;
+      }
+      if (!installedAny) continue;
+      const state = { originals, wrappers };
+      try {
+        Object.defineProperty(proto, '__gtboxCanvasState', { value: state, configurable: true, writable: true, enumerable: false });
+        Object.defineProperty(proto, '__gtboxCanvasPatched', { value: true, configurable: true, writable: true, enumerable: false });
+      } catch (e) {
+        try { proto.__gtboxCanvasState = state; proto.__gtboxCanvasPatched = true; } catch (e2) { }
+      }
+      canvasHooks.push({ proto, originals, wrappers });
+    }
+    if (canvasHooks.length) {
+      stats.canvasHookInstalled = true;
+      disposeCanvasHook = () => {
+        for (const h of canvasHooks) {
+          const p = h.proto;
+          for (const name of CANVAS_METHODS) {
+            // 仅当原型上仍是本 hook 的 wrapper 时才还原；另一库后来替换了该函数则不动它。
+            if (h.wrappers[name] && p[name] === h.wrappers[name] && typeof h.originals[name] === 'function') {
+              try { p[name] = h.originals[name]; } catch (e) { }
+            }
+          }
+          try { delete p.__gtboxCanvasState; delete p.__gtboxCanvasPatched; } catch (e) { }
+          if (p.__gtboxCanvasPatched) { try { p.__gtboxCanvasPatched = false; } catch (e) { } }
+        }
+        canvasHooks.length = 0;
+        stats.canvasHookInstalled = false;
+        disposeCanvasHook = null;
+      };
+    }
+  }
 
 const applyNode = (n) => {
     // walkInline 写入的节点只有在当前值仍等于上次写入值时才归属 owned（WeakMap 记录写入值）。
@@ -858,6 +977,14 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
     messageWrapped: !!(window.Window_Message && window.Window_Message.__gtboxMsgPatched),
     messageHits: stats.messageHits || 0,
     engineHits: stats.engineHits || 0,
+    // M2：仅 enginePatch=false 安装的 Canvas2D 原型 hook 状态与计数（canvasHits=fillText/strokeText 实际绘制替换次数；measureText 的译文测量单列 canvasMeasureHits）
+    canvasHookInstalled: stats.canvasHookInstalled === true,
+    canvasHits: stats.canvasHits || 0,
+    canvasMisses: stats.canvasMisses || 0,
+    canvasCalls: stats.canvasCalls || 0,
+    canvasFillHits: stats.canvasFillHits || 0,
+    canvasStrokeHits: stats.canvasStrokeHits || 0,
+    canvasMeasureHits: stats.canvasMeasureHits || 0,
     typewriterHits: stats.typewriterHits || 0,
     typewriterOverlay: !!(typeBox && typeBox.style.display !== 'none' && typeBox.textContent),
     // 作弊面板是否已随注入挂上（MV/MZ 才有；面板本身默认不显示，热键呼出）
@@ -911,6 +1038,13 @@ public sealed class RuntimeInjectionStats
     public int Nodes { get; init; }
     public int MessageHits { get; init; }
     public int EngineHits { get; init; }
+    public bool CanvasHookInstalled { get; init; }
+    public int CanvasHits { get; init; }
+    public int CanvasMisses { get; init; }
+    public int CanvasCalls { get; init; }
+    public int CanvasFillHits { get; init; }
+    public int CanvasStrokeHits { get; init; }
+    public int CanvasMeasureHits { get; init; }
 }
 
 /// <summary>
@@ -1030,7 +1164,14 @@ public static class RuntimeInjectionReceipt
                 Misses = Number("misses"),
                 Nodes = Number("nodes"),
                 MessageHits = Number("messageHits"),
-                EngineHits = Number("engineHits")
+                EngineHits = Number("engineHits"),
+                CanvasHookInstalled = Flag("canvasHookInstalled"),
+                CanvasHits = Number("canvasHits"),
+                CanvasMisses = Number("canvasMisses"),
+                CanvasCalls = Number("canvasCalls"),
+                CanvasFillHits = Number("canvasFillHits"),
+                CanvasStrokeHits = Number("canvasStrokeHits"),
+                CanvasMeasureHits = Number("canvasMeasureHits")
             };
             return true;
         }

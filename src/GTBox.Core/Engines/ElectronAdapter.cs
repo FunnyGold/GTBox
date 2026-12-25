@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -315,10 +316,59 @@ public sealed class ElectronAdapter : IEngineAdapter
                     tplIdx++;
                     added++;
                 }
+
+                // R113/M1：动态模板（Kind=runtime-template）只收安全上下文的纯文本模板；static-folded 不重复收，
+                // 仍由上面的既有静态提取负责。Id/Locator 用稳定文件哈希+Start+Length（不要用进程随机化的 GetHashCode）。
+                var dynTemplates = new List<JsTemplateCandidate>();
+                try { dynTemplates = JsTemplateExtractor.Extract(text, rel).Candidates; } catch { }
+                var fileTag = StableTemplateFileTag(rel);
+                foreach (var cand in dynTemplates)
+                {
+                    if (!string.Equals(cand.Kind, "dynamic-template", StringComparison.Ordinal)) continue;
+                    if (!IsSafeRuntimeTemplate(cand)) continue;
+                    var key = Overlay.OverlayPackage.Normalize(cand.Template);
+                    if (key.Length == 0 || !seen.Add(key)) continue;
+                    result.Segments.Add(new Segment
+                    {
+                        Id = $"el-js-tpl-dyn-{fileTag}-{cand.Start}-{cand.Length}",
+                        File = rel,
+                        Locator = $"js-tpl-dynamic:{cand.Start}:{cand.Length}",
+                        Original = cand.Template,
+                        Translated = "",
+                        Kind = "runtime-template",
+                        Speaker = ""
+                    });
+                    added++;
+                }
             }
             catch { }
         }
         return added;
+    }
+
+    private static readonly Regex RuntimeTemplateMarkerRx = new(@"⟦\d+⟧", RegexOptions.Compiled);
+    private static readonly Regex RuntimeTemplateDiagContextRx = new(@"(?:_warn|_error|_log)\w*\s*\(|TypeError|console\.", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex RuntimeTemplateDiagTextRx = new(@"\b(?:ignored|undefined|renamed to|dropped|skipped)\b|does not exist|not valid JSON|\bis not a\b|\bcannot\b|not here|nobody joins|could not join|did not|is not in the party|a value of ⟦|needs the player|is not a name|cannot stand alone|reserved word|the party member|the villager|numbers are plain decimals|the player is the player's", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex RuntimeTemplateInternalShapeRx = new(@"__| › |\(from line|^line ⟦\d+⟧:|^⟦\d+⟧: (?:the |""|nobody)|^Story file ""|^Level "".*"" of campaign|^the ⟦\d+⟧ level$|\bg lu-flat\b|^a rock of ⟦\d+⟧$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    /// <summary>Electron 动态模板接入的保守过滤：沿用 R113 原型，并排除明显 CSS/诊断/内部路径模板，避免噪声进入翻译队列。</summary>
+    private static bool IsSafeRuntimeTemplate(JsTemplateCandidate cand)
+    {
+        if (cand.PlaceholderCount is < 1 or > 8) return false;
+        if (string.IsNullOrWhiteSpace(cand.Template) || cand.Template.Length > 1200) return false;
+        // 必须存在自然空白（把占位替换成 X 后判断；避免把仅有占位分隔的 property/key 拼接当文案）。
+        var natural = RuntimeTemplateMarkerRx.Replace(cand.Template, "X");
+        if (!natural.Any(char.IsWhiteSpace)) return false;
+        if (RuntimeTemplateDiagContextRx.IsMatch(cand.Context ?? "")) return false;
+        if (RuntimeTemplateInternalShapeRx.IsMatch(cand.Template)) return false;
+        if (RuntimeTemplateDiagTextRx.IsMatch(cand.Template)) return false;
+        return true;
+    }
+
+    private static string StableTemplateFileTag(string rel)
+    {
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(rel));
+        return Convert.ToHexString(hash, 0, 6).ToLowerInvariant();
     }
 
     /// <summary>扫描 game/**/*.html 的文本节点与属性文案（只读）。</summary>

@@ -1859,6 +1859,17 @@ public sealed class TranslationService
                             restored = cleanText;
                             Interlocked.Increment(ref cleanedCount);
                         }
+                        // M1：动态模板译文占位符必须与原文一致；不合法拒绝写入（不污染工程/缓存），标 Failed 可重试。
+                        if (string.Equals(p.Seg.Kind, "runtime-template", StringComparison.OrdinalIgnoreCase)
+                            && !TemplatePlaceholderGuard.IsValid(p.Seg.Original, restored))
+                        {
+                            p.Seg.Failed = true;
+                            p.Seg.Error = "动态模板译文占位符缺失、重复或编号不一致，已拒绝写入（请重试）";
+                            failed++;
+                            done++;
+                            MaybeReport(done, total, failed, servedByFallback ? $"{servedProviderName}（回退）" : provider.Name);
+                            continue;
+                        }
                         p.Seg.Translated = restored;
                         p.Seg.Failed = false;
                         p.Seg.Error = "";

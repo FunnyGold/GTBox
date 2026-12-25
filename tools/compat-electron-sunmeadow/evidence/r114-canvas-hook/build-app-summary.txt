@@ -1,0 +1,8 @@
+﻿command: dotnet build src/GTBox.App/GTBox.App.csproj -v q --nologo
+exit: 0 (0 errors)
+timestamp: 2026-12-25 (Asia/Shanghai)
+tail:
+    33 个警告
+    0 个错误
+
+已用时间 00:00:14.77

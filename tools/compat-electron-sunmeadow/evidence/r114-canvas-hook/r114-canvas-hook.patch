@@ -1,0 +1,688 @@
+﻿diff --git a/src/GTBox.Core/Runtime/RuntimeInjection.cs b/src/GTBox.Core/Runtime/RuntimeInjection.cs
+index 3872e9cd..6276fce5 100644
+--- a/src/GTBox.Core/Runtime/RuntimeInjection.cs
++++ b/src/GTBox.Core/Runtime/RuntimeInjection.cs
+@@ -49,6 +49,26 @@ public static class RuntimeInjection
+   } else if (window.__gtbox) {
+     restoreStaleEngine();
+   }
++  // M2：旧版本/半状态若遗留 Canvas2D 原型 hook（没有 dispose 可调用），按原型上的 ownership 标记还原。
++  // 正常重新注入会先走 __gtboxDispose 恢复并清除标记，这里就什么都不做。
++  const restoreStaleCanvas = () => {
++    try {
++      const restoreProto = (proto) => {
++        if (!proto || !proto.__gtboxCanvasPatched) return;
++        const state = proto.__gtboxCanvasState;
++        if (state && state.originals && state.wrappers) {
++          for (const name of ['fillText', 'strokeText', 'measureText']) {
++            if (typeof state.originals[name] === 'function' && proto[name] === state.wrappers[name]) proto[name] = state.originals[name];
++          }
++        }
++        try { delete proto.__gtboxCanvasState; delete proto.__gtboxCanvasPatched; } catch (e) { }
++        if (proto.__gtboxCanvasPatched) { try { proto.__gtboxCanvasPatched = false; } catch (e) { } }
++      };
++      if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D) restoreProto(CanvasRenderingContext2D.prototype);
++      if (typeof OffscreenCanvasRenderingContext2D !== 'undefined' && OffscreenCanvasRenderingContext2D) restoreProto(OffscreenCanvasRenderingContext2D.prototype);
++    } catch (e) { }
++  };
++  restoreStaleCanvas();
+ 
+   const norm = (s) => {
+     if (s == null) return '';
+@@ -65,6 +85,7 @@ public static class RuntimeInjection
+   // installed 只有整个脚本装完才置 true；主机以该回执（而不是日志/引擎名）判断注入成功。
+   const stats = window.__gtbox = {
+     hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, templateHits: 0, templateMisses: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
++    canvasHits: 0, canvasMisses: 0, canvasCalls: 0, canvasFillHits: 0, canvasStrokeHits: 0, canvasMeasureHits: 0, canvasHookInstalled: false,
+     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
+   };
+ const orig = new WeakMap();
+@@ -75,6 +96,7 @@ const translatedOwned = new WeakMap();
+   let domTimer = null;
+   let engineTimer = null;
+   let engineTries = 0;
++  let disposeCanvasHook = null;
+ 
+   // 拆除入口：清观察器/定时器/引擎补丁并移除全局，供下一次注入或人工停用。
+   window.__gtboxDispose = () => {
+@@ -82,6 +104,7 @@ const translatedOwned = new WeakMap();
+     try { if (catchTimer !== null) clearInterval(catchTimer); } catch (e) { }
+     try { if (domTimer !== null) clearInterval(domTimer); } catch (e) { }
+     try { if (engineTimer !== null) clearInterval(engineTimer); } catch (e) { }
++    try { if (disposeCanvasHook) disposeCanvasHook(); } catch (e) { }
+     domObserver = null; catchTimer = null; domTimer = null; engineTimer = null;
+     try { if (typeHost) typeHost.remove(); } catch (e) { }
+     typeHost = null; typeBox = null; typeKey = '';
+@@ -373,6 +396,102 @@ const translatedOwned = new WeakMap();
+     return null;
+   };
+ 
++  // —— M2：通用 Canvas2D fillText/strokeText/measureText 运行时翻译 hook ——
++  // 边界：仅 enginePatch === false（Electron/Twine 等）安装。MV/MZ 走 Window_Base/Bitmap/Window_Message 引擎补丁，
++  // 不在其 Canvas2D 原型上再叠 hook，避免与引擎补丁重复翻译或回归。只替换传入文本，不碰字体/颜色/对齐/阴影等状态。
++  // 已画出的像素无法撤回：__gtboxSetEnabled(false) 仅让后续新调用直通原文；dispose 恢复原型原始函数。
++  if (!enginePatch) {
++    const CANVAS_METHODS = ['fillText', 'strokeText', 'measureText'];
++    const canvasProtos = [];
++    try {
++      if (typeof CanvasRenderingContext2D !== 'undefined' && CanvasRenderingContext2D && CanvasRenderingContext2D.prototype) canvasProtos.push(CanvasRenderingContext2D.prototype);
++      if (typeof OffscreenCanvasRenderingContext2D !== 'undefined' && OffscreenCanvasRenderingContext2D && OffscreenCanvasRenderingContext2D.prototype) canvasProtos.push(OffscreenCanvasRenderingContext2D.prototype);
++    } catch (e) { }
++    // 高频直通过滤：非字符串/空串/纯数字/纯标点不进入 translateText；含拉丁字母必查，有模板时额外放行"含数字且含普通字符"的候补。
++    const canvasMayTranslate = (t) => {
++      if (typeof t !== 'string' || !t) return false;
++      if (/[A-Za-z]/.test(t)) return true;
++      return templateRules.length > 0 && /\d/.test(t) && /[^\d\s.,:;+\-/%°×()]/.test(t);
++    };
++    const canvasHooks = [];
++    for (const proto of canvasProtos) {
++      if (!proto || proto.__gtboxCanvasPatched) continue;
++      const originals = Object.create(null);
++      const wrappers = Object.create(null);
++      // 安装时捕获当前原型函数（可能是其他库/插件已有的 wrapper）；包装内只调用捕获值，绝不通过 ctx.fillText 等属性分发。
++      for (const name of CANVAS_METHODS) {
++        if (typeof proto[name] === 'function') originals[name] = proto[name];
++      }
++      const translateCanvasArg = (text) => {
++        if (!canvasMayTranslate(text)) return null;
++        let hit = null;
++        try { hit = translateText(text); } catch (e) { hit = null; }
++        // 译文缺失/为空/与原文相同都不改写入参，也不算替换成功。
++        if (typeof hit !== 'string' || hit === '' || hit === text) {
++          if (/[A-Za-z]/.test(text)) stats.canvasMisses++;
++          return null;
++        }
++        return hit;
++      };
++      const countCanvasHit = (name) => {
++        // canvasHits 只计实际改变绘制文本的成功替换（fillText/strokeText）；
++        // measureText 只参与布局测量、不产生像素，译文测量成功单列 canvasMeasureHits，避免被误读为“Canvas 画出了译文”。
++        if (name === 'fillText') { stats.canvasHits++; stats.canvasFillHits++; }
++        else if (name === 'strokeText') { stats.canvasHits++; stats.canvasStrokeHits++; }
++        else stats.canvasMeasureHits++;
++      };
++      for (const name of CANVAS_METHODS) {
++        const raw = originals[name];
++        if (!raw) continue;
++        wrappers[name] = function (text) {
++          stats.canvasCalls++;
++          if (!stats.enabled) return raw.apply(this, arguments);
++          const hit = translateCanvasArg(text);
++          if (hit === null) return raw.apply(this, arguments);
++          countCanvasHit(name);
++          // 只有真正命中才复制参数并替换首参：x/y/maxWidth 及其余参数原样保留。
++          const args = Array.prototype.slice.call(arguments);
++          args[0] = hit;
++          return raw.apply(this, args);
++        };
++      }
++      let installedAny = false;
++      for (const name of CANVAS_METHODS) {
++        if (!wrappers[name]) continue;
++        proto[name] = wrappers[name];
++        installedAny = true;
++      }
++      if (!installedAny) continue;
++      const state = { originals, wrappers };
++      try {
++        Object.defineProperty(proto, '__gtboxCanvasState', { value: state, configurable: true, writable: true, enumerable: false });
++        Object.defineProperty(proto, '__gtboxCanvasPatched', { value: true, configurable: true, writable: true, enumerable: false });
++      } catch (e) {
++        try { proto.__gtboxCanvasState = state; proto.__gtboxCanvasPatched = true; } catch (e2) { }
++      }
++      canvasHooks.push({ proto, originals, wrappers });
++    }
++    if (canvasHooks.length) {
++      stats.canvasHookInstalled = true;
++      disposeCanvasHook = () => {
++        for (const h of canvasHooks) {
++          const p = h.proto;
++          for (const name of CANVAS_METHODS) {
++            // 仅当原型上仍是本 hook 的 wrapper 时才还原；另一库后来替换了该函数则不动它。
++            if (h.wrappers[name] && p[name] === h.wrappers[name] && typeof h.originals[name] === 'function') {
++              try { p[name] = h.originals[name]; } catch (e) { }
++            }
++          }
++          try { delete p.__gtboxCanvasState; delete p.__gtboxCanvasPatched; } catch (e) { }
++          if (p.__gtboxCanvasPatched) { try { p.__gtboxCanvasPatched = false; } catch (e) { } }
++        }
++        canvasHooks.length = 0;
++        stats.canvasHookInstalled = false;
++        disposeCanvasHook = null;
++      };
++    }
++  }
++
+ const applyNode = (n) => {
+     // walkInline 写入的节点只有在当前值仍等于上次写入值时才归属 owned（WeakMap 记录写入值）。
+     // 外部改写节点后释放归属/orig，按新文本走常规翻译；禁用还原也只在仍是写入值时才还原，不覆盖外部新内容。
+@@ -858,6 +977,14 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
+     messageWrapped: !!(window.Window_Message && window.Window_Message.__gtboxMsgPatched),
+     messageHits: stats.messageHits || 0,
+     engineHits: stats.engineHits || 0,
++    // M2：仅 enginePatch=false 安装的 Canvas2D 原型 hook 状态与计数（canvasHits=fillText/strokeText 实际绘制替换次数；measureText 的译文测量单列 canvasMeasureHits）
++    canvasHookInstalled: stats.canvasHookInstalled === true,
++    canvasHits: stats.canvasHits || 0,
++    canvasMisses: stats.canvasMisses || 0,
++    canvasCalls: stats.canvasCalls || 0,
++    canvasFillHits: stats.canvasFillHits || 0,
++    canvasStrokeHits: stats.canvasStrokeHits || 0,
++    canvasMeasureHits: stats.canvasMeasureHits || 0,
+     typewriterHits: stats.typewriterHits || 0,
+     typewriterOverlay: !!(typeBox && typeBox.style.display !== 'none' && typeBox.textContent),
+     // 作弊面板是否已随注入挂上（MV/MZ 才有；面板本身默认不显示，热键呼出）
+@@ -911,6 +1038,13 @@ public sealed class RuntimeInjectionStats
+     public int Nodes { get; init; }
+     public int MessageHits { get; init; }
+     public int EngineHits { get; init; }
++    public bool CanvasHookInstalled { get; init; }
++    public int CanvasHits { get; init; }
++    public int CanvasMisses { get; init; }
++    public int CanvasCalls { get; init; }
++    public int CanvasFillHits { get; init; }
++    public int CanvasStrokeHits { get; init; }
++    public int CanvasMeasureHits { get; init; }
+ }
+ 
+ /// <summary>
+@@ -1030,7 +1164,14 @@ public static class RuntimeInjectionReceipt
+                 Misses = Number("misses"),
+                 Nodes = Number("nodes"),
+                 MessageHits = Number("messageHits"),
+-                EngineHits = Number("engineHits")
++                EngineHits = Number("engineHits"),
++                CanvasHookInstalled = Flag("canvasHookInstalled"),
++                CanvasHits = Number("canvasHits"),
++                CanvasMisses = Number("canvasMisses"),
++                CanvasCalls = Number("canvasCalls"),
++                CanvasFillHits = Number("canvasFillHits"),
++                CanvasStrokeHits = Number("canvasStrokeHits"),
++                CanvasMeasureHits = Number("canvasMeasureHits")
+             };
+             return true;
+         }
+diff --git a/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs b/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs
+index d92d9bc2..ac965f25 100644
+--- a/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs
++++ b/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs
+@@ -1,5 +1,5 @@
+ // P0-3：在 Node 的隔离 vm 中实际执行 RuntimeInjection.cs 里的注入脚本，
+-// 用 mock 的 Window_Base/Bitmap/Window_Message/DOM 验证「关→开」恢复、重新注入与回滚。
++// 用 mock 的 Window_Base/Bitmap/Window_Message/DOM/Canvas2D 验证「关→开」恢复、重新注入与回滚。
+ // 说明：这是合成环境回归（不是 WebView2/真实 MV/MZ 画面验收）；脚本文本直接取自生产源码。
+ import fs from 'node:fs';
+ import path from 'node:path';
+@@ -73,6 +73,40 @@ function makeEnv({ withEngine = true } = {}) {
+   const timeouts = new Map();
+   let nextTimer = 1;
+   const observers = [];
++  const canvasLogs = [];
++  const makeCanvasContext = (kind) => {
++    class MockCanvasContext {
++      constructor() {
++        this.font = '16px sans-serif';
++        this.fillStyle = '#000000';
++        this.strokeStyle = '#000000';
++        this.textAlign = 'start';
++        this.textBaseline = 'alphabetic';
++        this.shadowColor = 'transparent';
++        this.shadowBlur = 0;
++      }
++      fillText(text, x, y, maxWidth) {
++        const rec = { proto: kind, method: 'fillText', ctx: this, args: Array.prototype.slice.call(arguments), text: String(text) };
++        rec.ret = { proto: kind, method: 'fillText', text: rec.text };
++        canvasLogs.push(rec);
++        return rec.ret;
++      }
++      strokeText(text, x, y, maxWidth) {
++        const rec = { proto: kind, method: 'strokeText', ctx: this, args: Array.prototype.slice.call(arguments), text: String(text) };
++        rec.ret = { proto: kind, method: 'strokeText', text: rec.text };
++        canvasLogs.push(rec);
++        return rec.ret;
++      }
++      measureText(text) {
++        const rec = { proto: kind, method: 'measureText', ctx: this, args: [text], text: String(text) };
++        rec.ret = { width: String(text).length * 10, actualBoundingBoxAscent: 10, text: String(text) };
++        canvasLogs.push(rec);
++        return rec.ret;
++      }
++    }
++    Object.defineProperty(MockCanvasContext, 'name', { value: kind });
++    return MockCanvasContext;
++  };
+   const textNode = { nodeType: 3, nodeValue: 'Start Game', parentElement: null };
+   const body = {
+     nodeType: 1,
+@@ -105,6 +139,9 @@ function makeEnv({ withEngine = true } = {}) {
+     clearInterval: (id) => { intervals.delete(id); },
+     setTimeout: (fn, ms) => { const id = nextTimer++; timeouts.set(id, { fn, ms }); return id; },
+     clearTimeout: (id) => { timeouts.delete(id); },
++    CanvasRenderingContext2D: makeCanvasContext('CanvasRenderingContext2D'),
++    OffscreenCanvasRenderingContext2D: makeCanvasContext('OffscreenCanvasRenderingContext2D'),
++    __canvasLogs: canvasLogs,
+     $gameMessage: { allText: () => 'Hello there, traveler.' }
+   };
+   context.window = context;
+@@ -432,7 +469,7 @@ test('旧版半状态（只有 window.__gtbox 与原型补丁标记、无 dispos
+   assert.equal(new env.Bitmap().drawText('Start Game'), 'bm:开始游戏');
+ });
+ 
+-test('enginePatch=false（Twine/Electron 等）：始终不挂 canvas 补丁，只翻译 DOM', () => {
++test('enginePatch=false（Twine/Electron 等）：不挂 MV/MZ 引擎补丁，只翻译 DOM', () => {
+   const env = makeEnv();
+   assert.equal(run(env, DICT_A, false), 'ok');
+   let st = stats(env);
+@@ -471,6 +508,413 @@ test('未加载引擎时关闭→开启不会抛错，稍后加载可立即补
+   assert.equal(new env.Window_Base().drawText('Start Game'), 'wb:开始游戏');
+ });
+ 
++function lastCanvasCall(env) {
++  const logs = env.__canvasLogs;
++  return logs[logs.length - 1];
++}
++
++test('M2 Canvas2D：enginePatch=false 安装 fillText/strokeText/measureText（主+Offscreen）；enginePatch=true 不安装', () => {
++  const env = makeEnv();
++  const P = env.CanvasRenderingContext2D.prototype;
++  const OP = env.OffscreenCanvasRenderingContext2D.prototype;
++  const orig = { fill: P.fillText, stroke: P.strokeText, measure: P.measureText, offFill: OP.fillText, offStroke: OP.strokeText, offMeasure: OP.measureText };
++  assert.equal(run(env, DICT_A, false), 'ok');
++  let st = stats(env);
++  assert.equal(st.installed, true);
++  assert.equal(st.enabled, true);
++  assert.equal(st.enginePatchRequested, false);
++  assert.equal(st.enginePatched, false);
++  assert.equal(st.canvasHookInstalled, true);
++  assert.equal(st.canvasHits, 0);
++  assert.equal(st.canvasMisses, 0);
++  assert.equal(st.canvasCalls, 0);
++  assert.notEqual(P.fillText, orig.fill);
++  assert.notEqual(P.strokeText, orig.stroke);
++  assert.notEqual(P.measureText, orig.measure);
++  assert.notEqual(OP.fillText, orig.offFill);
++  assert.notEqual(OP.strokeText, orig.offStroke);
++  assert.notEqual(OP.measureText, orig.offMeasure);
++  // ownership 标记不污染 for...in / Object.keys
++  assert.equal(Object.keys(P).includes('__gtboxCanvasPatched'), false);
++  assert.equal(Object.keys(P).includes('__gtboxCanvasState'), false);
++
++  const envOn = makeEnv();
++  const POn = envOn.CanvasRenderingContext2D.prototype;
++  const OPOn = envOn.OffscreenCanvasRenderingContext2D.prototype;
++  const origOn = { fill: POn.fillText, stroke: POn.strokeText, measure: POn.measureText, offFill: OPOn.fillText, offStroke: OPOn.strokeText, offMeasure: OPOn.measureText };
++  assert.equal(run(envOn, DICT_A, true), 'ok');
++  st = stats(envOn);
++  assert.equal(st.enginePatchRequested, true);
++  assert.equal(st.enginePatched, true);
++  assert.equal(st.canvasHookInstalled, false);
++  assert.equal(POn.fillText, origOn.fill);
++  assert.equal(POn.strokeText, origOn.stroke);
++  assert.equal(POn.measureText, origOn.measure);
++  assert.equal(OPOn.fillText, origOn.offFill);
++  assert.equal(OPOn.strokeText, origOn.offStroke);
++  assert.equal(OPOn.measureText, origOn.offMeasure);
++  const ctxOn = new envOn.CanvasRenderingContext2D();
++  ctxOn.fillText('Options', 10, 20);
++  assert.equal(lastCanvasCall(envOn).text, 'Options', 'enginePatch=true 时 Canvas2D 不应被翻译');
++  assert.equal(stats(envOn).canvasHits, 0);
++  assert.equal(stats(envOn).canvasCalls, 0);
++});
++
++test('M2 Canvas2D：fillText/strokeText/measureText 词典整句翻译并保留 this/参数/返回值/上下文状态', () => {
++  const env = makeEnv();
++  const P = env.CanvasRenderingContext2D.prototype;
++  assert.equal(run(env, DICT_A, false), 'ok');
++  const ctx = new env.CanvasRenderingContext2D();
++  ctx.font = 'bold 20px TestFont';
++  ctx.fillStyle = '#123456';
++  ctx.strokeStyle = '#abcdef';
++  ctx.textAlign = 'center';
++  ctx.shadowColor = '#ff00ff';
++  ctx.shadowBlur = 4;
++  const stateBefore = { font: ctx.font, fillStyle: ctx.fillStyle, strokeStyle: ctx.strokeStyle, textAlign: ctx.textAlign, shadowColor: ctx.shadowColor, shadowBlur: ctx.shadowBlur };
++
++  let logsBefore = env.__canvasLogs.length;
++  const rFill = ctx.fillText('Options', 100, 50);
++  assert.equal(env.__canvasLogs.length, logsBefore + 1, '原 fillText 只应被调用一次');
++  let rec = lastCanvasCall(env);
++  assert.equal(rec.method, 'fillText');
++  assert.deepEqual(rec.args, ['选项', 100, 50]);
++  assert.equal(rec.ctx, ctx, 'this 必须是调用方 context');
++  assert.equal(rFill, rec.ret, '返回值应原样返回');
++
++  logsBefore = env.__canvasLogs.length;
++  const rFillMax = ctx.fillText('Options', 100, 50, 240, 'extra-arg');
++  assert.equal(env.__canvasLogs.length, logsBefore + 1);
++  rec = lastCanvasCall(env);
++  assert.deepEqual(rec.args, ['选项', 100, 50, 240, 'extra-arg'], 'maxWidth 及其余参数原样保留');
++  assert.equal(rec.ctx, ctx);
++  assert.equal(rFillMax, rec.ret);
++
++  logsBefore = env.__canvasLogs.length;
++  const rStroke = ctx.strokeText('Options', 11, 22, 300);
++  assert.equal(env.__canvasLogs.length, logsBefore + 1);
++  rec = lastCanvasCall(env);
++  assert.equal(rec.method, 'strokeText');
++  assert.deepEqual(rec.args, ['选项', 11, 22, 300]);
++  assert.equal(rec.ctx, ctx);
++  assert.equal(rStroke, rec.ret);
++
++  logsBefore = env.__canvasLogs.length;
++  const mt = ctx.measureText('Options');
++  assert.equal(env.__canvasLogs.length, logsBefore + 1);
++  rec = lastCanvasCall(env);
++  assert.equal(rec.method, 'measureText');
++  assert.deepEqual(rec.args, ['选项'], 'measureText 应对译文测量');
++  assert.equal(rec.ctx, ctx);
++  assert.equal(mt, rec.ret, 'measureText 返回原函数对译文的测量结果');
++  assert.equal(mt.width, '选项'.length * 10);
++
++  assert.deepEqual({ font: ctx.font, fillStyle: ctx.fillStyle, strokeStyle: ctx.strokeStyle, textAlign: ctx.textAlign, shadowColor: ctx.shadowColor, shadowBlur: ctx.shadowBlur }, stateBefore, 'hook 不得改动任何 context 状态');
++
++  let st = stats(env);
++  assert.equal(st.canvasHits, 3, 'canvasHits 只计实际绘制替换（fill/stroke），不含 measureText');
++  assert.equal(st.canvasFillHits, 2);
++  assert.equal(st.canvasStrokeHits, 1);
++  assert.equal(st.canvasMeasureHits, 1);
++  assert.equal(st.canvasHits, st.canvasFillHits + st.canvasStrokeHits);
++  assert.equal(st.canvasMisses, 0);
++  const hitsBeforeMiss = st.canvasHits;
++  const callsBeforeMiss = st.canvasCalls;
++
++  // 未收录英文：直通并计 canvasMisses；空串/纯数字/纯标点不调用 translateText 也不计 miss
++  const rUnknown = ctx.fillText('Unlisted phrase', 1, 2);
++  rec = lastCanvasCall(env); assert.deepEqual(rec.args, ['Unlisted phrase', 1, 2]); assert.equal(rUnknown, rec.ret);
++  const rEmpty = ctx.fillText('', 3, 4);
++  rec = lastCanvasCall(env); assert.deepEqual(rec.args, ['', 3, 4]); assert.equal(rEmpty, rec.ret);
++  const rNum = ctx.fillText('12345', 5, 6);
++  rec = lastCanvasCall(env); assert.deepEqual(rec.args, ['12345', 5, 6]); assert.equal(rNum, rec.ret);
++  const mPct = ctx.measureText('100%');
++  rec = lastCanvasCall(env); assert.deepEqual(rec.args, ['100%']); assert.equal(mPct, rec.ret);
++  const rSpace = ctx.strokeText('   ', 7, 8);
++  rec = lastCanvasCall(env); assert.deepEqual(rec.args, ['   ', 7, 8]); assert.equal(rSpace, rec.ret);
++  const rNonString = ctx.fillText(12345, 9, 10);
++  rec = lastCanvasCall(env); assert.deepEqual(rec.args, [12345, 9, 10]); assert.equal(rNonString, rec.ret);
++
++  st = stats(env);
++  assert.equal(st.canvasHits, hitsBeforeMiss, '直通调用不得增加命中数');
++  assert.equal(st.canvasMisses, 1, '只有含拉丁字母且未命中的文本计 miss');
++  assert.equal(st.canvasCalls, callsBeforeMiss + 6, 'canvasCalls 计所有包装函数调用（含直通/禁用）');
++});
++
++test('M2 Canvas2D：模板规则/前导装饰/捕获回填复用 translateText；同译文不重复计命中', () => {
++  const env = makeEnv();
++  const dict = { 'Ethan': '伊森', 'Options': '选项', 'Same Text': 'Same Text' };
++  assert.equal(run(env, dict, false, dict, TEMPLATES_M1), 'ok');
++  const ctx = new env.CanvasRenderingContext2D();
++  ctx.fillText('Feed 6 Bag 3/10', 10, 20);
++  let rec = lastCanvasCall(env);
++  assert.equal(rec.args[0], '饲料 6 背包 3/10');
++  assert.deepEqual(rec.args.slice(1), [10, 20]);
++  const mt = ctx.measureText('Feed 6 Bag 3/10');
++  rec = lastCanvasCall(env);
++  assert.equal(rec.args[0], '饲料 6 背包 3/10');
++  assert.equal(mt.width, '饲料 6 背包 3/10'.length * 10);
++  ctx.strokeText('▶ Feed 6 Bag 3/10', 5, 6);
++  rec = lastCanvasCall(env);
++  assert.equal(rec.args[0], '▶ 饲料 6 背包 3/10', '前导装饰保留后复用同一 translateText 链');
++  ctx.fillText('Ethan is filthy from the coop. Time for a clean shirt.', 0, 0);
++  rec = lastCanvasCall(env);
++  assert.equal(rec.args[0], '伊森浑身脏兮兮的，是鸡舍弄的。该换件干净衬衫了。', '模板捕获值 Ethan 应查词回填一次');
++  ctx.fillText('Options', 0, 0);
++  rec = lastCanvasCall(env); assert.equal(rec.args[0], '选项');
++  ctx.strokeText('▶ Options', 0, 0);
++  rec = lastCanvasCall(env); assert.equal(rec.args[0], '▶ 选项');
++  let st = stats(env);
++  assert.equal(st.templateHits, 4, 'Feed fill + Feed measure + ▶Feed stroke + Ethan 模板均走现有模板缓存');
++  assert.equal(st.decoratedHits, 2);
++  assert.equal(st.canvasHits, 5, '6 次译文命中中 measureText 只计 canvasMeasureHits');
++  assert.equal(st.canvasMeasureHits, 1);
++  assert.equal(st.canvasMisses, 0);
++
++  const hitsBefore = st.canvasHits;
++  const missesBefore = st.canvasMisses;
++  ctx.fillText('Same Text', 1, 2);
++  rec = lastCanvasCall(env);
++  assert.equal(rec.args[0], 'Same Text', '译文与原文相同则原样调用，不赋值变化');
++  st = stats(env);
++  assert.equal(st.canvasHits, hitsBefore, '输出与原文相同不算实际替换成功');
++  assert.equal(st.canvasMisses, missesBefore + 1);
++});
++
++test('M2 Canvas2D：__gtboxSetEnabled(false) 后 fillText/strokeText/measureText 直通，重新 enable 恢复；不叠包装', () => {
++  const env = makeEnv();
++  const P = env.CanvasRenderingContext2D.prototype;
++  assert.equal(run(env, DICT_A, false), 'ok');
++  const ctx = new env.CanvasRenderingContext2D();
++  const r1 = ctx.fillText('Options', 100, 50, 200);
++  let rec = lastCanvasCall(env);
++  assert.deepEqual(rec.args, ['选项', 100, 50, 200]);
++  assert.equal(rec.ctx, ctx);
++  assert.equal(r1, rec.ret);
++
++  assert.equal(env.__gtboxSetEnabled(false), false);
++  let st = stats(env);
++  assert.equal(st.enabled, false);
++  assert.equal(st.canvasHookInstalled, true, '禁用时 wrapper 保留但直通，不卸载原型');
++  const callsBefore = st.canvasCalls;
++  const hitsBefore = st.canvasHits;
++  const r2 = ctx.fillText('Options', 100, 50, 200);
++  rec = lastCanvasCall(env);
++  assert.deepEqual(rec.args, ['Options', 100, 50, 200], '禁用后 fillText 必须直通原文');
++  assert.equal(rec.ctx, ctx);
++  assert.equal(r2, rec.ret);
++  const r3 = ctx.strokeText('Start Game', 7, 8, 99);
++  rec = lastCanvasCall(env);
++  assert.deepEqual(rec.args, ['Start Game', 7, 8, 99]);
++  assert.equal(rec.ctx, ctx);
++  assert.equal(r3, rec.ret);
++  const m2 = ctx.measureText('Options');
++  rec = lastCanvasCall(env);
++  assert.deepEqual(rec.args, ['Options']);
++  assert.equal(rec.ctx, ctx);
++  assert.equal(m2, rec.ret);
++  st = stats(env);
++  assert.equal(st.canvasHits, hitsBefore, '禁用期间不得增加命中数');
++  assert.equal(st.canvasCalls, callsBefore + 3);
++
++  assert.equal(env.__gtboxSetEnabled(true), true);
++  const wrappedFill = P.fillText;
++  const r4 = ctx.fillText('Options', 100, 50, 200);
++  rec = lastCanvasCall(env);
++  assert.deepEqual(rec.args, ['选项', 100, 50, 200], '重新 enable 后新调用恢复翻译');
++  assert.equal(rec.ctx, ctx);
++  assert.equal(r4, rec.ret);
++  assert.equal(stats(env).canvasHits, hitsBefore + 1);
++  const m3 = ctx.measureText('Options');
++  rec = lastCanvasCall(env);
++  assert.deepEqual(rec.args, ['选项']);
++  assert.equal(m3, rec.ret);
++  assert.equal(stats(env).canvasHits, hitsBefore + 1, 'measureText 的译文测量不应计入绘制命中 canvasHits');
++  assert.equal(stats(env).canvasMeasureHits, 1);
++  assert.equal(ctx.fillText('Start Game', 1, 2) === env.__canvasLogs.at(-1).ret, true);
++  assert.equal(env.__canvasLogs.at(-1).text, '开始游戏');
++
++  for (let i = 0; i < 3; i++) {
++    assert.equal(env.__gtboxSetEnabled(false), false);
++    assert.equal(env.__gtboxSetEnabled(true), true);
++  }
++  assert.equal(P.fillText, wrappedFill, '多轮关→开不应重新叠包装');
++  const chainHitsBefore = stats(env).canvasHits;
++  ctx.fillText('Chain A', 0, 0);
++  rec = lastCanvasCall(env);
++  assert.equal(rec.text, 'Chain B', '链式词典只应翻译一层');
++  assert.equal(stats(env).canvasHits, chainHitsBefore + 1, '一次绘制只计一次命中');
++});
++
++test('M2 Canvas2D：dispose 恢复原型原始函数；旧 wrapper 引用直通；重注入换新词典且只叠一层；半状态可清', () => {
++  const env = makeEnv();
++  const P = env.CanvasRenderingContext2D.prototype;
++  const OP = env.OffscreenCanvasRenderingContext2D.prototype;
++  const origFill = P.fillText, origStroke = P.strokeText, origMeasure = P.measureText;
++  const origOffFill = OP.fillText, origOffStroke = OP.strokeText, origOffMeasure = OP.measureText;
++  assert.equal(run(env, DICT_A, false), 'ok');
++  const ctx = new env.CanvasRenderingContext2D();
++  const oldFill = P.fillText, oldStroke = P.strokeText, oldMeasure = P.measureText, oldOffFill = OP.fillText;
++  let r = ctx.fillText('Options', 1, 2);
++  let rec = lastCanvasCall(env);
++  assert.equal(rec.text, '选项');
++  assert.equal(r, rec.ret);
++
++  env.__gtboxDispose();
++  assert.equal(P.fillText, origFill, 'dispose 必须恢复原始 fillText');
++  assert.equal(P.strokeText, origStroke, 'dispose 必须恢复原始 strokeText');
++  assert.equal(P.measureText, origMeasure, 'dispose 必须恢复原始 measureText');
++  assert.equal(OP.fillText, origOffFill, 'dispose 必须恢复 Offscreen fillText');
++  assert.equal(OP.strokeText, origOffStroke, 'dispose 必须恢复 Offscreen strokeText');
++  assert.equal(OP.measureText, origOffMeasure, 'dispose 必须恢复 Offscreen measureText');
++  assert.equal(Object.prototype.hasOwnProperty.call(P, '__gtboxCanvasState'), false);
++  assert.equal(Object.prototype.hasOwnProperty.call(P, '__gtboxCanvasPatched'), false);
++  assert.equal(typeof env.__gtbox, 'undefined');
++  assert.equal(typeof env.__gtboxStats, 'undefined');
++  ctx.fillText('Options', 1, 2);
++  rec = lastCanvasCall(env); assert.equal(rec.text, 'Options');
++  // 旧 wrapper 引用（例如被其他库保存后再调用）也必须直通，不得继续用旧词典翻译
++  oldFill.call(ctx, 'Options', 1, 2); rec = lastCanvasCall(env); assert.equal(rec.text, 'Options');
++  oldStroke.call(ctx, 'Options', 1, 2); rec = lastCanvasCall(env); assert.equal(rec.text, 'Options');
++  oldMeasure.call(ctx, 'Options'); rec = lastCanvasCall(env); assert.equal(rec.text, 'Options');
++  oldOffFill.call(new env.OffscreenCanvasRenderingContext2D(), 'Options', 1, 2); rec = lastCanvasCall(env); assert.equal(rec.text, 'Options');
++
++  // 同一环境重新注入新词典：新 wrapper 接管、统计归零、译文用新词典
++  assert.equal(run(env, DICT_B, false), 'ok');
++  let st = stats(env);
++  assert.equal(st.installed, true);
++  assert.equal(st.canvasHookInstalled, true);
++  assert.equal(st.canvasHits, 0, '新脚本统计应重新从 0 开始');
++  assert.notEqual(P.fillText, origFill);
++  assert.notEqual(P.fillText, oldFill);
++  ctx.fillText('Options', 100, 50);
++  rec = lastCanvasCall(env);
++  assert.equal(rec.text, '选项B');
++  assert.equal(stats(env).canvasHits, 1);
++  ctx.fillText('Start Game', 0, 0);
++  assert.equal(lastCanvasCall(env).text, '开始游戏B');
++  assert.equal(stats(env).canvasHits, 2);
++
++  // 链式词典重注入：只允许翻译一层（若旧 wrapper 残留会从 Chain B 再翻成 Chain C）
++  const envChain = makeEnv();
++  assert.equal(run(envChain, DICT_A, false), 'ok');
++  assert.equal(run(envChain, DICT_A, false), 'ok');
++  const ctxChain = new envChain.CanvasRenderingContext2D();
++  const hitsBefore = stats(envChain).canvasHits;
++  ctxChain.fillText('Chain A', 5, 6);
++  rec = lastCanvasCall(envChain);
++  assert.equal(rec.text, 'Chain B', '重注入后只能翻译一层，不能变成 Chain C');
++  assert.equal(stats(envChain).canvasHits, hitsBefore + 1);
++  envChain.__gtboxDispose();
++
++  // 旧版半状态：原型有我们格式的 Canvas 标记/state 但无 __gtboxDispose，应先还原再装新 hook
++  const envStale = makeEnv();
++  const SP = envStale.CanvasRenderingContext2D.prototype;
++  const staleOrig = SP.fillText;
++  const staleWrapper = function (t) { return 'stale:' + t; };
++  Object.defineProperty(SP, '__gtboxCanvasState', { value: { originals: { fillText: staleOrig }, wrappers: { fillText: staleWrapper } }, configurable: true, writable: true });
++  Object.defineProperty(SP, '__gtboxCanvasPatched', { value: true, configurable: true, writable: true });
++  SP.fillText = staleWrapper;
++  envStale.__gtbox = { installed: true };
++  assert.equal(run(envStale, DICT_A, false), 'ok');
++  const ctxStale = new envStale.CanvasRenderingContext2D();
++  ctxStale.fillText('Options', 0, 0);
++  assert.equal(envStale.__canvasLogs.at(-1).text, '选项', '半状态旧 wrapper 应先还原再装新 hook');
++});
++
++test('M2 Canvas2D：enginePatch=true（MV/MZ）不安装 hook；禁用/重开不改变原型；引擎旧行为保持', () => {
++  const env = makeEnv();
++  const P = env.CanvasRenderingContext2D.prototype;
++  const OP = env.OffscreenCanvasRenderingContext2D.prototype;
++  const orig = { fill: P.fillText, stroke: P.strokeText, measure: P.measureText, offFill: OP.fillText, offStroke: OP.strokeText, offMeasure: OP.measureText };
++  assert.equal(run(env, DICT_A, true), 'ok');
++  let st = stats(env);
++  assert.equal(st.enginePatched, true);
++  assert.equal(st.windowBasePatched, true);
++  assert.equal(st.bitmapPatched, true);
++  assert.equal(st.messageWrapped, true);
++  assert.equal(st.canvasHookInstalled, false);
++  assert.equal(P.fillText, orig.fill);
++  assert.equal(P.strokeText, orig.stroke);
++  assert.equal(P.measureText, orig.measure);
++  assert.equal(OP.fillText, orig.offFill);
++  assert.equal(OP.strokeText, orig.offStroke);
++  assert.equal(OP.measureText, orig.offMeasure);
++  assert.equal(Object.prototype.hasOwnProperty.call(P, '__gtboxCanvasPatched'), false);
++  const ctx = new env.CanvasRenderingContext2D();
++  ctx.fillText('Options', 100, 50);
++  let rec = lastCanvasCall(env);
++  assert.equal(rec.text, 'Options');
++  ctx.strokeText('Start Game', 1, 2);
++  assert.equal(lastCanvasCall(env).text, 'Start Game');
++  ctx.measureText('Options');
++  assert.equal(lastCanvasCall(env).text, 'Options');
++  assert.equal(env.__gtboxSetEnabled(false), false);
++  assert.equal(env.__gtboxSetEnabled(true), true);
++  assert.equal(P.fillText, orig.fill);
++  assert.equal(OP.fillText, orig.offFill);
++  st = stats(env);
++  assert.equal(st.canvasHookInstalled, false);
++  assert.equal(st.canvasHits, 0);
++  assert.equal(st.canvasCalls, 0);
++  assert.equal(new env.Window_Base().drawText('Start Game'), 'wb:开始游戏', 'MV/MZ 引擎补丁旧行为保持');
++  assert.equal(new env.Bitmap().drawText('Options'), 'bm:选项');
++});
++
++test('M2 Canvas2D：Offscreen 同步 hook 并捕获已有 wrapper；纯数字/空串/非字符串不进入 translateText', () => {
++  const env = makeEnv();
++  const OP = env.OffscreenCanvasRenderingContext2D.prototype;
++  const originalFill = OP.fillText;
++  const preCalls = [];
++  const preWrapper = function (t, x, y, mw) {
++    preCalls.push({ args: Array.prototype.slice.call(arguments), ctx: this });
++    return originalFill.apply(this, arguments);
++  };
++  // 模拟其他库/插件先装好的 wrapper：我们的 hook 必须捕获它、调用它、dispose 时恢复它而不是 mock 原始函数。
++  OP.fillText = preWrapper;
++  assert.equal(run(env, {}, false, {}, TEMPLATES_M1), 'ok');
++  const off = new env.OffscreenCanvasRenderingContext2D();
++  const before = stats(env);
++
++  off.fillText('12345', 1, 2);
++  off.fillText('6/10', 3, 4);
++  off.fillText('100%', 5, 6);
++  off.fillText('', 7, 8);
++  off.fillText('    ', 9, 10);
++  off.fillText(12345, 11, 12);
++  off.measureText('100%');
++  let st = stats(env);
++  assert.equal(st.canvasCalls, before.canvasCalls + 7);
++  assert.equal(st.canvasHits, 0);
++  assert.equal(st.canvasMisses, 0);
++  assert.equal(st.templateMisses, before.templateMisses, '纯数字/空串/非字符串不应进入 translateText 模板链');
++  assert.equal(preCalls.length, 6, '6 次 fillText 经已有 wrapper；measureText 属另一原型方法');
++  assert.equal(preCalls[0].ctx, off, '已有 wrapper 的 this 必须是调用方 context');
++  assert.deepEqual(preCalls[0].args, ['12345', 1, 2]);
++
++  const rr = off.fillText('Feed 6 Bag 3/10', 20, 30, 200);
++  st = stats(env);
++  assert.equal(st.canvasHits, 1);
++  assert.equal(st.templateHits, before.templateHits + 1);
++  assert.equal(preCalls.length, 7);
++  assert.deepEqual(preCalls.at(-1).args, ['饲料 6 背包 3/10', 20, 30, 200]);
++  assert.equal(preCalls.at(-1).ctx, off);
++  const rec = lastCanvasCall(env);
++  assert.equal(rr, rec.ret, '返回值应穿过已有 wrapper 原样返回');
++  assert.equal(rec.ctx, off);
++
++  off.fillText('Unlisted long sentence here', 0, 0);
++  st = stats(env);
++  assert.equal(st.canvasMisses, 1);
++  assert.equal(st.templateMisses, before.templateMisses + 1, '未命中拉丁文本应走模板链并计 templateMisses');
++  assert.equal(preCalls.at(-1).args[0], 'Unlisted long sentence here');
++
++  env.__gtboxDispose();
++  assert.equal(OP.fillText, preWrapper, 'dispose 应恢复安装前已有的 wrapper');
++  off.fillText('Feed 6 Bag 3/10', 20, 30, 200);
++  assert.equal(preCalls.at(-1).args[0], 'Feed 6 Bag 3/10', 'dispose 后新调用不再翻译');
++});
++
+ const failed = results.filter((r) => !r.ok);
+ console.log(`\n${results.length - failed.length}/${results.length} passed`);
+ if (failed.length) process.exit(1);
