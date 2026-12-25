@@ -23,16 +23,6 @@ GTBox 由 [FunnyGold](https://github.com/FunnyGold) 开发，以 MIT 许可开�
 - **一个窗口里的汉化工具箱**：游戏库、翻译中心、术语表、存档编辑与备份、作弊插件 / 脚本、Godot PCK、外部文件翻译、Unity 汉化包、字体修复、本机翻译服务等。
 - **本地优先、可脚本化**：翻译工程、库和设置保存在本机；在线翻译时才会向对应服务发送文本；同时提供 35 个本地 CLI 子命令，方便批处理与自动化测试。
 
-## 界面与工作流
-
-| 游戏库 | 翻译中心 |
-|---|---|
-| ![GTBox 游戏库](tools/compat-ui/evidence/chona-r110/r110-library-banner.png) | ![GTBox 翻译中心](tools/compat-ui/evidence/chona-r110/r110-translate-center.png) |
-| **运行方式对话框** | **嵌入宿主（Twine 样本）** |
-| ![GTBox 运行方式对话框](tools/compat-ui/evidence/chona-r110/r110-dialog-after.png) | ![GTBox 嵌入宿主运行 Twine 样本](tools/compat-ui/evidence/chona-r109/embed-host.png) |
-
-<sub>以上为仓库内本地真机验收截图，游戏样本仅用于演示界面；不同版本、窗口尺寸与样本下界面细节可能不同。</sub>
-
 ## 快速开始
 
 **环境**：Windows 10（2004 / build 19041 及以上）或 Windows 11，x64。发布包是自包含的 win-x64 单文件程序，不需要另行安装 .NET；内置 WebView2 宿主（MV/MZ、Twine 等）需要系统具备 **Microsoft Edge WebView2 Runtime**（若缺失请从微软官方安装）。
