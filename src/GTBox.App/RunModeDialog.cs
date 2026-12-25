@@ -13,8 +13,10 @@ public sealed class RunModeDialog : Window
     private readonly Dictionary<GameRunMode, RadioButton> _radios = new();
 
     private static Brush B(string hex) => (Brush)new BrushConverter().ConvertFromString(hex)!;
-    private static Style? Paper() => Application.Current?.TryFindResource("CButtonPaper") as Style;
-    private static Style? Signal() => Application.Current?.TryFindResource("CButtonSignal") as Style;
+    // Constructivist.xaml 合并在前端主窗口的 Window.Resources；独立 Window 必须自己加载主题字典，
+    // 否则 Application.TryFindResource 找不到 CButtonSignal，确认按钮退回系统灰底 + 白字而看不见（Round112）。
+    private Style? Paper() => TryFindResource("CButtonPaper") as Style ?? Application.Current?.TryFindResource("CButtonPaper") as Style;
+    private Style? Signal() => TryFindResource("CButtonSignal") as Style ?? Application.Current?.TryFindResource("CButtonSignal") as Style;
 
     private static TextBlock T(string text, double size, string color, bool bold = false, bool wrap = true, double lineHeight = 0)
     {
@@ -40,6 +42,13 @@ public sealed class RunModeDialog : Window
             UseLayoutRounding = true, SnapsToDevicePixels = true
         };
         b.Foreground = signal ? Brushes.White : B("#17140F");
+        if (b.Style is null)
+        {
+            // 主题字典加载失败时也不能白字落浅底：显式兜底颜色。
+            b.Background = signal ? B("#C8251C") : B("#EFE6D4");
+            b.BorderBrush = signal ? B("#C8251C") : B("#17140F");
+            b.BorderThickness = new Thickness(2);
+        }
         TextOptions.SetTextFormattingMode(b, TextFormattingMode.Display);
         TextOptions.SetTextRenderingMode(b, TextRenderingMode.ClearType);
         AutomationProperties.SetAutomationId(b, aid);
@@ -49,6 +58,10 @@ public sealed class RunModeDialog : Window
 
     public RunModeDialog(GameEntry game, IReadOnlyList<RunModeChoice> choices)
     {
+        Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri("pack://application:,,,/GTBox;component/Themes/Constructivist.xaml", UriKind.Absolute)
+        });
         Title = "选择运行方式 · " + game.DisplayTitle;
         Width = 840; Height = 730; MinWidth = 700; MinHeight = 520;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
