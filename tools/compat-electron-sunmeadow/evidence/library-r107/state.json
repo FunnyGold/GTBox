@@ -1,0 +1,9 @@
+{
+    "hostPid":  40200,
+    "hostMain":  "0xAF0954",
+    "gamePid":  22056,
+    "port":  55191,
+    "gameCmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --remote-debugging-port=55191",
+    "startedAt":  "2026-12-25T11:50:13.6543362+08:00",
+    "H":  "1.87.74+cf1717863cbe61dbf0101f00535bb93bd985d51e"
+}

@@ -228,6 +228,49 @@ test('关闭后 DOM 文本恢复原文；重新开启恢复翻译', () => {
   assert.equal(env.__textNode.nodeValue, '开始游戏');
 });
 
+test('R107 动态文本节点复用：游戏写入新原文/未知英文时不能覆盖回旧译文', () => {
+  const env = makeEnv();
+  assert.equal(run(env, DICT_A, false), 'ok');
+  const node = env.__textNode;
+  const observer = env.__observers[0];
+  assert.equal(node.nodeValue, '开始游戏');
+  // 游戏复用同一文本节点写入另一条已知文案：应翻译成新译文，而不是被旧缓存写回“开始游戏”。
+  node.nodeValue = 'Options';
+  observer.cb([{ type: 'characterData', target: node }]);
+  assert.equal(node.nodeValue, '选项');
+  // 游戏写入词典没有的新英文：应保留新原文，绝不能被旧译文覆盖。
+  node.nodeValue = 'Unlisted new line';
+  observer.cb([{ type: 'characterData', target: node }]);
+  assert.equal(node.nodeValue, 'Unlisted new line');
+  // 再写回已知文案也应按最新原文翻译。
+  node.nodeValue = 'Hello there, traveler.';
+  observer.cb([{ type: 'characterData', target: node }]);
+  assert.equal(node.nodeValue, '你好，旅人。');
+  // 关闭仍恢复当前原文，重新开启恢复当前译文（不是最初节点值）。
+  env.__gtboxSetEnabled(false);
+  assert.equal(node.nodeValue, 'Hello there, traveler.');
+  env.__gtboxSetEnabled(true);
+  assert.equal(node.nodeValue, '你好，旅人。');
+});
+
+test('R107 动态属性复用：title 更新为新文案后按新值翻译，不被旧原文缓存写回旧译文', () => {
+  const env = makeEnv();
+  const attrs = { title: 'Options' };
+  env.document.body.offsetParent = {};
+  env.document.body.getAttribute = (name) => (name in attrs ? attrs[name] : null);
+  env.document.body.setAttribute = (name, value) => { attrs[name] = String(value); };
+  assert.equal(run(env, DICT_A, false), 'ok');
+  assert.equal(attrs.title, '选项');
+  const catchTimer = [...env.__intervals.values()].find((t) => t.ms === 1500);
+  assert.ok(catchTimer, '应存在 1500ms 兜底补扫');
+  attrs.title = 'Start Game';
+  catchTimer.fn();
+  assert.equal(attrs.title, '开始游戏');
+  attrs.title = 'Unlisted attr';
+  catchTimer.fn();
+  assert.equal(attrs.title, 'Unlisted attr');
+});
+
 test('重新注入：拆除旧观察器/定时器与引擎补丁，改用新词典（不是 already no-op）', () => {
   const env = makeEnv();
   assert.equal(run(env, DICT_A, true), 'ok');

@@ -66,7 +66,9 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
-  const orig = new WeakMap();
+const orig = new WeakMap();
+// 我们最近写入的译文值：只有节点当前值仍等于它才归我们所有；外部换成新原文时先释放缓存，绝不拿旧译文覆盖新内容。
+const translatedOwned = new WeakMap();
   let domObserver = null;
   let catchTimer = null;
   let domTimer = null;
@@ -213,7 +215,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     return null;
   };
 
-  const applyNode = (n) => {
+const applyNode = (n) => {
     // walkInline 写入的节点只有在当前值仍等于上次写入值时才归属 owned（WeakMap 记录写入值）。
     // 外部改写节点后释放归属/orig，按新文本走常规翻译；禁用还原也只在仍是写入值时才还原，不覆盖外部新内容。
     if (inlineOwned.has(n)) {
@@ -222,10 +224,20 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
         if (!stats.enabled) { const back = orig.get(n); if (back !== undefined && n.nodeValue !== back) n.nodeValue = back; }
         return;
       }
-      inlineOwned.delete(n);
-      orig.delete(n);
-    }
-    const t = n.nodeValue;
+inlineOwned.delete(n);
+orig.delete(n);
+}
+if (translatedOwned.has(n)) {
+const owned = translatedOwned.get(n);
+if (n.nodeValue === owned) {
+if (!stats.enabled) { const back = orig.get(n); if (back !== undefined && n.nodeValue !== back) n.nodeValue = back; }
+return;
+}
+// 游戏复用同一文本节点写入新文案：解除旧原文归属，按新内容重新翻译。
+translatedOwned.delete(n);
+orig.delete(n);
+}
+const t = n.nodeValue;
     if (!t || !t.trim()) return;
     stats.looked++;
     if (orig.has(n)) {
@@ -265,11 +277,12 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
     const isEn = visible && /[A-Za-z]{2,}/.test(t);
     const hit = translateText(t);
     if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
-    if (isEn) { stats.enNodes++; stats.enHits++; }
-    orig.set(n, t);
-      if (n.nodeValue !== hit) n.nodeValue = hit;
-    stats.hits++;
-  };
+if (isEn) { stats.enNodes++; stats.enHits++; }
+orig.set(n, t);
+if (n.nodeValue !== hit) n.nodeValue = hit;
+translatedOwned.set(n, hit);
+stats.hits++;
+};
 
   // 内联标签拆句兜底：整段 textContent 命中词典且只有 1 个简单内联子元素（如 <b>Patreon</b>）时，
   // 按译文里仍原样出现（或可用锚点自身词典翻译）的片段拆前后文字，只改原文本节点；内联元素本身/事件/链接不动。
@@ -364,24 +377,33 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
   };
 
   // —— 属性文案：title / aria-label / placeholder / alt ——
-  const attrOrig = new WeakMap();
+const attrOrig = new WeakMap();
+const attrOwned = new WeakMap();
   const ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
-  const applyAttr = (el) => {
-    if (!el || el.nodeType !== 1) return;
-    for (const name of ATTRS) {
-      const v = el.getAttribute && el.getAttribute(name);
-      if (!v || !v.trim()) continue;
-      let map = attrOrig.get(el);
-      if (!map) { map = Object.create(null); attrOrig.set(el, map); }
-      if (map[name] === undefined) map[name] = v;
-      if (!stats.enabled) { el.setAttribute(name, map[name]); continue; }
-      const hit = translateText(v);
-      const elVis = !!el.offsetParent;
-      if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
-      if (hit !== null) {
-        if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
-        stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
-      }
+const applyAttr = (el) => {
+if (!el || el.nodeType !== 1) return;
+for (const name of ATTRS) {
+const current = (el.getAttribute && el.getAttribute(name)) || '';
+if (!current.trim()) continue;
+let map = attrOrig.get(el);
+if (!map) { map = Object.create(null); attrOrig.set(el, map); }
+let owned = attrOwned.get(el);
+if (!owned) { owned = Object.create(null); attrOwned.set(el, owned); }
+// 属性被游戏更新成新文案（不是我们上次写入值，也不是旧原文）时释放旧缓存，避免反复写回过期译文。
+if (owned[name] !== undefined && current !== owned[name] && current !== map[name]) {
+delete map[name]; delete owned[name];
+}
+if (map[name] === undefined) map[name] = current;
+if (!stats.enabled) { if (current !== map[name]) el.setAttribute(name, map[name]); owned[name] = map[name]; continue; }
+const v = map[name];
+const hit = translateText(v);
+const elVis = !!el.offsetParent;
+if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
+if (hit !== null) {
+if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
+owned[name] = hit;
+stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
+}
     }
   };
   const walkAttrs = (root) => {

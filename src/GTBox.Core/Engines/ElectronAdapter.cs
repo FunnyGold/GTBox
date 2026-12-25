@@ -239,15 +239,21 @@ public sealed class ElectronAdapter : IEngineAdapter
                 html = WebUtility.HtmlDecode(html).Replace('\u00A0', ' ');
                 foreach (var line in html.Split('\u0001')) Add(line);
             }
-            else if (TemplateHtmlTagRx.IsMatch(js))
+            else
             {
                 var s = TemplateWsRx.Replace(body, " ").Trim();
-                if (s.Length < 4 || s.Length > 120 || s.IndexOfAny(new[] { '{', '}', '=', ';', '<', '>', '[', ']', ':', '/', '\\' }) >= 0) continue;
-                if (s.Any(char.IsDigit)) continue;
-                if (!char.IsUpper(s[0])) continue;   // 日志/引擎内部小写串不是 UI 标签
+                if (s.Length < 4 || s.Length > 600 || s.IndexOfAny(new[] { '{', '}', '=', ';', '<', '>', '[', ']', ':', '/', '\\' }) >= 0) continue;
                 if (Regex.IsMatch(s, @"[a-z][A-Z]|[A-Z]{3,}[a-z]")) continue;   // 驼峰/缩写标识符（BackgroundCubeMaterial/PMREMGGXConvolution）
-                // 纯短标签（Continue/Loading 等）不是 LooksProse（无空格且短），只放行首字母大写的 UI 词；CSS/代码/标识符仍挡住。
-                if (!TwineDocument.LooksProse(s) && !TemplateTitleLabelRx.IsMatch(s)) continue;
+                // R107：叙事对白常以省略号/引号开头或超过120字符（如 Sunmeadow `...The farm looks just like I remember.`）；
+                // 纯文本模板不再依赖同文件含HTML，去掉前导标点后按 LooksProse 判断，短UI标签仍只放行首字母大写的词。
+                var proseCandidate = s.TrimStart('.', '…', '!', '?', '“', '”', '‘', '’', '"', '\'', '(', ')', '-', '–', '—').TrimStart();
+                var looksProse = proseCandidate.Length > 0 && TwineDocument.LooksProse(proseCandidate);
+                var looksTitle = TemplateTitleLabelRx.IsMatch(s);
+                if (!looksProse && !looksTitle) continue;
+                // 英文源叙事：首字母必须大写；排除 CSS 选择器/错误标识与已内置的日文/中文变体，避免把非英文资源或代码当文案。
+                if (proseCandidate.Length == 0 || !char.IsUpper(proseCandidate[0])) continue;
+                if (Regex.IsMatch(s, @"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]") && !string.Equals(options.SourceLang, "ja", StringComparison.OrdinalIgnoreCase)) continue;
+                if (Regex.IsMatch(s, @"(?:\.[A-Za-z_-][\w-]*\s*[,{]|\b[a-z]+[A-Z][A-Za-z]+\b)")) continue;
                 Add(s);
             }
         }

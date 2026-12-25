@@ -1,0 +1,42 @@
+QUERY='The farm looks just like I remember.' HITS=0
+QUERY='Ethan' HITS=213
+  Original='What Ethan has noticed. Every piece of evidence raises his suspicion.'
+  Translated='伊森的所见所闻。每一条线索都会加深他的疑心。'
+  Kind=runtime File=app.asar|game/assets/RanchSystem-DEdHLsp6.js Locator=js-tpl:1000
+  Original='Go, Ethan! You can do it!'
+  Translated='加油，伊森！你一定行！'
+  Kind=runtime File=app.asar|game/assets/RanchSystem-DEdHLsp6.js Locator=js-tpl:1015
+  Original="Ethan, you're amazing!"
+  Translated='伊森，你太棒了！'
+  Kind=runtime File=app.asar|game/assets/RanchSystem-DEdHLsp6.js Locator=js-tpl:1023
+QUERY='伊森' HITS=213
+  Original='What Ethan has noticed. Every piece of evidence raises his suspicion.'
+  Translated='伊森的所见所闻。每一条线索都会加深他的疑心。'
+  Kind=runtime File=app.asar|game/assets/RanchSystem-DEdHLsp6.js Locator=js-tpl:1000
+  Original='Go, Ethan! You can do it!'
+  Translated='加油，伊森！你一定行！'
+  Kind=runtime File=app.asar|game/assets/RanchSystem-DEdHLsp6.js Locator=js-tpl:1015
+  Original="Ethan, you're amazing!"
+  Translated='伊森，你太棒了！'
+  Kind=runtime File=app.asar|game/assets/RanchSystem-DEdHLsp6.js Locator=js-tpl:1023
+QUERY='Start' HITS=22
+  Original='Start'
+  Translated='开始'
+  Kind=runtime File=app.asar|game/assets/engine-BEE8ngog.js Locator=js-tpl:42
+  Original='Click the start point, then the end point.'
+  Translated='先点击起点，再点击终点。'
+  Kind=runtime File=app.asar|game/assets/ObjectCatalog-CdExAXCp.js Locator=js-tpl:338
+  Original='Player start'
+  Translated='玩家起点'
+  Kind=runtime File=app.asar|game/assets/ObjectCatalog-CdExAXCp.js Locator=js-tpl:422
+QUERY='继续' HITS=13
+  Original='Continue'
+  Translated='继续'
+  Kind=runtime File=app.asar|game/assets/game-DadOw2v6.js Locator=js-tpl:6
+  Original='Keep playing'
+  Translated='继续弹奏'
+  Kind=runtime File=app.asar|game/assets/game-DadOw2v6.js Locator=js-tpl:61
+  Original='While a story scene holds the player, it keeps flying and its fireballs fall without hurting anyone.'
+  Translated='当剧情场景锁住玩家时，它仍会继续飞行，其火球落下也不会伤到任何人。'
+  Kind=runtime File=app.asar|game/assets/ObjectCatalog-CdExAXCp.js Locator=js-tpl:421
+QUERY='The farm looks just like I remember' HITS=0

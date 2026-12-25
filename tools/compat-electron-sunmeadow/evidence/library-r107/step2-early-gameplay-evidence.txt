@@ -1,0 +1,7 @@
+R107 Sunmeadow H1.87.74 injection — early gameplay DOM (captured via CDP Runtime.evaluate after real CDP mouse click Continue at (915,583) on title screen)
+Observed response (small Runtime.evaluate, 2026-12-25 ~11:55 after click):
+{"id":9,"result":{"result":{"type":"string","value":"complete|暖阳草甸牧场|...The farm looks just like I remember.\n伊森"}}}
+Decoded: readyState=complete; document.title=暖阳草甸牧场; body text begins with "...The farm looks just like I remember.\n伊森"
+KEY: narration sentence "The farm looks just like I remember." remains ENGLISH in visible DOM after H injection while speaker name "伊森" is Chinese.
+After this early capture, subsequent CDP connections aborted in ClientWebSocket receive (game target still listed; page title暖阳草甸牧场; process Responding=True; desktop-after-click.png saved); full gameplay DOM/screenshot beyond this sentence NOT captured within timebox.
+Title DOM before click (dom-title.json): Chinese fully, stats installed=True enabled=True hits=144 looked=2005 dictKeys=4142; title=暖阳草甸牧场.

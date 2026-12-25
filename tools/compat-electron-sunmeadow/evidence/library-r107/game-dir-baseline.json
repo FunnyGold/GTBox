@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Sunmeadow Ranch-win32-x64.gtboxpatch",
+    "bytes": 376652,
+    "mtime": 1798137235.263337,
+    "sha256": "78e4194833a08801ac788e6cb084945128e4bbc77abf2eb6291c64189f8ab056"
+  },
+  {
+    "name": "Sunmeadow Ranch-win32-x64.zh-CN.gtbproj",
+    "bytes": 9232871,
+    "mtime": 1798169839.612386,
+    "sha256": "e077ba3cb46874f61eed7a7c9446aabbecfaeeed363351cdbfb457f63daf341b"
+  },
+  {
+    "name": "Sunmeadow Ranch.exe",
+    "bytes": 188784640,
+    "mtime": 1797828281.1553674,
+    "sha256": "0de64569a7bfe7e7f4e26738703e7a00cdc981102b6d9bb4c79567ee3bbaa0ab"
+  }
+]
