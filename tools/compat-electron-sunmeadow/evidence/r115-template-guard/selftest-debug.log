@@ -1,0 +1,1686 @@
+﻿GTBox.exe : δ֪ native-memory ������: gtbox-invalid-subcommand
+所在位置 行:1 字符: 526
++ ... on) "$ev\selftest-debug.log"; & $exe.FullName --selftest 2>&1 | Out-F ...
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (δ֪ native-memor...alid-subcommand:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+GTBox native-memory��P2-5 ����ʱ�ڴ湤�ߣ���Ʒ���
+�÷�: gtbox-cli native-memory roundtrip-auto <pid> <gold> <steps> <newGold>
+  native-memory probe <pid> [--no-modules|--locate-pair <gold> <steps>|--locate-names <goldKey> <stepsKey>]
+      ֻ��������/ɨ���ѡ��ַ��������дȨ�ޣ�
+  native-memory agent <ping|read32|roundtrip-smi32|hook-qpc|hook-qpc-offset|hook-key|hook-peek|...> <pid> [�������...]
+      ʹ������ GTBoxAgent32.dll��ע������á��ָ�/ж�أ��ܿ�д�����ֵУ��/Undo
+  native-memory agent-dll-path
+      ������� agent �ͷ�·��������ϣ������������ϣ�
+  native-memory roundtrip-auto <pid> <gold> <steps> <newGold>
+      ��ֻ���ض�λ��ҵ�ַ���ܿ�д����ֵ�����ء�Undo �ָ���ʧ�ܾܾ�д��
+BYUwNmD2AEgG8ovppA==
+����ļ��������Ƕ����ƣ��� NUL �ֽڣ��������ı���lz ֻ�����ı���
+�ļ�̫��16 MB����lz ֻ�������� LZString ��С���ı���
+  Ҫ���浵/�鵵������ݣ����� save / pck / rpa ��ר�����
+�Ҳ����ļ���H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\LzGuard\nope.txt
+GTBox �Բ�  2026-12-25 23:59:00
+����Ŀ¼��H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work
+========================================================================
+[PASS] MV ����ʶ��  �� ��⵽ www/data/System.json
+[PASS] MV �ı���ȡ  �� ɨ�� 6 �������ļ�����ȡ 28 ���ı����԰� 5��ѡ�� 2������/˵�� 21��
+[PASS] MV �԰���ȡ
+[PASS] MV ѡ����ȡ
+[PASS] MV ϵͳ������ȡ
+[PASS] MV ���ע�ͱ�ǩ��ȡ  �� <Mini Label: ����>
+[PASS] MV ����̨����ȡ��ȥ�� JS ���ţ�  �� ���ߤνФ�
+[PASS] MV ��������ŵ����Ĳ������������붪��  �� \n<\c[4]��>
+[PASS] MV ���루�������棩  �� 28/28
+[PASS] MV ��д  �� �Ѹ��� 6 ���ļ���30 ���ı������ݣ�20261225-235901-d8e843��
+[PASS] MV ��д������ȷ
+[PASS] MV ��д����ṹ
+[PASS] MV ����̨�ʻ�д�Դ� JS ����  �� ��д�� "̨��" ��̬
+[PASS] MV ���ע�ͱ�ǩ��д  �� ��ǩֵ������������
+[PASS] MV �����Ѵ���  �� 20261225-235901-d8e843
+[PASS] MV ��ԭ����  �� �ѻ�ԭ 6 ���ļ�
+[PASS] MV ����ʱ���ǰ�װ  �� �Ѱ�װ����ʱ���ǣ�28 �����ģ������Ϸ����Ч������ data��
+[PASS] MV ����ʱ����ж��  �� ��ж������ʱ����
+[PASS] D��MV �ϡ�д������Ǳ�ѡ��ע����ã�дǰ��Ȱ��  �� MV/MZ �ñ��ؾ�̬�������
+[PASS] MZ ����ʶ��  �� ��⵽ data/System.json �� js/rmmz_core.js
+[PASS] MZ �ı���ȡ  �� ɨ�� 2 �������ļ�����ȡ 4 ���ı����԰� 1��ѡ�� 0������/˵�� 3��
+[PASS] MZ ��д  �� �Ѹ��� 2 ���ļ���4 ���ı�
+[PASS] MZ ��д������ȷ
+[PASS] Ren'Py ����ʶ��  �� ��⵽ game/ �� Ren'Py �ű�/����ʱ
+[PASS] Ren'Py ��ȡ  �� ��ȡ 5 �������� 5��
+[PASS] Ren'Py ����ץ define
+[PASS] Ren'Py ��д������ԭʼ��ɢ .rpy����ɫ/��Դ/�﷨����Ⱦ��  �� �Ѹ��� 1 ���ļ���5 ���ı�
+[PASS] Ren'Py ��д������ say_menu_text_filter �԰��ֵ串�ǲ�  �� �Ѹ��� 1 ���ļ���5 ���ı�
+[PASS] Ren'Py ��д���˵�ѡ����ڸ��ǲ㣨ԭ��/���ĳɶԣ�  �� �˵�������ֵ�
+[PASS] Ren'Py ��ԭ��ɾ�����ǲ���ͷţ�ԭʼ�ű�ʼ��δ�ģ�  �� ��ɾ�� gtbox_translations.rpy��gtbox_cjk_font.ttf
+[PASS] Ren'Py �¹��ˣ�ֻ�� say/menu �� _() UI��������ɫ/��Դ/��ʽ����  �� ��ȡ 4 ����Hello \"world\".\nSecond line. | Yes | Back | Save [slot]
+[PASS] Ren'Py �»�д����ɢ�ű�ԭ�������ֻд���ǲ�  �� �Ѹ��� 1 ���ļ���4 ���ı�
+[PASS] Ren'Py �¸��ǲ㣺�԰�/ѡ���� say_menu_text_filter��UI �� strings��������  �� say=2 strings=2
+[PASS] Ren'Py ����Ŀ����Ⱦ����ʷ��ɫ/·����Ŀ�ڻ�д�׶�Ҳ���ܾ�  �� invalid=2
+[PASS] Ren'Py screen/input��ֱ�� text ������ renpy.input ��ʾ�� runtime��ƴ�Ӳ���  �� runtime=Enabled! | Enter your name:
+[PASS] Ren'Py screen/input��runtime �������ֵ� + Text/renpy.input ���ӣ������� say/strings  �� say=1 strings=0 runtime=2
+[PASS] Ren'Py ���ǲ�ȥ�أ���Ϸ�Դ� tl\None �Ѷ���� old ���������ظ�ע��  �� existing=2 strings=0 say=2
+[PASS] Ren'Py �鵵�԰ף��鵵�ڶ԰�/ѡ��д������ʱ�ֵ䣨���� rpa������������ ID��  �� say=2
+[PASS] Ren'Py overlay ��ϣ�say-only �� CJK FontGroup/_gtbox_wrap_font �ҷ�֧����  �� say=1 strings=0 runtime=0 fontDefs=1 fontOk=True branchOk=True orderOk=True
+[PASS] Ren'Py overlay ��ϣ�ui-only �� CJK FontGroup/_gtbox_wrap_font �ҷ�֧����  �� say=0 strings=1 runtime=0 fontDefs=1 fontOk=True branchOk=True orderOk=True
+[PASS] Ren'Py overlay ��ϣ�runtime-only �� CJK FontGroup/_gtbox_wrap_font �ҷ�֧����  �� say=0 strings=0 runtime=1 fontDefs=1 fontOk=True branchOk=True orderOk=True
+[PASS] Ren'Py overlay ��ϣ�ui+runtime �� CJK FontGroup/_gtbox_wrap_font �ҷ�֧����  �� say=0 strings=1 runtime=1 fontDefs=1 fontOk=True branchOk=True orderOk=True
+[PASS] Ren'Py overlay ��ϣ�say+runtime �� CJK FontGroup/_gtbox_wrap_font �ҷ�֧����  �� say=1 strings=0 runtime=1 fontDefs=1 fontOk=True branchOk=True orderOk=True
+[PASS] Ren'Py overlay ��ϣ�say+ui+runtime �� CJK FontGroup/_gtbox_wrap_font �ҷ�֧����  �� say=1 strings=1 runtime=1 fontDefs=1 fontOk=True branchOk=True orderOk=True
+[PASS] Ren'Py overlay ��ϣ�empty �����������嶨��  �� entries=0
+[PASS] Ren'Py overlay ��ϣ�isinstance ���� Ren'Py7/Python2 unicode���� str-only �жϣ�  �� strOnly=0
+[PASS] Tyrano ����ʶ��  �� ��⵽ data/scenario/ �籾Ŀ¼
+[PASS] Tyrano ��ȡ  �� ��ȡ 2 �������� 2��
+[PASS] Tyrano ��д�������ǩ  �� �Ѹ��� 1 ���ļ���2 ���ı�
+[PASS] Marshal ��֪�ֽڽ���  �� strings=1
+[PASS] Ace ����ʶ��  �� ��⵽ Data/*.rvdata2
+[PASS] RGSS �������ɻ�д
+[PASS] Ace �ı���ȡ  �� ɨ�� 4 �� RGSS �����ļ�����ȡ 16 ���ı����ɻ�д��
+[PASS] Ace �԰���ȡ
+[PASS] Ace ѡ����ȡ  �� choice=2
+[PASS] Ace ��ɫ����ȡ
+[PASS] Ace ��д  �� �Ѹ��� 4 ���ļ���16 ���ı������ݣ�20261225-235901-7ee806��
+[PASS] ��д���Կɽ���
+[PASS] ��д������ȷ  �� �륢�ꥹ / �륢�ꥹ / ��Ҋ����ħ��ʹ���� / ��ܥ�
+[PASS] ��д����ṹ  �� Actor �ַ��� 6 �������� 6��
+[PASS] ��дֻ���ַ�������  �� ���Ȳ� 18������ 18 = 6 ���ַ����� +3 �ֽڣ�
+[PASS] Ace ��ԭ  �� �ѻ�ԭ 4 ���ļ�
+[PASS] XP Shift-JIS ����ʶ��  �� shift_jis
+[PASS] XP ��ȡ  �� ɨ�� 1 �� RGSS �����ļ�����ȡ 1 ���ı����ɻ�д��
+[PASS] XP ��д��SJIS��  �� �Ѹ��� 1 ���ļ���1 ���ı� | 
+[PASS] XP ���ɱ����ַ�������  �� Data/Actors.rxdata#0 �� shift_jis �޷���ʾ���ַ�������
+[PASS] �������������  �� complete=False strings=1
+[PASS] ���帲�ǣ�woff �޷��ж�  �� ��Ϸ������ woff/woff2��ѹ����ʽ�����޷�ֱ�Ӽ�����θ��ǡ�����Ϸ��������ʾΪ���飬���á������޸��������塣
+[PASS] ���帲�ǣ�Arial ȱ����  �� ȱ 22 �֣�����˿����ħ
+[PASS] ���帲�ǣ��������岻ȱ��  �� ��Ϸ�Դ����������������壨cjk.ttf����ͨ�����ã������Ϸ���Գ��ַ��飬�á������޸���ǿ��ָ�������ɡ�
+[PASS] �����޸�����װ  �� �Ѱ�װ�����޸������壺gtbox-font.ttf���ֺţ�30�������Ϸ��Ч���㡸��ԭ���塹����ȫ�ָ�
+[PASS] �����޸������������ȷ  �� 873 �ֽ�
+[PASS] �����޸��������Ѹ��Ʋ�����  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\FontMv\www\fonts\gtbox-font.ttf
+[PASS] �����޸���ж��  �� �ѻ�ԭ�������ã�����������ļ���ɾ����
+[PASS] �����޸���MZ ��װ  �� �Ѱ�װ�����޸������壺gtbox-font.ttf�����ţ�115%�������Ϸ��Ч���㡸��ԭ���塹����ȫ�ָ�
+[PASS] �����޸�������д��  �� 1.15
+[PASS] XP3 ��ȡ���Խ��鵵��  �� scenario/start.ks / image/readme.txt
+[PASS] XP3 ��ȡ������ȷ
+[PASS] XP3 ����ʶ��  �� ��⵽ .xp3 ���
+[PASS] XP3 ��ȡ  �� ɨ�� 1 �� Kirikiri ��Դ����ȡ 2 ���ı�
+[PASS] XP3 �кŶ�λ  �� 3,6
+[PASS] XP3 ��д���ش����  �� �Ѹ��� 1 ���ļ���2 ���ı������ݣ�20261225-235902-05edb4��
+[PASS] XP3 �ش����ɽ���
+[PASS] XP3 ����д����ȷ  �� *start\n#���ꥹ\n��:����ˤ���[p]\n[l]\n[cm]\n��:���褦�ʤ�[p]\n
+[PASS] XP3 ���Ʊ�ǩ����
+[PASS] XP3 δ�޸���Ŀ�ֽڲ���
+[PASS] XP3 ѹ����Ŀ  �� 12600 �� 136 �ֽڣ�flags=1
+[PASS] XP3 ��ԭ  �� �ѻ�ԭ 1 ���ļ�
+[PASS] XP3 ���ļ�����
+[PASS] XP3 ����������ɢװ�ű�  �� ɨ�� 2 �� Kirikiri ��Դ����ȡ 3 ���ı�
+[PASS] �浵��MV ��ѹ  �� 571 �ַ�
+[PASS] �浵�������Ǯ  �� 9999999
+[PASS] �浵���������  �� 1 ���ȼ�
+[PASS] �浵����ݵ��ߡ�99  �� 3 ������
+[PASS] �浵���ֶ�ɨ��  �� 19 ���ֶ�
+[PASS] �浵����Ǯ
+[PASS] �浵����������  �� �䤯���� / �}ˮ
+[PASS] �浵��ֻ�з�������  �� ���� 0 �ĵ��߲�Ӧ����
+[PASS] �浵����ɫ�ֶ�
+[PASS] �浵�����飨ְҵ id��
+[PASS] �浵��ֻ���ѿ���Ŀ���  �� switches._data[1],switches._data[4]
+[PASS] �浵��ֻ�зǿձ���  �� variables._data[2],variables._data[3]
+[PASS] �浵��λ��
+[PASS] �浵���Ľ�Ǯ
+[PASS] �浵��ֻ��Ŀ���ֽ�  �� ���� 571 �� 569
+[PASS] �浵���Ƿ����ֱ���  �� party._gold�����ǺϷ�����
+[PASS] �浵�������ڵ�·������  �� �Ҳ���·�� party._nothing
+[PASS] �浵�����ؿɸ�
+[PASS] �浵������
+[PASS] �浵��д�벢�ض�  �� gold=777
+[PASS] �浵�����ݻ�ԭ  �� �ѻ�ԭ�浵��H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\SaveGame\www\save\file1.rpgsave
+[PASS] �浵��MZ ��ȡ
+[PASS] �浵��MZ �޸�
+[PASS] �浵��MZ ����д��  �� д�غ��������� JSON
+[PASS] �浵��Ĭ�ϲ����Զ����ֶ�  �� party._gold
+[PASS] �浵��ȫ���ֶ��г��Զ���ֵ  �� 4 ���ֶ�
+[PASS] �浵������Ϸ��Ŀ¼  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\SaveGame
+[PASS] RGSS �浵����������  �� complete=True scalars=15
+[PASS] RGSS �浵���ֶ�ɨ��  �� 13 ���ֶΣ���Ǯ / ���� / ���� #1 / ���ꥹ �� �ȼ� / ���ꥹ �� HP / ���ꥹ �� ����
+[PASS] RGSS �浵����Ǯ
+[PASS] RGSS �浵����ɫ�ȼ�  �� ���ꥹ �� �ȼ�=7 / ���ꥹ �� HP=120 / ���ꥹ �� ����=���ꥹ / ���ꥹ �� ����=1500
+[PASS] RGSS �浵��ֻ���ѿ������  �� ���� #1,���� #3
+[PASS] RGSS �浵��ֻ�з������
+[PASS] RGSS �浵�����ߣ����㣩  �� items[2]=0 ��Ӧ����
+[PASS] RGSS �浵������
+[PASS] RGSS �浵��λ��
+[PASS] RGSS �浵��Ӧ���޸�
+[PASS] RGSS �浵���ļ����Ȳ���  �� 312 �� 312
+[PASS] RGSS �浵��ֻ��Ŀ���ֽ�  �� Ӧֻ�н�Ǯ�� 3 ���ֽڲ�ͬ
+[PASS] RGSS �浵�������޸�
+[PASS] RGSS �浵��д�벢�ض�  �� ��Ǯ=999 / ����=88 / ���� #3=true
+[PASS] RGSS �浵�����ı��븺��
+[PASS] RGSS �浵�����ı��ض�  �� ���� 80
+[PASS] RGSS �浵�������ض�  �� -5
+[PASS] RGSS �浵�����ݻ�ԭ  �� �ѻ�ԭ�浵��H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\SaveGame\SaveData\Save1.rvdata2
+[PASS] ���ײ������װ  �� �Ѱ�װ���ײ�����޵С������С�ʼ�ճ�̡����١�2����� Ctrl+F9�������Ϸ��Ч����һ��ж�أ�
+[PASS] ���ײ��������д��  �� cfg
+[PASS] ���ײ����ע�������  �� hook
+[PASS] ���ײ������Ϸ�����  �� panel
+[PASS] ���ײ��������ʱ����  �� live
+[PASS] ���ײ��������/�������  �� items
+[PASS] ���ײ��������������ȷ  �� itemData/fillMaps ������ build ֮��
+[PASS] ���ײ���������ǿ  �� item/skill/coord/persist
+[PASS] ���ײ����ս�����ͼ����  �� battle/map
+[PASS] ���ײ������������  �� ֻӦע��һ��
+[PASS] ���ײ����ж��  �� ��ж�����ײ��
+[PASS] ���ײ���������þܾ�  �� û�й�ѡ�κ�������
+[PASS] �����ģ�ͬ�¼��ϲ�  �� 3:���� 3 ����ͬһ�¼�/ͬһ������������ı����뱣���˳ơ��������ƺ�������һ�£���ԭ˳������� / 1:
+[PASS] �����ģ��رպ󲻷ֶ�  �� 1 ��
+[PASS] �����ģ����ŵ�ͼ�ϲ�  �� 3:���� 3 ������ͬһ�ŵ�ͼ��Map001.json�����Ѱ���Ϸ�ڳ���˳�����У��뱣�����������ᡢ�˳�/�ƺ�/����һ�£�����ԭ˳����������� / 1:
+[PASS] �����ģ���ʾ�ʽ�������  �� 471 �ֽ�������
+[PASS] �����ģ������������  �� ��:���Ϥ褦 / ��:������ݤ���
+[PASS] ��ͼ��MapInfos ����  �� 1��ʼ�ޤ�δ� / 2��ħ����
+[PASS] ��ͼ���ļ�������
+[PASS] ��ͼ���Ӵ浵����ǰ��ͼ  �� 2
+[PASS] ��ͼ��ֻ��ָ����ͼ  �� 1/1
+[PASS] ��ͼ������������ͼ  �� 0/2
+[PASS] ��ͼ��������ͼ�Կɺ�������  �� ״̬�ɾ�
+[PASS] ��ͼ��������Χ  �� 1,2
+[PASS] ��ͼ����������ȱ��  �� 2,5
+[PASS] ��ͼ��������ͼβ  �� 2,5
+[PASS] ��ͼ��β��֮��Ϊ��
+[PASS] ���У��־û�����������Ϸ��  �� ��һ�� / �ڶ���
+[PASS] ���У�ɾ���־û�
+[PASS] ���У���ק����  �� 2,3,1,4
+[PASS] ���У�����Խ���ȡ  �� 2,3,1,4
+[PASS] ���У�����״̬�־û�
+[PASS] ���У���������  �� A2,A1,B1
+[PASS] ���У������ö�  �� A2,A1,B1,A3
+[PASS] ���У������õ�  �� A1,B1,A3,A2
+[PASS] ������ʷ��׷�����ȡ  �� T2,T1
+[PASS] ������ʷ����ʾ��Դ  ��   [�ֶ�] G �� T1����д���� ���
+[PASS] ������ʷ�����
+[PASS] ���У����ڱ߽�
+[PASS] ���ݣ�����ɷ�  �� 3->2 ɾ��1
+[PASS] ���У������ǩ
+[PASS] ���У�������  �� ������ �� ���루3 �ţ�
+[PASS] ���У���ʾ��״̬  �� ������ �� ���루3 �ţ� / ������
+[PASS] ��ͼ��ֻ��д���ŵ�ͼ  �� �Ѹ��� 1 ���ļ���1 ���ı������ݣ�20261225-235902-342caa��
+[PASS] ��ͼ����ͼ��д�ɻ�ԭ  �� �ѻ�ԭ 1 ���ļ�
+[PASS] ������ȡ��Ƭ��������  �� ħ����:2:����:���� �� ���� 2 �� �� �������Ա��� / ���ꥹ:3:����:���� �� ���� 3 �� / �����:1:ר������:ר������ �� ���� 1 �� �� �������Ա��� / ����:1:����:���� �� ���� 1 �� �� �������Ա���
+[PASS] ������ȡ�����ֵ���  �� ħ���� / ���ꥹ / ����� / ����
+[PASS] ������ȡ�������в���  �� ר������ �� ���� 1 �� �� �������Ա���
+[PASS] ������ȡ�����˳��ô�  �� ħ���� / ���ꥹ / ����� / ����
+[PASS] ������ȡ��ȥ�ذ�����  �� ħ���� / ���ꥹ / ����� / ����
+[PASS] ������ȡ��������
+[PASS] ������������ԭ��
+[PASS] ���������������ĺ��Դ�Сд
+[PASS] �����������մ���ʾȫ��
+[PASS] ����ɸѡ����Χ  �� global=1
+[PASS] ����ɸѡ��״̬
+[PASS] ����ɸѡ����������
+[PASS] ���뷶Χ��ȫ��
+[PASS] ���뷶Χ������Ϸ
+[PASS] ��������ķ�Χ
+[PASS] �����������
+[PASS] ���ã�ɸѡ�־û�  �� game/disabled
+[PASS] ���ﵼ�룺�ƻ�ͳ��  �� ����1 ����0 �ޱ仯1 ����1
+[PASS] ���ﵼ�룺����ʶ��
+[PASS] ���ﵼ�룺ֻ����ģʽ  �� ����1 ����1
+[PASS] ���� CSV��������������  �� ���ߡ�Hero | ħ��, ���ˡ�"Demon" King
+[PASS] ���� CSV����������  �� �� 3 �У��������㣨����Ҫԭ��/���ģ�
+[PASS] ������ȡ���ų����������  �� ħ���� / ����� / ����
+[PASS] ������ȡ��Ԥɨ�赥��ר��  �� normal=0 pre=1
+[PASS] ����������Ϸ��Ч  �� ����
+[PASS] ������������Χ  �� A=2 B=1 textB=?1?��ħ��
+[PASS] ���ﱸ��I/O���ԣ������������ͷź��д�ɹ�������Ԥ�������Ҳ����ļ�  �� directBlocked=True read=True/244ms write=True/246ms permReadThrew=True permWriteThrew=True intact=True
+[PASS] ����ˢ�£�MV ��Ϸ�ɰ�װ����  �� mv �� enabled
+[PASS] ����ˢ�£��� MV ��Ϸ��������  �� generic �� disabled
+[PASS] ����ˢ�£��л���Ϸ���� CanExecuteChanged  �� �¼����� 1
+[PASS] ����ˢ�£��л� MV ������  �� mv again �� enabled
+[PASS] æµ��Լ����ʼ�޳�������״̬����  �� Busy=False��BusyOwners=0��LegacyBusyDepth=0
+[PASS] æµ��Լ��ͬ�� owner ����õ���ö��������  �� BusyOwners=[x��x]
+[PASS] æµ��Լ���ͷŵ�һö��æ��ֻʣһö  �� Busy=True��BusyOwners=[x]
+[PASS] æµ��Լ���ظ� Dispose �ݵȣ���Ӱ��ʣ�����  �� Busy=True��BusyOwners=[x]
+[PASS] æµ��Լ�����һö�ͷź� Busy=false��NotBusy=true����ȷ���������İ�����  �� Busy=False��NotBusy=True��ProgressIndeterminate=False��BusyText=""
+[PASS] ��Լ���ݣ�����Լʱ��ʽ Busy=false ������Լ  �� Busy=True��BusyOwners=1��BusyText="��Լ�İ�"
+[PASS] ��Լ���ݣ���ʽ Busy true��false ����Լ��Ϊ true  �� Busy=True��BusyOwners=1��LegacyBusyDepth=0
+[PASS] ��Լ���ݣ���ʽ BusyText="" ������Լ�ǿ��İ�  �� Busy=True��BusyText="��Լ�İ�"
+[PASS] ��Լ���ݣ���Լ����ͷź������İ�������  �� Busy=False��BusyText=""
+[PASS] ��ʽǶ�ף�������һ����æ�ұ����İ������  �� Busy=True��LegacyBusyDepth=1��BusyText="A"��ProgressPercent=42
+[PASS] ��ʽǶ�ף����һ���˳��� Busy ���㡢�İ���ա����ȹ���  �� Busy=False��LegacyBusyDepth=0��ProgressPercent=0
+[PASS] ���ȱ�����Ψһ�����߿�д�� 55  �� ProgressPercent=55��ProgressIndeterminate=False
+[PASS] ���ȱ�������λ�����߲���ʱд 0 ���� 55  �� ProgressPercent=55��������=2
+[PASS] ���ȱ�������ȡ��Լ���ͷ��Ա��� 55  �� ProgressPercent=55��������=1
+[PASS] ���ȱ��������һ����Լ�ͷź� Busy=false��ProgressPercent=0  �� Busy=False��ProgressPercent=0
+[PASS] ���ȱ�����Ψһ������д 0 �ɹ�������æ  �� ProgressPercent=0��Busy=True��ProgressIndeterminate=True
+[PASS] ���ȱ�����Ψһ�������ͷź�ָ���æ  �� Busy=False��ProgressPercent=0
+[PASS] ���ȱ������������ʱ�� 0 ����������Ч  �� ProgressPercent=63
+[PASS] ���ȱ������������ʱ ResetProgress() ��ʽ�� 0  �� ProgressPercent=0��ProgressIndeterminate=True
+[PASS] ���ȱ��������ú��ͷ�һö��æ�ҽ���Ϊ 0  �� ProgressPercent=0��������=1
+[PASS] ���ȱ��������ó���ȫ���ͷź����  �� Busy=False��ProgressPercent=0
+[PASS] ���ȱ������������ʱ ReportProgress(50) ��Ч  �� ProgressPercent=50
+[PASS] ���ȱ�����ReportProgress(50) �� setter д 0 �Ա�����  �� ProgressPercent=50
+[PASS] ���ȱ������������ʱ ReportProgress(0) ������˵� 0  �� ProgressPercent=0��ProgressIndeterminate=True
+[PASS] ���ȱ��������泡��ȫ���ͷź����  �� Busy=False��ProgressPercent=0
+[PASS] ����ģ�⣺�����Լ�����Ҹ���ר�ý��ȶ���Ϊ 0  �� BusyOwners=[���¼��]��UpdateProgressPercent=0
+[PASS] ����ģ�⣺�������������Լ����  �� BusyOwners=[�������ذ�װ�����¼��]
+[PASS] ����ģ�⣺���ػص� ReportProgress(50) ��Ч�Ҳ����Ľ���ר���ֶ�  �� ProgressPercent=50��UpdateProgressPercent=0
+[PASS] ����ģ�⣺����Լ����ʱ������д 0 �������ؽ���  �� ProgressPercent=50
+[PASS] ����ģ�⣺�������Իص��ɻ��� 0 ��תΪ��ȷ������  �� ProgressPercent=0��ProgressIndeterminate=True
+[PASS] ����ģ�⣺���Ժ��ٴ� ReportProgress(50) �ָ�ȷ������  �� ProgressPercent=50��ProgressIndeterminate=False
+[PASS] ����ģ�⣺��ʽ Busy=false ������Լ�����ؽ���  �� Busy=True��ProgressPercent=50��������=2
+[PASS] ����ģ�⣺������Լ���ͷţ������Լ�������н���  �� Busy=True��ProgressPercent=50��BusyOwners=[���¼��]
+[PASS] ����ģ�⣺�����Լ����ͷţ����ȹ��㡢���������  �� Busy=False��ProgressPercent=0��BusyOwners=0
+[PASS] ����ˢ�£�����ʱ��ͨ !Busy ������á�Stop ����  �� CheckUpdate=True��FetchModels=True��Stop=False
+[PASS] ����ˢ�£���Լ�������ͨ !Busy ������á�Stop ����  �� CheckUpdate=False��FetchModels=False��Stop=True���¼�=1
+[PASS] ����ˢ�£����� 1��2 ���ظ�ˢ��Ҳ���ָ�����  �� �¼�=1��������=2
+[PASS] ����ˢ�£����� 2��1 �Խ����Ҳ��ظ�ˢ��  �� �¼�=1��������=1
+[PASS] ����ˢ�£�����ͷŻָ���ͨ !Busy ������ò����� Stop  �� �¼�=2��������=0
+[PASS] æµ��Լ�������������޳����߲�����״̬����  �� Busy=False��BusyOwners=0��LegacyBusyDepth=0��BusyText=""��ProgressPercent=0
+[PASS] DemoMv �Է�Ԥ��  �� �ä��ˡ��褦������
+���롿�ä��ˡ��褦������
+
+���δ�ˤ����ߤ�ס��Ǥ��롣
+���롿���δ�ˤ���ʿ��ס��Ǥ��롣
+
+Ԓ����
+���롿Ԓ����
+
+����ȥ��
+���롿����ȥ��
+
+���ɹ�������������Ŀ�еĿհ��
+[PASS] DemoMv ����ͬ�¼�����  �� �Է�һ�� �� Map001.json �� 4/4
+[PASS] DemoMv Ԥ����ȡ��
+[PASS] DemoMv ���α�����д��  �� �Ѹ��� 1 ���ļ���3 ���ı������ݣ�20261225-235904-bf51f9��
+[PASS] DemoMv �����󶨱��α���
+[PASS] DemoMv ���������ļ��ȶ�  �� 11 ���ļ�
+[PASS] RGSS �ű�����ȡ��  �� 2 ��
+[PASS] RGSS �ű����嵽 Main ֮ǰ  �� Intro,GTBoxCheats,Main
+[PASS] RGSS �ű���Դ��ɽ�ѹ
+[PASS] RGSS ���ף���װ  �� �Ѱ�װ RGSS ���׽ű���GTBoxCheats��F8 �����壩
+[PASS] RGSS ���ף��ű�����  �� ���/�б�/����/����
+[PASS] RGSS ���ף�ж�ػ�ԭ  �� Game.ini �Ѵӱ��ݻ�ԭ
+[PASS] RGSS ���ܰ���v3 ��д  �� 2 ���ļ�
+[PASS] RGSS ���ܰ�����װ  �� �Ѱ�װ RGSS ���׽ű������ܰ� v3����Data\Scripts.gtbox.rvdata2��F8 �����壩
+[PASS] RGSS ���ܰ���ԭ�ű�����
+[PASS] RGSS ���ܰ���ж�ػ�ԭ  �� ���ܰ��Ѵӱ��ݻ�ԭ��Game.ini �Ѵӱ��ݻ�ԭ
+[PASS] RGSS ���ף��ظ���װ��ж�����ܻ�ԭ  �� ���ܰ��Ѵӱ��ݻ�ԭ��Game.ini �Ѵӱ��ݻ�ԭ
+[PASS] RGSS XP���ű���װ  �� �Ѱ�װ RGSS ���׽ű���GTBoxCheats��F8 �����壩
+[PASS] RGSS XP�����ű�
+[PASS] RGSS XP��ж�ػ�ԭ
+[PASS] RGSS v1 ���ܰ�����д
+[PASS] RGSS VX�����ܰ���װ  �� �Ѱ�װ RGSS ���׽ű������ܰ� v1����Data\Scripts.gtbox.rvdata��F8 �����壩
+[PASS] RGSS VX�����ܰ�ж�ػ�ԭ
+[PASS] �ⲿ�ļ���CSV ʶ��  �� Csv 3 �� ��=source/translation
+[PASS] �ⲿ�ļ���CSV �����ڶ���  �� a, b
+[PASS] �ⲿ�ļ���CSV ��д����  �� ����һ��
+[PASS] �ⲿ�ļ���CSV δ�Ķ��б���
+[PASS] �ⲿ�ļ���CSV �Զ���������  �� key,text,����
+[PASS] �ⲿ�ļ���TSV  �� key��text������
+k1���ƥ��ȡ�����
+[PASS] �ⲿ�ļ���JSON �ݹ�ȡ�ַ���ֵ  �� 2 ��
+[PASS] �ⲿ�ļ���JSON ��д����������Ƕ��  �� {
+ "a": "���",
+ "b": 42,
+ "c": {
+ "d": "���褦�ʤ�"
+ }
+ }
+[PASS] �ⲿ�ļ���JSON Ƕ���ֶλ�д  �� Ƕ�� /c/d ���滻
+[PASS] �ⲿ�ļ���JSON ��������  �� 2 �� key=n1
+[PASS] �ⲿ�ļ���JSON �����д  �� [
+   {
+     "id": "n1",
+     "text": "���Ϻ�"
+   },
+   {
+     "id": "n2",
+     "text": "����Ф��"
+   }
+ ]
+[PASS] �ⲿ�ļ���JSON Lines  �� {"text":"һ"} | {"text":"��"} | 
+[PASS] �ⲿ�ļ���PO ����  �� 2 ��
+[PASS] �ⲿ�ļ���PO ��д  �� ����ע������������
+[PASS] �ⲿ�ļ������ı���������  �� 2 ��
+[PASS] �ⲿ�ļ������ı���д�����к�  �� ����һ��
+[PASS] �ⲿ�ļ���Shift-JIS �Զ�ʶ��  �� ����ˤ���
+[PASS] �ⲿ�ļ������ļ�����
+[PASS] �ⲿ�ļ�ҳ��������  �� 3 ��
+[PASS] �ⲿ�ļ�ҳ����Ϣ��  �� ��ʽ Csv �� 3 �� �� ԭ���С�source�� �� �����С�translation��
+[PASS] �ⲿ�ļ�ҳ�����ļ���ť����
+[PASS] �ⲿ�ļ�ҳ����������¶�ȡ  �� ֻд�����ĵ��У������ı���ԭ��
+[PASS] Godot pck��v3 ����  �� 3 ���ļ� �� Godot 4.6.0
+[PASS] Godot pck��v3 ������  �� msgid "hello" msgstr "" 
+[PASS] Godot pck��v3 md5 ��ȷ  �� MD5 һ��
+[PASS] Godot pck���滻��Ŀ���ش��  �� count=3 icon=7B [icon.png@0+7; locale/zh.po@16+30; project.binary@48+10]
+[PASS] Godot pck��v1 ����  �� 3 ���ļ� �� ƫ�ƻ�׼ ����
+[PASS] Godot pck��v2 ����  �� 3 ���ļ� �� ƫ�ƻ�׼ ���
+[PASS] Godot pck�����  �� 3 ���ļ�
+[PASS] Godot pck��Godot3 �� res:// ǰ׺����������������Ƿ�Ŀ¼��
+[PASS] Godot pck���ش���ỹԭ res:// ǰ׺  �� res://sub/a.txt
+[PASS] Godot pck����ʵ������ȡ�����������������ڣ�  �� E:\Other\Game\F95Zon\δ��\ponedec-pinkie\pone.pck
+[PASS] ��������������  �� �������http://127.0.0.1:64352
+[PASS] �����������/health  �� 167 �ֽ�
+[PASS] �����������GET /translate ���ش��ı�  �� ���롿����ˤ���
+[PASS] �����������/v1/chat/completions  �� 200 �� {"id":"gtbox-3","object":"chat.completion","created":1798214345,"model":"gtbox-echo","choi��
+[PASS] �����������/v1/models  �� 47 �ֽ�
+[PASS] �����������ȱ�������� 400  �� 400
+[PASS] �����������δ֪·�� 404  �� 404
+[PASS] ����������񣺼���  �� ������ 6
+[PASS] �����������ֹͣ
+[PASS] ����ʶ�������������
+[PASS] ����ʶ���������+������
+[PASS] ����ʶ�����ģ������֣�
+[PASS] ����ʶ��Ӣ��
+[PASS] ����ʶ�𣺶���
+[PASS] ����ʶ�𣺺���
+[PASS] ����ʶ�𣺴�����/����
+[PASS] ����ʶ�𣺴�����
+[PASS] ����ʶ�𣺷ֲ�ͳ��  �� ���� 2 �� Ӣ�� 1 �� ���� 1
+[PASS] �ظ�ɨ�裺����  �� 2 �飬��� 3 ��
+[PASS] �ظ�ɨ�裺������Ϣ  �� �������� 1/3 �� �ļ� Map001.json��Map007.json��Map009.json
+[PASS] �ظ�ɨ�裺ͳ��  �� �� 2 �� ���ั�� 3 �� �ɲ� 2
+[PASS] �ظ�ɨ�裺��������  �� ���� 2 �����漰 1 �飬1 ��û����
+[PASS] �ظ�ɨ�裺�ո����Ҳ����  �� ��� / ���
+[PASS] �ظ�ɨ�裺�ݵ�  �� �ڶ��β� 0 ��
+[PASS] �ظ�ɨ�裺ֻ��δ����  �� 1 ��
+[PASS] �������ģ����Էֲ�  �� ���� 3 �� Ӣ�� 2 �� ���� 1
+[PASS] �������ģ�����������ʾȫ��  �� 6 ��
+[PASS] �������ģ�ֻ��Ӣ��  �� 2 ��
+[PASS] �������ģ�ֻ������  �� 1 ��
+[PASS] �������ģ���������������  �� ����ͨ����Ӣ�ﲻͨ��
+[PASS] �������ģ�ȡ�����ƺ�Ӱ�췭��  �� Ӣ��Ҳ����
+[PASS] �������ģ�ɨ���ظ�ԭ��  �� 1 ���ظ� �� ��� 1 �� �� �ɲ��� 0 �����б���ظ��������������ʾ 200 �飩
+[PASS] �������ģ������ظ�����  �� �ظ����������� 0 ��������ԭ����û���ģ�
+[PASS] �������ģ�������Ч  �� ���� 1 �� / 1 ��
+[PASS] �������ģ�2 ��������  �� ���� 71ms �� ɸ���� 17ms �� ȡ�� 12ms �� ��ʾ 3000 �������� 3000��
+[PASS] �ظ�ɨ�裺2 ��������  �� 38ms �� 450 ��
+[PASS] ����޸���PO ������Ŀ����  �� 1 ����ֻӦʣ single��
+[PASS] ����޸���PO ֻ��Ŀ����  �� ������Ŀԭ������
+[PASS] ����޸������沢����ȫ  �� 4000 �����쳣 0 ��
+[PASS] ����ϲ�����ʵ��������汣��˫������  �� a-1,b-1
+[PASS] ����ϲ����󱣴�ʵ�������������  �� A
+[PASS] ����ϲ�����ʵ���ٴα����Ա���Է���Ŀ  �� a-1,a-2,b-1
+[PASS] ����ϲ���ͬ key δ�Ķ��ڴ治���Ǵ�����ֵ  �� shared=second-by-A keys=5
+[PASS] ����ϲ���ͬ key ���θĶ���ʤ���Ҳ�����ʵ������  �� shared=third-by-B keys=6
+[PASS] �����𻵣�Load ������ԭ�����  �� ���� 1 ��
+[PASS] �����𻵣����������������Ч�����ұ������  �� �ָ� 1 ������������ 2 ��
+[PASS] �����𻵣��ṹ�쳣��ֵ���Ͳ��ԣ����������  �� �ۼƸ��� 3 �ݣ��ڴ� 0 ��
+[PASS] ����޸���MV plugins.js ���� BOM ��ֻע��һ��  �� BOM=True ע��=1
+[PASS] ����޸���MV ж�غ��Ա��� BOM  �� BOM=True
+[PASS] ����޸�����ԭ��ռ���ļ�����  �� �ѻ�ԭ 0 ���ļ���1 ����ԭʧ�ܣ�www/data/Map001.json��Access to the path is denied.��
+[PASS] ������ȱ���ĵ���Ŀ����Ч  �� ��Ч 0 ��
+[PASS] ������ȱ���Ĳ����ԭ�Ĵ�ɾ��  �� ���ߤ΄�
+[PASS] ��������������  �� Ӣ����������
+[PASS] ����������Ϸ������ȫ��  �� ����Ӣ��
+[PASS] ����������ԭ�ӻ��������  �� bak=True �ض� 2 ��
+[PASS] ����������������ԭ�ļ�  �� ���� 2 ������Ŀ 0
+[PASS] ��������������ص�����  �� �б� 1 ��
+[PASS] ������ȱ������ʾ�İ�
+[PASS] ������ײ��ʱ�Զ���ռλ��  �� ԭ���ﱾ������?1?���������ţ���1��
+[PASS] ������ռλ����ʧ�ܱ�����  �� ��ʧ 1 ����Ӣ��
+[PASS] ���������ײ��ظ��滻  �� Ӣ����������
+[PASS] ��������ӳ�䲻����  �� ���ߤ�
+[PASS] ����������ǩ������������仯  �� 1dcb1ea9 / c6db4cd6 / 568bc64f
+[PASS] ��������ͻ���  �� ���� �� Ӣ��/��ʿ
+[PASS] �����������ж�  �� �������� / ���˲�����
+[FAIL] �����������������ֻ�����е���Ŀ  �� ������  / δ������ �����Ķ�
+[PASS] ����������ǰ������Ŀ  �� 1 ������
+[PASS] �����������ļ�¼���뷨  �� 1 ����������뷨����ʿ��
+[PASS] ��������ʷ����� 5 ��  �� 5 ��
+[PASS] �������Ļ�ԭֵ���ظ�����ʷ  �� 1 ��
+[PASS] �������ܷ��־��뷨����  �� �� 2 �����Ļ����þ��뷨�����Ե㡸�滻���뷨��һ���Ըĵ�����������ȣ�
+[PASS] �����������滻���뷨  �� Ӣ������ / Ӣ�ۺ�ǿ��Ӣ������ / ����
+[PASS] �������滻ǰ������Ŀ  �� 1 ������
+[PASS] �������滻����ʾ��ʧ  �� ����
+[PASS] �������滻�ɳ���  �� ��ʿ���� / ��ʿ��ǿ����ʿ����
+[PASS] �����룺������ԭ�Ŀ�������ʧ  �� ?G1?��?G2?��?G3?���Ĥ���?G4??G5?��
+[PASS] �����룺��ԭ��ԭ��  �� \N[1]��%2��<br>���Ĥ���&#160;\C[3]��
+[PASS] �����룺ʶ���ж��ٸ�  �� 5 ��
+[PASS] �����룺��ʧ�ܱ�����  �� ��ʧ 1 ��
+[PASS] �����룺��ʧʱ��ԭλ�û���  �� ���� 1 ����λ�� 0 �� 0
+[PASS] �����룺��ͨ�ı�����  �� ����ˤ��ϡ����ߤ衣
+[PASS] �����룺HasControlCode
+[PASS] �����룺���������ӻ�ԭ  �� Ӣ�ۤ�\N[1]���ؤ�
+[PASS] �����룺����������ԭ������  �� ���롿Ӣ�ۤ�\N[1]��%2����
+[PASS] ������Ѳ��ֻ��û��ʵ��  �� 1 �������� u1��Ӣ��
+[PASS] ����������һ�ξͼ�һ��  �� ���� 1��token 1 ��
+[PASS] ����������һ������  �� Ӣ�ۤ�Ӣ�ۤ�Ӣ��
+[PASS] ���������������ͻ  �� 0 ��
+[PASS] ����������/����Ϸ��ͻ�ܼ��  �� 1 ��
+[PASS] ������������ͻ�������Ϸ����  �� ���� 1 ����������ǡ�Ӣ�ۡ�
+[PASS] ��������ЧԤ������  �� ������ ��1����?G1?�˹��ģ���ԭ Ӣ�ۤ�\N[1]�˹��ģ����� 1�������� 1
+[PASS] ������������ʾѲ����  �� 1 �����ĵ�����û��ʵ���漰 1 �����
+[PASS] ������ֻ����δ��ʵ��  �� ���롿Ӣ�ۤ����� / Ӣ�ۺ�ǿ / ��������
+[PASS] ������ȡ������/��������  �� ���ꥹ=������ħ����=�������� 3 ����ѡ
+[PASS] ������ȡ������������ͺʹ���  �� ���� �� ���� 2 �� �� 2 �θ�����
+[PASS] ���﷭�룺������������  �� �������� 2 �������� 1 ������������/�������������ߡ����롿���ߣ�����������
+[PASS] ���﷭�룺overwrite ���ط���������  �� �������� 3 �������������롿����
+[PASS] ����ǿ�Ƹ��ǣ��滻ԭ��  �� Ӣ�ۤ�ħ�����ˤ򵹤����������أ��滻 2 ��
+[PASS] ����ǿ�Ƹ��ǣ�û���оͲ���  �� ����û������
+[PASS] ����ǿ�Ƹ��ǣ����������Ҳ��Ч  �� ���롿Ӣ�ۤ�����
+[PASS] ����ǿ�Ƹ��ǣ������İ�  �� ǿ�Ƹ��ǣ��� / ǿ�Ƹ��ǣ���
+[PASS] ɨ�����ʣ�����ѡ  �� 3 ����ʾ�� ���ꥯ���`(ר������)�����ꥹ(����)��ħ����(����)
+[PASS] ɨ�����ʣ��Զ�չ����ѡ��  �� IsExpanded=True
+[PASS] ɨ�����ʣ���������ʾ����  �� ��ѡ��3 ��
+[PASS] ɨ�����ʣ���ѡ������  �� ���ꥯ���`=ר�����ʡ����ꥹ=������ħ����=����
+[PASS] ��������������������������Ȼ���б����˵��������û��Ӧ��  �� ����=""���б� 0 �� 1
+[PASS] ������������Ĭ�����ã�ֻ��ԭ��û����ʱ������Ч��  �� Enabled=True
+[PASS] ������������֪ͨ����ȥ����+�༭  �� �¼����� 1 ��
+[PASS] ������ֻ��ԭ��û����ʱ�������滻  �� ActiveFor ��û����������Ŀ
+[PASS] �������嵥��Ϊ��  �� 1 ��
+[PASS] �������������������ֻ��ʾ�Լ�����Ŀ  �� ����Ϸ=[����] ͨ��=[ħ��]
+[PASS] ������tab ��������  �� ����Ϸ���1�� / ͨ�����1��
+[PASS] ���������ĸ�ҳ�����ʹ���ĸ�������  �� ����Ϸҳ��'selftest-tabs'��ͨ��ҳ��''
+[PASS] rpa����������  �� �汾 3.0��8 ����Ŀ
+[PASS] rpa������չ������  �� game/script.rpy��game/extra.rpy��game/split.rpy
+[PASS] rpa���ܶ�����Ŀ���ݣ�ƫ��Ҫ��� key��  �� label start:
+[PASS] rpa�������Ŀ¼  �� ��� 2 ���ļ������� 1 ��
+[PASS] rpa����Ƭ��Ŀ���Ϊ���ɽ��  �� Split=True CanExtract=False
+[PASS] rpa������Ƭ��Ŀ����ȷ����������ز�Ƭ��  �� �� NotSupportedException
+[PASS] rpa����Խ/����·����Ŀ���Ϊ���ɽ��  �� ../evil.txt��/abs-evil.txt��C:/drive-evil.txt��game/../../evil2.txt
+[PASS] rpa�������������Щ��Ŀ����д��Ŀ¼�⣩  �� ������game/split.rpy��../evil.txt��/abs-evil.txt��C:/drive-evil.txt��game/../../evil2.txt
+[PASS] rpa����������ȷ����  �� �� InvalidDataException
+[PASS] Ren'Py��ɢװ .rpy û��ʱ�� .rpa ����ȡ  �� 3 ��������ħ����1 ��
+[PASS] Ren'Py���鵵������Ŀ·���� |���鵵ֻ��������д .rpa��  �� archive.rpa|game/script.rpy
+[PASS] Ren'Py����ʾ�鵵ֻ���������� GTBox ���ǲ�  �� �� 1 ���ű��ڹ鵵����˶�δ洢��GTBox ֻ֧�ֵ��Σ������������Ƚ����ɢװ .rpy ����ȡ����
+[PASS] Ren'Py�����г��鵵��� .rpyc  �� 3 �� .rpy / 1 �� .rpyc
+[PASS] asar����������  �� 5 ���ļ���package.json��main.js��game/levels/test.json��game/ranch/scenes.json��game/i18n/zh/levels/test.json
+[PASS] asar���ܶ�����Ŀ����  �� {
+[PASS] asar�������Ŀ¼  �� ��� 3 ���ļ�
+[PASS] asar���ش������Ŀ�����䡢�����Ѹ�  �� 5 ����Ŀ����������=True
+[PASS] asar��δ�滻����Ŀ���ֽڱ���  �� package.json ���� 55
+[PASS] asar��ʶ��Ϊ Electron  �� electron / ��⵽ Electron �� app.asar
+[PASS] asar��ֻ��ȡ game/**/*.json������ i18n �� package.json��  �� 2 ���ļ� �� 6 ����������The lamp is turned down low. | She lies on her side. | A quiet morning in the valley.
+[PASS] asar����д�أ�CanPatch=true��  �� CanPatch=True
+[PASS] Electronģ��UI����ȡinnerHTML���ı���̰�ť��ǩ��Continue/Support��  �� A GAME BY DEV �� v0.38.2 | Thank you for playing! | Sunmeadow Ranch is made by a solo developer. Every update,\n and more. | Follow the development on Patreon to see the updates. | Support on Patreon | Continue
+[PASS] Electronģ��UI����δ������ֵ/��ʽ��������ǩ��������  �� 6 ��
+[PASS] Electronģ��UI��ֻ�� JS �ַ������������� HTML ���� id="app" �۽��ɼ� ${id}  �� Welcome | Hello Guest
+[PASS] Electronģ��UI����ע����ľɸ�ֵ��������ʵ����  �� A GAME v0.38.2
+[PASS] Electronģ��UI����ע����ľɸ�ֵ��������ʵ����  �� Build v4.5.6
+[PASS] Electronģ��UI�����и�ֵ���ַ��������Կ���  �� Build v0.38.2
+[PASS] Electronģ��UI��HTML ʵ��ֻ���ν��루&amp;lt;��&lt;��&lt;��<��  �� Use &lt;b&gt; to make bold | Use <b> now
+[PASS] asar��д�سɹ�����Ϸ�ļ��Ѹ���  �� �Ѹ��� 1 ���ļ���1 ���ı������ݣ�20261225-235924-d6568a������������=True
+[PASS] asar��д��ǰ�б���  �� ���� 20261225-235924-d6568a
+[PASS] asar��д�غ����ǺϷ� asar �� i18n δ����  �� i18n ��Ŀ����
+[PASS] Electron���ӽ�����--remote-debugging-port=9333/�ո�9444/��Сд/����/���ȡ���0/65536/����/�Ƿ�/��ֵ/ȱʡ��null  �� parser matrix
+[PASS] Electron���Ӻ�ѡɸѡ��ֻͬexeȫ·��+��--type�ӽ���+��Ч��ʽ�˿ڣ�����exe/�޶˿�/=0/�ӽ���ȫ����  �� ��ѡ=2 [11:9333,16:9444]
+[PASS] Electron����Ŀ��У�飺����ws�˿�+��ϷĿ¼file/loopback http/Electron app://ͨ������loopback/��˿�/Ŀ¼��file/Զ��http/about�ܾ���AdoptedExistingֹͣ����ɱ  �� file=True,http=True,app=True,wsHost=False,wsPort=False,page=False,remote=False,blank=False
+[PASS] Electron�رչ�����ȷ�ϣ�startFailed(adopt/normal)ʧ��̬=����ʧ��/δ����CDP/������������Ķ��Ҳ�����Ϸ��������У�startFailed=false(adopt/normal)ԭ�����ֲ���  �� ����ʧ�ܣ���ǰδ���� CDP ���ӣ�Ҳ���������������Ķ��κ���Ϸ���̡� |  | ȷ���ر�������������
+[PASS] Electron���ɸ�����ϣ�ͬexe����=3�������ӽ���/��exe����unsafe��ַ=1��port0=1����ѡ=0��ԭ�����ȼ�unsafe>port0>�޶˿�>δ��⵽���޶˿�ԭ�ı���  �� diag=same3/unsafe1/invalid1/cand0
+[PASS] Godot����д�������� .pck  �� 4 ����Ŀ
+[PASS] Godot���ļ�����ܵ� pck ����ȷ˵��ԭ��  �� ��� pck ���ļ����Ǽ��ܵģ�����ʱ���˼�����Կ����GTBox û����Կ��������������ļ��б��ֻ����Ϸ�������ṩ���ⲻ�Ǹ�ʽ�汾���⣬�������������ܡ�
+[PASS] Godot�����ϳ� exe ĩβ��Ƕ�� pck  �� embedded=True, ��Ŀ 4
+[PASS] Godot����ȡ�� JSON �԰�������ƾ���  �� The lamp is turned down low. | She lies on her side. | Start Game | Resume control of the player.
+[PASS] Godot������ i18n ���ı�������Ŀ¼  �� pck|game/dialogue.json��pck|game/strings.res
+[PASS] Godot�������������İ�  �� The lamp is turned down low. | She lies on her side. | Start Game | Resume control of the player. | Short UI
+[PASS] Godot���ı���Ŀ��д�أ�CanPatch=true��  �� CanPatch=True
+[PASS] Godot��ʶ��Ϊ godot  �� godot
+[PASS] Godot��JSON ��Ŀд�سɹ�  �� �Ѹ��� 2 ���ļ���2 ���ı������ݣ�20261225-235924-24e446��
+[PASS] Godot��.scn/.res �����滻�ɹ������Ȳ��䣩  �� �����ģ����� 64/64
+[PASS] Godot���������Ļᱻ����������  �� �� 1 �� .scn/.res ���ı�ԭ�ĳ���UTF-8 �ֽڣ��������滻�Ų��£�����������Щֻ�ܿ��ؽ���Դ������̫�ߣ��ݲ������� | ���ö����滻��д .scn/.res ��� 1 ���ı������Ȳ��䣬���ಿ�ֲ��ո񣩡� | ���ش�� game.pck������ 2 ���ı��ļ��������ݣ�20261225-235924-24e446��
+[PASS] Godot��д��ǰ�б���  �� ���� 20261225-235924-24e446
+[PASS] ��ԭ���������ܽ�����  �� ���� 2 ���ļ�
+[PASS] ��ԭ�����ܵ��� zip  �� 2 ���ļ���1307 �ֽ�
+[PASS] ��ԭ����Ĭ��gameģʽ�±�����<root>\.gtbox\patch-backups��PortableRestoreKit.ExportͬԴ�����ɹ�����  �� id=20261225-235924-e9a9b3 dir=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-portable\game\.gtbox\patch-backups\selftest-portable-kit\20261225-235924-e9a9b3 exported=2
+[PASS] ��ԭ��������Ŀ¼�ָܻ�ȫ��ԭ�ļ�  �� �ָ� 2 ���ļ�������һ��=True
+[PASS] ��ԭ�����������Ϸ����ʱ��  �� ��Я���� / 2 ���ļ�
+[PASS] ��ԭ�����ô��ļ�����ȷ����  �� �� InvalidDataException
+[PASS] Unity��LZ4 ����루����������  �� 11 �ֽ�
+[PASS] Unity��UnityFS ͷ����  �� 2 �飬ѹ��=0��Unity 6000.0.71f1
+[PASS] Unity�����ܽ����  �� 38/25
+[PASS] Unity����ȡ������䡢������������  �� The rain falls on the old station.
+[PASS] Unity��ʶ��Ϊ unity  �� unity
+[PASS] Unity��ֻ����Ӧ�ò�����Ϸ�ļ���  �� Unity ��д�ػ�ûʵ�֣����û�иĶ��κ���Ϸ�ļ����������л���ԴҪ�������ƫ�ƣ����պܸߣ�
+[PASS] Unity��levelN �� TMP ���ı��������ı���ȡ�ұ����ǩ  �� �� 9 ��
+[PASS] Unity���� UI ��������NEW GAME/Continue/Display Mode:/SCENE GALLERY/SETTINGS��  �� SCENE GALLERY | SETTINGS | Orc pair | wet floor | NEW GAME | Continue | Display Mode:
+[PASS] Unity��TMP��Shader ����/����/������/ID ����������
+[PASS] Unity���ظ�ԭ��ȥ�أ���ʵ����/�����Ա���  �� wet floor��1���� 9 ��
+[PASS] Unity��ʱ��:˵����:̨�� �Ի��ű�������ͨ��ǿ�գ�������ʾ��������
+[PASS] Unity����խ�������������ʵ�̾�/UI/�԰�/��ǩ 17 ����level ������
+[PASS] Unity����խ���������ԭ����/����/����ĸ/��������Թ��ˣ�level ������
+[PASS] Unity����խ����������� 17 ����ԭ�����Թ��ˣ�assets ·����  �� ȱ����: ��©����: 
+[PASS] Ren'Py��.rpyc �����ܽ���������ı���  �� 3 ��
+[PASS] Ren'Py�����Ķ԰�����ȡ  �� ���������ˡ� | ���������ʯ�����ϣ�����������ö������졣 | The rain falls on the old station.
+[PASS] Ren'Py��Ӣ�Ķ԰�����ȡ
+[PASS] Ren'Py�������·��������  �� ���������ˡ� | ���������ʯ�����ϣ�����������ö������졣 | The rain falls on the old station.
+[PASS] Ren'Py���������ܴ�ɢװ .rpyc ��ȡ  �� 3 ��
+[PASS] Ren'Py��.rpyc ��ȡ��Ϊֻ����Դ  �� �ű��� .rpyc����������ֻ����ȡ�������� GTBox ���ǲ㡣
+[PASS] Ǩ�ƣ���Ŀ¼�ܱ�ʶ��Ϊ data  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-migration\�ɵ���\data
+[PASS] Ǩ�ƣ���Ŀ¼�ж���ȷ
+[PASS] Ǩ�ƣ�����/���/��Ŀ��������  �� 3 ���ļ���76 �ֽ�
+[PASS] Ǩ�ƣ���־���������治��
+[PASS] Ǩ�ƣ������������ļ����ظ����� 0 ����  �� �ڶ��ε��� 0 ����settings ���� {"ProviderId":"openai","Concurrency":6}
+[PASS] ����ǰ�ᱸ�������ļ�  �� (��ǰû�� settings.json������)
+[PASS] ��죺ʶ��ԭ��=����  �� �� 23 ������
+[PASS] ��죺ʶ����ȫ�ظ�
+[PASS] ��죺ʶ��ͬԭ�Ķ����ĳ�ͻ  �� SameAsSource��Unused��SuspiciousModelOutput��TooLong��NoLetters��EmptyTarget��ControlChars��DuplicateSame��DuplicateConflict��ShadowedByLonger
+[PASS] ��죺ʶ��û������
+[PASS] ��죺ʶ��̫��
+[PASS] ��죺ʶ����Ʒ�
+[PASS] ��죺ʶ������ģ�����
+[PASS] ��죺ʶ������/����
+[PASS] ��죺ʶ�𱻳����︲��
+[PASS] ��죺�հ�ԭ�ı�����  �� ��Ӧ�ó��ֿ�ԭ�ĵ�������
+[PASS] ��죺�����ܶ�  �� ������ 23 �����⣺
+
+[PASS] CSV�����������в��ܶ���  �� 1 �������� 0
+[PASS] CSV���� 5 ���ļ����ܵ���  �� 1 �������� 0
+[PASS] ��죺���������Ѵ���  �� AuditGlossaryCommand
+[PASS] ��죺���� CSV �б�ͷ����  �� ԭ��,����,����,���ض�,˵��,���÷�Χ,����,����,����
+
+[PASS] �ʱ߽磺Cat ������ Category�������ж����� Cat  �� Category and è.
+[PASS] �ʱ߽磺Ĭ�ϲ����ִ�Сд�������� cat Ҳ������  �� è
+[PASS] CJK������Ҫ�ʱ߽磬�����ھ���Ҳ����  �� ��ʿ������
+[PASS] ��һ����ȫ�����������а���ı�  �� ���ұ�
+[PASS] ���ȼ�������Ϸ��Ŀ������ȫ�֣���ʵ���Ƿ��ģ�  �� ����
+[PASS] ���ȼ��������Ϸ����ȫ����Ŀ  �� Ӣ��
+[PASS] ���ȼ�����������Ŀ���������и����δ������Ŀ  �� ����
+[PASS] ԭ��=���ģ�������ǿ�Ƹ���  �� Sword
+[PASS] �����ͬ��Χ�ظ�/ԭ��=����/�����ı�ͣ�ã��緶Χ����������  �� Empty����Hero��Ӣ�ۣ�King��������Sword��Sword
+[PASS] ������ɳ������������ã�  �� 4 ���ѻָ�
+[PASS] ���룺������Ŀ��������  �� �������� 1������ 0
+[PASS] ���������������������  �� CleanupGlossaryCommand,UndoCleanupGlossaryCommand,SetGlossaryLocked
+[PASS] ��������������ͨ��
+[PASS] ����������/���ͱ���
+[PASS] ���������б���
+[PASS] ��ѡ��minCount=1 ���г�ֻ���� 1 �εĴ�  �� 1 ���ż� 4 ����2 ���ż� 2 �������ꥹ��3���������1�����ե����1���ܥ֡�2
+[PASS] ��ѡ��minCount=2 ֻ����� ��2 �ε�  �� ���ꥹ��3���ܥ֡�2
+[PASS] ��ѡ������ʱ����Ϊ�ա�Ĭ��ͣ�á���Դ=��ѡ������=����  �� Target=����Enabled=False Origin=��ѡ Category=����
+[PASS] ��ѡ���������ľ�����  �� Enabled=True Target=����
+[PASS] ��ѡ��ͬ�����ظ�����  �� 2 ��
+[PASS] ��ѡ������ӳ��
+[PASS] ��ѡ������Ϸҳ���� �� �鱾��Ϸ����������ʾ�ڱ���Ϸҳ  �� GameId=��selftest-candidates-game���ɼ�=True
+[PASS] ��ѡ��ͨ��ҳ���� �� ���ȫ��  �� GameId=����
+[PASS] ��ң���һ����ȫ��/��ո�/����  �� Hello world!
+[PASS] ��ң�ֻ����Ч���ģ��ҹ�һ��ȥ��  �� 1 ����Press any key
+[PASS] ��ң����ܴ��ܶ�  �� 1 ��
+[PASS] ��ң�ע��ű�������ȷ  �� 2092 �ַ�
+[PASS] ��ң�������������Զ˿ڡ���ȥ���� ELECTRON_RUN_AS_NODE  �� --remote-debugging-port=12345
+[PASS] ��ң���������ж˿�  �� 64409 / 64410
+[PASS] ��ң����������  �� LaunchOverlayCommand,ExportOverlayPackageCommand,StopOverlaySession
+[PASS] ·��B���ܰ� textKeys ������ units  �� units 3 / ԭ�� 3 / δƥ�� 0
+[PASS] ·��B���� JSON �ṹ��ȷ��format/version/units ��ԣ�  �� 350 �ַ�
+[PASS] ·��B��index.json ��ע�����ǵı���ظ�ע�᲻�ظ��ӣ�  �� 2 �ű�
+[PASS] Twine��JS �ʷ��ܿ������/ģ�崮  �� hello there | second one
+[PASS] Twine��JS �ַ���ת������  �� ����\"��'б��\\����\n
+[PASS] Twine����ȡ passage �İ���ű��ַ���  �� 5 ����The Depot / You made it through the night. / Go north / Welcome to the wastes, traveler. / This line comes after a regex.
+[PASS] Twine�����ĺ����� <script> �Ķ��������������  �� ���� Inline �ﺬ���� <script>/<style>��Ϊ��ȫ���û�и�д
+[PASS] Twine��д�غ�ṹ��á���������  �� 3 �� / �Ѹ��� 1 ���ļ���3 ���ı������ݣ�20261225-235942-a220d0��
+[PASS] Twine��������ϳ����ļ� HTML  �� ��⵽ Twine/SugarCube ���ļ� HTML
+[PASS] Twine���ؼ��ַ�����ѡ����/class/�¼�/����/ö�٣�������ȡ  �� 2 ����Safe prose here. / Welcome to the wastes, traveler.
+[PASS] Twine����ȡժҪ��˵�������˴����ַ���  �� Twine��SugarCube 2.37.3����passage �İ� 1 �����ű��ַ��� 1 �������� 0 ����Ƭ���ı� 0 �������� 4 ���ؼ�/�����ַ�����ѡ����/class/�¼�/���������� 2 ��
+[PASS] Twine��д��ʱ�����ؼ��ַ���������ĿҲ��ȫ��  �� �滻 1 ��
+[PASS] Twine����2��$qa(...) ѡ����������ȡ  �� Safe prose. / The road is long, traveler.
+[PASS] Twine����2���������������Ϊ�����������������  �� Safe prose. / The road is long, traveler.
+[PASS] Twine����2���������İ���Ȼ��ȡ  �� Safe prose. / The road is long, traveler.
+[PASS] Twine����2��д�������ؼ�����ֻ�滻���İ�  �� �滻 1 ��
+[PASS] Twine Ƭ�Σ��ı��ڵ����ȡ�����������  �� Safe prose. / Got it / A real sentence to translate.
+[PASS] Twine Ƭ�Σ����İ���Ȼ��ȡ  �� Safe prose. / Got it / A real sentence to translate.
+[PASS] Twine Ƭ�Σ�ֻ�滻�ı�����������Բ���  �� �滻 2 ��
+[PASS] ����ȥ�أ�����û��͸���ͬһ�ݣ����½�Ŀ¼��  �� m1=20261225-235942-fffdeb m2=20261225-235942-fffdeb ����=True ����=1
+[PASS] ����ȥ�أ�blob ֻ��һ��  �� blob ��=1
+[PASS] ���ݣ����ݱ��˻��½�һ�ݡ��� blob ����  �� ����=2 blob=2
+[PASS] ����ȥ�أ�ȥ�غ�ı���������ȷ��ԭ  �� �ѻ�ԭ 1 ���ļ� | ����=hello
+[PASS] ����ͳ�ƣ�������ȥ�ش�С��ȷ  �� 2 �� �� ȥ�غ� 13 B�����嵥 770 B��
+[PASS] ����ɾ����δ�����õ� blob �����գ��������Կ���  �� ɾ��=True ����=1 blob=1
+[PASS] ����ɾ����ʣ�µı��ݻ�ԭ����  �� �ѻ�ԭ 1 ���ļ�
+[PASS] ���ݼ��ݣ��ɸ�ʽ��files/ Ŀ¼�����г�����ԭ  �� ���г� | �ѻ�ԭ 1 ���ļ�
+[PASS] ������գ���Ŀ¼ɾ��  �� cleared=True
+[PASS] ���ݰ�ȫ��������ԭ��Ȼ�ɹ�  �� �ѻ�ԭ 1 ���ļ�
+[PASS] ���ݰ�ȫ��blob ȱʧʱ��ԭ������ʧ��  �� ok=False | �ѻ�ԭ 0 ���ļ���1 �������ļ�ȱʧ
+[PASS] ���ݰ�ȫ��blob �������嵥����ʱ����д��  �� blob ����=8 ����=8 �±���=20261225-235942-a8b89b
+[PASS] ���ݰ�ȫ��ͬ������ blob ����ȥ�ظ��ã���д�󱸷ݿɻ�ԭ  �� ��д=True �±���=20261225-235942-804166 ok=True | �ѻ�ԭ 1 ���ļ�
+[PASS] ���ݰ�ȫ�����嵥����ͬ������ blob ǰ��У�鲢��д  �� m5=20261225-235942-dd382f m6=20261225-235942-87f348 ok=True | �ѻ�ԭ 2 ���ļ�
+[PASS] ���ݰ�ȫ���嵥��ʱ������ blob  �� ����ǰ=2 ���պ�=2
+[PASS] ���ݰ�ȫ���嵥 Id ��Ŀ¼��һ�µ���Ŀ���б���ԣ�����¶���� Id��  �� �б� Id=[20261225-235942-87f348,20261225-235942-dd382f,20261225-235942-804166,20261225-235942-a8b89b,20261225-235942-806daf] rogue ����=True
+[PASS] ���ݰ�ȫ���Ƿ� backupId ��ɾ��/��ԭȫ���ܾ���Ŀ¼������  �� delete ����=[] restore ����=[] ������=True
+[PASS] ���ݰ�ȫ�������� blobs������Сд���壩����ɾ��/��ԭ��blob Ŀ¼�뱸��������  �� delete ����=[] restore ����=[] blob Ŀ¼=True blob ��=2 ������=True
+[PASS] ���ݲ��������д��� + ����ѭ��ȫ�����쳣���  �� �ɹ����� 60/60���쳣 0 ��
+[PASS] ���ݲ���������ѭ�����嵥ֻ��������ɹ��ı��ݣ��ɱ�����ɾ�������ļ������룩  �� �嵥 60 �ݣ��ɹ����� 60 ��
+[PASS] ���ݲ�����ÿ�����سɹ��ı�������ܻ�ԭ�������뵱ʱһ��  �� �����ԭ��֤ͨ�� 60 ��
+[PASS] ���ݲ�������������ļ�λ�ڱ��ݸ��Ҳ����뱸���б�  �� ���ļ�=True
+[PASS] MZ ��ȡ��101 ��˵��������parameters[4]������ȡ  �� Ƭ����=6 ˵������=True
+[PASS] MZ ��ȡ��406 ���������б���ȡ  �� ��������=True
+[PASS] MZ ��ȡ��405 ���ٶ����ֲ��ᱻ�����İ�  �� �Ƿ��������Ƭ��=False
+[PASS] MZ ��ȡ��ֻ�� 4 �������� 101��MV ��̬��������˵������  �� MV ��̬δ����ȡ=True
+[PASS] MZ ��д��˵��������������ֶ�д��ȥ��  �� �Ѹ��� 2 ���ļ���6 ���ı�
+[PASS] MZ ��д��405 �Ĳ�����������/��������  �� parameters=2,false
+[PASS] ����ʱ�ʵ䣺ֻ���ѷ������Ŀ  �� ����=3
+[PASS] ����ʱ�ʵ䣺������ȷƥ��  �� ��ã����ˡ�
+[PASS] ����ʱ�ʵ䣺�հ�/ȫ�ǹ�һ������ƥ��  �� ok
+[PASS] ����ʱ�ʵ䣺���Ӽ����ף���䷭����ƴ��  �� ��һ�䡣�ڶ��䡣
+[PASS] ����ʱ�ʵ䣺û���оͱ���ԭ��  �� ok
+[PASS] ����ʱ�ʵ䣺���ľ��ӱ�ҳ���ʱ�������滻  �� ϵͳ����ӭ������ð���ߡ�����
+[PASS] ����ʱ�ʵ䣺���зֶ�����ƥ��  �� ��һ�У��룩��\n�ڶ��С�
+[PASS] ����ʱ�ʵ䣺���ո�ļ���������ƥ�䣨�������ˣ�  �� xx Skip hint yy
+[PASS] ע��ű��������ʵ䡢���ء�MutationObserver  �� �ű� 46653 �ַ�
+[PASS] ע��ű���MV/MZ ���油��ֻ����Ҫʱ���ϣ�drawText/drawTextEx��  �� �����ű� 46652 �ַ�
+[PASS] ע��ű���MV ��Ϣ������/raw/bySentences ��װ�����ָ���ڴ���  �� ��Ϣ����װ ok
+[PASS] ��̬�����ܷ��� index.html ����Ŀ¼�ļ�  �� index=34B js=10B
+[PASS] ��̬���񣺲����ڵ��ļ����� 404  �� NotFound
+[PASS] ��̬���񣺶˿������ֻ��������  �� http://127.0.0.1:64416/
+[PASS] �����滮��Twine �� file:// ֱ��  �� WebFile file:///H:/File/DeepSeek/GTBox/src/GTBox.App/bin/Debug/net10.0-windows10.0.19041.0/data/selftest-runtime/twine/g.html
+[PASS] �����滮��MV �ҵ� www Ŀ¼�߾�̬����  �� StaticHttp H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-runtime\mv\www
+[PASS] �����滮��Unity ȱ exe ʱ��ȷ��ȱ exe��������˵��֧�����棩  �� �Ҳ�����Ϸ exe���޷������Ƕ��
+[PASS] �����滮��Electron �� CDP ���ӣ�����Ƕ�룩  �� CdPAttach Electron���� GTBox ����� CDP ����ע�루��Ϸ���ڶ�����
+[PASS] Electron�����õ� 1024~65535 �Ŀ��ж˿�  �� 64420
+[PASS] ����ҳǩ�������۵�����л� 170 ? 0  �� 0 / 170
+[PASS] ����ҳǩ�������۵���� 220 ? 34  �� 34 / 220
+[PASS] ����ҳǩ��WebView2 ������ʱ�пɶ������İ�  �� WebView2 �����ã���ʼ��ʧ�� ���Կ��á���ȡ �� ���� �� ��д����
+[PASS] �����滮��ԭ�������ߴ���Ƕ�루������д�أ�  �� Embed ԭ�����棺����Ƕ�� GTBox��Ren'Py �߹ٷ����ǲ㣬���������ǰд�أ�
+[PASS] ���룺��Ԥ���ļ���Ŀ�������� key  �� 2 �������� Hello there, traveler. / The road is long.
+[PASS] ���룺ԭ��һ��ʱȫ��ƥ��  �� ���� 2 ��
+[PASS] ���룺�հ�/ȫ��ǲ���Ҳ��ƥ�䣨��һ�����ף�  �� ���� 2 �� | ��ã����ˡ� / ·�ܳ���
+[PASS] ���룺�Բ���ʱ��ʵ���� Unmatched  �� ���� 0 ����1 ��ûƥ�䵽��ԭ�ı��Ĺ�����
+[PASS] ���£�VBS ������ô�����ʽ 0 ���� cmd  �� Set sh = CreateObject("WScript.Shell") / sh.Run "cmd /c ""H:\Game\Other\GTBox\data\updates\apply-update.cmd""", 0, False / 
+[PASS] ���£��� wscript.exe ���������������̨���ڣ�  �� wscript.exe //nologo "H:\Game\Other\GTBox\data\updates\apply-update.vbs"
+[PASS] ���£�����·���� VBS Unicode �����������룬cmd �ű�������ִ� ASCII  �� ascii=True scriptEnv=True/True vbsEnv=True/True/True vbsSetup=True vbsApp=True
+[PASS] ���£���װʧ�ܻ�д RC ���ʱ�������ض����֮���пո񣬱��� 5> �� cmd ������ض���  �� rc-echo-spacing
+[PASS] ���µȴ���ֻ�ȵ�ǰ PID �� %APP%\GTBox.exe ����·����������������ȫ��ͬ�����̣��ɵ��ü��ݣ�  �� cim=True pathEq=True globalNameWait=False pidEnv=True
+[PASS] ���µȴ�����ʱд FAIL_TIMEOUT �����ǲ����ط��㣬���󱨳ɹ�  �� timeout-marker + rc10 + pid-fallback
+[PASS] ��ȡ�����Դ�����ж���ȷ  �� ja/zh/ko = CJK��en/ru = �� CJK
+[PASS] ��ȡ�������ʶ��ԭ��������պ��ַ�
+[PASS] ��������δ���ò���ģʽ/���Ǳ���ʱ GlobalLockDirectory Ϊ %LOCALAPPDATA%\GTBox  �� actual=C:\Users\Administrator\AppData\Local\GTBox expected=C:\Users\Administrator\AppData\Local\GTBox
+[PASS] ��������Ĭ���� env ʱ ResolveLockPath() Ϊ GlobalLockDirectory\update-global.lock������ data/��װĿ¼�仯��  �� C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] �������������� GTBOX_TEST_UPDATE_LOCK_DIR ��δ���� GTBOX_TEST_MODE=1 ʱ���Բ�����Ĭ��Ŀ¼  �� resolved=C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] ��������GTBOX_TEST_MODE ���Ǿ�ȷ�� 1��0/true/yes/��/���ո�ʱ���ǲ���Ч������Ĭ��Ŀ¼  �� last= 1 �� C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] ��������GTBOX_TEST_MODE=1 ʱ�ɱ��� GTBOX_UPDATE_LOCK_DIR �Բ���Ч������Ĭ��Ŀ¼��  �� legacy=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override resolved=C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] ������������ģʽ�� GTBOX_TEST_UPDATE_LOCK_DIR Ϊ���·��ʱ���Բ�����Ĭ��Ŀ¼  �� relative-lock-dir �� C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] ������������ģʽ�� GTBOX_TEST_UPDATE_LOCK_DIR Ϊ�Ƿ�����·��ʱ���Բ�����Ĭ��Ŀ¼  �� invalid-absolute �� C:\Users\Administrator\AppData\Local\GTBox\update-global.lock
+[PASS] ���������� GTBOX_TEST_MODE=1 �� GTBOX_TEST_UPDATE_LOCK_DIR Ϊ�������Ŀ¼ʱĬ�Ͻ���ʹ�ø���Ŀ¼����ʽ directory ����Ӱ��  �� mode=1 env=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override resolved=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override\update-global.lock explicit=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\explicit-dir-lock\update-global.lock
+[PASS] �����������Ը�����Ĭ�� TryAcquire �ڸ���Ŀ¼���������� update-global.lock��IsBusy Ĭ��̽��ͬһ����  �� Held=True Path=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override\update-global.lock
+[PASS] �����������Ը����ͷź� IsBusy=false �ҿ��ٴ�ȡ��ͬһ������  �� Held=True Path=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\env-lock-override\update-global.lock
+[PASS] ����������һ��������õ���ռ��  �� Held=True Path=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\update-global.lock
+[PASS] �������������ڼ�ڶ���ʵ���ò������������������/��װ��  �� ���� null
+[PASS] ��������IsBusy ��̽�⵽��һ��ʵ��ռ��
+[PASS] ���������ȴ�Ԥ�������ò�������ʱ���� null��������������  �� waited=False elapsed=205ms
+[PASS] ���������ͷź� IsBusy=false
+[PASS] ���������ͷź���һ��ʵ���������õ����޲���������  �� Held=True
+[PASS] ����������Ŀ¼����д/������ʱ����Ϊ���������С�����  �� Held=False Degraded=True
+[PASS] ������������ʵ������ LockPath �� LastError �����Ϣ  �� LockPath=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\not-a-directory\nested\update-global.lock LastError=Cannot create 'H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-lock\not-a-directory' because a file or directory with the same name already exists.
+[PASS] ����������������ʾ��ȷҪ���� GTBox Ŀ¼дȨ�޲�˵������δ��ʼ����  �� �޷��������»����������� %LOCALAPPDATA%\GTBox Ŀ¼дȨ�޺����ԣ�����δ��ʼ����
+[PASS] ���´��ڣ��հ��ţ�0 �룩�ҵ�ǰ����Ŀ�� �� ������
+[PASS] ���´��ڣ�9 �� 59.999 ���� �� ������
+[PASS] ���´��ڣ����� 10 ���� �� ������Ϊ�����У����ؾ�ʧ���߼���
+[PASS] ���´��ڣ����� 10 ���ӵľ� pending �� ������Ϊ������
+[PASS] ���´��ڣ�Ŀ��汾�ѵ���/���ڵ�ǰ �� ����Ϊ������
+[PASS] ���´��ڣ�StartedAt ��δ��/Ϊ 0/�汾�Ƿ�/pending Ϊ�� �� ����Ϊ������
+[PASS] ���´��ڣ������ǣ���ʱ FAIL/OK�������� �� ��������У����� TakePendingReport ��������
+[PASS] �� pending��ReadPending ���� AttemptDir/ResultPath  �� AttemptDir=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\attempts\ab6e7e13a1234ced9e9a2d1a3bf6a84c ResultPath=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\attempts\ab6e7e13a1234ced9e9a2d1a3bf6a84c\update-result.txt
+[PASS] �� pending���������ļ����ж�Ϊ����������
+[PASS] ���´��ڣ������е� pending �� attempt��Setup/�ű������� Peek/Take �����Ҳ����  �� pending=True setup=True
+[PASS] �� ResultPath����ʱ FAIL ���̺�������У����ر��棩
+[PASS] �� ResultPath����ʱ FAIL �԰�ԭ������������ʧ�ܣ����̱��棩  �� �ϴ��Զ������� 1.87.83 ʧ�ܣ���װ�ű������FAIL 7����ǰ���� v1.87.82����
+[PASS] attempt �������������� pending ���Ӧ attempt���� Setup/�ű�/��������������� attempt  �� pending=False own=False other=True
+[PASS] �� ResultPath/AttemptDir���� attempt �ڶ�ȡ OK��Peek �����ѱ��  �� 1.87.82
+[PASS] �� ResultPath/AttemptDir��Take ����ɹ������� pending + attempt���� Setup��  �� success=1.87.82 pending=False attempt=False
+[PASS] �� pending ���ݣ�ȱ AttemptDir/ResultPath �ֶοɶ�ȡ��������ɹ̶����·��  �� AttemptDir='' ResultPath='' resolved=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\update-result.txt
+[PASS] �� pending ���ݣ��ɸ�ʽ����������Ϊ����������
+[PASS] �� pending ���ݣ��̶�·����ļ�ʱ FAIL ���������
+[PASS] �� pending ���ݣ��Դӹ̶� update-result.txt ��ȡ��ʱʧ�ܲ����  �� �ϴ��Զ������� 1.87.83 ʧ�ܣ���װ�ű������FAIL 9����ǰ���� v1.87.82����
+[PASS] �� pending ���ݣ��̶�·�� OK �Ա���ɹ������  �� 1.87.82
+[PASS] �� pending�����������ж�Ϊ������
+[PASS] �� pending�������԰�ԭʧ���߼����沢���  �� �ϴ��Զ������� 1.87.83 û�гɹ�����ǰ���� v1.87.82����
+[PASS] �� pending��ֻ�� AttemptDir û�� ResultPath ʱ���䵽 attempt �� update-result.txt  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\attempts\6cc3cf46c7894b7fa51ac5db004cd114\update-result.txt
+[PASS] �� pending��AttemptDir-only ���ܶ�ȡʧ�ܱ�ǲ����� attempt  �� �ϴ��Զ������� 1.87.83 ʧ�ܣ���װ�ű������FAIL 2����ǰ���� v1.87.82����
+[PASS] ���������ClearPending ɾ�� pending �뱾�� attempt���� Setup/�ű���  �� pending=False attempt=False
+[PASS] ��������߽磺ֻ���� attempts ���µ�ֱ����Ŀ¼���ⲿĿ¼/attempts �������ɾ  �� outside=True attemptsRoot=True resolved=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\updates\update-result.txt
+[PASS] �¶� attempt GC��ֻɾ����¶�����Ƕ���ļ���������ɾ�������Ҳ����ʧ����  �� removed=2 old=False boundaryOld=False
+[PASS] �¶� attempt GC������ keepDir�����Ŀ¼�롰LastWriteTime ������ֵ���ı߽�Ŀ¼  �� keep=True recent=True boundaryKeep=True
+[PASS] �¶� attempt GC�������ǰ pending �� AttemptDir �� ResultPath ����Ŀ¼�����������ڣ�  �� pendingA=True pendingB=True inProgress=True
+[PASS] �¶� attempt GC����ɾ attempts ��������Ŀ¼/�ļ�����·�Ŀ¼  �� root=True outside=True rootFile=True
+[PASS] �¶� attempt GC������Ŀ¼��ռ�õ���ɾ��ʧ�ܲ��׳��������ѡ������Ŀ¼������´�����  �� locked=True payload=True removed=2
+[PASS] �¶� attempt GC������ junction/�������ӣ�����������ⲿĿ��  �� junction=True target=True
+[PASS] �¶� attempt GC��ռ�ý����ʧ��Ŀ¼�ɱ���������  �� removed=1 locked=False
+[PASS] �¶� attempt GC �����ڣ�TakePendingReport �������¶�������������� pending ���� attempt  �� startupOld=False pendingA=True pendingB=True pending=True
+[PASS] �¶� attempt GC���Ƿ� keepDir/������ֵ���׳��Ҳ���ɾ�ܱ������½�Ŀ¼  �� invalidKeep=1 negative=0
+[PASS] �ɰ汸�ݣ�������Ŀ¼���� pre-update-* ����� manifest.json������·����  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-rollback-����·��\�û� ����\pre-update-20261218-100000
+[PASS] �ɰ汸�ݣ�manifest ������ʱ�䡢ԭ�汾��GTBox.exe �� gtbox-cli.exe �� SHA-256  �� 2026-12-18T10:00:00.0000000 v1.85.20 files=3
+[PASS] �ɰ汸�ݣ�ͬ���ظ������Զ��Ӻ�׺�����������б���  �� first=pre-update-20261218-100000 second=pre-update-20261218-100000-2
+[PASS] �ɰ汸�ݣ���ǰ��װĿ¼ȱ gtbox-cli.exe ʱ���ɶԣ������ɿɻָ�����/manifest ������ null  �� backup=null dirs=0
+[PASS] ����ǰ���ݣ�ȱ gtbox-cli.exe ʱ���ô��� BackupBeforeUpdateOrWarn ��ȷ�澯��δ�����ɻָ��ɰ汾���ݣ�ȱ�� GTBox.exe/gtbox-cli.exe���������Է��� null ������Ҳ��������Ŀ¼  �� warned=null warns=1 text=δ�����ɻָ��ɰ汾���ݣ�ȱ�� GTBox.exe/gtbox-cli.exe �򱸷�д��ʧ�ܣ������������Լ��������������޷�ͨ�����ָ��ϴΰ汾���ع�
+[PASS] �ɰ汸�ݣ�ֻ������� 3 �ݴ� manifest �ı��ݣ��ɱ��ݱ�����  �� dirs=3 backups=5
+[PASS] �ɰ汸�ݣ�FindLatestValidBackup ѡ��������У��ͨ���ı���  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-rollback-����·��\�û� ����\pre-update-20261218-100005
+[PASS] �ɰ汸�ݣ����ļ��� SHA-256 У��ܾ������ᵱ���ɻָ�����  �� �����ļ�У��ʧ�ܣ����𻵻��޸ģ���bin/GTBox.exe
+[PASS] �ɰ汸�ݣ�������ʱ����ѡ����һ����Ч����  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-update-rollback-����·��\�û� ����\pre-update-20261218-100004
+[PASS] �ɰ汸�ݣ�manifest δ�� bin/gtbox-cli.exe ʱ��ʹ CLI �ļ�����Ҳ�ܾ�������ɶԣ�  �� ������û�пɻع��� bin/gtbox-cli.exe�������� GTBox.exe �ɶԱ��ݣ�
+[PASS] �ɰ汸�ݣ�ȱ�� GTBox.exe �� gtbox-cli.exe �ı��ݾܾ��ָ�  �� �����ļ�ȱʧ��bin/GTBox.exe / �����ļ�ȱʧ��bin/gtbox-cli.exe
+[PASS] �ɰ汸�ݣ�ȱ�� manifest �ܾ��ָ���ȫ����Чʱû�пɻָ���ѡ  �� ȱ�ٱ����嵥 manifest.json
+[PASS] ������ת��ֻ��ͨ�� TryValidateBackup �ı��ݼ������½������� 3 ����Ч������ȫ���ҿ�У�飨�����Ч���ݱ���ת��  �� oldValid=3 newest=pre-update-20261218-110020 survivingValid=3 oldestStillExists=False
+[PASS] ������ת���� manifest / ȱ�ļ� / ȱ������ı��ݲ�ռ���Ҳ����������Ч����ɾ������ʽ�� manifest Ŀ¼����ԭ����  �� damagedKept=3/3 legacyKept=True
+[PASS] �ɰ汸�ݣ�manifest �� ../ Խ��·��ʱ�ܾ�У��  �� �����嵥�����Ƿ�·����../�û� ����/settings.json
+[PASS] �ָ��ű�������Դ��ϣ���ȱ�Ŀ¼ GTBox �˳����ݴ沢���С/��ϣ�����ݵ�ǰ˫ EXE���ɶ��滻������Ŀ���ʧ�ܰ���ǻع��������д���������� ASCII��  �� len=11324 mainHash=3110f7587108�� resultWrites=10 markerWrites=10
+[PASS] �ָ��ű���ÿ���ɹ�/ʧ�ܽ��д����ͬ��д restore-pending.flag��ͬĿ¼��ֱ��ִ�нű�Ҳ��һ����չʾ��  �� resultWrites=10 markerWrites=10
+[PASS] �ָ��������wscript �������У�Unicode ��������������/��װ/��־/���·��  �� Unicode env + window style 0
+[PASS] �ָ��ȴ����� %APP%\GTBox.exe ����·���뵱ǰ PID ���ˣ�������������ȫ��������ʱ/�滻/�ع�ʧ��д FAIL_* ���  �� cim=True pathEq=True pidFallback=True vbsPid=True
+[PASS] �ָ��ű���manifest ȱ�� GTBox.exe �򲻺���Ч��ϣʱ�ܾ�����  �� �� InvalidDataException
+[PASS] �ָ��ű���manifest ֻ�� bin/GTBox.exe��ȱ gtbox-cli.exe ʱ�ܾ����ɣ��ɶ��滻��  �� �� InvalidDataException �� gtbox-cli.exe
+[PASS] ���ݣ�Ҫ���ݵ��ļ�������ʱ���뱨������ܾ�Ĭ������  �� ���쳣
+[PASS] ���ݣ����ڵ��ļ�ȷʵ�����������б��￴��  �� ���� 20261225-235947-aed2b9��1 ���ļ�
+[PASS] ���£�Ŀ��汾����ʱ��ʾ�ϴ�����ʧ��  �� �ϴ��Զ������� 1.87.83 û�гɹ�����ǰ���� v1.87.82����
+[PASS] ���£��հ����겻�� 10 ���Ӳ���  �� null
+[PASS] ���£�Ŀ��汾���ڵ�ǰʱ��Ĭ�����  �� null
+[PASS] ���£������ɹ��󱨸��°汾��  �� 1.87.82
+[PASS] ���£��ű��ᾲĬ��װ��������� GTBox  �� iss����=True �ű�=True
+[PASS] ���£���װĿ¼ȡ��������Ŀ¼��������һ����  �� H:\Game\Other\GTBox
+[PASS] ǰ��������� MainWindow ��ɾ������ Shell �ļ�����  �� �ɴ��ڴ���=False ��Shell����=True
+[PASS] �ָ�չʾ���� pending ���ʱ���Գ��ڲ���ľ� restore-result���ɳɹ���չʾ��  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ���
+[PASS] �ָ���ǣ����ݺ�Ŀ��汾��д��ʱ��  �� v1.85.20 2026-12-18 09:30:00
+[PASS] �ָ�չʾ���� pending ���ʱչʾ���� restore-result��OK v1.85.20��  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ������ϴλָ�������ɹ���OK v1.85.20��
+[PASS] �ָ�չʾ��չʾ����� pending ��ǵ����� restore-result ֤���ļ�  �� marker=False result=True
+[PASS] �ָ�չʾ��ͬһ�λָ�������Ѻ��ٴζ�ȡ���ظ�չʾ  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ���
+[PASS] �ָ�չʾ��ʧ�ܽ�����б��ʱչʾһ�β���ʾ restore.log��������ѱ��  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ������ϴλָ������δ��ɣ�FAIL_REPLACE������鿴��־ H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\logs\restore.log
+[PASS] �ָ�չʾ����ʧ�ܽ�����Ѻ�ʹ result �Բ���Ҳ����չʾ  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ���
+[PASS] �ָ�չʾ����Ǵ��ڵ����Ϊ��ʱ���ѱ���Ҳ�չʾ  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ���
+[PASS] ����ָ����棺���ʱ��ȡ��Ƕ�Ӧ��������ѱ�ǡ����� result �ļ�  �� �ϴλָ�������ɹ���OK v1.85.20��
+[PASS] ����ָ����棺���ν����ڷ���ˢ�� About ״̬���ܿ���ͬһ�ν��  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ������ϴλָ�������ɹ���OK v1.85.20��
+[PASS] ����ָ����棺�ٴ�������� marker�����ڴ���գ�����չʾ�ϴγɹ����  �� ���޿ɻָ��ľɰ汾��ÿ�ο�ʼ����ǰ���Զ����ݵ�ǰ����У��ͨ��������ſɻָ���
+[PASS] �ָ���ǣ�TryScheduleRestoreLastBackup �ɹ�����ű�ǰд restore-pending.flag�����ʧ��ʱ����  �� regionLen=3543
+[PASS] ���ܣ�2000 ������ �� 500 ��ǿ�Ƹ��� < 10 ��  �� 2050 ms���滻 20000 ��
+[PASS] ���ܣ�5000 ������ɨ�� < 10 ��  �� 24 ms��4 ����ѡ
+[PASS] ���﷭�룺û����ĿҲ����  �� ���ߡ����롿���ߡ�ħ�������롿ħ��
+[PASS] �������ض�ʱ�Զ��Ŵ� max_tokens  �� ���� 4/4���ᵽ 2048 tokens
+[PASS] ������ֻ��˼��ʱ�Զ���˼��  �� ���� 4/4��UsedThinkingFallback=True
+[PASS] ������˼����ģ����ʶ��  �� thinking/reasoner ���У�instruct ������
+[PASS] ��ϣ����ֶ��ģ��ͬʱ����  �� 2 ������
+[PASS] ��ϣ������Ĺ��������  �� ��m-a���������ķ����� 81920��KV cache ��Ե�����Դ档
+[PASS] ��ϣ����õ�ģ���Ѽ��ؾͲ�����  �� 2 ������
+[PASS] ��ϣ�ѡ������ģ��Ҫ����  �� ���� 1 �����⡢2 ������
+[PASS] ��ϣ��� LM Studio �˵����˻�ʶ��  �� һ������
+[PASS] ��ϣ�ģ����������Ҫ����  �� ���� 1 ������
+[PASS] ��ϣ������������˵û�м���״̬  �� ��ǰ�����ǡ�mymemory�����������񣩣���û�б��ؼ���״̬�����ֻ����֤�ܲ������ϡ�
+[PASS] ��ϣ��ƶ˵�ַ���ñ�����ʾ  �� ���� 1 ������
+[PASS] ��ϣ����ص�ַ�ж�  �� 127.0.0.1 / 192.168 �㱾�أ�api.deepseek.com ����
+[PASS] ��ϣ�������Ҫ��ȷ����  �� ���� 1 ������
+[PASS] ������ֻ��Ӣ�CSV��  �� 2 �� / ��ͷ ��BOM
+[PASS] ���룺�� id ����ͬԭ�ĵĶ���  �� ���� 2 ��
+[PASS] ���룺�����ϸ�ʽ CSV����ԭ�ģ�  �� ���� 1 ��
+[PASS] ����/���룺JSONL �� id �һ�ԭ������  �� ���� 1 ����3 ������û�䣬��ԭ������ 1 ����Ӣ������\N[1]
+[PASS] ����/���룺�����뱣������  �� ������ռλ��������� Ӣ���ػ�\N[1]����ԭ 1 ��
+[PASS] ��������������  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-export\withgloss.glossary.tsv
+[PASS] ������ֻ��δ����  �� 0 ��
+[PASS] ���룺Խ��ռλ��Ҫ���������ʾ������ϵ��룩  �� ���� 1 ����1 ������ռλ����?G1? ֮��û����ԭ����ԭ������Ϸ������Ƿ���д��ռλ����ʾ����?G9?��
+[PASS] ��Ƭ������ÿ�������ļ�һ�� CSV  �� 3 ���ļ� / ������ 3 �� CSV
+[PASS] ��Ƭ������ͬ���ļ���ײ����������ȷ  �� www_data_Map002.csv / www_data_Map001.csv��www_data_Map002.csv������_Map002.csv
+[PASS] ��Ƭ���룺ֻӰ�챾��Ƭ  �� ���� 2 ��
+[PASS] ��飺CSV ԭ�ĺ�����/����������  �� ���� 3 ��
+[PASS] ��飺Ԥ�����������д���  �� Ԥ�� 5 �κ����� 0��֮ǰ 0��
+[PASS] ��飺��Ƭ�����������ļ��������Ŀ  �� Map001.csv��_index.csv��δ����.csv
+[PASS] ��飺û��ƥ��ĵ��벻������  �� ���� 0 ����1 ��ûƥ�䵽��ԭ�ı��Ĺ�����
+[PASS] ��飺\% ת���ܱ���  �� �_�ʤ�100?G1?�Ǥ� �� �_�ʤ�100\%�Ǥ�
+[PASS] ��飺JSON �������Կ����뱣�����ܻ���  �� meta=False������ 1 ��
+[PASS] ��飺�ش�ǰ����δ���̵�����༭  �� ���أ�������=����
+[PASS] ��飺ʵʱ��־��  �� [23:59:55] INFO  �Բ⣺��־�� �Բ���
+[PASS] ������һ���ļ�һ������  �� 2 ������ / �׸� 30 ������ͼģʽ�� 3 ������
+[PASS] ����������ͬһ�������ļ�������������ʾ  �� ���� 30 ������ͬһ�������ļ���Map001.json��������Ϸ�ڳ���˳�����У���������ͬһ�ξ���/ͬһ�����ݣ��뱣�����������ᡢ�˳�/�ƺ�/����һ�£�����ԭ˳�����������
+[PASS] �����������ȫ�����  �� 31/31 ��
+[PASS] ���������껹ԭ����������  �� event
+[PASS] �����������ִ��  �� CanExecute=True
+[PASS] �������Զ���д������Ϣ  �� Project=48 | ɨ�� 8 �������ļ�����ȡ 48 ���ı����԰� 6��ѡ�� 2������/˵�� 40��  ��ʾ�� �Ѻϲ� 6 ���ظ��䣨ͬһ��ֻ��һ�Σ���дʱ�ᰴԭ��ƥ��д�����г���λ�ã�
+[PASS] �����������������ʱ��¼  �� ���� 1��25 �� / 0.0s / www/data/System.json
+[PASS] ����������ѯ�ʻ�д������  �� �ļ��ѱ�=True������ 1 ��
+[PASS] ���ȣ�ÿ������������ϱ�  �� ���� 1 �����ϱ� 5 �Σ����� 1 �Σ������ Done=24
+[PASS] ���ȣ���������  �� 0,0,1,24,24
+[PASS] ���ȣ�������ų�������Ϣ��  �� ���� 1/1 ������24 ����
+[PASS] ������ÿ��������Ч  �� 4 ������ÿ�� 5 ������ 20 ����
+[PASS] ������ÿ���������궼����  �� 20/20
+[PASS] �������ָ��ɰ�Ԥ��  �� ����3 / ��12 / 2500 �ַ�
+[PASS] �������ƶ��Ƽ�Ԥ��  �� ����10 / ��16 / 12000 �ַ�
+[PASS] ���£��汾�Ž���  �� 1.48.0.0 / 1.48.0.0 / 1.48.0.0; �Ƿ��汾ȫ���ܾ�=True
+[PASS] ���£��¾��ж�  �� 1.48.0>1.47.9 = true
+[PASS] ����Դ��HTTPS ����  �� https / Ĭ�Ϲٷ�Դ / ��д HTTPS
+[PASS] ����Դ���ػ� HTTP Ĭ��������������Բ⣩  �� 127.0.0.1 / localhost / ::1
+[PASS] ����Դ���ǻػ� HTTP Ĭ�Ͼܾ���allowInsecureHttp=true ��������  �� example.com / ���� IP Ĭ�Ͼܾ�����ʽ�����ͨ��
+[PASS] ����Դ���� HTTP(S) ��Ƿ���ַʼ�վܾ�  �� ftp/file/���/��/null
+[PASS] ����Դ��CheckAsync Ĭ�Ͼܾ��ǻػ� HTTP������ null����������  �� http://example.com Ĭ�Ϸ��� null��������
+[PASS] ����Դ���嵥��ʽ�������ȫ HTTP Ҳ���ſ���װ������  �� �ǻػ� HTTP ��װ�������Ա��ܾ���δ����
+[PASS] ����Դ���ǻػ� HTTP �ֶ�ȷ���İ�ֻ��ŵ��������嵥����ȷ��װ��������ǿ�� HTTPS/�ػ��Ҳ���ȫ��ַ�ᱻ��  �� ��ǰ�嵥Դʹ�ò���ȫ�� HTTP���������������嵥����װ��������ǿ�� HTTPS���ػ����⣩�����嵥�еİ�װ����ַ���� HTTPS �����ܾ���������� HTTPS���㡸ȷ������������飬�㡸ȡ����������
+[PASS] ����Դ�����������ٴ�ȷ���İ�˵����װ����ǿ�� HTTPS/�ػ�������ŵ�ſ���������  �� ��ǰ�嵥Դʹ�ò���ȫ�� HTTP����װ��������ǿ�� HTTPS���ػ����⣩�������嵥�еİ�װ����ַΪ HTTPS�����ػػ����Գ��⣩ʱ������������������ HTTPS���㡸ȷ�����������£��㡸ȡ����������
+[PASS] ���¿����ԣ���װ��Ҫ��װ��Ϊ HTTPS/�ػ��� SHA-256 ��Ч����С�����ޣ���ɫ���� SHA/HTTPS URL ҲӦ����  �� secure=True loopback=True/True noSha=True badSha=True huge=True greenPage=True
+[PASS] ���¿����ԣ��ǻػ� HTTP ��װ���԰�װ���Ծܾ���ԭ����ȷΪ����װ����ַ���� HTTPS���޷����ء�����ɫ�治����װ����ַ  �� installed(True)=��װ����ַ���� HTTPS���޷����أ�greenBlankPage=True
+[PASS] ���¿����ԣ���ɫ��ֻУ�鷢��ҳ PageUrl����HTTPS ��ػ� HTTP ���ã��밲װ�� Url/SHA �޹أ�http ��װ�� + https PageUrl ����  �� default=True httpsPage=True httpPkgHttpsPage=True emptyDefault=True whitespaceDefault=True loopbackPage=True installedStillStrict=True
+[PASS] ���¿����ԣ���ɫ�淢��ҳ http �ǻػ� / javascript: / file: һ�ɾܾ���ԭ��Ϊ������ҳ��ַ���� HTTPS���޷��򿪡�  �� http=True(����ҳ��ַ���� HTTPS���޷���) js=True(����ҳ��ַ���� HTTPS���޷���) file=True(����ҳ��ַ���� HTTPS���޷���)
+[PASS] ���¿����ԣ���װ��ܾ� size<=0��ȱʧ/�Ƿ���С������ɫ����ֻУ�鷢��ҳ  �� zero=True(�����嵥ȱ����Ч�İ�װ����С���޷��Զ�����) negative=True(�����嵥ȱ����Ч�İ�װ����С���޷��Զ�����) green=True
+[PASS] ���£��嵥����  �� 1.48.1 / 50.2 MB
+[PASS] ���£����嵥����  �� �Ƿ� JSON / ȱ�ֶζ����� null
+[PASS] ���£��嵥�ϸ�����ܾ� size<=0/����/ȱʧ���̻��ʮ������ sha256�����ΰ汾��ȱʧ url  �� ���嵥���� 16 ��ȫ������ null=True
+[PASS] ���£����ؼٷ����������  �� �˿� 64456
+[PASS] ���£��ӱ��ط�����ȡ���嵥  �� http://127.0.0.1:64456/pkg.exe
+[PASS] ���£����ط������嵥��ʽ���� allowInsecureHttp=true �Կ�ȡ��  �� http://127.0.0.1:64456/pkg.exe
+[PASS] ����Դ���嵥�ض��򵽷ǻػ� HTTP Ҫ�ܾ��Ҳ�����  �� �ػ� HTTP �� http://example.com ������
+[PASS] ����Դ����װ���ض��򵽷ǻػ� HTTP Ҫ�ܾ���������Ʒ  �� �ػ� HTTP �� http://example.com ��װ�������أ��޲����ļ�
+[PASS] ���£����ز�У��ɹ�  �� 4021 �ֽڣ�sha һ��=True
+[PASS] ���£�SHA ����Ҫ�ܾ���ɾ��  �� ���� False���ļ�����=False
+[PASS] ���£��嵥ȱʧ/�Ƿ� SHA ����ܾ�����  �� ���� False
+[PASS] ���£������ֽ������嵥 size ����Ҫ�ܾ���ɾ��  �� ���� False
+[PASS] ���£�ֱ�ӹ���� UpdateInfo size<=0/���ޱ���ܾ����أ������̣�  �� zero=False negative=False overMax=False
+[PASS] ���£���ǰ�汾�ɶ�  �� v1.87.82
+[PASS] ���£���װ��̬ʶ����ȷ  �� IsInstalled=False��Ŀ¼����ж����=False
+[PASS] ���£�Ĭ���嵥��ַ�Ǳ��ֿ�  �� https://github.com/FunnyGold/GTBox/releases/latest/download/gtbox-update.json
+[PASS] ���棺MV �ҵ����⻭��  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\CoverMv\www\img\titles1\MyTitle.png
+[PASS] ���棺�ܶ���ͼƬ�ֽ�  �� ���⻭�� 2088 �ֽ�
+[PASS] ���棺�زĴ�� jpg  �� cover-mv-20261225235958322-3f692681.jpg
+[PASS] ���棺�����Զ����� 960  �� 960x144
+[PASS] ���棺Godot �� pck ȡͼ��  �� icon.png 450 �ֽ�
+[PASS] ���棺exe ͼ�����  �� cover-icon-20261225235958391-119054b5.png
+[PASS] ��ͼ�����ҵ��Լ��Ĵ���  �� hwnd=210FF4
+[PASS] ��ͼ��ץ���Ǻڻ���  �� 408x294 ���� 106 ϸ�� 2.6 �仯 0%
+[PASS] ��ͼ�������ȶ���ȡ֡  �� �ȶ���6 �β�����1578 ms����
+[PASS] ��ͼ����ɷ����ļ�  �� cover-shot-20261226000001300-433d598e.jpg
+[PASS] ��ͼ��������Ϊ�հ�  �� 100x50 ���� 0 ϸ�� 0.0 �仯 0%
+[PASS] ����P11���������Ϸ�Զ�ʹ���زķ��沢һ�����  �� 24266c8e68feb5a244ec0d3b5262c5fa-20261226000001441-649080b2.jpg
+[PASS] ����P11���Զ�������д�� library.json���ǽ��ڴ棩  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p11-a9e8bf7e9097436f82bfb71542812afa\data\covers\24266c8e68feb5a244ec0d3b5262c5fa-20261226000001441-649080b2.jpg
+[PASS] ����P11�����з��治���Զ����ɸ��ǻ�ɾ��  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p11-a9e8bf7e9097436f82bfb71542812afa\data\covers\cover-p11-sentinel-b-78cea65d-20261226000001505-f1e22137.png
+[PASS] ����P11�����ز�/ͼ��ʱ��ӳɹ��������޷���  �� CoverPath=
+[PASS] ����P11���ֶ��Ϸ�ͼƬ�ɹ������¼�¼/����960��  �� ok=True err= width=960 path=24266c8e68feb5a244ec0d3b5262c5fa-20261226000001752-b21cc3e9.jpg
+[PASS] ����P11���ֶ����ǳɹ���ɷ����ļ�������  �� old=24266c8e68feb5a244ec0d3b5262c5fa-20261226000001441-649080b2.jpg
+[PASS] ����P11���ֶ������¼������  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p11-a9e8bf7e9097436f82bfb71542812afa\data\covers\24266c8e68feb5a244ec0d3b5262c5fa-20261226000001752-b21cc3e9.jpg
+[PASS] ����P11����ͼƬʧ�ܲ����쳣����ȷ�����Ҳ��ļ�¼/��ͼ  �� ok=False err=ͼƬ��ȡʧ�ܣ���ʽ��֧�֡��ļ����𻵻����д��ʧ��
+[PASS] ����P11��������ͼƬ��ȷʧ���Ҳ��ļ�¼  �� �Ҳ�����ѡͼƬ�ļ�
+[PASS] ����P11���Ᵽ��ʧ�ܷ�����ȷ���󲢻ع����ɼ�¼��ָ����������ݲ���ľ�ͼ  �� ok=False err=��������¼ʧ�ܣ�������Ϸ��ʧ�ܣ������ļ�·����Ŀ¼ռ�ã�C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p11-a9e8bf7e9097436f82bfb71542812afa\data\library.json��ԭ��Ϸ��δ�����ǣ����� data Ŀ¼д��Ȩ�޻���̿ռ䡣
+[PASS] ����P11���Ᵽ��ʧ�ܺ���̼�¼��Ϊ�ɷ����Ҿ��ļ�����  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p11-a9e8bf7e9097436f82bfb71542812afa\data\covers\24266c8e68feb5a244ec0d3b5262c5fa-20261226000001752-b21cc3e9.jpg
+[PASS] ����P11��ɨ������Ϸ�ںϲ�������Զ������زķ���  �� s1=14e595f934a03b562e039fb8ede209ff-20261226000002009-84746bae.jpg s2=f97c2a1a5883f35a9480eb6b1a9e9f5c-20261226000002057-4cea16b0.jpg
+[PASS] ����P11��ɨ�費�����з��棬��̨��ͼ��Ӱ��ɨ�������ȡ����λ  �� existing=C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p11-a9e8bf7e9097436f82bfb71542812afa\data\covers\cover-p11-sentinel-se-78cea65d-20261226000001922-2b60f018.png scanText=ɨ����ɣ�����/���� 3 ����Ϸ
+[PASS] ����P11��ɨ���Զ����ķ����¼��������  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p11-a9e8bf7e9097436f82bfb71542812afa\data\covers\14e595f934a03b562e039fb8ede209ff-20261226000002009-84746bae.jpg
+[PASS] ����P12��������̨�Զ�Ϊ����ȱ������Ŀ�����زķ���  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p12-5ea8bb6ff91e40dd8e6bc5d32eb03f0b\data\covers\4dbda63634b1aacddfd077c0c0f06fc1-20261226000002223-deee38c2.jpg
+[PASS] ����P12�������ȫ�ķ��������̣������з�����Ŀ/��ͼԭ������  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p12-5ea8bb6ff91e40dd8e6bc5d32eb03f0b\data\covers\cover-p12-sentinel-3e9a5cad-20261226000002155-05e1b576.png
+[PASS] ����P12�����ز���Ŀ���������޷��棬������Ŀ/ȱʧĿ¼�����롢�������ļ�  �� noArt= ghost=
+[PASS] ����P12��������Լ������̣�ʧ��/���زļ� failed���ɹ����������鲻�ǣ�  �� {"Version":1,"Marks":{"b52b3fec934be40a7947f47115b250bc":"failed"}}
+[PASS] ����P12���ٴ��������ʧ��/���з�����Ŀ���Ŷӡ�������ֹ����  �� tail=RanToCompletion
+[PASS] ����P12���ر� AutoCoverOnLaunch ��������Ŷӡ����Զ���ȫ����ȱ����  �� task=RanToCompletion
+[PASS] ����P12���ر�����Զ���ȫʱɨ������Ŀ�Լ����Զ����زķ���  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p12-5ea8bb6ff91e40dd8e6bc5d32eb03f0b\data\covers\306c9aab1408732fbf4cdc39c0701983-20261226000002455-566b569c.jpg
+[PASS] ����P12���رա��������ú�������̨��ȫ��ȱ�����������Ŀ  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p12-5ea8bb6ff91e40dd8e6bc5d32eb03f0b\data\covers\af87b72aa4f328361a035521f633fee0-20261226000002476-f1328243.jpg
+[PASS] ����P12�����������¼���/��ͼɾ�����־ü�Ϊ cleared  �� cleared= oldExists=False
+[PASS] ����P12��������ֶ� Refresh �������ز�����������̨����CoverPath �Կգ�  �� tailSame=True
+[PASS] ����P12���������´������Υ���û���Ը�ز�����ʧ����Ŀͬ��������  �� task=RanToCompletion
+[PASS] ����P12��������ȫ�ӿ�ǿ������ cleared+failed������׼ȷ�����������·���  �� total=2 ok=1 nf=1 skip=0 fail=0
+[PASS] ����P12�����/���/ǿ������ȫ�̲��������з����ͼ  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-cover-p12-5ea8bb6ff91e40dd8e6bc5d32eb03f0b\data\covers\cover-p12-sentinel-3e9a5cad-20261226000002155-05e1b576.png
+[PASS] ��������GET /v1/models  �� qwen2.5-7b-instruct,llama-3.1-8b
+[PASS] ��������POST /v1/chat/completions  �� ���
+[PASS] ���������ر�˼������  �� �� /no_think + seed
+[PASS] ���������ظ������⣨��ʾ�����ӿ��ֶΣ�
+[PASS] ��������max_tokens �ѷ���
+[PASS] ��������˼���Թ�������ʱ��ȷ�����ұ���ضϱ��
+[PASS] ������������Ԫ�ؽ���  �� ���
+[PASS] ���� JSON  �� 2 ��
+[PASS] ���� JSON  �� ���� 1 ����1 ������û��
+[PASS] ���� CSV���� BOM��
+[PASS] δ֪���治����  �� δʶ�����棬��û�п�ɨ����ı��ļ�
+[PASS] Kirikiri ʶ��  �� ��⵽ .xp3 ���
+[PASS] WOLF ʶ��  �� ��⵽ Data.wolf
+[PASS] WOLF ʶ��Data\BasicData �� WOLF ר�� .dat ��ϣ�Ruins of Mist �ṹ��  �� ��⵽ Data/BasicData �� WOLF ���������ļ���CDataBase.dat��CommonEvent.dat��DataBase.dat��Game.dat��
+[PASS] WOLF �����У���ͨ Data\ ���ר�� .dat �Թ� generic/������  �� generic��δʶ�����棬��û�п�ɨ����ı��ļ�
+[PASS] WOLF �����У�Data\BasicData ������ר�� .dat ��֤���� WOLF  �� generic��δʶ�����棬��û�п�ɨ����ı��ļ�
+[PASS] BISHOP ���汻���������پ�Ĭ��ͨ���ı���  �� BISHOP ���棨�ݲ�֧�֣�����⵽ BISHOP ����������ļ���.bsa/.bsx/scene.dat �� GameData/����GTBox ��û���������Ľ�������ֻ��ɨ����ɢ�� txt/json��������ȡ����١���������ȡ���ˣ������治֧�֡�
+[PASS] pygame ���汻����  �� pygame / Python���ݲ�֧�֣�
+[PASS] �з���ɨ�� JS Ƭ����ı��⣨Bathroom��  �� �� 2 ��δ��ȡ
+[PASS] �з���ɨ����ǩ�����İ���Dog tags��
+[PASS] �з�����Ŀ��δ����Ķα��г�  �� δ���� 1 ��
+[PASS] �з�������������ժҪ  �� ©����鱨�棺Residue��twine��
+
+[PASS] Twine ��ȡ�������İ�����Ŀ  �� �� 3 ��
+[PASS] Twine ��ȡ��Ƭ���ı�����Ŀ
+[PASS] Twine ��д������ֵ���滻
+[PASS] Twine ��д��Ƭ�α��ⱻ�滻
+[PASS] Twine ��д����ǩ�ṹ���
+[PASS] BSScript ����ʶ��  �� ��⵽ bsx.dat��BISHOP BSScript �ű���
+[PASS] BSScript ��ȡ GBK �ı�  �� ɨ�� 1 �� BSScript����ȡ 3 ���ı����ɻ�д�����Ĳ��ܱ�ԭ�ĳ���
+[PASS] BSScript �ᵽȫ������  �� ����ѧ���� / ��֪Ϊ�Σ������ƽʱ˯�ø����ܡ� / ԭ���������ֵط�������
+[PASS] BSScript ��д�ɹ����ȳ�+���̣�  �� �Ѹ��� 1 ���ļ���1 ���ı�
+[PASS] BSScript �������ı���������ʾ  �� bsx.dat���� 1 �����ı�ԭ�ĳ���δд�루BSScript �Ƕ����ۣ�д���Ḳ�Ǻ�������ݺ�ƫ�Ʊ�������԰��⼸���Ķ�һЩ�ٻ�д��
+[PASS] BSScript �ļ���С���䣨������δ���ſ���  �� 117 -> 117
+[PASS] BSScript ��������д����ȷ  �� ��֪Ϊ�Σ�����˯�ø����ܡ�
+[PASS] BSScript �������ı���ԭ��  �� ԭ���������ֵط�������
+[PASS] BSScript ͷ�����
+[PASS] BSScript �ܶ�����ȡ���ı���  �� ��������������
+[PASS] XUnity ����������ȷ��ֻ���ѷ��룩  �� ���� 2 �� �� GTBox.txt
+[PASS] XUnity ������ʽΪ ԭ��=����  �� �� Start New Game=��ʼ����Ϸ
+[PASS] XUnity ����������δ������Ŀ
+[PASS] XUnity ����ƥ������ȷ  �� ƥ�� 2 / ��Ŀ 2 / �ļ� 1
+[PASS] XUnity ���뻹ԭ����  �� ��ʼ����Ϸ
+[PASS] XUnity ���벻������δ֪ԭ��
+[PASS] XUnity �����ı�����  �� ��һ��\n�ڶ���
+[PASS] XUnity ����ĿԴ���Ծ�ƫ��Ӣ�� Unity ��Ŀ ja��en  �� en
+[PASS] XUnity Դ���Ծ�ƫ��������ԭ�ĵľ���Ŀ���� ja  �� ja
+[PASS] XUnity ��װ�İ����״����߰�װ��������װ����  �� ���� BepInEx һ�����ư�װ���
+[PASS] XUnity ��ˣ�����������������ʷ������  �� hits=3 drained=3
+[PASS] XUnity ��ˣ�δ���� 200 ����ԭ���Լ� Misses����ͣ����Ϊ���䣩  �� r4=Not Translated misses=1
+[PASS] XUnity ��ˣ��н���ʷ���Է�������  �� http://127.0.0.1:64490/
+[PASS] XUnity ��ˣ������ѵ�����/δ������ʷ���� 512 ���������������ۼ�ͳ�Ʋ���  �� hits=520 misses=520 keptHits=512 keptMisses=512
+[PASS] XUnity ���ı� key �� '=' ����д�� \= �����뻹ԭ  �� matched=1 entries=1
+[PASS] XUnity ������ʵ�Ի��� \= ת�壺�����������ı��Ի� key�����ضϣ�  �� added=1 original=<color=#B67844>Ben:</color> Oh. Well, there it is. 
+[PASS] XUnity ����� \= �����Ի���ռλ����������Ᵽ���  �� purged=1
+[PASS] XUnity ת��������β����б�� key������/����������ʧ  �� count=2 matched=2 entries=2
+[PASS] XUnity ת������������б��+�Ⱥš����� \n������/�Ⱥ�/β��б�ܻ��ȫ��һ��  �� count=3 matched=3 entries=3
+[PASS] XUnity �зֹ���\\= ��ת�巴б��+�ָ�������� key ��� \=  �� Has \ => �� | Tail \ => two \\
+[PASS] XUnity ��ʵ�ɻ���������\= / \n �� Import ԭ�����루������α key��  �� entries=4 added=4
+[PASS] XUnity ��ʵ�ɻ���������Purge ֻɾ 3 ���Ի���ռλ�������ı���  �� purged=3
+[PASS] XUnity ת��������β��������б�ܡ�˫��б��+�Ⱥš�����б��+�Ⱥ�һ��  �� count=3 matched=3 entries=3
+[PASS] XUnity ת������������ \n / ��ʵ���� / ���� \r ���� / CRLF �� LF���������� CR  �� count=4 entries=4 added=4 noNakedCr=True
+[PASS] Unity ������Ĭ�ϲ�ɨ������������������  �� Ĭ����ȡ 0 ��
+[PASS] Unity �������ɿ����--literals��  �� ���� 2 ��
+[PASS] Unity �������ܶ�����������  �� Start New Game / Would you like to load your save?
+[PASS] Unity ���������˵������Ƭ  �� Start New Game / Would you like to load your save?
+[PASS] Godot i18n ��������ı�Դ��ȡ  �� i18n ��Ŀ 3 ��
+[PASS] Godot i18n ȡ����Դ���ԣ�en��  �� Start New Game / Would you like to load your save? / GPS
+[PASS] Godot i18n ��������ĵ�ԭ��  �� Start New Game / Would you like to load your save? / GPS
+[PASS] Godot i18n �� Locator �ǹ�ϣ��  �� a1
+[PASS] Godot i18n д�سɹ�  �� �Ѹ��� 1 ���ļ���2 ���ı�
+[PASS] Godot i18n ������Ŀ�����Ա�  �� i18n/zh_CN.json
+[PASS] Godot i18n ������������  �� {"a1":"��ʼ����Ϸ","a2":"Ҫ��ȡ�浵��"}
+[PASS] Godot i18n �����ԭ��
+[PASS] Godot ��Ƕ pck �� exe ��д��  �� �Ѹ��� 1 ���ļ���1 ���ı�
+[PASS] Godot ��Ƕ exe ��д�����ܽ���  �� ��Ƕ=True����Ŀ 2
+[PASS] Godot ��Ƕ exe ��ǰ׺�ֽ�δ���Ķ�
+[PASS] ע��ű���MV/MZ ���油������ Bitmap.prototype.drawText  �� 46549 �ַ�
+[PASS] ע��ű���Bitmap ��������ԭʼ drawText �Ա㻹ԭ
+[PASS] ע��ű���Window_Base �������ڣ��˵�/״̬��������
+[PASS] ע��ű���������ģʽ�������油������  �� �Գ��� enginePatch
+[PASS] ע��ű���MV/MZ CDP ��ͬ�� hook Bitmap
+[PASS] MV �������ͬ����Ƭ���� DataManager.loadDataFile �״���� DB ������ GET ͬ��
+[PASS] ע��ű������׽ű�����ͳ�Ƴ���
+[PASS] ע��ű���bySentences ���ڻ��й�һ/�ޱ����л��˴���
+[PASS] ע��ű���������ê�����ֻ���ı��ڵ㡢����ԭ��ǩ��ԭ��ӳ��
+[PASS] ע��ű���������������¼д��ֵ���ⲿ��д�ͷ����룬ê��ʿ�������ʵ䷭�룩
+[PASS] ע��ű���Luminati ���ֶԻ�ֻ����Ļ�㣨���� innerText ��ʵ䡢Shadow DOM ���ǡ�����ԭ span/�ɹرգ�
+[PASS] ����ע�룺�ݵ��������ظ�ע�벻����ΰ���ԭ�ͣ�  �� 17088 �ַ�
+[PASS] ����ע�룺����Ϸ��������ȼ�
+[PASS] ����ע�룺���Ĺ��ܶ��ڣ��޵�/��ǽ/������/����/��Ǯ/����/����/������
+[PASS] ����ע�룺Ĭ������������رա�ֻ����壨���ø���Ϸ��Ϊ��
+[PASS] ����ע�룺���Ĭ�����𣬰��ȼ����
+[PASS] P0-3 ע���ִ��ok ����Ϊ�ɹ�  �� ok
+[PASS] P0-3 ע���ִ��already ������ɹ�  �� ҳ�汨�� already����ע�����ڣ�δ������װ�������¼���ҳ�棩
+[PASS] P0-3 ע���ִ��timeout / exceptionDetails / isError ����Ϊʧ��  �� timeout/error ����
+[PASS] P0-3 ע���ִ���޷�ʶ��/�ս����Ĭ��Ϊ�ɹ�  �� unknown/reinstalled ����
+[PASS] P0-3 ͳ�ƻ�ִ��˫�� JSON �ַ����ɽ�������ʵ����  �� ok
+[PASS] P0-3 ͳ�ƻ�ִ��installed/����Ϊ false ʱ���õ��ɹ�  �� installed=false
+[PASS] P0-3 ͳ�ƻ�ִ����/ȱʧ/�� JSON һ����ʧ��  �� ȱʧ/�𻵻�ִ�ܾ�
+[PASS] P0-3 ע��ű����� __gtboxDispose �����ڣ��Ҳ����� already ��ǰ����  �� dispose/re-patch
+[PASS] P0-3 ע��ű�������ʱ�����������ع����油������ installed ��ִ�ֶ�  �� toggle/installed
+[PASS] P0-3 ע��ű�������������ģ������ enginePatch=false  �� enginePatch=false
+[PASS] P2-5 ��Ʒ�������� native agent ��Դ���ͷ���Ϊ PE32 DLL  �� path=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\native\ADA34F8ACC17\GTBoxAgent32.dll, bytes=42496
+[PASS] P2-5 ��Ʒ����native-memory ����δ֪�����ȫ������2  �� ok
+[PASS] P2-5 ��Ʒ����roundtrip-auto ȱ�ٲ����ܾ�д�벢����2  �� ok
+[PASS] MV/MZ�浵�ţ��ĵ��ű���Ϊÿ�ε���ͬ��XHRȡ�������¿��գ�����Ƕ�ɿ���  �� ok
+[PASS] MV�浵�ţ����հ���������.bak���ݼ�  �� ok
+[PASS] MZ�浵�ţ����հ���config.rmmzsaveԭʼ�ֽ�Base64����ʹ���ϸ�UTF-8����  �� ok
+[PASS] MV�浵�ţ�ֻ����.bakʱ���ܵ���RPG File1bak  �� ok
+[PASS] MV�浵�ţ�ҳ�汣��ԭ�ӻ�д���� file1.rpgsave  �� ok
+[PASS] MV�浵�ţ�ҳ��ɾ��ͬ��ɾ������ file1.rpgsave  �� ok
+[PASS] MZ�浵�ţ��ű��ṩͬ��__gtbMZInstall����дStorageManager����Լ  �� ok
+[PASS] MZ�浵�ţ�ҳ�汣��ԭ�ӻ�д file1.rmmzsave  �� ok
+[PASS] MZ�浵�ţ�ҳ��ɾ��ͬ��ɾ�� file1.rmmzsave  �� ok
+[PASS] MZ�浵�ţ�0-255ȫ���+���ı����� UTF-8 ��������  �� ok
+[PASS] MZ�浵�ţ��ܾ�·����Խ/Windows�����豸��  �� ok
+[PASS] MZд���ִ������д�̳ɹ��󷵻�gtbox-mz-ack ok=true������ʵ����  �� ok
+[PASS] MZд���ִ��value=null�ܾ��Ҳ��ض����д浵������INVALID_VALUE  �� ok
+[PASS] MZд���ִ��mz.remove�ɹ���ִ��ɾ�������ļ�  �� ok
+[PASS] MZ�浵�ţ��ɷ����ȷ���Բ���rmmz_managers.jsĩβͬ����װ  �� ok
+[PASS] MZ�浵�ţ��ظ������ݵ�ֻ׷��һ��  �� ok
+[PASS] �ݹ�ɨ�裺Ĭ�� ScanFolder �ܷ��ֵ�5����Ŀ¼��� MV ��Ϸ  �� ok
+[PASS] �ݹ�ɨ�裺���� node_modules ���α��ϷĿ¼  �� ok
+[PASS] �ݹ�ɨ�裺��ʽ maxDepth=2 �Ա����أ������������  �� ok
+[PASS] �ݹ�ɨ�裺ͬһĿ¼�����ѡ exe ֻ����һ��ȥ�ؽ��  �� 1 ��
+[PASS] ɨ�����ֶΣ�ScanFolder ÿ������� ExePath �� Title ���ǿ�  �� mv|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-rec-febd0eb5f4434e6680fa7b10f9e34324\��1\��2\��3\��4\���MV��Ϸ\Game.exe|��1
+[PASS] ɨ�����ֶΣ���� MV �� EngineId/ExePath/RootDir �� Detect(������) һ�£�ScanFolder ����ȡ�����Ϸ�ļ���  �� mv|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-rec-febd0eb5f4434e6680fa7b10f9e34324\��1\��2\��3\��4\���MV��Ϸ\Game.exe|��1|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-rec-febd0eb5f4434e6680fa7b10f9e34324\��1\��2\��3\��4\���MV��Ϸ|direct=���MV��Ϸ
+[PASS] �ݹ�ɨ�裺FindCandidateExes �԰����ְ� Game.exe ����ǰ���ҷ���������ѡ  �� Game.exe��Launcher.exe
+[PASS] ɨ�����ֶΣ�Twine HTML �� EngineId/ExePath/Title/RootDir �� Detect(html) һ��  �� twine|C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-twine-64d440177fb94d2ea380a203d6bc4c53\Story.html|gtbox-scan-twine-64d440177fb94d2ea380a203d6bc4c53
+[PASS] ���������maxDepth=4 ������5�㡢maxDepth=5 ����5��  �� depth4=0 depth5=1
+[PASS] ɨ����ȣ��յ��������������һ��Ϊ 100  �� 3 ������� 100.0% / ɨ����� �� ��ɨ�� 8 ��Ŀ¼ �� �ҵ� 1 ����Ϸ
+[PASS] ɨ����ȣ����������� Percent �� <100����ֵ��Ŀ¼����������  �� ok
+[PASS] ɨ����ȣ����ռ�����ʵ��ɨ��Ŀ¼��һ�£���+5��+www/data=8����������޽��ȵ���һ��  �� dirs=8 games=1
+[PASS] ɨ����ȣ������İ�Ϊɨ�����  �� ɨ����� �� ��ɨ�� 8 ��Ŀ¼ �� �ҵ� 1 ����Ϸ
+[PASS] ȡ����Ԥȡ������������ OperationCanceledException���޽��Ȳ���  �� threw=True reports=0
+[PASS] ȡ������;ȡ���� OperationCanceledException �Ҳ����ؽ��  �� threw=True result=null
+[PASS] ȡ������;ȡ�������� 100����ɨ��Ŀ¼��С������  �� 1 ���������ɨ�� 1
+[PASS] ��Ŀ¼��160 ��Ƕ�׺�ѡĿ¼ 6 ���������ɨ�����Ϊ 161  �� 530ms��14 �����ȣ���� ɨ����� �� ��ɨ�� 161 ��Ŀ¼ �� �ҵ� 0 ����Ϸ
+[PASS] CountScannable ���ݣ�δʶ�������԰��ݹ��ı����� generic/30 ���Ŷ�  �� generic/30 δʶ�����棬���� 7 ����ɨ���ı��ļ�
+[PASS] ɨ�� VM����ʼ��ɨ��̬��CancelScanCommand ����  �� ok
+[PASS] ɨ�� VM��ɨ���� IsScanInProgress/Busy ����Ϊ true��ȡ�����á��ظ�ɨ�豻����  �� scan=True busy=True
+[PASS] ɨ�� VM����ɺ�״̬��λ��Percent=100���İ���ɡ�ȡ��������á��������ָ�  �� pct=100 text=ɨ����ɣ�δ���ֿ�ʶ�����Ϸ
+[PASS] ɨ�� VM��ȡ���� StatusText=��ȡ��ɨ�裬״̬�����λ��������κ���Ϸ  �� status=��ȡ��ɨ�� text=��ȡ��ɨ�� pct=0 games=45
+[PASS] ɨ�������壺δʶ��/�Զ���������Ϸ�ɼ������پ�Ĭ������  �� generic|�Զ���/δʶ�����棨ͨ���ı���|δʶ�����棬���� 3 ����ɨ���ı��ļ�
+[PASS] ɨ�������壺��ȷ�ݲ�֧�ֵ�����Ҳ�ɼ������������壨pygame��  �� generic|pygame / Python���ݲ�֧�֣�
+[PASS] ɨ�������壺���⴩�� build ��װ��ȡ�����ʵ��Ϸ�ļ�����  �� Title=Wrapped Game|RootDir=C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-generic-7f3137a973c942149cc26bef61e5cb80\δ��\Wrapped Game\build
+[PASS] ɨ�������壺�汾/ͬ��Ƕ��Ŀ¼�ı���ȡ�����Ϸ�ļ��У���ȡ�ڲ�Ŀ¼����  �� Abyss Test
+[PASS] ������ѡ�񣺾�������ʵ�����������ڸ���� nw.exe��notification_helper ������  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-generic-7f3137a973c942149cc26bef61e5cb80\δ��\Abyss Test\Abyss Test\��Y�����g.exe
+[PASS] ɨ�������壺��Ϸ�ڲ�����ʱ/���ߣ�MTool/nw.exe��bakinplayer.exe��python.exe����������������Ϸ  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-generic-7f3137a973c942149cc26bef61e5cb80\���\PyGame Custom\PyGameCustom.exe��C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-generic-7f3137a973c942149cc26bef61e5cb80\δ��\Custom Quest\CustomQuest.exe��C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-generic-7f3137a973c942149cc26bef61e5cb80\δ��\Abyss Test\Abyss Test\��Y�����g.exe��C:\Users\Administrator\AppData\Local\Temp\gtbox-scan-generic-7f3137a973c942149cc26bef61e5cb80\δ��\Wrapped Game\build\Wrapped Game.exe
+[PASS] ɨ�������壺�� exe ռλ������ generic ��Ϸ�����ǡΪ 4 ����ʵ��Ϸ�����ڲ����ߣ�  �� count=4��PyGame Custom|generic��Custom Quest|generic��Abyss Test|mz��Wrapped Game|generic
+[PASS] Ren'Py ���ף��ϵó� Ren'Py ����  �� renpy
+[PASS] Ren'Py ���ף��ҵ� game Ŀ¼  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\RenpyCheatGame\game
+[PASS] Ren'Py ���ף���װд�� gtbox_cheats.rpy  �� ��д�� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\RenpyCheatGame\game\gtbox_cheats.rpy��������Ϸ�� F8 �����壩
+[PASS] Ren'Py ���ף�IsInstalled Ϊ��
+[PASS] Ren'Py ���ף��ű��� F8 ��λ����� screen  �� 3904 �ַ�
+[PASS] Ren'Py ���ף��ű�û�� C# �����Žض�
+[PASS] Ren'Py ���ף��ű����˿���̨
+[PASS] Ren'Py ���ף�����ܸ�д��ֵ�������� + ֵ + д�룩
+[PASS] Ren'Py ���ף���д��ԭ����ת�������ֲ����ھͲ���
+[PASS] Ren'Py ���ף������������������Լ칳��
+[PASS] Ren'Py ���ף�ж��ɾ��ű�  �� ��ɾ�� gtbox_cheats.rpy��gtbox_cheats.rpyc
+[PASS] Ren'Py ���ף�ж��ͬʱɾ�� Ren'Py ������� .rpyc  �� ��ɾ
+[PASS] Ren'Py ���ף�ж�ز�����Ϸԭ�нű�
+[PASS] Ren'Py ���ף�IsInstalled ���
+[PASS] ͨ�ù��ˣ�ֻ���� dialogue/scene.json��language��ui/menu��ui/mixed �� 4 ���ļ�  �� 15 �� / ɨ�� 4 ���ı��ļ�����ȡ 15 ���������� 12 ����־/˵��/ģ��/��������/���õȷ������ļ�����dialogue/scene.json,language/lang_english.txt,ui/menu.txt,ui/mixed.txt
+[PASS] ͨ�ù��ˣ��о���ȡ 3+7+3+2=15 ���ұ�����ʵ�԰�/UI��Greetings/Fullscreen/BGM/Welcome back��  �� 15 ����Greetings, human! I cum in peace! | Where are you going? | ����ˤ��ϡ�ð��ߣ� | English (US) | Fullscreen | BGM | Volume | NEW LOVER | X-Ray View | Are you sure you want to quit? | Start Game | Continue | Settings | Welcome back, traveler! | Press any key to continue.
+[PASS] ͨ�ù��ˣ���־/˵��/ģ��/��������/DataTL/MTool/��ɫ/������/·��/��ʶ�� ȫ��δй©�Ҹ�������֧����ʾ  �� ɨ�� 4 ���ı��ļ�����ȡ 15 ���������� 12 ����־/˵��/ģ��/��������/���õȷ������ļ���
+[PASS] ͨ�ù��ˣ�.md ������ͨ��ɨ����չ������ö�١���������Ŀ���İ����鱨��  �� .json,.txt,.csv,.ks
+[PASS] ͨ�ù��ˣ��������о� 0 ������ʾδ��ȡ������/���޶��ײ�֧��  �� ɨ�� 0 ���ı��ļ�����ȡ 0 ���������� 4 ����־/˵��/ģ��/��������/���õȷ������ļ��������� 4
+[PASS] ͨ�û�д��ֻ��д��ʵ�԰� JSON����־�ļ�����ɫ/��ƥ����Ŀ���������澯  �� �Ѹ��� 1 ���ļ���1 ���ı���dialogue/scene.json::lines[1] ������־/��ɫ/·��/����ȷ��������ݣ���������д | data/bakinplayer_log.txt����־/˵��/ģ��/��������/���õȷ������ļ���ͨ���ı������д��������
+[PASS] ����չʾ��generic ��ע����/������֧�֣����ٵ�ͬ�������䣻wolf ֻ����ע��ȷ  �� ����/������֧�֣�������ɨ����������/UI ��ɢװ JSON/CSV/TXT/KS��������־/˵��/ģ��/��������/��ɫ/·��/�����ʶ���������ܷ���Ϸ���ģ���д��һ����Ч
+[PASS] ͨ�� JSON �ݴ��β����/ע�͵�������������ȡ���ϸ� JSON ���䣬�� JSON/�����Ը澯����  �� ɨ�� 3 ���ı��ļ�����ȡ 6 �����ļ�=dialogue/array.json,dialogue/object.json,dialogue/strict.json���澯=dialogue/broken.json��Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. LineNumber: 2 | BytePositionInLine: 31. | dialogue/code.json��'u' is an invalid start of a value. LineNumber: 0 | BytePositionInLine: 0. | ͨ���ı�������/������֧�֣�ֻ����ɨ����������/UI ��ɢװ JSON/CSV/TXT/KS���ѹ�����־��˵����ģ�塢�������⡢��ɫ/·��/�����ʶ���ȣ�����ǰ 6 �����ܲ����������ģ���д��һ������Ϸ��ȡ��
+[PASS] ͨ�� JSON �ݴ���ַ������ ,} �� // ԭ����ȡ��ע�����ֲ�����������  �� dialogue/array.json::lines[0]=First array line. | dialogue/array.json::lines[1]=Second array line. | dialogue/object.json::quoted.literal=Keep ,} and // exactly. | dialogue/object.json::quoted.nested=Nested object text. | dialogue/strict.json::lines[0]=Strict JSON stays supported. | dialogue/strict.json::lines[1]=Another strict line.
+[PASS] ͨ�� JSON ��д��Extract/Apply ͬһ�ݴ��β����/ע�͹淶��Ϊ�ϸ� JSON������д�����������ݲ���  �� �Ѹ��� 3 ���ļ���3 ���ı���arrayOk=True objectOk=True strictOk=True��array={
+   "lines": [
+     "��һ���ݴ����ġ�",
+     "Second array line."
+   ]
+ }��object={
+   "quoted": {
+     "literal": "���� ,} �� // ԭ����",
+     "nested": "Nested object text."
+   }
+ }���澯=
+[PASS] ����ļ�����ȡ���������Ҫ�����ڴ���ļ������  �� ? �����Ϸ����Ҫ�����ڴ���ļ��data0.pack��2 MB�����ϼ� 2 MB��GTBox ���������ָ�ʽ������������Щ��Ŀ��2 ���������϶�����ȫ�����ġ����������ܽ���/�⿪������ Kirikiri �� additional.xp
+[PASS] ����ļ�����������ܴ�С M
+[PASS] ����ļ���û�д���ļ�����Ϸ����
+[PASS] FilePack��ʶ��� FilePackVer3.0 ����Ŀ��  �� FilePackVer3.0��1,258 ����Ŀ�������� 37,003,622��
+[PASS] FilePack��ʶ��� KeyFile ��Կ�ļ�  �� KeyFile ver1.0 ��Կ�ļ�
+[PASS] FilePack��ͷ���� KeyFile��β��ֻ�� FilePackVer ʱ����Ϊ KeyFile  �� FilePackVer1.0 ��Կ�ļ�
+[PASS] FilePack��Ŀ¼������������Ŀ���롸��ϣ/���ܡ�˵��  �� ���ϳ����� FilePackVer3.0 �鵵��1 ������Լ 3 MB���ϼ� 1,258 ����Ŀ������ 1 �� KeyFile����Կ�ļ����������Ǽ��ܵģ��ڲ��ɼ� HashVer1.3 ��ǣ��������ļ���ֻ���ϣ�������������֣�payload Ҳ��������/ѹ��
+[PASS] FilePack����ȡ�����������ʽ˵��  �� ? ���ϳ����� FilePackVer3.0 �鵵��1 ������Լ 3 MB���ϼ� 1,258 ����Ŀ������ 1 �� KeyFile����Կ�ļ����������Ǽ��ܵģ��ڲ��ɼ� HashVer1.3 ��ǣ��������ļ���ֻ���ϣ�������������֣�payl
+[PASS] Godot ���� pck����ʾ��˵�����ļ�����ܡ���������ͳû�ҵ�  �� ? �ҵ��� Godot ���ݰ����������ˣ�enc.pck����� pck ���ļ����Ǽ��ܵģ�����ʱ���˼�����Կ����GTBox û����Կ��������������ļ��б��ֻ����Ϸ�������ṩ���ⲻ
+[PASS] Godot ���� pck�����ѱ���ȡ������  �� Ƭ�� 0
+[PASS] Godot ���ǰ������������ж�Ϊ֧�� --main-pack  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\GodotOverlay\support.exe
+[PASS] Godot ���ǰ����� disable_path_overrides �����ı��Ĺ����ж�Ϊ��֧��  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\GodotOverlay\disabled.exe
+[PASS] Godot ���ǰ���i18n �͵��滻���� en.json ��ֵ������δ���  �� {"Hello":"���","Bye":"�ټ�","Keep":"Keep me"}
+[PASS] Godot ���ǰ����͵��滻������Ѹ��ı���  �� ���� 2 ��
+[PASS] Godot ���ǰ���ж��ֻɾ gtbox_overlay.pck  �� ��ɾ�� gtbox_overlay.pck
+[PASS] Godot ���ǰ�������ʾ��Ӣ������/������Ϸ���л����� warning ʶ�� True �� Summary/Hint �� Settings �� Language/��������/�����Զ��л�/--language���� warning ʶ�� False ��ԭ�İ�����  �� on=True summary=Godot�������ɸ��ǰ���ԭ�ļ������������ʱ�� --main-pack��ע�⣺����ϷӢ��Ϊ���ã�Ĭ��Ӣ�Ľ�������ʾԭ�ģ��������Ϸ Settings �� Language ѡ��������ĺ�����ʾ���ģ�������� --language �����Զ��л�����Ϸ��
+[PASS] Godot ������ʾ��Դ�������� --main-pack ���ǰ��ɹ��� warning ��׷���������ǰ���ʾ��run-copy �ɹ�Summary��ͬwarning��False����Ƹ��ǰ�����ͨ��warning/�Ǹ��ǰ�/ʧ�ܡ�False  �� overlay=true runcopy=false
+[PASS] ���ǰ���ȫբ��Godot 3��pck v1��������  �� ���� Godot 3.3.2��pck v1���Ĺ�����`.gdc` �� Godot 3 ���ֽ����ʽ��GTBox �Ķ����滻������Ļ���ʵ������� `Cannot get class`����������ó����д����� Godot 3 ר�÷�����
+[PASS] ���ǰ���ȫբ��Godot 4.5 ��Ҫ�� .gdc ������  �� ���� Godot 4.5.1��`.gdc/.scn/.res` �ĸ�ʽ�� 4.4 ��ͬ�����ǰ�����ѹ���� Godot �ᱨ `p_buffer[0] != 'G'`��ʵ�� 4.5.1����������ó����д����ֻ���벻����Щ�����Ƶ���Ŀ��
+[PASS] ���ǰ���ȫբ��Godot 4.5 ֻ���ı�ʱ����
+[PASS] ���ǰ���ȫբ��Godot 4.4 �� .gdc ����
+[PASS] ���ǰ���ȫբ������·�����Ǳ�����  �� �����Ϸ�ĵ�������������·�����ǣ�disable_path_overrides=yes����`--main-pack` �ᱻ Godot ֱ�Ӿܾ�������ó��桸��ȡ �� ���� �� ��д����
+[PASS] Godot ͳ�ƣ�Excluded �������Ĳ�д�롢������ FilledTotal/Written���������ڸ�������  �� filled=2 written=1 excludedFilled=3 excludedUnsafe=1 values=1 warn=���ش�� game.pck������ 1 ���ı��ļ��� | �������� 2 ����ʵ��д�� 1 ��������/δƥ�� 1 ����������ԭ����ͬ������д�룩 1 ������ | ���ų� 3 ���������ģ���д�롢����������ͳ�ƣ��� | ��ȫ�ı�ģʽ��Ŀ��Ŀ����չ����ȫ�� 6 ������.json 3 ����.tscn 2 ����i18n/*.json 1 ���� | �ǰ�ȫд�ذ���������Ŀ�� 2 �����ı����� .tscn���ı���ʽ���� .gdc/.scn/.res������ Godot ��Դϵͳ�ؽ��� 2 ���������������� 0 �������β�д�롢����ԭ�ģ�����ȫ�ı�������ֻ�� .json/.csv/.txt/.tsv/.po/.pot �ȴ��ı��� i18n ���.tscn/.tres ���ı�����/��Դ��ʽ�����Ƕ����� .gdc/.scn/.res������Ҫ Godot ��Դϵͳ�ؽ�����ȫ��������д����.gdc/.scn/.res �Ǳ���ű�/�����Ƴ���/��������Դ��ͬ������д������ѹ���� | ��Ŀ�� 6 ����ֻ�� 2 ���������ģ����� 1 ����δ���루��д�룩�����зǰ��������� 1 ������ȫ��������д�أ���ʹ�Ժ���Ҳ��ԭ����/ר�÷��������������� i18n �� 0 �����ɰ�ȫд�أ������룩��
+[PASS] GodotRunCopy ������Byte ʽ�������� DLL/data/Mods/Wallpapers/Licenses ȫ���������ֽ�һ��  �� ok=True copied=True files=Object/8 ms=78 msg=�����ɰ�ȫ���и�����ԭ��Ϸ���ģ���H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\godot-run\selftest-runcopy-guard-a������ 1 �����������ı��ļ���1 �����ģ��������� 1 ����ʵ��д�� 1 ��������/δƥ�� 0 ����δ�Ķ��ǰ�������Ŀ��.tscn/.tres ����/��Դ����Դϵͳ�ؽ���.gdc/.scn/.res ������δ��дδ��ѹ������������и��� exe ������Ч�������������ı��� i18n �İ����������������ʵ�����֤Ϊ׼����
+[PASS] GodotRunCopy ���������� screenshots/logs/crashdumps/temp ������� .log/.dmp/Monosnap* ���������ڸ澯/meta ��ʾ������Ĭ��  �� skippedDirsGone=True skippedFilesGone=True meta=[game.log,Monosnap 2026-12-22 20-00-00.png,crashdumps/,data_DesktopPets_windows_x86_64/debug.log,logs/,screenshots/,temp/] progress=  �� ���������������ã���ͼ/��־/����ת��/��ʱ���棬�����ơ�����ԭĿ¼����game.log��Monosnap 2026-12-22 20-00-00.png��crashdumps/��data_DesktopPets_windows_x86_64/debug.log��logs/��screenshots/��temp/ | hello.json��1 ��
+[PASS] GodotRunCopy ������ԭ���ų������.git/gtbox-run*/gtbox_overlay/.lnk/.tmp �����ƣ��Ҳ��޸�ԭĿ¼  �� junctionCreated=True originalScreenshotStillThere=True
+[PASS] GodotRunCopy �����������ֽڳ���ʱ��ɾ�ɸ���ǰ��ȷʧ�ܣ�������ļ����ɸ��������Ҳ��븴��  �� ok=False msg=Godot ���������ļ�������ȫ���ޣ������� 1 ���ļ� / 1.5 MB������ 100 �� / 1.0 MB��ֻ�������ļ������� exe/pck����Ϊ����ռ�����̻����ݸ��ƽ�ͼ/��־/�浵/Mods �ȴ�Ŀ¼������ֹ��ԭĿ¼������и�����δ�Ķ������������ļ���data/huge-sidecar.bin 1.5 MB����������/���߷����д�Ŀ¼�����ԣ����ᾲĬ������Ҫ�����ļ����� oldSentinel=True oldExe=False
+[PASS] GodotRunCopy �����������ļ�������ʱ��ȷʧ�ܣ�����Ĭ�����ؼ��ļ������ɸ�������  �� ok=False msg=Godot ���������ļ�������ȫ���ޣ������� 5 ���ļ� / 0.0 MB������ 3 �� / 1.0 MB��ֻ�������ļ������� exe/pck����Ϊ����ռ�����̻����ݸ��ƽ�ͼ/��־/�浵/Mods �ȴ�Ŀ¼������ֹ��ԭĿ¼������и�����δ�Ķ������������ļ���data/asset-0.dll 0.0 MB��data/asset-1.dll 0.0 MB��data/asset-2.dll 0.0 MB��data/asset-3.dll 0.0 MB��data/asset-4.dll 0.0 MB����������/���߷����д�Ŀ¼�����ԣ����ᾲĬ������Ҫ�����ļ�����
+[PASS] GodotRunCopy ������Ĭ�ϰ�ȫ���޶��Ѳ���ʵ�����㹻���ɣ�>=1 GiB / >=10000 �ļ���  �� bytes=2147483648 files=20000
+[PASS] OCR�������п���ʶ������  �� en-US,ja,zh-Hans-CN
+[PASS] OCR���ܴ�������  �� ok
+[PASS] OCR��ϸ�ڷ����ϳ��������ݵĻ��桹  �� score=38.6
+[PASS] OCR����ɫ����ϸ�ڷֽӽ� 0����ʶ�������  �� score=0.00
+[PASS] OCR���ܰ�ͼ�ϵ���Ӣ���ϻ���  �� �� �� �� ��HELLO 123
+[PASS] OCR���ļ�������ʱ���ؿ��б�  �� 0
+[PASS] XUnity ������ֻд�ѷ����ҷ�ԭ���հ����Ŀ  �� 2 ��
+[PASS] XUnity ��������ʽ�� ԭ��=����  �� 8 ��
+[PASS] XUnity ������û��/ԭ��/���ų��Ķ���д  �� ok
+[PASS] XUnity �������ܶ���������� Language  �� zh
+[PASS] XUnity ������û������ʱ���� null���ϲ㶵�� zh��  �� (null)
+[PASS] Unity ���ã�IL2CPP �Զ���װĬ�Ϲر�  �� AllowIl2CppAutoInstall=False
+[PASS] Unity ���ã���Ƕ�Զ�����Ĭ�Ͽ���  �� EmbedAutoRelayout=True
+[PASS] Unity ���ã���Ƕ�Զ�����������  �� �ض�Ϊ false
+[PASS] Unity ���ã���ǶĬ������ϵͳ��ͷ  �� EmbedHideSystemCursor=True
+[PASS] Unity ���ã���Ƕ����ϵͳ��ͷ������  �� �ض�Ϊ false
+[PASS] Unity ���ã�����������  �� �ض�Ϊ true
+[PASS] Unity ���ã�����·��������  �� C:\Windows\Fonts\msyh.ttc
+[PASS] Unity ���ã��Բ��ָ�ԭֵ  �� allow=False font=
+[PASS] ����ʱ׼����Godot �����ɸ��ǰ������� --main-pack  �� Godot�������ɸ��ǰ���ԭ�ļ������������ʱ�� --main-pack
+[PASS] ����ʱ׼����Godot �ɹ�ʱ��Ҫ��д���ļ�  �� Godot�������ɸ��ǰ���ԭ�ļ������������ʱ�� --main-pack
+[PASS] ����ʱ׼����û������ʱ�˻�д��  �� Godot����û�����ģ�����ֻ��������� extract �� translate��
+[PASS] ����ʱ׼����Godot3 ���ǰ�����ȫբ����ʱ���ð�ȫ���и���  �� None / Godot�������ɰ�ȫ���и�����ԭ��Ϸ���ģ���H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\godot-run\godot3������ 1 �����������ı��ļ���1 �����ģ��������� 1 ����ʵ��д�� 1 ��������/δƥ�� 0 ����δ�Ķ��ǰ�������Ŀ��.tscn/.tres ����/��Դ����Դϵͳ�ؽ���.gdc/.scn/.res ������δ��дδ��ѹ������������и��� exe ������Ч�������������ı��� i18n �İ����������������ʵ�����֤Ϊ׼�������������ȫ���и�����ԭ��Ϸ���ģ�
+[PASS] ����ʱ׼����Godot3 ԭ��Ϸ exe/pck �ֽڲ��䣬���и����ڶ�������Ŀ¼  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\godot-run\godot3\g.exe
+[PASS] ����ʱ׼��������·������ʱ���ð�ȫ���и���������Ҫ��ȫ��д�أ�  �� None / Godot�������ɰ�ȫ���и�����ԭ��Ϸ���ģ���H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\godot-run\godotdis������ 1 �����������ı��ļ���1 �����ģ��������� 1 ����ʵ��д�� 1 ��������/δƥ�� 0 ����δ�Ķ��ǰ�������Ŀ��.tscn/.tres ����/��Դ����Դϵͳ�ؽ���.gdc/.scn/.res ������δ��дδ��ѹ������������и��� exe ������Ч�������������ı��� i18n �İ����������������ʵ�����֤Ϊ׼�������������ȫ���и�����ԭ��Ϸ���ģ�
+[PASS] ����ʱ׼��������·������ʱԭ exe �Ա��� disable ��ǣ�δ��ԭ����  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\godot-run\godotdis\g.exe
+[PASS] ����ʱ׼����Ren'Py ������ʱд���ǲ㡢��Ҫ������д��  �� Ren'Py�������� gtbox_translations.rpy���԰�/ѡ�� 1 ��������ʱ��Ч����������Ϸ��Ч��ɾ�� gtbox_translations.rpy��ͬ�� .rpyc �� gtbox_cjk_font.ttf ����ж�أ�
+[PASS] ����ʱ׼����Ren'Py ���ǲ��˵�������ж�ط�ʽ  �� ж�أ�ɾ game\gtbox_translations.rpy ��ͬ�� .rpyc���� renpyoverlay --game <��Ϸ> --remove
+[PASS] ����ʱ׼����Unity ûװ XUnity ʱ����ʾ�����Ǳ�  �� Unity��ûװ BepInEx/XUnity������ֻ��������롣װ�ú�������xunity --install --game "H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-runtimeprep\unity-game"
+[PASS] ��ǶУ׼��û����ͻ���ȫ��Ĭ��  �� 5,-7 90%
+[PASS] ��ǶУ׼������Ϸ��Ĳ�Ӱ������Ϸ  �� A=12,13,110%  B=5,90%
+[PASS] ��ǶУ׼������Ϸ���������  �� �ض� A.OffsetX=12
+[PASS] ��ǶУ׼����������ȫ��  �� ����� A.OffsetX=5
+[PASS] ������ϴ������ ["..."] ���  �� ��ʼ����Ϸ / 1 ��
+[PASS] ������ϴ�����������������  �� ��ʼ����Ϸ
+[PASS] ������ϴ����������̨�ʲ���  �� ��˵���߰ɡ�
+[PASS] ������ϴ��ȥ�� /no_think β��  �� ��ʼ����Ϸ
+[PASS] ������ϴ��ɾ���ȱ������  �� ��ʼ
+[PASS] ������ϴ��ɾ�����������Ƭ \V  �� ��ʼ
+[PASS] ������ϴ���Ϸ������� \V[2] ����  �� \V[2]��ʼ
+[PASS] ������ϴ���Ļ���ռλ���޳� ?G1?  �� Ӣ������?G1?
+[PASS] ������ϴ���Ϸ�ռλ��ԭ������  �� Ӣ���ػ�?G1?
+[PASS] ������ϴ��ȥ������ģ���ǰ׺  �� ��ʼ����Ϸ
+[PASS] ������ϴ���ǿ������������ؿմ�  �� [""]
+[PASS] ������ϴ�����ԭ��ʱ������ϴ  �� "Start"
+[PASS] ������ϴ���ɶ����ŵ�̨��ԭ������  �� ������Ȼ�μ�Ӫ�أ���{n}˵��������ʱ���ҵ�ȷ������������
+[PASS] ������ϴ�����Ų���ƽ��̨�ʲ��ᱻ����Ū��  �� ������ȵ����ˣ���{n}˵����������û���¶ȡ���
+[PASS] ������ϴ�����/�ű�����ϴ  �� <·�� class="����" d="M"]
+[PASS] ������ϴ����ת�����ŵ�ƴ�Ӵ���ϴ  �� ���ֲ���
+[PASS] ������ϴ�����������鿪ͷ��Ƭ  �� ��ʼ����Ϸ
+[PASS] ������ϴ��LooksDirty ���ϳ��മ  �� ok
+[PASS] ������ϴ��LooksDirty ���󱨸ɾ���  �� ok
+[PASS] ������ϴ��ɨ�������ϴ��Ŀ��������� + no_think β�ͣ�  �� 2 �� / �� 5
+[PASS] ������ϴ��ɨ����ֻ���ģ�����һ����û�ģ�  �� ["��ʼ"]
+[PASS] ������ϴ�������������Ų��ᱻ����  �� ok
+[PASS] ������ϴ����ѡ����"��ǰ���ĺ�"��ԭ��  �� ["��ʼ"]  ��  ��ʼ
+[PASS] ������ϴ����ѡ��չʾ�ı���ѻ���ѹ�� ?  �� ["��ʼ"]  ��  ��ʼ
+[PASS] ������ϴ��Ӧ��ֻ��ɨ��ʱδ�䶯����Ŀ  �� ���� 1 ��
+[PASS] ������ϴ��Ӧ�ú����ű�����  �� ��ʼ
+[PASS] ������ϴ��ɨ����ָĹ�����Ŀ���ᱻ����  �� �˳����Ҹ��ָĵģ�
+[PASS] ������ϴ��Ӧ�ú���ɨ��û���¿���ϴ��  �� ʣ 0 ��
+[PASS] ������ϴ����ɿ�/���ԭ�ĵ���Ŀ��������ں�ѡ��  �� 0 ��
+[PASS] ������ϴ�����Ų���ƽ�ᱻ������  �� unbalanced=1
+[PASS] ������ϴ��û����Ŀʱ���ؿռƻ�  �� ok
+[PASS] ������ϴ���ռƻ�Ӧ�÷��� 0  �� ok
+[PASS] ��Ŀ���ݣ��״α��治��������  �� 0 ��
+[PASS] ��Ŀ���ݣ��ٴα��������һ�ݾɰ汾  �� 1 ��
+[PASS] ��Ŀ���ݣ���������**��**���ݣ���һ�棩  �� ����һ��
+[PASS] ��Ŀ���ݣ���תֻ���� 5 ��  �� 5 ��
+[PASS] ��Ŀ���ݣ��ָܻ������±���  �� �ѻָ��� 20261226-000010-064.json������ǰ�İ汾Ҳ�����ˣ�
+[PASS] ��Ŀ���ݣ��ָ�������ȷʵ������  �� ��10�� �� ��9��
+[PASS] ��Ŀ���ݣ��ָ�ǰҲ��������״���ɻ��ˣ�  �� 5 ��
+[PASS] ��Ŀ���ݣ��ָ��������ڵı��ݻ���ȷ����  �� û�ҵ����� �����ڵı���.json���� --backups ���б��
+[PASS] ��Ŀ��������ͬ���� stamp/-1/-2/-10 ����ֵ����¡��ɣ��ָ�Ĭ��ѡ -10�����£�  �� order=20260102-030405-006-10.json,20260102-030405-006-2.json,20260102-030405-006-1.json,20260102-030405-006.json restore=True(�ѻָ��� 20260102-030405-006-10.json����ǰ��Ŀԭ�Ȳ����ڣ����豸�ݣ�) restored=����-10 disk=����-10
+[PASS] ��Ŀ������ת��ͬ������ֵ����½�ɾ��� stamp.json/-1������ -2/-10/-11/-12 ���±���Ϊ������  �� count=5 names=20261226-000010-156.json,20000101-000000-000-12.json,20000101-000000-000-11.json,20000101-000000-000-10.json,20000101-000000-000-2.json newest=20261226-000010-156.json
+[PASS] ���ݻָ����壺��ǰ׺/ͬ stamp ǰ׺���ж�ݱ�����ȷ������г���ѡ����д�̲���������  �� short=False:��������2026����Ψһ��ƥ�䵽 4 �ݣ�20260305-060708-009.json��20260304-050607-008-2.json��20260304-050607-008-1.json��20260304-050607-008.json������������ļ�����������ǰ׺��δ�Ķ���ǰ��Ŀ�� stamp=False:��������20260304-050607-008����Ψһ��ƥ�䵽 3 �ݣ�20260304-050607-008-2.json��20260304-050607-008-1.json��20260304-050607-008.json������������ļ�����������ǰ׺��δ�Ķ���ǰ��Ŀ��
+[PASS] ���ݻָ���ȷ������ȷ�ļ���������ͬǰ׺�ĸ��±��ݣ�stamp.json ���� stamp-1/-2 ���ߣ�  �� ok=True msg=�ѻָ��� 20260304-050607-008.json������ǰ�İ汾Ҳ�����ˣ� disk=�ָ�-����
+[PASS] ���ݻָ�Ψһǰ׺��������һ��ǰ׺ʱ�����ָ�  �� ok=True msg=�ѻָ��� 20260305-060708-009.json������ǰ�İ汾Ҳ�����ˣ� disk=�ָ�-Ψһǰ׺
+[PASS] ���ݻָ� null��which=null ��ѡ����һ�ݱ��ݣ����ܶ��ѡǰ׺����Ӱ�죩  �� ok=True msg=�ѻָ��� 20261226-000010-212.json������ǰ�İ汾Ҳ�����ˣ� disk=�ָ�-���� expected=�ָ�-���� latest=20261226-000010-212.json
+[PASS] ���з�ʽ����������Electron��Ƕ�����/����󸽼�����Ĭ�ϣ�MV��Ƕ������Ĭ��/����󸽼ӽ���/�����Ѵ򿪽��ã�RenPy��Ƕ��+�����Ѵ����ã�ȱexe��ȫ������ԭ��  �� electron=True mv=True renpy=True missing=True
+[PASS] R106·��/��ʽ����ʵע����Ϸ����Ϸ����һ�� <Title>.<TargetLang>.gtbproj��δע�� fake id��data\projects legacy  �� C:\Users\Administrator\AppData\Local\Temp\gtbox-r106-d4103efd\rootA\Game A.zh-CN.gtbproj
+[PASS] R106��д��Save д.gtbproj��ǿ��format/version��Load/LoadExactVersion/ReadDiskVersion �����������䲢�ɼ�������  �� saved=True total=2 exact=Ok
+[PASS] R106 must-fix·��pin��Capture�̶�Ŀ��·����д��ǰ��active����һ���̣���snapshot��д��Ĭ��.gtbproj����д��active/legacy��  �� captured=C:\Users\Administrator\AppData\Local\Temp\gtbox-r106-d4103efd\pinRoot\Pin Game.zh-CN.gtbproj default=C:\Users\Administrator\AppData\Local\Temp\gtbox-r106-d4103efd\pinRoot\Pin Game.zh-CN.gtbproj result=Written
+[PASS] R106ɨ��Ψһ�������ײ�*.gtbproj����������json/gtbpack/gtboxpatch/bak/tmp����Ŀ¼����Ψһ��Ч��AutoUse  �� scan=1 state=AutoUse path=C:\Users\Administrator\AppData\Local\Temp\gtbox-r106-d4103efd\rootA\Game A.zh-CN.gtbproj
+[PASS] R106ɨ����/�𻵣��𻵺�ѡ�г�valid=false+error��������Ч��ѡ��������Ч��NeedsChoice�����Զ������£�  �� scan=3 valid=2 state=NeedsChoice
+[PASS] R106ָ���ס��SaveSelection ֻ��·��/ָ�Ʋ������ģ�ͬ��ѡ���ϱ༭����UseRemembered  �� sel=True err= state=UseRemembered/UseRemembered
+[PASS] R106ָ���ѡ�仯��������Ч.gtbprojʹ��ѡ����ָ�Ʊ仯�����پ�Ĭ�� remembered��NeedsChoice����remembered��ǣ�  �� state=NeedsChoice valid=3
+[PASS] R106ɨ����𻵡�Corrupt����.gtbproj��NotFound  �� corrupt=Corrupt
+[PASS] R106�ⲿ�ֶ���UseExternal��ס�ⲿ·����UseExternal��ProjectStore.Load/Saveֱ�Ӷ�д���ⲿ.gtbproj���ⲿʧЧ��NotFound������Ĭ�ظ���  �� ext=True/ state=UseExternal gone=NotFound
+[PASS] R106д��ʧ�ܣ�Ŀ¼����д��RootDirΪ�ļ���Save����false������SaveSelection��Ч/ȱʧ·������false+��ȷerror  �� save=False sel=False err=������Ч�� .gtbproj ���̣��ļ�������
+[PASS] R106�ɹ���Ǩ�ƣ�Listƥ��library/Ĭ��Ŀ��root��confirm=false��д��ɾ��confirm=trueд��ǩ��.gtbproj���ض�����/����һ�¡�ɾ�ɲ���¼Ǩ��  �� listed=1 dry=NeedsConfirmation done=Migrated migrated=1
+[PASS] R106�ɹ���Ǩ�Ƴ�ͻ��Ŀ���Ѵ��ڡ�Conflict����Ĭ���ǣ�����ԭ�������ļ���������𻵾ɹ��̱����ʧ��  �� conflicts=1 status=ConflictTargetExists
+[PASS] ����ȥ�أ�����δ���ظ� Save ������ UpdatedAt/��д�����屸��  �� stamp=1798214410523/1798214410523
+[PASS] ��̨������У��������/�ϲ�/Flush �����Ϊ��������  �� V4
+[PASS] ��̨������У�����δ�������������/д��  �� skip
+[PASS] ��̨������У��Ƿ� GameId ����Ӳ������ҷ���ʧ��  �� reject
+[PASS] ����ѹ������д��ס�׷�ʱ������Ӻϲ������մ���Ϊ�����ҵȴ�������д�����  �� entered=True early=True done=True slow=True/True/True flush=True/True all=True/True final=S3
+[PASS] ����ʧ�ܣ�д�̷��� false ʱ Enqueue/Flush ���ر�ʧ�ܣ������ݱ���  �� done=True write=RanToCompletion flush=False disk=S3
+[PASS] ����ʧ�ܣ�д�����쳣�������ҵȴ����յ� false��worker ����  �� done=True result=False
+[PASS] ����ʧ�ܣ����к��ٴ� Flush ������ʷʧ��������Ⱦ������ʧ�����ɵ��� Enqueue/Flush ���أ�  �� flush-idle-true
+[PASS] ���лָ������Ϻ� worker ���ܱ���ɹ�������Ϸ FlushAsync ���� true  �� recover=True disk=RECOVER perGameFlush=True
+[PASS] ����̳�ͻ�����м�⵽�ⲿ�޸ģ��ܾ����ǲ������ⲿ�汾����/�¼�  �� done=True disk=EXTERNAL diskCopy=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\projects\.conflicts\selftest-queue-c959e2bf\disk-20261226-000010-631.json localCopy=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\projects\.conflicts\selftest-queue-c959e2bf\local-20261226-000010-633.json
+[PASS] ����̳�ͻ�����¼����ⲿ�汾�󱣴�ɳɹ����������г�ͻ  �� ok=True disk=GUI-AFTER-RELOAD
+[PASS] ����̳�ͻ��ͬ�� ProjectStore.Save Ҳ�ܾ������ⲿ�޸�  �� syncOk=False disk=EXTERNAL-2
+[PASS] ����̳�ͻ���޻����¶���������������ĿĬ�ϳ�ͻ������  �� ok=False disk=EXTERNAL-2
+[PASS] Revision/ABA���ָ����ݵ����޶����ɻ�������ͬ���ݵ����޶��Ļָ��汾���г�ͻ������  �� restored=True revBefore=9 revBase=10 afterRestore=12 abaOk=False disk=ABA-BASE
+[PASS] �ṹ��JSON��Сд revision ����ȷ��ȡ�����ݲ��䱣��Ϊ�����������г�ͻ  �� lowerOk=True rev=12 expected=12
+[PASS] �ṹ��JSON������ Segment δ֪��չ�ֶ��ڱ༭�����ԭ������  �� ok=True root=keep-root seg=123
+[PASS] ͬ����̬������ӿ��տ�סʱͬ�� Save �����ݳɹ������к�ɿ����г�ͻ�Ҳ����˸���  �� entered=True sync=True staleDone=True staleOk=False disk=RACE-C2
+[PASS] ͬ����˳�򣺶��гɹ�д�̺�ͬһ�������ͬ�� Save �����ݱ���ɹ�  �� queueOk=True syncOk=True disk=QUEUE-THEN-SYNC-2
+[PASS] �ṹ��JSON���� Revision/�����ݾܾ���ȡ���޻����¶��󲻸�����ԭ�ļ��ֽڱ���  �� loaded=null ok=False preserved=True
+[PASS] Revision �����long.MaxValue �����ƣ�Guard ����ʧ����ԭ�ļ�ԭ������  �� loaded=True guardFailed=True saveFalse=True preserved=True
+[PASS] ��JSON���﷨�𻵾ܾ���ȡ���޻���д��ʧ����ԭ�ļ��ֽڱ���  �� loaded=null ok=False preserved=True
+[PASS] �����汾���ƽ�������Сд/trim �Ϸ����� true/��/���޶�/��hash/��ð��/��ʮ������/���/�Ⱥ�д��ȫ���ܾ�  �� valid=True rev=1 invalidAccepted=0 states=Valid/Invalid/Absent/Invalid
+[PASS] �����汾���أ���ȷ���ƣ�hash Сд��LoadExactVersion �ɹ������»���/����Լ�������ֽڲ���  �� ok=True status=Ok rev=1 baseline=1
+[PASS] �����汾���أ�hash ��/revision ���ʧ�ܲ��ر���ǰ���� r{rev}:{hash}��Project Ϊ���Ҵ����ֽڲ���  �� hash=HashMismatch/r1 rev=RevisionMismatch/r1
+[PASS] �����汾���أ�����ƥ�䵫�ļ���ʱ��ʧ�ܡ�Project Ϊ���Ҵ���ԭ�ֽڱ���  �� status=Corrupt project=null preserved=True
+[PASS] �����汾���غ�������޸ģ���ͨ Save �Գ�ͻ�����ǣ����Ʋ�����Ϊ����ǿ�Ʊ�־��  �� viaToken=True third=True disk=r2 save=False content=THIRD-PARTY
+[PASS] �����汾���ԣ��ó�ͻ��ʾ�����ĵ�ǰ r{rev}:{hash} ���¼��غ���������棬�Ҿ����ƴ�ʱ��ʧЧ  �� ok=True save=True content=TOKEN-RETRY-OK oldToken=RevisionMismatch
+[PASS] H1 �޸������гɹ�д����� owner ���»���/�޶�ͬ���� live ��Ŀ  �� queueOk=True baseRev=3 disk=r4 liveRev=4 liveBaseRev=4 hashSame=True
+[PASS] H1 �ع飺���б���ɹ���ͬ����ֻ�� Load/LoadExactVersion ��Σ����޸Ĳ�ͬ�� ProjectStore.Save ����ɹ��Ҵ���Ϊ������  �� roOk=True saveOk=True disk=H1-SYNC-SAVE-2 diskRev=r5 liveRev=5
+[PASS] H1 �ع飺ֻ�� Load ���ٴ��޸� live ��Ŀ�� Enqueue ����ɹ������̵������������� live ����ͬ��  �� queueOk=True disk=H1-QUEUE-3 diskRev=r6 liveRev=6 liveBaseRev=6
+[PASS] H1 �ع飺ֻ�� Load ��ͬһ owner ��Լ�Ա������ʹ�����ͺ�Ҳ��ƾ sameAsOwn ����ɹ������������ݣ�  �� prime=True save=True disk=H1-LEASE-ONLY-SAVE
+[PASS] F2 �ع飺��������(FileShare.ReadWrite|FileShare.Delete)���ڼ� Save �ɹ����������ݸ��¿ɽ������� .tmp ����  �� save=True rev=8->9 diskRev=9 diskText=SHARED-READ-SAVE-OK tmpLeft=False rawLen=548
+[PASS] F2 �ع飺���������ڼ� RestoreBackup �ɹ����ָ����±��ݡ��޶��������� .tmp ����  �� backup=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\projects\.backups\selftest-queue-c959e2bf\20261226-000010-994.json ok=True expected=H1-LEASE-ONLY-SAVE diskText=H1-LEASE-ONLY-SAVE rev=9/8->10 tmpLeft=False
+[PASS] д��ʧ�ܣ�Ŀ�걻 FileShare.Read �������ʱ Save ���� false�����ƻ�ԭ�ļ����� .tmp ����  �� save=False bytesPreserved=True diskRev=10 tmpLeft=False
+[PASS] д��ʧ�ܺ�ָ�����������ͷź�ͬһ���� Save �ɹ�������Ϊ���������� .tmp ����  �� save=True disk=LOCKED-RELEASED-SAVE-OK rev=10->11 tmpLeft=False
+[PASS] F1 �ع飺RestoreBackup �� maxrev �����ڲ����κα���/��תǰʧ�ܣ���ǰ�ļ��뱸���б�/��������  �� ok=False msg=�ָ�ʧ�ܣ���Ŀ�޶����Ѵﵽ���� bytesPreserved=True backupsBefore=6 backupsAfter=6 namesSame=True tmpLeft=False
+[PASS] High2��checkpoint ���� false �� �� ProjectSaveFailedException �Ҳ��ϱ��������  �� ex=ProjectSaveFailedException done=False
+[PASS] High2��ȡ�� + checkpoint=false �� ProjectSaveFailedException ���ȣ�����ȡ���ڸǣ�  �� ProjectSaveFailedException
+[PASS] High2������ȡ�� + checkpoint=true ����ԭȡ��·��  �� OperationCanceledException
+[PASS] High2����ʵ����д��ʧ�� �� �����׳� ProjectSaveFailedException���ɴ������ݲ�������  �� seed=True ex=ProjectSaveFailedException disk=OLD-DISK flush=True
+[PASS] High2��д�̹��ϻָ���ͬһ���пɳɹ����淭����  �� ok=True disk=���롿����� 0
+[PASS] M1 �ع飺�����ݻָ���ɱ�����Ŀ��д��ʧ�� �� ʧ�ܡ���ǰ�ļ����䡢����ԭ�������ڣ���ѡ����δ��ɾ�������������ݲ������ .tmp ����  �� ok=False msg=�ָ�ʧ�ܣ�The process cannot access the file because it is being used by another process. backupsBefore=5 backupsAfter=5 namesSame=True originalAllStillThere=True oldestStillThere=True oldestIntact=True bytesPreserved=True tmpLeft=False
+[PASS] M1 �ع飺�����ָ��ɹ����ȱ��ݵ�ǰ״̬�����ڳɹ�����ת�� KeepBackups���� .tmp  �� ok=True msg=�ѻָ��� 20261226-000011-386.json������ǰ�İ汾Ҳ�����ˣ� diskTitle=QueueGame rev=6->7 backupsAfter=5 preRestoreBackedUp=True oldestRotatedOut=True tmpLeft=False
+[PASS] ���з�ʽ��Unity ��Ƕ��ģʽ�����Ǿܾ���  �� Embed / Unity������Ƕ�� GTBox�������� XUnity ������ʱ��Ч������ xunity --install��
+[PASS] ���з�ʽ��Godot ��Ƕ��ģʽ  �� Godot������Ƕ�� GTBox�������߸��ǰ�����������ʱ�˻�д�أ�
+[PASS] ���з�ʽ��Ren'Py ��Ƕ��ģʽ  �� ԭ�����棺����Ƕ�� GTBox��Ren'Py �߹ٷ����ǲ㣬���������ǰд�أ�
+[PASS] ���з�ʽ��δ֪����ֻҪ�� exe Ҳ�ܼ���Ƕ��  �� Embed / ĳ���棺����Ƕ�루����ģʽ��������д�أ�
+[PASS] ���з�ʽ��û�� exe ���㲻֧��  �� ĳ���� �Ҳ�����ִ���ļ����޷���������á���ȡ �� ���� �� ��д��
+[PASS] ���з�ʽ��Twine û HTML ʱ��ȷ��ȱ�ļ�  �� ��� Twine ��Ϸ��û�ҵ� HTML �ļ���������Ҫ�Ƚ����
+[PASS] lz������С�ı�����ѹ��  �� exit=0
+[PASS] lz���������ļ����ܾ������ٿ�����  �� exit=1
+[PASS] lz������ 8MB ���ļ����ܾ�  �� exit=1
+[PASS] lz�������ڵ��ļ���ȷ����  �� exit=1
+[PASS] ԭ��������16:9 �Ž� 802��749 ��� �� 802��451  �� 802��451
+[PASS] ԭ��������4:3 �Ž� 1920��700 �� 933��700  �� 933��700
+[PASS] ԭ�����������ֽ��� 16:9 / 4:3 / 16:10 / 21:9  �� ok
+[PASS] ԭ��������δ֪���ַ��� 0�����÷����� 16:9��  �� 0
+[PASS] ԭ��������MV �� package.json ���� 816��624  �� 1.308
+[PASS] ԭ��������û�� package.json ʱ���� 0  �� 0
+[PASS] ԭ����������������Ĭ�Ϸ��� 0  �� 0
+[PASS] ��Ϸ��־���ܶ�����ϷĿ¼��� log.txt���������ļ���  �� ����Ϸ�Լ�����־ log.txt ĩβ��
+line2
+line3
+���һ�У�Could not open user da
+[PASS] ��Ϸ��־��ֻȡ��� N �У�����������־��������  �� 4 ��
+[PASS] ��Ϸ��־���Ҳ�����־ʱ���� null  �� null
+[PASS] ��Ƕ�ߴ磺Unity ����������ģʽ��ֱ���  �� -screen-fullscreen 0 -screen-width 1600 -screen-height 900
+[PASS] ��Ƕ�ߴ磺Godot ������ --resolution �� --windowed  �� --resolution 1600x900 --windowed
+[PASS] ��Ƕ�ߴ磺�������治�Ӳ���  �� �մ�
+[PASS] ��Ƕ�ߴ磺Unity ����ſ�ֻƥ�� NTRMAN �� Chona / ChristaAndTonyo  �� ok
+[PASS] ��Ƕ�ߴ磺Unity ����ſز�ƥ������ Unity/��������  �� ok
+[PASS] ��Ƕ�ߴ磺�������ʱ�����ߴ�  �� 1366��768
+[PASS] ��Ƕ�ߴ磺�̶�����ʱ�ö����ĳߴ�  �� 1280��720
+[PASS] ��Ƕ�ߴ磺��廹û����ʱ�˻ع̶�ֵ  �� 1280��720
+[PASS] ��Ƕ�ߴ磺�ȱ�ʱ���ֿ�߱Ȳ�����  �� (0,219) 1000��562
+[PASS] ��Ƕ�ߴ磺����ʱ�������  �� 1000��1000
+[PASS] ��Ƕ�ߴ磺�������� 6 �Σ�������ص�Ŀ��ߴ�  �� 6 �Σ�ĩ�� 802��749
+[PASS] ��Ƕ�ߴ磺��С�������Ų������ <64  �� 64x64,64x64
+[PASS] ��Ƕ�ߴ磺DPI ��֪���̱�����������  �� 1334��1000
+[PASS] ��Ƕ�ߴ磺�� DPI ��֪���̰� 1/dpi ����  �� 889��667
+[PASS] ��Ƕ�ߴ磺100% ����ʱ��������  �� 1334��1000
+[PASS] ��Ƕ�ߴ磺У׼ƫ������������  �� (10,180) 1000��500
+[PASS] ��Ƕ�ߴ磺У׼����Χ�����ģ�50% �� 500��250 ���У�  �� (250,125) 500��250
+[PASS] ��Ƕ�ߴ磺16:9 ���ڵı�������  �� ok
+[PASS] ��Ƕ�ߴ磺�����������ʱ�����ţ��������ǰڵģ�  �� ok
+[PASS] ��Ƕ�ߴ磺�ӽ����εĴ��ڱ���������  �� ok
+[PASS] ��Ƕ�ߴ磺���ױ���������  �� ok
+[PASS] ��Ƕ�ߴ磺����ߴ���ʵ�ʲ�������Ϊ���ˣ�1264��711��960��540��800��600��960��540 �ǣ��ߴ�һ�·�  �� ok
+[PASS] ��Ƕ�ߴ磺�����ж��ݲ� 4px���� 4 ����ܾ����� 5 �Ż��ˣ�  �� 4px ok / 5px fallback
+[PASS] ��Ƕ�ߴ磺ʵ�� 960��540 �� H ���� 1264��822 �ھ��е� (152,141)���պ�����ʱ (0,0)  �� (152,141) / (0,0)
+[PASS] ��Ƕ�ߴ磺ʵ�ʴ������������ƫ�ƾ��в��У�����/ʵ����Ч�� (0,0)  �� (-18,-39)
+[PASS] ��Ƕ�ߴ磺���˱����¿�߲�Ϊ 0  �� 178��100
+[PASS] �ر��������Ƕ�������У�δ����/δʧ��/�ǽӹܣ�Ӧ���������������Ϸ  �� ok
+[PASS] �ر�������ӹܵļȴ����/�û�����/Ƕ��ʧ�ܲ�������Ϸ  �� ok
+[PASS] �ر����������Ӧ�رյĺϳ��ӽ����ڿ��޺󱻽���������  �� pid=37604 exited=True
+[PASS] �ر�������������˳��ĺϳ��ӽ��̲����Ķ���exit=7��  �� exit=7
+[PASS] �ر�������������˳��ĺϳ��ӽ��� HasActuallyExited Ϊ true��Win32���飩  �� Win32 WaitForSingleObject(0)=WAIT_OBJECT_0��ȷ�����˳�
+[PASS] �ر�������ӳ���ɨֻ�ϱ������ӽ��̣�����ɱ explorer ���������ͬ·�� exe��  �� ok
+[PASS] �ر���������ǰ����/����ʱ�䲻��֤���½�/��ͬ·���Ľ��̲�������������ӳ���ɨһ�£�  �� ok
+[PASS] �ر������CREATE_SUSPENDED ��������ϳ��ӽ��̣�1 �߳�δ���У�  �� pid=24476 threads=1
+[PASS] �ر������Win32 fallback ����ʱ�䲻��ʱ�ܾ���ֹ�����ӽ��̣��� PID ���ã�  �� ����ʱ�䲻����Ԥ�� 134426880119875346 ʵ�� 134426880119875345����PID �����ѱ����ã�����
+[PASS] �ر������Win32 fallback ��ֹ�����ӽ��̲��ȴ��˳���TerminateProcess��  �� Win32 TerminateProcess(PID=24476) �ѵ��ã�WaitForSingleObject=0x0��0=���˳���0x102=��ʱ��
+[PASS] �ر�������Թ������еĺϳ��ӽ��� HasActuallyExited Ϊ false  �� HasExited=False���������У�
+[PASS] �ر�����������˳�ȷ���žܾ��Թ���/δ�˳��Ľ��̣����Զ���������  �� HasExited=False���������У�
+[PASS] �ر������KillOwnedProcessNow ��ֹ�����ӽ��̣�.NET Kill(true) �� Win32 fallback��  �� Process.Kill(true) �ɹ�
+[PASS] �ر������EndLaunchedProcess ǿ�ƽ��������ӽ��̲�ȷ���˳�  �� Win32 WaitForSingleObject(0)=WAIT_OBJECT_0��ȷ�����˳�
+[PASS] �ر�����������˳�ȷ���Ž��ڽ�����ʵ�˳������  �� Win32 WaitForSingleObject(0)=WAIT_OBJECT_0��ȷ�����˳�
+[PASS] �ر������ȡ��������ɨ���� startTask δ��ɡ�generation δ����δ�� deadline ʱ����  �� ok
+[PASS] �ر������ȡ��������ɨ�ڵ� deadline���Ƿ� generation ��Ƿ� elapsed ʱֹͣ  �� ok
+[PASS] �ر������ȡ��/��ʱ�ٵ������յ���� startTask ����� lateSettled ���� pending ʱΪ true  �� ok
+[PASS] ������Ϸ�ֱ��ʣ�WOLF 960��540@100% �� �������� 976��578 DIP����� 960��540��  �� ResolutionAlignLayout { HostWidthDip = 960, HostHeightDip = 540, WindowWidthDip = 976, WindowHeightDip = 578 }
+[PASS] ������Ϸ�ֱ��ʣ�UTW 1536��864@100% �� �������� 1552��902 DIP����� 1536��864��  �� ResolutionAlignLayout { HostWidthDip = 1536, HostHeightDip = 864, WindowWidthDip = 1552, WindowHeightDip = 902 }
+[PASS] ������Ϸ�ֱ��ʣ�DPI1.25 fix+unaware �� ���960��540/��976��578��aware �� ���768��432/��784��470  �� unaware=ResolutionAlignLayout { HostWidthDip = 960, HostHeightDip = 540, WindowWidthDip = 976, WindowHeightDip = 578 } aware=ResolutionAlignLayout { HostWidthDip = 768, HostHeightDip = 432, WindowWidthDip = 784, WindowHeightDip = 470 }
+[PASS] ������Ϸ�ֱ��ʣ�������С��Ŀ��ʱ�ȱ� clamp �����ŵ����ұ�����Ϸ��߱�  �� ResolutionAlignLayout { HostWidthDip = 732, HostHeightDip = 412, WindowWidthDip = 748, WindowHeightDip = 450 }
+[PASS] ������Ϸ�ֱ��ʣ��Ƿ����루0/��/����/dpi�Ƿ�/NaN/Infinity������0�Ҳ�����  �� zero
+[PASS] ����ƫ�ã�Ĭ�� follow��A �� match ��Ӱ�� B���� follow/absent��  �� A=match B=follow
+[PASS] ����ƫ�ã�JSON �ض��� A=match��B=follow ����  �� A=match B=follow
+[PASS] ����ƫ�ã������ follow��null �ֵ��ȡ��ȫ�����ؽ�����ֵ�� follow  �� A=match B=follow
+[PASS] ����ƫ�ã�SettingsStore.Save��Load �־� A=match��B=follow  �� A=match B=follow
+[PASS] ����ƫ�ã�������ض� A=follow �Ҽ����ֵ��Ƴ�  �� A=follow keys=0
+[PASS] ��ʽ���ӣ��� Native Embed ֧�֣�WebFile/StaticHttp/CdPAttach/Unsupported ��֧��  �� Embed=true others=false
+[PASS] ��ʽ���ӣ������к�ѡʱ��ѡ�ա�AttachExistingAsync ��ȷʧ���Ҿ�������½���  �� candidates=0 error=InvalidOperationException: δ��⵽���������������ڿ��õ�ͬ exe ��Ϸ��δ������δ����½��̡� procCount=0->0
+[PASS] ��ʽ���ӣ�AdoptedExisting �����ر���Զֻ������ӡ�������ԭ��Ϸ  �� adopted never killed
+[PASS] ������أ�normal Embed����defer��autoTest/adoptOnly���Embed������  �� Embed only normal
+[PASS] ������أ��׶ν��ȵ����������޷�0..100  �� 5,30,65,80,100
+[PASS] ������أ�����б���ʶ��Starting up/initializing/Loading/��ʼ��/����У����������ⲻ����  �� title heuristic
+[PASS] ������أ������ж�=��Ӧ+��Ч����+��������+�ȶ���ꣻ������⵽��ʱ����ǰ��ʾ(TimedOut)���ף��˳�/����ʧЧ=Gone��ʧ��  �� readiness transitions
+[PASS] RGSS��ʽ���ӳ�ʵ��δװ���׽ű�+GTBOX_RGSS_INJECT=1 ����ŵ����ʱ�ȴ�/Լ30��/F8����ȷ��������ע�����л�װ�ű�  �� (��ʽ���Ӳ�����RGSS����ʱע�루��ע������/װ�ű���, ��ʽ���Ӳ�����RGSS����ʱע��)
+[PASS] RGSS��ʽ���ӳ�ʵ����װ���׽ű����ճ���ʾ�Ѱ�װ/F8/�����ű��������ˣ�  �� (�����ű���F8��, ? RGSS�������ű���)
+[PASS] RGSS��ͨ�����opt-inδװʱ��ȫ����ȴ�ע��/Լ��30��/�ȴ�ע�����ԭ�İ�  �� (����ʱע�루�ȴ���Ϸ������, �ȴ�ע�����)
+[PASS] RGSS��ͨ�������opt-in����Ĭ�Ϲر��İ�����ע�뱣��������/F8ԭ�İ�  �� (�ű����谲װ��, �谲װ�ű�) / (����ʱע�� ?��F8��, ? RGSS ����ʱע��)
+[PASS] ��ʽ����ȷ�Ͽ򣺺����/Loading/�����ȵȱ�������˵��ٸ�����ʾ����ԭ��ѡPID/����/���ʱ��/���ӹ�/����д/����ʱ˵��/����֤����/ȡ����ɱ/��������ȫ����  �� ��⵽�������е���Ϸ�������ӵ�һ����ѡ�����ౣ�����У��� | 1. PID 1234 �� �ƥ��ȥ��`�� �� ����� 06:00:00 |  | ��ʾ������Ϸ��ͣ�����/Loading/�����׶Σ����ȵ��������������˵����ٸ��ӣ�����ӹܵ���δ�����Ĵ��ڡ� |  | ֻ��ӹ����д��ں�������������������д��Ϸ�ļ��� | �����������ʱ����ͨ���������ǰ׼��/д�أ��������Ӳ���ע�����ġ� | ����ʱ���������Ϸ��д������ / ���� GTBox ���ǰ׼��ʱ��Ч���������Ӳ���֤ע�����ġ� | ȡ����ر�ֻ������ӣ����������Ѿ��򿪵���Ϸ�� |  | �������ӡ���
+[PASS] ��̬�ֱ����ж���planned1264��711 vs current960��540��>4����Ϸ�Ըģ���1/��4���̶�960��540����Чplanned/current������  �� 1264x711 planned
+[PASS] ��̬�ֱ���Ŀ�꣺��Ϸ�Ը�ʱĿ��ͻ���=��ǰ��ʵ�ͻ�����1280��720/1024��576������Ч/��С/���󲻸��±��־�Initial  �� 720=(1280, 720),576=(1024, 576),small=(960, 540),large=(960, 540)
+[PASS] ��̬�ֱ��ʲ����У�host���ź�����planned����ʹ�ͻ�����߿���С�����־�Initial���̶�/��ͨ���������ͬ���־�Initial  �� hostSized=(960, 540),fixed=(960, 540)
+[PASS] ��̬�ֱ��ʿ�߱ȣ��Ը�16:9��4:3(1024��768)GameAspect����Ϊ4/3=1.333��ͬ16:9(1024��576)���֣�host-sized/��Ч������  �� 43=1.333,same=1.778,invalid=1.778,host=1.778
+[PASS] ע�����İ���dict>0��Injecting������ʱ���룺����ע�롭����ʵ����Ҫʮ���룩+�����·��ʵ䲢ע��ҳ�����Ժ�Pending����δ������Installed��/��ԭ�ģ�dict0������ԭ��  �� injecting=����ʱ���룺����ע�롭����ʵ����Ҫʮ���룩|�����·��ʵ䲢ע��ҳ�棬���Ժ򣨴�ʵ����Ҫʮ���룩
+[PASS] ���Ľ�������˳���������� .gtbproj �ö������ assetpack��gamepatch��csv��jsonl��split��json������˳�򱣳�ԭ��  �� export=gtbproj,assetpack,gamepatch,csv,jsonl,split,json import=gtbproj,csv,jsonl,split,json,assetpack,gamepatch
+[PASS] ����Ĭ��Ŀ¼helper��SelectedGame.RootDir���ڡ����ظ�Ŀ¼��Ŀ¼������/��RootDir/��ѡ�С�null������ϵͳĬ�ϣ�������  �� existing=C:\Users\Administrator\AppData\Local\Temp\gtbox-r103-exportdir-cef97b25
+[PASS] ���ĵ��룺�����ʽ�Զ�ʶ��csv/jsonl/json/assetpack/gamepatch/��zip manifest��  �� csv=csv jsonl=jsonl json=json pack=assetpack patch=gamepatch legacyZip=gamepatch
+[PASS] ���ĵ��룺δ֪/�� zip �벻���ڵ��ļ����� null���������˵� JSON ���ģ�  �� null
+[PASS] ���ĵ��룺�� _index.csv ʶ��Ϊ��Ƭ���ף�split������ͨ��Ƭ CSV ʶ��Ϊ csv  �� split/csv
+[PASS] ���ķ�Ƭ��ѡ������Ƭ CSV ֻ�����Ƭ����ö��/����������Ƭ��  �� files=1 ���� 1 ������Ƭ�ļ� 1 ��
+[PASS] ���ķ�Ƭ��_index.csv �������ļ������׵��롢���� _index ���������ȱʧ��Ƭ  �� files=2 missing=missing_ghost.csv ���� 2 ������Ƭ�ļ� 2 ��
+[PASS] ���ķ�Ƭ���ظ����׵����ݵȣ�0 ���¡���ƥ�� 2������������Σ�  �� files=2 ���� 0 ����2 ������û�䣬��Ƭ�ļ� 2 ��
+[PASS] ���� CSV����ʽ csv ���ļ��� id ֻ�����Ӧ��  �� ���� 1 ��
+[PASS] ���Ľ������ɶ�������/�����������Ƴ�����ͳһ ImportTranslationCommand/ExportTranslationCommand ����  �� ok
+[PASS] ���Ľ�����ͳһ����������Ŀʱ�Կɷ����ʲ��������� Project����ͳһ������ Project��IUiService ����Ĭ�� null ���Զ�ȷ��  �� import=True export=False
+[PASS] Naninovel������0�ֽ�Settings�������ݣ�ԭ·����ʧ������0B��GlobalSave/�����ļ�����  �� [Naninovel����] ��⵽ 0 �ֽ����ã�H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\naninovel-selfheal\LocalLow\NTRMAN\ArrivalTest\NaninovelData\Saves\Settings.json���ѿ��汸��Ϊ��H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\naninovel-selfheal\LocalLow\NTRMAN\ArrivalTest\NaninovelData\Saves\Settings.json.gtbox-empty-bak-20261222-123456-789����Ϸ���ؽ� Settings.json��δɾ�� GlobalSave �������ļ�����
+[PASS] Naninovel�����������ڶ��ε����ݵȣ�ԭ·�������ڲ��ٱ���  �� backups=1
+[PASS] Naninovel�������ؽ����0 Settings���ٴ�������ݲ���  �� backups=1
+[PASS] Naninovel������Settings�����ڲ������������  �� exists=False
+[PASS] Naninovel��������0 Settings��������  �� len=10
+[PASS] Naninovel���������������Զ���-2���  �� Settings.json.gtbox-empty-bak-20261222-123456-789,Settings.json.gtbox-empty-bak-20261222-123456-789-2
+[PASS] Naninovel������ռ��/Ȩ��ʧ��ֻwarn���ף�ԭ0B�ļ�δ�����ޱ���  �� [Naninovel����] �������������������IOException: The process cannot access the file because it is being used by another process.
+[PASS] Naninovel��������Naninovel Unity��ʹ0BҲ����  �� exists=True
+[PASS] Naninovel������StreamingAssets\NaninovelData������ʶ��  �� healed=True
+[PASS] Naninovel������app.info�Ƿ�·����ֱ������  �� healed=False
+[PASS] ѹ�� .gdc���ܽ�ѹ�����ġ�ͷ����  �� 72 �ֽ�
+[PASS] ѹ�� .gdc����ɨ��������İ���z ǰ׺��λ����  �� z8:20
+[PASS] ѹ�� .gdc��д�غ����ǺϷ� zstd �����ĳ��Ȳ���  �� 72 �ֽ�
+[PASS] ѹ�� .gdc��������д������  �� �Ѹ��� 1 ���ļ���1 ���ı�
+[PASS] ��죺ʶ��� MV ����  �� mv / RPG Maker MV
+[PASS] ��죺����ȡ������ > 0  �� 3 �� / 2 �ļ�
+[PASS] ��죺MV �ж�������ʱע��������  �� ����������壨F8��GTBox ��������Ϸ����CDP ע�루���°� NW.js��
+[PASS] ��죺�����Ϣ�������İ��ǿ�  �� data/*.json �� 2 ���ļ� �� 0.0 MB
+[PASS] ��죺����ɨ����ɨ�������Ϸ��ʶ������  �� 3 ����mv,mv,mv
+[PASS] ��죺--no-extract ������ȡ������Ϊ 0 ����˵����  �� δʵ����ȡ��--no-extract��
+[PASS] ��죺����Ŀ¼�� exe ��������  �� SomeGame
+[PASS] ��죺·��������ʱ����
+[PASS] ��죺����������ӳ��  �� mz 2 / vxace 1 / godot 0
+[PASS] ��ά����ʧЧ����ϵó���·��  �� ��·��ʧЧ
+[PASS] ��ά�����������ʧЧ��Ŀ��������·��  �� 1 ����RootDir=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\NewPlace
+[PASS] ��ά������������ԭ Id��������Ŀ/���ݲ�����  �� old-id-keep-me
+[PASS] ��ά��������������ʧЧ
+[PASS] ��ά�����������밴Ŀ¼ȥ��  �� 1/0
+[PASS] ��ά���������һ��ȥ�� [..] ǰ׺��հ�  �� demoquest
+[PASS] ��ά����ֱ�� add ʱΨһƥ���ʧЧ����Ŀԭ������������ԭ Id/���⣬�������ظ���  �� added=0 rep.Added=0 rep.Relinked=1 count=1 id=old-seeds-id-keep
+[PASS] ��ά�����������ٴ� add ��ȫ�ݵȣ�����0/����0/���ظ�������βб�ܵ� RootDir Ҳ��ΪͬһĿ¼  �� added=0 relinked=0 count=1
+[PASS] ��ά����·����һ��ͳһ GetFullPath ��ȥβб��  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\AddPlace��H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\AddPlace
+[PASS] ��ά����Relink Ԥ�������ڴ���ͳ����ȷ������3������/����/����Ч������  �� dryCount=3
+[PASS] ��ά����Relink �༶����ƥ��ɹ�������ԭ Id/���⣨Ŀ¼+exe�� / Ψһ����exe�� / ��RootDir��ϵ��  �� relCount=3��rel-ab:True:H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\NewPlace\NewFolderName | rel-unique:True:H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\NewPlace\Somewhere | rel-rootdir:True:H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\NewPlace\MovedWrapper | rel-ambig-game:False:H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\OldPlace\Game | rel-short:False: | rel-keep-valid:True:H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\AlreadyGood
+[PASS] ��ά����Relink ���壨2��ͬ���� Game ��ѡ���������Ŀ������ԭ·�����䣬������  �� ambigBroken=True shortBroken=True
+[PASS] ��ά������Ч����Ŀ���� Relink �Ķ���Id/����/·��ԭ����  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-libops\AlreadyGood
+[PASS] ��ǩ�⣺ȱ�ļ�ʱ��ȫĬ�Ͽ�  �� count=0
+[PASS] ��ǩ�⣺�ܾ��������Ҳ�����  �� count=0
+[PASS] ��ǩ�⣺�����Ϸ���ǩ���淶ʮ��������ɫ  �� 10443370153346c391323e405ae6f812 / #12ABEF
+[PASS] ��ǩ�⣺������� .tmp ����  �� tags.json, tags.json.lock
+[PASS] ��ǩ�⣺���Դ�Сд�ܾ�����  �� count=1
+[PASS] ��ǩ�⣺�ܾ������������޵�����  �� count=1
+[PASS] ��ǩ�⣺��ɫУ��ֻ���� #RRGGBB  �� #A1B2C3
+[PASS] ��ǩ�⣺�Ƿ���ɫ����Ĭ��ɫ  �� #C8251C
+[PASS] ��ǩ�⣺�½�ʱ�Ƿ���ɫ��Ĭ��ɫ������ȥ�հ�  �� #C8251C
+[PASS] ��ǩ�⣺����/��ȡ�������� Id�����ơ���ɫ  �� count=2
+[PASS] ��ǩ�⣺ɾ����־û��Ҳ���ɾ������ǩ  �� count=1 / 
+[PASS] ��ǩ�⣺ɾ�������ڱ�ǩ��ȫ�ղ���  �� count=1
+[PASS] ��ǩ�⣺����ע��/β���Ų���Ĭ����ɫ  �� count=1
+[PASS] ��ǩ�⣺���ļ���� .corrupt-* ����ȫĬ�Ͽ�  �� count=0 / archives=1
+[PASS] ��ǩ�⣺�𻵺��Կ��ؽ������������  �� archives=2 / intact=True / count=1
+[PASS] ��ǩ�⣺����д������ .tmp ����  �� tags.json, tags.json.corrupt-20261226-000013-365-0b9a27a0, tags.json.corrupt-20261226-000013-371-07ce502f, tags.json.lock
+[PASS] ��ǩ��༭������/��20��/������ Id ��ȷ�ܾ��Ҳ����ڴ�/����  �� empty=��ǩ���Ʋ���Ϊ�ա� / long=��ǩ���Ʋ��ܳ��� 20 ���ַ��� / missing=��ǩ�����ڻ��ѱ�ɾ����
+[PASS] ��ǩ��༭���Ƿ���ɫ��ȷ�ܾ���������Ĭ��ɫ���������޸���һ�Ƿ������߶�����  �� ��ǩ��ɫ������ #RRGGBB ��ʽ������ #2563EB����
+[PASS] ��ǩ��༭�����Դ�Сд��������ȷ�ܾ��������޸ı���ʱ��͵͵����ɫ  �� second= / dup=��ǩ��colortag���Ѵ��ڣ������ִ�Сд���� / combo=��ǩ��COLORTAG���Ѵ��ڣ������ִ�Сд����
+[PASS] ��ǩ��༭������/��ɫ�淶����δ�仯ʱ��д��  �� name= / color= / combo=
+[PASS] ��ǩ��༭��������ȥ��β�հײ��־û���Id ����ɫ���䡢������ǩ����
+[PASS] ��ǩ��༭����ɫ�淶Ϊ��д���־û���Id �����Ʋ���
+[PASS] ��ǩ��༭��ͳһ API ͬʱ������������ɫ��Id �ȶ�
+[PASS] ��ǩ��༭����ʵ���ϲ�������һʵ�����������ı�ǩ�뱾��������  �� add= / rename= / count=3
+[PASS] ��ǩ��༭����ʵ��ͬ��һ��ǩ�Ĳ�ͬ�ֶΣ����� vs ��ɫ��������  �� name= / color=
+[PASS] ��ǩ��༭������ʧ�ܷ��� false/��ȷ�����ڴ�������ֶξ��ع�������ʾ�ٳɹ���  �� rename=д���ǩ��ʧ�ܣ�The process cannot access the file because it is being used by another process.��ԭ��ǩ��δ�����ǣ����� data Ŀ¼д��Ȩ�޻���̿ռ䡣 / color=д���ǩ��ʧ�ܣ�The process cannot access the file because it is being used by another process.��ԭ��ǩ��δ�����ǣ����� data Ŀ¼д��Ȩ�޻���̿ռ䡣
+[PASS] ��ǩ��༭�����ϲ������� .tmp ����  �� tags.json, tags.json.corrupt-20261226-000013-365-0b9a27a0, tags.json.corrupt-20261226-000013-371-07ce502f, tags.json.lock
+[PASS] ��ǩ�⣺GameEntry.TagIds ���ǩ������ʼΪ�գ����������̣�  �� TagIds=0
+[PASS] own-locale��RunInJapanese Ĭ�� false  �� RunInJapanese=False
+[PASS] own-locale���л� RunInJapanese ��������֪ͨ�� LaunchLocaleText Ϊ�����������  �� changed=RunInJapanese,LaunchLocaleText
+[PASS] own-locale��RunInJapanese=true �� JSON ����  �� JSON �� RunInJapanese:true
+[PASS] own-locale��Core ���Ѳ����� LocaleEmulator��LEProc/LEConfig������  �� GTBox.Core.Launching.LocaleEmulator = null
+[PASS] own-locale��AppSettings ������ LocaleEmulatorPath ����  �� AppSettings.LocaleEmulatorPath = null
+[PASS] own-locale���� settings.json ����ɾ���� LocaleEmulatorPath �Կɷ����л���δ֪�ֶα����ԣ�  �� Concurrency=3, SourceLang=ja
+[PASS] own-locale���������л�����д�� LocaleEmulatorPath  �� �Ѳ������ֶ�
+[PASS] own-locale��Hook ��Ŀ¼λ�ڳ���Ŀ¼�� own-locale  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\own-locale
+[PASS] own-locale����� own-locale\x64 �� gtbox_locale_hook.dll��libunwind �Ѿ�̬���ӣ��� libunwind.dll ������  �� ��������
+[PASS] own-locale����� own-locale\x86 �� gtbox_locale_hook.dll��x86 �����ã�libunwind �Ѿ�̬���ӣ�  �� ��������
+[PASS] own-locale��own-locale Ŀ¼����̽�� exe��gtbox_locale_probe.exe��  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\own-locale
+[PASS] own-locale���ϳ�ԭ�� x64 PE �� OwnLocaleLauncher ��Ϊ X64  �� PE32+ x64
+[PASS] own-locale��ԭ�� x64 �ж���IsPe/���й�/����ڵ�/Arch=X64  �� machine=0x8664, entry=0x1000, managed=False
+[PASS] own-locale��ԭ�� x64 + Hook ����� �� Ԥ��֧�֣�OwnLocaleNativeHook������ʾд����ִ�� x64  �� supported=True capability=OwnLocaleNativeHook hint=�������������ע�� GTBox �Դ� Hook���յ�Ŀ������ڻ�ִ��ACP=932��LCID=0x0411�������ɹ�����ǰĿ�꣺ԭ�� x64��
+[PASS] own-locale��ԭ�� x86 + Hook ����� �� Ԥ��֧�֣�OwnLocaleNativeHook����Arch=X86����ʾд��ԭ�� x86 ���ִ  �� supported=True capability=OwnLocaleNativeHook hint=�������������ע�� GTBox �Դ� Hook���յ�Ŀ������ڻ�ִ��ACP=932��LCID=0x0411�������ɹ�����ǰĿ�꣺ԭ�� x86��
+[PASS] own-locale��.NET AnyCPU��IL-only����Ϊ x64��Ԥ��֧�ֵ���ʵ���ԣ�IsManaged=true��Hint ��ʵ����/.NET  �� IsManaged=True; hint=�������������ʵ���ԣ���.NET/CLR �й�Ŀ�꣨x64��.NET 8 / .NET Framework / AnyCPU����ע�� GTBox �Դ� Hook���յ�Ŀ������ڻ�ִ��ACP=932��LCID=0x0411�������ɹ���.NET Framework ����բ��/����ע��·������ CLR ������ھ�̬���й�Ŀ�껹�ܼӿǡ��Ա�����TLS �ص������ƣ�δ��������ʵ��Ϸ��֤������ʧ�ܻ���ȷ���������ٳɹ���
+[PASS] own-locale��.NET x64��CLR ͷ����� RVA=0��Ԥ��֧�֣�ʵ���ԣ���������� RVA=0 �ܾ��йܣ�  �� �������������ʵ���ԣ���.NET/CLR �й�Ŀ�꣨x64��.NET 8 / .NET Framework / AnyCPU����ע�� GTBox �Դ� Hook���յ�Ŀ������ڻ�ִ��ACP=932��LCID=0x0411�������ɹ���.NET Framework ����բ��/����ע��·������ CLR ������ھ�̬���й�Ŀ�껹�ܼӿǡ��Ա�����TLS �ص������ƣ�δ��������ʵ��Ϸ��֤������ʧ�ܻ���ȷ���������ٳɹ���
+[PASS] own-locale��.NET apphost ��̬��ԭ�� x64 ���� hostfxr.dll ���������йܡ�ʵ���ԡ�֧�֣������г���ͨԭ�� x64��  �� IsManaged=True; hint=�������������ʵ���ԣ���.NET/CLR �й�Ŀ�꣨x64��.NET 8 / .NET Framework / AnyCPU����ע�� GTBox �Դ� Hook���յ�Ŀ������ڻ�ִ��ACP=932��LCID=0x0411�������ɹ���.NET Framework ����բ��/����ע��·������ CLR ������ھ�̬���й�Ŀ�껹�ܼӿǡ��Ա�����TLS �ص������ƣ�δ��������ʵ��Ϸ��֤������ʧ�ܻ���ȷ���������ٳɹ���
+[PASS] own-locale��ARM64 �ȷ� x86/x64 Ŀ��Ԥ�첻֧�ֲ�˵��λ��  �� ��֧�ֵ�Ŀ�����λ������֧�ֵĻ������� 0xAA64�����������������֧�� x86 / x64���� .NET �й�Ŀ�꣩����֧�� ARM64 �������ܹ���
+[PASS] own-locale���� PE �ļ�Ԥ�첻֧�֣������쳣��  �� Ŀ�겻����Ч�� Windows PE ��ִ���ļ����޷�������������ļ���С������ PE ��ִ���ļ�
+[PASS] own-locale���� exe ·��Ԥ�첻֧��  �� ��Ϸ������·��Ϊ�գ��޷������������
+[PASS] own-locale���Ҳ��� exe Ԥ�첻֧�ֲ�����·��  �� �Ҳ�����Ϸ������H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-e227b42e\missing.exe
+[PASS] own-locale��Twine ·��Ԥ�첻֧�֣�ԭ��˵��������������� exe  �� Twine �� HTML �� GTBox ��������ʱ������WebView2��ֱ�Ӽ��أ��������Ϸ exe��������������޷�ͨ������ע����Ч��
+[PASS] own-locale��Twine �� TryGetUnavailableReason ���� true ��ԭ��ǿ�  �� Twine �� HTML �� GTBox ��������ʱ������WebView2��ֱ�Ӽ��أ��������Ϸ exe��������������޷�ͨ������ע����Ч��
+[PASS] own-locale��MV ·��Ԥ�첻֧�֣����� WebView2 ��������� exe����ʹ exe ��ԭ�� x64��  �� MV/MZ �� GTBox ��������ʱ�������ɱ��ؾ�̬���� + WebView2 ���أ��������Ϸ exe��������������޷���Ч��
+[PASS] own-locale��MZ ·��Ԥ�첻֧�֣����� WebView2 ��������� exe����ʹ exe ��ԭ�� x64��  �� MV/MZ �� GTBox ��������ʱ�������ɱ��ؾ�̬���� + WebView2 ���أ��������Ϸ exe��������������޷���Ч��
+[PASS] own-locale��ԭ�����棨renpy��·�� + ԭ�� x64 �� Ԥ��֧�֣��� TryGetSupportedHint ������ִ��ʾ  �� �������������ע�� GTBox �Դ� Hook���յ�Ŀ������ڻ�ִ��ACP=932��LCID=0x0411�������ɹ�����ǰĿ�꣺ԭ�� x64��
+[PASS] own-locale��ԭ������ + x86 exe ·��Ԥ��֧�֣�x86 �����ã���Hint д��ԭ�� x86  �� �������������ע�� GTBox �Դ� Hook���յ�Ŀ������ڻ�ִ��ACP=932��LCID=0x0411�������ɹ�����ǰĿ�꣺ԭ�� x86��
+[PASS] own-locale��LaunchProcess �� ARM64 Ŀ�����ʧ�ܣ�Result=null��δ���������  �� ��֧�ֵ�Ŀ�����λ������֧�ֵĻ������� 0xAA64�����������������֧�� x86 / x64���� .NET �й�Ŀ�꣩����֧�� ARM64 �������ܹ���
+[PASS] own-locale��LaunchProcess �Ҳ��� exe ʱ��ȷʧ��  �� �Ҳ�����Ϸ������H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-e227b42e\none.exe
+[PASS] own-locale��Electron Ԥ��֧�֣�����Ϊ ElectronLanguageArgs����ʾֻ�Ľ������ԡ����� ANSI ����ҳ  �� Electron���� GTBox ���ʱ���� --lang=ja-JP --accept-lang=ja-JP,ja������������ԣ������ı�ϵͳ ANSI ����ҳ��Ҳû�н�����ע���ִ��
+[PASS] own-locale��Electron exe ȱʧʱԤ�첻֧��  �� �Ҳ�����Ϸ������H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-e227b42e\missing-electron.exe
+[PASS] own-locale��Electron ����������� --remote-debugging-port �� --lang=ja-JP/--accept-lang=ja-JP,ja  �� --remote-debugging-port=9444 --lang=ja-JP --accept-lang=ja-JP,ja
+[PASS] own-locale��Electron �����Ϣֱ��ָ����Ϸ exe�����ٳ��� LEProc����UseShellExecute=false  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-e227b42e\NativeX64.exe
+[PASS] own-locale��Electron ��������Ƴ� ELECTRON_RUN_AS_NODE
+[PASS] own-locale��Electron ��ͨ������� --lang ���Բ������Դ����Զ˿�  �� --remote-debugging-port=9444
+[PASS] own-locale��MvMzInjector.BuildStartInfo ֻ������Ϸ exe ����ͨ�����FileName=exe�������Զ˿ڡ��� LEProc��  �� FileName=H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\selftest-work\own-locale-tests-e227b42e\NativeX64.exe; Args=--remote-debugging-port=9555
+[PASS] own-locale��MvMzInjector ��ͨ�����Ϣ�Ƴ� NW_JS_AS_NODE/ELECTRON_RUN_AS_NODE
+[PASS] own-locale��MvMzInjector ��������Բ�֧�ֵ� ARM64 Ŀ�������ǰ������ȷ����Process=null�����˻���ͨ�����  �� ��֧�ֵ�Ŀ�����λ������֧�ֵĻ������� 0xAA64�����������������֧�� x86 / x64���� .NET �й�Ŀ�꣩����֧�� ARM64 �������ܹ���
+[PASS] own-locale��MvMzInjector ��������Է� PE Ŀ�������ǰ������ȷ����Process=null��  �� Ŀ�겻����Ч�� Windows PE ��ִ���ļ����޷�������������ļ���С������ PE ��ִ���ļ�
+[PASS] У�԰�ȫ�����滻��ͨ�ʺ� \N[1] %2 {0} <br> &#160; [color] ԭ������  �� Ӣ��\N[1]��%2��{0}��<br>ս����&#160;������[color=red]Ӣ��[/color]��
+[PASS] У�԰�ȫ����Ԥ����ֻ���ģ�����δ���Ķ���  �� ok
+[PASS] У�԰�ȫ�������ڿ������ڲ������б�����������  �� ���� 1 ������û�п�Ӧ�õ��޸ģ�ɨ�� 1 �������� 1 �����ܱ�����ǣ���������ƥ�伶���� 1 ��������
+[PASS] У�԰�ȫ�����滻�ı��ı������ṹ �� �����ܾ�����������  �� �滻��ı��ܱ�����ǽṹ���� 1 ���������� \N[1] �� ������ \N[9]��
+[PASS] У�԰�ȫ�����滻�ı����� {name} ռλ�� �� �ܾ�  �� �滻�������µ��ܱ�����ǣ�ռλ�� {name}��������������
+[PASS] У�԰�ȫ�������ִ�Сд��Ч  �� û���ҵ�ƥ���ɨ�� 1 ������
+[PASS] У�԰�ȫ�������򲶻����滻 + ��ʱ����ѡ�����  �� ok
+[PASS] У�԰�ȫ����������Ŀ��ʼ����  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\projects\selftest-proofread-2b84888165.project.json
+[PASS] У�԰�ȫ����Ĭ�Ϸ�Χ�� VM ��ǰɸѡ��� Segments����Ԥ�����Ĵ���/�ڴ�  �� ���� 4 �������滻 4 �����漰 3 ����ɨ�� 3 ������ / visible=3
+[PASS] У�԰�ȫ����Ԥ������ִ�Ӧ��״̬��Ӧ���������  �� ���� 4 �������滻 4 �����漰 3 ����ɨ�� 3 ������ ע�⣺��ǰ��Χ���ǽ���ɸѡ��� 3 ������Ŀ�� 4 ���������账��ȫ�������������ɸѡ��ָ�Ĭ�ϵ�������Ŀ��Χ��
+[PASS] У�԰�ȫ����Ԥ�����ѡ���ʹ��Ӧ��Ԥ��ʧЧ  �� ����/�滻ѡ���ѱ仯��������Ԥ������Ӧ�á�
+[PASS] У�԰�ȫ����ѡ��Ķ���ʹ�þ�Ԥ�����ܾ��Ҳ�������  �� ����Ԥ�������滻��ȷ�Ϻ���Ӧ�á�
+[PASS] У�԰�ȫ����Ӧ�óɹ����ѵȴ�����  �� ���滻 4 �����漰 3 ����
+[PASS] У�԰�ȫ������������¶�ȡ��Ŀ�ļ���Ч��δ������Ŀ��Ϊ�գ�  �� ����� | �� |  | ����
+[PASS] У�԰�ȫ����ͬһԤ������Ӧ������  �� ����Ԥ�������滻��ȷ�Ϻ���Ӧ�á�
+[PASS] У�԰�ȫ���������������ָ����棨���¶�ȡ��Ч��  �� �ѳ��������滻���ָ� 3 ����
+[PASS] У�԰�ȫ����ջ�պ��ٴγ�����ȫʧ���Ҳ�������  �� û�пɳ����Ĳ����滻���Ρ�
+[PASS] У�԰�ȫ����ֻ�����ڴ�����м��ϣ���Χ����Ŀ������  �� ���滻 2 �����漰 2 ����
+[PASS] У�԰�ȫ����ν������ֻȡ��Ŀ��������������Ŀ  �� ���滻 2 �����漰 1 ����
+[PASS] У�԰�ȫ��������ʷʱ���������������Ұ�ȫʧ��  �� ok
+[PASS] У�԰�ȫ���������༭���д�ز���¼��ʷ  �� ������èè �� è���༭���ģ�
+[PASS] У�԰�ȫ���������༭��������¶�ȡ��Ч  �� ok
+[PASS] У�԰�ȫ�������������༭�ָ���ֵ�����棨���¶�ȡ��Ч��  �� �ѳ������һ�ε������ı༭���༭���ģ����ָ�Ϊ�༭ǰ�����Ĳ��ѱ��档
+[PASS] У�԰�ȫ����RecordTranslationEdit �º��¼ TwoWay �󶨵�ʧ��д�룬���ɳ���  �� ok
+[PASS] У�԰�ȫ����������ʷ��ౣ����� 50 ��  �� count=50
+[PASS] У�԰�ȫ������������ 50 �ΰ�����ص��� 5 �棬�ٳ���ʧ��  �� undoOk=50 text=��5��
+[PASS] У�԰�ȫ�����ֹ��༭������Ŀɱ������滻����ʷ�γ�������  �� count=2
+[PASS] У�԰�ȫ���������������γ�������滻���ֹ��༭�����ɡ�ƻ���ɡ���5�棩  �� �ѳ������һ�ε������ı༭�������滻�����ָ�Ϊ�༭ǰ�����Ĳ��ѱ��档 / �ѳ������һ�ε������ı༭���ֹ��༭�����ָ�Ϊ�༭ǰ�����Ĳ��ѱ��档
+[PASS] Electron i18n��Դ���� en �ĵ��ļ����԰�Ҫ��ȡ���������ı��  �� game/i18n/en.json
+[PASS] Electron i18n��Դ���� en ��Ŀ¼���԰�Ҫ��ȡ  �� game/i18n/en/levels/a.json
+[PASS] Electron i18n��Դ���Դ����� en_US Ҫ��ȡ  �� game/i18n/en_US/a.json
+[PASS] Electron i18n����Դ���� ja Ҫ����  �� game/i18n/ja/levels/a.json
+[PASS] Electron i18n�������ǩ zh_CN Ҫ����  �� game/i18n/zh_CN/a.json
+[PASS] Electron i18n��û�����Զε� index.json ����  �� game/i18n/index.json
+[PASS] Electron i18n��Դ���Կ����ã�--from ja ʱ en �������ı��  �� --from ja
+[PASS] Electron i18n����ͨ��Ϸ JSON ������������Ӱ��  �� game/levels/starfall.json
+[PASS] Godot i18n����ʽ --from ja ʱѡ ja ��
+[PASS] Godot i18n��--from es �����Ĭ������Ҳ��ѡ����ǰֱ������������
+[PASS] Godot i18n��--from ֧�ִ�������pt-BR �� pt_BR ���
+[PASS] Godot i18n��û�� --from ʱ�� en ����
+[PASS] Godot i18n��en ȱʧʱ�� ja/jp/ru/ko ����
+[PASS] Godot i18n��ֻ�� zh ��ʱ���ɲ��ᣨ�������ĵ�ԭ�ģ�
+[PASS] Godot i18n��ȫ��δ֪����ʱҲ��Ϲ��
+[PASS] �ı����ˣ���������Ҫ��ȡ
+[PASS] �ı����ˣ���������Ҫ��ȡ
+[PASS] �ı����ˣ�Ӣ������Ҫ��ȡ
+[PASS] �ı����ˣ���������Ҫ��ȡ
+[PASS] �ı����ˣ���������Ҫ��ȡ��ԭʵ��ֻ�� CJK/�������ᶪ��  �� ru
+[PASS] �ı����ˣ�̩������Ҫ��ȡ  �� th
+[PASS] �ı����ˣ�������������Ҫ��ȡ  �� ar
+[PASS] �ı����ˣ������Ų�Ҫ
+[PASS] �ı����ˣ������ֲ�Ҫ
+[PASS] �ı����ˣ�URL ��Ҫ
+[PASS] �ı����ˣ��մ���Ҫ
+[PASS] �ı����ˣ�������ĸ��Ҫ
+[PASS] �����ж���������Ϊ Russian  �� ru
+[PASS] �����ж���̩����Ϊ Thai  �� th
+[PASS] �����ж�������������Ϊ Arabic  �� ar
+[PASS] �Զ�ʶ�������������Ӧ�³� ru  �� ru
+[PASS] �Զ�ʶ������̩������Ӧ�³� th  �� th
+[PASS] �з�ɨ�裺�������ı�ǩ����Ҫ����δ��ȡ��  �� ����ڧӧ֧� �ާڧ� | �����Ǥ���
+[PASS] �з�ɨ�裺������ĵ� JS Ƭ��Ҫ����δ��ȡ��  �� ����ڧӧ֧� �ާڧ� | �����Ǥ���
+[PASS] �з�ɨ�裺ԭ���������ĵ���Ŀ���㡸δ���롹  �� δ���� 1 ����ӦΪ 1��ֻ��Ӣ��������
+[PASS] �з�ɨ�裺����ʾ�ж�����ԭ����������  �� ��Ŀ���� 2 ��ԭ���������ģ������Ӧ�ù����ģ��������롸δ���롹��
+[PASS] ��дʧ�ܣ��ļ���ռ��ʱ���������Ĭ�ɹ�
+[PASS] ��дʧ�ܣ�ԭ�ļ�һ���ֽڶ�û��
+[PASS] ��дʧ�ܣ����� .gtbox-tmp ��ʱ�ļ�
+[PASS] ��д���ԣ�ռ�ý����������д��  �� �Ѹ��� 1 ���ļ���1 ���ı�
+[PASS] ��д���ԣ�д�غ�û�в�����ʱ�ļ�
+[PASS] ���ݻ�ԭ������У��ʧ��ʱ�ܾ���ԭ�����������𻵸ǵ���Ϸ�ϣ�  �� �ѻ�ԭ 1 ���ļ���1 �������ļ�ȱʧ��a.json����������У��ʧ�ܣ�SHA-256 ����������������
+[PASS] ���ݻ�ԭ��ֻ��ԭָ���ļ���a ��ԭ�ģ�b ���ֲ�����  �� �ѻ�ԭ 1 ���ļ�
+[PASS] ���ݻ�ԭ�����ݻ�ԭ������  �� �ѻ�ԭ 2 ���ļ�
+[PASS] �浵���ݣ��嵥�����ÿ���ļ��� SHA-256  �� 2
+[PASS] �浵���ݣ�backup.json �������������뷵����Ϣһ��  �� ��д�� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\save-backups\selftest-savebk2-27132-639338112147775024\20261226-000014\backup.json
+[PASS] �浵���ݣ��б�� backup.json ����������������Ŀ  �� unit / 2 �� / 30 B
+[PASS] �浵��ԭ�������浵�ص�ԭ��  �� �ѻָ� 2 ���浵�ļ��� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\www\save������ 0������ 2����ע�⣺������û�еľɴ浵���ᱻɾ����
+[PASS] �浵��ԭ���ָ����ļ���ϣ���嵥����һ��  �� file1.rpgsave=9b8d4a7dbffe; file2.rpgsave=5b85e5e232c8
+[PASS] �浵��ԭ������֮������Ĵ浵���ᱻɾ��ֻ��ʾ��  �� �ѻָ� 2 ���浵�ļ��� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\www\save������ 0������ 2����ע�⣺������û�еľɴ浵���ᱻɾ����
+[PASS] �浵��ԭ����ʾ�������/����ͳ��  �� �ѻָ� 2 ���浵�ļ��� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\www\save������ 0������ 2����ע�⣺������û�еľɴ浵���ᱻɾ����
+[PASS] �浵��ԭ����������У��ʧ��ʱ�ܾ���ԭ  �� �浵���ݲ����������𻵣��ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����file1.rpgsave����������У��ʧ�ܣ�SHA-256 ��������
+[PASS] �浵���ݣ��ڶ��ݱ��������������г�  �� 2 ��
+[PASS] �浵���ݣ��¸�ʽȱ�ļ�ʱ���б��ע�����������߾ɸ�ʽ����  �� ����-v2����������file2.rpgsave�������ļ�ȱʧ��
+[PASS] �浵��ԭ�������ļ�ȱʧʱ����ܾ��Ҳ����ǵ�ǰ�浵  �� �浵���ݲ����������𻵣��ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����file2.rpgsave�������ļ�ȱʧ��
+[PASS] �浵��ԭ��ȱʧ��Ϣָ��ȱʧ�ľ����ļ�  �� �浵���ݲ����������𻵣��ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����file2.rpgsave�������ļ�ȱʧ��
+[PASS] �浵��ԭ���嵥��С����ʱ�ܾ���ԭ�Ҳ�����  �� �浵���ݲ����������𻵣��ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����file1.rpgsave�������ļ���С������11 / 12 �ֽڣ���
+[PASS] �浵���ݣ����ļ�ʧ��ʱ���� null��������Ʒ�Ҳ����뱸���б�  �� info=null ����Ŀ¼�� 3��3
+[PASS] �浵��ԭ���� Entries �嵥��ע���������ܾ��ָ�  �� �����嵥û���ļ���Ŀ���ɸ�ʽ�����������ܾ���ԭ
+[PASS] �浵��ԭ���嵥·��Խ�磨../���ܾ��Ҳ�дĿ�����ļ�  �� �浵���ݲ����������𻵣��ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����../evil.txt��·��Խ���Ƿ���
+[PASS] �浵��ԭ���嵥����·���ܾ���ԭ  �� �浵���ݲ����������𻵣��ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\abs-evil.txt��·��Խ���Ƿ���
+[PASS] �浵��ԭ�������ε��÷������ Entries���Դ����嵥Ϊ׼��ȱ�ļ��Ծܾ���  �� �浵���ݲ����������𻵣��ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����file2.rpgsave�������ļ�ȱʧ��
+[PASS] �浵��ԭ������Ŀ¼���ڴ浵���ݸ���ʱ�ܾ�  �� ����Ŀ¼���ڸ���Ϸ�Ĵ浵����Ŀ¼�£��ܾ���ԭ
+[PASS] �浵��ԭ���ָ� A ��ص�״̬ A���һָ�ǰ������ B ���ݱ������б���  �� �ѻָ� 2 ���浵�ļ��� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\www\save������ 0������ 2����ע�⣺������û�еľɴ浵���ᱻɾ����
+[PASS] �浵��ԭ��״̬ A ���ļ���ϣ�� A �嵥һ��  �� file1.rpgsave=3a3de8e8995f; file2.rpgsave=ef2cfb7e1d25
+[PASS] �浵��ԭ�����ûָ�ǰ״̬���� B �ص� B  �� �ѻָ� 2 ���浵�ļ��� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\www\save������ 0������ 2����ע�⣺������û�еľɴ浵���ᱻɾ����
+[PASS] �浵���ݣ��� backup.json �ľɸ�ʽ���ݱ���Ϊ���ɸ�ʽ���ݡ����ǲ�����  �� 20200101-000000-legacy���ɸ�ʽ���ݣ�
+[PASS] �浵���ݣ��ɸ�ʽ���ݿɻָ������ļ�����Ŀ¼�����ȷ�ҵ�ǰ����浵����  �� �ѻָ� 3 ���浵�ļ��� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\www\save������ 1������ 2�����ɸ�ʽ���ݣ�ԭ����û�� backup.json ��ԭʼ SHA-256�������ļ�У��Դ���ݴ渱����Сһ�²���¼���� SHA-256 ����滻����ע�⣺������û�еľɴ浵���ᱻɾ����
+[PASS] �浵���ݣ��ɸ�ʽ��ԭ��Դ�����ļ�����������������嵥����ʾ����ԭʼ SHA  �� Դ�ļ� 3��3���ѻָ� 3 ���浵�ļ��� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\www\save������ 1������ 2�����ɸ�ʽ���ݣ�ԭ����û�� backup.json ��ԭʼ SHA-256�������ļ�У��Դ���ݴ渱����Сһ�²���¼���� SHA-256 ����滻����ע�⣺������û�еľɴ浵���ᱻɾ����
+[PASS] �浵���ݣ��ɸ�ʽͨ�� ../ ָ�򱸷ݸ���ʱ�ܾ��Ҳ�дĿ��  �� ����Ŀ¼���ڸ���Ϸ�Ĵ浵����Ŀ¼�£��ܾ���ԭ
+[PASS] �浵���ݣ�backup.json ���ڵ����Ա겻�������ܾ��������˾ɸ�ʽ  �� corrupt-new-manifest�����������嵥�𻵣� | �����嵥�𻵣��ܾ���ԭ��'0xE8' is an invalid start of a property name. Expected a '"'. Path: $ | LineNumber: 0 | BytePositionInLine: 2.
+[PASS] �浵���ݣ����嵥��Ŀ¼�겻�������ܾ��ָ���Ŀ�겻��  �� legacy-empty-dir�����������ɸ�ʽ����Ϊ��Ŀ¼�� | �ܾ���ԭ�ɸ�ʽ�浵���ݣ�δ�Ķ��κ�Ŀ���ļ������ɸ�ʽ����Ϊ��Ŀ¼
+[PASS] �浵���ݣ��ɸ�ʽ�����ӵ�/�ؽ�����ʱ�겻�������ܾ���Ŀ�����ⲿ�ļ�����  �� ���ӵ�=True��exit=0 Ϊ H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\save-backups\selftest-savebk2-27132-639338112147775024\legacy-reparse\linked-outside <<===>> H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\selftest-savebk2-27132-639338112147775024\junction-target ���������ӣ�| legacy-reparse����������linked-outside���ɸ�ʽ���ݰ����������ӻ��ؽ����㣩 | �ܾ���ԭ�ɸ�ʽ�浵���ݣ�δ�Ķ��κ�Ŀ���ļ�����linked-outside���ɸ�ʽ���ݰ����������ӻ��ؽ�����
+[PASS] �浵���ݣ��ɸ�ʽ��һ�ļ���ȡʧ��ʱ������ֹ����ǰ�浵����  �� �ɸ�ʽ�浵���ݲ������򲻿ɶ����ܾ���ԭ��δ�Ķ��κ�Ŀ���ļ�����file2.rpgsave����ȡ�����ļ�ʧ�ܣ�The process cannot access the file 'H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\save-backups\selftest-savebk2-27132-639338112147775024\legacy-read-failure\file2.rpgsave' because it is being used by another process.����
+[PASS] rpyc��pickle ���������ȡ���ַ���  �� hello world this is a test | Second line of dialogue here
+[PASS] rpyc��pickle ����������������
+[PASS] rpyc��δ֪ opcode ʱ���ѱ����
+[PASS] rpyc�����˵��������ʽ�����ؼ��֡���������  �� It was a dark and stormy night.
+[PASS] rpyc����ʵ����������û����������  �� ������������
+[PASS] Ren'Py ���ǲ㣺���ɹٷ� translate None strings ��  �� 136 �ַ�
+[PASS] Ren'Py ���ǲ㣺ͬһ��ȥ�ء�ԭ��==���ĵ�����
+[PASS] Ren'Py ���ǲ㣺�����뻻�б�ת��
+[PASS] Ren'Py ���ǲ㣺д�� game\gtbox_translations.rpy  �� ������ gtbox_translations.rpy��2 �����ģ�������Ϸ��Ч��
+[PASS] Ren'Py ���ǲ㣺ж��ɾ�� .rpy �� .rpyc  �� ��ɾ�� gtbox_translations.rpy��gtbox_translations.rpyc��gtbox_cjk_font.ttf
+[PASS] Ren'Py ���ǲ㣺ж�ز�����Ϸԭ�нű�
+[PASS] Ren'Py ���Կ飺Ĭ��д translate None  �� 5 ��
+[PASS] Ren'Py ���Կ飺ָ������ʱд translate <lang> ���� config.language  �� 8 ��
+[PASS] Ren'Py ���Կ飺�ܴ� game\tl �г�����  �� japanese,schinese
+[PASS] Ren'Py ���Կ飺zh-CN ��ƥ�䵽 schinese  �� schinese
+[PASS] Ren'Py ���Կ飺ƥ�䲻��ʱ���� null  �� null
+[PASS] MZ ȥ�أ�ͬһ��ֻ����һ��  �� ���� 1 ������Ƭ�� 3��locator=events[0].pages[0].list[0].parameters[0]��all=[gameTitle=Dedupe ; terms.commands[0]=New Game ; events[0].pages[0].list[0].parameters[0]=Hello there friend]
+[PASS] MZ ȥ�أ������ϲ���ʾ  �� �Ѻϲ� 1 ���ظ��䣨ͬһ��ֻ��һ�Σ���дʱ�ᰴԭ��ƥ��д�����г���λ�ã�
+[PASS] MZ ȥ�أ���д������չ�������г���λ��  �� ���� 2 �����ļ������ 2 �Σ����棺
+[PASS] RGSS Marshal��float �����Ƚ���������ɨ  ��  �� �����ɹ�
+[PASS] P0 ������ť��Ĭ�Ͽ�ݼ� Alt+G�������� F8 �ֿ���  �� Alt+G / F8
+[PASS] P0 ������ť��Ĭ�� 75% ��͸�����кš��Զ�������������  �� opacity=0.75, size=medium
+[PASS] P0 ������ť���������л����������/��ݼ�/���أ�  �� opacity=0.42, hotkey=Ctrl+Shift+G
+[PASS] P0 ������ť��ÿ��Ϸλ���ճ����л�����  �� 123.45,67.89
+[PASS] P0 ������ť��ȱ�ֶεľ��������ܵõ�Ĭ�ϰ�ť�ֶ�  �� ok
+[PASS] P1 ��ͼ̽�룺�ű�ֻ�� $gameMap/$dataMap/$gamePlayer/checkPassage  �� ok
+[PASS] P1 ��ͼ̽�룺���� WebView2 ������� + ��ͼ/���/�¼�  �� id=12, 3��2, events=2, err=
+[PASS] P1 ��ͼ̽�룺���ͨ�������� cells[y*width+x]  �� 101110
+[PASS] P1 ��ͼ̽�룺ֱ�� JSON ����δ�����ţ�Ҳ�ܽ���
+[PASS] P1-3 �¼�ҳ���ɿ���ȱ pages/trigger/canTrigger �ֶ�ʱ��ȫ����Ĭ��ֵ  �� ok
+[PASS] P1-3 �¼�ҳ������ pages/pageIndex/trigger/canTrigger  �� pages=2, idx=1, trigger=0, can=True
+[PASS] P1-3 �¼�ҳ����������ת����ժҪ������/����/�������أ�  �� ���� 12 = ON �� ���� 5 �� 3 �� �������� A = ON
+[PASS] P1-3 �¼�ҳ��RGSS �ַ��� conditions ԭ������������ժҪ����Ҫ�����  �� 2: ���� 113 �� 3 �� ���� 12 = ON / ������
+[PASS] P1 ��ͼ̽�룺����/ս���� $dataMap �� waiting��������Ҳ����ʾ�ٵ�ͼ  �� waiting=True
+[PASS] P1 ��ͼ̽�룺cells ���Ȳ�һ�¾ܾ�����������λ��ͼ��  �� cells �������ͼ��߲�һ��
+[PASS] P1 ��ͼ̽�룺�Ƿ���Ӧ�����쳣  �� ok
+[PASS] P1 ����·�������㣩����ҿɴ���֮��� 2 ��С��ͨ�鱻��Ϊ��ѡ  �� 20,21
+[PASS] P1 ����·�������㣩�����ǰ���ͨ�ɴ��������
+[PASS] P1 ����·�������㣩������ maxComponentSize �ĺ�ѡ������
+[PASS] P1 ����·�������㣩���ȴ���ͼ/��Ҳ��ڿ�ͨ�и�ʱ���²�
+[PASS] P1-3 �¼����ͣ������ƹ��㣩������/����/NPC/���͵�/����  �� ����/����/NPC/���͵�/����
+[PASS] P1-3 �¼�ɸѡ��ȫ��������ָ�����ֻ����Ӧ�¼�
+[PASS] P1-3 �¼����ࣺ������/���¼������쳣��������
+[PASS] P1-2 RGSS ��ͼ������д�� GTBox live-map/<gameId>.json  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\live-map\game-a.json
+[PASS] P1-2 RGSS ��ͼ�����������ļ��Ƕ��� .cmd�������ǿ��գ�  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\live-map\game-a.cmd
+[PASS] P1-2 RGSS ��ͼ��Ruby ֻ��̽��� $game_map/$game_player/passable? ��д OUT  �� ok
+[PASS] P1-2 RGSS ��ͼ��Ruby ̽������ teleport ����� reserve_transfer  �� ok
+[PASS] P1-2 RGSS ��ͼ����װ�Ľű����� MapProbe + Scene_Map ÿ�� update �� tick  �� ok
+[PASS] P1-2 RGSS ��ͼ��XP/VX �� legacy ģ��Ҳ�� MapProbe.tick������ Ruby 1.8 ����д����  �� ok
+[PASS] P1-2 RGSS ��ͼ�����·���еķ�б��/�����ű�ת��� Ruby �������ַ���  �� ok
+[PASS] P1-4 �޸�����״̬�ű�ֻ��������λ/�ȼ�/����/��Ϸ����/ս��̬  �� ok
+[PASS] P1-4 �޸�����һ�������� changeLevel(maxLevel)������+1000 �� gainExp(1000)  �� ok
+[PASS] P1-4 �޸�������Ϸ���ٰ� SceneManager.updateScene�������ظ����� updateMain ���� RAF ָ������������  �� ok
+[PASS] P1-4 �޸�����ս��ʧ���� BattleManager.processDefeat �����ж� Scene_Battle  �� ok
+[PASS] P1-4 �޸�����δ֪�������ش������쳣  �� ok
+[PASS] P1-4 Ԥ�裺���+��Ѫ�� gainGold(10000)+recoverAll��ȫ����� god/noclip/noencounter/alwaysdash  �� ok
+[PASS] P1-4 Ԥ�裺�ҵ��ճ��� �� localStorage 'gtbox-daily-preset' ����/���ã�+�½����ҵ��ճ��ɶԣ�  �� ok
+[PASS] P1-4 �߼����л�ȫ���������ض� $gameSelfSwitches._data �� setValue ��ת  �� ok
+[PASS] P1-4 ȫ���ر� vs ȫ���ָ�Ĭ�ϣ����� cheat+�ٶȡ�1�����ָ�Ĭ�϶��⻹ԭԭʼ�ȼ�/����  �� ok
+[PASS] P1-4 �ָ�Ĭ�ϣ���ԭʼ�ȼ���¼ʱ�пɶ� OK �󱸷��أ���ֹ�ָ�Ĭ�Ͻ���ʧ�ܻع飩  �� fallback ok
+[PASS] P1-4 �޸�����������ʵ WebView2 ��񣨴����ţ�״̬  �� Lv.12 speed=2
+[PASS] P1-4 �޸��������������ɹ���Ϣ/ʧ��ԭ��  �� ��ǰ����ս����
+[PASS] P1-4 ÿ��Ϸ UI ƫ�ã�HostOverlayPrefs �����л�������tab/����/����/����ͨ��/����·����  �� {"LastTab":"cheat","MapZoom":1.5,"MapFollow":false,"MapShowImpassable":false,"MapShowHidden":false,"GameSpeed":1}
+[PASS] P1-4 ÿ��Ϸ UI ƫ�ã�Ĭ��ֵ run / 100% / ����/����ͨ��/����·����  �� ok
+[PASS] P1-5 �߽磺MV/MZ ��ȷ��ʾ���/�����Ի� UI ���� DOM ע�롢���� OCR ����  �� MV/MZ �Ի� UI �߽磺���/�����Ի����ֲ����� DOM ע��㣻�������Ϊԭ�ģ�������Ļ����ʶ��OCR������ʶ��
+[PASS] P1-5 �߽磺Unity ״̬ҳ���� TMP CJK ������ʾ��δ����ʱ˵�����ķ����봦��·����  �� Unity TMP ���壺δ���� TMP bundle��TextMeshPro ���Ŀ�����ʾ���� �� ����ҳѡ TMP ���� bundle�������°�װ XUnity��
+[PASS] P1-5 �߽磺Godot ǰ��Ԥ����ʾ������ֻ������ȴ����� 40�C80 ��/ÿ 10 ����־  �� Godot ���ǰ�Ԥ�죺��û�����ģ�����ֻ������� extract �� translate �Ż����ɸ��ǰ�����
+Godot �ȴ�����������״�������� 40�C80 �룬״̬��־ÿ 10 ����ʾ�ȴ����ȡ�
+[PASS] P1-5 �߽磺RGSS XP/VX ��ȷ��ʾʵ����֧�������·��  �� RGSS RPG Maker XP��������ʵʱ��ͼΪʵ����֧�֣�������Ϸ���ܲ���Ч�������쳣������á���ȡ �� ���� �� ��д����
+[PASS] P1-5 �߽磺VX Ace ��ʾʵʱ��ͼ�谲װ/�������׽ű�  �� RGSS VX Ace������/��ͼ�������֤��ʵʱ��ͼ���Ȱ�װ/�������׽ű���д Scripts.gtbox.rvdata2����
+[PASS] P1-6 ������ProviderContext �ۼƶ�� prompt/completion/total ��� usage ��Ӧ��  �� 300/150/450/2
+[PASS] P1-6 �����������Ŀ�¡������/��˼�����������ۼ� usage  �� ok
+[PASS] P1-6 ������δ�䵥��ʱֻ��ʾ���� token/�������/��Ӧ�����������  �� Token ���� 450������ 300 / ��� 150��2 �δ� usage��
+[PASS] P1-6 ���������õ��ۺ����������ã�300*2 + 150*8��/1M = 0.0018  �� Token ���� 450������ 300 / ��� 150��2 �δ� usage�� �� ������� 0.0018
+[PASS] P1-6 ������total=0 ʱ����ʾ�κ������ı�  �� ok
+[PASS] P1-6 ������AppSettings �ۼ��ֶ�Ĭ�� 0  �� ok
+[PASS] P1-6 Ԥ�㣺δ����ֵ/Ԥ��Ϊ0�����ѣ��ۼƴﵽ�򳬹�Ԥ����� ? �İ�  �� ok
+[PASS] P1-6 Ԥ��Ӳ���ޣ�0=���ޣ��ۼƴﵽ�򳬹�Ԥ�����ֹ��������  �� ok
+[PASS] P1-6 �ӿڼ��ɣ�OpenAI ������Ӧ��ʵ���� choices + usage ���ۼ�  �� result=��� usage=11/7/18
+[PASS] P1-6 ���� usage���Զ� /no_think �����ۼ��״����������� usage  �� total=270 p=220 c=50 n=2
+[PASS] P1-6 ���� usage��Ԥ������ʹ�ú����Ե��ۼ�ֵ���״� 140 δ����� 270 ��Ԥ�㣩  �� total=270
+[PASS] P1-6 ���� usage����ͨ����������ֻ��һ�� usage  �� total=18 n=1
+[PASS] P1-6 ���� usage���Ŵ� max_tokens �����ۼ����� usage  �� escalated=2048 total=1150 n=2
+[PASS] P1-6 ���� usage������ʧ���Ա����״� usage  �� total=140 n=1 translated=False
+[PASS] P1-6 ���� usage������ʧ��ʱ�ڶ����Ѳ����� usage Ҳ����  �� total=210 n=2 translated=False
+[PASS] M2 usage �˱������ձ���ʧ���� ProjectSaveFailedException���Ѳ����� 100+40 ��������ֻ��һ��  �� error=ProjectSaveFailedException calls=1 prompt=100 completion=40 total=140 requests=1
+[PASS] M2 usage �˱����ɹ�һ�� 100+40 ֻ����һ�Σ�Settings �ۼ� 140 ��ժҪΪ������+�ۼơ�  �� calls=1 result=1 prompt=100 completion=40 requests=1 text=Token ���� 140������ 100 / ��� 40��1 �δ� usage�� �� �ۼ� 140 tokens��1 �δ� usage��
+[PASS] M2 usage �˱���ͬһ service �������Σ�����ʧ�� 100+40 �� �ɹ� 30+20���ۼ� 130/60/190��2 ���Ҳ��ظ�  �� first=ProjectSaveFailedException calls=2 prompt=130 completion=60 total=190 requests=2 text=Token ���� 50������ 30 / ��� 20��1 �δ� usage�� �� �ۼ� 190 tokens��2 �δ� usage��
+[PASS] M2 usage �˱�����ʵ RunAsync ȡ�����Ѳ��� 100+40����������ֻ��һ�Σ��ڶ�������δ����  �� cancelled=True error=TaskCanceledException calls=1 requests=1 prompt=100 completion=40 total=140
+[PASS] P1-B usage��total=0/ȱ�ֶ��� prompt+completion ���ף�ȫ 0 ���ƴ���  �� 110/62/177/3
+[PASS] P1-B Extra��������Э���ֶΣ�/no_think ��Ŵ��� max_tokens=2048 ��ʵ��Ч  �� req=2 esc=2048 total=1150
+[PASS] P1-B Ԥ�㣺preview ��������׸� chunk ��Ԥ����ͣ��ֻ�� 1 �Σ��ұ��� usage ������  �� error=TaskCanceledException req=1 total=140
+[PASS] P1-B ������ϣ�ͬһ service ��һ�� run ���� EscalatedTokens/UsedThinkingFallback/ChunkTimings  �� firstEsc=True error=TaskCanceledException esc=0 timings=0
+[PASS] P1-B ���ﲢ����UI ��ɾʱ��̨ Protect/Enforce/HitsAny ���׼������޸�  �� errors=0
+[PASS] P2-3 ������壺�ղ�ѯ����ȫ��������/��ʾ�Ӵ�ƥ�䣨��Сд����У�����ƥ��Ϊ��  �� ok
+[PASS] P2-3 ������壺�����ƶ�����������β�����б���� -1  �� ok
+[PASS] �洢λ�ã��� settings ȱʡΪ game
+[PASS] �洢λ�ã�game ·������ <root>\.gtbox  �� C:\Users\Administrator\AppData\Local\Temp\selftest-storage-27132-639338112157401697\gameA\.gtbox\cache\translation-cache.json
+[PASS] �洢λ�ã����� Save д����ϷĿ¼  �� C:\Users\Administrator\AppData\Local\Temp\selftest-storage-27132-639338112157401697\gameA\.gtbox\cache\translation-cache.json
+[PASS] �洢λ�ã�TM Merge ����д��ǰ��Ϸ·�����ɲ�  �� C:\Users\Administrator\AppData\Local\Temp\selftest-storage-27132-639338112157401697\gameA\.gtbox\tm\translation-memory.json
+[PASS] �洢λ�ã��л���Ϸ�󻺴�·������  �� C:\Users\Administrator\AppData\Local\Temp\selftest-storage-27132-639338112157401697\gameB\.gtbox\cache\translation-cache.json
+[PASS] �洢λ�ã��л���Ϸ����ԭ���Ҳ���д  �� hitCount=2
+[PASS] �洢λ�ã������� <root>\.gtbox\patch-backups ����ͬ��  �� C:\Users\Administrator\AppData\Local\Temp\selftest-storage-27132-639338112157401697\gameA\.gtbox\patch-backups\selftest-storage-27132-639338112157401697-A\20261226-000015-ef73db\manifest.json
+[PASS] �洢λ�ã�appdata ���þ�·��  �� H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\translation-cache.json
+[PASS] �洢λ�ã�off ����д�����Ұ�ȫ����  �� offMemoryHit=True offCleared=True backupSafe=True
+[PASS] �洢λ�ã��޻��Ϸ/������д���˾�Ŀ¼����  �� noActive=True readOnly=True
+[PASS] �洢λ�ã�Ǩ�Ƹ��ƻ���/TM(����Ϸ+ȫ��)�Ҳ�ɾ���ļ�  �� ok=True cache=1 tm=2 skip=1 entries=2 
+[PASS] �洢λ�ã�Ǩ��Ŀ���Ѵ��ڲ����ǲ��ϲ�  �� cacheCopied=0 tmCopied=0 err=
+[PASS] �洢λ�ã��޾�����Ǩ�Ʋ������ļ�
+[PASS] R115ռλ�����Ϸ�?n?ģ��ͨ��
+[PASS] R115ռλ������ż�����ͬ�������ԺϷ�
+[PASS] R115ռλ����ȱʧ��žܾ�
+[PASS] R115ռλ�����ظ���žܾ�
+[PASS] R115ռλ���������žܾ�
+[PASS] R115ռλ��������bracket�ܾ�
+[PASS] R115ռλ������ͨ����??����Ӱ��
+[PASS] R115ռλ����ģ������Ĵ�������
+[PASS] R115ռλ����ģ��Ƿ��ǿվܾ�
+[PASS] R115���棺�Ƿ�runtime-template�ܾ�д�̲���ȷ����
+[PASS] R115���棺�Ϸ�ģ��+��ͨ�ο�����д��  ��  exists
+[PASS] R115���棺��ͨ��Ŀ��??����
+[PASS] R115���룺CSV/JSON��Ƿ�ģ��ռλ�ܾ�д�롢��ֵ���䡢��Failed  �� rej=1 upd=0 trans= failed=True
+[PASS] R115���룺�Ϸ�ģ��ռλ����������  �� rej=0 upd=1 trans=���� ?0? ���� ?1?/10?2?
+[PASS] R115���룺��ͨ��Ŀ��??�ճ�����
+[PASS] R115�ֵ䣺�Ƿ�ģ��������RejectedTemplates=1��������ͨ�ʵ�
+========================================================================
+�����ͨ�� 1610 / 1611  ʧ�� 1
+�� ����������Բ��½��� 9 ����Ŀ�ļ�
+
+��־��H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\data\logs\selftest-20261226-000016.log

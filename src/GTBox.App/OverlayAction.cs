@@ -10,6 +10,8 @@ public sealed class HostOverlayAction
     public string? DisabledReason { get; init; }
     public string? Confirm { get; init; }
     public string? Toast { get; init; }
+    /// <summary>M3：可选 UI 自动化 Id（如 ExportMissDiagnosticsButton）；为空时只暴露中文名称。</summary>
+    public string? AutomationId { get; init; }
     /// <summary>normal / primary / danger</summary>
     public string Visual { get; init; } = "normal";
 }

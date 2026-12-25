@@ -537,6 +537,13 @@ public partial class MainViewModel
         var oldValue = segment.Translated ?? "";
         var next = newValue ?? "";
         if (string.Equals(oldValue, next, StringComparison.Ordinal)) return false;
+        if (!GTBox.Core.Translation.TemplatePlaceholderGuard.IsAcceptableSegment(segment.Kind, segment.Original, next))
+        {
+            segment.Failed = true;
+            segment.Error = GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage;
+            Ui.Error("修改未保存：" + GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage);
+            return false;
+        }
 
         segment.Translated = next;
         _proofreadJournal.Record(segment, oldValue, next, string.IsNullOrWhiteSpace(source) ? "commit" : source);
@@ -561,6 +568,15 @@ public partial class MainViewModel
         var oldV = oldValue ?? "";
         var newV = newValue ?? "";
         if (string.Equals(oldV, newV, StringComparison.Ordinal)) return false;
+        if (!GTBox.Core.Translation.TemplatePlaceholderGuard.IsAcceptableSegment(segment.Kind, segment.Original, newV))
+        {
+            // TwoWay 绑定可能已先写入非法值：恢复旧译文并标 Failed；绝不记录历史或保存。
+            segment.Translated = oldV;
+            segment.Failed = true;
+            segment.Error = GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage;
+            Ui.Error("修改未保存：" + GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage);
+            return false;
+        }
         // 当前译文必须真的等于这次记录的新值，否则说明记录已过期/不是最新状态，不能写进历史链。
         if (!string.Equals(segment.Translated ?? "", newV, StringComparison.Ordinal)) return false;
 

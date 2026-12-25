@@ -324,6 +324,24 @@ public sealed class ElectronAdapter : IEngineAdapter
                 var fileTag = StableTemplateFileTag(rel);
                 foreach (var cand in dynTemplates)
                 {
+                    if (string.Equals(cand.Kind, "nested-static", StringComparison.Ordinal))
+                    {
+                        if (!IsSafeNestedStatic(cand)) continue;
+                        var nkey = Overlay.OverlayPackage.Normalize(cand.Template);
+                        if (nkey.Length == 0 || !seen.Add(nkey)) continue;
+                        result.Segments.Add(new Segment
+                        {
+                            Id = $"el-js-tpl-nested-{fileTag}-{cand.Start}-{cand.Length}",
+                            File = rel,
+                            Locator = $"js-tpl-nested-static:{cand.Start}:{cand.Length}",
+                            Original = cand.Template,
+                            Translated = "",
+                            Kind = "runtime",
+                            Speaker = ""
+                        });
+                        added++;
+                        continue;
+                    }
                     if (!string.Equals(cand.Kind, "dynamic-template", StringComparison.Ordinal)) continue;
                     if (!IsSafeRuntimeTemplate(cand)) continue;
                     var key = Overlay.OverlayPackage.Normalize(cand.Template);
@@ -362,6 +380,22 @@ public sealed class ElectronAdapter : IEngineAdapter
         if (RuntimeTemplateDiagContextRx.IsMatch(cand.Context ?? "")) return false;
         if (RuntimeTemplateInternalShapeRx.IsMatch(cand.Template)) return false;
         if (RuntimeTemplateDiagTextRx.IsMatch(cand.Template)) return false;
+        if (Regex.IsMatch(cand.Template, @"\bnot read\b|\bunknown kind\b|\btables are version\b", RegexOptions.IgnoreCase)) return false;
+        if (Regex.IsMatch(cand.Template, @"did you mean|is none\b|these ⟦\d+⟧ lines are|^no version$|^\(gold is built in\)$|\bpose on the\b|\bfestival sheet\b|^this line is$|no ready / cast", RegexOptions.IgnoreCase)) return false;
+        return true;
+    }
+
+    /// <summary>R115：嵌套反引号表达式里的静态条件分支文案（如天气提示/复数分支）作为普通运行时词典条目。</summary>
+    private static bool IsSafeNestedStatic(JsTemplateCandidate cand)
+    {
+        if (cand.PlaceholderCount != 0 || string.IsNullOrWhiteSpace(cand.Template) || cand.Template.Length > 500) return false;
+        var natural = cand.Template.Trim();
+        if (!Regex.IsMatch(natural, @"[A-Za-z]{2,}")) return false;
+        if (RuntimeTemplateDiagContextRx.IsMatch(cand.Context ?? "")) return false;
+        if (RuntimeTemplateInternalShapeRx.IsMatch(natural)) return false;
+        if (RuntimeTemplateDiagTextRx.IsMatch(natural)) return false;
+        if (Regex.IsMatch(natural, @"\bnot read\b|\bunknown kind\b|\btables are version\b", RegexOptions.IgnoreCase)) return false;
+        if (Regex.IsMatch(natural, @"did you mean|is none\b|these ⟦\d+⟧ lines are|^no version$|^\(gold is built in\)$|\bpose on the\b|\bfestival sheet\b|^this line is$|no ready / cast", RegexOptions.IgnoreCase)) return false;
         return true;
     }
 

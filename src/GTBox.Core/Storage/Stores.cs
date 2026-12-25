@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using GTBox.Core.Models;
+using GTBox.Core.Translation;
 
 namespace GTBox.Core.Storage;
 
@@ -858,6 +859,15 @@ public sealed class ProjectStore
     {
         if (string.IsNullOrWhiteSpace(gameId) || gameId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             return new(ProjectWriteResult.Failed);
+        // M1 全路径落盘防线：runtime-template 非法占位绝不写盘（其他路径已提前拦截，此处兜底 Save/队列/延迟保存/工具调用）。
+        var invalidTemplate = snapshot.Segments?.FirstOrDefault(s =>
+            TemplatePlaceholderGuard.IsTemplateKind(s.Kind)
+            && !TemplatePlaceholderGuard.IsAcceptableSegment(s.Kind, s.Original, s.Translated));
+        if (invalidTemplate is not null)
+        {
+            Log.Warn($"拒绝保存翻译项目：动态模板 {invalidTemplate.Id}（{invalidTemplate.File} · {invalidTemplate.Locator}）" + TemplatePlaceholderGuard.InvalidMessage);
+            return new(ProjectWriteResult.Failed);
+        }
         try
         {
             using var fileGate = ProjectFileGate.Enter(gameId);
@@ -985,6 +995,15 @@ public sealed class ProjectStore
         try
         {
             if (project is null || string.IsNullOrWhiteSpace(path)) { error = "工程或目标路径为空"; return false; }
+            var invalidTemplate = project.Segments?.FirstOrDefault(s =>
+                TemplatePlaceholderGuard.IsTemplateKind(s.Kind)
+                && !TemplatePlaceholderGuard.IsAcceptableSegment(s.Kind, s.Original, s.Translated));
+            if (invalidTemplate is not null)
+            {
+                error = $"拒绝保存：动态模板 {invalidTemplate.Id} " + TemplatePlaceholderGuard.InvalidMessage;
+                Log.Warn(error);
+                return false;
+            }
             var target = Path.GetFullPath(path);
             if (ProjectFileFormat.IsGtbprojPath(target)) { project.Format = ProjectFileFormat.Name; project.FormatVersion = ProjectFileFormat.Version; }
             var dir = Path.GetDirectoryName(target);

@@ -30,13 +30,15 @@ public sealed class ImportResult
     public int StrayTokens { get; set; }
     public List<string> StraySamples { get; } = new();
     public int Files { get; set; }
+    public int Rejected { get; set; }
     public List<string> FileSummaries { get; } = new();
     public List<string> MissingShards { get; } = new();
-    public int Total => Updated + Unmatched;
+    public int Total => Updated + Unmatched + Rejected;
     public string SplitDetail => string.Join("\n", FileSummaries.Concat(MissingShards.Select(m => "缺失/跳过分片：" + m)));
     public string Summary => $"更新 {Updated} 条" +
         (Matched > Updated ? $"，{Matched - Updated} 条内容没变" : "") +
         (Unmatched > 0 ? $"，{Unmatched} 行没匹配到（原文被改过？）" : "") +
+        (Rejected > 0 ? $"，{Rejected} 条动态模板译文占位符非法已拒绝写入（保留旧译文/空并标失败，可重试）" : "") +
         (RestoredCodes > 0 ? $"，还原控制码 {RestoredCodes} 处" : "") +
         (StrayTokens > 0 ? $"，{StrayTokens} 条残留占位符（⟦G1⟧ 之类没被还原，会原样进游戏；检查是否手写了占位符，示例：{string.Join(" / ", StraySamples.Take(2))}）" : "") +
         (Files > 0 ? $"，分片文件 {Files} 个" : "");
@@ -481,6 +483,14 @@ public static class PortableText
     private static void Apply(TranslationProject project, Segment seg, string target, ImportResult result)
     {
         if (string.IsNullOrWhiteSpace(target)) return;
+        // M1：runtime-template 译文占位符非法拒绝写入；保留旧译文（若有），标 Failed 并汇总提示。
+        if (!GTBox.Core.Translation.TemplatePlaceholderGuard.IsAcceptableSegment(seg.Kind, seg.Original, target))
+        {
+            seg.Failed = true;
+            seg.Error = GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage;
+            result.Rejected++;
+            return;
+        }
         result.Matched++;
         seg.Failed = false;
         seg.Error = "";

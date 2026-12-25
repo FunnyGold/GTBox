@@ -259,6 +259,7 @@ public static partial class SelfTest
             TestTranslationUsage();
             TestCommandPaletteLogic();
             TestStorageRelocation();
+            TestTemplateGuardPaths();
         }
         catch (Exception ex)
         {

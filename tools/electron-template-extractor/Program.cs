@@ -44,6 +44,10 @@ foreach (var file in Directory.EnumerateFiles(dir, "*.js", SearchOption.AllDirec
     total.RejectedNotProse += s.RejectedNotProse;
     total.RejectedDiagnostic += s.RejectedDiagnostic;
     total.FoldedExpressionCount += s.FoldedExpressionCount;
+    total.NestedTemplateLiterals += s.NestedTemplateLiterals;
+    total.NestedOuterRetained += s.NestedOuterRetained;
+    total.NestedInnerDynamicCandidates += s.NestedInnerDynamicCandidates;
+    total.NestedStaticCandidates += s.NestedStaticCandidates;
     foreach (var c in ex.Candidates)
     {
         if (!seen.Add(c.Kind + "|" + c.Template)) continue;
@@ -52,6 +56,10 @@ foreach (var file in Directory.EnumerateFiles(dir, "*.js", SearchOption.AllDirec
         else total.StaticFoldedCandidates++;
     }
 }
+// 候选数组与 stats 的候选计数保持同一口径（跨文件按 Kind+Template 去重后的实际条数）。
+total.DynamicCandidates = all.Count(c => c.Kind == "dynamic-template");
+total.StaticFoldedCandidates = all.Count(c => c.Kind == "static-folded");
+total.NestedStaticCandidates = all.Count(c => c.Kind == "nested-static");
 var payload = new
 {
     generatedAt = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss"),
@@ -59,7 +67,8 @@ var payload = new
     filesScanned = files,
     stats = total,
     dynamicCandidates = all.Where(c => c.Kind == "dynamic-template").ToList(),
-    staticFoldedCandidates = all.Where(c => c.Kind == "static-folded").ToList()
+    staticFoldedCandidates = all.Where(c => c.Kind == "static-folded").ToList(),
+    nestedStaticCandidates = all.Where(c => c.Kind == "nested-static").ToList()
 };
 Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
 var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions
@@ -69,7 +78,7 @@ var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions
     Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
 });
 File.WriteAllText(outPath, json, new UTF8Encoding(false));
-Console.WriteLine($"files={files} literals={total.TemplateLiterals} dynamic={total.DynamicCandidates} staticFolded={total.StaticFoldedCandidates} rejectedNested={total.RejectedNested} rejectedHtml={total.RejectedHtml} rejectedCode={total.RejectedCodeLike} rejectedShort={total.RejectedTooShort} rejectedNotProse={total.RejectedNotProse} rejectedDiagnostic={total.RejectedDiagnostic} foldedExpr={total.FoldedExpressionCount}");
+Console.WriteLine($"files={files} literals={total.TemplateLiterals} nestedLiterals={total.NestedTemplateLiterals} dynamic={total.DynamicCandidates} staticFolded={total.StaticFoldedCandidates} nestedStatic={total.NestedStaticCandidates} nestedOuterRetained={total.NestedOuterRetained} nestedInnerDynamic={total.NestedInnerDynamicCandidates} rejectedNested={total.RejectedNested} rejectedHtml={total.RejectedHtml} rejectedCode={total.RejectedCodeLike} rejectedShort={total.RejectedTooShort} rejectedNotProse={total.RejectedNotProse} rejectedDiagnostic={total.RejectedDiagnostic} foldedExpr={total.FoldedExpressionCount}");
 Console.WriteLine("out=" + outPath);
 return 0;
 
@@ -166,6 +175,84 @@ static int RunSelfTests()
     Check(r9.Candidates.Count == 1 && r9.Candidates[0].Template == "Use `E` to open. The door ⟦0⟧ waits."
         && r9.Candidates[0].PlaceholderCount == 1, "转义反引号+多句模板",
         System.Text.Json.JsonSerializer.Serialize(r9.Candidates));
+
+    // 10) 嵌套反引号三元分支：外层仅剩占位符（跳过），两条内层静态文案各自成为独立候选。
+    var js10 = "_say(`${x ? `Yes, please.` : `No, thanks.`}`);";
+    var r10 = JsTemplateExtractor.Extract(js10, "t10.js");
+    Check(r10.Candidates.Count == 2
+        && r10.Candidates.All(c => c.Kind == "nested-static")
+        && r10.Candidates[0].Template == "Yes, please." && r10.Candidates[1].Template == "No, thanks."
+        && js10.Substring(r10.Candidates[0].Start, r10.Candidates[0].Length) == "`Yes, please.`"
+        && js10.Substring(r10.Candidates[1].Start, r10.Candidates[1].Length) == "`No, thanks.`"
+        && r10.Candidates[0].Context.Contains("Yes, please.") && r10.Candidates[0].Context.Contains("x ?")
+        && r10.Stats.RejectedNested == 1 && r10.Stats.NestedStaticCandidates == 2 && r10.Stats.NestedTemplateLiterals == 2,
+        "嵌套三元静态分支：两条内层文案独立提取，Start/Length/Context 指向内层",
+        System.Text.Json.JsonSerializer.Serialize(r10.Candidates));
+
+    // 11) `★`.repeat 的符号内层不产噪声；外层纯占位符片段跳过。
+    var js11 = "const stars = `${`★`.repeat(n)}`;";
+    var r11 = JsTemplateExtractor.Extract(js11, "t11.js");
+    Check(r11.Candidates.Count == 0 && r11.Stats.RejectedNested == 1 && r11.Stats.RejectedTooShort == 1,
+        "★.repeat 符号内层不产噪声", System.Text.Json.JsonSerializer.Serialize(r11.Stats));
+
+    // 12) 内层动态模板保留 ⟦n⟧；同层静态分支独立提取。
+    var js12 = "_say(`${x ? `You have ${n} apples.` : `No apples today.`}`);";
+    var r12 = JsTemplateExtractor.Extract(js12, "t12.js");
+    Check(r12.Candidates.Count == 2
+        && r12.Candidates[0].Kind == "dynamic-template" && r12.Candidates[0].Template == "You have ⟦0⟧ apples."
+        && r12.Candidates[0].PlaceholderCount == 1 && r12.Candidates[0].Expressions.SequenceEqual(new[] { "n" })
+        && js12.Substring(r12.Candidates[0].Start, r12.Candidates[0].Length) == "`You have ${n} apples.`"
+        && r12.Candidates[1].Kind == "nested-static" && r12.Candidates[1].Template == "No apples today."
+        && r12.Stats.RejectedNested == 1 && r12.Stats.NestedInnerDynamicCandidates == 1 && r12.Stats.NestedStaticCandidates == 1,
+        "嵌套动态内层模板：保留 ⟦0⟧/Expressions，静态分支独立 nested-static",
+        System.Text.Json.JsonSerializer.Serialize(r12.Candidates));
+
+    // 13) 外层 literal 骨架仍是完整句：外层保留为 dynamic-template（嵌套表达式占一个 ⟦k⟧），内层静态文案也独立提取。
+    var js13 = "_toast(`Planted ${n} seed${n > 1 ? `s` : ``}. Water them every day!${rain ? ` (The rain waters them today.)` : ``}`);";
+    var r13 = JsTemplateExtractor.Extract(js13, "t13.js");
+    Check(r13.Candidates.Count == 2
+        && r13.Candidates[0].Kind == "dynamic-template"
+        && r13.Candidates[0].Template == "Planted ⟦0⟧ seed⟦1⟧. Water them every day!⟦2⟧"
+        && r13.Candidates[0].PlaceholderCount == 3
+        && r13.Candidates[0].Expressions[1] == "n > 1 ? `s` : ``"
+        && r13.Candidates[0].Expressions[2] == "rain ? ` (The rain waters them today.)` : ``"
+        && js13.Substring(r13.Candidates[0].Start, r13.Candidates[0].Length) == "`Planted ${n} seed${n > 1 ? `s` : ``}. Water them every day!${rain ? ` (The rain waters them today.)` : ``}`"
+        && r13.Candidates[1].Kind == "nested-static" && r13.Candidates[1].Template == "(The rain waters them today.)"
+        && r13.Stats.RejectedNested == 0 && r13.Stats.NestedOuterRetained == 1 && r13.Stats.NestedStaticCandidates == 1,
+        "外层完整句保留 + 内层文案独立（plural 分支 s 不产噪声）",
+        System.Text.Json.JsonSerializer.Serialize(r13.Candidates));
+
+    // 14) 深度上限内：最深层静态文案可提取、偏移正确；纯占位骨架外层跳过。
+    int mid = 8;
+    var js14 = "const deep = `" + string.Concat(Enumerable.Repeat("${x?`", mid)) + "Deep text" + string.Concat(Enumerable.Repeat("`:``}", mid)) + "`;";
+    var r14 = JsTemplateExtractor.Extract(js14, "t14.js");
+    Check(r14.Candidates.Count == 1 && r14.Candidates[0].Kind == "nested-static" && r14.Candidates[0].Template == "Deep text"
+        && js14.Substring(r14.Candidates[0].Start, r14.Candidates[0].Length) == "`Deep text`"
+        && r14.Stats.RejectedNested == mid,
+        "8 层嵌套：最深内层静态文案可提取、偏移正确",
+        System.Text.Json.JsonSerializer.Serialize(r14.Candidates));
+
+    // 15) 超过深度上限：不栈溢出/死循环，快速返回且不产出半成品候选。
+    int deep = 2000;
+    var js15 = "const deep = `" + string.Concat(Enumerable.Repeat("${x?`", deep)) + "Deep text" + string.Concat(Enumerable.Repeat("`:``}", deep)) + "`;";
+    var sw15 = System.Diagnostics.Stopwatch.StartNew();
+    var r15 = JsTemplateExtractor.Extract(js15, "t15.js");
+    sw15.Stop();
+    // 超过深度上限的外层被放弃；顶层扫描从后续反引号重新起步时，只可能把真实存在的深层内层当作独立模板恢复（偏移仍正确）。
+    Check(sw15.ElapsedMilliseconds < 2000 && r15.Candidates.Count <= 1
+        && r15.Candidates.All(c => c.Kind == "nested-static" && c.Template == "Deep text"
+            && js15.Substring(c.Start, c.Length) == "`Deep text`"),
+        "超深嵌套 2000 层：有界深度快速返回、无栈溢出/死循环，不产出半成品模板",
+        "ms=" + sw15.ElapsedMilliseconds + " " + System.Text.Json.JsonSerializer.Serialize(r15.Stats));
+
+    // 16) 嵌套内层 CSS/GLSL/class 代码片段不泄漏为候选。
+    var js16 = "const a = `uniform vec3 ${x ? `float` : `vec3`};`;\nconst b = `background:${c ? `red` : `blue`};`;\nconst d = `lu-row lu-row--${x ? `on` : `off`}`;";
+    js16 += "\nconst e = `g lu-worldmap__label${x ? ` lu-worldmap__label--area` : ``}`;";
+    js16 += "\nconst g = `game.toast.${x ? `outside` : `weather`}.${y}`;";
+    js16 += "\nconst h = `g tx fx-${N.fx}${N.cjk ? ` cjk` : ``} lu-endcard__title`;";
+    var r16 = JsTemplateExtractor.Extract(js16, "t16.js");
+    Check(r16.Candidates.Count == 0 && r16.Stats.RejectedCodeLike > 0,
+        "嵌套内层/外层 CSS/GLSL/class/i18n key 不泄漏", System.Text.Json.JsonSerializer.Serialize(r16.Candidates));
 
     Console.WriteLine($"M1 extractor self-test: {passed}/{total} PASS");
     return passed == total ? 0 : 1;

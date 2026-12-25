@@ -1,6 +1,8 @@
 using System.IO;
 using System.Diagnostics;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Threading;
 using GTBox.Core;
 using GTBox.Core.Models;
@@ -30,6 +32,11 @@ public sealed class ElectronHostController
     private string _log = "";
     private string _lastError = "";
     private string _stats = "";
+    private RuntimeInjectionStats? _parsedStats;
+    private DateTimeOffset? _statsCapturedAt;
+    private string _lastMissExportPath = "";
+    private long _lastMissExportTotal;
+    private int _lastMissExportSamples;
     private string _pageUrl = "";
     private int _port;
     private bool _starting = true;
@@ -276,7 +283,10 @@ public sealed class ElectronHostController
                 _overlay.ShowToast("读取统计失败，详见状态页日志", true);
                 return;
             }
-            _overlay.ShowToast(string.IsNullOrWhiteSpace(_stats) ? "还没有统计" : _stats);
+            // M3：回执现在带 topMisses（最多 50 条），Toast 只显示摘要，完整 JSON 仍在详情/诊断文本里。
+            _overlay.ShowToast(_parsedStats is not null
+                ? $"运行时统计：hits={_parsedStats.Hits} · misses={_parsedStats.Misses} · 漏译 {_parsedStats.MissTotal} 次 · 样本 {_parsedStats.TopMisses.Count} 条"
+                : (string.IsNullOrWhiteSpace(_stats) ? "还没有统计" : _stats));
         }
         finally
         {
@@ -292,12 +302,98 @@ public sealed class ElectronHostController
             var raw = await session.StatsAsync();
             if (_closed || !ReferenceEquals(_session, session)) return false;
             _stats = raw ?? "";
+            _parsedStats = RuntimeInjectionReceipt.TryParseStats(_stats, out var parsed, out _) ? parsed : null;
+            _statsCapturedAt = DateTimeOffset.Now;
             return true;
         }
         catch (Exception ex)
         {
             if (!_closed && ReferenceEquals(_session, session)) Log("读取统计失败：" + ex.Message);
             return false;
+        }
+    }
+
+    /// <summary>
+    /// M3：用最近一次真实 __gtboxStats() 回执生成可导出的漏译诊断 JSON。
+    /// 只代表运行时实际走到且全部翻译链未命中的可见英文文案，不代表游戏全部英文。
+    /// </summary>
+    public string BuildMissDiagnostics()
+        => BuildMissDiagnosticsReport(_game, _dict, _parsedStats, DateTimeOffset.Now, _statsCapturedAt);
+
+    /// <summary>纯构建（不读会话/不写盘），便于自测与宿主复用。</summary>
+    public static string BuildMissDiagnosticsReport(GameEntry game, RuntimeDictionary dict,
+        RuntimeInjectionStats? stats, DateTimeOffset now, DateTimeOffset? statsCapturedAt = null)
+    {
+        MissDiagnostic[] misses = stats is null ? Array.Empty<MissDiagnostic>() : stats.TopMisses.ToArray();
+        var report = new
+        {
+            version = 1,
+            time = now.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz"),
+            game = game.Id,
+            title = game.DisplayTitle,
+            engine = game.EngineName,
+            engineId = game.EngineId,
+            dictEntries = dict.Count,
+            templateRules = dict.TemplateRules.Count,
+            rejectedTemplates = dict.RejectedTemplates,
+            statsAvailable = stats is not null,
+            statsCapturedAt = statsCapturedAt?.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz"),
+            missTotal = stats?.MissTotal ?? 0,
+            topMisses = misses,
+            note = "本报告只统计本次注入会话中运行时实际走到且全部翻译链未命中的可见英文文案：DOM 文本、title/aria-label/placeholder/alt 属性与 Canvas2D fillText/strokeText/measureText 入参；不包含隐藏或尚未渲染的文本、图片/WebGL/Canvas 纹理里的文字，也不代表游戏全部英文。missTotal 为未命中事件总次数（内部去重表满 200 条后仍累计），topMisses 只保留按次数降序（同次数按先见）的前 50 条去重样本，text 截断至 160 字符。页面重新加载或重新注入后运行时统计会从 0 重新开始，未导出的旧数据不会保留；建议在结束游玩前定期导出。"
+        };
+        return JsonSerializer.Serialize(report, new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        }) + "\n";
+    }
+
+    private async Task ExportMissDiagnosticsAsync()
+    {
+        if (_actionBusy || _ending || _closed) return;
+        var session = _session;
+        if (session is null) return;
+        _actionBusy = true;
+        RefreshOverlayIfOpen();
+        try
+        {
+            // 导出前强制重读一次页面真实 stats，避免导出旧缓存。
+            var ok = await RefreshStatsCoreAsync(session);
+            if (_closed || !ReferenceEquals(_session, session)) return;
+            if (!ok || _parsedStats is null)
+            {
+                Log("导出漏译诊断失败：未能读取或解析运行时统计");
+                _overlay.ShowToast("导出漏译诊断失败：未能读取运行时统计，详见日志", true);
+                return;
+            }
+            var now = DateTimeOffset.Now;
+            var json = BuildMissDiagnostics();
+            var dir = Path.Combine(AppPaths.DataDir, "diagnostics");
+            Directory.CreateDirectory(dir);
+            var safeId = new string(_game.Id.Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch).ToArray());
+            if (string.IsNullOrWhiteSpace(safeId)) safeId = "game";
+            if (safeId.Length > 60) safeId = safeId[..60];
+            var file = Path.Combine(dir, $"{safeId}-miss-{now:yyyyMMdd-HHmmss-fff}.json");
+            File.WriteAllText(file, json, new UTF8Encoding(false));
+            _lastMissExportPath = file;
+            _lastMissExportTotal = _parsedStats.MissTotal;
+            _lastMissExportSamples = _parsedStats.TopMisses.Count;
+            Log($"漏译诊断已导出：{file}（missTotal={_lastMissExportTotal}，样本 {_lastMissExportSamples} 条）");
+            _overlay.ShowToast($"漏译诊断已导出：\n{file}\n未命中 {_lastMissExportTotal} 次 · 样本 {_lastMissExportSamples} 条（上限 50）");
+        }
+        catch (Exception ex)
+        {
+            if (!_closed)
+            {
+                Log("导出漏译诊断失败：" + ex.Message);
+                _overlay.ShowToast("导出漏译诊断失败：" + ex.Message, true);
+            }
+        }
+        finally
+        {
+            _actionBusy = false;
+            RefreshOverlayIfOpen();
         }
     }
 
@@ -491,6 +587,11 @@ public sealed class ElectronHostController
             },
             new()
             {
+                Label = "导出漏译诊断", Category = "state", AutomationId = "ExportMissDiagnosticsButton",
+                Enabled = canUseSession, DisabledReason = SessionDisabledReason(), Execute = ExportMissDiagnosticsAsync
+            },
+            new()
+            {
                 Label = "截图", Category = "run", Enabled = canUseSession,
                 DisabledReason = SessionDisabledReason(), Execute = TakeScreenshotAsync
             },
@@ -554,6 +655,19 @@ public sealed class ElectronHostController
             ? "提示：显式附加仅连接已运行 Electron 的 --remote-debugging-port 本地调试端口注入运行时译文（可开关）；不嵌入、不改文件、不启动新进程；断开附加不会结束游戏。日区启动仅对 GTBox 新建进程生效，附加不适用。"
             : "提示：仅支持由 GTBox 启动的实例；已有游戏实例请先退出，且游戏需支持 --remote-debugging-port。");
         sb.AppendLine("统计：" + (string.IsNullOrWhiteSpace(_stats) ? "暂无" : _stats));
+        if (_parsedStats is not null)
+        {
+            sb.AppendLine($"漏译诊断：未命中 {_parsedStats.MissTotal:N0} 次 · 去重样本 {_parsedStats.TopMisses.Count} 条（回执上限 50）· 读取于 {_statsCapturedAt:HH:mm:ss}");
+            foreach (var m in _parsedStats.TopMisses.Take(5))
+                sb.AppendLine($"  · [{m.Source}] ×{m.Count} {(m.Text.Length > 80 ? m.Text[..80] + "…" : m.Text)}");
+            if (_parsedStats.TopMisses.Count > 5) sb.AppendLine($"  · …其余 {_parsedStats.TopMisses.Count - 5} 条请点击“导出漏译诊断”");
+        }
+        else
+        {
+            sb.AppendLine("漏译诊断：暂无统计（附加并注入后点“导出漏译诊断”即可保存 JSON）");
+        }
+        if (!string.IsNullOrWhiteSpace(_lastMissExportPath))
+            sb.AppendLine($"上次漏译诊断导出：{_lastMissExportPath}（missTotal={_lastMissExportTotal}，样本 {_lastMissExportSamples} 条）");
         sb.AppendLine("目录：" + _game.RootDir);
         return sb.ToString().TrimEnd();
     }

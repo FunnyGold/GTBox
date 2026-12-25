@@ -376,6 +376,23 @@ test('R113/M1 动态模板：axe整句捕获、Feed三占位含空捕获、捕�
   assert.ok(stats(env).templateHits >= 3, JSON.stringify(stats(env)));
 });
 
+test('R115/M1 模板捕获整句词典：嵌套条件静态分支/短语可回填中文，不递归模板或片段', () => {
+  const env = makeEnv();
+  const dict = { 'Ethan': '伊森', '(The rain waters them today.)': '(今天下雨，会替它们浇水。)' };
+  const templates = [{
+    original: 'Planted ⟦0⟧ ⟦1⟧. Water them every day!⟦2⟧',
+    translated: '种下了 ⟦0⟧ 个⟦1⟧。记得每天浇水！⟦2⟧'
+  }];
+  assert.equal(run(env, dict, false, dict, templates), 'ok');
+  const rain = translateDomText(env, 'Planted 3 turnip. Water them every day! (The rain waters them today.)');
+  assert.equal(rain, '种下了 3 个turnip。记得每天浇水！(今天下雨，会替它们浇水。)');
+  assert.ok(!/[⟦⟧]/.test(rain), rain);
+  assert.ok(stats(env).templateHits >= 1, JSON.stringify(stats(env)));
+  // 捕获值既不在整句词典也无单词命中时保持原文，不能被截断/乱译。
+  const plain = translateDomText(env, 'Planted 2 turnip. Water them every day! (The wind dries them today.)');
+  assert.ok(plain.includes('(The wind dries them today.)'), plain);
+});
+
 test('R113/M1 模板：▶前导装饰保留、旧整句优先、未知长句/缺少后半句不匹配', () => {
   const env = makeEnv();
   const dict = { 'You have 5 apples.': '旧整句优先', 'Ethan': '伊森' };
@@ -913,6 +930,247 @@ test('M2 Canvas2D：Offscreen 同步 hook 并捕获已有 wrapper；纯数字/�
   assert.equal(OP.fillText, preWrapper, 'dispose 应恢复安装前已有的 wrapper');
   off.fillText('Feed 6 Bag 3/10', 20, 30, 200);
   assert.equal(preCalls.at(-1).args[0], 'Feed 6 Bag 3/10', 'dispose 后新调用不再翻译');
+});
+
+// —— M3：运行时漏译可观测诊断（missTotal/topMisses）——
+// 自定义最小 DOM mock：texts=[{text,visible?}] 生成文本节点，attrs=[{name,text,visible?}] 生成带属性的元素。
+function makeDiagEnv({ texts = [], attrs = [] } = {}) {
+  const elements = [];
+  const textNodes = [];
+  const makeElement = (visible, attrMap) => {
+    const el = {
+      nodeType: 1, _visible: visible, offsetParent: visible ? {} : null,
+      getAttribute: (n) => (attrMap && Object.prototype.hasOwnProperty.call(attrMap, n) ? attrMap[n] : null),
+      setAttribute: (n, v) => { if (attrMap) attrMap[n] = String(v); },
+      getBoundingClientRect: () => (visible ? { width: 120, height: 20 } : { width: 0, height: 0 }),
+      querySelectorAll: () => [], matches: () => false, childElementCount: 0
+    };
+    elements.push(el);
+    return el;
+  };
+  for (const t of texts) {
+    const parent = makeElement(t.visible !== false, null);
+    textNodes.push({ nodeType: 3, nodeValue: t.text, parentElement: parent });
+  }
+  const attrEls = attrs.map((a) => {
+    const el = makeElement(a.visible !== false, { [a.name]: a.text });
+    return el;
+  });
+  const body = {
+    nodeType: 1, offsetParent: null, matches: () => false, childElementCount: 0,
+    getAttribute: () => null, setAttribute: () => {},
+    getBoundingClientRect: () => ({ width: 800, height: 600 }),
+    querySelectorAll: (sel) => {
+      if (sel === '*') return elements;
+      if (sel.indexOf('[title]') >= 0) return attrEls;
+      return [];
+    }
+  };
+  elements.push(body);
+  const intervals = new Map(), timeouts = new Map(), observers = [];
+  let nextTimer = 1;
+  const makeCanvas = () => class MockDiagCanvasContext {
+    fillText(text) { return { text: String(text) }; }
+    strokeText(text) { return { text: String(text) }; }
+    measureText(text) { return { width: String(text).length * 10 }; }
+  };
+  const context = {
+    console, __observers: observers, __textNodes: textNodes, __attrEls: attrEls,
+    document: {
+      body,
+      createTreeWalker: () => {
+        let i = 0;
+        return { nextNode: () => (i < textNodes.length ? textNodes[i++] : null) };
+      },
+      querySelectorAll: (sel) => (sel === '*' ? elements : [])
+    },
+    NodeFilter: { SHOW_TEXT: 4 },
+    getComputedStyle: (el) => (el && el._visible === false
+      ? { display: 'none', visibility: 'hidden' }
+      : { display: 'block', visibility: 'visible' }),
+    MutationObserver: class {
+      constructor(cb) { this.cb = cb; observers.push(this); }
+      observe() { } disconnect() { }
+    },
+    setInterval: (fn, ms) => { const id = nextTimer++; intervals.set(id, { fn, ms }); return id; },
+    clearInterval: (id) => { intervals.delete(id); },
+    setTimeout: (fn, ms) => { const id = nextTimer++; timeouts.set(id, { fn, ms }); return id; },
+    clearTimeout: (id) => { timeouts.delete(id); },
+    CanvasRenderingContext2D: makeCanvas(),
+    OffscreenCanvasRenderingContext2D: makeCanvas()
+  };
+  context.window = context;
+  context.globalThis = context;
+  vm.createContext(context);
+  return context;
+}
+
+test('M3 漏译采集：未知可见英文句记入 topMisses 且分类 dom-text；已知句命中不记漏译', () => {
+  const env = makeDiagEnv({ texts: [
+    { text: 'A mysterious stranger waits by the gate.' },
+    { text: 'Start Game' },
+    { text: 'Another unexplored passage lies beyond.' }
+  ] });
+  assert.equal(run(env, DICT_A, false), 'ok');
+  const st = stats(env);
+  assert.equal(st.missTotal, 2);
+  assert.equal(st.topMisses.length, 2);
+  assert.deepEqual(st.topMisses.map((m) => m.text).sort(), [
+    'A mysterious stranger waits by the gate.', 'Another unexplored passage lies beyond.'
+  ].sort());
+  assert.ok(st.topMisses.every((m) => m.source === 'dom-text' && m.count === 1));
+  assert.deepEqual(st.topMisses.every((m) => Array.isArray(m.sources) && m.sources[0] === 'dom-text'), true);
+  assert.ok(!st.topMisses.some((m) => m.text === 'Start Game'), '已知句命中不应进漏译表');
+  assert.equal(env.__textNodes[1].nodeValue, '开始游戏');
+  assert.equal(st.hits, 1);
+});
+
+test('M3 漏译采集：同文本合并计数并保留多来源，按次数降序；topMisses 最多 50 条而 missTotal 继续累计', () => {
+  const texts = [];
+  for (let i = 0; i < 60; i++) texts.push({ text: `Unlisted observation number ${i} appears here.` });
+  texts.push({ text: 'Repeated forlorn cry echoes.' }, { text: 'Repeated forlorn cry echoes.' });
+  const env = makeDiagEnv({ texts, attrs: [{ name: 'title', text: 'Repeated forlorn cry echoes.' }] });
+  run(env, DICT_A, false);
+  const st = stats(env);
+  assert.equal(st.missTotal, 63);
+  assert.equal(st.topMisses.length, 50, 'topMisses 即使内部表更大也只回传 50 条');
+  const top = st.topMisses[0];
+  assert.equal(top.text, 'Repeated forlorn cry echoes.');
+  assert.equal(top.count, 3);
+  assert.equal(top.source, 'dom-text', 'source 保留首见来源');
+  assert.deepEqual([...top.sources].sort(), ['attr-title', 'dom-text']);
+  const counts = st.topMisses.map((m) => m.count);
+  for (let i = 1; i < counts.length; i++) assert.ok(counts[i - 1] >= counts[i], 'topMisses 必须按次数降序');
+
+  // 内部去重表上限 200：230 条不同文本只记前 200 条样本，但 missTotal 仍是 230，内存不无限增长。
+  const many = [];
+  for (let i = 0; i < 230; i++) many.push({ text: `Unique undocumented message ${i} stays untranslated.` });
+  const env2 = makeDiagEnv({ texts: many });
+  run(env2, DICT_A, false);
+  const st2 = stats(env2);
+  assert.equal(st2.missTotal, 230);
+  assert.equal(st2.topMisses.length, 50);
+  assert.equal(st2.topMisses[0].text, 'Unique undocumented message 0 stays untranslated.', '同次数按先见在前');
+  assert.equal(st2.topMisses[49].text, 'Unique undocumented message 49 stays untranslated.');
+});
+
+test('M3 漏译采集：忽略纯数字/纯标点/单字母/URL/中文/超长/技术键/隐藏节点；样本 text 截断 ≤160', () => {
+  const env = makeDiagEnv({
+    texts: [
+      { text: '12345' }, { text: '...!!!' }, { text: 'A' }, { text: 'https://example.com/abc' },
+      { text: '这是一段已经翻译好的中文。' }, { text: 'x'.repeat(241) },
+      { text: 'scene_transition_state' }, { text: 'someCamelCaseKey' }, { text: 'a.b.c' },
+      { text: 'Hidden spoiler line never shown.', visible: false }
+    ],
+    attrs: [{ name: 'title', text: 'Hidden tooltip never shown.', visible: false }]
+  });
+  run(env, DICT_A, false);
+  const st = stats(env);
+  assert.equal(st.missTotal, 0);
+  assert.deepEqual(st.topMisses, []);
+
+  const longSentence = 'A remarkably long unlisted sentence ' + 'with many ordinary words '.repeat(6) + 'ending here.';
+  assert.ok(longSentence.length > 160 && longSentence.length <= 240, '测试句长度应在 160..240');
+  const env2 = makeDiagEnv({ texts: [{ text: longSentence }] });
+  run(env2, DICT_A, false);
+  const st2 = stats(env2);
+  assert.equal(st2.missTotal, 1);
+  assert.equal(st2.topMisses[0].text.length, 160);
+  assert.ok(st2.topMisses[0].text.endsWith('…'));
+});
+
+test('M3 漏译采集：Canvas 未命中按 fill/stroke/measure 分类，纯数字不入表', () => {
+  const env = makeEnv({ withEngine: false });
+  run(env, DICT_A, false);
+  const ctx = new env.CanvasRenderingContext2D();
+  ctx.fillText('Unknown canvas headline appears', 1, 2);
+  ctx.strokeText('Unknown canvas stroked word', 1, 2);
+  ctx.measureText('Unknown canvas measured token');
+  ctx.measureText('12345');
+  const st = stats(env);
+  assert.equal(st.missTotal, 3);
+  assert.equal(st.topMisses.length, 3);
+  const bySource = Object.fromEntries(st.topMisses.map((m) => [m.source, m]));
+  assert.equal(bySource['canvas-fill'].text, 'Unknown canvas headline appears');
+  assert.equal(bySource['canvas-stroke'].text, 'Unknown canvas stroked word');
+  assert.equal(bySource['canvas-measure'].text, 'Unknown canvas measured token');
+  // 同文本被测量+绘制：合并计数并保留两个来源
+  ctx.measureText('Unknown canvas headline appears');
+  const st2 = stats(env);
+  const merged = st2.topMisses.find((m) => m.text === 'Unknown canvas headline appears');
+  assert.equal(merged.count, 2);
+  assert.deepEqual([...merged.sources].sort(), ['canvas-fill', 'canvas-measure']);
+});
+
+test('M3 漏译采集：属性 title/aria-label/placeholder/alt 未命中分类；已知译文属性不算漏译', () => {
+  const env = makeDiagEnv({ attrs: [
+    { name: 'title', text: 'Mysterious tooltip from the old mill.' },
+    { name: 'aria-label', text: 'Unlabelled drawer button opens now.' },
+    { name: 'placeholder', text: 'Type your forgotten name here.' },
+    { name: 'alt', text: 'Portrait of an unknown traveller.' },
+    { name: 'title', text: 'Options' }
+  ] });
+  run(env, DICT_A, false);
+  const st = stats(env);
+  assert.equal(st.missTotal, 4);
+  assert.deepEqual(st.topMisses.map((m) => m.source).sort(),
+    ['attr-alt', 'attr-aria-label', 'attr-placeholder', 'attr-title']);
+  assert.ok(!st.topMisses.some((m) => m.text === 'Options'));
+  assert.equal(st.attrHits, 1);
+  assert.equal(env.__attrEls[4].getAttribute('title'), '选项');
+});
+
+test('M3 漏译采集：禁用状态（DOM 文本/属性/Canvas）不新增漏译；重新注入后新 stats 清零', () => {
+  const env = makeDiagEnv({
+    texts: [{ text: 'Initial unlisted screen caption.' }],
+    attrs: [{ name: 'title', text: 'Initial unlisted tooltip.' }]
+  });
+  run(env, DICT_A, false);
+  assert.equal(stats(env).missTotal, 2);
+  vm.runInContext('window.__gtboxSetEnabled(false)', env);
+  assert.equal(stats(env).enabled, false);
+  assert.equal(stats(env).missTotal, 2, '关闭时重扫 UI 不应追加漏译');
+  env.__textNodes[0].nodeValue = 'Brand new unlisted caption after disable.';
+  env.__observers[0].cb([{ type: 'characterData', target: env.__textNodes[0] }]);
+  env.__attrEls[0].setAttribute('title', 'Brand new unlisted tooltip after disable.');
+  env.__observers[0].cb([{ type: 'attributes', target: env.__attrEls[0] }]);
+  const ctx = new env.CanvasRenderingContext2D();
+  ctx.fillText('Brand new unlisted canvas line.', 0, 0);
+  ctx.strokeText('Brand new unlisted canvas stroke.', 0, 0);
+  const stOff = stats(env);
+  assert.equal(stOff.missTotal, 2, '禁用后新未知文本不得入表');
+  assert.equal(stOff.topMisses.length, 2);
+  assert.ok(!stOff.topMisses.some((m) => m.text.startsWith('Brand new')));
+  assert.equal(stOff.canvasCalls, 2, '禁用期间 Canvas 直通且不进入翻译链');
+
+  // 重新注入：旧闭包/旧表被拆除，新脚本统计从 0 开始；这次文本节点已在词典里 → 命中不记漏译，
+  // 只有当前仍未知的属性（禁用期间换过的新 title）记 1 条；旧会话的 2 条样本不再出现。
+  const DICT_REINJECT = { ...DICT_B, 'Brand new unlisted caption after disable.': '禁用后新增的未收录字幕。' };
+  assert.equal(run(env, DICT_REINJECT, false), 'ok');
+  const stNew = stats(env);
+  assert.equal(stNew.missTotal, 1, '新注入的漏译统计必须从 0 开始，只记本次会话的 1 条未知属性');
+  assert.equal(stNew.topMisses.length, 1);
+  assert.equal(stNew.topMisses[0].text, 'Brand new unlisted tooltip after disable.');
+  assert.equal(stNew.topMisses[0].source, 'attr-title');
+  assert.ok(!stNew.topMisses.some((m) => m.text.startsWith('Initial ')), '旧会话漏译表必须被清掉');
+  assert.equal(stNew.hits, 1);
+  assert.equal(env.__textNodes[0].nodeValue, '禁用后新增的未收录字幕。');
+});
+
+test('M3 stats 回执：missTotal 与 topMisses 位于同一 JSON 字符串内，结构可被 JSON.parse 解析', () => {
+  const env = makeDiagEnv({ texts: [{ text: 'A final unlisted legend appears here.' }] });
+  run(env, DICT_A, false);
+  const raw = vm.runInContext('window.__gtboxStats()', env);
+  assert.equal(typeof raw, 'string');
+  const parsed = JSON.parse(raw);
+  assert.equal(typeof parsed.missTotal, 'number');
+  assert.ok(Array.isArray(parsed.topMisses));
+  assert.deepEqual(Object.keys(parsed.topMisses[0]).sort(), ['count', 'source', 'sources', 'text']);
+  assert.equal(parsed.topMisses[0].text, 'A final unlisted legend appears here.');
+  assert.equal(parsed.topMisses[0].count, 1);
+  assert.equal(parsed.topMisses[0].source, 'dom-text');
+  // 原有字段仍在
+  for (const k of ['installed', 'enabled', 'hits', 'misses', 'canvasMisses', 'templateMisses']) assert.ok(k in parsed, '缺字段 ' + k);
 });
 
 const failed = results.filter((r) => !r.ok);

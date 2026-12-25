@@ -1,0 +1,50 @@
+﻿1. [CampaignStart-CRviVTJi.js+4713] — trying the backup
+2. [ContentText-Gi3TUWWp.js+2042] no version
+3. [RanchSystem-DEdHLsp6.js+41736] I: bag · B: journal
+4. [RanchSystem-DEdHLsp6.js+170395] (not owned)
+5. [RanchSystem-DEdHLsp6.js+173114] (It would fruit again.)
+6. [RanchSystem-DEdHLsp6.js+173785] Now till it with the hoe (1).
+7. [RanchSystem-DEdHLsp6.js+176470] The can is empty — back to the well!
+8. [RanchSystem-DEdHLsp6.js+177528] (The rain waters them today.)
+9. [RanchSystem-DEdHLsp6.js+178232] Work in
+10. [RanchSystem-DEdHLsp6.js+184166] (Your bag is full.)
+11. [RanchSystem-DEdHLsp6.js+186160] The courier
+12. [RanchSystem-DEdHLsp6.js+189575] the eight
+13. [RanchSystem-DEdHLsp6.js+189587] the four
+14. [RanchSystem-DEdHLsp6.js+190116] The forest's trees grow back every night — take what you need.
+15. [RanchSystem-DEdHLsp6.js+190181] Treat it well.
+16. [RanchSystem-DEdHLsp6.js+205220] · not for this box
+17. [RanchSystem-DEdHLsp6.js+224746] You spent the evening digging Iron Ore for Rosa's new knife, and the Silverleaf never reached the hospital. Claire worked late into the night all the same, and came home tired and cold with you.
+18. [RanchSystem-DEdHLsp6.js+224960] You never brought Dr. Hale the Silverleaf. Claire worked late into the night all the same, and came home tired and cold with you.
+19. [RanchSystem-DEdHLsp6.js+225335] You had promised Rosa two Iron Ore for her new knife, and never brought them.
+20. [RanchSystem-DEdHLsp6.js+312766] — locked for now
+21. [RanchSystem-DEdHLsp6.js+315642] The new plots are ready the next time you come to the farm.
+22. [RanchSystem-DEdHLsp6.js+324839] — the next gold heart: coming soon
+23. [RanchSystem-DEdHLsp6.js+325068] (ask what they like!)
+24. [RanchSystem-DEdHLsp6.js+381466] Neck and neck — but Ethan got there first!
+25. [RanchSystem-DEdHLsp6.js+382672] Neck and neck — but
+26. [RanchSystem-DEdHLsp6.js+392414] our new cow
+27. [RanchSystem-DEdHLsp6.js+393061] Your new cow
+28. [RanchSystem-DEdHLsp6.js+535121] fills the coop feeder for a day
+29. [RanchSystem-DEdHLsp6.js+535155] fills the trough for a day
+30. [RanchSystem-DEdHLsp6.js+535819] your coop
+31. [RanchSystem-DEdHLsp6.js+535831] your pasture
+32. [RanchSystem-DEdHLsp6.js+536196] (for spring)
+33. [RanchSystem-DEdHLsp6.js+545578] , and it finds the good stuff more often
+34. [RanchSystem-DEdHLsp6.js+571750] ×2 — lucky!
+35. [RanchSystem-DEdHLsp6.js+572633] Something bites!
+36. [RanchSystem-DEdHLsp6.js+572652] It fights!
+37. [RanchSystem-DEdHLsp6.js+576592] a sack of Chicken Feed
+38. [RanchSystem-DEdHLsp6.js+576617] a Hay Bale
+39. [RanchSystem-DEdHLsp6.js+576736] Chicken Feed
+40. [RanchSystem-DEdHLsp6.js+576751] Hay Bales
+41. [RanchSystem-DEdHLsp6.js+576828] , or cut grass in the meadow
+42. [RanchSystem-DEdHLsp6.js+577642] — 7 in the winter cold
+43. [RanchSystem-DEdHLsp6.js+577668] (7 in winter)
+44. [RanchSystem-DEdHLsp6.js+578421] (winter: it takes longer in the cold)
+45. [RanchSystem-DEdHLsp6.js+584010] (Ore, wood and supplies can be stored in the windmill.)
+46. [RanchSystem-DEdHLsp6.js+585609] (Bag full: put on the storage shelf.)
+47. [StoryFormat-Bb3zuF0r.js+2050] (gold is built in)
+48. [StoryRunner-Ds7RlYC9.js+57390] villagers pose on the festival sheet
+49. [StoryRunner-Ds7RlYC9.js+57429] the player and party members pose on their combat sheet, on a level without enemies on the festival sheet: no ready / cast
+50. [StoryScript-B4vkUx23.js+26454] this line is

@@ -13,6 +13,8 @@ public sealed class JsTemplateLiteral
     public List<string> LiteralChunks { get; set; } = new();
     public List<string> Expressions { get; set; } = new();
     public bool HasNestedTemplateInExpression { get; set; }
+    /// <summary>0=顶层模板；&gt;0=出现在外层 ${...} 表达式内部的反引号模板（Start/Length 仍是整份 js 的绝对偏移）。</summary>
+    public int NestingDepth { get; set; }
 }
 
 /// <summary>M1 动态模板候选：Template/Original 与未来 Translated 使用 ⟦0⟧ 占位符。</summary>
@@ -45,6 +47,14 @@ public sealed class JsTemplateStats
     public int RejectedNotProse { get; set; }
     public int RejectedDiagnostic { get; set; }
     public int FoldedExpressionCount { get; set; }
+    /// <summary>嵌套反引号模板总数（含被过滤/被丢弃的内层模板；R113 的 TemplateLiterals 只统计顶层）。</summary>
+    public int NestedTemplateLiterals { get; set; }
+    /// <summary>表达式内嵌套反引号、且排除占位符后的 literal 本身仍构成可译句而被保留下来的外层模板数。</summary>
+    public int NestedOuterRetained { get; set; }
+    /// <summary>嵌套内层模板产出的 dynamic-template 候选数（按出现顺序、含内层本身还含嵌套的情况）。</summary>
+    public int NestedInnerDynamicCandidates { get; set; }
+    /// <summary>嵌套内层纯静态模板（顶层纯静态仍由旧静态提取负责）产出的 nested-static 候选数。</summary>
+    public int NestedStaticCandidates { get; set; }
 }
 
 public sealed class JsTemplateExtraction
@@ -62,6 +72,9 @@ public sealed class JsTemplateExtraction
 /// </summary>
 public static class JsTemplateExtractor
 {
+    /// <summary>嵌套模板解析最大深度（顶层=0）；超过则放弃该顶层模板，避免恶意/病态 JS 造成栈溢出。</summary>
+    public const int MaxNestedTemplateDepth = 32;
+
     private static readonly Regex SimpleIdentRx = new(@"^[A-Za-z_$][\w$]*$", RegexOptions.Compiled);
     private static readonly Regex QuotedMaskRx = new(@"'(?:\\[\s\S]|[^'\\\r\n])*'|""(?:\\[\s\S]|[^""\\\r\n])*""", RegexOptions.Compiled);
     private static readonly Regex CommentMaskRx = new(@"/\*[\s\S]*?\*/|//[^\r\n]*", RegexOptions.Compiled);
@@ -76,10 +89,14 @@ public static class JsTemplateExtractor
     private static readonly Regex CssDeclRx = new(@"(?:^|[;{])\s*(?:color|background|display|font-size|font-family|padding|margin|border|width|height|position|z-index|opacity|transform|content)\s*:", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static readonly Regex IdentifierShapeRx = new(@"^[A-Za-z_$][\w$-]*(?:[.:=][^\s]*)?$", RegexOptions.Compiled);
     private static readonly Regex StructuralRx = new(@"[\d·•/|:：—–−×%]|[.?!。！？]", RegexOptions.Compiled);
+    private static readonly Regex RegexSourceRx = new(@"\\[sSdDwWbB]|\(\?:|\.\*|\.\+|\[\^", RegexOptions.Compiled);
     // 诊断/开发日志上下文：模板由 throw Error/console.warn/_warn*/warn*/error*/收集器 push 调用产出，不作为玩家候选。
     private static readonly Regex DiagnosticContextRx = new(@"(?:throw\s+(?:new\s+)?Error\s*\(|new\s+Error\s*\(|console\.(?:warn|error|log|debug)\s*\(|_\w*warn\w*\s*\(|(?<![\w$])(?:warn|error)\s*\(|\.push\s*\([^`]{0,35})$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-    /// <summary>返回 js 中所有顶层模板字面量（注释/字符串/正则里的反引号被跳过；嵌套模板只在表达式里跳过并标记）。</summary>
+    /// <summary>
+    /// 返回 js 中所有模板字面量（注释/字符串/正则里的反引号被跳过）：先外层、后按出现顺序递归列出表达式内的嵌套反引号模板。
+    /// 每个模板的 Start/Length 都是相对于整份 js 的绝对偏移；嵌套深度由 NestingDepth 标明，超过 MaxNestedTemplateDepth 的模板不产出。
+    /// </summary>
     public static List<JsTemplateLiteral> ScanTemplates(string js)
     {
         var list = new List<JsTemplateLiteral>();
@@ -96,8 +113,14 @@ public static class JsTemplateExtractor
             if (c is '\'' or '"') { i = SkipQuoted(js, i, c); exprPos = false; continue; }
             if (c == '`')
             {
-                var tpl = ParseTemplate(js, i, out int end);
-                if (tpl is not null) { list.Add(tpl); i = end; exprPos = false; continue; }
+                var nested = new List<JsTemplateLiteral>();
+                var tpl = ParseTemplate(js, i, 0, nested, out int end);
+                if (tpl is not null)
+                {
+                    list.Add(tpl);
+                    if (nested.Count > 0) list.AddRange(nested);
+                    i = end; exprPos = false; continue;
+                }
                 // 未闭合模板：不产出候选，继续向后扫描以免卡死。
                 i++;
                 continue;
@@ -132,8 +155,22 @@ public static class JsTemplateExtractor
         foreach (var tpl in templates)
         {
             var stats = result.Stats;
-            if (tpl.HasNestedTemplateInExpression) { stats.RejectedNested++; stats.NestedTemplateExpressionsSkipped++; continue; }
-            if (tpl.Expressions.Count == 0) { stats.PureStaticLiteralsSkipped++; continue; }
+            bool hasNested = tpl.HasNestedTemplateInExpression;
+            if (tpl.NestingDepth > 0) stats.NestedTemplateLiterals++;
+            // 外层表达式里含嵌套反引号模板时，只有排除占位符后的 literal 骨架自身仍有 >=2 个自然词时才按普通动态模板保留
+            // （例如 `Planted ${n} seed${n>1?`s`:``}. Water them every day!`）；`Hello ${cond?`dear`:...}!` 这类单字骨架仍跳过。
+            // 内层模板在 ScanTemplates 中已独立列出，不受此门槛影响，会继续走下面同一套过滤。
+            if (hasNested && CountTemplateWords(tpl) < 2)
+            {
+                stats.RejectedNested++;
+                stats.NestedTemplateExpressionsSkipped++;
+                continue;
+            }
+            if (tpl.Expressions.Count == 0)
+            {
+                // 顶层纯静态仍由既有静态提取负责；嵌套内层纯静态模板此前被整条外层跳过吞掉，这里单独产出 nested-static。
+                if (tpl.NestingDepth == 0) { stats.PureStaticLiteralsSkipped++; continue; }
+            }
 
             var sb = new StringBuilder();
             var expressions = new List<string>();
@@ -165,6 +202,16 @@ public static class JsTemplateExtractor
             // 原文字符串自身含 marker（几乎不可能）：拒绝避免占位符歧义。
             if (tpl.LiteralChunks.Any(c => c.Contains('⟦') || c.Contains('⟧'))) { stats.RejectedCodeLike++; continue; }
             var contextBefore = ContextBefore(js, tpl.Start, 105);
+            if (hasNested)
+            {
+                // 嵌套外层额外护栏：不把含条件分支的 CSS 类名拼接、正则源串、i18n 键路径或 _warn 诊断句当可译句
+                // （只作用于本次新放行的嵌套外层，旧顶层模板的判定保持不变）。
+                bool cssClassLike = tpl.LiteralChunks.Any(c => c.Contains("__") || c.Contains("--"));
+                bool noNaturalSpace = !tpl.LiteralChunks.Any(c => c.Any(char.IsWhiteSpace));
+                bool regexLike = RegexSourceRx.IsMatch(rawTemplate);
+                bool warnContext = Regex.IsMatch(contextBefore, @"(?<![\w$])_warn\w*\s*\(");
+                if (regexLike || cssClassLike || noNaturalSpace || warnContext) { stats.RejectedCodeLike++; continue; }
+            }
             if (DiagnosticContextRx.IsMatch(contextBefore)) { stats.RejectedDiagnostic++; continue; }
 
             string? reject = null;
@@ -191,12 +238,13 @@ public static class JsTemplateExtractor
 
             // 占位符数量上限：∞/重复表达式不在此处处理，但单个模板最多 8 个洞，避免 regex 组合爆炸。
             if (expressions.Count > 8) { stats.RejectedCodeLike++; continue; }
+            string kind = anyHole ? "dynamic-template" : (tpl.NestingDepth > 0 && tpl.Expressions.Count == 0 ? "nested-static" : "static-folded");
             var candidate = new JsTemplateCandidate
             {
                 File = file,
                 Start = tpl.Start,
                 Length = tpl.Length,
-                Kind = anyHole ? "dynamic-template" : "static-folded",
+                Kind = kind,
                 Template = normalized,
                 RawTemplate = rawTemplate,
                 PlaceholderCount = expressions.Count,
@@ -204,11 +252,25 @@ public static class JsTemplateExtractor
                 FoldedConstants = folded,
                 Context = BuildContext(js, tpl.Start, tpl.Length)
             };
-            if (!seen.Add((anyHole ? "D|" : "S|") + normalized)) continue;
+            if (!seen.Add((anyHole ? "D|" : kind == "nested-static" ? "N|" : "S|") + normalized)) continue;
             result.Candidates.Add(candidate);
-            if (anyHole) stats.DynamicCandidates++; else stats.StaticFoldedCandidates++;
+            if (anyHole)
+            {
+                stats.DynamicCandidates++;
+                if (hasNested) stats.NestedOuterRetained++;
+                if (tpl.NestingDepth > 0) stats.NestedInnerDynamicCandidates++;
+            }
+            else if (kind == "nested-static") stats.NestedStaticCandidates++;
+            else stats.StaticFoldedCandidates++;
         }
         return result;
+    }
+
+    private static int CountTemplateWords(JsTemplateLiteral tpl)
+    {
+        int count = 0;
+        foreach (var chunk in tpl.LiteralChunks) count += WordRx.Matches(chunk).Count;
+        return count;
     }
 
     private static string? LooksCodeLike(string template, string rawTemplate, List<string> expressions)
@@ -338,11 +400,11 @@ public static class JsTemplateExtractor
         return n;
     }
 
-    private static JsTemplateLiteral? ParseTemplate(string js, int start, out int end)
+    private static JsTemplateLiteral? ParseTemplate(string js, int start, int depth, List<JsTemplateLiteral> nestedOut, out int end)
     {
         end = start;
         int n = js.Length, i = start + 1;
-        var tpl = new JsTemplateLiteral { Start = start };
+        var tpl = new JsTemplateLiteral { Start = start, NestingDepth = depth };
         var sb = new StringBuilder();
         while (i < n)
         {
@@ -366,7 +428,7 @@ public static class JsTemplateExtractor
                 tpl.LiteralChunks.Add(sb.ToString());
                 sb.Clear();
                 int exprStart = i + 2;
-                int after = ParseExpression(js, exprStart, out bool nested, out int closeBrace);
+                int after = ParseExpression(js, exprStart, depth, nestedOut, out bool nested, out int closeBrace);
                 if (after < 0) return null;
                 tpl.Expressions.Add(js.Substring(exprStart, closeBrace - exprStart).Trim());
                 if (nested) tpl.HasNestedTemplateInExpression = true;
@@ -380,11 +442,11 @@ public static class JsTemplateExtractor
     }
 
     /// <summary>从表达式起始（${ 之后）解析到匹配的 }；返回 } 后位置，closeBrace 为 } 的索引。</summary>
-    private static int ParseExpression(string js, int start, out bool hasNestedTemplate, out int closeBrace)
+    private static int ParseExpression(string js, int start, int depth, List<JsTemplateLiteral> nestedOut, out bool hasNestedTemplate, out int closeBrace)
     {
         hasNestedTemplate = false;
         closeBrace = -1;
-        int n = js.Length, i = start, depth = 1;
+        int n = js.Length, i = start, braceDepth = 1;
         char prevSig = '\0';
         while (i < n)
         {
@@ -411,8 +473,12 @@ public static class JsTemplateExtractor
             if (c == '`')
             {
                 hasNestedTemplate = true;
-                var nested = ParseTemplate(js, i, out int nestedEnd);
+                if (depth >= MaxNestedTemplateDepth) return -1; // 深度上限：放弃外层，由顶层扫描继续前进，递归深度固定有界。
+                var nestedChildren = new List<JsTemplateLiteral>();
+                var nested = ParseTemplate(js, i, depth + 1, nestedChildren, out int nestedEnd);
                 if (nested is null) return -1;
+                nestedOut.Add(nested);
+                if (nestedChildren.Count > 0) nestedOut.AddRange(nestedChildren);
                 i = nestedEnd;
                 prevSig = '`';
                 continue;
@@ -423,11 +489,11 @@ public static class JsTemplateExtractor
                 prevSig = '/';
                 continue;
             }
-            if (c == '{') { depth++; prevSig = c; i++; continue; }
+            if (c == '{') { braceDepth++; prevSig = c; i++; continue; }
             if (c == '}')
             {
-                depth--;
-                if (depth == 0) { closeBrace = i; return i + 1; }
+                braceDepth--;
+                if (braceDepth == 0) { closeBrace = i; return i + 1; }
                 prevSig = c; i++; continue;
             }
             prevSig = c;

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
@@ -1244,6 +1245,14 @@ public sealed class ConstructivistHostOverlayWindow : Window
             Background = bg, BorderBrush = Ink, BorderThickness = new Thickness(2), Child = text,
             Cursor = enabled ? Cursors.Hand : Cursors.Arrow, ToolTip = enabled ? null : (string.IsNullOrWhiteSpace(a.DisabledReason) ? "当前不可用" : a.DisabledReason)
         };
+        // M3：导出漏译诊断等动作需要稳定的 UI 自动化 Id / 中文可访问名（TextBlock 才是 WPF 暴露的无障碍元素，Border 也同步设置）。
+        AutomationProperties.SetName(text, a.Label);
+        AutomationProperties.SetName(tile, a.Label);
+        if (!string.IsNullOrWhiteSpace(a.AutomationId))
+        {
+            AutomationProperties.SetAutomationId(text, a.AutomationId);
+            AutomationProperties.SetAutomationId(tile, a.AutomationId);
+        }
         if (enabled) tile.MouseLeftButtonUp += async (_, _) => await ExecuteActionAsync(a);
         return tile;
     }

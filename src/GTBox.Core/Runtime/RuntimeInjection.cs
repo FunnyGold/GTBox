@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace GTBox.Core.Runtime;
 
@@ -146,6 +147,55 @@ const translatedOwned = new WeakMap();
 
   // —— 中文键索引（首字 → 键，长键优先），用于"页面把一句话拆成多个节点"时的包含替换 ——
   const hasCjk = (s) => /[\u3400-\u9fff]/.test(s);
+
+  // —— M3：运行时漏译可观测诊断（只在整句/弱/规则/模板/逐句/CJK/片段/装饰全部未命中且像可见英文文案时记录）——
+  // 边界：只记录运行时实际走到的 DOM 文本、title/aria-label/placeholder/alt 与 Canvas2D fill/stroke/measure 入参；
+  // 隐藏/未渲染节点、图片/WebGL/Canvas 纹理里的文字不在此列；topMisses 是有界样本，不代表游戏全部英文。
+  const MAX_MISS_INPUT = 240;      // 超过 240 字符的整段文本不记（避免长文撑爆 stats）
+  const MAX_MISS_TEXT = 160;       // 单条样本显示上限
+  const MAX_MISS_KEYS = 200;       // 内部去重表上限：满后只累加 missTotal，不再收新样本
+  const MAX_TOP_MISSES = 50;       // stats 回执/导出报告最多带出的样本数
+  const MAX_MISS_SOURCES = 8;      // 同一文本最多保留的来源数
+  const missMap = new Map();       // key=归一化小写原文 -> { text, count, source, sources, firstSeq }
+  let missSeq = 0;
+  const missCandidate = (raw) => {
+    if (typeof raw !== 'string') return null;
+    const t = raw.replace(/\s+/g, ' ').trim();
+    if (!t || t.length > MAX_MISS_INPUT) return null;
+    if (hasCjk(t)) return null;                                      // 已含中文（半译/中文界面）不算英文漏译
+    if (!/[A-Za-z]{2,}/.test(t)) return null;                        // 排除纯数字/纯标点/单字母/纯符号
+    if (/^(?:https?:\/\/|www\.)\S+$/i.test(t)) return null;          // 纯 URL
+    if (/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(t)) return null;      // 纯邮箱
+    if (/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+$/.test(t)) return null; // a.b.c 技术路径/键
+    if (/^[a-z0-9]+(?:[_-][a-zA-Z0-9]+)+$/.test(t)) return null;     // snake_case / kebab-case 技术键
+    if (/^[a-z]+[A-Z][A-Za-z0-9]*$/.test(t)) return null;            // camelCase 技术键
+    if (/^[\[{<]/.test(t) && /[\]}>]$/.test(t)) return null;         // JSON/标签样式片段
+    return t;
+  };
+  const recordMiss = (raw, source) => {
+    try {
+      const t = missCandidate(raw);
+      if (t === null) return;
+      stats.missTotal = (stats.missTotal || 0) + 1;
+      const key = t.toLowerCase(); // 仅大小写不同视为同一条文案，避免样本表被重复条目占满
+      const e = missMap.get(key);
+      if (e) {
+        e.count++;
+        if (source && e.sources.indexOf(source) < 0 && e.sources.length < MAX_MISS_SOURCES) e.sources.push(source);
+        return;
+      }
+      if (missMap.size >= MAX_MISS_KEYS) return; // 有界：只累计 missTotal，不无限增长
+      const src = source || 'dom-text';
+      missMap.set(key, {
+        text: t.length > MAX_MISS_TEXT ? t.slice(0, MAX_MISS_TEXT - 1) + '…' : t,
+        count: 1, source: src, sources: [src], firstSeq: ++missSeq
+      });
+    } catch (e) { }
+  };
+  const topMisses = () => Array.from(missMap.values())
+    .sort((a, b) => (b.count - a.count) || (a.firstSeq - b.firstSeq))
+    .slice(0, MAX_TOP_MISSES)
+    .map((e) => ({ text: e.text, count: e.count, source: e.source, sources: e.sources.slice() }));
   const cjkKeys = Object.create(null);
   for (const k of Object.keys(rawDict)) {
     if (k.length < 2 || k.length > 120) continue;
@@ -304,8 +354,14 @@ const translatedOwned = new WeakMap();
           if (gi === undefined) return all;
           const val = m[gi];
           if (val === undefined) return all;
-          // 捕获值保持原文为默认；仅当是未含中文的英文且普通词典命中一次时回填译名，不递归模板/片段。
+          // 捕获值优先按完整普通词典/弱词典翻译（可覆盖条件分支的 nested-static 整句/短语），
+          // 再回退单词词形查词；不递归模板/片段，避免动态值无限展开。
           if (/[A-Za-z]{2,}/.test(val) && !/[\u3400-\u9fff]/.test(val)) {
+            const vk = norm(val);
+            if (vk) {
+              const direct = dict[vk] !== undefined ? dict[vk] : weakDict[vk.toLowerCase()];
+              if (direct !== undefined && direct !== val) return direct;
+            }
             const lv = lookupWord(val);
             if (lv !== null && lv !== val) return lv;
           }
@@ -422,13 +478,16 @@ const translatedOwned = new WeakMap();
       for (const name of CANVAS_METHODS) {
         if (typeof proto[name] === 'function') originals[name] = proto[name];
       }
-      const translateCanvasArg = (text) => {
+      const translateCanvasArg = (text, name) => {
         if (!canvasMayTranslate(text)) return null;
         let hit = null;
         try { hit = translateText(text); } catch (e) { hit = null; }
         // 译文缺失/为空/与原文相同都不改写入参，也不算替换成功。
         if (typeof hit !== 'string' || hit === '' || hit === text) {
-          if (/[A-Za-z]/.test(text)) stats.canvasMisses++;
+          if (/[A-Za-z]/.test(text)) {
+            stats.canvasMisses++;
+            recordMiss(text, name === 'fillText' ? 'canvas-fill' : (name === 'strokeText' ? 'canvas-stroke' : 'canvas-measure'));
+          }
           return null;
         }
         return hit;
@@ -446,7 +505,7 @@ const translatedOwned = new WeakMap();
         wrappers[name] = function (text) {
           stats.canvasCalls++;
           if (!stats.enabled) return raw.apply(this, arguments);
-          const hit = translateCanvasArg(text);
+          const hit = translateCanvasArg(text, name);
           if (hit === null) return raw.apply(this, arguments);
           countCanvasHit(name);
           // 只有真正命中才复制参数并替换首参：x/y/maxWidth 及其余参数原样保留。
@@ -553,7 +612,11 @@ const t = n.nodeValue;
     } catch (e) { visible = true; }
     const isEn = visible && /[A-Za-z]{2,}/.test(t);
     const hit = translateText(t);
-    if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
+    if (hit === null) {
+      stats.misses++;
+      if (isEn) { stats.enNodes++; recordMiss(t, 'dom-text'); }
+      return;
+    }
 if (isEn) { stats.enNodes++; stats.enHits++; }
 orig.set(n, t);
 if (n.nodeValue !== hit) n.nodeValue = hit;
@@ -676,11 +739,22 @@ if (!stats.enabled) { if (current !== map[name]) el.setAttribute(name, map[name]
 const v = map[name];
 const hit = translateText(v);
 const elVis = !!el.offsetParent;
+// 属性漏译：元素在运行时可见（offsetParent 或矩形+样式判定）且整条翻译链未命中时才记。
+let attrVisible = elVis;
+if (!attrVisible) {
+  try {
+    const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    const cs = r && r.width > 0 && r.height > 0 ? getComputedStyle(el) : null;
+    attrVisible = !!(r && r.width > 0 && r.height > 0 && cs && cs.display !== 'none' && cs.visibility !== 'hidden');
+  } catch (e) { attrVisible = true; }
+}
 if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
 if (hit !== null) {
 if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
 owned[name] = hit;
 stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
+} else if (attrVisible) {
+  recordMiss(v, 'attr-' + name);
 }
     }
   };
@@ -969,6 +1043,9 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
     decoratedHits: stats.decoratedHits || 0, fragmentHits: stats.fragmentHits || 0,
     templateHits: stats.templateHits || 0, templateMisses: stats.templateMisses || 0,
     looked: stats.looked, misses: stats.misses,
+    // M3：运行时未命中总量与有界去重样本（按次数降序、同次数先见在前；缺省旧字段解析为 0/空）
+    missTotal: stats.missTotal || 0,
+    topMisses: topMisses(),
     nodes: document.querySelectorAll('*').length,
     enginePatched: engineHooksPresent(),
     // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
@@ -1010,6 +1087,16 @@ public enum RuntimeInjectionReplyKind
     Error
 }
 
+/// <summary>M3：单条运行时漏译样本（同一文本仅大小写不同视为一条；source 为首见来源，Sources 保留全部来源）。</summary>
+public sealed record MissDiagnostic(
+    [property: JsonPropertyName("text")] string Text,
+    [property: JsonPropertyName("count")] int Count,
+    [property: JsonPropertyName("source")] string Source)
+{
+    [JsonPropertyName("sources")]
+    public IReadOnlyList<string> Sources { get; init; } = string.IsNullOrEmpty(Source) ? Array.Empty<string>() : new[] { Source };
+}
+
 /// <summary>P0-3：window.__gtboxStats() 的真实注入回执（解析后），主机 UI 能力以此为准，不按引擎名硬编码。</summary>
 public sealed class RuntimeInjectionStats
 {
@@ -1045,6 +1132,12 @@ public sealed class RuntimeInjectionStats
     public int CanvasFillHits { get; init; }
     public int CanvasStrokeHits { get; init; }
     public int CanvasMeasureHits { get; init; }
+    /// <summary>M3：运行时漏译事件总次数（仅可见英文文案；表满后仍累计）。旧回执缺字段时为 0。</summary>
+    [JsonPropertyName("missTotal")]
+    public long MissTotal { get; init; }
+    /// <summary>M3：去重漏译样本 ≤50 条（按次数降序、同次数先见在前）。旧回执缺字段时为空数组。</summary>
+    [JsonPropertyName("topMisses")]
+    public IReadOnlyList<MissDiagnostic> TopMisses { get; init; } = Array.Empty<MissDiagnostic>();
 }
 
 /// <summary>
@@ -1134,10 +1227,64 @@ public static class RuntimeInjectionReceipt
                 if (v.ValueKind == JsonValueKind.String && int.TryParse(v.GetString(), out var s)) return s;
                 return 0;
             }
+            long Number64(string name)
+            {
+                if (!root.TryGetProperty(name, out var v)) return 0;
+                if (v.ValueKind == JsonValueKind.Number)
+                {
+                    if (v.TryGetInt64(out var n)) return n;
+                    if (v.TryGetDouble(out var d) && d > 0 && d < long.MaxValue) return (long)d;
+                    return 0;
+                }
+                if (v.ValueKind == JsonValueKind.String && long.TryParse(v.GetString(), out var s)) return s;
+                return 0;
+            }
             string Text(string name) =>
                 root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String
                     ? (v.GetString() ?? string.Empty)
                     : string.Empty;
+            // M3：topMisses 只取数组前 50 条；每条要求对象 + 非空 text；字段缺失/类型不对一律跳过而不是抛异常。
+            var misses = new List<MissDiagnostic>();
+            if (root.TryGetProperty("topMisses", out var topEl) && topEl.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var item in topEl.EnumerateArray())
+                {
+                    if (misses.Count >= 50) break;
+                    if (item.ValueKind != JsonValueKind.Object) continue;
+                    string Str(JsonElement obj, string name)
+                    {
+                        if (!obj.TryGetProperty(name, out var v) || v.ValueKind != JsonValueKind.String) return string.Empty;
+                        return v.GetString() ?? string.Empty;
+                    }
+                    var missText = Str(item, "text").Trim();
+                    if (missText.Length == 0) continue;
+                    if (missText.Length > 160) missText = missText[..160];
+                    var source = Str(item, "source").Trim();
+                    if (source.Length > 40) source = source[..40];
+                    var count = 0;
+                    if (item.TryGetProperty("count", out var cv))
+                    {
+                        if (cv.ValueKind == JsonValueKind.Number && cv.TryGetInt32(out var cn)) count = cn;
+                        else if (cv.ValueKind == JsonValueKind.String && int.TryParse(cv.GetString(), out var cs)) count = cs;
+                    }
+                    if (count < 1) count = 1;
+                    var sources = new List<string>();
+                    if (item.TryGetProperty("sources", out var sv) && sv.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (var s in sv.EnumerateArray())
+                        {
+                            if (sources.Count >= 8) break;
+                            if (s.ValueKind != JsonValueKind.String) continue;
+                            var sName = (s.GetString() ?? string.Empty).Trim();
+                            if (sName.Length == 0 || sName.Length > 40 || sources.Contains(sName)) continue;
+                            sources.Add(sName);
+                        }
+                    }
+                    if (source.Length == 0 && sources.Count > 0) source = sources[0];
+                    if (sources.Count == 0 && source.Length > 0) sources.Add(source);
+                    misses.Add(new MissDiagnostic(missText, count, source) { Sources = sources });
+                }
+            }
             stats = new RuntimeInjectionStats
             {
                 Raw = text,
@@ -1171,7 +1318,9 @@ public static class RuntimeInjectionReceipt
                 CanvasCalls = Number("canvasCalls"),
                 CanvasFillHits = Number("canvasFillHits"),
                 CanvasStrokeHits = Number("canvasStrokeHits"),
-                CanvasMeasureHits = Number("canvasMeasureHits")
+                CanvasMeasureHits = Number("canvasMeasureHits"),
+                MissTotal = Math.Max(0, Number64("missTotal")),
+                TopMisses = misses
             };
             return true;
         }

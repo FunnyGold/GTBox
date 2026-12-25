@@ -6,6 +6,19 @@ namespace GTBox.Core.Translation;
 public static class TemplatePlaceholderGuard
 {
     private static readonly Regex MarkerRx = new(@"⟦(\d+)⟧", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    public const string TemplateKind = "runtime-template";
+    public const string InvalidMessage = "动态模板译文占位符缺失、重复、多余或编号不一致，已拒绝写入/保存（须保留与原文相同的 ⟦n⟧ 编号集合且每个恰好一次）";
+
+    public static bool IsTemplateKind(string? kind)
+        => string.Equals(kind, TemplateKind, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>非模板段恒接受；模板段允许空译文（待译），非空则必须通过 IsValid。</summary>
+    public static bool IsAcceptableSegment(string? kind, string? original, string? translated)
+    {
+        if (!IsTemplateKind(kind)) return true;
+        if (string.IsNullOrWhiteSpace(translated)) return true;
+        return IsValid(original, translated);
+    }
 
     public static bool IsValid(string? original, string? translated)
     {

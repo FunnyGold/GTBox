@@ -1326,6 +1326,22 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
             oldSnapshot = oldValue;
             _translationEditSnapshots.Remove(textBox);
         }
+        // M1：手工编辑 runtime-template 时先校验占位符；非法则恢复旧值/空并标 Failed，阻止防抖保存，明确提示。
+        if (segment is not null && newText is not null
+            && GTBox.Core.Translation.TemplatePlaceholderGuard.IsTemplateKind(segment.Kind)
+            && !GTBox.Core.Translation.TemplatePlaceholderGuard.IsAcceptableSegment(segment.Kind, segment.Original, newText))
+        {
+            var restoredText = oldSnapshot ?? "";
+            segment.Translated = restoredText;
+            segment.Failed = true;
+            segment.Error = GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage;
+            if (sender is TextBox tb) tb.Text = restoredText;
+            System.Windows.MessageBox.Show(
+                System.Windows.Application.Current?.MainWindow, GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage,
+                "GTBox · 动态模板占位符", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+            try { UpdateTranslateMetrics(); RefreshTranslateRows(); } catch { }
+            return;
+        }
         // 失焦不立刻同步写整个项目 JSON（大项目可达40MB）；合并650ms防抖，切游戏/关窗时兜底落盘。
         _pendingEditProject = _vm.Project;
         _editSaveDebounce.Stop();

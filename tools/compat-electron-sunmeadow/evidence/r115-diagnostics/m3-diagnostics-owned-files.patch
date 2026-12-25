@@ -1,0 +1,707 @@
+﻿diff --git a/src/GTBox.App/ElectronHostController.cs b/src/GTBox.App/ElectronHostController.cs
+index 76046773..f719498e 100644
+--- a/src/GTBox.App/ElectronHostController.cs
++++ b/src/GTBox.App/ElectronHostController.cs
+@@ -1,6 +1,8 @@
+ using System.IO;
+ using System.Diagnostics;
+ using System.Text;
++using System.Text.Encodings.Web;
++using System.Text.Json;
+ using System.Threading;
+ using GTBox.Core;
+ using GTBox.Core.Models;
+@@ -30,6 +32,11 @@ public sealed class ElectronHostController
+     private string _log = "";
+     private string _lastError = "";
+     private string _stats = "";
++    private RuntimeInjectionStats? _parsedStats;
++    private DateTimeOffset? _statsCapturedAt;
++    private string _lastMissExportPath = "";
++    private long _lastMissExportTotal;
++    private int _lastMissExportSamples;
+     private string _pageUrl = "";
+     private int _port;
+     private bool _starting = true;
+@@ -276,7 +283,10 @@ public sealed class ElectronHostController
+                 _overlay.ShowToast("读取统计失败，详见状态页日志", true);
+                 return;
+             }
+-            _overlay.ShowToast(string.IsNullOrWhiteSpace(_stats) ? "还没有统计" : _stats);
++            // M3：回执现在带 topMisses（最多 50 条），Toast 只显示摘要，完整 JSON 仍在详情/诊断文本里。
++            _overlay.ShowToast(_parsedStats is not null
++                ? $"运行时统计：hits={_parsedStats.Hits} · misses={_parsedStats.Misses} · 漏译 {_parsedStats.MissTotal} 次 · 样本 {_parsedStats.TopMisses.Count} 条"
++                : (string.IsNullOrWhiteSpace(_stats) ? "还没有统计" : _stats));
+         }
+         finally
+         {
+@@ -292,6 +302,8 @@ public sealed class ElectronHostController
+             var raw = await session.StatsAsync();
+             if (_closed || !ReferenceEquals(_session, session)) return false;
+             _stats = raw ?? "";
++            _parsedStats = RuntimeInjectionReceipt.TryParseStats(_stats, out var parsed, out _) ? parsed : null;
++            _statsCapturedAt = DateTimeOffset.Now;
+             return true;
+         }
+         catch (Exception ex)
+@@ -301,6 +313,90 @@ public sealed class ElectronHostController
+         }
+     }
+ 
++    /// <summary>
++    /// M3：用最近一次真实 __gtboxStats() 回执生成可导出的漏译诊断 JSON。
++    /// 只代表运行时实际走到且全部翻译链未命中的可见英文文案，不代表游戏全部英文。
++    /// </summary>
++    public string BuildMissDiagnostics()
++        => BuildMissDiagnosticsReport(_game, _dict, _parsedStats, DateTimeOffset.Now, _statsCapturedAt);
++
++    /// <summary>纯构建（不读会话/不写盘），便于自测与宿主复用。</summary>
++    public static string BuildMissDiagnosticsReport(GameEntry game, RuntimeDictionary dict,
++        RuntimeInjectionStats? stats, DateTimeOffset now, DateTimeOffset? statsCapturedAt = null)
++    {
++        MissDiagnostic[] misses = stats is null ? Array.Empty<MissDiagnostic>() : stats.TopMisses.ToArray();
++        var report = new
++        {
++            version = 1,
++            time = now.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz"),
++            game = game.Id,
++            title = game.DisplayTitle,
++            engine = game.EngineName,
++            engineId = game.EngineId,
++            dictEntries = dict.Count,
++            templateRules = dict.TemplateRules.Count,
++            rejectedTemplates = dict.RejectedTemplates,
++            statsAvailable = stats is not null,
++            statsCapturedAt = statsCapturedAt?.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz"),
++            missTotal = stats?.MissTotal ?? 0,
++            topMisses = misses,
++            note = "本报告只统计本次注入会话中运行时实际走到且全部翻译链未命中的可见英文文案：DOM 文本、title/aria-label/placeholder/alt 属性与 Canvas2D fillText/strokeText/measureText 入参；不包含隐藏或尚未渲染的文本、图片/WebGL/Canvas 纹理里的文字，也不代表游戏全部英文。missTotal 为未命中事件总次数（内部去重表满 200 条后仍累计），topMisses 只保留按次数降序（同次数按先见）的前 50 条去重样本，text 截断至 160 字符。页面重新加载或重新注入后运行时统计会从 0 重新开始，未导出的旧数据不会保留；建议在结束游玩前定期导出。"
++        };
++        return JsonSerializer.Serialize(report, new JsonSerializerOptions
++        {
++            WriteIndented = true,
++            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
++        }) + "\n";
++    }
++
++    private async Task ExportMissDiagnosticsAsync()
++    {
++        if (_actionBusy || _ending || _closed) return;
++        var session = _session;
++        if (session is null) return;
++        _actionBusy = true;
++        RefreshOverlayIfOpen();
++        try
++        {
++            // 导出前强制重读一次页面真实 stats，避免导出旧缓存。
++            var ok = await RefreshStatsCoreAsync(session);
++            if (_closed || !ReferenceEquals(_session, session)) return;
++            if (!ok || _parsedStats is null)
++            {
++                Log("导出漏译诊断失败：未能读取或解析运行时统计");
++                _overlay.ShowToast("导出漏译诊断失败：未能读取运行时统计，详见日志", true);
++                return;
++            }
++            var now = DateTimeOffset.Now;
++            var json = BuildMissDiagnostics();
++            var dir = Path.Combine(AppPaths.DataDir, "diagnostics");
++            Directory.CreateDirectory(dir);
++            var safeId = new string(_game.Id.Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch).ToArray());
++            if (string.IsNullOrWhiteSpace(safeId)) safeId = "game";
++            if (safeId.Length > 60) safeId = safeId[..60];
++            var file = Path.Combine(dir, $"{safeId}-miss-{now:yyyyMMdd-HHmmss-fff}.json");
++            File.WriteAllText(file, json, new UTF8Encoding(false));
++            _lastMissExportPath = file;
++            _lastMissExportTotal = _parsedStats.MissTotal;
++            _lastMissExportSamples = _parsedStats.TopMisses.Count;
++            Log($"漏译诊断已导出：{file}（missTotal={_lastMissExportTotal}，样本 {_lastMissExportSamples} 条）");
++            _overlay.ShowToast($"漏译诊断已导出：\n{file}\n未命中 {_lastMissExportTotal} 次 · 样本 {_lastMissExportSamples} 条（上限 50）");
++        }
++        catch (Exception ex)
++        {
++            if (!_closed)
++            {
++                Log("导出漏译诊断失败：" + ex.Message);
++                _overlay.ShowToast("导出漏译诊断失败：" + ex.Message, true);
++            }
++        }
++        finally
++        {
++            _actionBusy = false;
++            RefreshOverlayIfOpen();
++        }
++    }
++
+     private async Task TakeScreenshotAsync()
+     {
+         if (_actionBusy || _ending || _closed) return;
+@@ -490,6 +586,11 @@ public sealed class ElectronHostController
+                 DisabledReason = SessionDisabledReason(), Execute = RefreshStatsForActionAsync
+             },
+             new()
++            {
++                Label = "导出漏译诊断", Category = "state", AutomationId = "ExportMissDiagnosticsButton",
++                Enabled = canUseSession, DisabledReason = SessionDisabledReason(), Execute = ExportMissDiagnosticsAsync
++            },
++            new()
+             {
+                 Label = "截图", Category = "run", Enabled = canUseSession,
+                 DisabledReason = SessionDisabledReason(), Execute = TakeScreenshotAsync
+@@ -554,6 +655,19 @@ public sealed class ElectronHostController
+             ? "提示：显式附加仅连接已运行 Electron 的 --remote-debugging-port 本地调试端口注入运行时译文（可开关）；不嵌入、不改文件、不启动新进程；断开附加不会结束游戏。日区启动仅对 GTBox 新建进程生效，附加不适用。"
+             : "提示：仅支持由 GTBox 启动的实例；已有游戏实例请先退出，且游戏需支持 --remote-debugging-port。");
+         sb.AppendLine("统计：" + (string.IsNullOrWhiteSpace(_stats) ? "暂无" : _stats));
++        if (_parsedStats is not null)
++        {
++            sb.AppendLine($"漏译诊断：未命中 {_parsedStats.MissTotal:N0} 次 · 去重样本 {_parsedStats.TopMisses.Count} 条（回执上限 50）· 读取于 {_statsCapturedAt:HH:mm:ss}");
++            foreach (var m in _parsedStats.TopMisses.Take(5))
++                sb.AppendLine($"  · [{m.Source}] ×{m.Count} {(m.Text.Length > 80 ? m.Text[..80] + "…" : m.Text)}");
++            if (_parsedStats.TopMisses.Count > 5) sb.AppendLine($"  · …其余 {_parsedStats.TopMisses.Count - 5} 条请点击“导出漏译诊断”");
++        }
++        else
++        {
++            sb.AppendLine("漏译诊断：暂无统计（附加并注入后点“导出漏译诊断”即可保存 JSON）");
++        }
++        if (!string.IsNullOrWhiteSpace(_lastMissExportPath))
++            sb.AppendLine($"上次漏译诊断导出：{_lastMissExportPath}（missTotal={_lastMissExportTotal}，样本 {_lastMissExportSamples} 条）");
+         sb.AppendLine("目录：" + _game.RootDir);
+         return sb.ToString().TrimEnd();
+     }
+diff --git a/src/GTBox.App/OverlayAction.cs b/src/GTBox.App/OverlayAction.cs
+index 9b6ef540..ac5810f3 100644
+--- a/src/GTBox.App/OverlayAction.cs
++++ b/src/GTBox.App/OverlayAction.cs
+@@ -10,6 +10,8 @@ public sealed class HostOverlayAction
+     public string? DisabledReason { get; init; }
+     public string? Confirm { get; init; }
+     public string? Toast { get; init; }
++    /// <summary>M3：可选 UI 自动化 Id（如 ExportMissDiagnosticsButton）；为空时只暴露中文名称。</summary>
++    public string? AutomationId { get; init; }
+     /// <summary>normal / primary / danger</summary>
+     public string Visual { get; init; } = "normal";
+ }
+diff --git a/src/GTBox.App/Views/ConstructivistHostOverlayWindow.cs b/src/GTBox.App/Views/ConstructivistHostOverlayWindow.cs
+index 9e9e911b..6e437b2d 100644
+--- a/src/GTBox.App/Views/ConstructivistHostOverlayWindow.cs
++++ b/src/GTBox.App/Views/ConstructivistHostOverlayWindow.cs
+@@ -5,6 +5,7 @@ using System.Linq;
+ using System.Runtime.InteropServices;
+ using System.Threading.Tasks;
+ using System.Windows;
++using System.Windows.Automation;
+ using System.Windows.Controls;
+ using System.Windows.Input;
+ using System.Windows.Interop;
+@@ -1244,6 +1245,14 @@ public sealed class ConstructivistHostOverlayWindow : Window
+             Background = bg, BorderBrush = Ink, BorderThickness = new Thickness(2), Child = text,
+             Cursor = enabled ? Cursors.Hand : Cursors.Arrow, ToolTip = enabled ? null : (string.IsNullOrWhiteSpace(a.DisabledReason) ? "当前不可用" : a.DisabledReason)
+         };
++        // M3：导出漏译诊断等动作需要稳定的 UI 自动化 Id / 中文可访问名（TextBlock 才是 WPF 暴露的无障碍元素，Border 也同步设置）。
++        AutomationProperties.SetName(text, a.Label);
++        AutomationProperties.SetName(tile, a.Label);
++        if (!string.IsNullOrWhiteSpace(a.AutomationId))
++        {
++            AutomationProperties.SetAutomationId(text, a.AutomationId);
++            AutomationProperties.SetAutomationId(tile, a.AutomationId);
++        }
+         if (enabled) tile.MouseLeftButtonUp += async (_, _) => await ExecuteActionAsync(a);
+         return tile;
+     }
+diff --git a/src/GTBox.Core/Runtime/RuntimeInjection.cs b/src/GTBox.Core/Runtime/RuntimeInjection.cs
+index 6276fce5..617fff01 100644
+--- a/src/GTBox.Core/Runtime/RuntimeInjection.cs
++++ b/src/GTBox.Core/Runtime/RuntimeInjection.cs
+@@ -1,4 +1,5 @@
+ using System.Text.Json;
++using System.Text.Json.Serialization;
+ 
+ namespace GTBox.Core.Runtime;
+ 
+@@ -146,6 +147,55 @@ const translatedOwned = new WeakMap();
+ 
+   // —— 中文键索引（首字 → 键，长键优先），用于"页面把一句话拆成多个节点"时的包含替换 ——
+   const hasCjk = (s) => /[\u3400-\u9fff]/.test(s);
++
++  // —— M3：运行时漏译可观测诊断（只在整句/弱/规则/模板/逐句/CJK/片段/装饰全部未命中且像可见英文文案时记录）——
++  // 边界：只记录运行时实际走到的 DOM 文本、title/aria-label/placeholder/alt 与 Canvas2D fill/stroke/measure 入参；
++  // 隐藏/未渲染节点、图片/WebGL/Canvas 纹理里的文字不在此列；topMisses 是有界样本，不代表游戏全部英文。
++  const MAX_MISS_INPUT = 240;      // 超过 240 字符的整段文本不记（避免长文撑爆 stats）
++  const MAX_MISS_TEXT = 160;       // 单条样本显示上限
++  const MAX_MISS_KEYS = 200;       // 内部去重表上限：满后只累加 missTotal，不再收新样本
++  const MAX_TOP_MISSES = 50;       // stats 回执/导出报告最多带出的样本数
++  const MAX_MISS_SOURCES = 8;      // 同一文本最多保留的来源数
++  const missMap = new Map();       // key=归一化小写原文 -> { text, count, source, sources, firstSeq }
++  let missSeq = 0;
++  const missCandidate = (raw) => {
++    if (typeof raw !== 'string') return null;
++    const t = raw.replace(/\s+/g, ' ').trim();
++    if (!t || t.length > MAX_MISS_INPUT) return null;
++    if (hasCjk(t)) return null;                                      // 已含中文（半译/中文界面）不算英文漏译
++    if (!/[A-Za-z]{2,}/.test(t)) return null;                        // 排除纯数字/纯标点/单字母/纯符号
++    if (/^(?:https?:\/\/|www\.)\S+$/i.test(t)) return null;          // 纯 URL
++    if (/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(t)) return null;      // 纯邮箱
++    if (/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+$/.test(t)) return null; // a.b.c 技术路径/键
++    if (/^[a-z0-9]+(?:[_-][a-zA-Z0-9]+)+$/.test(t)) return null;     // snake_case / kebab-case 技术键
++    if (/^[a-z]+[A-Z][A-Za-z0-9]*$/.test(t)) return null;            // camelCase 技术键
++    if (/^[\[{<]/.test(t) && /[\]}>]$/.test(t)) return null;         // JSON/标签样式片段
++    return t;
++  };
++  const recordMiss = (raw, source) => {
++    try {
++      const t = missCandidate(raw);
++      if (t === null) return;
++      stats.missTotal = (stats.missTotal || 0) + 1;
++      const key = t.toLowerCase(); // 仅大小写不同视为同一条文案，避免样本表被重复条目占满
++      const e = missMap.get(key);
++      if (e) {
++        e.count++;
++        if (source && e.sources.indexOf(source) < 0 && e.sources.length < MAX_MISS_SOURCES) e.sources.push(source);
++        return;
++      }
++      if (missMap.size >= MAX_MISS_KEYS) return; // 有界：只累计 missTotal，不无限增长
++      const src = source || 'dom-text';
++      missMap.set(key, {
++        text: t.length > MAX_MISS_TEXT ? t.slice(0, MAX_MISS_TEXT - 1) + '…' : t,
++        count: 1, source: src, sources: [src], firstSeq: ++missSeq
++      });
++    } catch (e) { }
++  };
++  const topMisses = () => Array.from(missMap.values())
++    .sort((a, b) => (b.count - a.count) || (a.firstSeq - b.firstSeq))
++    .slice(0, MAX_TOP_MISSES)
++    .map((e) => ({ text: e.text, count: e.count, source: e.source, sources: e.sources.slice() }));
+   const cjkKeys = Object.create(null);
+   for (const k of Object.keys(rawDict)) {
+     if (k.length < 2 || k.length > 120) continue;
+@@ -422,13 +472,16 @@ const translatedOwned = new WeakMap();
+       for (const name of CANVAS_METHODS) {
+         if (typeof proto[name] === 'function') originals[name] = proto[name];
+       }
+-      const translateCanvasArg = (text) => {
++      const translateCanvasArg = (text, name) => {
+         if (!canvasMayTranslate(text)) return null;
+         let hit = null;
+         try { hit = translateText(text); } catch (e) { hit = null; }
+         // 译文缺失/为空/与原文相同都不改写入参，也不算替换成功。
+         if (typeof hit !== 'string' || hit === '' || hit === text) {
+-          if (/[A-Za-z]/.test(text)) stats.canvasMisses++;
++          if (/[A-Za-z]/.test(text)) {
++            stats.canvasMisses++;
++            recordMiss(text, name === 'fillText' ? 'canvas-fill' : (name === 'strokeText' ? 'canvas-stroke' : 'canvas-measure'));
++          }
+           return null;
+         }
+         return hit;
+@@ -446,7 +499,7 @@ const translatedOwned = new WeakMap();
+         wrappers[name] = function (text) {
+           stats.canvasCalls++;
+           if (!stats.enabled) return raw.apply(this, arguments);
+-          const hit = translateCanvasArg(text);
++          const hit = translateCanvasArg(text, name);
+           if (hit === null) return raw.apply(this, arguments);
+           countCanvasHit(name);
+           // 只有真正命中才复制参数并替换首参：x/y/maxWidth 及其余参数原样保留。
+@@ -553,7 +606,11 @@ const t = n.nodeValue;
+     } catch (e) { visible = true; }
+     const isEn = visible && /[A-Za-z]{2,}/.test(t);
+     const hit = translateText(t);
+-    if (hit === null) { stats.misses++; if (isEn) stats.enNodes++; return; }
++    if (hit === null) {
++      stats.misses++;
++      if (isEn) { stats.enNodes++; recordMiss(t, 'dom-text'); }
++      return;
++    }
+ if (isEn) { stats.enNodes++; stats.enHits++; }
+ orig.set(n, t);
+ if (n.nodeValue !== hit) n.nodeValue = hit;
+@@ -676,11 +733,22 @@ if (!stats.enabled) { if (current !== map[name]) el.setAttribute(name, map[name]
+ const v = map[name];
+ const hit = translateText(v);
+ const elVis = !!el.offsetParent;
++// 属性漏译：元素在运行时可见（offsetParent 或矩形+样式判定）且整条翻译链未命中时才记。
++let attrVisible = elVis;
++if (!attrVisible) {
++  try {
++    const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
++    const cs = r && r.width > 0 && r.height > 0 ? getComputedStyle(el) : null;
++    attrVisible = !!(r && r.width > 0 && r.height > 0 && cs && cs.display !== 'none' && cs.visibility !== 'hidden');
++  } catch (e) { attrVisible = true; }
++}
+ if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
+ if (hit !== null) {
+ if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
+ owned[name] = hit;
+ stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
++} else if (attrVisible) {
++  recordMiss(v, 'attr-' + name);
+ }
+     }
+   };
+@@ -969,6 +1037,9 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
+     decoratedHits: stats.decoratedHits || 0, fragmentHits: stats.fragmentHits || 0,
+     templateHits: stats.templateHits || 0, templateMisses: stats.templateMisses || 0,
+     looked: stats.looked, misses: stats.misses,
++    // M3：运行时未命中总量与有界去重样本（按次数降序、同次数先见在前；缺省旧字段解析为 0/空）
++    missTotal: stats.missTotal || 0,
++    topMisses: topMisses(),
+     nodes: document.querySelectorAll('*').length,
+     enginePatched: engineHooksPresent(),
+     // 分别暴露两层补丁，便于确认"对话文本（Bitmap）"是否真的挂上了，而不只是菜单（Window_Base）
+@@ -1010,6 +1081,16 @@ public enum RuntimeInjectionReplyKind
+     Error
+ }
+ 
++/// <summary>M3：单条运行时漏译样本（同一文本仅大小写不同视为一条；source 为首见来源，Sources 保留全部来源）。</summary>
++public sealed record MissDiagnostic(
++    [property: JsonPropertyName("text")] string Text,
++    [property: JsonPropertyName("count")] int Count,
++    [property: JsonPropertyName("source")] string Source)
++{
++    [JsonPropertyName("sources")]
++    public IReadOnlyList<string> Sources { get; init; } = string.IsNullOrEmpty(Source) ? Array.Empty<string>() : new[] { Source };
++}
++
+ /// <summary>P0-3：window.__gtboxStats() 的真实注入回执（解析后），主机 UI 能力以此为准，不按引擎名硬编码。</summary>
+ public sealed class RuntimeInjectionStats
+ {
+@@ -1045,6 +1126,12 @@ public sealed class RuntimeInjectionStats
+     public int CanvasFillHits { get; init; }
+     public int CanvasStrokeHits { get; init; }
+     public int CanvasMeasureHits { get; init; }
++    /// <summary>M3：运行时漏译事件总次数（仅可见英文文案；表满后仍累计）。旧回执缺字段时为 0。</summary>
++    [JsonPropertyName("missTotal")]
++    public long MissTotal { get; init; }
++    /// <summary>M3：去重漏译样本 ≤50 条（按次数降序、同次数先见在前）。旧回执缺字段时为空数组。</summary>
++    [JsonPropertyName("topMisses")]
++    public IReadOnlyList<MissDiagnostic> TopMisses { get; init; } = Array.Empty<MissDiagnostic>();
+ }
+ 
+ /// <summary>
+@@ -1134,10 +1221,64 @@ public static class RuntimeInjectionReceipt
+                 if (v.ValueKind == JsonValueKind.String && int.TryParse(v.GetString(), out var s)) return s;
+                 return 0;
+             }
++            long Number64(string name)
++            {
++                if (!root.TryGetProperty(name, out var v)) return 0;
++                if (v.ValueKind == JsonValueKind.Number)
++                {
++                    if (v.TryGetInt64(out var n)) return n;
++                    if (v.TryGetDouble(out var d) && d > 0 && d < long.MaxValue) return (long)d;
++                    return 0;
++                }
++                if (v.ValueKind == JsonValueKind.String && long.TryParse(v.GetString(), out var s)) return s;
++                return 0;
++            }
+             string Text(string name) =>
+                 root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String
+                     ? (v.GetString() ?? string.Empty)
+                     : string.Empty;
++            // M3：topMisses 只取数组前 50 条；每条要求对象 + 非空 text；字段缺失/类型不对一律跳过而不是抛异常。
++            var misses = new List<MissDiagnostic>();
++            if (root.TryGetProperty("topMisses", out var topEl) && topEl.ValueKind == JsonValueKind.Array)
++            {
++                foreach (var item in topEl.EnumerateArray())
++                {
++                    if (misses.Count >= 50) break;
++                    if (item.ValueKind != JsonValueKind.Object) continue;
++                    string Str(JsonElement obj, string name)
++                    {
++                        if (!obj.TryGetProperty(name, out var v) || v.ValueKind != JsonValueKind.String) return string.Empty;
++                        return v.GetString() ?? string.Empty;
++                    }
++                    var missText = Str(item, "text").Trim();
++                    if (missText.Length == 0) continue;
++                    if (missText.Length > 160) missText = missText[..160];
++                    var source = Str(item, "source").Trim();
++                    if (source.Length > 40) source = source[..40];
++                    var count = 0;
++                    if (item.TryGetProperty("count", out var cv))
++                    {
++                        if (cv.ValueKind == JsonValueKind.Number && cv.TryGetInt32(out var cn)) count = cn;
++                        else if (cv.ValueKind == JsonValueKind.String && int.TryParse(cv.GetString(), out var cs)) count = cs;
++                    }
++                    if (count < 1) count = 1;
++                    var sources = new List<string>();
++                    if (item.TryGetProperty("sources", out var sv) && sv.ValueKind == JsonValueKind.Array)
++                    {
++                        foreach (var s in sv.EnumerateArray())
++                        {
++                            if (sources.Count >= 8) break;
++                            if (s.ValueKind != JsonValueKind.String) continue;
++                            var sName = (s.GetString() ?? string.Empty).Trim();
++                            if (sName.Length == 0 || sName.Length > 40 || sources.Contains(sName)) continue;
++                            sources.Add(sName);
++                        }
++                    }
++                    if (source.Length == 0 && sources.Count > 0) source = sources[0];
++                    if (sources.Count == 0 && source.Length > 0) sources.Add(source);
++                    misses.Add(new MissDiagnostic(missText, count, source) { Sources = sources });
++                }
++            }
+             stats = new RuntimeInjectionStats
+             {
+                 Raw = text,
+@@ -1171,7 +1312,9 @@ public static class RuntimeInjectionReceipt
+                 CanvasCalls = Number("canvasCalls"),
+                 CanvasFillHits = Number("canvasFillHits"),
+                 CanvasStrokeHits = Number("canvasStrokeHits"),
+-                CanvasMeasureHits = Number("canvasMeasureHits")
++                CanvasMeasureHits = Number("canvasMeasureHits"),
++                MissTotal = Math.Max(0, Number64("missTotal")),
++                TopMisses = misses
+             };
+             return true;
+         }
+diff --git a/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs b/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs
+index ac965f25..9b84188f 100644
+--- a/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs
++++ b/tools/runtime-injection-p0-tests/run-injection-js-tests.mjs
+@@ -915,6 +915,247 @@ test('M2 Canvas2D：Offscreen 同步 hook 并捕获已有 wrapper；纯数字/
+   assert.equal(preCalls.at(-1).args[0], 'Feed 6 Bag 3/10', 'dispose 后新调用不再翻译');
+ });
+ 
++// —— M3：运行时漏译可观测诊断（missTotal/topMisses）——
++// 自定义最小 DOM mock：texts=[{text,visible?}] 生成文本节点，attrs=[{name,text,visible?}] 生成带属性的元素。
++function makeDiagEnv({ texts = [], attrs = [] } = {}) {
++  const elements = [];
++  const textNodes = [];
++  const makeElement = (visible, attrMap) => {
++    const el = {
++      nodeType: 1, _visible: visible, offsetParent: visible ? {} : null,
++      getAttribute: (n) => (attrMap && Object.prototype.hasOwnProperty.call(attrMap, n) ? attrMap[n] : null),
++      setAttribute: (n, v) => { if (attrMap) attrMap[n] = String(v); },
++      getBoundingClientRect: () => (visible ? { width: 120, height: 20 } : { width: 0, height: 0 }),
++      querySelectorAll: () => [], matches: () => false, childElementCount: 0
++    };
++    elements.push(el);
++    return el;
++  };
++  for (const t of texts) {
++    const parent = makeElement(t.visible !== false, null);
++    textNodes.push({ nodeType: 3, nodeValue: t.text, parentElement: parent });
++  }
++  const attrEls = attrs.map((a) => {
++    const el = makeElement(a.visible !== false, { [a.name]: a.text });
++    return el;
++  });
++  const body = {
++    nodeType: 1, offsetParent: null, matches: () => false, childElementCount: 0,
++    getAttribute: () => null, setAttribute: () => {},
++    getBoundingClientRect: () => ({ width: 800, height: 600 }),
++    querySelectorAll: (sel) => {
++      if (sel === '*') return elements;
++      if (sel.indexOf('[title]') >= 0) return attrEls;
++      return [];
++    }
++  };
++  elements.push(body);
++  const intervals = new Map(), timeouts = new Map(), observers = [];
++  let nextTimer = 1;
++  const makeCanvas = () => class MockDiagCanvasContext {
++    fillText(text) { return { text: String(text) }; }
++    strokeText(text) { return { text: String(text) }; }
++    measureText(text) { return { width: String(text).length * 10 }; }
++  };
++  const context = {
++    console, __observers: observers, __textNodes: textNodes, __attrEls: attrEls,
++    document: {
++      body,
++      createTreeWalker: () => {
++        let i = 0;
++        return { nextNode: () => (i < textNodes.length ? textNodes[i++] : null) };
++      },
++      querySelectorAll: (sel) => (sel === '*' ? elements : [])
++    },
++    NodeFilter: { SHOW_TEXT: 4 },
++    getComputedStyle: (el) => (el && el._visible === false
++      ? { display: 'none', visibility: 'hidden' }
++      : { display: 'block', visibility: 'visible' }),
++    MutationObserver: class {
++      constructor(cb) { this.cb = cb; observers.push(this); }
++      observe() { } disconnect() { }
++    },
++    setInterval: (fn, ms) => { const id = nextTimer++; intervals.set(id, { fn, ms }); return id; },
++    clearInterval: (id) => { intervals.delete(id); },
++    setTimeout: (fn, ms) => { const id = nextTimer++; timeouts.set(id, { fn, ms }); return id; },
++    clearTimeout: (id) => { timeouts.delete(id); },
++    CanvasRenderingContext2D: makeCanvas(),
++    OffscreenCanvasRenderingContext2D: makeCanvas()
++  };
++  context.window = context;
++  context.globalThis = context;
++  vm.createContext(context);
++  return context;
++}
++
++test('M3 漏译采集：未知可见英文句记入 topMisses 且分类 dom-text；已知句命中不记漏译', () => {
++  const env = makeDiagEnv({ texts: [
++    { text: 'A mysterious stranger waits by the gate.' },
++    { text: 'Start Game' },
++    { text: 'Another unexplored passage lies beyond.' }
++  ] });
++  assert.equal(run(env, DICT_A, false), 'ok');
++  const st = stats(env);
++  assert.equal(st.missTotal, 2);
++  assert.equal(st.topMisses.length, 2);
++  assert.deepEqual(st.topMisses.map((m) => m.text).sort(), [
++    'A mysterious stranger waits by the gate.', 'Another unexplored passage lies beyond.'
++  ].sort());
++  assert.ok(st.topMisses.every((m) => m.source === 'dom-text' && m.count === 1));
++  assert.deepEqual(st.topMisses.every((m) => Array.isArray(m.sources) && m.sources[0] === 'dom-text'), true);
++  assert.ok(!st.topMisses.some((m) => m.text === 'Start Game'), '已知句命中不应进漏译表');
++  assert.equal(env.__textNodes[1].nodeValue, '开始游戏');
++  assert.equal(st.hits, 1);
++});
++
++test('M3 漏译采集：同文本合并计数并保留多来源，按次数降序；topMisses 最多 50 条而 missTotal 继续累计', () => {
++  const texts = [];
++  for (let i = 0; i < 60; i++) texts.push({ text: `Unlisted observation number ${i} appears here.` });
++  texts.push({ text: 'Repeated forlorn cry echoes.' }, { text: 'Repeated forlorn cry echoes.' });
++  const env = makeDiagEnv({ texts, attrs: [{ name: 'title', text: 'Repeated forlorn cry echoes.' }] });
++  run(env, DICT_A, false);
++  const st = stats(env);
++  assert.equal(st.missTotal, 63);
++  assert.equal(st.topMisses.length, 50, 'topMisses 即使内部表更大也只回传 50 条');
++  const top = st.topMisses[0];
++  assert.equal(top.text, 'Repeated forlorn cry echoes.');
++  assert.equal(top.count, 3);
++  assert.equal(top.source, 'dom-text', 'source 保留首见来源');
++  assert.deepEqual([...top.sources].sort(), ['attr-title', 'dom-text']);
++  const counts = st.topMisses.map((m) => m.count);
++  for (let i = 1; i < counts.length; i++) assert.ok(counts[i - 1] >= counts[i], 'topMisses 必须按次数降序');
++
++  // 内部去重表上限 200：230 条不同文本只记前 200 条样本，但 missTotal 仍是 230，内存不无限增长。
++  const many = [];
++  for (let i = 0; i < 230; i++) many.push({ text: `Unique undocumented message ${i} stays untranslated.` });
++  const env2 = makeDiagEnv({ texts: many });
++  run(env2, DICT_A, false);
++  const st2 = stats(env2);
++  assert.equal(st2.missTotal, 230);
++  assert.equal(st2.topMisses.length, 50);
++  assert.equal(st2.topMisses[0].text, 'Unique undocumented message 0 stays untranslated.', '同次数按先见在前');
++  assert.equal(st2.topMisses[49].text, 'Unique undocumented message 49 stays untranslated.');
++});
++
++test('M3 漏译采集：忽略纯数字/纯标点/单字母/URL/中文/超长/技术键/隐藏节点；样本 text 截断 ≤160', () => {
++  const env = makeDiagEnv({
++    texts: [
++      { text: '12345' }, { text: '...!!!' }, { text: 'A' }, { text: 'https://example.com/abc' },
++      { text: '这是一段已经翻译好的中文。' }, { text: 'x'.repeat(241) },
++      { text: 'scene_transition_state' }, { text: 'someCamelCaseKey' }, { text: 'a.b.c' },
++      { text: 'Hidden spoiler line never shown.', visible: false }
++    ],
++    attrs: [{ name: 'title', text: 'Hidden tooltip never shown.', visible: false }]
++  });
++  run(env, DICT_A, false);
++  const st = stats(env);
++  assert.equal(st.missTotal, 0);
++  assert.deepEqual(st.topMisses, []);
++
++  const longSentence = 'A remarkably long unlisted sentence ' + 'with many ordinary words '.repeat(6) + 'ending here.';
++  assert.ok(longSentence.length > 160 && longSentence.length <= 240, '测试句长度应在 160..240');
++  const env2 = makeDiagEnv({ texts: [{ text: longSentence }] });
++  run(env2, DICT_A, false);
++  const st2 = stats(env2);
++  assert.equal(st2.missTotal, 1);
++  assert.equal(st2.topMisses[0].text.length, 160);
++  assert.ok(st2.topMisses[0].text.endsWith('…'));
++});
++
++test('M3 漏译采集：Canvas 未命中按 fill/stroke/measure 分类，纯数字不入表', () => {
++  const env = makeEnv({ withEngine: false });
++  run(env, DICT_A, false);
++  const ctx = new env.CanvasRenderingContext2D();
++  ctx.fillText('Unknown canvas headline appears', 1, 2);
++  ctx.strokeText('Unknown canvas stroked word', 1, 2);
++  ctx.measureText('Unknown canvas measured token');
++  ctx.measureText('12345');
++  const st = stats(env);
++  assert.equal(st.missTotal, 3);
++  assert.equal(st.topMisses.length, 3);
++  const bySource = Object.fromEntries(st.topMisses.map((m) => [m.source, m]));
++  assert.equal(bySource['canvas-fill'].text, 'Unknown canvas headline appears');
++  assert.equal(bySource['canvas-stroke'].text, 'Unknown canvas stroked word');
++  assert.equal(bySource['canvas-measure'].text, 'Unknown canvas measured token');
++  // 同文本被测量+绘制：合并计数并保留两个来源
++  ctx.measureText('Unknown canvas headline appears');
++  const st2 = stats(env);
++  const merged = st2.topMisses.find((m) => m.text === 'Unknown canvas headline appears');
++  assert.equal(merged.count, 2);
++  assert.deepEqual([...merged.sources].sort(), ['canvas-fill', 'canvas-measure']);
++});
++
++test('M3 漏译采集：属性 title/aria-label/placeholder/alt 未命中分类；已知译文属性不算漏译', () => {
++  const env = makeDiagEnv({ attrs: [
++    { name: 'title', text: 'Mysterious tooltip from the old mill.' },
++    { name: 'aria-label', text: 'Unlabelled drawer button opens now.' },
++    { name: 'placeholder', text: 'Type your forgotten name here.' },
++    { name: 'alt', text: 'Portrait of an unknown traveller.' },
++    { name: 'title', text: 'Options' }
++  ] });
++  run(env, DICT_A, false);
++  const st = stats(env);
++  assert.equal(st.missTotal, 4);
++  assert.deepEqual(st.topMisses.map((m) => m.source).sort(),
++    ['attr-alt', 'attr-aria-label', 'attr-placeholder', 'attr-title']);
++  assert.ok(!st.topMisses.some((m) => m.text === 'Options'));
++  assert.equal(st.attrHits, 1);
++  assert.equal(env.__attrEls[4].getAttribute('title'), '选项');
++});
++
++test('M3 漏译采集：禁用状态（DOM 文本/属性/Canvas）不新增漏译；重新注入后新 stats 清零', () => {
++  const env = makeDiagEnv({
++    texts: [{ text: 'Initial unlisted screen caption.' }],
++    attrs: [{ name: 'title', text: 'Initial unlisted tooltip.' }]
++  });
++  run(env, DICT_A, false);
++  assert.equal(stats(env).missTotal, 2);
++  vm.runInContext('window.__gtboxSetEnabled(false)', env);
++  assert.equal(stats(env).enabled, false);
++  assert.equal(stats(env).missTotal, 2, '关闭时重扫 UI 不应追加漏译');
++  env.__textNodes[0].nodeValue = 'Brand new unlisted caption after disable.';
++  env.__observers[0].cb([{ type: 'characterData', target: env.__textNodes[0] }]);
++  env.__attrEls[0].setAttribute('title', 'Brand new unlisted tooltip after disable.');
++  env.__observers[0].cb([{ type: 'attributes', target: env.__attrEls[0] }]);
++  const ctx = new env.CanvasRenderingContext2D();
++  ctx.fillText('Brand new unlisted canvas line.', 0, 0);
++  ctx.strokeText('Brand new unlisted canvas stroke.', 0, 0);
++  const stOff = stats(env);
++  assert.equal(stOff.missTotal, 2, '禁用后新未知文本不得入表');
++  assert.equal(stOff.topMisses.length, 2);
++  assert.ok(!stOff.topMisses.some((m) => m.text.startsWith('Brand new')));
++  assert.equal(stOff.canvasCalls, 2, '禁用期间 Canvas 直通且不进入翻译链');
++
++  // 重新注入：旧闭包/旧表被拆除，新脚本统计从 0 开始；这次文本节点已在词典里 → 命中不记漏译，
++  // 只有当前仍未知的属性（禁用期间换过的新 title）记 1 条；旧会话的 2 条样本不再出现。
++  const DICT_REINJECT = { ...DICT_B, 'Brand new unlisted caption after disable.': '禁用后新增的未收录字幕。' };
++  assert.equal(run(env, DICT_REINJECT, false), 'ok');
++  const stNew = stats(env);
++  assert.equal(stNew.missTotal, 1, '新注入的漏译统计必须从 0 开始，只记本次会话的 1 条未知属性');
++  assert.equal(stNew.topMisses.length, 1);
++  assert.equal(stNew.topMisses[0].text, 'Brand new unlisted tooltip after disable.');
++  assert.equal(stNew.topMisses[0].source, 'attr-title');
++  assert.ok(!stNew.topMisses.some((m) => m.text.startsWith('Initial ')), '旧会话漏译表必须被清掉');
++  assert.equal(stNew.hits, 1);
++  assert.equal(env.__textNodes[0].nodeValue, '禁用后新增的未收录字幕。');
++});
++
++test('M3 stats 回执：missTotal 与 topMisses 位于同一 JSON 字符串内，结构可被 JSON.parse 解析', () => {
++  const env = makeDiagEnv({ texts: [{ text: 'A final unlisted legend appears here.' }] });
++  run(env, DICT_A, false);
++  const raw = vm.runInContext('window.__gtboxStats()', env);
++  assert.equal(typeof raw, 'string');
++  const parsed = JSON.parse(raw);
++  assert.equal(typeof parsed.missTotal, 'number');
++  assert.ok(Array.isArray(parsed.topMisses));
++  assert.deepEqual(Object.keys(parsed.topMisses[0]).sort(), ['count', 'source', 'sources', 'text']);
++  assert.equal(parsed.topMisses[0].text, 'A final unlisted legend appears here.');
++  assert.equal(parsed.topMisses[0].count, 1);
++  assert.equal(parsed.topMisses[0].source, 'dom-text');
++  // 原有字段仍在
++  for (const k of ['installed', 'enabled', 'hits', 'misses', 'canvasMisses', 'templateMisses']) assert.ok(k in parsed, '缺字段 ' + k);
++});
++
+ const failed = results.filter((r) => !r.ok);
+ console.log(`\n${results.length - failed.length}/${results.length} passed`);
+ if (failed.length) process.exit(1);
