@@ -1,0 +1,32 @@
+﻿H:\File\DeepSeek\GTBox\src\GTBox.Core\Launching\OwnLocaleSupport.cs(193,17): warning CS0162: 检测到无法访问的代码 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Launching\OwnLocaleSupport.cs(200,17): warning CS0162: 检测到无法访问的代码 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\ElectronAttachDiscovery.cs(327,102): warning CS8604: “ElectronAttachCandidate.ElectronAttachCandidate(int Pid, int Port, string Title, DateTime? StartedAt, string CommandLine)”中的形参“CommandLine”可能传入 null 引用实参。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Translation\TranslationService.cs(1510,52): warning CS8604: “ITranslationProvider TranslationProviders.Create(string id)”中的形参“id”可能传入 null 引用实参。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Storage\ProjectSaveQueue.cs(238,60): warning CS8600: 将 null 文本或可能的 null 值转换为不可为 null 类型。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Storage\ProjectSaveQueue.cs(275,84): warning CS8602: 解引用可能出现空引用。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(89,64): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(92,50): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(94,65): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(95,110): warning CS8604: “ProviderSkipInfo.ProviderSkipInfo(string ProviderId, string Reason)”中的形参“ProviderId”可能传入 null 引用实参。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Translation\ProviderReliability.cs(96,35): warning CS8604: “bool ProviderFallback.IsPotentiallyPaid(string id, ProviderSettings ps)”中的形参“id”可能传入 null 引用实参。 [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(239,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(239,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.LocalMachine" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\CommandLine\XUnityInstallCommand.cs(243,43): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValueNames()" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Saves\GodotPck.cs(62,35): warning CA2200: 再次引发捕获到的异常会更改堆栈信息 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2200) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(215,25): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(218,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\EmbedDisplay.cs(217,17): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.OpenSubKey(string)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(120,24): warning CA1416: 可在所有平台上访问此调用站点。"RegistryKey.GetValue(string?)" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+H:\File\DeepSeek\GTBox\src\GTBox.Core\Storage\DataMigration.cs(118,29): warning CA1416: 可在所有平台上访问此调用站点。"Registry.CurrentUser" 仅在 'windows' 上受支持。 (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1416) [H:\File\DeepSeek\GTBox\src\GTBox.Core\GTBox.Core.csproj]
+PASS 常量同文件折叠：Q=Ethan → static-folded 具体句、不产 pattern
+PASS 混合折叠：Q 折入 literal、n 保留 ⟦0⟧
+PASS 注释/字符串忽略 + 真实模板
+PASS 嵌套${}对象/三元表达式 balance
+PASS 嵌套反引号表达式排除
+PASS CSS/GLSL/路径/HTML/class 排除
+PASS 诊断上下文排除、_say保留
+PASS 纯静态模板跳过不重复
+PASS 转义反引号+多句模板
+M1 extractor self-test: 9/9 PASS
