@@ -13,8 +13,9 @@ namespace GTBox.Core.CommandLine;
 /// 社区标准方案是 BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本），再让 XUnity
 /// 把翻译请求打到 GTBox 的 <c>xunity-serve</c> 端点。
 ///
-/// 第三方 dll **不在 GTBox 里分发**：默认从官方 GitHub Release 下载（BepInEx LGPL-2.1、
-/// XUnity MIT），也可以用 <c>--from</c> 指向本地已有的 BepInEx 目录（离线）。
+/// 第三方 dll **不在 GTBox 里分发**：默认从官方渠道下载（BepInEx 5 Mono MIT；
+/// BepInEx 6 IL2CPP LGPL-2.1-or-later；XUnity.AutoTranslator MIT），
+/// 也可以用 <c>--from</c> 指向本地已有的 BepInEx 目录（离线）。
 /// </summary>
 public static class XUnityInstallCommand
 {

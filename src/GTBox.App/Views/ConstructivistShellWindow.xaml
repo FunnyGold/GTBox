@@ -174,7 +174,7 @@
 
                         <StackPanel Grid.Row="2" Margin="24,12,20,20">
                             <TextBlock Text="本地优先 · 运行时注入" Foreground="#B9AD96" FontSize="10.5"/>
-                            <TextBlock Text="v1.87.78" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
+                            <TextBlock Text="v1.87.79" Foreground="#8C8270" FontFamily="Consolas" FontSize="10.5" Margin="0,5,0,0"/>
                             <Button Click="OnOpenCommandPaletteClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Margin="0,10,0,0" HorizontalAlignment="Left" ToolTip="打开命令面板（也可按 Ctrl+K）"><TextBlock Text="命令面板 Ctrl+K" Foreground="#17140F" FontWeight="Bold"/></Button>
                         </StackPanel>
             </Grid>
@@ -2114,7 +2114,7 @@
                                         AutomationProperties.AutomationId="OpenSourceComponentsCard" AutomationProperties.Name="开源组件">
                                     <StackPanel>
                                         <TextBlock Text="OPEN SOURCE · 开源组件" Foreground="#C8251C" FontFamily="Consolas" FontWeight="Bold" FontSize="11"/>
-                                        <TextBlock Text="GTBox 使用下列开源组件；版本/许可证/用途/上游地址如下（仅列实际使用并经核实的组件）。" Foreground="#6E6758" FontSize="11" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                        <TextBlock Text="GTBox 使用下列开源组件；版本/许可证/用途/上游地址如下（仅列实际使用并经核实的组件）。Unity 运行时汉化组件为可选安装，不随 GTBox 发布包再分发。" Foreground="#6E6758" FontSize="11" Margin="0,5,0,0" TextWrapping="Wrap"/>
 
                                         <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
                                             <StackPanel>
@@ -2153,6 +2153,29 @@
                                                 <TextBlock Text="用途：own-locale 原生栈回溯 / 异常展开支持" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                                 <TextBlock Text="https://github.com/llvm/llvm-project/tree/main/libunwind" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                                 <Button Content="打开 libunwind 源码目录" Tag="https://github.com/llvm/llvm-project/tree/main/libunwind" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://github.com/llvm/llvm-project/tree/main/libunwind" AutomationProperties.AutomationId="OpenSourceLibunwindButton" AutomationProperties.Name="打开 LLVM libunwind 上游"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="BepInEx — Mono 5.4.23.2：MIT；IL2CPP 6.0.0-be.793：LGPL-2.1-or-later" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
+                                                <TextBlock Text="用途：Unity Mono / IL2CPP 游戏的预加载与插件加载框架（Unity 运行时汉化可选组件）。GTBox 仅在用户主动安装时从官方发布渠道下载到用户自己的游戏目录，或复制 --from 本地已有包；不随 GTBox 安装包/绿色版再分发。IL2CPP 自动安装默认关闭。" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://github.com/BepInEx/BepInEx" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://builds.bepinex.dev/projects/bepinex_be/793" Foreground="#17140F" FontSize="11" Margin="0,1,0,0" TextWrapping="Wrap"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                    <Button Content="打开 BepInEx 项目" Tag="https://github.com/BepInEx/BepInEx" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,0,6,0" ToolTip="https://github.com/BepInEx/BepInEx" AutomationProperties.Name="打开 BepInEx 项目"/>
+                                                    <Button Content="BepInEx 6 构建页" Tag="https://builds.bepinex.dev/projects/bepinex_be/793" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" ToolTip="https://builds.bepinex.dev/projects/bepinex_be/793" AutomationProperties.Name="打开 BepInEx 6 构建页"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border BorderBrush="#C9BFA9" BorderThickness="0,1,0,0" Padding="0,9,0,0" Margin="0,9,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="XUnity.AutoTranslator 5.6.1（BepInEx / BepInEx-IL2CPP）— MIT" Foreground="#17140F" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
+                                                <TextBlock Text="用途：Unity 运行时文本替换/翻译插件；GTBox 可将其 CustomTranslate 指向本机 xunity-serve。可选安装：由 GTBox 的 Unity 安装器在用户确认后从官方 GitHub Release 下载到用户游戏目录，或复制 --from 本地已有包；不随 GTBox 发布包再分发。" Foreground="#6E6758" FontSize="11" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                <TextBlock Text="https://github.com/bbepis/XUnity.AutoTranslator" Foreground="#17140F" FontSize="11" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                                <Button Content="打开 XUnity.AutoTranslator 项目" Tag="https://github.com/bbepis/XUnity.AutoTranslator" Click="OnOpenOpenSourceClick" Style="{StaticResource CButtonPaper}" Foreground="#17140F" Padding="8,0" Margin="0,5,0,0" HorizontalAlignment="Left" ToolTip="https://github.com/bbepis/XUnity.AutoTranslator" AutomationProperties.Name="打开 XUnity.AutoTranslator 项目"/>
+                                                <TextBlock Text="说明：BepInEx/XUnity 的官方发布包还随附 Doorstop、HarmonyX、MonoMod、Mono.Cecil、ExIni、Newtonsoft.Json 等上游依赖，其版权与许可以各自上游发布包/源码为准。完整声明：仓库 docs/legal/third-party-notices.md。" Foreground="#6E6758" FontSize="11" Margin="0,5,0,0" TextWrapping="Wrap"/>
                                             </StackPanel>
                                         </Border>
 
