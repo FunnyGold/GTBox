@@ -423,8 +423,8 @@ function Test-UiaPageGate {
             $hide = @($Snapshot.elements | Where-Object { [string]$_.aid -eq 'CardHideButton' -and -not [bool]$_.offscreen }).Count
             $okCards = ($more.Count -gt 0 -and $more.Count -eq $fav -and $fav -eq $hide)
             [void]$checks.Add((New-UiaCheck -Id 'library-card-buttons' -Ok $okCards -Detail ("cards: more={0}, favorite={1}, hide={2}" -f $more.Count, $fav, $hide)))
-            $textOk = (Test-UiaTextGroup $text @('注入运行')) -and (Test-UiaTextGroup $text @('开始翻译'))
-            [void]$checks.Add((New-UiaCheck -Id 'library-card-actions' -Ok $textOk -Detail '注入运行 / 开始翻译 actions visible on library cards'))
+        $textOk = (Test-UiaTextGroup $text @('运行方式…')) -and (Test-UiaTextGroup $text @('开始翻译'))
+        [void]$checks.Add((New-UiaCheck -Id 'library-card-actions' -Ok $textOk -Detail '运行方式… / 开始翻译 actions visible on library cards'))
         } else {
             $emptyOk = (Test-UiaTextGroup $text @('还没有游戏', '暂无游戏', '拖入游戏文件夹', '空库'))
             [void]$checks.Add((New-UiaCheck -Id 'library-empty-or-cards' -Ok $emptyOk -Detail 'no cards; empty-state text must be visible'))

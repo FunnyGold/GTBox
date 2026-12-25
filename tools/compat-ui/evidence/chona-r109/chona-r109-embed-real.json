@@ -1,0 +1,37 @@
+{
+  "verifier": "chona-r109-embed-real",
+  "host": "installed H1.87.77 H:\\Game\\Other\\GTBox\\GTBox.exe",
+  "twineEmbed": {
+    "checks": {
+      "twine-embed-enabled-not-electron-disabled": true,
+      "twine-embed-launches-runtime-host-window": true,
+      "twine-no-sunmeadow-or-overlay": true
+    },
+    "dialog": {
+      "name": "GTBox · Ashfall RPG v0.6.4",
+      "hwnd": 11537316,
+      "left": 0,
+      "top": 0,
+      "width": 0,
+      "height": 0
+    }
+  },
+  "sunmeadowChain": {
+    "checks": {
+      "chain-inject-launched-overlay": true,
+      "chain-openonly-closes-overlay": true,
+      "chain-openonly-does-not-kill-old-game": true
+    },
+    "chain": {
+      "oldPid": 41900,
+      "oldAlive": true,
+      "overlayAfter": false
+    },
+    "newPlainProcessPid": 26728,
+    "oldPortPid": 41900
+  },
+  "attachNone": {
+    "attach-existing-no-candidate-info-no-autostart": true
+  },
+  "note": "script cleanup taskkill race error 'process 42868 not found' occurred after all chain checks captured; not product failure"
+}

@@ -1,0 +1,11 @@
+{
+    "status":  "completed",
+    "checks":  {
+                   "attach-existing-no-candidate-info-no-autostart":  true
+               },
+    "infoMatched":  true,
+    "sunCount":  0,
+    "cleanup":  [
+
+                ]
+}

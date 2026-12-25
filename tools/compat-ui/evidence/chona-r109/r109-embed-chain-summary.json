@@ -1,0 +1,63 @@
+{
+    "status":  "error",
+    "checks":  {
+                   "twine-embed-enabled-not-electron-disabled":  true,
+                   "twine-embed-launches-runtime-host-window":  true,
+                   "twine-no-sunmeadow-or-overlay":  true,
+                   "chain-inject-launched-overlay":  true,
+                   "chain-openonly-closes-overlay":  true,
+                   "chain-openonly-does-not-kill-old-game":  true
+               },
+    "twineCardButton":  true,
+    "twineHostWindow":  {
+                            "name":  "GTBox · Ashfall RPG v0.6.4",
+                            "hwnd":  11537316,
+                            "left":  0,
+                            "top":  0,
+                            "width":  0,
+                            "height":  0
+                        },
+    "chain":  {
+                  "oldPid":  41900,
+                  "oldAlive":  true,
+                  "overlayAfter":  false,
+                  "sunAfter":  [
+                                   {
+                                       "pid":  41900,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --remote-debugging-port=64296"
+                                   },
+                                   {
+                                       "pid":  43312,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=gpu-process --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r109-embed-real\\chona\\work\\sunmeadow\\home\\AppData\\Roaming\\Sunmeadow Ranch\" --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAAAAAABgAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --field-trial-handle=1772,i,4273858343016818403,15157350884115260976,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=1760 /prefetch:2"
+                                   },
+                                   {
+                                       "pid":  32568,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r109-embed-real\\chona\\work\\sunmeadow\\home\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --field-trial-handle=2556,i,4273858343016818403,15157350884115260976,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2460 /prefetch:11"
+                                   },
+                                   {
+                                       "pid":  22240,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=renderer --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r109-embed-real\\chona\\work\\sunmeadow\\home\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --app-path=\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\resources\\app.asar\" --enable-sandbox --remote-debugging-port=64296 --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1798048616088795 --launch-time-ticks=141145872921 --field-trial-handle=2960,i,4273858343016818403,15157350884115260976,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2952 /prefetch:1"
+                                   },
+                                   {
+                                       "pid":  26728,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\""
+                                   },
+                                   {
+                                       "pid":  25680,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=gpu-process --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r109-embed-real\\chona\\work\\sunmeadow\\home\\AppData\\Roaming\\Sunmeadow Ranch\" --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAAAAAABgAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --field-trial-handle=1748,i,504546917311986910,5876948700831689363,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=1732 /prefetch:2"
+                                   },
+                                   {
+                                       "pid":  42868,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=zh-CN --service-sandbox-type=none --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r109-embed-real\\chona\\work\\sunmeadow\\home\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --field-trial-handle=2612,i,504546917311986910,5876948700831689363,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2512 /prefetch:11"
+                                   },
+                                   {
+                                       "pid":  19688,
+                                       "cmd":  "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --type=renderer --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r109-embed-real\\chona\\work\\sunmeadow\\home\\AppData\\Roaming\\Sunmeadow Ranch\" --standard-schemes=app --secure-schemes=app --cors-schemes=app --fetch-schemes=app --streaming-schemes=app --app-path=\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\resources\\app.asar\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=zh-CN --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1798048616088745 --launch-time-ticks=141154734902 --field-trial-handle=2732,i,504546917311986910,5876948700831689363,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand --variations-seed-version --mojo-platform-channel-handle=2784 /prefetch:1"
+                                   }
+                               ]
+              },
+    "error":  "ERROR: The process \"42868\" not found.",
+    "cleanup":  [
+
+                ]
+}
