@@ -1,0 +1,15 @@
+﻿17:23:54.343 R107 launch H=1.87.77+1af695816d41a2b9eb79ddfe94a180ad281b7a8a SHA=FBCCCD35399F73FBF1222E8BFB36BA68A9C6FD9EBB983C3E390834502C536EC6 data=H:\File\DeepSeek\gtbox-audit-20261224\r110-sunmeadow-english\data
+17:23:58.392 H PID=32712 main=0x980AEE
+17:24:02.210 click game entry name='Sunmeadow Ranch-win32-x64' rect=662,434,245x21
+17:24:05.317 after select status=[LibraryTranslationFileStatusText=自动读取：Sunmeadow Ranch-win32-x64.zh-CN.gtbproj · 16477/16477]
+17:24:05.339 ERROR 未找到enabled注入运行
+17:28:50.139 clicked RunModeLaunchAttachButton + RunModeConfirmButton
+17:28:50.748 game launched ms=554 PID=5112 port=49926 cmd="E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch.exe" --remote-debugging-port=49926
+17:28:51.237 overlay ms=1042 rect=1842,54,64,44
+17:28:51.533 state saved gamePid=5112 port=49926
+17:40:27.942 reuse H PID=32712 main=0x980AEE runmode button=1 rect=700,651,75x36
+17:40:29.008 RunModeDialog hwnd=0x2490C92 title=选择运行方式 · Sunmeadow Ranch-win32-x64
+17:40:30.151 clicked 启动游戏后附加运行 + 以所选方式运行
+17:40:30.651 game launched ms=495 PID=29668 port=64481 cmd="E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch.exe" --remote-debugging-port=64481
+17:40:31.051 overlay ms=892 rect=1842,54,64,44
+17:40:39.368 RELAUNCH READY hostPid=32712 gamePid=29668 port=64481

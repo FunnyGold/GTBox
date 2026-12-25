@@ -279,6 +279,43 @@ test('R107 动态属性复用：title 更新为新文案后按新值翻译，不
   assert.equal(attrs.title, '选项');
 });
 
+function translateDomText(env, text) {
+  const node = env.__textNode;
+  const observer = env.__observers[0];
+  node.nodeValue = text;
+  observer.cb([{ type: 'characterData', target: node }]);
+  return node.nodeValue;
+}
+
+test('R110 前导装饰：▶ 目标整句剥离后按同一词典翻译并保留符号', () => {
+  const env = makeEnv();
+  const dict = { 'Go inside the house and meet Claire.': '进屋去见克莱尔。' };
+  assert.equal(run(env, dict, false), 'ok');
+  assert.equal(translateDomText(env, '▶ Go inside the house and meet Claire.'),
+    '▶ 进屋去见克莱尔。');
+  assert.equal(translateDomText(env, '  ▶ Go inside the house and meet Claire.  '),
+    '  ▶ 进屋去见克莱尔。  ');
+});
+
+test('R110 HUD 组合片段兜底：星期/季节、饲料/背包、水量/快捷键标签、Unlisted 拒译不乱译', () => {
+  const env = makeEnv();
+  const dict = {
+    'Water': '水域', 'Bag': '包', 'Go inside the house and meet Claire.': '进屋去见克莱尔。'
+  };
+  assert.equal(run(env, dict, false), 'ok');
+  assert.equal(translateDomText(env, 'Mon · Spring 1'), '周一 · 春季 1');
+  assert.equal(translateDomText(env, 'Feed 6/0   Bag 0/10'), '饲料 6/0   背包 0/10');
+  // HUD 语境覆盖通用词典里 Water=水域/Bag=包；单字母键名保留，冒号转全角。
+  assert.equal(translateDomText(env, 'Water 0/12   I: bag · B: journal'),
+    '水量 0/12   I：背包 · B：日志');
+  assert.equal(translateDomText(env, 'I: bag · B: journal'), 'I：背包 · B：日志');
+  // 非结构普通长句命中率不足：绝不能按词面拼成乱译。
+  assert.equal(translateDomText(env, 'The farm looks just like I remember.'),
+    'The farm looks just like I remember.');
+  assert.equal(translateDomText(env, 'Pick 2/3'), '镐 2/3');
+  assert.equal(translateDomText(env, 'Stash 0/10'), '储藏 0/10');
+});
+
 test('重新注入：拆除旧观察器/定时器与引擎补丁，改用新词典（不是 already no-op）', () => {
   const env = makeEnv();
   assert.equal(run(env, DICT_A, true), 'ok');

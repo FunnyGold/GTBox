@@ -1,0 +1,22 @@
+{
+  "verifier": "chona-r110-ui-readability-library",
+  "selftest": "1591/1591 PASS source 2026-12-25 17:33:50",
+  "build": "external audit Debug 0 errors 17:31:44",
+  "changes": [
+    "RunModeDialog.cs readability rewrite (YaHei explicit, ClearType/Display, 840x730/min700x520, 26px title,14px intro,16px options,13.5px desc/reason, #3A3428/#453E32/#A51F16, 40px controls)",
+    "ConstructivistShellWindow.xaml removed LibrarySelectedOpenTranslationButton and 4th banner column"
+  ],
+  "realH": {
+    "checks": {
+      "library-banner-visible-and-no-open-center-button": false,
+      "runmode-button-present": true,
+      "start-translate-present": true,
+      "dialog-runmode-ids-preserved": true,
+      "dialog-electron-embed-disabled-reason-readable": true,
+      "dialog-copy-and-larger-layout-rects": false,
+      "card-start-translate-navigates-center": true
+    },
+    "notes": "banner aid not exposed by Border UIA; names confirmed 当前选中/Sunmeadow/翻译中心正在使用此游戏; no open center button; RunModeButton+开始翻译; dialog IDs6, controls 40px width690, max right1325 bottom858; start translate navigates center"
+  },
+  "ocr": "modlens unavailable (no vision provider); screenshots saved for human review"
+}

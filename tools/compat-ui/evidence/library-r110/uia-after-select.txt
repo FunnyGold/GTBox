@@ -1,0 +1,95 @@
+GT
+GTBox
+游戏翻译工作台
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+01
+游戏库
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+02
+翻译中心
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+03
+术语表
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+04
+工具箱
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+05
+设置
+GTBox.App.Views.ConstructivistShellWindow+ShellNavItem
+06
+更新与关于
+本地优先 · 运行时注入
+v1.87.77
+命令面板 Ctrl+K
+命令面板 Ctrl+K
+GTBox — 游戏翻译工作台
+折叠到任务栏
+—
+放大或还原窗口
+□
+关闭窗口
+✕
+LIBRARY · 游戏库
+游戏库
+1 个游戏 · 1 个可运行 · 拖入游戏文件夹或 Game.exe 即添加
+自动读取：Sunmeadow Ranch-win32-x64.zh-CN.gtbproj · 16477/16477
+搜索游戏名或引擎
+标签管理
+标签管理
+补全缺失封面
+补全封面
+扫描文件夹
+扫描文件夹
+＋ 添加游戏
+＋ 添加游戏
+1
+游戏总数
+1
+可运行（目录存在）
+1
+已译完项目
+16,477
+已译条目
+全部 1
+全部 1
+已译完 1
+已译完 1
+翻译中
+翻译中
+未翻译 0
+未翻译 0
+不可运行 0
+不可运行 0
+仅显示收藏
+仅显示收藏
+显示已隐藏
+显示已隐藏
+排序方式
+排序：收藏优先 · 最近启动 ↓
+当前选中
+Sunmeadow Ranch-win32-x64
+Electron · 支持回写
+ · 翻译中心正在使用此游戏
+打开翻译中心
+打开翻译中心 →
+GTBox.App.Views.ConstructivistShellWindow+LibraryCard
+Electron
+✓ 已选中
+Electron
+Sunmeadow Ranch-win32-x64
+16,477 条 · 已译 100%
+可运行
+更多操作
+更多
+收藏
+☆
+收藏
+隐藏
+隐藏
+默认封面 · 素材封面
+运行方式…
+运行方式…
+开始翻译
+开始翻译
+拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板

@@ -1,0 +1,137 @@
+{
+  "note": "R110 HUD/星期短词补译候选：仅新增项目中不存在的精确Original（保留既有译文不改）；既有Water=水域/Pick=选择/Stash=储物箱等HUD语境歧义由RuntimeInjection translateFragments内建hudWords覆盖，不写入冲突重复项",
+  "sourceProject": "E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch-win32-x64.zh-CN.gtbproj",
+  "projectRevision": 3,
+  "projectSegments": 16477,
+  "entries": [
+    {
+      "Id": "r110-hud-0",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:0",
+      "Original": "Mon",
+      "Translated": "周一",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r110-hud-1",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:1",
+      "Original": "Tue",
+      "Translated": "周二",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r110-hud-2",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:2",
+      "Original": "Wed",
+      "Translated": "周三",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r110-hud-3",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:3",
+      "Original": "Thu",
+      "Translated": "周四",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r110-hud-4",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:4",
+      "Original": "Fri",
+      "Translated": "周五",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r110-hud-5",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:5",
+      "Original": "Sat",
+      "Translated": "周六",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r110-hud-6",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:6",
+      "Original": "Sun",
+      "Translated": "周日",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    },
+    {
+      "Id": "r110-hud-7",
+      "File": "app.asar|r110-hud-additional",
+      "Locator": "r110-hud:7",
+      "Original": "Feed",
+      "Translated": "饲料",
+      "Kind": "runtime",
+      "Speaker": "",
+      "Excluded": false,
+      "Failed": false,
+      "Error": ""
+    }
+  ],
+  "skippedExisting": [],
+  "hudContextOverrides": [
+    {
+      "Original": "Water",
+      "existing": "水域",
+      "hudFragmentUse": "水量"
+    },
+    {
+      "Original": "Pick",
+      "existing": "选择",
+      "hudFragmentUse": "镐"
+    },
+    {
+      "Original": "Stash",
+      "existing": "储物箱",
+      "hudFragmentUse": "储藏"
+    },
+    {
+      "Original": "Bag",
+      "existing": "背包",
+      "hudFragmentUse": "背包"
+    },
+    {
+      "Original": "Journal",
+      "existing": "日志",
+      "hudFragmentUse": "日志"
+    },
+    {
+      "Original": "Spring",
+      "existing": "春季",
+      "hudFragmentUse": "春季"
+    }
+  ]
+}

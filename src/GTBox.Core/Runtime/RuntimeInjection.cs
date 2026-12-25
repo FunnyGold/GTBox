@@ -63,7 +63,7 @@ public static string BuildScript(string dictionaryJson, string rawJson = "{}", b
 
   // installed 只有整个脚本装完才置 true；主机以该回执（而不是日志/引擎名）判断注入成功。
   const stats = window.__gtbox = {
-    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
+    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
 const orig = new WeakMap();
@@ -187,6 +187,65 @@ const translatedOwned = new WeakMap();
     return changed ? out : null;
   };
 
+  // R110：前导装饰符号（目标箭头/圆点/勾选）不参与词典键，命中后保留符号。
+  const LEAD_DECOR = /^[▶▸▹►▻•●○◆◇◦✓✔☑▪▫■□★☆✦➤➜➔→⇒»›]+[ \t\u00a0]*/;
+  // R110：HUD/短标签组合兜底专用小表（只在整句/逐句都未命中时按 token 使用；不覆盖正常整句译文）。
+  const hudWords = {
+    mon: '周一', monday: '星期一', tue: '周二', tuesday: '星期二', wed: '周三', wednesday: '星期三',
+    thu: '周四', thursday: '星期四', fri: '周五', friday: '星期五', sat: '周六', saturday: '星期六', sun: '周日', sunday: '星期日',
+    spring: '春季', summer: '夏季', autumn: '秋季', fall: '秋季', winter: '冬季',
+    feed: '饲料', water: '水量', bag: '背包', journal: '日志', pick: '镐', stash: '储藏'
+  };
+  const lookupWord = (word) => {
+    if (!word || word.length < 2) return null;
+    const low = word.toLowerCase();
+    if (hudWords[low] !== undefined) return hudWords[low];
+    const forms = [word, low, low.charAt(0).toUpperCase() + low.slice(1), low.toUpperCase()];
+    for (const f of forms) {
+      const k = norm(f);
+      if (!k) continue;
+      const lk = k.toLowerCase();
+      if (dict[k] !== undefined) return dict[k];
+      if (weakDict[lk] !== undefined) return weakDict[lk];
+      if (uiDict[lk] !== undefined) return uiDict[lk];
+    }
+    return null;
+  };
+  // 只在整句/弱/逐句/中文子串都失败后使用；仅替换有译文的拉丁片段，数字/标点/未知词保持。
+  // 保守门槛：非 HUD 结构文本必须所有有效词均命中；带数字/分隔符的 HUD 至少 75% 有效词命中才采用，防止整句乱译。
+  const translateFragments = (t) => {
+    if (!t || !/[A-Za-z]{2,}/.test(t)) return null;
+    if (/[\u3400-\u9fff]/.test(t) && !/[A-Za-z]/.test(t)) return null;
+    if (/https?:\/\/|www\.|@[A-Za-z0-9]/i.test(t)) return null;
+    let keyLabelHits = 0;
+    // HUD/快捷键键帽标签：I: bag / B: journal（保持单字母键名，冒号转全角）
+    let work = t.replace(/(^|[\s·•|,;])([A-Za-z])[ \t]*[:：][ \t]*([A-Za-z][A-Za-z'’\-]*)/g, (all, pre, key, word) => {
+      const hit = lookupWord(word);
+      if (hit === null || hit === word) return all;
+      keyLabelHits++;
+      return pre + key + '：' + hit;
+    });
+    const structural = /[\d·•/|:：—–]/.test(t) || keyLabelHits > 0;
+    let matched = 0, unmatched = 0;
+    work = work.replace(/[A-Za-z]+(?:['’][A-Za-z]+)*/g, (word) => {
+      if (word.length < 2) return word;
+      const hit = lookupWord(word);
+      if (hit !== null && hit !== word) { matched++; return hit; }
+      unmatched++;
+      return word;
+    });
+    const significant = matched + unmatched;
+    if (matched === 0 && keyLabelHits === 0) return null;
+    if (significant > 0) {
+      if (structural) {
+        if (matched * 4 < significant * 3) return null;
+      } else {
+        if (unmatched > 0 || significant > 4) return null;
+      }
+    } else if (keyLabelHits === 0) return null;
+    stats.fragmentWords += matched + keyLabelHits;
+    return work;
+  };
   const translateText = (t) => {
     if (!t || !t.trim()) return null;
     const key = norm(t);
@@ -208,10 +267,21 @@ const translatedOwned = new WeakMap();
       const m = trimmed.match(rx);
       if (m) { stats.uiHits++; return t.replace(t.trim(), fn(m)); }
     }
+    // 前导装饰（▶ 目标 / • 列表 / ✓ 完成）：剥离后完整走同一翻译链，命中保留原符号。
+    const rawTrim = t.trim();
+    const dm = rawTrim.match(LEAD_DECOR);
+    if (dm && dm[0].length < rawTrim.length) {
+      const prefix = dm[0];
+      const core = rawTrim.slice(prefix.length);
+      const coreHit = translateText(core);
+      if (coreHit !== null) { stats.decoratedHits++; return t.replace(rawTrim, prefix + coreHit); }
+    }
     const s = bySentences(t);
     if (s !== null) { stats.sentenceHits++; return s; }
     const sub = bySubstring(t);
     if (sub !== null) { stats.subHits++; return sub; }
+    const frag = translateFragments(t);
+    if (frag !== null) { stats.fragmentHits++; return frag; }
     return null;
   };
 
