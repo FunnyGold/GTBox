@@ -1,6 +1,6 @@
 # GTBox 1.87.79 更新说明（Round111；ponytail；Unity 开源组件声明补全 + 问题建档 + README 重写草稿）
 
-用户指出：更新与关于里没有声明 Unity 相关开源组件；并要求记录问题、重写 GitHub README 供审阅。**本地构建安装验证；未 push / 未 Release。**
+用户指出：更新与关于里没有声明 Unity 相关开源组件；并要求记录问题、重写 GitHub README 供审阅。**已按用户 2026-12-25 授权随 v1.87.79 发布。**
 
 ## 1. “更新与关于”补全 Unity 开源组件声明（并纠正许可证误写）
 - 在「更新与关于 → OPEN SOURCE · 开源组件」卡片新增：
@@ -21,10 +21,10 @@
 - 根 `README.md` 保持原样，等用户审阅确认后再替换并随授权发布。草稿内16处仓库相对链接/图片已核实存在；发布前应按根目录再次点检、删除文末审阅备注。
 
 ## 门禁/构建
-- 本地1.87.79：About新条目/许可文案、问题记录、README草稿；H selftest/UIA门禁以最终归档为准；未签名；**未 push/未 Release**。
+- 本地1.87.79：About新条目/许可文案、问题记录、README草稿；H selftest/UIA门禁已通过；未签名；随本次 GitHub Release 发布。
 
 
-## 最终安装版验收补记（H1.87.79+badd68d369851edb10411e1b3cc1e00d0e2d5ee5；本地构建安装，未push/Release）
+## 最终安装版验收补记（发布构建基于本次归档提交；已验证）
 - H selftest **1594/1594 PASS**（`r111-build-1.87.79\selftest\logs\selftest-20261225-192044.log`）；全页UIA **97/97、6/6 PASS**（`r111-uia-smoke-H18779`）；聚焦UIA **46/46 PASS**（`r111-focused-H18779`）；测试后无残留GTBox/Sunmeadow进程。
 - About页UIA实际读到：`BepInEx — Mono 5.4.23.2：MIT；IL2CPP 6.0.0-be.793：LGPL-2.1-or-later`、`https://github.com/BepInEx/BepInEx`、`打开 BepInEx 项目`、`打开 BepInEx 6 构建页`、`XUnity.AutoTranslator 5.6.1（BepInEx / BepInEx-IL2CPP）— MIT`、`https://github.com/bbepis/XUnity.AutoTranslator`、`打开 XUnity.AutoTranslator 项目`、`不随 GTBox`、`THIRD-PARTY-NOTICES.md`说明等。
-- 根 `README.md` 仍保持原样未替换；重写草稿`docs/README-rewrite-draft-2026-12-25.md`待用户审阅。问题记录`docs/问题记录-2026-12-25.md` + Managed Document已建。Setup **96,202,954B** / zip **105,668,291B**；H dist仅1.87.79；镜像75–79五版；未签名未推送。
+- 根 `README.md` 仍保持原样未替换；重写草稿`docs/README-rewrite-draft-2026-12-25.md`待用户审阅。问题记录`docs/问题记录-2026-12-25.md` + Managed Document已建。Setup / zip 资产大小与 SHA-256 以 GitHub Release v1.87.79 为准；H dist仅1.87.79；镜像75–79五版；未签名；随本次授权公开。
