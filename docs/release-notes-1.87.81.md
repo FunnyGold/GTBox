@@ -26,3 +26,11 @@ Electron 完整化目标 `goal-d022eb30-7a1e-42fd-90f0-7ed7114f91bc` 第一阶�
 ## 门禁/边界
 - 静态提取原型/运行时模板已实现，但**尚未把新 JsTemplateExtractor 接入 ElectronAdapter常规提取流程/翻译UI**（当前通过原型runner+手工校验+合并工程验证技术路线）；Template规则仅Electron/MV路径传参；嵌套反引号模板仍跳过；捕获多词（如chop down the old oak）仅当精确词典有译名才翻译，否则保留原文；ReDoS/长文本性能仅基本限制未完整分析。
 - 本地上限UIA/selftest/真实H结果见归档；未签名；未push/Release。
+
+
+## 最终安装版验收补记（H1.87.81+c8c3e8dba0936d52f15409575f80db5fbdfc4675；本地构建安装，未push/Release）
+- Node vm **17/17 PASS**；Core/App编译0错；H selftest **1594/1594 PASS**（`r113-build-1.87.81\selftest\logs\selftest-20261225-221430.log`）；全页UIA **97/97、6/6 PASS**（`r113-uia-smoke-H1881`）；CLI info真实工程 **16681条全译16681，待译0**。
+- 真实安装版 H1.87.81 + 隔离audit world启动Sunmeadow（RunMode→启动游戏后附加，port51682）CDP真实点击继续+Enter到HUD：DOM HUD全中文 `周一 · 春季 1`、`饲料 6/0 背包 0/10`、`水量 0/12 I：背包 · B：日志`、`▶ 进屋去见克莱尔。`；`__gtboxStats()`：`installed=true enabled=true hits=172 decoratedHits=1 fragmentHits=21 templateHits=1 templateMisses=1626 looked=1705` → Feed 动态模板真实命中（模板译文人工优化后输出饲料/背包），其余HUD由装饰/片段/整句路径；工程16681/16681（runtime-template196）。
+- 真实工程最终备份/版本：旧工程备份audit `r113-template-extractor\project-before-templates.gtbproj`（Rev4 SHA62d2a24…2981）；新工程16,681段全译，runtime-template196，Revision6，9,894,981B，SHA256 `33318cc72025b03ab938907d954238bf7b041a8d5b3598b97de101612436eb82`；原`.gtboxpatch`保留。
+- 已知未闭环：JsTemplateExtractor尚未接入ElectronAdapter常规提取/翻译UI管线（当前原型runner+人工校验+合并）；268候选含非RanchSystem内部噪声，仅选196入库；嵌套反引号274跳过；捕获多词未精确词典则保留原文；模板统计templateMisses对每次未命中累加较大仅诊断；M2通用Canvas2D hook/M3漏译诊断仍待做。
+- Setup 96,234,605B / zip 105,704,558B；H安装1.87.81；H dist仅1.87.81；镜像77–81五版；未签名未推送（需新授权发布）。
