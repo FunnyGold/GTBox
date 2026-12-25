@@ -18,3 +18,9 @@
 - 报告：`docs/evidence/run-mode-dialog-r109-2026-12-25.md`；轻证据：`tools/compat-ui/evidence/chona-r109/`；外部audit `r109-runmode-dialog\chona`。
 - 已知未验：嵌入模式本轮未用真实 MV/Twine/RenPy 跑通（能力自检 + Electron禁用真机）；附加已打开实例 PID 不变未在 R109 重跑（代码沿用既有路径）；“先注入→仅打开”的宿主断开链、RunInJapanese 真机未跑。
 - 构建/安装/全页UIA/聚焦门禁以最终本地归档结果为准；未签名；**未 push/未 Release**。
+
+
+## 最终安装版验收补记（H1.87.77+1af695816d41a2b9eb79ddfe94a180ad281b7a8a；本地构建，未推送）
+- H selftest **1594/1594 PASS**（`r109-build-1.87.77\selftest\logs\selftest-20261225-165358.log`）；全页 UIA **97/97、6/6 PASS**（`r109-uia-smoke-H18777b`，已同步按钮断言为“运行方式…/开始翻译”）；聚焦 UIA **46/46 PASS**；库80/路径失效0。
+- 安装版补验（隔离 audit `r109-embed-real\chona`）：①Twine Ashfall RPG v0.6.4真实游戏弹窗：嵌入模式 enabled 默认、启动后附加 disabled（非Electron原因），确认后 GTBox 成功启动内置 RuntimeHostWindow（UIA读到 GTBox覆盖层/GT/Ashfall/单文件直开/最小化/最大化/关闭）；②Sunmeadow先启动后附加运行（带 `--remote-debugging-port=64296` + [GT] overlay）→不关游戏选择“仅打开游戏（无注入）”：overlay 消失、旧PID41900仍存活不被杀、另起普通进程PID26728命令行仅exe无调试参数（旧已断开进程与新plain无注入窗口并存，符合“不杀用户游戏+断开本次注入”语义）；③无运行实例点底部“附加到已打开的游戏…”→Info 明确“只附加已运行实例，不会自动启动、结束或改动任何游戏进程”，无新进程/覆盖层。
+- 如实未验：已有带调试端口Electron实例时底部附加确认/PID不变R109未重跑（沿用旧路径/回归）；真实原生窗口显式附加未R109重跑；Twine宿主窗口当时枚举rect为0,0,0,0但UIA子树/截图有效；RunInJapanese真机未重跑；未签名；**未 push/未 Release**。
