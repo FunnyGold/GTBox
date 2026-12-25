@@ -29,3 +29,11 @@ Electron 完整化目标 `goal-d022eb30-7a1e-42fd-90f0-7ed7114f91bc` 第三增�
 ## 门禁/边界
 - Debug selftest1611/1611；Node32/32；Core/App编译0错；H安装版selftest/UIA/真实H诊断见最终补记；未签名未推送（需新授权）。
 - 仍存：WebGL纹理/位图字形不覆盖；真实Canvas2D非Sunmeadow游戏未真机；import/guard部分直接赋值只最终落盘拒绝；R115噪声过滤基于当前Sunmeadow样本；缺1旧模板重提不再产出但旧工程保留；漏译诊断不含隐藏/未渲染/图片文字。
+
+
+## 最终安装版验收补记（H1.87.83+85fa3134358ade47257f7606035d47d55c9b2fae；本地构建安装，未push/Release）
+- 验证：Debug selftest全新隔离 **1611/1611 PASS**（`r115-debug-selftest2\data\logs\selftest-20261226-012112.log`）；Node **32/32 PASS**；Core/App编译0错；H1.87.83 selftest **1610/1610 PASS**（`r115-build-1.87.83\selftest\logs\selftest-20261226-012931.log`）；全页UIA **97/97、6/6 PASS**（`r115-uia-smoke-H1883`）；CLI info真实工程 **16788/16788全译，0待译**。只读探针 ProjectFormatValid、runtime-template260、rules260、rejected0、nested-static43+已有1=44。
+- 真实安装版H1.87.83 Sunmeadow（port51161）到HUD：DOM HUD仍全中文；`__gtboxStats()` installed=true enabled=true hits=172 templateHits=2 templateMisses=1713 canvasCalls=356 canvasHits=0 canvasMeasureHits=159 **missTotal=113 topMisses=15**；topMisses真实样本：`WASD/Space/Tab/Esc/Shift`（按键名，count高，来源canvas-measure/dom-text/aria）、`17:12, Golden Hour`（attr-aria-label，11次）、`EN`（aria 6次）、`Hold/to skip`、`1 · Hoe (not owned)`（attr-title）等 → 诊断真实采集并区分来源，可指导后续补齐按键/aria/动态热键栏翻译；这些按键名/时间/语言切换是否应翻译属于产品策略，不自动全改。
+- 导出入口：`ExportMissDiagnosticsButton`动作已加并通过编译；真机overlay面板展开点击导出未由lead操作（时间），未验证实际JSON文件落盘路径，列为交付风险/下轮可补；报告JSON结构/Node/C#解析已验证。
+- 当前缺口/如实：GT-ISS-001的嵌套反引号模板已大降274→138（剩138外层literal骨架不足等跳过）；新提取器与真实工程相比缺1条旧模板⟦0⟧:"Evening, Ethan!"（旧工程已保留）；新增噪声过滤后新提取=259模板/43嵌套静态与工程260/44一致（新0/0，旧1缺）；guard已覆盖集中保存/导入/手工编辑，但GamePatch/AssetPack/批量替换即时提示仍最终落盘防线；M3导出按钮真机未点；WebGL纹理未覆盖；真实Canvas2D非Sunmeadow未验。
+- Setup96,254,173B / zip105,741,531B；H安装1.87.83；H dist仅1.87.83；镜像79–83五版；未签名未推送（需新授权发布）。
