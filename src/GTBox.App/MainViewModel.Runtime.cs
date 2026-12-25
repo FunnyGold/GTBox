@@ -55,10 +55,7 @@ public sealed partial class MainViewModel
         await RunInHostCoreAsync(true);
     }
 
-    /// <summary>
-    /// 显式「附加运行中游戏…」：首版仅 Native Embed。只接管已经在运行的同 exe 游戏窗口；
-    /// 不启动新进程、不写回、不结束原游戏；不支持/无候选诚实提示且不改任何进程。
-    /// </summary>
+    /// <summary>Round108：「附加运行/注入…」——已有运行实例优先显式附加（不重启/不结束原游戏）；无运行候选/普通双击无调试端口时由 GTBox 正常启动并注入。</summary>
     public async Task AttachRunningGameAsync(GameEntry game)
     {
         if (game is null || Busy) return;
@@ -76,10 +73,13 @@ public sealed partial class MainViewModel
         }
         if (!NativeEmbedSession.SupportsExplicitAttach(plan.Mode))
         {
-            Ui.Info("该引擎当前不支持「附加运行中游戏…」（首版仅支持原生窗口嵌入引擎）。\n\n" +
-                "请用「注入运行」由 GTBox 内启动，或先写回译文再正常启动。\n" +
-                "普通双击的 Electron 没有调试端口，无法附加；MV/MZ/Twine 内置宿主不附加已打开的 exe。\n\n" +
-                "原因：" + plan.Reason);
+            if (plan.Supported)
+            {
+                await FallbackStartFromAttachAsync(game, "该引擎不使用原生窗口附加，将按 GTBox 正常启动/注入流程处理");
+                return;
+            }
+            Ui.Info("该引擎当前不支持「附加运行/注入…」。\n\n" +
+                "原因：" + plan.Reason + "\n\n请先写回译文后正常启动，或使用支持运行时注入的运行方式。");
             return;
         }
         // 先去重：GTBox 自己已打开的宿主其游戏窗口是子窗，不在顶层候选扫描中；必须先激活已有宿主的同一游戏。
@@ -92,10 +92,7 @@ public sealed partial class MainViewModel
         var candidates = NativeEmbedSession.FindRunningCandidates(game);
         if (candidates.Count == 0)
         {
-            Ui.Info("未检测到正在运行的游戏。\n\n请先用 Steam / 启动器 / 双击打开游戏并保持运行，再点「附加运行…」。\n" +
-                "本次不会自动启动新游戏，也没有改动任何进程。\n" +
-                (game.RunInJapanese ? "（日区启动只对 GTBox 新建的进程生效；附加已运行实例不会以日区方式重启或修改它。）" : "") +
-                "若游戏确实已打开，可能是当前权限无法枚举进程/窗口。");
+            await FallbackStartFromAttachAsync(game, "未检测到正在运行的游戏窗口（也可能当前权限无法枚举）");
             return;
         }
         var list = string.Join("\n", candidates.Select((c, i) =>
@@ -119,6 +116,23 @@ public sealed partial class MainViewModel
         var native = new NativeHostWindow(game, null, null, adoptExistingOnly: true, attachPid: candidate.Pid, attachHwnd: candidate.WindowHandle) { Owner = Application.Current?.MainWindow };
         native.Show();
         StatusText = $"正在附加运行中游戏：{game.DisplayTitle}（仅接管窗口，PID {candidate.Pid}）";
+    }
+
+    /// <summary>Round108：附加入口无运行实例时的统一回退——调用现有正常启动/注入路径，不弹写回确认、不启动不支持的引擎。</summary>
+    private async Task FallbackStartFromAttachAsync(GameEntry game, string reason)
+    {
+        var plan = RuntimeHostPlanner.Plan(game);
+        if (!plan.Supported)
+        {
+            Ui.Info("该引擎当前不支持由 GTBox 启动并注入运行时翻译：" + plan.Reason + "\n\n未启动新进程、未改动任何游戏文件。");
+            return;
+        }
+        StatusText = "未检测到已运行实例，正在由 GTBox 启动并注入：" + game.DisplayTitle;
+        await RunInHostCoreAsync(true);
+        if (!ReferenceEquals(SelectedGame, game)) return;
+        StatusText = "未检测到已运行实例，已由 GTBox 启动并注入：" + game.DisplayTitle;
+        var jp = game.RunInJapanese ? "\n本次由 GTBox 启动，按现有正常启动流程使用日区启动设置（内置 WebView2 宿主或已运行实例附加不适用日区启动）。" : "";
+        Ui.Info("未检测到已运行的游戏实例（" + reason + "）。\n\n已由 GTBox 启动并注入运行时翻译，悬浮工具栏/宿主窗口应已打开：" + game.DisplayTitle + "\n\n已运行的带调试端口 Electron / 原生窗口实例仍会优先显式附加、不重启。" + jp);
     }
 
     /// <summary>Round53：显式附加已运行 Electron（带 --remote-debugging-port）：只连接本地 CDP 注入，不嵌入/不启动/不写回/不结束原游戏。</summary>
@@ -151,17 +165,13 @@ public sealed partial class MainViewModel
             }
             else if (unavailable == ElectronAttachUnavailable.NoPort)
             {
-                Ui.Info("检测到正在运行的同款 Electron 游戏，但命令行未带 --remote-debugging-port 调试端口，无法显式附加。\n\n" +
-                    "普通双击 / Steam 启动没有开启 CDP，事后无法补开；请关闭后由 GTBox「注入运行」自启，或自行以 --remote-debugging-port=9222 --user-data-dir=… 启动后再点「附加运行…」。\n\n" +
-                    "本次不会启动、结束或改动任何进程，也不会修改游戏文件。" +
-                    (game.RunInJapanese ? "\n（日区启动只对 GTBox 新建的进程生效；附加已运行实例不适用日区启动。）" : ""));
+                await FallbackStartFromAttachAsync(game, "检测到同款 Electron 正在运行但未带 --remote-debugging-port（普通双击/Steam 无法事后附加）");
+                return;
             }
             else
             {
-                Ui.Info("未检测到正在运行的 Electron 游戏。\n\n" +
-                    "请先自行以 --remote-debugging-port=9222 --user-data-dir=… 启动该游戏（或由 GTBox「注入运行」自启），再点「附加运行…」。\n\n" +
-                    "本次不会自动启动新游戏，也不会改动任何进程。\n" +
-                    (game.RunInJapanese ? "（日区启动只对 GTBox 新建的进程生效；附加已运行实例不适用日区启动。）" : ""));
+                await FallbackStartFromAttachAsync(game, "未检测到正在运行的 Electron 实例");
+                return;
             }
             return;
         }

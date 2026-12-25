@@ -1,0 +1,48 @@
+{
+    "status":  "completed",
+    "checks":  {
+                   "auto-launched-sunmeadow-when-not-running":  true,
+                   "overlay-window-appeared":  true,
+                   "overlay-WS_EX_TOPMOST":  true,
+                   "overlay-no-owner-external-topmost":  true,
+                   "overlay-remains-topmost-after-foreground-change":  true,
+                   "cdp-debug-port-on-launched-electron":  true,
+                   "overlay-shows-injected-or-translation-state":  false,
+                   "log-has-electron-start":  false,
+                   "main-status-mentions-auto-start":  true
+               },
+    "button":  {
+                   "name":  "附加运行/注入…",
+                   "enabled":  true,
+                   "left":  587,
+                   "top":  651,
+                   "width":  102,
+                   "height":  36
+               },
+    "sunmeadowPids":  [
+                          35392,
+                          35852,
+                          31196,
+                          43632
+                      ],
+    "sunmeadowParents":  [
+                             21428,
+                             35392,
+                             35392,
+                             35392
+                         ],
+    "overlayHwnd":  13699098,
+    "exStyle":  "0x80008",
+    "owner":  0,
+    "overlayNames":  [
+                         "GT"
+                     ],
+    "sunCmdLine":  [
+                       "\"E:\\Other\\Game\\F95Zon\\玩一半\\Sunmeadow Ranch-win32-x64\\Sunmeadow Ranch.exe\" --remote-debugging-port=60688"
+                   ],
+    "logTail":  "[11:49:50] INFO  列表只显示前 3000 条（当前筛选共 15695 条）；请用搜索缩小范围\r\n[12:26:52] INFO  列表只显示前 3000 条（当前筛选共 16170 条）；请用搜索缩小范围\r\n[12:32:22] INFO  列表只显示前 3000 条（当前筛选共 16170 条）；请用搜索缩小范围\r\n[13:21:23] INFO  列表只显示前 3000 条（当前筛选共 16477 条）；请用搜索缩小范围\r\n[13:25:32] INFO  列表只显示前 3000 条（当前筛选共 16477 条）；请用搜索缩小范围\r\n[13:26:47] INFO  列表只显示前 3000 条（当前筛选共 16477 条）；请用搜索缩小范围\r\n",
+    "cleanup":  [
+                    21428,
+                    35852
+                ]
+}

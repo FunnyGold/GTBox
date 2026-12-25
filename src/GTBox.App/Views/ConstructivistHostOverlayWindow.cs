@@ -109,6 +109,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private bool _guideShownThisProcess;
     private ConstructivistMiniMapWindow? _miniMapWindow;
     private HwndSource? _hwndSource;
+    private readonly bool _externalTopmost;
+    private DispatcherTimer? _topmostTimer;
     private const int OverlayHotkeyId = 0x4755;
     private const int WmHotkey = 0x0312;
 
@@ -117,6 +119,32 @@ public sealed class ConstructivistHostOverlayWindow : Window
 
     [DllImport("user32.dll")]
     private static extern bool UnregisterHotKey(IntPtr hWnd, int id);
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW", SetLastError = true)]
+    private static extern IntPtr SetWindowLongPtr64(IntPtr hWnd, int nIndex, IntPtr value);
+    [DllImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)]
+    private static extern int SetWindowLong32(IntPtr hWnd, int nIndex, int value);
+    private static IntPtr SetWindowLongPtr(IntPtr hWnd, int nIndex, IntPtr value) =>
+        IntPtr.Size == 8 ? SetWindowLongPtr64(hWnd, nIndex, value) : new IntPtr(SetWindowLong32(hWnd, nIndex, value.ToInt32()));
+    private static readonly IntPtr HwndTopmost = new(-1);
+
+    /// <summary>Round108：外部悬浮按钮始终置顶（不设Owner、不抢焦点/不激活游戏；SetWindowPos TOPMOST+NOACTIVATE）。</summary>
+    private void EnsureExternalTopmost()
+    {
+        if (!_externalTopmost || !IsLoaded) return;
+        try
+        {
+            var hwnd = new WindowInteropHelper(this).Handle;
+            if (hwnd == IntPtr.Zero) return;
+            if (!Topmost) Topmost = true;
+            // WPF/ShowInTaskbar=false 可能给顶层弹窗挂隐式 owner（GWLP_HWNDPARENT）；外部 topmost 覆盖层显式脱离 owner。
+            SetWindowLongPtr(hwnd, -8, IntPtr.Zero);
+            // SWP_NOSIZE|SWP_NOMOVE|SWP_NOACTIVATE|SWP_SHOWWINDOW
+            SetWindowPos(hwnd, HwndTopmost, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0040);
+        }
+        catch { }
+    }
 
     public bool IsPanelOpen => _panelOpen;
     public string GameTitle => _gameTitle;
@@ -175,7 +203,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         Background = Brushes.Transparent;
         ResizeMode = ResizeMode.NoResize;
         ShowInTaskbar = false;
-        Topmost = anchor.UseExternalTopmost;
+        _externalTopmost = anchor.UseExternalTopmost;
+        Topmost = _externalTopmost;
         FontFamily = new FontFamily("Microsoft YaHei");
         Width = 66;
         Height = 46;
@@ -294,7 +323,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         }
         catch { }
 
-        if (anchor.OwnerWindow is { } owner && !ReferenceEquals(owner, this))
+        if (!_externalTopmost && anchor.OwnerWindow is { } owner && !ReferenceEquals(owner, this))
         {
             try { Owner = owner; } catch { }
         }
@@ -308,16 +337,27 @@ public sealed class ConstructivistHostOverlayWindow : Window
             FollowHost();
             RefreshOverlay();
             _refreshTimer.Start();
+            if (_externalTopmost)
+            {
+                Topmost = true;
+                EnsureExternalTopmost();
+                _topmostTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _topmostTimer.Tick += (_, _) => EnsureExternalTopmost();
+                _topmostTimer.Start();
+            }
             if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_OPEN") == "1") Dispatcher.BeginInvoke(new Action(() => SetPanel(true)), DispatcherPriority.ApplicationIdle);
             var initialTab = Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_TAB");
             if (!string.IsNullOrWhiteSpace(initialTab) && _hosts.ContainsKey(initialTab)) { _activeTab = initialTab; UpdateTabs(); }
             if (Environment.GetEnvironmentVariable("GTBOX_NEW_OVERLAY_MINIMAP") == "1") OpenMiniMap();
         };
-        SourceInitialized += (_, _) => RegisterOverlayHotkey();
+        SourceInitialized += (_, _) => { RegisterOverlayHotkey(); if (_externalTopmost) EnsureExternalTopmost(); };
+        Activated += (_, _) => { if (_externalTopmost) EnsureExternalTopmost(); };
+        Deactivated += (_, _) => { if (_externalTopmost) EnsureExternalTopmost(); };
         Closed += (_, _) =>
         {
             _refreshTimer.Stop();
             _toastTimer.Stop();
+            try { _topmostTimer?.Stop(); _topmostTimer = null; } catch { }
             UnregisterOverlayHotkey();
             try { _anchor.Dispose(); } catch { }
         };
