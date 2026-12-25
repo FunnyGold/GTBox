@@ -1,0 +1,139 @@
+{
+ "xaml": "H:\\File\\DeepSeek\\GTBox\\src\\GTBox.App\\Views\\ClipboardTranslateWindow.xaml",
+ "staticChecks": [
+  {
+   "name": "FlatButton.ContentPresenter.Resources has implicit TextBlock style",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FlatButton TextBlock Foreground binds to ancestor Button Foreground",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FlatButton disabled no longer uses whole-control Opacity 0.4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FlatButton disabled uses solid paper #EDE3D0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FlatButton disabled uses deep brown text #453E32",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FlatButton disabled border #6E6758 1px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "FlatButton disabled resets Opacity to 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Button template Border carries BorderBrush/BorderThickness TemplateBinding",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "contrast": [
+  {
+   "state": "关闭/✕ paper button: #17140F on #F5EEE0",
+   "fg": "#17140F",
+   "bg": "#F5EEE0",
+   "ratio": 15.91,
+   "pass45": true
+  },
+  {
+   "state": "复制译文 enabled: #FFFFFF on #17140F",
+   "fg": "#FFFFFF",
+   "bg": "#17140F",
+   "ratio": 18.37,
+   "pass45": true
+  },
+  {
+   "state": "重新翻译 enabled: #FFFFFF on #C8251C",
+   "fg": "#FFFFFF",
+   "bg": "#C8251C",
+   "ratio": 5.62,
+   "pass45": true
+  },
+  {
+   "state": "disabled CopyButton: #453E32 on #EDE3D0",
+   "fg": "#453E32",
+   "bg": "#EDE3D0",
+   "ratio": 8.3,
+   "pass45": true
+  },
+  {
+   "state": "disabled RetryButton: #453E32 on #EDE3D0",
+   "fg": "#453E32",
+   "bg": "#EDE3D0",
+   "ratio": 8.3,
+   "pass45": true
+  },
+  {
+   "state": "复制译文 hover(.94)",
+   "fg": "#FEFEFD",
+   "bg": "#24211C",
+   "ratio": 15.89,
+   "pass45": true
+  },
+  {
+   "state": "重新翻译 hover(.94)",
+   "fg": "#FEFEFD",
+   "bg": "#CB3128",
+   "ratio": 5.19,
+   "pass45": true
+  },
+  {
+   "state": "关闭/✕ hover(.94)",
+   "fg": "#24211C",
+   "bg": "#F5EEE0",
+   "ratio": 13.89,
+   "pass45": true
+  },
+  {
+   "state": "kicker #C8251C on #F5EEE0",
+   "fg": "#C8251C",
+   "bg": "#F5EEE0",
+   "ratio": 4.87,
+   "pass45": true
+  },
+  {
+   "state": "muted label/status #6E6758 on #F5EEE0",
+   "fg": "#6E6758",
+   "bg": "#F5EEE0",
+   "ratio": 4.86,
+   "pass45": true
+  },
+  {
+   "state": "SourceBox #17140F on #F5EEE0",
+   "fg": "#17140F",
+   "bg": "#F5EEE0",
+   "ratio": 15.91,
+   "pass45": true
+  },
+  {
+   "state": "TargetBox #F5EEE0 on #17140F",
+   "fg": "#F5EEE0",
+   "bg": "#17140F",
+   "ratio": 15.91,
+   "pass45": true
+  },
+  {
+   "state": "error status #C8251C on #F5EEE0",
+   "fg": "#C8251C",
+   "bg": "#F5EEE0",
+   "ratio": 4.87,
+   "pass45": true
+  }
+ ],
+ "method": "WCAG 2.x relative luminance; hover computed by alpha-compositing group Opacity .94 over window paper #F5EEE0"
+}

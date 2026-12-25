@@ -46,7 +46,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\release-ui-smoke\t
 
 | 页 | 页面 | 关键断言（在屏 UIA Name 与控件类型） |
 |---|---|---|
-| 0 | 游戏库 | `LIBRARY · 游戏库`；搜索框 `搜索游戏名或引擎`；`＋ 添加游戏`；卡片三按钮 Aid `CardMoreButton/CardFavoriteButton/CardHideButton` 数量一致且各为 60×32（或空态文案）；`运行方式…`/`开始翻译` |
+| 0 | 游戏库 | `LIBRARY · 游戏库`；搜索框 `搜索游戏名或引擎`；`＋ 添加游戏`；卡片三按钮 Aid `CardMoreButton/CardFavoriteButton/CardHideButton` 数量一致且各为 60×32（或空态文案）；`运行`/`开始翻译` |
 | 1 | 翻译中心 | `TRANSLATION · 翻译`、`翻译中心`；`提取文本`、`开始翻译`；`导出CSV`/`导出JSONL`/`导出分片`/`导出完整JSON`；`搜索原文或译文`；翻译列表行；至少 1 个列表内多行译文 Edit（>36 且 ≤96）真实存在 |
 | 2 | 术语表 | `GLOSSARY · 术语表`；`搜索术语原文或译文`；`新增术语`、`扫描名词`、`本游戏术语`、`通用术语` |
 | 3 | 工具箱 | `TOOLBOX · 工具箱`；6 个页签按钮均可见：`外部文件`、`存档修改`、`pck 工具`、`Unity 汉化包`、`译文清洗`、`原生内存`；`应用清洗`/`重新扫描`/`恢复备份` |

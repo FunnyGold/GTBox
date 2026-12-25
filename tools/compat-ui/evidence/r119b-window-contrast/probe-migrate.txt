@@ -1,0 +1,18 @@
+﻿05:23:17.866 TAG=migrate exe=H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\build-debug\GTBox.exe Product=1.87.86+78de9a868c8d1e3cb9d30fbec4f9bd4f7d14147c SHA256=255B8E83520F4FEC704F390F7D157050D3524B97DBDBC7AB68BF2486674F5F3F
+05:23:17.912 BEFORE legacyExists=True targetExists=False
+05:23:17.963 own pid=3804
+05:23:21.550 DIALOG title='旧翻译工程迁移确认' rect=550,260,820,560
+05:23:21.581 UIA Text aid= name='LEGACY PROJECTS · 旧翻译工程迁移' rect=597,326,726x13 enabled=True
+05:23:21.585 UIA Text aid= name='发现 GTBox 数据目录里的旧翻译工程。迁移会把完整工程复制到各游戏根目录 .gtbproj，校验通过后删除 GTBox 本地旧工程；缓存/TM/备份后续另行处理。 / 点「暂不迁移」不会移动/删除任何文件，本次启动仍可读取旧工程。' rect=597,347,726x46 enabled=True
+05:23:21.589 UIA List aid=LegacyMigrationList name='待迁移旧工程列表' rect=597,405,726x324 enabled=True
+05:23:21.593 UIA ListItem aid= name='R119b迁移夹具（r119b-legacy-fixture-0001） · 0 条 · 已译 0 / 旧：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\data\projects\r119b-legacy-fixture-0001.project.json / 目标：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\fakegame\R119b迁移夹具.zh-CN.gtbproj' rect=599,407,810x53 enabled=True
+05:23:21.595 UIA Text aid= name='R119b迁移夹具（r119b-legacy-fixture-0001） · 0 条 · 已译 0 / 旧：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\data\projects\r119b-legacy-fixture-0001.project.json / 目标：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\fakegame\R119b迁移夹具.zh-CN.gtbproj' rect=604,409,800x49 enabled=True
+05:23:21.599 UIA Button aid=LegacyMigrationConfirmButton name='立即迁移' rect=1111,741,96x36 enabled=True
+05:23:21.602 UIA Text aid= name='立即迁移' rect=1135,751,48x16 enabled=True
+05:23:21.606 UIA Button aid=LegacyMigrationCancelButton name='暂不迁移' rect=1217,741,96x36 enabled=True
+05:23:21.609 UIA Text aid= name='暂不迁移' rect=1241,751,48x16 enabled=True
+05:23:21.837 CLICK LegacyMigrationConfirmButton '立即迁移' at 1159,759
+05:23:43.944 AFTER windows: GTBox main=False
+05:23:43.948 AFTER legacyExists=False targetExists=True
+05:23:44.005 TARGET format=gtbox-translation version=1 gameId=r119b-legacy-fixture-0001 targetLang=zh-CN segments=0
+05:23:44.977 cleanup own pid=3804 alive=False

@@ -96,6 +96,11 @@ public static class JsTemplateExtractor
     private static readonly Regex PlayerFieldContextRx = new(
         @"(?:(?:^|[{,(\[])\s*(?:title|text|note|label|objective|subtitle|hint|description|desc|caption|message|prompt|question|tip|journal|entry|summary|speaker)\s*:\s*(?:[A-Za-z_$][\w$]*\s*=>\s*)?$" +
         @"|\.(?:title|textContent|innerText|label|placeholder)\s*=\s*$)", RegexOptions.Compiled);
+    // R119：玩家文案调用（对话气泡/toast/选项/旁白）附近窗口；短骨架只在调用窗口内、且不混用“嵌套模板+普通字符串”条件分支时放宽。
+    private static readonly Regex PlayerCallContextRx = new(
+        @"(?:_say|_toast|_ask|_announce|_bubble\w*|\.say|\.toast|\.announce)\s*\(", RegexOptions.Compiled);
+    // 开发者菜单/调试函数（如 devSeason）里的 toast 不算玩家玩法文案。
+    private static readonly Regex DevContextRx = new(@"\bdev[A-Z]\w*\s*\(", RegexOptions.Compiled);
     // 收集器 push 的放宽只用于自然语言短句；开发/解析诊断用词仍拒绝，避免把日志当玩家文案。
     private static readonly Regex NonPlayerPushTextRx = new(
         @"\b(?:malformed|invalid|ignored|unexpected|unrecognized|unsupported|deprecated|warning|error|failed|failure|corrupt(?:ed)?|missing|unknown|not\s+found|must\s+be|should\s+be|is\s+not|not\s+an?|dropped|skipped|renamed" +
@@ -213,7 +218,14 @@ public static class JsTemplateExtractor
             if (tpl.LiteralChunks.Any(c => c.Contains('⟦') || c.Contains('⟧'))) { stats.RejectedCodeLike++; continue; }
             bool pushDiagText = insidePush && NonPlayerPushTextRx.IsMatch(normalized);
             bool pushPlayer = insidePush && !pushDiagText;
-            bool playerShort = playerField && tpl.NestingDepth == 0;
+            // R119：对话/toast/选项调用附近的短骨架解除 ≥2 词限制；若表达式把嵌套反引号模板与普通字符串分支混在同一个三元里
+            // （如 `name ? \`dear ${name}\` : "friend"`），捕获值会是未翻译的普通字符串，继续按旧规则跳过（自测5保持）。
+            var callContextBefore = ContextBefore(js, tpl.Start, 320);
+            bool playerCall = tpl.NestingDepth == 0
+                && IsInsidePlayerCallArgument(callContextBefore)
+                && !DevContextRx.IsMatch(callContextBefore)
+                && !HasQuotedBranchWithNestedTemplate(tpl.Expressions);
+            bool playerShort = (playerField || playerCall) && tpl.NestingDepth == 0;
             if (topLevelPureStatic && (!pushPlayer || !StartsLowercasePhrase(normalized)))
             {
                 // 纯静态只补旧静态提取覆盖不到的小写玩家短语（pi 物品说明等）；大写句/标题仍交旧静态提取，避免重复。
@@ -223,7 +235,9 @@ public static class JsTemplateExtractor
             // R118：外层表达式里含嵌套反引号模板时，排除占位符后的 literal 骨架需 >=2 个自然词；
             // 仅在玩家字段上下文（title:/text:/note:/... 或 x=>）才允许短骨架保留（如技能标题 `${r.name} — Lv ${i}${i>=qc?` MAX`:``}`），
             // 旧的 `_say(Hello ${cond?`dear`:...}!)` 短骨架行为保持不变（自测5仍排除）。
-            if (hasNested && CountTemplateWords(tpl) < 2 && !playerShort)
+            // 纯占位外层（literal 骨架 0 个自然词，如 `_say(`${cond?\`Yes\`:\`No\`}`)`）仍按旧规则跳过并计入 RejectedNested，
+            // 其内层模板已独立提取（R115 测试 10/12 统计口径保持）；只有至少 1 个 literal 词的短骨架才借玩家上下文保留。
+            if (hasNested && CountTemplateWords(tpl) < 2 && !(playerShort && CountTemplateWords(tpl) >= 1))
             {
                 stats.RejectedNested++;
                 stats.NestedTemplateExpressionsSkipped++;
@@ -244,7 +258,7 @@ public static class JsTemplateExtractor
             string? reject = null;
             if (normalized.Length < 3) reject = "short";
             else if (HtmlTagRx.IsMatch(rawTemplate.Replace("\\<", "<"))) reject = "html";
-            else reject = LooksCodeLike(normalized, rawTemplate, expressions, playerField);
+            else reject = LooksCodeLike(normalized, rawTemplate, expressions, playerField || playerCall);
             if (reject is not null)
             {
                 if (reject == "short") stats.RejectedTooShort++;
@@ -343,6 +357,45 @@ public static class JsTemplateExtractor
         return i < s.Length && char.IsLower(s[i]);
     }
 
+    /// <summary>contextBefore 末尾是否仍在最近一次玩家文案调用（_say/_toast/_ask/.say 等）的实参中（括号尚未闭合）。</summary>
+    private static bool IsInsidePlayerCallArgument(string contextBefore)
+    {
+        int searchEnd = contextBefore.Length;
+        while (searchEnd > 0)
+        {
+            Match? last = null;
+            foreach (Match m in PlayerCallContextRx.Matches(contextBefore.Substring(0, searchEnd))) last = m;
+            if (last is null) return false;
+            int open = last.Index + last.Length - 1; // 指向 '('
+            int balance = 1;
+            for (int i = open + 1; i < contextBefore.Length; i++)
+            {
+                char c = contextBefore[i];
+                if (c == '(') balance++;
+                else if (c == ')')
+                {
+                    balance--;
+                    if (balance == 0) break;
+                }
+            }
+            // 最近一次玩家调用在模板开始前仍未闭合 → 模板位于其参数内；否则它在调用外（即使窗口内更早处出现过 _toast/_say）。
+            return balance > 0;
+        }
+        return false;
+    }
+
+    /// <summary>表达式含反引号模板，且在模板之外仍有 ' 或 " 普通字符串分支（避免只保留半英文占位外层）。</summary>
+    private static bool HasQuotedBranchWithNestedTemplate(List<string> expressions)
+    {
+        foreach (var expr in expressions)
+        {
+            if (!expr.Contains('`')) continue;
+            var stripped = Regex.Replace(expr, @"`(?:\\.|[^`\\])*`", "``");
+            if (stripped.Contains('"') || stripped.Contains('\'')) return true;
+        }
+        return false;
+    }
+
     private static int CountTemplateWords(JsTemplateLiteral tpl)
     {
         int count = 0;
@@ -370,7 +423,9 @@ public static class JsTemplateExtractor
         if (!hasSpace && !relaxedTrailingLabel && (plainTrim.Contains('-') || plainTrim.Contains(':') || plainTrim.Contains('_') || plainTrim.Contains('/') || plainTrim.Contains('.') || IdentifierShapeRx.IsMatch(plainTrim))) return "identifier";
         if (!hasSpace && plainTrim.Any(ch => "×·|—–−%".Contains(ch)) && WordRx.Matches(plainTrim).Count < 2) return "identifier";
         // 只含少量代码式标点的 minified 片段：至少要有自然词间空格，否则多半是表达式/属性拼接。
-        if (!hasSpace && !relaxedTrailingLabel) return "nospace";
+        // R119：玩家调用里的单词+标点+占位符短句（如 `upgraded! ⟦1⟧`）去标记后只剩一个 token，按玩家上下文放行。
+        bool relaxedSingleWord = relaxedLabel && MarkerRx.IsMatch(template) && plainTrim.Any(char.IsLetter);
+        if (!hasSpace && !relaxedTrailingLabel && !relaxedSingleWord) return "nospace";
         // 明确的数据路径/变量命名值（例如 "low", "rain", "en-US"）且无任何句子籽。
         if (!relaxedLabel && plain.Trim().EndsWith(':')) return "labelkey";
         return null;

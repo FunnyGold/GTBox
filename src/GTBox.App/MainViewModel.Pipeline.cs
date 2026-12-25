@@ -153,7 +153,7 @@ public partial class MainViewModel
         if (SelectedGame is null)
         {
             step3.Label = "运行";
-            step3.ToolTip = "选中游戏后会显示对应的运行方式（注入 / 嵌入 / 不支持）";
+            step3.ToolTip = "选中游戏后会显示对应的运行（注入 / 嵌入 / 不支持）";
         }
         else
         {

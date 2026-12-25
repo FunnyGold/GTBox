@@ -330,6 +330,47 @@ function translateDomText(env, text) {
   return node.nodeValue;
 }
 
+function makeLuminatiEnv() {
+  const env = makeEnv({ withEngine: false });
+  const doc = env.document;
+  let open = true;
+  let children = [];
+  const luEl = {
+    get innerText() { return children.map((c) => c.nodeType === 3 ? c.nodeValue : c.textContent).join(''); },
+    get textContent() { return this.innerText; },
+    getBoundingClientRect: () => ({ left: 100, top: 100, width: 480, height: 160 })
+  };
+  const makeEl = (tag) => {
+    const el = {
+      tagName: tag, nodeType: 1, id: '', className: '', style: {}, children: [], textContent: '', parent: null,
+      appendChild(child) { child.parent = el; el.children.push(child); return child; },
+      remove() { if (el.parent && el.parent.children) { const i = el.parent.children.indexOf(el); if (i >= 0) el.parent.children.splice(i, 1); } el.parent = null; },
+      getBoundingClientRect() { return { left: 8, top: 8, width: Math.max(140, String(el.textContent || '').length * 14), height: 130 }; },
+      attachShadow() { const root = { children: [], appendChild(child) { child.parent = root; root.children.push(child); return child; } }; el.shadowRoot = root; return root; }
+    };
+    return el;
+  };
+  const docEl = { nodeType: 1, children: [], appendChild(c) { c.parent = docEl; docEl.children.push(c); return c; } };
+  doc.documentElement = docEl;
+  doc.createElement = makeEl;
+  doc.querySelector = (sel) => open && String(sel).includes('lu-dialog') ? luEl : null;
+  env.__setDialogText = (text) => {
+    children = [];
+    for (const ch of String(text)) {
+      if (ch === ' ' || ch === '\n') children.push({ nodeType: 3, nodeValue: ch, textContent: ch });
+      else children.push({ nodeType: 1, className: 'lu-c', textContent: ch });
+    }
+  };
+  env.__setDialogOpen = (on) => { open = !!on; };
+  env.__typewriterHost = () => docEl.children.find((c) => c.id === '__gtbox_type_overlay') || null;
+  env.__typewriterBox = () => { const h = env.__typewriterHost(); if (!h) return null; const root = h.shadowRoot || h; return root.children[0] || null; };
+  env.__typewriterText = () => { const b = env.__typewriterBox(); return b ? b.textContent : null; };
+  env.__typewriterVisible = () => { const b = env.__typewriterBox(); return !!(b && b.style.display !== 'none' && b.textContent); };
+  env.__tickOverlay = () => { const t = [...env.__intervals.values()].find((x) => x.ms === 1500); if (!t) return false; t.fn(); return true; };
+  env.__setDialogText('');
+  return env;
+}
+
 test('R110 前导装饰：▶ 目标整句剥离后按同一词典翻译并保留符号', () => {
   const env = makeEnv();
   const dict = { 'Go inside the house and meet Claire.': '进屋去见克莱尔。' };
@@ -1265,6 +1306,110 @@ test('R118b 相邻占位非空+模板大小写不敏感+捕获大写词形回退
   const unknown = translateDomText(env, 'UNKNOWN — LV 1');
   assert.equal(unknown, 'UNKNOWN — 1 级', '未知捕获保持原始大小写原文：' + unknown);
   assert.ok(!/[⟦⟧]/.test(a + b + c + d + unknown));
+});
+
+const R119_TEMPLATES = [
+  { original: 'Bag (⟦0⟧/10 kinds) · Windmill feed: ⟦1⟧ sacks, ⟦2⟧ bales', translated: '背包（⟦0⟧/10 种）· 风车饲料：⟦1⟧ 袋，⟦2⟧ 捆' },
+  { original: 'Seeds: ⟦0⟧', translated: '种子：⟦0⟧' }
+];
+const R119_DICT = {
+  'Your bag is empty.': '你的背包是空的。',
+  'Turnip': '芜菁', 'Potato': '土豆', 'Egg': '鸡蛋',
+  'Go inside the house and meet Claire.': '进屋去见克莱尔。'
+};
+const R119_BAG_ZH = '背包（0/10 种）· 风车饲料：5 袋，0 捆\n种子：芜菁 ×6, 土豆 ×4\n你的背包是空的。';
+
+test('R119 逐字多行对话overlay：整段分行同一翻译链（Bag模板+Seeds模板+列表捕获+词典）', () => {
+  const env = makeLuminatiEnv();
+  env.__setDialogText('Bag (0/10 kinds) · Windmill feed: 5 sacks, 0 bales\nSeeds: Turnip ×6, Potato ×4\nYour bag is empty.');
+  assert.equal(run(env, R119_DICT, false, R119_DICT, R119_TEMPLATES), 'ok');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterVisible(), true, 'overlay应可见');
+  assert.equal(env.__typewriterText(), R119_BAG_ZH);
+  assert.ok(!/[A-Za-z]{2,}/.test(env.__typewriterText()), 'overlay不得残留英文模板关键：' + env.__typewriterText());
+  let s = stats(env);
+  assert.equal(s.typewriterHits, 1);
+  assert.equal(s.hits, 1, 'overlay一次新文本只计一次hits，不因多行重复');
+  assert.equal(s.templateHits, 2, 'Bag/Seeds两条模板各一次，嵌套列表不得重复计templateHits');
+});
+
+test('R119 列表捕获：多段名称×数量全命中/单段Egg×数量/含未知名称整值保持原/普通非列表不误伤', () => {
+  const env = makeLuminatiEnv();
+  env.__setDialogText('Seeds: Turnip ×6, Potato ×4');
+  assert.equal(run(env, R119_DICT, false, R119_DICT, R119_TEMPLATES), 'ok');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterText(), '种子：芜菁 ×6, 土豆 ×4');
+  let s = stats(env);
+  assert.equal(s.typewriterHits, 1);
+  assert.equal(s.templateHits, 1, '列表名称查词不得重复计模板命中');
+  // 单段（真实背包一种种子时）：形状严格匹配 Name ×N，Egg→鸡蛋。
+  env.__setDialogText('Seeds: Egg ×2');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterText(), '种子：鸡蛋 ×2');
+  s = stats(env);
+  assert.equal(s.typewriterHits, 2);
+  // 全段必须命中：未知名称整值保持原文（外层模板仍显示，捕获不乱翻）。
+  env.__setDialogText('Seeds: Turnip ×6, Mystery ×2');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterText(), '种子：Turnip ×6, Mystery ×2');
+  // 普通非列表（无 × 形状）不被当列表翻译，保留捕获原文；不误伤普通句子。
+  env.__setDialogText('Seeds: Turnip, Potato');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterText(), '种子：Turnip, Potato');
+});
+
+test('R119 overlay换句/关闭隐藏/禁用重开恢复/未知多行拒绝/前导▶多行保留', () => {
+  const env = makeLuminatiEnv();
+  env.__setDialogText('Bag (0/10 kinds) · Windmill feed: 5 sacks, 0 bales\nSeeds: Turnip ×6, Potato ×4\nYour bag is empty.');
+  assert.equal(run(env, R119_DICT, false, R119_DICT, R119_TEMPLATES), 'ok');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterText(), R119_BAG_ZH);
+  assert.equal(stats(env).typewriterHits, 1);
+  // 换句更新：同overlay，文本/计数更新。
+  env.__setDialogText('Your bag is empty.');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterText(), '你的背包是空的。');
+  assert.equal(stats(env).typewriterHits, 2);
+  // 关闭隐藏（typeKey清空）；重新打开同文本作为新文本计typewriterHits+1。
+  env.__setDialogOpen(false);
+  env.__tickOverlay();
+  assert.equal(env.__typewriterVisible(), false);
+  env.__setDialogOpen(true);
+  env.__tickOverlay();
+  assert.equal(env.__typewriterVisible(), true);
+  assert.equal(env.__typewriterText(), '你的背包是空的。');
+  assert.equal(stats(env).typewriterHits, 3);
+  // 禁用隐藏，重开同文本恢复且不重复计typewriterHits/hits。
+  env.__gtboxSetEnabled(false);
+  assert.equal(env.__typewriterVisible(), false);
+  env.__gtboxSetEnabled(true);
+  assert.equal(env.__typewriterVisible(), true);
+  assert.equal(env.__typewriterText(), '你的背包是空的。');
+  assert.equal(stats(env).typewriterHits, 3);
+  // 未知实质行存在→整段overlay放弃（不显示部分翻译）。
+  env.__setDialogText('Bag (0/10 kinds) · Windmill feed: 5 sacks, 0 bales\nMystery phrase here');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterVisible(), false);
+  // 前导▶与多行排版保留。
+  env.__setDialogText('▶ Go inside the house and meet Claire.\nYour bag is empty.');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterVisible(), true);
+  assert.equal(env.__typewriterText(), '▶ 进屋去见克莱尔。\n你的背包是空的。');
+});
+
+test('R119 overlay重注入清空旧host/禁用恢复不残留旧译文', () => {
+  const env = makeLuminatiEnv();
+  env.__setDialogText('Your bag is empty.');
+  assert.equal(run(env, R119_DICT, false, R119_DICT, R119_TEMPLATES), 'ok');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterVisible(), true);
+  assert.ok(env.__typewriterHost());
+  // 新注入空词典/空模板：旧host移除，新脚本无译文不创建旧中文overlay。
+  assert.equal(run(env, {}, false, {}, []), 'ok');
+  env.__tickOverlay();
+  assert.equal(env.__typewriterVisible(), false);
+  assert.equal(env.__typewriterHost(), null, '旧__gtbox_type_overlay必须remove且新脚本不留下残留');
+  assert.equal(stats(env).typewriterHits, 0);
 });
 
 const failed = results.filter((r) => !r.ok);

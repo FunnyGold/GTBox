@@ -1,0 +1,30 @@
+﻿04:35:14.181 R119 start Hversioncheck H=1.87.86+8aac7262c70084a7e9e85d35fb3026373a2b4108 SHA=2AD9633C57B93D632A7888F444A4E387F3D2D94E3F06D5AB7A0A12B591D07A51 data=H:\File\DeepSeek\gtbox-audit-20261224\r119-items-dialogue\work\data
+04:35:18.104 H PID=14896 main=0x3F0164
+04:35:21.872 click game entry 'Sunmeadow Ranch-win32-x64' rect=662,434,245x21
+04:35:24.720 after select status=[LibraryTranslationFileStatusText=自动读取：Sunmeadow Ranch-win32-x64.zh-CN.gtbproj · 16829/16829]
+04:35:24.731 click 运行方式… aid=RunModeButton rect=700,651,75x36
+04:35:25.437 RunModeDialog title='选择运行方式 · Sunmeadow Ranch-win32-x64' hwnd=0xE108C2
+04:35:26.701 clicked 启动游戏后附加运行 + 以所选方式运行
+04:35:27.233 overlay ms=523 rect=1842,54,64,44
+04:35:27.787 game launched ms=1081 PID=18756 port=62581 cmd="E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch.exe" --remote-debugging-port=62581
+04:35:28.104 STATE saved hostPid=14896 gamePid=18756 port=62581 (left running)
+04:50:58.755 R119 start Hversioncheck H=1.87.86+8aac7262c70084a7e9e85d35fb3026373a2b4108 SHA=2AD9633C57B93D632A7888F444A4E387F3D2D94E3F06D5AB7A0A12B591D07A51 data=H:\File\DeepSeek\gtbox-audit-20261224\r119-items-dialogue\work\data
+04:51:02.848 H PID=2348 main=0x1A07C0
+04:51:06.713 click game entry 'Sunmeadow Ranch-win32-x64' rect=662,434,245x21
+04:51:09.557 after select status=[LibraryTranslationFileStatusText=自动读取：Sunmeadow Ranch-win32-x64.zh-CN.gtbproj · 16829/16829]
+04:51:09.570 click 运行方式… aid=RunModeButton rect=700,651,75x36
+04:51:10.432 RunModeDialog title='选择运行方式 · Sunmeadow Ranch-win32-x64' hwnd=0x38078C
+04:51:11.677 clicked 启动游戏后附加运行 + 以所选方式运行
+04:51:12.344 overlay ms=659 rect=1842,54,64,44
+04:51:13.010 game launched ms=1328 PID=5776 port=64415 cmd="E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch.exe" --remote-debugging-port=64415
+04:51:13.331 STATE saved hostPid=2348 gamePid=5776 port=64415 (left running)
+04:58:21.044 R119 start Hversioncheck H=1.87.86+8aac7262c70084a7e9e85d35fb3026373a2b4108 SHA=2AD9633C57B93D632A7888F444A4E387F3D2D94E3F06D5AB7A0A12B591D07A51 data=H:\File\DeepSeek\gtbox-audit-20261224\r119-items-dialogue\work\data
+04:58:24.729 H PID=5896 main=0x1B07C0
+04:58:28.532 click game entry 'Sunmeadow Ranch-win32-x64' rect=662,434,245x21
+04:58:31.414 after select status=[LibraryTranslationFileStatusText=自动读取：Sunmeadow Ranch-win32-x64.zh-CN.gtbproj · 16843/16843]
+04:58:31.425 click 运行方式… aid=RunModeButton rect=700,651,75x36
+04:58:32.111 RunModeDialog title='选择运行方式 · Sunmeadow Ranch-win32-x64' hwnd=0x1003E0
+04:58:33.355 clicked 启动游戏后附加运行 + 以所选方式运行
+04:58:34.065 overlay ms=702 rect=1842,54,64,44
+04:58:34.734 game launched ms=1375 PID=13184 port=49958 cmd="E:\Other\Game\F95Zon\玩一半\Sunmeadow Ranch-win32-x64\Sunmeadow Ranch.exe" --remote-debugging-port=49958
+04:58:35.041 STATE saved hostPid=5896 gamePid=13184 port=49958 (left running)

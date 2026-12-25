@@ -348,10 +348,32 @@ const translatedOwned = new WeakMap();
   // 只供捕获回填/保守复合段使用：不调用 translateText，不进入 R110 片段兜底/DOM，不增加 templateHits。
   const MAX_TEMPLATE_DEPTH = 3;
   const templateActive = new Set();
+  // R119：模板捕获的“名称 ×数量”列表（例如 Seeds: ⟦0⟧ 捕获 Turnip ×6, Potato ×4）。
+  // 形状严格：整体按 ", " 分段，每段必须完全匹配 ^(.+?)\s*×\s*(\d+)$；名称只走直接词典/词形/有界模板，
+  // 任一名未命中或未变化则整值放弃（返回 null），不把普通句子/英文逗号句误当列表。
+  const translateNameQuantityList = (text, depth) => {
+    if (!text || !text.includes('×') || (depth || 0) > MAX_TEMPLATE_DEPTH) return null;
+    const pieces = text.includes(', ') ? text.split(', ') : [text];
+    const out = [];
+    for (const piece of pieces) {
+      const m = /^(.+?)\s*×\s*(\d+)$/.exec(piece.trim());
+      if (!m) return null;
+      const name = m[1].trim();
+      if (!name || !/[A-Za-z]{2,}/.test(name)) return null;
+      const nh = translateDirectOrTemplate(name, (depth || 0) + 1);
+      if (nh === null || nh === name) return null;
+      out.push(nh + ' ×' + m[2]);
+    }
+    return out.length > 0 ? out.join(', ') : null;
+  };
   const translateDirectOrTemplate = (text, depth) => {
     if (!text || !text.trim()) return null;
     const sk = norm(text);
     if (!sk) return null;
+    if (text.includes('×')) {
+      const listHit = translateNameQuantityList(text, depth || 0);
+      if (listHit !== null) return listHit;
+    }
     const skLow = sk.toLowerCase();
     const titleWords = sk.split(' ').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w).join(' ');
     const caseForms = [sk, skLow, sk.charAt(0).toUpperCase() + sk.slice(1).toLowerCase(), sk.toUpperCase(), titleWords];
@@ -869,15 +891,72 @@ stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
     box.style.left = Math.max(8, left) + 'px';
     box.style.top = Math.max(8, top) + 'px';
   };
+  // R119：逐字/多行对话框统一翻译能力。单行仍走 translateText 全链；多行先尝试整段整句/模板/复合，
+  // 未中则逐行调用同一 translateText（空行/纯数字符号保留）；所有含拉丁实质行必须真的译出且至少一行变化。
+  // 不修改 lu-c spans/推进；结果只写自己的 Shadow DOM overlay。
+  const typeOverlayCache = new Map();
+  const translateTypewriterWhole = (raw) => {
+    const rawTrim = raw.trim();
+    const k = norm(rawTrim);
+    if (!k) return null;
+    const direct = dict[k];
+    if (direct !== undefined) return direct;
+    const skLow = k.toLowerCase();
+    const weak = weakDict[skLow];
+    if (weak !== undefined) return weak;
+    const trimmedWeak = skLow.replace(/[\s:：!！?？.。,，]+$/, '');
+    if (trimmedWeak !== skLow && weakDict[trimmedWeak] !== undefined) return weakDict[trimmedWeak];
+    const tpl = matchTemplate(k, 0);
+    if (tpl !== null) { stats.templateHits++; return tpl; }
+    const comp = translateCompositeSegments(rawTrim);
+    if (comp !== null) { stats.compositeHits++; return comp; }
+    return null;
+  };
+  const translateTypewriterRaw = (raw) => {
+    if (!raw || !raw.trim()) return null;
+    if (typeOverlayCache.has(raw)) return typeOverlayCache.get(raw);
+    let out = null;
+    try {
+      if (!raw.includes('\n')) {
+        out = translateText(raw);
+      } else {
+        const whole = translateTypewriterWhole(raw);
+        if (whole !== null) out = whole;
+        else {
+          const parts = raw.split(/(\r?\n)/);
+          let ok = true, changed = false;
+          for (let i = 0; i < parts.length; i += 2) {
+            const line = parts[i];
+            const trimmed = line.trim();
+            if (!trimmed) { parts[i] = line; continue; }
+            if (!/[A-Za-z]{2,}/.test(trimmed)) { parts[i] = line; continue; }
+            const hit = translateText(trimmed);
+            if (hit === null || hit.trim() === trimmed) { ok = false; break; }
+            parts[i] = hit;
+            changed = true;
+          }
+          if (ok && changed) out = parts.join('');
+        }
+      }
+    } catch (e) { out = null; }
+    if (typeOverlayCache.size >= 200) typeOverlayCache.clear();
+    typeOverlayCache.set(raw, out);
+    return out;
+  };
   const updateTypeOverlay = () => {
     try {
       if (!stats.enabled) { if (typeBox) typeBox.style.display = 'none'; return; }
       const el = document.querySelector('#luminati-ui .lu-dialog.is-open .lu-dialog__text');
       if (!el) { hideTypeOverlay(); return; }
       const raw = (el.innerText || el.textContent || '').trim();
-      const key = norm(raw);
-      const h = key ? dict[key] : undefined;
-      if (!h) { hideTypeOverlay(); return; }
+      if (!raw) { hideTypeOverlay(); return; }
+      const key = raw;
+      if (typeKey === key && typeBox && typeBox.style.display !== 'none' && typeBox.textContent) {
+        placeTypeOverlay(typeBox, el);
+        return;
+      }
+      const h = translateTypewriterRaw(raw);
+      if (h === null || !String(h).trim()) { hideTypeOverlay(); return; }
       const box = ensureTypeOverlay();
       if (!box) return;
       if (typeKey !== key || box.style.display === 'none' || !box.textContent) {

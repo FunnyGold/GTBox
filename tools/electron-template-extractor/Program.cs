@@ -306,6 +306,22 @@ static int RunSelfTests()
         "上下文外短代码仍拒绝（无 static-template/Now/At Lv/技能标题泄漏）",
         System.Text.Json.JsonSerializer.Serialize(r21.Candidates) + " " + System.Text.Json.JsonSerializer.Serialize(r21.Stats));
 
+    // 22) R119 玩家调用（_toast/_say 参数内）短骨架：upgraded! + 可选后缀、Missing: 句恢复；内层文案仍独立提取。
+    var js22 = "this.sys._toast(`${Ks[a].name} upgraded! ${o.text}${a===`field`?` The new plots are ready the next time you come to the farm.`:``}`);\n_say(`Missing: ${items.join(`, `)}.`);";
+    var r22 = JsTemplateExtractor.Extract(js22, "t22.js");
+    Check(r22.Candidates.Any(c => c.Kind == "dynamic-template" && c.Template == "⟦0⟧ upgraded! ⟦1⟧⟦2⟧" && c.PlaceholderCount == 3)
+        && r22.Candidates.Any(c => c.Kind == "nested-static" && c.Template == "The new plots are ready the next time you come to the farm.")
+        && r22.Candidates.Any(c => c.Kind == "dynamic-template" && c.Template == "Missing: ⟦0⟧." && c.Expressions.Count == 1),
+        "R119 玩家调用短骨架：upgraded! 可选后缀 + Missing: 句恢复",
+        System.Text.Json.JsonSerializer.Serialize(r22.Candidates));
+
+    // 23) R119 调用参数边界：调用已闭合/开发函数 devSeason 附近的 key 不被放宽；混合普通字符串分支的 _say 短骨架仍排除（test5）。
+    var js23 = "this._toast(`Done.`);\nconst key=`fish-start:${id}`;\ndevSeason(e){this._toast(`Season look: ${t}${e<0?` (calendar)`:` (preset)`}`)}";
+    var r23 = JsTemplateExtractor.Extract(js23, "t23.js");
+    Check(r23.Candidates.All(c => c.Template != "fish-start:⟦0⟧" && c.Template != "Season look: ⟦0⟧⟦1⟧"),
+        "R119 调用边界/开发函数不放宽（fish-start key、Season look 仍拒绝）",
+        System.Text.Json.JsonSerializer.Serialize(r23.Candidates));
+
     Console.WriteLine($"M1 extractor self-test: {passed}/{total} PASS");
     return passed == total ? 0 : 1;
 }

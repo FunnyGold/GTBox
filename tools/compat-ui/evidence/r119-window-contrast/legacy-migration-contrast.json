@@ -1,0 +1,973 @@
+{
+ "label": "legacy-migration",
+ "image": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\evidence\\legacy-migration.png",
+ "imageSize": [
+  820,
+  560
+ ],
+ "uiaOrigin": [
+  550,
+  260
+ ],
+ "method": "bg=most frequent color in UIA rect; fg=max-contrast color with count>=3 vs bg; WCAG 2.x relative luminance",
+ "counts": {
+  "texts": 12,
+  "below45": 2,
+  "radios": 0
+ },
+ "texts": [
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "LEGACY PROJECTS · 旧翻译工程迁移",
+   "enabled": true,
+   "rect": [
+    597,
+    326,
+    726,
+    13
+   ],
+   "relRect": [
+    47,
+    66,
+    726,
+    13
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 8412,
+   "pixels": 9438,
+   "fg": "#C8251C",
+   "fgCount": 154,
+   "ratio": 4.87,
+   "rawExtreme": "#C8251C",
+   "rawRatio": 4.87,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 8412,
+     "ratio": 1.0
+    },
+    {
+     "color": "#C8251C",
+     "count": 154,
+     "ratio": 4.87
+    },
+    {
+     "color": "#D1251C",
+     "count": 48,
+     "ratio": 4.56
+    },
+    {
+     "color": "#F5EEA3",
+     "count": 46,
+     "ratio": 1.03
+    },
+    {
+     "color": "#CD91BE",
+     "count": 32,
+     "ratio": 2.17
+    },
+    {
+     "color": "#D1AEE0",
+     "count": 24,
+     "ratio": 1.68
+    },
+    {
+     "color": "#E79448",
+     "count": 23,
+     "ratio": 2.08
+    },
+    {
+     "color": "#DDDAE0",
+     "count": 22,
+     "ratio": 1.2
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "发现 GTBox 数据目录里的旧翻译工程。迁移会把完整工程复制到各游戏根目录 .gtbproj，校验通过后删除 GTBox 本地旧工程；缓存/TM/备份后续另行处理。\n点「暂不迁移」不会移动/删除任何文件，本次启动仍可读取旧工程。",
+   "enabled": true,
+   "rect": [
+    597,
+    347,
+    726,
+    46
+   ],
+   "relRect": [
+    47,
+    87,
+    726,
+    46
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 25477,
+   "pixels": 33396,
+   "fg": "#6E6758",
+   "fgCount": 1542,
+   "ratio": 4.86,
+   "rawExtreme": "#6E6758",
+   "rawRatio": 4.86,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 25477,
+     "ratio": 1.0
+    },
+    {
+     "color": "#6E6758",
+     "count": 1542,
+     "ratio": 4.86
+    },
+    {
+     "color": "#F5B784",
+     "count": 150,
+     "ratio": 1.52
+    },
+    {
+     "color": "#F5EECE",
+     "count": 130,
+     "ratio": 1.01
+    },
+    {
+     "color": "#83A4C1",
+     "count": 128,
+     "ratio": 2.26
+    },
+    {
+     "color": "#A9CDE0",
+     "count": 124,
+     "ratio": 1.46
+    },
+    {
+     "color": "#ADD2E0",
+     "count": 122,
+     "ratio": 1.39
+    },
+    {
+     "color": "#F5EEC0",
+     "count": 121,
+     "ratio": 1.02
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "InterdimensionalTFRogueWIN（1dd9ce06a7471ba463f85e74f94e5038） · 121 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\1dd9ce06a7471ba463f85e74f94e5038.project.json\n目标：E:\\Other\\Game\\F95Zon\\未玩\\InterdimensionalTFRogueWIN\\InterdimensionalTFRogueWIN.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    409,
+    865,
+    49
+   ],
+   "relRect": [
+    54,
+    149,
+    865,
+    49
+   ],
+   "bg": "#FFFFFF",
+   "bgCount": 24259,
+   "pixels": 37534,
+   "fg": "#100D0A",
+   "fgCount": 8,
+   "ratio": 19.37,
+   "rawExtreme": "#100D0A",
+   "rawRatio": 19.37,
+   "top": [
+    {
+     "color": "#FFFFFF",
+     "count": 24259,
+     "ratio": 1.0
+    },
+    {
+     "color": "#F5EEE0",
+     "count": 1764,
+     "ratio": 1.15
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 1201,
+     "ratio": 1.17
+    },
+    {
+     "color": "#E9F0F9",
+     "count": 483,
+     "ratio": 1.15
+    },
+    {
+     "color": "#FFFFFB",
+     "count": 461,
+     "ratio": 1.0
+    },
+    {
+     "color": "#EFEEF5",
+     "count": 457,
+     "ratio": 1.15
+    },
+    {
+     "color": "#F2F0F5",
+     "count": 447,
+     "ratio": 1.13
+    },
+    {
+     "color": "#F7F2F6",
+     "count": 438,
+     "ratio": 1.11
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "[RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0（3e180a949533165d386fd64f7f50a1bf） · 17595 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\3e180a949533165d386fd64f7f50a1bf.project.json\n目标：E:\\Other\\Game\\RPG\\[RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0\\[RPG.AI汉化.NTR] 樱子被夺走的故事 - 桜子寝取られ譚 Ver2.0.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    462,
+    991,
+    50
+   ],
+   "relRect": [
+    54,
+    202,
+    991,
+    50
+   ],
+   "bg": "#FFFFFF",
+   "bgCount": 22897,
+   "pixels": 38300,
+   "fg": "#0F0D0A",
+   "fgCount": 5,
+   "ratio": 19.4,
+   "rawExtreme": "#0F0D0A",
+   "rawRatio": 19.4,
+   "top": [
+    {
+     "color": "#FFFFFF",
+     "count": 22897,
+     "ratio": 1.0
+    },
+    {
+     "color": "#F5EEE0",
+     "count": 1800,
+     "ratio": 1.15
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 1732,
+     "ratio": 1.17
+    },
+    {
+     "color": "#EFF8FF",
+     "count": 449,
+     "ratio": 1.07
+    },
+    {
+     "color": "#EBF2FB",
+     "count": 368,
+     "ratio": 1.13
+    },
+    {
+     "color": "#FFFFF9",
+     "count": 302,
+     "ratio": 1.0
+    },
+    {
+     "color": "#2C3546",
+     "count": 300,
+     "ratio": 12.32
+    },
+    {
+     "color": "#FFFFFB",
+     "count": 273,
+     "ratio": 1.0
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "sayoko（5a40c9f25950cfa0fbe0c312696b343d） · 64285 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\5a40c9f25950cfa0fbe0c312696b343d.project.json\n目标：E:\\Other\\Game\\F95Zon\\玩一半\\sayoko\\sayoko.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    516,
+    860,
+    49
+   ],
+   "relRect": [
+    54,
+    256,
+    860,
+    49
+   ],
+   "bg": "#FFFFFF",
+   "bgCount": 26605,
+   "pixels": 37534,
+   "fg": "#17140F",
+   "fgCount": 196,
+   "ratio": 18.37,
+   "rawExtreme": "#17140F",
+   "rawRatio": 18.37,
+   "top": [
+    {
+     "color": "#FFFFFF",
+     "count": 26605,
+     "ratio": 1.0
+    },
+    {
+     "color": "#F5EEE0",
+     "count": 1764,
+     "ratio": 1.15
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 1043,
+     "ratio": 1.17
+    },
+    {
+     "color": "#F7F2F6",
+     "count": 360,
+     "ratio": 1.11
+    },
+    {
+     "color": "#EBF2FB",
+     "count": 336,
+     "ratio": 1.13
+    },
+    {
+     "color": "#FFFFF9",
+     "count": 333,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFFB",
+     "count": 326,
+     "ratio": 1.0
+    },
+    {
+     "color": "#E9F0F9",
+     "count": 322,
+     "ratio": 1.15
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "seeds-of-chaos-0.4.16-pc（61551092ca8fa3dbc1cc2c2d9efacf20） · 99261 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\61551092ca8fa3dbc1cc2c2d9efacf20.project.json\n目标：E:\\Other\\Game\\F95Zon\\玩一半\\seeds-of-chaos-0.4.16-pc\\seeds-of-chaos-0.4.16-pc.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    569,
+    857,
+    50
+   ],
+   "relRect": [
+    54,
+    309,
+    857,
+    50
+   ],
+   "bg": "#FFFFFF",
+   "bgCount": 25739,
+   "pixels": 38300,
+   "fg": "#17140F",
+   "fgCount": 200,
+   "ratio": 18.37,
+   "rawExtreme": "#17140F",
+   "rawRatio": 18.37,
+   "top": [
+    {
+     "color": "#FFFFFF",
+     "count": 25739,
+     "ratio": 1.0
+    },
+    {
+     "color": "#F5EEE0",
+     "count": 1800,
+     "ratio": 1.15
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 1130,
+     "ratio": 1.17
+    },
+    {
+     "color": "#FFFFFB",
+     "count": 307,
+     "ratio": 1.0
+    },
+    {
+     "color": "#EAF1FA",
+     "count": 236,
+     "ratio": 1.14
+    },
+    {
+     "color": "#EBF2FB",
+     "count": 232,
+     "ratio": 1.13
+    },
+    {
+     "color": "#FFFFF9",
+     "count": 230,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFFC",
+     "count": 223,
+     "ratio": 1.0
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "Ashfall RPG v0.6.4（6491e4d96d1e22c555b4f48249b057c3） · 16838 条 · 已译 16838\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\6491e4d96d1e22c555b4f48249b057c3.project.json\n目标：E:\\Other\\Game\\F95Zon\\未玩\\Ashfall RPG v0.6.4\\Ashfall RPG v0.6.4.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    623,
+    869,
+    49
+   ],
+   "relRect": [
+    54,
+    363,
+    869,
+    49
+   ],
+   "bg": "#FFFFFF",
+   "bgCount": 25617,
+   "pixels": 37534,
+   "fg": "#17140F",
+   "fgCount": 196,
+   "ratio": 18.37,
+   "rawExtreme": "#17140F",
+   "rawRatio": 18.37,
+   "top": [
+    {
+     "color": "#FFFFFF",
+     "count": 25617,
+     "ratio": 1.0
+    },
+    {
+     "color": "#F5EEE0",
+     "count": 1764,
+     "ratio": 1.15
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 1135,
+     "ratio": 1.17
+    },
+    {
+     "color": "#F2F0F5",
+     "count": 396,
+     "ratio": 1.13
+    },
+    {
+     "color": "#EFF8FF",
+     "count": 387,
+     "ratio": 1.07
+    },
+    {
+     "color": "#E9F0F9",
+     "count": 381,
+     "ratio": 1.15
+    },
+    {
+     "color": "#F7F2F6",
+     "count": 379,
+     "ratio": 1.11
+    },
+    {
+     "color": "#EBF2FB",
+     "count": 374,
+     "ratio": 1.13
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "[RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo（64a5a8b20954bd7abece605a7d2fad04） · 6610 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\64a5a8b20954bd7abece605a7d2fad04.project.json\n目标：E:\\Other\\Game\\合集\\New\\[RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo\\[RPG.官中] 种付勇者传2 種付け勇者伝2 官方中文版demo.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    676,
+    970,
+    50
+   ],
+   "relRect": [
+    54,
+    416,
+    970,
+    50
+   ],
+   "bg": "#FFFFFF",
+   "bgCount": 23085,
+   "pixels": 38300,
+   "fg": "#17140F",
+   "fgCount": 200,
+   "ratio": 18.37,
+   "rawExtreme": "#17140F",
+   "rawRatio": 18.37,
+   "top": [
+    {
+     "color": "#FFFFFF",
+     "count": 23085,
+     "ratio": 1.0
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 2168,
+     "ratio": 1.17
+    },
+    {
+     "color": "#F5EEE0",
+     "count": 1800,
+     "ratio": 1.15
+    },
+    {
+     "color": "#EFF8FF",
+     "count": 284,
+     "ratio": 1.07
+    },
+    {
+     "color": "#E9F0F9",
+     "count": 264,
+     "ratio": 1.15
+    },
+    {
+     "color": "#FFFFFE",
+     "count": 263,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFF9",
+     "count": 237,
+     "ratio": 1.0
+    },
+    {
+     "color": "#EBF2FB",
+     "count": 231,
+     "ratio": 1.13
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "ZombieSurvivalGame-v0.2-windows（71c57b6b6f33306bbe375e278dc30685） · 0 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\71c57b6b6f33306bbe375e278dc30685.project.json\n目标：E:\\Other\\Game\\F95Zon\\未玩\\ZombieSurvivalGame-v0.2-windows\\ZombieSurvivalGame-v0.2-windows.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    730,
+    870,
+    49
+   ],
+   "relRect": [
+    54,
+    470,
+    870,
+    49
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 22897,
+   "pixels": 37534,
+   "fg": "#17140F",
+   "fgCount": 879,
+   "ratio": 15.91,
+   "rawExtreme": "#17140F",
+   "rawRatio": 15.91,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 22897,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFFF",
+     "count": 5772,
+     "ratio": 1.15
+    },
+    {
+     "color": "#2C3546",
+     "count": 3042,
+     "ratio": 10.67
+    },
+    {
+     "color": "#DDDDDD",
+     "count": 2804,
+     "ratio": 1.18
+    },
+    {
+     "color": "#17140F",
+     "count": 879,
+     "ratio": 15.91
+    },
+    {
+     "color": "#707070",
+     "count": 460,
+     "ratio": 4.29
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 269,
+     "ratio": 1.02
+    },
+    {
+     "color": "#F0F0F0",
+     "count": 64,
+     "ratio": 1.01
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "鬼父～愛娘強制発情～（75de7c43a9a686438e59bc6f0e13e039） · 11517 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-window-contrast\\work\\data\\projects\\75de7c43a9a686438e59bc6f0e13e039.project.json\n目标：E:\\Other\\Game\\RPG\\[RPG.汉化] 鬼父\\鬼父～愛娘強制発情～\\鬼父～愛娘強制発情～.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    783,
+    866,
+    50
+   ],
+   "relRect": [
+    54,
+    523,
+    866,
+    50
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 19708,
+   "pixels": 28342,
+   "fg": "#17140F",
+   "fgCount": 2256,
+   "ratio": 15.91,
+   "rawExtreme": "#17140F",
+   "rawRatio": 15.91,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 19708,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 2256,
+     "ratio": 15.91
+    },
+    {
+     "color": "#706C64",
+     "count": 274,
+     "ratio": 4.53
+    },
+    {
+     "color": "#6F6A62",
+     "count": 257,
+     "ratio": 4.65
+    },
+    {
+     "color": "#6B675F",
+     "count": 256,
+     "ratio": 4.88
+    },
+    {
+     "color": "#706B63",
+     "count": 237,
+     "ratio": 4.58
+    },
+    {
+     "color": "#69655D",
+     "count": 236,
+     "ratio": 5.02
+    },
+    {
+     "color": "#6C6860",
+     "count": 220,
+     "ratio": 4.8
+    }
+   ]
+  },
+  {
+   "type": "Button",
+   "aid": "LegacyMigrationConfirmButton",
+   "name": "立即迁移",
+   "enabled": true,
+   "rect": [
+    1111,
+    756,
+    96,
+    21
+   ],
+   "relRect": [
+    561,
+    496,
+    96,
+    21
+   ],
+   "bg": "#DDDDDD",
+   "bgCount": 1396,
+   "pixels": 2016,
+   "fg": "#707070",
+   "fgCount": 230,
+   "ratio": 3.65,
+   "rawExtreme": "#707070",
+   "rawRatio": 3.65,
+   "top": [
+    {
+     "color": "#DDDDDD",
+     "count": 1396,
+     "ratio": 1.0
+    },
+    {
+     "color": "#707070",
+     "count": 230,
+     "ratio": 3.65
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 80,
+     "ratio": 1.16
+    },
+    {
+     "color": "#DDDDEB",
+     "count": 33,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E6E3DD",
+     "count": 24,
+     "ratio": 1.06
+    },
+    {
+     "color": "#E4DDDD",
+     "count": 22,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E1DDDD",
+     "count": 21,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E1E9F3",
+     "count": 20,
+     "ratio": 1.11
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "立即迁移",
+   "enabled": true,
+   "rect": [
+    1133,
+    758,
+    52,
+    17
+   ],
+   "relRect": [
+    583,
+    498,
+    52,
+    17
+   ],
+   "bg": "#DDDDDD",
+   "bgCount": 494,
+   "pixels": 884,
+   "fg": "#E9EDF5",
+   "fgCount": 80,
+   "ratio": 1.16,
+   "rawExtreme": "#E9EDF5",
+   "rawRatio": 1.16,
+   "top": [
+    {
+     "color": "#DDDDDD",
+     "count": 494,
+     "ratio": 1.0
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 80,
+     "ratio": 1.16
+    },
+    {
+     "color": "#DDDDEB",
+     "count": 33,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E6E3DD",
+     "count": 24,
+     "ratio": 1.06
+    },
+    {
+     "color": "#E4DDDD",
+     "count": 22,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E1DDDD",
+     "count": 21,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E1E9F3",
+     "count": 20,
+     "ratio": 1.11
+    },
+    {
+     "color": "#DDDDE6",
+     "count": 17,
+     "ratio": 1.01
+    }
+   ]
+  },
+  {
+   "type": "Button",
+   "aid": "LegacyMigrationCancelButton",
+   "name": "暂不迁移",
+   "enabled": true,
+   "rect": [
+    1217,
+    756,
+    96,
+    21
+   ],
+   "relRect": [
+    667,
+    496,
+    96,
+    21
+   ],
+   "bg": "#DDDDDD",
+   "bgCount": 1408,
+   "pixels": 2016,
+   "fg": "#707070",
+   "fgCount": 230,
+   "ratio": 3.65,
+   "rawExtreme": "#707070",
+   "rawRatio": 3.65,
+   "top": [
+    {
+     "color": "#DDDDDD",
+     "count": 1408,
+     "ratio": 1.0
+    },
+    {
+     "color": "#707070",
+     "count": 230,
+     "ratio": 3.65
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 97,
+     "ratio": 1.16
+    },
+    {
+     "color": "#E1DDDD",
+     "count": 37,
+     "ratio": 1.01
+    },
+    {
+     "color": "#DDDDEB",
+     "count": 24,
+     "ratio": 1.01
+    },
+    {
+     "color": "#DDDDE6",
+     "count": 22,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E7ECEF",
+     "count": 21,
+     "ratio": 1.14
+    },
+    {
+     "color": "#E4EAF5",
+     "count": 15,
+     "ratio": 1.12
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "暂不迁移",
+   "enabled": true,
+   "rect": [
+    1239,
+    758,
+    52,
+    17
+   ],
+   "relRect": [
+    689,
+    498,
+    52,
+    17
+   ],
+   "bg": "#DDDDDD",
+   "bgCount": 507,
+   "pixels": 884,
+   "fg": "#E9EDF5",
+   "fgCount": 97,
+   "ratio": 1.16,
+   "rawExtreme": "#E9EDF5",
+   "rawRatio": 1.16,
+   "top": [
+    {
+     "color": "#DDDDDD",
+     "count": 507,
+     "ratio": 1.0
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 97,
+     "ratio": 1.16
+    },
+    {
+     "color": "#E1DDDD",
+     "count": 37,
+     "ratio": 1.01
+    },
+    {
+     "color": "#DDDDEB",
+     "count": 24,
+     "ratio": 1.01
+    },
+    {
+     "color": "#DDDDE6",
+     "count": 21,
+     "ratio": 1.01
+    },
+    {
+     "color": "#E7ECEF",
+     "count": 21,
+     "ratio": 1.14
+    },
+    {
+     "color": "#E4EAF5",
+     "count": 15,
+     "ratio": 1.12
+    },
+    {
+     "color": "#E6E3DD",
+     "count": 14,
+     "ratio": 1.06
+    }
+   ]
+  }
+ ],
+ "radioIndicators": []
+}

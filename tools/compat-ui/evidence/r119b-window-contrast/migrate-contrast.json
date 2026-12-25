@@ -1,0 +1,497 @@
+{
+ "label": "legacy-migrate",
+ "image": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119b-window-contrast\\evidence\\migrate.png",
+ "imageSize": [
+  820,
+  560
+ ],
+ "uiaOrigin": [
+  550,
+  260
+ ],
+ "method": "bg=most frequent color in UIA rect; fg=max-contrast color with count>=3 vs bg; WCAG 2.x relative luminance",
+ "counts": {
+  "texts": 5,
+  "below45": 0,
+  "radios": 0
+ },
+ "texts": [
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "LEGACY PROJECTS · 旧翻译工程迁移",
+   "enabled": true,
+   "rect": [
+    597,
+    326,
+    726,
+    13
+   ],
+   "relRect": [
+    47,
+    66,
+    726,
+    13
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 8412,
+   "pixels": 9438,
+   "fg": "#C8251C",
+   "fgCount": 154,
+   "ratio": 4.87,
+   "rawExtreme": "#C8251C",
+   "rawRatio": 4.87,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 8412,
+     "ratio": 1.0
+    },
+    {
+     "color": "#C8251C",
+     "count": 154,
+     "ratio": 4.87
+    },
+    {
+     "color": "#D1251C",
+     "count": 48,
+     "ratio": 4.56
+    },
+    {
+     "color": "#F5EEA3",
+     "count": 46,
+     "ratio": 1.03
+    },
+    {
+     "color": "#CD91BE",
+     "count": 32,
+     "ratio": 2.17
+    },
+    {
+     "color": "#D1AEE0",
+     "count": 24,
+     "ratio": 1.68
+    },
+    {
+     "color": "#E79448",
+     "count": 23,
+     "ratio": 2.08
+    },
+    {
+     "color": "#DDDAE0",
+     "count": 22,
+     "ratio": 1.2
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "发现 GTBox 数据目录里的旧翻译工程。迁移会把完整工程复制到各游戏根目录 .gtbproj，校验通过后删除 GTBox 本地旧工程；缓存/TM/备份后续另行处理。\n点「暂不迁移」不会移动/删除任何文件，本次启动仍可读取旧工程。",
+   "enabled": true,
+   "rect": [
+    597,
+    347,
+    726,
+    46
+   ],
+   "relRect": [
+    47,
+    87,
+    726,
+    46
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 25477,
+   "pixels": 33396,
+   "fg": "#6E6758",
+   "fgCount": 1542,
+   "ratio": 4.86,
+   "rawExtreme": "#6E6758",
+   "rawRatio": 4.86,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 25477,
+     "ratio": 1.0
+    },
+    {
+     "color": "#6E6758",
+     "count": 1542,
+     "ratio": 4.86
+    },
+    {
+     "color": "#F5B784",
+     "count": 150,
+     "ratio": 1.52
+    },
+    {
+     "color": "#F5EECE",
+     "count": 130,
+     "ratio": 1.01
+    },
+    {
+     "color": "#83A4C1",
+     "count": 128,
+     "ratio": 2.26
+    },
+    {
+     "color": "#A9CDE0",
+     "count": 124,
+     "ratio": 1.46
+    },
+    {
+     "color": "#ADD2E0",
+     "count": 122,
+     "ratio": 1.39
+    },
+    {
+     "color": "#F5EEC0",
+     "count": 121,
+     "ratio": 1.02
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "R119b迁移夹具（r119b-legacy-fixture-0001） · 0 条 · 已译 0\n旧：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119b-window-contrast\\work\\data\\projects\\r119b-legacy-fixture-0001.project.json\n目标：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119b-window-contrast\\work\\fakegame\\R119b迁移夹具.zh-CN.gtbproj",
+   "enabled": true,
+   "rect": [
+    604,
+    409,
+    800,
+    49
+   ],
+   "relRect": [
+    54,
+    149,
+    800,
+    49
+   ],
+   "bg": "#FFFFFF",
+   "bgCount": 25128,
+   "pixels": 37534,
+   "fg": "#0E0E10",
+   "fgCount": 53,
+   "ratio": 19.28,
+   "rawExtreme": "#0E0E10",
+   "rawRatio": 19.28,
+   "top": [
+    {
+     "color": "#FFFFFF",
+     "count": 25128,
+     "ratio": 1.0
+    },
+    {
+     "color": "#F5EEE0",
+     "count": 1764,
+     "ratio": 1.15
+    },
+    {
+     "color": "#E9EDF5",
+     "count": 1142,
+     "ratio": 1.17
+    },
+    {
+     "color": "#FFFFFE",
+     "count": 302,
+     "ratio": 1.0
+    },
+    {
+     "color": "#EFEEF5",
+     "count": 280,
+     "ratio": 1.15
+    },
+    {
+     "color": "#E9EFF8",
+     "count": 265,
+     "ratio": 1.16
+    },
+    {
+     "color": "#E9F0F9",
+     "count": 258,
+     "ratio": 1.15
+    },
+    {
+     "color": "#F2F0F5",
+     "count": 248,
+     "ratio": 1.13
+    }
+   ]
+  },
+  {
+   "type": "Button",
+   "aid": "LegacyMigrationConfirmButton",
+   "name": "立即迁移",
+   "enabled": true,
+   "rect": [
+    1111,
+    741,
+    96,
+    36
+   ],
+   "relRect": [
+    561,
+    481,
+    96,
+    36
+   ],
+   "bg": "#C8251C",
+   "bgCount": 3089,
+   "pixels": 3456,
+   "fg": "#FFFFFF",
+   "fgCount": 99,
+   "ratio": 5.62,
+   "rawExtreme": "#FFFFFF",
+   "rawRatio": 5.62,
+   "top": [
+    {
+     "color": "#C8251C",
+     "count": 3089,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFFF",
+     "count": 99,
+     "ratio": 5.62
+    },
+    {
+     "color": "#FBFFFF",
+     "count": 27,
+     "ratio": 5.58
+    },
+    {
+     "color": "#C879C6",
+     "count": 25,
+     "ratio": 1.87
+    },
+    {
+     "color": "#F7A91C",
+     "count": 24,
+     "ratio": 2.85
+    },
+    {
+     "color": "#FFFFDD",
+     "count": 22,
+     "ratio": 5.51
+    },
+    {
+     "color": "#F1791C",
+     "count": 22,
+     "ratio": 2.0
+    },
+    {
+     "color": "#FFFFEF",
+     "count": 21,
+     "ratio": 5.57
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "立即迁移",
+   "enabled": true,
+   "rect": [
+    1135,
+    751,
+    48,
+    16
+   ],
+   "relRect": [
+    585,
+    491,
+    48,
+    16
+   ],
+   "bg": "#C8251C",
+   "bgCount": 401,
+   "pixels": 768,
+   "fg": "#FFFFFF",
+   "fgCount": 99,
+   "ratio": 5.62,
+   "rawExtreme": "#FFFFFF",
+   "rawRatio": 5.62,
+   "top": [
+    {
+     "color": "#C8251C",
+     "count": 401,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFFF",
+     "count": 99,
+     "ratio": 5.62
+    },
+    {
+     "color": "#FBFFFF",
+     "count": 27,
+     "ratio": 5.58
+    },
+    {
+     "color": "#C879C6",
+     "count": 25,
+     "ratio": 1.87
+    },
+    {
+     "color": "#F7A91C",
+     "count": 24,
+     "ratio": 2.85
+    },
+    {
+     "color": "#FFFFDD",
+     "count": 22,
+     "ratio": 5.51
+    },
+    {
+     "color": "#F1791C",
+     "count": 22,
+     "ratio": 2.0
+    },
+    {
+     "color": "#FFFFEF",
+     "count": 21,
+     "ratio": 5.57
+    }
+   ]
+  },
+  {
+   "type": "Button",
+   "aid": "LegacyMigrationCancelButton",
+   "name": "暂不迁移",
+   "enabled": true,
+   "rect": [
+    1217,
+    741,
+    96,
+    36
+   ],
+   "relRect": [
+    667,
+    481,
+    96,
+    36
+   ],
+   "bg": "#F0E7D5",
+   "bgCount": 2587,
+   "pixels": 3456,
+   "fg": "#2E2A24",
+   "fgCount": 621,
+   "ratio": 11.61,
+   "rawExtreme": "#2E2A24",
+   "rawRatio": 11.61,
+   "top": [
+    {
+     "color": "#F0E7D5",
+     "count": 2587,
+     "ratio": 1.0
+    },
+    {
+     "color": "#2E2A24",
+     "count": 621,
+     "ratio": 11.61
+    },
+    {
+     "color": "#5693B9",
+     "count": 20,
+     "ratio": 2.73
+    },
+    {
+     "color": "#562A24",
+     "count": 18,
+     "ratio": 9.76
+    },
+    {
+     "color": "#F0C888",
+     "count": 17,
+     "ratio": 1.28
+    },
+    {
+     "color": "#2E2A4A",
+     "count": 15,
+     "ratio": 11.06
+    },
+    {
+     "color": "#99C8D5",
+     "count": 15,
+     "ratio": 1.48
+    },
+    {
+     "color": "#995224",
+     "count": 15,
+     "ratio": 4.77
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "暂不迁移",
+   "enabled": true,
+   "rect": [
+    1241,
+    751,
+    48,
+    16
+   ],
+   "relRect": [
+    691,
+    491,
+    48,
+    16
+   ],
+   "bg": "#F0E7D5",
+   "bgCount": 412,
+   "pixels": 768,
+   "fg": "#2E2A24",
+   "fgCount": 109,
+   "ratio": 11.61,
+   "rawExtreme": "#2E2A24",
+   "rawRatio": 11.61,
+   "top": [
+    {
+     "color": "#F0E7D5",
+     "count": 412,
+     "ratio": 1.0
+    },
+    {
+     "color": "#2E2A24",
+     "count": 109,
+     "ratio": 11.61
+    },
+    {
+     "color": "#5693B9",
+     "count": 20,
+     "ratio": 2.73
+    },
+    {
+     "color": "#562A24",
+     "count": 18,
+     "ratio": 9.76
+    },
+    {
+     "color": "#F0C888",
+     "count": 17,
+     "ratio": 1.28
+    },
+    {
+     "color": "#2E2A4A",
+     "count": 15,
+     "ratio": 11.06
+    },
+    {
+     "color": "#99C8D5",
+     "count": 15,
+     "ratio": 1.48
+    },
+    {
+     "color": "#995224",
+     "count": 15,
+     "ratio": 4.77
+    }
+   ]
+  }
+ ],
+ "radioIndicators": []
+}

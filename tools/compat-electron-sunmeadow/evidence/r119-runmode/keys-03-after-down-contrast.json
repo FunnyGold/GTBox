@@ -1,0 +1,1633 @@
+{
+ "label": "keys-down",
+ "image": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r119-runmode\\evidence\\keys-03-after-down.png",
+ "imageSize": [
+  840,
+  730
+ ],
+ "uiaOrigin": [
+  540,
+  175
+ ],
+ "method": "bg=most frequent color in UIA rect; fg=max-contrast color with count>=3 vs bg; WCAG 2.x relative luminance",
+ "counts": {
+  "texts": 15,
+  "below45": 0,
+  "radios": 3
+ },
+ "texts": [
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "RUN · 运行",
+   "enabled": true,
+   "rect": [
+    595,
+    249,
+    730,
+    14
+   ],
+   "relRect": [
+    55,
+    74,
+    730,
+    14
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 9886,
+   "pixels": 10220,
+   "fg": "#C8251C",
+   "fgCount": 68,
+   "ratio": 4.87,
+   "rawExtreme": "#C8251C",
+   "rawRatio": 4.87,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 9886,
+     "ratio": 1.0
+    },
+    {
+     "color": "#C8251C",
+     "count": 68,
+     "ratio": 4.87
+    },
+    {
+     "color": "#D7251C",
+     "count": 22,
+     "ratio": 4.36
+    },
+    {
+     "color": "#ED893C",
+     "count": 21,
+     "ratio": 2.21
+    },
+    {
+     "color": "#D7ABE0",
+     "count": 20,
+     "ratio": 1.69
+    },
+    {
+     "color": "#CF89BF",
+     "count": 20,
+     "ratio": 2.28
+    },
+    {
+     "color": "#F5EE9F",
+     "count": 19,
+     "ratio": 1.03
+    },
+    {
+     "color": "#F5AB5D",
+     "count": 16,
+     "ratio": 1.67
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "运行 · Sunmeadow Ranch-win32-x64",
+   "enabled": true,
+   "rect": [
+    595,
+    269,
+    730,
+    36
+   ],
+   "relRect": [
+    55,
+    94,
+    730,
+    36
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 21465,
+   "pixels": 26280,
+   "fg": "#17140F",
+   "fgCount": 2631,
+   "ratio": 15.91,
+   "rawExtreme": "#17140F",
+   "rawRatio": 15.91,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 21465,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 2631,
+     "ratio": 15.91
+    },
+    {
+     "color": "#3C140F",
+     "count": 155,
+     "ratio": 14.0
+    },
+    {
+     "color": "#61A5E0",
+     "count": 152,
+     "ratio": 2.28
+    },
+    {
+     "color": "#F5C977",
+     "count": 149,
+     "ratio": 1.35
+    },
+    {
+     "color": "#171455",
+     "count": 149,
+     "ratio": 14.35
+    },
+    {
+     "color": "#ABEEE0",
+     "count": 145,
+     "ratio": 1.13
+    },
+    {
+     "color": "#86380F",
+     "count": 142,
+     "ratio": 7.03
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "不修改游戏文件；运行时译文仅在本次运行生效。",
+   "enabled": true,
+   "rect": [
+    595,
+    312,
+    730,
+    22
+   ],
+   "relRect": [
+    55,
+    137,
+    730,
+    22
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 14172,
+   "pixels": 16060,
+   "fg": "#3A3428",
+   "fgCount": 375,
+   "ratio": 10.69,
+   "rawExtreme": "#3A3428",
+   "rawRatio": 10.69,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 14172,
+     "ratio": 1.0
+    },
+    {
+     "color": "#3A3428",
+     "count": 375,
+     "ratio": 10.69
+    },
+    {
+     "color": "#5991C1",
+     "count": 106,
+     "ratio": 2.91
+    },
+    {
+     "color": "#B7EEE0",
+     "count": 104,
+     "ratio": 1.11
+    },
+    {
+     "color": "#D59146",
+     "count": 98,
+     "ratio": 2.28
+    },
+    {
+     "color": "#D5EEE0",
+     "count": 95,
+     "ratio": 1.06
+    },
+    {
+     "color": "#F5EEA3",
+     "count": 94,
+     "ratio": 1.03
+    },
+    {
+     "color": "#F5B065",
+     "count": 91,
+     "ratio": 1.61
+    }
+   ]
+  },
+  {
+   "type": "RadioButton",
+   "aid": "RunModeEmbedButton",
+   "name": "嵌入模式",
+   "enabled": false,
+   "rect": [
+    608,
+    358,
+    690,
+    40
+   ],
+   "relRect": [
+    68,
+    183,
+    690,
+    40
+   ],
+   "bg": "#F0E8D9",
+   "bgCount": 22582,
+   "pixels": 27600,
+   "fg": "#7A1A13",
+   "fgCount": 77,
+   "ratio": 8.69,
+   "rawExtreme": "#7A1A13",
+   "rawRatio": 8.69,
+   "top": [
+    {
+     "color": "#F0E8D9",
+     "count": 22582,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFF9EC",
+     "count": 2904,
+     "ratio": 1.16
+    },
+    {
+     "color": "#FFF1E8",
+     "count": 632,
+     "ratio": 1.1
+    },
+    {
+     "color": "#453E32",
+     "count": 224,
+     "ratio": 8.68
+    },
+    {
+     "color": "#F8F1E3",
+     "count": 215,
+     "ratio": 1.08
+    },
+    {
+     "color": "#8F1D15",
+     "count": 122,
+     "ratio": 7.33
+    },
+    {
+     "color": "#7A1A13",
+     "count": 77,
+     "ratio": 8.69
+    },
+    {
+     "color": "#5C5446",
+     "count": 53,
+     "ratio": 6.14
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "1. 嵌入模式",
+   "enabled": false,
+   "rect": [
+    646,
+    368,
+    84,
+    21
+   ],
+   "relRect": [
+    106,
+    193,
+    84,
+    21
+   ],
+   "bg": "#F0E8D9",
+   "bgCount": 1112,
+   "pixels": 1764,
+   "fg": "#453E32",
+   "fgCount": 224,
+   "ratio": 8.68,
+   "rawExtreme": "#453E32",
+   "rawRatio": 8.68,
+   "top": [
+    {
+     "color": "#F0E8D9",
+     "count": 1112,
+     "ratio": 1.0
+    },
+    {
+     "color": "#453E32",
+     "count": 224,
+     "ratio": 8.68
+    },
+    {
+     "color": "#B77732",
+     "count": 42,
+     "ratio": 3.03
+    },
+    {
+     "color": "#9A5A32",
+     "count": 37,
+     "ratio": 4.44
+    },
+    {
+     "color": "#7EAFD9",
+     "count": 36,
+     "ratio": 1.91
+    },
+    {
+     "color": "#F0E8BD",
+     "count": 33,
+     "ratio": 1.02
+    },
+    {
+     "color": "#4577A1",
+     "count": 28,
+     "ratio": 3.91
+    },
+    {
+     "color": "#D3934E",
+     "count": 25,
+     "ratio": 2.14
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "在 GTBox 窗口内运行游戏并做运行时注入；不写回游戏文件。",
+   "enabled": true,
+   "rect": [
+    644,
+    401,
+    654,
+    21
+   ],
+   "relRect": [
+    104,
+    226,
+    654,
+    21
+   ],
+   "bg": "#FFF9EC",
+   "bgCount": 11369,
+   "pixels": 13734,
+   "fg": "#453E32",
+   "fgCount": 496,
+   "ratio": 10.07,
+   "rawExtreme": "#453E32",
+   "rawRatio": 10.07,
+   "top": [
+    {
+     "color": "#FFF9EC",
+     "count": 11369,
+     "ratio": 1.0
+    },
+    {
+     "color": "#453E32",
+     "count": 496,
+     "ratio": 10.07
+    },
+    {
+     "color": "#649BCD",
+     "count": 145,
+     "ratio": 2.81
+    },
+    {
+     "color": "#E09B51",
+     "count": 126,
+     "ratio": 2.23
+    },
+    {
+     "color": "#457CAE",
+     "count": 117,
+     "ratio": 4.22
+    },
+    {
+     "color": "#C1F9EC",
+     "count": 117,
+     "ratio": 1.11
+    },
+    {
+     "color": "#FFF9AE",
+     "count": 110,
+     "ratio": 1.03
+    },
+    {
+     "color": "#FFBB70",
+     "count": 109,
+     "ratio": 1.59
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "禁用原因：Electron 独立窗口引擎不支持嵌入 GTBox 窗口；请选择「启动游戏后附加运行」或「仅打开游戏」",
+   "enabled": true,
+   "rect": [
+    644,
+    427,
+    654,
+    42
+   ],
+   "relRect": [
+    104,
+    252,
+    654,
+    42
+   ],
+   "bg": "#FFF9EC",
+   "bgCount": 22455,
+   "pixels": 27468,
+   "fg": "#A51F16",
+   "fgCount": 1515,
+   "ratio": 7.13,
+   "rawExtreme": "#A51F16",
+   "rawRatio": 7.13,
+   "top": [
+    {
+     "color": "#FFF9EC",
+     "count": 22455,
+     "ratio": 1.0
+    },
+    {
+     "color": "#A51F16",
+     "count": 1515,
+     "ratio": 7.13
+    },
+    {
+     "color": "#C31F16",
+     "count": 221,
+     "ratio": 5.67
+    },
+    {
+     "color": "#B48CC8",
+     "count": 215,
+     "ratio": 2.66
+    },
+    {
+     "color": "#A51F5D",
+     "count": 208,
+     "ratio": 6.78
+    },
+    {
+     "color": "#E16816",
+     "count": 207,
+     "ratio": 3.23
+    },
+    {
+     "color": "#A568A5",
+     "count": 199,
+     "ratio": 3.91
+    },
+    {
+     "color": "#D24316",
+     "count": 197,
+     "ratio": 4.39
+    }
+   ]
+  },
+  {
+   "type": "RadioButton",
+   "aid": "RunModeLaunchAttachButton",
+   "name": "启动游戏后附加运行",
+   "enabled": true,
+   "rect": [
+    608,
+    500,
+    690,
+    40
+   ],
+   "relRect": [
+    68,
+    325,
+    690,
+    40
+   ],
+   "bg": "#FFF0C8",
+   "bgCount": 22690,
+   "pixels": 27600,
+   "fg": "#17140F",
+   "fgCount": 3412,
+   "ratio": 16.22,
+   "rawExtreme": "#17140F",
+   "rawRatio": 16.22,
+   "top": [
+    {
+     "color": "#FFF0C8",
+     "count": 22690,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 3412,
+     "ratio": 16.22
+    },
+    {
+     "color": "#FFFDF5",
+     "count": 123,
+     "ratio": 1.11
+    },
+    {
+     "color": "#17386B",
+     "count": 98,
+     "ratio": 10.22
+    },
+    {
+     "color": "#64140F",
+     "count": 88,
+     "ratio": 11.25
+    },
+    {
+     "color": "#FFF08A",
+     "count": 77,
+     "ratio": 1.03
+    },
+    {
+     "color": "#D8F0C8",
+     "count": 72,
+     "ratio": 1.08
+    },
+    {
+     "color": "#FFA74D",
+     "count": 70,
+     "ratio": 1.7
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "2. 启动游戏后附加运行",
+   "enabled": true,
+   "rect": [
+    646,
+    510,
+    164,
+    21
+   ],
+   "relRect": [
+    106,
+    335,
+    164,
+    21
+   ],
+   "bg": "#FFF0C8",
+   "bgCount": 1851,
+   "pixels": 3444,
+   "fg": "#17140F",
+   "fgCount": 475,
+   "ratio": 16.22,
+   "rawExtreme": "#17140F",
+   "rawRatio": 16.22,
+   "top": [
+    {
+     "color": "#FFF0C8",
+     "count": 1851,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 475,
+     "ratio": 16.22
+    },
+    {
+     "color": "#17386B",
+     "count": 98,
+     "ratio": 10.22
+    },
+    {
+     "color": "#64140F",
+     "count": 88,
+     "ratio": 11.25
+    },
+    {
+     "color": "#FFF08A",
+     "count": 77,
+     "ratio": 1.03
+    },
+    {
+     "color": "#D8F0C8",
+     "count": 71,
+     "ratio": 1.08
+    },
+    {
+     "color": "#FFA74D",
+     "count": 70,
+     "ratio": 1.7
+    },
+    {
+     "color": "#D8822D",
+     "count": 67,
+     "ratio": 2.59
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "由 GTBox 启动独立游戏窗口，再通过 CDP/运行时附加注入；Electron 会显示始终置顶的 [GT] 工具栏。",
+   "enabled": true,
+   "rect": [
+    644,
+    543,
+    654,
+    21
+   ],
+   "relRect": [
+    104,
+    368,
+    654,
+    21
+   ],
+   "bg": "#FFF9EC",
+   "bgCount": 9844,
+   "pixels": 13734,
+   "fg": "#453E32",
+   "fgCount": 887,
+   "ratio": 10.07,
+   "rawExtreme": "#453E32",
+   "rawRatio": 10.07,
+   "top": [
+    {
+     "color": "#FFF9EC",
+     "count": 9844,
+     "ratio": 1.0
+    },
+    {
+     "color": "#453E32",
+     "count": 887,
+     "ratio": 10.07
+    },
+    {
+     "color": "#E09B51",
+     "count": 242,
+     "ratio": 2.23
+    },
+    {
+     "color": "#649BCD",
+     "count": 210,
+     "ratio": 2.81
+    },
+    {
+     "color": "#C1F9EC",
+     "count": 202,
+     "ratio": 1.11
+    },
+    {
+     "color": "#E0F9EC",
+     "count": 196,
+     "ratio": 1.06
+    },
+    {
+     "color": "#FFF9AE",
+     "count": 186,
+     "ratio": 1.03
+    },
+    {
+     "color": "#FFBB70",
+     "count": 183,
+     "ratio": 1.59
+    }
+   ]
+  },
+  {
+   "type": "RadioButton",
+   "aid": "RunModeLaunchOnlyButton",
+   "name": "仅打开游戏（无注入）",
+   "enabled": true,
+   "rect": [
+    608,
+    595,
+    690,
+    40
+   ],
+   "relRect": [
+    68,
+    420,
+    690,
+    40
+   ],
+   "bg": "#FFF3D6",
+   "bgCount": 21986,
+   "pixels": 27600,
+   "fg": "#17140F",
+   "fgCount": 480,
+   "ratio": 16.66,
+   "rawExtreme": "#17140F",
+   "rawRatio": 16.66,
+   "top": [
+    {
+     "color": "#FFF3D6",
+     "count": 21986,
+     "ratio": 1.0
+    },
+    {
+     "color": "#C8251C",
+     "count": 2884,
+     "ratio": 5.1
+    },
+    {
+     "color": "#807A6B",
+     "count": 912,
+     "ratio": 3.88
+    },
+    {
+     "color": "#17140F",
+     "count": 480,
+     "ratio": 16.66
+    },
+    {
+     "color": "#FFFDF5",
+     "count": 215,
+     "ratio": 1.08
+    },
+    {
+     "color": "#175E94",
+     "count": 75,
+     "ratio": 6.21
+    },
+    {
+     "color": "#B25E0F",
+     "count": 72,
+     "ratio": 4.23
+    },
+    {
+     "color": "#64A9D6",
+     "count": 59,
+     "ratio": 2.33
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "3. 仅打开游戏（无注入）",
+   "enabled": true,
+   "rect": [
+    646,
+    605,
+    180,
+    21
+   ],
+   "relRect": [
+    106,
+    430,
+    180,
+    21
+   ],
+   "bg": "#FFF3D6",
+   "bgCount": 2438,
+   "pixels": 3780,
+   "fg": "#17140F",
+   "fgCount": 427,
+   "ratio": 16.66,
+   "rawExtreme": "#17140F",
+   "rawRatio": 16.66,
+   "top": [
+    {
+     "color": "#FFF3D6",
+     "count": 2438,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 427,
+     "ratio": 16.66
+    },
+    {
+     "color": "#175E94",
+     "count": 75,
+     "ratio": 6.21
+    },
+    {
+     "color": "#B25E0F",
+     "count": 72,
+     "ratio": 4.23
+    },
+    {
+     "color": "#64A9D6",
+     "count": 59,
+     "ratio": 2.33
+    },
+    {
+     "color": "#FFA951",
+     "count": 58,
+     "ratio": 1.72
+    },
+    {
+     "color": "#171430",
+     "count": 57,
+     "ratio": 16.15
+    },
+    {
+     "color": "#8BCDD6",
+     "count": 56,
+     "ratio": 1.61
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "普通启动游戏，不带调试/注入参数，不建宿主、不显示工具栏、不改游戏文件。",
+   "enabled": true,
+   "rect": [
+    644,
+    638,
+    654,
+    21
+   ],
+   "relRect": [
+    104,
+    463,
+    654,
+    21
+   ],
+   "bg": "#FFF9EC",
+   "bgCount": 10779,
+   "pixels": 13734,
+   "fg": "#453E32",
+   "fgCount": 743,
+   "ratio": 10.07,
+   "rawExtreme": "#453E32",
+   "rawRatio": 10.07,
+   "top": [
+    {
+     "color": "#FFF9EC",
+     "count": 10779,
+     "ratio": 1.0
+    },
+    {
+     "color": "#453E32",
+     "count": 743,
+     "ratio": 10.07
+    },
+    {
+     "color": "#649BCD",
+     "count": 152,
+     "ratio": 2.81
+    },
+    {
+     "color": "#C17C32",
+     "count": 148,
+     "ratio": 3.23
+    },
+    {
+     "color": "#FFF9CD",
+     "count": 138,
+     "ratio": 1.02
+    },
+    {
+     "color": "#E0F9EC",
+     "count": 133,
+     "ratio": 1.06
+    },
+    {
+     "color": "#83BBEC",
+     "count": 131,
+     "ratio": 1.95
+    },
+    {
+     "color": "#E09B51",
+     "count": 126,
+     "ratio": 2.23
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "次级入口",
+   "enabled": true,
+   "rect": [
+    595,
+    702,
+    716,
+    14
+   ],
+   "relRect": [
+    55,
+    527,
+    716,
+    14
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 9689,
+   "pixels": 10024,
+   "fg": "#C8251C",
+   "fgCount": 55,
+   "ratio": 4.87,
+   "rawExtreme": "#C8251C",
+   "rawRatio": 4.87,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 9689,
+     "ratio": 1.0
+    },
+    {
+     "color": "#C8251C",
+     "count": 55,
+     "ratio": 4.87
+    },
+    {
+     "color": "#D7ABE0",
+     "count": 30,
+     "ratio": 1.69
+    },
+    {
+     "color": "#D7251C",
+     "count": 21,
+     "ratio": 4.36
+    },
+    {
+     "color": "#F5AB5D",
+     "count": 20,
+     "ratio": 1.67
+    },
+    {
+     "color": "#F5EE9F",
+     "count": 19,
+     "ratio": 1.03
+    },
+    {
+     "color": "#E6EEE0",
+     "count": 17,
+     "ratio": 1.03
+    },
+    {
+     "color": "#C8255D",
+     "count": 16,
+     "ratio": 4.69
+    }
+   ]
+  },
+  {
+   "type": "Button",
+   "aid": "RunModeAttachExistingButton",
+   "name": "附加到已打开的游戏…",
+   "enabled": true,
+   "rect": [
+    595,
+    722,
+    180,
+    40
+   ],
+   "relRect": [
+    55,
+    547,
+    180,
+    40
+   ],
+   "bg": "#EFE6D4",
+   "bgCount": 5037,
+   "pixels": 7200,
+   "fg": "#17140F",
+   "fgCount": 1207,
+   "ratio": 14.82,
+   "rawExtreme": "#17140F",
+   "rawRatio": 14.82,
+   "top": [
+    {
+     "color": "#EFE6D4",
+     "count": 5037,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 1207,
+     "ratio": 14.82
+    },
+    {
+     "color": "#173771",
+     "count": 74,
+     "ratio": 9.3
+    },
+    {
+     "color": "#EFA051",
+     "count": 66,
+     "ratio": 1.73
+    },
+    {
+     "color": "#CBE6D4",
+     "count": 65,
+     "ratio": 1.07
+    },
+    {
+     "color": "#171451",
+     "count": 64,
+     "ratio": 13.49
+    },
+    {
+     "color": "#3B140F",
+     "count": 61,
+     "ratio": 13.1
+    },
+    {
+     "color": "#EFC371",
+     "count": 56,
+     "ratio": 1.33
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "附加到已打开的游戏…",
+   "enabled": true,
+   "rect": [
+    615,
+    732,
+    140,
+    20
+   ],
+   "relRect": [
+    75,
+    557,
+    140,
+    20
+   ],
+   "bg": "#EFE6D4",
+   "bgCount": 1501,
+   "pixels": 2800,
+   "fg": "#17140F",
+   "fgCount": 343,
+   "ratio": 14.82,
+   "rawExtreme": "#17140F",
+   "rawRatio": 14.82,
+   "top": [
+    {
+     "color": "#EFE6D4",
+     "count": 1501,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 343,
+     "ratio": 14.82
+    },
+    {
+     "color": "#173771",
+     "count": 74,
+     "ratio": 9.3
+    },
+    {
+     "color": "#EFA051",
+     "count": 66,
+     "ratio": 1.73
+    },
+    {
+     "color": "#CBE6D4",
+     "count": 65,
+     "ratio": 1.07
+    },
+    {
+     "color": "#171451",
+     "count": 64,
+     "ratio": 13.49
+    },
+    {
+     "color": "#3B140F",
+     "count": 61,
+     "ratio": 13.1
+    },
+    {
+     "color": "#EFC371",
+     "count": 56,
+     "ratio": 1.33
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "只接管已经运行的同款游戏（带调试端口的 Electron / 原生窗口），不重启、不结束原游戏；未检测到实例时明确提示，不自动启动。",
+   "enabled": true,
+   "rect": [
+    595,
+    769,
+    716,
+    42
+   ],
+   "relRect": [
+    55,
+    594,
+    716,
+    42
+   ],
+   "bg": "#F5EEE0",
+   "bgCount": 25445,
+   "pixels": 30072,
+   "fg": "#453E32",
+   "fgCount": 1067,
+   "ratio": 9.15,
+   "rawExtreme": "#453E32",
+   "rawRatio": 9.15,
+   "top": [
+    {
+     "color": "#F5EEE0",
+     "count": 25445,
+     "ratio": 1.0
+    },
+    {
+     "color": "#453E32",
+     "count": 1067,
+     "ratio": 9.15
+    },
+    {
+     "color": "#F5B36C",
+     "count": 236,
+     "ratio": 1.58
+    },
+    {
+     "color": "#D7964F",
+     "count": 235,
+     "ratio": 2.17
+    },
+    {
+     "color": "#D7EEE0",
+     "count": 225,
+     "ratio": 1.06
+    },
+    {
+     "color": "#6296C3",
+     "count": 219,
+     "ratio": 2.73
+    },
+    {
+     "color": "#80B3E0",
+     "count": 218,
+     "ratio": 1.93
+    },
+    {
+     "color": "#4579A6",
+     "count": 215,
+     "ratio": 4.01
+    }
+   ]
+  },
+  {
+   "type": "Button",
+   "aid": "RunModeCancelButton",
+   "name": "取消",
+   "enabled": true,
+   "rect": [
+    1069,
+    818,
+    108,
+    40
+   ],
+   "relRect": [
+    529,
+    643,
+    108,
+    40
+   ],
+   "bg": "#EFE6D4",
+   "bgCount": 3428,
+   "pixels": 4320,
+   "fg": "#17140F",
+   "fgCount": 655,
+   "ratio": 14.82,
+   "rawExtreme": "#17140F",
+   "rawRatio": 14.82,
+   "top": [
+    {
+     "color": "#EFE6D4",
+     "count": 3428,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 655,
+     "ratio": 14.82
+    },
+    {
+     "color": "#3B140F",
+     "count": 26,
+     "ratio": 13.1
+    },
+    {
+     "color": "#EFC371",
+     "count": 25,
+     "ratio": 1.33
+    },
+    {
+     "color": "#173771",
+     "count": 25,
+     "ratio": 9.3
+    },
+    {
+     "color": "#171451",
+     "count": 16,
+     "ratio": 13.49
+    },
+    {
+     "color": "#A7E6D4",
+     "count": 15,
+     "ratio": 1.14
+    },
+    {
+     "color": "#CBE6D4",
+     "count": 14,
+     "ratio": 1.07
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "取消",
+   "enabled": true,
+   "rect": [
+    1109,
+    828,
+    28,
+    20
+   ],
+   "relRect": [
+    569,
+    653,
+    28,
+    20
+   ],
+   "bg": "#EFE6D4",
+   "bgCount": 252,
+   "pixels": 560,
+   "fg": "#17140F",
+   "fgCount": 79,
+   "ratio": 14.82,
+   "rawExtreme": "#17140F",
+   "rawRatio": 14.82,
+   "top": [
+    {
+     "color": "#EFE6D4",
+     "count": 252,
+     "ratio": 1.0
+    },
+    {
+     "color": "#17140F",
+     "count": 79,
+     "ratio": 14.82
+    },
+    {
+     "color": "#3B140F",
+     "count": 26,
+     "ratio": 13.1
+    },
+    {
+     "color": "#EFC371",
+     "count": 25,
+     "ratio": 1.33
+    },
+    {
+     "color": "#173771",
+     "count": 25,
+     "ratio": 9.3
+    },
+    {
+     "color": "#171451",
+     "count": 16,
+     "ratio": 13.49
+    },
+    {
+     "color": "#CBE6D4",
+     "count": 14,
+     "ratio": 1.07
+    },
+    {
+     "color": "#CB7D2F",
+     "count": 11,
+     "ratio": 2.6
+    }
+   ]
+  },
+  {
+   "type": "Button",
+   "aid": "RunModeConfirmButton",
+   "name": "以所选方式运行",
+   "enabled": true,
+   "rect": [
+    1187,
+    818,
+    138,
+    40
+   ],
+   "relRect": [
+    647,
+    643,
+    138,
+    40
+   ],
+   "bg": "#C8251C",
+   "bgCount": 4705,
+   "pixels": 5520,
+   "fg": "#FFFFFF",
+   "fgCount": 260,
+   "ratio": 5.62,
+   "rawExtreme": "#FFFFFF",
+   "rawRatio": 5.62,
+   "top": [
+    {
+     "color": "#C8251C",
+     "count": 4705,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFFF",
+     "count": 260,
+     "ratio": 5.62
+    },
+    {
+     "color": "#FFB668",
+     "count": 47,
+     "ratio": 3.25
+    },
+    {
+     "color": "#C82542",
+     "count": 42,
+     "ratio": 1.02
+    },
+    {
+     "color": "#E4DBFF",
+     "count": 42,
+     "ratio": 4.25
+    },
+    {
+     "color": "#F69242",
+     "count": 39,
+     "ratio": 2.44
+    },
+    {
+     "color": "#E44A1C",
+     "count": 38,
+     "ratio": 1.42
+    },
+    {
+     "color": "#FFFFDA",
+     "count": 37,
+     "ratio": 5.5
+    }
+   ]
+  },
+  {
+   "type": "Text",
+   "aid": "",
+   "name": "以所选方式运行",
+   "enabled": true,
+   "rect": [
+    1207,
+    828,
+    98,
+    20
+   ],
+   "relRect": [
+    667,
+    653,
+    98,
+    20
+   ],
+   "bg": "#C8251C",
+   "bgCount": 1148,
+   "pixels": 1960,
+   "fg": "#FFFFFF",
+   "fgCount": 260,
+   "ratio": 5.62,
+   "rawExtreme": "#FFFFFF",
+   "rawRatio": 5.62,
+   "top": [
+    {
+     "color": "#C8251C",
+     "count": 1148,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFFFF",
+     "count": 260,
+     "ratio": 5.62
+    },
+    {
+     "color": "#FFB668",
+     "count": 47,
+     "ratio": 3.25
+    },
+    {
+     "color": "#C82542",
+     "count": 42,
+     "ratio": 1.02
+    },
+    {
+     "color": "#E4DBFF",
+     "count": 42,
+     "ratio": 4.25
+    },
+    {
+     "color": "#F69242",
+     "count": 39,
+     "ratio": 2.44
+    },
+    {
+     "color": "#FFFFDA",
+     "count": 37,
+     "ratio": 5.5
+    },
+    {
+     "color": "#E44A1C",
+     "count": 37,
+     "ratio": 1.42
+    }
+   ]
+  }
+ ],
+ "radioIndicators": [
+  {
+   "aid": "RunModeEmbedButton",
+   "name": "嵌入模式",
+   "enabled": false,
+   "sampleRect": [
+    68,
+    187,
+    32,
+    32
+   ],
+   "bg": "#F0E8D9",
+   "bgCount": 552,
+   "pixels": 1024,
+   "fg": "#5C5446",
+   "fgCount": 53,
+   "ratio": 6.14,
+   "rawExtreme": "#5C5446",
+   "rawRatio": 6.14,
+   "top": [
+    {
+     "color": "#F0E8D9",
+     "count": 552,
+     "ratio": 1.0
+    },
+    {
+     "color": "#F8F1E3",
+     "count": 215,
+     "ratio": 1.08
+    },
+    {
+     "color": "#FFF9EC",
+     "count": 64,
+     "ratio": 1.16
+    },
+    {
+     "color": "#5C5446",
+     "count": 53,
+     "ratio": 6.14
+    },
+    {
+     "color": "#BAB2A3",
+     "count": 8,
+     "ratio": 1.73
+    },
+    {
+     "color": "#E5DED0",
+     "count": 6,
+     "ratio": 1.1
+    },
+    {
+     "color": "#9B9384",
+     "count": 4,
+     "ratio": 2.5
+    },
+    {
+     "color": "#6F6758",
+     "count": 4,
+     "ratio": 4.59
+    }
+   ]
+  },
+  {
+   "aid": "RunModeLaunchAttachButton",
+   "name": "启动游戏后附加运行",
+   "enabled": true,
+   "sampleRect": [
+    68,
+    329,
+    32,
+    32
+   ],
+   "bg": "#FFF0C8",
+   "bgCount": 552,
+   "pixels": 1024,
+   "fg": "#17140F",
+   "fgCount": 117,
+   "ratio": 16.22,
+   "rawExtreme": "#17140F",
+   "rawRatio": 16.22,
+   "top": [
+    {
+     "color": "#FFF0C8",
+     "count": 552,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFDF5",
+     "count": 123,
+     "ratio": 1.11
+    },
+    {
+     "color": "#17140F",
+     "count": 117,
+     "ratio": 16.22
+    },
+    {
+     "color": "#C8251C",
+     "count": 54,
+     "ratio": 4.96
+    },
+    {
+     "color": "#AA9F84",
+     "count": 8,
+     "ratio": 2.32
+    },
+    {
+     "color": "#FFFDF4",
+     "count": 5,
+     "ratio": 1.11
+    },
+    {
+     "color": "#79725E",
+     "count": 4,
+     "ratio": 4.23
+    },
+    {
+     "color": "#343026",
+     "count": 4,
+     "ratio": 11.62
+    }
+   ]
+  },
+  {
+   "aid": "RunModeLaunchOnlyButton",
+   "name": "仅打开游戏（无注入）",
+   "enabled": true,
+   "sampleRect": [
+    68,
+    424,
+    32,
+    32
+   ],
+   "bg": "#FFF3D6",
+   "bgCount": 530,
+   "pixels": 1024,
+   "fg": "#17140F",
+   "fgCount": 53,
+   "ratio": 16.66,
+   "rawExtreme": "#17140F",
+   "rawRatio": 16.66,
+   "top": [
+    {
+     "color": "#FFF3D6",
+     "count": 530,
+     "ratio": 1.0
+    },
+    {
+     "color": "#FFFDF5",
+     "count": 215,
+     "ratio": 1.08
+    },
+    {
+     "color": "#C8251C",
+     "count": 64,
+     "ratio": 5.1
+    },
+    {
+     "color": "#17140F",
+     "count": 53,
+     "ratio": 16.66
+    },
+    {
+     "color": "#7F796B",
+     "count": 22,
+     "ratio": 3.93
+    },
+    {
+     "color": "#AAA18D",
+     "count": 8,
+     "ratio": 2.32
+    },
+    {
+     "color": "#797364",
+     "count": 4,
+     "ratio": 4.28
+    },
+    {
+     "color": "#343128",
+     "count": 4,
+     "ratio": 11.78
+    }
+   ]
+  }
+ ]
+}

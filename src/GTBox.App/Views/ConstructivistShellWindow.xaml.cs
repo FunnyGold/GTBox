@@ -1429,7 +1429,7 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
             await _vm.AttachRunningGameAsync(card.Game);
     }
 
-    /// <summary>Round109：卡片「运行方式…」→选择弹窗→按独立模式路由（嵌入/启动后附加/仅打开/显式附加已打开）。</summary>
+    /// <summary>卡片「运行」→选择弹窗→按独立模式路由（嵌入/启动后附加/仅打开/显式附加已打开）。</summary>
     private async void OnCardRunModeClick(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: LibraryCard card }) return;
@@ -1448,7 +1448,7 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
                 case GameRunMode.AttachExisting: await _vm.AttachExistingGameAsync(game); break;
             }
         }
-        catch (Exception ex) { ThemedDialog.Error(this, "运行方式执行失败：" + ex.Message); }
+        catch (Exception ex) { ThemedDialog.Error(this, "运行失败：" + ex.Message); }
     }
 
     private void OnCardTranslateClick(object sender, RoutedEventArgs e)

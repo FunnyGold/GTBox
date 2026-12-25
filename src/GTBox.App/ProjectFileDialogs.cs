@@ -10,6 +10,14 @@ namespace GTBox.App;
 
 internal static class ProjectDialogUi
 {
+    private static Brush Hex(string hex) => (Brush)new BrushConverter().ConvertFromString(hex)!;
+    /// <summary>R119b：独立 Window 必须自己合并 Constructivist.xaml，Application 级资源里没有 CButtonPaper/CButtonSignal。</summary>
+    public static void ApplyTheme(Window w)
+    {
+        var uri = new Uri("pack://application:,,,/GTBox;component/Themes/Constructivist.xaml", UriKind.Absolute);
+        if (!w.Resources.MergedDictionaries.Any(d => d.Source == uri))
+            w.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = uri });
+    }
     public static Window Build(string title, double width, double height)
     {
         var w = new Window
@@ -21,8 +29,10 @@ internal static class ProjectDialogUi
         };
         return w;
     }
-    public static Style? PaperButton() => Application.Current?.TryFindResource("CButtonPaper") as Style;
-    public static Style? SignalButton() => Application.Current?.TryFindResource("CButtonSignal") as Style;
+    public static Style? PaperButton(Window? owner = null) =>
+        owner?.TryFindResource("CButtonPaper") as Style ?? Application.Current?.TryFindResource("CButtonPaper") as Style;
+    public static Style? SignalButton(Window? owner = null) =>
+        owner?.TryFindResource("CButtonSignal") as Style ?? Application.Current?.TryFindResource("CButtonSignal") as Style;
     public static Border Card(UIElement child)
     {
         return new Border
@@ -32,10 +42,52 @@ internal static class ProjectDialogUi
             BorderThickness = new Thickness(3), Padding = new Thickness(20, 16, 20, 16), Child = child
         };
     }
-    public static Button Btn(string text, string aid, bool signal = false)
+    public static Button Btn(string text, string aid, bool signal = false, Window? owner = null)
     {
-        var b = new Button { Content = text, Style = signal ? SignalButton() : PaperButton(), MinWidth = 96, Margin = new Thickness(0, 0, 10, 0) };
-        if (signal) b.Foreground = Brushes.White;
+        var style = signal ? SignalButton(owner) : PaperButton(owner);
+        var b = new Button { Content = text, Style = style, MinWidth = 96, Margin = new Thickness(0, 0, 10, 0) };
+        // R119b：与 RunModeDialog.MakeButton 同类根因——Theme.xaml 的隐式 TextBlock 前景 #E9EDF5 会盖过默认按钮内容。
+        // 1) 本地合并 Constructivist 拿到 CButton 模板；2) 无论样式是否命中都落地显式实色；3) 样式仍缺失时用自带模板/文本兜底。
+        // 默认/纸底：纸底 #EFE6D4 + 深字 #17140F；signal 启用：红底 #C8251C + 白字；禁用：纸底深字（不靠灰字/大透明度）。
+        var fallbackText = style is null ? new TextBlock { Text = text, FontWeight = FontWeights.Bold, FontSize = 12 } : null;
+        if (fallbackText is not null) b.Content = fallbackText;
+        void ApplyState()
+        {
+            if (signal && b.IsEnabled)
+            {
+                b.Foreground = Brushes.White; b.Background = Hex("#C8251C"); b.BorderBrush = Hex("#C8251C");
+            }
+            else
+            {
+                b.Foreground = Hex("#17140F"); b.Background = Hex("#EFE6D4"); b.BorderBrush = Hex("#17140F");
+            }
+            if (fallbackText is not null) fallbackText.Foreground = b.Foreground;
+        }
+        if (style is null)
+        {
+            // 极端兜底：主题字典也没加载时，改用自带纸底/信号底模板，避免 WPF 默认 Aero 按钮 + Theme 隐式白字。
+            b.Height = 36; b.MinHeight = 36; b.Padding = new Thickness(14, 0, 14, 0); b.BorderThickness = new Thickness(2);
+            b.FontSize = 12; b.FontWeight = FontWeights.Bold; b.FontFamily = new FontFamily("Microsoft YaHei UI, Microsoft YaHei");
+            b.Cursor = System.Windows.Input.Cursors.Hand;
+            var template = new ControlTemplate(typeof(Button));
+            var border = new FrameworkElementFactory(typeof(Border), "bd");
+            border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
+            border.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));
+            border.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Control.BorderThicknessProperty));
+            border.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
+            var presenter = new FrameworkElementFactory(typeof(ContentPresenter), "Content");
+            presenter.SetValue(ContentPresenter.ContentProperty, new TemplateBindingExtension(ContentControl.ContentProperty));
+            presenter.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+            presenter.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+            border.AppendChild(presenter);
+            template.VisualTree = border;
+            var disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
+            disabled.Setters.Add(new Setter(UIElement.OpacityProperty, 0.84, "bd"));
+            template.Triggers.Add(disabled);
+            b.Template = template;
+        }
+        b.IsEnabledChanged += (_, _) => ApplyState();
+        ApplyState();
         AutomationProperties.SetAutomationId(b, aid);
         AutomationProperties.SetName(b, text);
         return b;
@@ -62,6 +114,7 @@ public sealed class TranslationProjectChoiceDialog : Window
     }
     public TranslationProjectChoiceDialog(GameEntry game, IReadOnlyList<ProjectCandidate> candidates, string? rememberedPath)
     {
+        ProjectDialogUi.ApplyTheme(this);
         Title = "选择翻译工程 · " + game.DisplayTitle;
         Width = 800; Height = 560; MinWidth = 600; MinHeight = 360;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -87,9 +140,9 @@ public sealed class TranslationProjectChoiceDialog : Window
         AutomationProperties.SetName(list, "翻译工程候选列表");
         Grid.SetRow(list, 2); inner.Children.Add(list);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var use = ProjectDialogUi.Btn("使用所选", "TranslationFileUseSelectedButton", signal: true);
-        var other = ProjectDialogUi.Btn("手动选择其他文件…", "TranslationFilePickOtherButton");
-        var cancel = ProjectDialogUi.Btn("取消", "TranslationFileChoiceCancelButton");
+        var use = ProjectDialogUi.Btn("使用所选", "TranslationFileUseSelectedButton", signal: true, owner: this);
+        var other = ProjectDialogUi.Btn("手动选择其他文件…", "TranslationFilePickOtherButton", owner: this);
+        var cancel = ProjectDialogUi.Btn("取消", "TranslationFileChoiceCancelButton", owner: this);
         use.Click += (_, _) => { if (list.SelectedItem is Row r) { SelectedPath = r.C.Path; DialogResult = true; } };
         other.Click += (_, _) =>
         {
@@ -111,6 +164,7 @@ public sealed class LegacyMigrationDialog : Window
 {
     public LegacyMigrationDialog(IReadOnlyList<LegacyProjectInfo> items)
     {
+        ProjectDialogUi.ApplyTheme(this);
         Title = "旧翻译工程迁移确认";
         Width = 820; Height = 560; MinWidth = 620; MinHeight = 360;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
@@ -132,8 +186,8 @@ public sealed class LegacyMigrationDialog : Window
         AutomationProperties.SetName(list, "待迁移旧工程列表");
         Grid.SetRow(list, 2); inner.Children.Add(list);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var go = ProjectDialogUi.Btn("立即迁移", "LegacyMigrationConfirmButton", signal: true);
-        var no = ProjectDialogUi.Btn("暂不迁移", "LegacyMigrationCancelButton");
+        var go = ProjectDialogUi.Btn("立即迁移", "LegacyMigrationConfirmButton", signal: true, owner: this);
+        var no = ProjectDialogUi.Btn("暂不迁移", "LegacyMigrationCancelButton", owner: this);
         go.Click += (_, _) => { DialogResult = true; };
         no.IsCancel = true;
         no.Click += (_, _) => { DialogResult = false; };

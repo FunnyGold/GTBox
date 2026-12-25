@@ -71,3 +71,46 @@
 - **literal 大小写不敏感**：模板 `new RegExp(re, 'i')`；中文/原外部文本不变；捕获保留原始输入大小写。
 - **捕获词形回退**：`translateDirectOrTemplate` 直接用 caseForms 顺序 `[原文规整, 全小写, 首字母大写, 全大写, 每词TitleCase]` 查 `dict[form]` 与 `weakDict[form.toLowerCase()]`（再 lookupWord），支持 `FARMING→Farming→耕种`、`MAX→满级`；不命中保持原捕获大小写（`UNKNOWN — LV 1`→`UNKNOWN — 1 级` 测试）。
 - 新增 Node `R118b` 测试（实际夹具）：`Farming — Lv 1`→`耕种 — 1 级`；`Farming — Lv 5 MAX`→`耕种 — 5 级满级`；`FARMING — LV 1`→`耕种 — 1 级`；`FARMING — LV 5 MAX`→`耕种 — 5 级满级`；未知捕获 `UNKNOWN — LV 1`→`UNKNOWN — 1 级`；无 `⟦⟧` 残留；原36项全部仍过。
+
+## 6. R119 逐字多行快速背包 overlay + “名称 ×数量”列表捕获（H1.87.86 新发现）
+
+范围：仅改 `RuntimeInjection.cs`、`run-injection-js-tests.mjs`；Core Debug 构建 **0错误**；Node vm **41/41 PASS**（原37+R119新增4组，日志 `tools\compat-electron-sunmeadow\evidence\r118-runtime-captures\node-vm-r119.txt`）。未改提取/真实工程，未 bump/commit/push。
+
+### 6.1 逐字/多行 `.lu-dialog__text` overlay 走统一翻译链
+- 旧 `updateTypeOverlay` 仅 `dict[norm(raw整段)]`，多行 `_bag()` 的逐字 span（每字 `span.lu-c`）整段不是词典键→overlay 不创建、`typewriterHits=0`。
+- 新逻辑（`updateTypeOverlay` + `translateTypewriterRaw/Whole`）：
+  - **单行 raw**：直接调用现有 `translateText(raw)`（整句/模板/复合/逐句/CJK/fragment/前导装饰完整链）；保留原有单行字幕行为。
+  - **多行 raw**：先整段尝试 **whole-only**（整句 dict/weak/尾弱、锚定模板、保守 ` · ` 复合；计数 templateHits/compositeHits）；未命中则按原换行 `split(/(\r?\n)/)` 逐行处理：
+    - 空行/纯空白、无≥2拉丁字母的纯数字符号/已中文行保留原样；
+    - 含≥2拉丁字母的实质行调用同一 `translateText(line.trim())`（整句/模板/复合/逐句/CJK/片段/前导▶）；
+    - **所有实质行必须命中且与原文不同**、且至少一行实际变化才组成 overlay 文本；任一未知实质行→整段返回 null、隐藏 overlay（不显示半译/部分行）；保留原始 `\r\n`/`\n` 分隔与行序、前导 `▶`。
+  - **不重复计 hits**：`translateText` 不增加 `stats.hits`；overlay 仅在 `typeKey` 变化且新文本成功显示时 `stats.hits++` 一次、`typewriterHits++` 一次（每整段新文本+1）；内部模板/复合/片段统计由 translateText 正常累计（多行 Bag/Seeds 各模板计 templateHits，不因 overlay 额外重复）。
+  - 结果缓存 `typeOverlayCache`（raw→译文/null，上限200）避免同一 raw 每次 catchTimer 重复翻译/重复模板计数；类型更新/隐藏沿用原 `typeKey`/Shadow host；`__gtboxSetEnabled(false)` 仍仅隐藏，重开同文本恢复且不重复 typewriterHits/hits；`__gtboxDispose` remove typeHost → 重注入空词典/模板后不残留旧中文 overlay/host。
+  - 原 span/推进/类/事件不动；overlay 写入自身 Shadow DOM，不参与 body observer/walk（测试 mock 逐字 spans+空格，shadow root 独立）。
+- Node vm 新 mock `makeLuminatiEnv()`：`.lu-dialog` 内 `lu-c` 每字 span + 空格文本节点；`document.querySelector('#luminati-ui .lu-dialog.is-open .lu-dialog__text')` 返回该元素；mock createElement/attachShadow/documentElement/remove/分带 rect；触发 `1500ms` catchTimer 的 `updateTypeOverlay`。
+  - 夹具（实际模板译文）：`Bag (⟦0⟧/10 kinds) · Windmill feed: ⟦1⟧ sacks, ⟦2⟧ bales`→`背包（⟦0⟧/10 种）· 风车饲料：⟦1⟧ 袋，⟦2⟧ 捆`；`Seeds: ⟦0⟧`→`种子：⟦0⟧`；词典 `Your bag is empty.→你的背包是空的。`、`Turnip→芜菁`、`Potato→土豆`、`Egg→鸡蛋`。
+  - 输入 `Bag (0/10 kinds) · Windmill feed: 5 sacks, 0 bales\nSeeds: Turnip ×6, Potato ×4\nYour bag is empty.` → overlay 文本：
+    ```
+    背包（0/10 种）· 风车饲料：5 袋，0 捆
+    种子：芜菁 ×6, 土豆 ×4
+    你的背包是空的。
+    ```
+    断言 `typewriterHits=1`、`hits=1`、`templateHits=2`、无英文模板关键/无 marker。
+
+### 6.2 模板捕获“名称 ×数量”列表
+- `translateDirectOrTemplate` 在整句/弱/词形/嵌套模板之前优先检查含 `×` 的捕获值：按 `", "` 分片（单段 `Name ×N` 也支持；否则普通逗号句不处理），每片必须完全匹配 `^(.+?)\s*×\s*(\d+)$`（整段锚定，仅数字数量、名称含≥2拉丁字母）；名称逐个走同一有界直接查词/词典/模板流程（不再进入列表递归，深度保护）。
+  - 所有名称必须命中且译文与原名不同才采用；任一名未知/未变化→整个列表值返回 null（捕获保持原文，不部分乱译）。
+  - 输出保留 ` ×数字` 与 `", "` 分隔（名称译文按词典/模板；`Turnip ×6, Potato ×4`→`芜菁 ×6, 土豆 ×4`；单段 `Egg ×2`→`鸡蛋 ×2`）。
+  - 普通句无 `×` 不触达；有逗号但某段非严格 `Name ×数字` 形状则返回 null（如 `Seeds: Turnip, Potato` 捕获保持 `Turnip, Potato`）。
+- Node 断言：多段全命中；单段 Egg×2；含未知名 `Turnip ×6, Mystery ×2` 整值原样；普通非列表 `Turnip, Potato` 不被改写；模板命中计数不因名称查词重复。
+
+### 6.3 R119 新测试（4 组，全过）
+1. 逐字多行 Bag overlay：三行全中文、`typewriterHits=1/hits=1/templateHits=2`、无残留英文。
+2. 列表捕获：多段/单段 Egg/未知名称整值保持/普通非列表不误伤。
+3. overlay 换句更新、关闭隐藏（新文本重开 typewriterHits+1）、禁用隐藏/重开恢复不重复计数、未知多行整段拒绝隐藏、`▶` 前导与多行排版保留。
+4. 重注入空词典/模板：旧 `__gtbox_type_overlay` host `remove`、新脚本不创建残留中文 overlay、`typewriterHits=0`。
+
+### 6.4 边界（如实）
+- 测试为 Node vm mock DOM/逐字 span，不是真实 Sunmeadow H 运行；真实 H 复测由 lead 随后进行；真实工程仍需 R119 extractor 补齐的 `Bag`/`Seeds` 模板译文（本轮仅运行时匹配/回填/overlay）。
+- 多行覆盖仅对 `.lu-dialog.is-open .lu-dialog__text`（Luminati shortcut 沿用）；ask文本/选项/其它类型逐字组件不在本轮；` · ` 复合和“名称×数量”列表仅严格形状，不扩其它分隔符。
+- 可选 HUD 截断 `…`/objective truncated 模板匹配未实现（按 lead 建议先不做），列入后续边界。

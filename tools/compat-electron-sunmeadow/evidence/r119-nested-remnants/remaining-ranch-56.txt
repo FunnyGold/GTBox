@@ -1,0 +1,112 @@
+﻿1. [11252,e2,w0] `${t.name} ${`★`.repeat(t.stars)}`
+   before: …name:`Quality Sprinkler`,price:400},...Object.fromEntries(Object.entries(dt).map(([e,t])=>[e,{cat:`fish`,name:
+2. [15264,e2,w0] `${D[e.id].name} ${`★`.repeat(O(e.q|0,1,2))}`
+   before: ….max(1,Math.round(jt(e)*1.6)),Rt=e=>D[e.id].names?D[e.id].names[O(e.q|0,0,2)]:D[e.id].cat===`crop`&&(e.q|0)>0?
+3. [15402,e2,w0] `${String(Math.floor(e)).padStart(2,`0`)}:${String(Math.floor(e%1*60)).padStart(2,`0`)}`
+   before: …t(O(e.q|0,1,2))}`:D[e.id].name,zt=e=>{let t=O(Math.floor(e/2),0,5);return`♥`.repeat(t)+`♡`.repeat(5-t)},Bt=e=>
+4. [17235,e4,w0] `${tn[nn(e)].slice(0,3)} · ${t.name} ${t.dayOfSeason}${t.year>1?` · Year ${t.year}`:``}`
+   before: …nesday`,`Thursday`,`Friday`,`Saturday`,`Sunday`]),nn=e=>(Math.max(1,e|0)-1)%7;function rn(e){let t=A(e);return
+5. [40647,e2,w0] `${Xt(e,`chickenFeed`)}/${Xt(e,`cattleFeed`)}`
+   before: …_key=``}render(e,t=!0,n=``,r=!1){if(this.el.style.display=t?``:`none`,!t)return;let i=Math.round(e.stamina),a=
+6. [41663,e4,w1] `Water ${e.can??0}/${wt(e)}${e.pickaxe>0?` Pick ${e.pickaxe}`:``}${r?``:` I: bag · B: journal`}`
+   before: …))} G)`:``,d=Kt(e);C(c,`Feed ${a} Bag ${d}/10${u}`,16,61,{font:`line`,color:d>=10?s.hp3:s.tx2,drop:!0}),C(c,
+7. [52376,e1,w0] `${i.name??`Room`}`
+   before: …(this.group.add(vi(i.door.x,r.groundAt(i.door.x,i.door.z+.6),i.door.z,i.facing)),e._spot(`door${n}`,i.outside,
+8. [152701,e2,w0] `${String(Math.floor(e)).padStart(2,`0`)}:${String(Math.round(e%1*60)).padStart(2,`0`)}`
+   before: …plit(`__`)[0])??null,Us=(e,t)=>j(e,`secret:${t.id}`)&&!j(e,`truth:${t.id}`),Ws=(e,t)=>e>=t.from&&e<t.to,Gs=e=>
+9. [169906,e3,w0] `${n.hand}|${al.map(e=>n.lv[e]).join(`,`)}|${e.can}`
+   before: …ion(),this.onPick(t.dataset.tool))})}render(e,t){if(this.el.style.display=t?``:`none`,!t)return;let n=ml(e),r=
+10. [170340,e4,w0] `${ol[e].key} · ${r?`${sl[r]} `:``}${ol[e].name}${r?``:` (not owned)`}`
+   before: …0,24,24,o?i.g5:i.dm2)}),s,320);c.dataset.tool=e,c.style.pointerEvents=`auto`,c.style.cursor=`pointer`,c.title=
+11. [176013,e2,w0] `${E[i.crop].label}: ${Vn(i)===3?`ripe!`:`watered today. Ripe in ${E[i.crop].days-i.days} day(s).`}`
+   before: …).filter(e=>n.plots[e].crop&&!n.plots[e].watered&&Vn(n.plots[e])<3),i=n.plots[e];if(!r.length)return t._toast(
+12. [178215,e3,w0] `${Yn[e]?`Set a`:`Work in`} ${D[e].name} (×${Zn(n,e)})`
+   before: …i.length)return this._plant(e);let a=await t._ask(`This plot is tilled. What now?`,[`Plant seeds`,...i.map(e=>
+13. [179477,e3,w0] `${e} (${E[a.crop].days-a.days}d)${a.fert===`speed`?` ⚡`:a.fert===`quality`?` ★`:``}`
+   before: …continue}if(a.crop){let e=E[a.crop].label;i.label=s===3?`Harvest ${e}`:t===`sickle`?`Cut down ${e}`:a.watered?
+14. [188533,e4,w0] `${sl[n+1]} ${ol[e].name}: ${r.gold.toLocaleString(`en-US`)} G${r.ore?` + ${r.n} ${D[r.ore].name}`:``}`
+   before: …e!==`rod`),r=e=>{let n=gl(t,e);if(n>=5)return`${sl[5]} ${ol[e].name} — the best there is`;let r=cl[n+1];return
+15. [188680,e5,w1] `${D[e].name} (${Yn[e]===2?`8`:`4`} plots): ${t.gold} G + ${t.n} ${D[t.ore].name}`
+   before: …oLocaleString(`en-US`)} G${r.ore?` + ${r.n} ${D[r.ore].name}`:``}`},i=Object.keys(yl),a=e=>{let t=yl[e];return
+16. [204388,e1,w0] ` · ${this.list.reduce((e,t)=>e+jt(t),0).toLocaleString(`en-US`)} G`
+   before: …AG ${r.length}/10`,131,77,{font:`line`,color:this.side===`bag`?t.g5:t.g4,drop:!0});let o=this.kind===`stash`?
+17. [204466,e4,w1] `${this.title} ${this.list.length} item(s)${o}${a>1?` ${this.page+1}/${a}`:``}`
+   before: …:!0});let o=this.kind===`stash`?` · ${this.list.reduce((e,t)=>e+jt(t),0).toLocaleString(`en-US`)} G`:``;C(n,
+18. [205135,e5,w1] `${s.name} ×${s.count} · ${jt(s)} G each${a}${this.side===`bag`&&!this.accepts(s.id)?` · not for this box`:``}`
+   before: …&&this.kind===`cellar`,i=Rr(e,this.side===`bag`?e.bag:this.list,s.id,s.q),a=i==null?``:` · ${zr(i,r)}`;C(n,Ae(
+19. [208436,e2,w0] `${this.title.toUpperCase()}${n>1?` ${this.page+1}/${n}`:``}`
+   before: …e(t,{size:`S`,corners:De.gold(),cornerR:2},au,ou,ru,iu);let n=Math.max(1,Math.ceil(this.wares.length/su));C(t,
+20. [208545,e1,w0] `${this.gold().toLocaleString(`en-US`)} G`
+   before: …,`${this.title.toUpperCase()}${n>1?` ${this.page+1}/${n}`:``}`,192,80,{font:`line`,color:e.g5,drop:!0}),C(t,
+21. [209225,e3,w0] `${r.name} — ${r.price.toLocaleString(`en-US`)} G${r.note?` · ${r.note}`:``}`
+   before: …r.price),i+tu-5,a+tu-14,{font:`line`,color:e.g4,drop:!0,align:`right`})}let r=this._ware(),i=193;if(r){C(t,Ae(
+22. [209423,e2,w1] `Buy ‹ ${a} › = ${(a*r.price).toLocaleString(`en-US`)} G`
+   before: …56),192,i,{font:`line`,color:e.tx1,drop:!0}),i+=12;let n=this._cap(),a=Math.min(this.n,Math.max(1,n));C(t,n>0?
+23. [213811,e3,w0] `${n.name} — ${n.price} G${n.energy?` · +${n.energy} stamina`:``}`
+   before: …`,color:e.tx3,drop:!0,align:`right`})}let i=this._recipe(),a=185;if(i){let n=D[i.dish],r=this.state(i);C(t,Ae(
+24. [214319,e1,w1] `Missing: ${[...gu(i)].filter(([e,t])=>Gt(o,e)<t).map(([e])=>D[e]?.name??e).join(`, `)}.`
+   before: … / click: cook it.`:r===`locked`?`Needs a bigger kitchen (upgrade ${i.lv}) — the builder's sign on the farm.`:
+25. [224723,e2,w0] `${j(e,`hv-rosa-iron`)?`You spent the evening digging Iron Ore for Rosa's new knife, and the Silverleaf never reached the hospital. Claire worked late into the night all the same, and came home tired and cold with you.`:j(e,`hv-failed`)?`You never brought Dr. Hale the Silverleaf. Claire worked late into the night all the same, and came home tired and cold with you.`:`You brought the Silverleaf to the hospital at ten. Dr. Hale's door was locked; Claire, out of breath behind it, asked you to leave the herbs at the desk. Nurse Rosalie took them, stammering, and sent you home to rest.`}${j(e,`hv-rosa-broke`)?` You had promised Rosa two Iron Ore for her new knife, and never brought them.`:``}`
+   before: …out — five sprigs from Whisperwood Forest, brought to the hospital by ten tonight.`,objective:e=>Uu(e),log:e=>
+26. [310578,e2,w1] `${e.slice(0,-1).join(`, `)} or ${e[e.length-1]}`
+   before: …n.length-1;e>=0&&i.length<5;e-=r)i.unshift(n[e]);return[...t.slice(0,4),...i]}var nf=e=>e.length<2?e.join(``):
+27. [311163,e3,w0] `${Ls(e)?`Affection`:`Friendship`} ${Math.min(of(e),t)}/${of(e)}`
+   before: …min(6,yc(e)),sf=(e,t=``)=>{let n=of(t);return`♥`.repeat(Math.min(n,e))+`♡`.repeat(Math.max(0,n-e))},cf=(e,t)=>
+28. [312792,e2,w0] `${Kd[e]?.name??e} · ${a?`Affection`:`Friendship`}`
+   before: …t=n?`${Kd[e]?.name??e} · Devotion (${Tc(this.s,e)}/20 to the next${wc(this.s,e)>=1?` — locked for now`:``})`:
+29. [315594,e3,w1] `${Ks[a].name} upgraded! ${o.text}${a===`field`?` The new plots are ready the next time you come to the farm.`:``}`
+   before: …`Already fully upgraded.`:`Not enough ${s===`gold`?`gold`:s}.`,2.6);this.sys._sfx(`chime`,.7),this.sys._toast(
+30. [315802,e2,w0] `${rc[e].name}: ${t.owned.includes(e)?`owned`:`${ef(rc[e].price)} G + ${rc[e].wood} wood`}`
+   before: …o the farm.`:``}`,4.5),this.sys.save()}async _machinesShop(){let e=this.s,t=J(e),n=Object.keys(rc),r=n.map(e=>
+31. [318028,e5,w0] `${t.done?`✓ `:pc(e,t)?`▶ `:``}${t.giver}: ${t.n}× ${dc(t.item).name} — ${ef(t.reward)} G`
+   before: …,this.sys._toast(`+${a} Wood`,1.8),this.sys.save()}async _board(){let e=this.s;for(;;){let t=fc(e),n=t.map(t=>
+32. [323244,e2,w0] `${r.name} — ${Cc(n,e)?`Devotion ${`♥`.repeat(wc(n,e))} (gold)`:cf(e,xc(n,e))}`
+   before: …t)`,`Order a beer and pass the time (2 G)`]:[],...s?[`Spend time with Nell ♥`]:[],`Bye`],l=await t.say([{text:
+33. [324768,e4,w1] `+${s} devotion (${Tc(n,e)}/20) · ${r.name}${wc(n,e)>=1&&Tc(n,e)>=20?` — the next gold heart: coming soon`:``}`
+   before: … I owe you one.`:`${i.name}. Ha, thanks, Ethan. Appreciated.`]),this._showHearts(e),Cc(n,e)?this.sys._toast(s?
+34. [325029,e2,w1] `+¼ heart · ${r.name}${jc(e,i.id)?``:` (ask what they like!)`}`
+   before: …ms a gold heart.`,2.8):a===`liked`?this.sys._toast(`A favourite! +½ heart · ${r.name}`,2.4):this.sys._toast(
+35. [326508,e2,w0] `${e}${j(t,`heart:nell:${a}`)?``:` ✦ new`}`
+   before: …his._nellOpen(),r=!j(t,`nell-tart`)&&xc(t,`nell`)>=6,i=t.bag.some(e=>e.id===Sc),a=uf.map((e,a)=>n.includes(a)?
+36. [343639,e3,w0] `${Kd[t].name} ${sf(xc(e,t),t)}${j(e,`likes:${t}`)?` · likes ${(hc[t]??[]).map(e=>D[e]?.name??e).join(`, `)}`:``}`
+   before: …nything else +¼. Requests help too. Ask "What do you like?" to learn their favourites.`,goals:l.map(t=>({text:
+37. [348692,e6,w0] `${r===0?`Today`:r===1?`Tomorrow`:tn[nn(i)]} (${o.name} ${o.dayOfSeason}) ${ot[a(i)]} ${at[a(i)]}: ${wf(i,e).map(e=>e.text).join(` · `)}`
+   before: …+5),C(n,`hospital`,404,l,{font:`line`,color:t.tx2,drop:!0}),l+=13;for(let r=0;r<3;r++){let i=e.day+r,o=A(i),s=
+38. [357534,e1,w1] `cast_${this.side<0?`left`:`right`}`
+   before: …t.z),this.surface=t.y,this.side=t.x<e.position.x?-1:1,e.facing.set(this.side,0,0),e.pose=`cast`,e.sprite.play(
+39. [384137,e2,w0] `${t}|${n.map(e=>`${e.id}${e.score}`).join(`,`)}`
+   before: …ud||this._hud.style.display===`none`)return;let t=Math.max(0,Math.ceil(60-this.elapsed)),n=Eu(this.runners),r=
+40. [384339,e1,w0] `0:${String(t).padStart(2,`0`)}`
+   before: …y=r;let i=Te(),a=this._hud;a.replaceChildren(),Me(a,{size:`S`,corners:De.gold(),cornerR:2},lp,up,sp,cp);let o=
+41. [487412,e2,w1] `${e.slice(0,-1).join(`, `)} and ${e.at(-1)}`
+   before: …t(`content-type`)??``).startsWith(`text/html`)).catch(()=>!1),kh.set(e,t)),t}var jh=e=>e.length<=1?e.join(``):
+42. [488871,e2,w0] `${wh} ${t.join(`, `)}.`
+   before: …arvested>1?`s`:``} (kept in the storage at home)`),!t.length&&e.petted&&t.push(`petted the animals`),t.length?
+43. [536175,e2,w1] `${n.label} seeds${r?` (for spring)`:``}`
+   before: …s.state,n=A(t.day).season,r=n===3,i=Object.keys(E).filter(e=>ut(e,r?0:n)).map(e=>{let n=E[e];return{id:e,name:
+44. [543080,e3,w1] `${e?`Lucky! `:``}Found ${mt[o.id]?.name??o.id}! · ${s}`
+   before: …`mining`,e?8:4),e&&this.sys._bubbles?.show(this.sys.game.player.sprite,`✦`,1.6,{offsetY:2.2}),this.sys._toast(
+45. [544583,e4,w1] `${yt[e].name}: ${yt[e].price} G (${yt[e].uses} swings${yt[e].luck?`, luck +${yt[e].luck}`:``})`
+   before: …, the stone glitters. You'll want a pickaxe — the better the pick, the luckier the dig.`,choices:[...r.map(e=>
+46. [565702,e4,w0] `${rn(t.day)} · ${Bt(this.game.lighting.timeOfDay)} · ${Kr(t.gold)} G · ${this.game.level?.name??``}`
+   before: …turn;this.save(),this.game.campaign?.save?.();let t=this.state,n=this._campaignKey(),r={when:Date.now(),label:
+47. [568610,e1,w1] `ore:${Object.entries(i).sort((e,t)=>t[1]-e[1])[0]?.[0]??`stone`}`
+   before: …!==`ore`)return r;let i={};for(let t of e)D[t.id]?.cat===`ore`&&t.id!==`stone`&&(i[t.id]=(i[t.id]|0)+1);return
+48. [571718,e2,w1] `Found: ${Rt({id:i.id,q:0})}${a?` ×2 — lucky!`:`!`}`
+   before: …d=!0);let a=this._lucky(`foraging`)&&this._canCarryId(i.id);a&&this.state.bag.push({id:i.id,q:0}),this._toast(
+49. [572547,e2,w0] `${`★`.repeat(c)}${`☆`.repeat(5-c)}`
+   before: …rite,`!`,.9,{offsetY:2.2}),this._sfx(`chime`,.7),this.fishing??=new Ai(n.ui.root);let c=dt[o].stars,l=Si(c),u=
+50. [572624,e4,w0] `${e===1?`Something bites!`:`It fights!`} ${u} ${e}/${l}`
+   before: …oot);let c=dt[o].stars,l=Si(c),u=`${`★`.repeat(c)}${`☆`.repeat(5-c)}`,d=!0;for(let e=1;e<=l&&d;e++){let n=l>1?
+51. [574882,e3,w0] `${e.name} ×${e.count}${r?` — ${Kr(r(e))} G`:``}`
+   before: …)}async _pickGroup(e,t,n=``,r=null){let i=Ut(t);if(!i.length)return null;let a=await this._ask(e,[...i.map(e=>
+52. [575284,e3,w0] `${e.kind===`cow`?`Milked`:`Sheared`} ${e.name}: +1 ${Rt(r.item)}`
+   before: …rn this._full();this._sfx(`pickup`),this._bubbles?.show(n.sprite,`✦`,1.4,{offsetY:Th[e.kind]+.3}),this._toast(
+53. [575753,e4,w1] `${e.name} the ${r.label.toLowerCase()} ${zt(e.love)}${i?` (resting)`:``}`
+   before: … asleep. You stroke it gently. ${zt(e.love)}`:`${e.name} loves the attention! ${zt(e.love)}`);return}let o=[
+54. [579146,e2,w1] `Collected ${Wt(e.items)}.${e.left?` Bag full — ${e.left} egg(s) left in the nest.`:``}`
+   before: …is._toast(`The nest box is empty. Hens that eat today lay tomorrow morning.`);this._sfx(`pickup`),this._toast(
+55. [583998,e2,w0] `${a}${n?``:` (Ore, wood and supplies can be stored in the windmill.)`}`
+   before: …}:${t.q}`===e)??null:void 0;e=``;let s=o===void 0?this.bagWin?await this.bagWin.open(t):await this._pickGroup(
+56. [585561,e2,w1] `Cooked ${D[t.dish].name}!${n.where===`storage`?` (Bag full: put on the storage shelf.)`:``}`
+   before: ….e.storage],cook:t=>{let n=ar(e,t);return n.reason===`tired`?`tired`:n.ok?(this._sfx(`chime`,.55),this.save(),

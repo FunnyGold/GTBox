@@ -1,0 +1,18 @@
+﻿R119 受控候选清单（R118 剩余 133 条中 P1 真玩家文案但 R119 规则未自动恢复的 17 条；带偏移/原文；上下文/归属见报告）
+1. [RanchSystem-DEdHLsp6.js+17235+88] `${tn[nn(e)].slice(0,3)} · ${t.name} ${t.dayOfSeason}${t.year>1?` · Year ${t.year}`:``}`
+2. [RanchSystem-DEdHLsp6.js+41663+99] `Water ${e.can??0}/${wt(e)}${e.pickaxe>0?` Pick ${e.pickaxe}`:``}${r?``:` I: bag · B: journal`}`
+3. [RanchSystem-DEdHLsp6.js+176013+100] `${E[i.crop].label}: ${Vn(i)===3?`ripe!`:`watered today. Ripe in ${E[i.crop].days-i.days} day(s).`}`
+4. [RanchSystem-DEdHLsp6.js+188680+82] `${D[e].name} (${Yn[e]===2?`8`:`4`} plots): ${t.gold} G + ${t.n} ${D[t.ore].name}`
+5. [RanchSystem-DEdHLsp6.js+204466+82] `${this.title} ${this.list.length} item(s)${o}${a>1?` ${this.page+1}/${a}`:``}`
+6. [RanchSystem-DEdHLsp6.js+205135+111] `${s.name} ×${s.count} · ${jt(s)} G each${a}${this.side===`bag`&&!this.accepts(s.id)?` · not for this box`:``}`
+7. [RanchSystem-DEdHLsp6.js+209423+59] `Buy ‹ ${a} › = ${(a*r.price).toLocaleString(`en-US`)} G`
+8. [RanchSystem-DEdHLsp6.js+214319+89] `Missing: ${[...gu(i)].filter(([e,t])=>Gt(o,e)<t).map(([e])=>D[e]?.name??e).join(`, `)}.`
+9. [RanchSystem-DEdHLsp6.js+224723+697] `${j(e,`hv-rosa-iron`)?`You spent the evening digging Iron Ore for Rosa's new knife, and the Silverleaf never reached the hospital. Claire worked late into the night all the same, and came home tired and cold with you.`:j(e,`hv-failed`)?`You never brought Dr. Hale the Silverleaf. Claire worked late into the night all the same, and came home tired and cold with you.`:`You brought the Silverleaf to the hospital at ten. Dr. Hale's door was locked; Claire, out of breath behind it, asked you to leave the herbs at the desk. Nurse Rosalie took them, stammering, and sent you home to rest.`}${j(e,`hv-rosa-broke`)?` You had promised Rosa two Iron Ore for her new knife, and never brought them.`:``}`
+10. [RanchSystem-DEdHLsp6.js+310578+49] `${e.slice(0,-1).join(`, `)} or ${e[e.length-1]}`
+11. [RanchSystem-DEdHLsp6.js+318028+90] `${t.done?`✓ `:pc(e,t)?`▶ `:``}${t.giver}: ${t.n}× ${dc(t.item).name} — ${ef(t.reward)} G`
+12. [RanchSystem-DEdHLsp6.js+343639+116] `${Kd[t].name} ${sf(xc(e,t),t)}${j(e,`likes:${t}`)?` · likes ${(hc[t]??[]).map(e=>D[e]?.name??e).join(`, `)}`:``}`
+13. [RanchSystem-DEdHLsp6.js+348692+137] `${r===0?`Today`:r===1?`Tomorrow`:tn[nn(i)]} (${o.name} ${o.dayOfSeason}) ${ot[a(i)]} ${at[a(i)]}: ${wf(i,e).map(e=>e.text).join(` · `)}`
+14. [RanchSystem-DEdHLsp6.js+536175+41] `${n.label} seeds${r?` (for spring)`:``}`
+15. [RanchSystem-DEdHLsp6.js+575284+66] `${e.kind===`cow`?`Milked`:`Sheared`} ${e.name}: +1 ${Rt(r.item)}`
+16. [RanchSystem-DEdHLsp6.js+575753+76] `${e.name} the ${r.label.toLowerCase()} ${zt(e.love)}${i?` (resting)`:``}`
+17. [RanchSystem-DEdHLsp6.js+585561+93] `Cooked ${D[t.dish].name}!${n.where===`storage`?` (Bag full: put on the storage shelf.)`:``}`

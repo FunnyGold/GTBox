@@ -1,0 +1,18 @@
+﻿05:22:01.292 TAG=cancel exe=H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\build-debug\GTBox.exe Product=1.87.86+78de9a868c8d1e3cb9d30fbec4f9bd4f7d14147c SHA256=255B8E83520F4FEC704F390F7D157050D3524B97DBDBC7AB68BF2486674F5F3F
+05:22:01.337 BEFORE legacyExists=True targetExists=False
+05:22:01.475 own pid=20360
+05:22:05.094 DIALOG title='旧翻译工程迁移确认' rect=550,260,820,560
+05:22:05.126 UIA Text aid= name='LEGACY PROJECTS · 旧翻译工程迁移' rect=597,326,726x13 enabled=True
+05:22:05.131 UIA Text aid= name='发现 GTBox 数据目录里的旧翻译工程。迁移会把完整工程复制到各游戏根目录 .gtbproj，校验通过后删除 GTBox 本地旧工程；缓存/TM/备份后续另行处理。 / 点「暂不迁移」不会移动/删除任何文件，本次启动仍可读取旧工程。' rect=597,347,726x46 enabled=True
+05:22:05.136 UIA List aid=LegacyMigrationList name='待迁移旧工程列表' rect=597,405,726x324 enabled=True
+05:22:05.140 UIA ListItem aid= name='R119b迁移夹具（r119b-legacy-fixture-0001） · 0 条 · 已译 0 / 旧：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\data\projects\r119b-legacy-fixture-0001.project.json / 目标：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\fakegame\R119b迁移夹具.zh-CN.gtbproj' rect=599,407,810x53 enabled=True
+05:22:05.144 UIA Text aid= name='R119b迁移夹具（r119b-legacy-fixture-0001） · 0 条 · 已译 0 / 旧：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\data\projects\r119b-legacy-fixture-0001.project.json / 目标：H:\File\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\work\fakegame\R119b迁移夹具.zh-CN.gtbproj' rect=604,409,800x49 enabled=True
+05:22:05.147 UIA Button aid=LegacyMigrationConfirmButton name='立即迁移' rect=1111,741,96x36 enabled=True
+05:22:05.151 UIA Text aid= name='立即迁移' rect=1135,751,48x16 enabled=True
+05:22:05.155 UIA Button aid=LegacyMigrationCancelButton name='暂不迁移' rect=1217,741,96x36 enabled=True
+05:22:05.159 UIA Text aid= name='暂不迁移' rect=1241,751,48x16 enabled=True
+05:22:05.388 CLICK LegacyMigrationCancelButton '暂不迁移' at 1265,759
+05:22:07.365 AFTER windows: GTBox — 游戏翻译工作台 main=True
+05:22:07.397 AFTER legacyExists=True targetExists=False
+05:22:07.464 MAIN title='GTBox — 游戏翻译工作台'
+05:22:08.443 cleanup own pid=20360 alive=False
