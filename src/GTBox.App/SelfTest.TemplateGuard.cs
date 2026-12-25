@@ -4,6 +4,7 @@ using GTBox.Core.Models;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
 using GTBox.Core.Runtime;
+using GTBox.Core.Proofread;
 
 namespace GTBox.App;
 
@@ -97,6 +98,52 @@ public static partial class SelfTest
             });
             Check("R115字典：非法模板跳过、RejectedTemplates=1、不进普通词典", rd.RejectedTemplates == 1 && rd.TemplateRules.Count == 0
                 && rd.Count == 1 && rd.Entries.ContainsKey("Start Game"));
+
+            // R116：FindReplaceEngine.Apply 批量替换集中入口先守卫；非法模板整批拒绝、旧值保持；普通段正常替换。
+            var replaceProject = new TranslationProject
+            {
+                GameId = "selftest-replace-" + Guid.NewGuid().ToString("N"), SourceLang = "en", TargetLang = "zh-CN",
+                Segments = new List<Segment>
+                {
+                    new() { Id = "t1", File = "a.js", Locator = "1", Original = good, Translated = valid, Kind = "runtime-template" },
+                    new() { Id = "n1", File = "a.js", Locator = "2", Original = "Start Game", Translated = "开始游戏 1", Kind = "runtime" }
+                }
+            };
+            // 实际预览本身已把⟦n⟧当受保护控制码：直接改⟦1⟧→⟦0⟧或插入⟦0⟧都会 CanApply=false。
+            var realPreview = FindReplaceEngine.Preview(replaceProject, null, new FindReplaceOptions { Find = "⟦1⟧", ReplaceWith = "⟦0⟧" });
+            Check("R116批量替换：实际Preview保护已阻止修改⟦n⟧（CanApply=0）", realPreview.Entries.Count > 0 && realPreview.Entries.All(e => !e.CanApply));
+            // 防御性集中入口：即使构造/旧缓存的 CanApply 预览绕过预览保护，Apply 仍须整批拒绝非法模板占位并保留旧值。
+            var badOpts = new FindReplaceOptions { Find = "背包", ReplaceWith = "背包 ⟦0⟧" };
+            var badPreview = new FindReplacePreview
+            {
+                ProjectGameId = replaceProject.GameId,
+                Options = badOpts,
+                Entries = new List<FindReplaceEntry>
+                {
+                    new() { Order = 0, Segment = replaceProject.Segments[0], SegmentId = "t1", Before = valid, After = "饲料 ⟦0⟧ 背包 ⟦0⟧/10⟦2⟧", ReplacedMatches = 1, CanApply = true },
+                    new() { Order = 1, Segment = replaceProject.Segments[1], SegmentId = "n1", Before = "开始游戏 1", After = "开始游戏 2", ReplacedMatches = 1, CanApply = true }
+                }
+            };
+            var badApply = FindReplaceEngine.Apply(replaceProject, badPreview);
+            Check("R116批量替换：runtime-template替换后占位非法→整批拒绝、RejectedTemplates统计、旧值及普通段不动",
+                !badApply.Success && badApply.RejectedTemplates == 1 && badApply.Error.Contains("查找替换被拒绝", StringComparison.Ordinal)
+                && replaceProject.Segments[0].Translated == valid && replaceProject.Segments[1].Translated == "开始游戏 1",
+                $"success={badApply.Success} rej={badApply.RejectedTemplates} t0={replaceProject.Segments[0].Translated} t1={replaceProject.Segments[1].Translated} err={badApply.Error}");
+            var normalReplaceProject = new TranslationProject
+            {
+                GameId = "selftest-replace-normal-" + Guid.NewGuid().ToString("N"), SourceLang = "en", TargetLang = "zh-CN",
+                Segments = new List<Segment>
+                {
+                    new() { Id = "n1", File = "a.js", Locator = "1", Original = "Start Game", Translated = "开始游戏 1", Kind = "runtime" }
+                }
+            };
+            var normalOpts = new FindReplaceOptions { Find = "1", ReplaceWith = "2" };
+            var normalPreview = FindReplaceEngine.Preview(normalReplaceProject, null, normalOpts);
+            var normalApply = FindReplaceEngine.Apply(normalReplaceProject, normalPreview);
+            Check("R116批量替换：普通段无⟦⟧照常应用、RejectedTemplates=0",
+                normalApply.Success && normalApply.RejectedTemplates == 0
+                && normalApply.AppliedSegments == 1 && normalReplaceProject.Segments[0].Translated == "开始游戏 2",
+                $"success={normalApply.Success} rej={normalApply.RejectedTemplates} trans={normalReplaceProject.Segments[0].Translated}");
         }
         finally
         {

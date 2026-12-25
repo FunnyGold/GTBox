@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GTBox R116 real Canvas2D verification page</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1000" height="560"></canvas>
+<script>
+(() => {
+  'use strict';
+  const W = 1000, H = 560;
+  const native = window.__nativeCanvas || null;
+  // 基线/译文参考画布必须用注入前捕获的原生函数直绘；若 prelude 没跑，直接报错而不是退化成假证明。
+  if (!native || typeof native.fillText !== 'function' || typeof native.strokeText !== 'function' || typeof native.measureText !== 'function') {
+    window.__probeError = 'PRELUDE_MISSING';
+    throw new Error('R116: prelude did not capture native canvas functions');
+  }
+
+  // 页面每帧传给 Canvas 的英文源文本（真实游戏里由游戏自己的 Canvas 代码写入）。
+  const S = {
+    options: 'Options',
+    start: 'Start Game',
+    planted: 'Planted 3 turnip. Water them every day!',
+    meet: 'Meet Ethan by the river.',
+    ethan: 'Ethan',
+    rain: '(The rain waters them today.)',
+    unknown: 'Zyx 42'
+  };
+  // 独立参考画布直绘的期望中文。planted 的感叹号为 ASCII "!"：RuntimeDictionary.Normalize 的 NFKC
+  // 会把模板译文的 "！" 规范成 "!"（真实 BuildScript 输出即如此，见 templates.json）。
+  const Z = {
+    options: '选项',
+    start: '开始游戏',
+    planted: '种下了 3 个萝卜。记得每天浇水!',
+    meet: '在河边见伊森。',
+    ethan: '伊森',
+    rain: '(今天下雨，会替它们浇水。)',
+    unknown: 'Zyx 42'
+  };
+  window.__expectedStrings = { source: S, expectedZh: Z };
+
+  // 记录：页面首个脚本开始时 hook 是否已经在原型上（CDP addScriptToEvaluateOnNewDocument 先于页面脚本）。
+  let pageStartStats = null;
+  try { pageStartStats = window.__gtboxStats ? JSON.parse(window.__gtboxStats()) : null; } catch (e) { pageStartStats = { error: String(e) }; }
+  window.__hookAtPageScriptStart = {
+    hasNativePrelude: true,
+    hasStats: typeof window.__gtboxStats === 'function',
+    installed: !!(pageStartStats && pageStartStats.installed),
+    enginePatchRequested: pageStartStats ? pageStartStats.enginePatchRequested : null,
+    canvasHookInstalled: !!(pageStartStats && pageStartStats.canvasHookInstalled),
+    protoPatched: !!(window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype.__gtboxCanvasPatched),
+    protoMethodsAreWrappers: !!(CanvasRenderingContext2D.prototype.__gtboxCanvasState && CanvasRenderingContext2D.prototype.fillText === CanvasRenderingContext2D.prototype.__gtboxCanvasState.wrappers.fillText && CanvasRenderingContext2D.prototype.strokeText === CanvasRenderingContext2D.prototype.__gtboxCanvasState.wrappers.strokeText && CanvasRenderingContext2D.prototype.measureText === CanvasRenderingContext2D.prototype.__gtboxCanvasState.wrappers.measureText)
+  };
+
+  const stage = document.getElementById('stage');
+  const stageCtx = stage.getContext('2d');
+
+  function paintBackground(ctx) {
+    ctx.fillStyle = '#f4f1ea';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // 真实绘制流程：从 ctx.fillText / strokeText / measureText 正常调用（会命中已装原型 hook）。
+  function drawGame(frame) {
+    const ctx = stageCtx;
+    paintBackground(ctx);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    ctx.fillStyle = '#101418';
+    ctx.font = '28px Arial';
+    ctx.fillText(S.options, 40, 60);
+
+    ctx.font = 'bold 44px Arial';
+    ctx.strokeStyle = '#0b4f9c';
+    ctx.lineWidth = 1.5;
+    ctx.strokeText(S.start, 40, 130);
+
+    ctx.fillStyle = '#101418';
+    ctx.font = '28px Arial';
+    ctx.fillText(S.planted, 40, 192);
+    ctx.fillText(S.meet, 40, 240);
+    ctx.fillText(S.ethan, 40, 288);
+    ctx.fillText(S.rain, 40, 336);
+    ctx.fillText(S.unknown, 40, 384);
+
+    // 用 measureText('Options') 的返回值决定布局宽度：中文模式应得到“选项”的原生宽度。
+    const mw = ctx.measureText(S.options).width;
+    window.__lastMeasure = { frame, text: S.options, width: mw };
+    ctx.fillStyle = '#c43d2f';
+    ctx.fillRect(40, 418, mw, 14);
+    ctx.strokeStyle = '#333333';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(40, 418, mw, 14);
+    window.__lastDraw = { frame, at: performance.now() };
+  }
+
+  // 参考画布：绕过 hook，用注入前捕获的原生函数直绘。en = 未翻译英文基线，zh = 期望译文参考。
+  function renderNativeRef(ctx, T) {
+    paintBackground(ctx);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    ctx.fillStyle = '#101418';
+    ctx.font = '28px Arial';
+    native.fillText.call(ctx, T.options, 40, 60);
+
+    ctx.font = 'bold 44px Arial';
+    ctx.strokeStyle = '#0b4f9c';
+    ctx.lineWidth = 1.5;
+    native.strokeText.call(ctx, T.start, 40, 130);
+
+    ctx.fillStyle = '#101418';
+    ctx.font = '28px Arial';
+    native.fillText.call(ctx, T.planted, 40, 192);
+    native.fillText.call(ctx, T.meet, 40, 240);
+    native.fillText.call(ctx, T.ethan, 40, 288);
+    native.fillText.call(ctx, T.rain, 40, 336);
+    native.fillText.call(ctx, T.unknown, 40, 384);
+
+    const mw = native.measureText.call(ctx, T.options).width;
+    ctx.fillStyle = '#c43d2f';
+    ctx.fillRect(40, 418, mw, 14);
+    ctx.strokeStyle = '#333333';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(40, 418, mw, 14);
+    return mw;
+  }
+
+  function makeRefCanvas() {
+    const c = document.createElement('canvas'); // 不挂到 DOM，不影响页面截图/OCR
+    c.width = W; c.height = H;
+    return c;
+  }
+  const baselineCanvas = makeRefCanvas();
+  const baselineCtx = baselineCanvas.getContext('2d');
+  const expectedCanvas = makeRefCanvas();
+  const expectedCtx = expectedCanvas.getContext('2d');
+  const baselineMeasure = renderNativeRef(baselineCtx, S);
+  const expectedMeasure = renderNativeRef(expectedCtx, Z);
+  window.__nativeWidths = {
+    englishOptions: baselineMeasure,
+    chineseOptions: expectedMeasure,
+    ethanEnglish: native.measureText.call(baselineCtx, 'Ethan').width,
+    ethanChinese: native.measureText.call(baselineCtx, '伊森').width
+  };
+  window.__baseline = { canvas: baselineCanvas, dataUrl: baselineCanvas.toDataURL('image/png') };
+  window.__expected = { canvas: expectedCanvas, dataUrl: expectedCanvas.toDataURL('image/png') };
+
+  window.__probeReady = true;
+  window.__frames = 0;
+  let frame = 0;
+  function tick() {
+    frame += 1;
+    drawGame(frame);
+    window.__frames = frame;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

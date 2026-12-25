@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "time": "2026-12-26T02:01:38.881+08:00",
+  "game": "b07ed42e5377222ebb25b98a418a035c",
+  "title": "Sunmeadow Ranch-win32-x64",
+  "engine": "Electron",
+  "engineId": "electron",
+  "dictEntries": 4975,
+  "templateRules": 260,
+  "rejectedTemplates": 0,
+  "statsAvailable": true,
+  "statsCapturedAt": "2026-12-26T02:01:38.880+08:00",
+  "missTotal": 95,
+  "topMisses": [
+    {
+      "text": "WASD",
+      "count": 17,
+      "source": "canvas-measure",
+      "sources": [
+        "canvas-measure",
+        "dom-text"
+      ]
+    },
+    {
+      "text": "Space",
+      "count": 17,
+      "source": "canvas-measure",
+      "sources": [
+        "canvas-measure",
+        "dom-text"
+      ]
+    },
+    {
+      "text": "Tab",
+      "count": 17,
+      "source": "canvas-measure",
+      "sources": [
+        "canvas-measure",
+        "dom-text"
+      ]
+    },
+    {
+      "text": "Esc",
+      "count": 16,
+      "source": "canvas-measure",
+      "sources": [
+        "canvas-measure",
+        "attr-aria-label"
+      ]
+    },
+    {
+      "text": "Shift",
+      "count": 13,
+      "source": "canvas-measure",
+      "sources": [
+        "canvas-measure",
+        "dom-text"
+      ]
+    },
+    {
+      "text": "17:12, Golden Hour",
+      "count": 11,
+      "source": "attr-aria-label",
+      "sources": [
+        "attr-aria-label"
+      ]
+    },
+    {
+      "text": "Hold",
+      "count": 2,
+      "source": "canvas-measure",
+      "sources": [
+        "canvas-measure"
+      ]
+    },
+    {
+      "text": "to skip",
+      "count": 2,
+      "source": "canvas-measure",
+      "sources": [
+        "canvas-measure"
+      ]
+    }
+  ],
+  "note": "本报告只统计本次注入会话中运行时实际走到且全部翻译链未命中的可见英文文案：DOM 文本、title/aria-label/placeholder/alt 属性与 Canvas2D fillText/strokeText/measureText 入参；不包含隐藏或尚未渲染的文本、图片/WebGL/Canvas 纹理里的文字，也不代表游戏全部英文。missTotal 为未命中事件总次数（内部去重表满 200 条后仍累计），topMisses 只保留按次数降序（同次数按先见）的前 50 条去重样本，text 截断至 160 字符。页面重新加载或重新注入后运行时统计会从 0 重新开始，未导出的旧数据不会保留；建议在结束游玩前定期导出。"
+}

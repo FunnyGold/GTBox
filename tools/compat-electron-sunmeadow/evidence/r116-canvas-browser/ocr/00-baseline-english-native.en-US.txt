@@ -1,0 +1,9 @@
+﻿ENGINE=en-US
+TEXT=Options Stan Game Planted 3 turnip. Water them every day! Meet Ethan by the river. Ethan (The rain waters them today.) zyx 42
+BOX	41	40	95	26	Options
+BOX	41	97	233	35	Stan Game
+BOX	42	172	488	26	Planted 3 turnip. Water them every day!
+BOX	42	220	292	26	Meet Ethan by the river.
+BOX	42	268	70	20	Ethan
+BOX	41	316	362	26	(The rain waters them today.)
+BOX	40	364	83	26	zyx 42

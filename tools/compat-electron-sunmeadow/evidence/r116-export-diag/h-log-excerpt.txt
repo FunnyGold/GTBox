@@ -1,0 +1,16 @@
+以下为覆盖层UIA实时文本中读到的宿主会话日志（overlay 日志页/状态页最近日志；非落盘的 gtbox-YYYYMMDD.log）。
+--- 覆盖层 日志页 UIA @01:57:55 ---
+[01:54:56] 启动游戏并等待调试端口…
+[01:54:57] 已附加：app://game/game.html?campaign=sunmeadow-ranch（端口 49218）
+[01:54:58] 注入完成（词典 4,975 条）
+--- 覆盖层 状态页最近日志 & Toast UIA @02:01:39 ---
+[02:01:38] 漏译诊断已导出：H:\File\DeepSeek\gtbox-audit-20261224\r116-export-diag\work\data\diagnostics\b07ed42e5377222ebb25b98a418a035c-miss-20261226-020138-881.json（missTotal=95，样本 8 条）
+TOAST(逐字):
+漏译诊断已导出：
+H:\File\DeepSeek\gtbox-audit-20261224\r116-export-diag\work\data\diagnostics\b07ed42e5377222ebb25b98a418a035c-miss-20261226-020138-881.json
+未命中 95 次 · 样本 8 条（上限 50）
+
+--- 落盘应用日志 work\data\logs\gtbox-20261226.log（尾部，未见导出操作行） ---
+[01:32:24] INFO  列表只显示前 3000 条（当前筛选共 16788 条）；请用搜索缩小范围
+[01:47:50] INFO  列表只显示前 3000 条（当前筛选共 16788 条）；请用搜索缩小范围
+[01:52:20] INFO  列表只显示前 3000 条（当前筛选共 16788 条）；请用搜索缩小范围

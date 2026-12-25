@@ -1,0 +1,19 @@
+R116 导出漏译诊断 JSON 摘要（只读生成）
+file=H:\File\DeepSeek\gtbox-audit-20261224\r116-export-diag\work\data\diagnostics\b07ed42e5377222ebb25b98a418a035c-miss-20261226-020138-881.json
+bytes=2415 sha256=BC4FC636C9F6F5BFD1D6F4DBE8EA328E2BA3BD548702E1368526644A16673CCE mtime=2026-12-26T02:01:38.9007743+08:00
+version=1 time=2026-12-26T02:01:38.881+08:00 statsCapturedAt=2026-12-26T02:01:38.880+08:00 statsAvailable=True
+game=b07ed42e5377222ebb25b98a418a035c title=Sunmeadow Ranch-win32-x64 engine=Electron engineId=electron
+dictEntries=4975 templateRules=260 rejectedTemplates=0
+missTotal=95 topMissesCount=8 sumCounts=95
+topMisses:
+  WASD ×17 source=canvas-measure sources=canvas-measure+dom-text
+  Space ×17 source=canvas-measure sources=canvas-measure+dom-text
+  Tab ×17 source=canvas-measure sources=canvas-measure+dom-text
+  Esc ×16 source=canvas-measure sources=canvas-measure+attr-aria-label
+  Shift ×13 source=canvas-measure sources=canvas-measure+dom-text
+  17:12, Golden Hour ×11 source=attr-aria-label sources=attr-aria-label
+  Hold ×2 source=canvas-measure sources=canvas-measure
+  to skip ×2 source=canvas-measure sources=canvas-measure
+note(317 chars)=本报告只统计本次注入会话中运行时实际走到且全部翻译链未命中的可见英文文案：DOM 文本、title/aria-label/placeholder/alt 属性与 Canvas2D fillText/strokeText/measureText 入参；不包含隐藏或尚未渲染的文本、图片/WebGL/Canvas 纹理里的文字，也不代表游戏全部英文。missTotal 为未命中事件总次数（内部去重表满 200 条后仍累计），topMisses 只保留按次数降序（同次数按先见）的前 50 条去重样本，text 截断至 160 字符。页面重新加载或重新注入后运行时统计会从 0 重新开始，未导出的旧数据不会保留；建议在结束游玩前定期导出。
+
+Overlay-UIA stats at export time: {"installed":true,"enabled":true,"hits":163,"sentenceHits":0,"attrHits":46,"enNodes":206,"enHits":129,"uiHits":2,"templateHits":0,"templateMisses":1729,"looked":1771,"misses":1593,"missTotal":95,"topMissesCount":8,"nodes":961,"canvasHookInstalled":true,"canvasCalls":264,"canvasMeasureHits":152,"canvasFillHits":0,"canvasMisses":75}

@@ -660,6 +660,11 @@ public static class Cli
             return 2;
         }
         Console.WriteLine("导入完成：" + res.Summary);
+        if (res.Rejected > 0)
+        {
+            Console.Error.WriteLine($"错误：{res.Rejected} 条 runtime-template 译文占位符非法，已拒绝写入并保留旧译文/标Failed；" + GTBox.Core.Translation.TemplatePlaceholderGuard.InvalidMessage);
+            return 2;
+        }
         if (res.Updated == 0 && res.Matched == 0)
             Console.WriteLine("提示：一行都没匹配到。检查文件里的 id 或原文列是否和项目一致。");
         return 0;

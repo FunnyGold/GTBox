@@ -1,0 +1,3 @@
+﻿ENGINE=en-US
+TEXT=zyx 42
+BOX	40	364	83	26	zyx 42

@@ -1,0 +1,190 @@
+{
+    "audit":  "r116-export-diag",
+    "verdict":  "PASS_REAL_BUTTON_EXPORT",
+    "recordedAt":  "2026-12-26T02:05:23.4494181+08:00",
+    "hostExe":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+    "hostProduct":  "1.87.83+85fa3134358ade47257f7606035d47d55c9b2fae",
+    "hostFileVersion":  "1.87.83.0",
+    "hostSha256":  "237DE0CAFB7756BBD44591CB474122374799CB2CC7BDC681113BCD854E237BDB",
+    "hostPid":  22312,
+    "isolation":  {
+                      "data":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\data",
+                      "sourceCopy":  "r110-sunmeadow-english read-only",
+                      "gtboxDataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\data",
+                      "home":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\home",
+                      "appdata":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\home\\AppData\\Roaming",
+                      "temp":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\home\\Temp"
+                  },
+    "game":  {
+                 "gamePid":  7280,
+                 "title":  "暖阳草甸牧场",
+                 "windowTitleAtClose":  "暖阳草甸牧场",
+                 "debugPort":  49218,
+                 "processName":  "Sunmeadow Ranch.exe"
+             },
+    "uiPath":  [
+                   "H主窗UIA: LibraryTranslationFileStatusText = 自动读取：Sunmeadow Ranch-win32-x64.zh-CN.gtbproj · 16788/16788",
+                   "真实点击游戏条目 Sunmeadow Ranch-win32-x64 @ (662,434,245x21)",
+                   "真实点击 RunModeButton 运行方式… @ (700,651,75x36)",
+                   "对话框 UIA: RunModeLaunchAttachButton 启动游戏后附加运行 IsSelected=True；真实点击后仍 True；真实点击 RunModeConfirmButton 以所选方式运行 @ (1187,818,138x40)",
+                   "H自启游戏 PID 7280 --remote-debugging-port=49218；覆盖层窗口 GTBox 覆盖层 hwnd 0x1F70C3C 初始 rect 1674,175,64,44",
+                   "真实点击覆盖层 [GT] 中心 (1706,197) 打开面板 rect 1308,175,430,560",
+                   "真实点击状态页签 状态 @ (1401,260)",
+                   "状态页UIA出现 ExportMissDiagnosticsButton 导出漏译诊断；初次 rect 1330,1576,96x22 在覆盖层底部735以下",
+                   "真实滚轮下滚20步(每步-360)后 rect 1330,666,96x22 进入可见区域",
+                   "真实点击 (1378,677) → 628ms 后新文件落盘"
+               ],
+    "click":  {
+                  "clicked":  true,
+                  "clickAt":  "2026-12-26T02:01:38.4574953+08:00",
+                  "automationId":  "ExportMissDiagnosticsButton",
+                  "targetName":  "导出漏译诊断",
+                  "targetType":  "Text",
+                  "targetRect":  [
+                                     1330,
+                                     666,
+                                     96,
+                                     22
+                                 ],
+                  "clickPoint":  [
+                                     1378,
+                                     677
+                                 ],
+                  "scrollWheelSteps":  20,
+                  "scrollWheelDelta":  -360,
+                  "overlayHwnd":  "0x1F70C3C",
+                  "overlayRect":  [
+                                      1308,
+                                      175,
+                                      430,
+                                      560
+                                  ],
+                  "fileFound":  true,
+                  "foundAfterMs":  628
+              },
+    "exportedFile":  {
+                         "path":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\data\\diagnostics\\b07ed42e5377222ebb25b98a418a035c-miss-20261226-020138-881.json",
+                         "repoRelative":  "tools/compat-electron-sunmeadow/evidence/r116-export-diag/b07ed42e5377222ebb25b98a418a035c-miss-20261226-020138-881.json",
+                         "bytes":  2415,
+                         "mtime":  "2026-12-26T02:01:38.9007743+08:00",
+                         "sha256":  "BC4FC636C9F6F5BFD1D6F4DBE8EA328E2BA3BD548702E1368526644A16673CCE"
+                     },
+    "statsFromOverlayUiaAtExport":  {
+                                        "installed":  true,
+                                        "enabled":  true,
+                                        "hits":  163,
+                                        "sentenceHits":  0,
+                                        "attrHits":  46,
+                                        "enNodes":  206,
+                                        "enHits":  129,
+                                        "uiHits":  2,
+                                        "templateHits":  0,
+                                        "templateMisses":  1729,
+                                        "looked":  1771,
+                                        "misses":  1593,
+                                        "missTotal":  95,
+                                        "topMissesCount":  8,
+                                        "nodes":  961,
+                                        "canvasHookInstalled":  true,
+                                        "canvasCalls":  264,
+                                        "canvasMeasureHits":  152,
+                                        "canvasFillHits":  0,
+                                        "canvasMisses":  75
+                                    },
+    "jsonKeyFields":  {
+                          "version":  1,
+                          "time":  "2026-12-26T02:01:38.881+08:00",
+                          "game":  "b07ed42e5377222ebb25b98a418a035c",
+                          "title":  "Sunmeadow Ranch-win32-x64",
+                          "engine":  "Electron",
+                          "engineId":  "electron",
+                          "dictEntries":  4975,
+                          "templateRules":  260,
+                          "rejectedTemplates":  0,
+                          "statsAvailable":  true,
+                          "statsCapturedAt":  "2026-12-26T02:01:38.880+08:00",
+                          "missTotal":  95,
+                          "topMissesCount":  8,
+                          "sumTopMissesCounts":  95,
+                          "noteLength":  317
+                      },
+    "topMisses":  [
+                      {
+                          "text":  "WASD",
+                          "count":  17,
+                          "source":  "canvas-measure",
+                          "sources":  [
+                                          "canvas-measure",
+                                          "dom-text"
+                                      ]
+                      },
+                      {
+                          "text":  "Space",
+                          "count":  17,
+                          "source":  "canvas-measure",
+                          "sources":  [
+                                          "canvas-measure",
+                                          "dom-text"
+                                      ]
+                      },
+                      {
+                          "text":  "Tab",
+                          "count":  17,
+                          "source":  "canvas-measure",
+                          "sources":  [
+                                          "canvas-measure",
+                                          "dom-text"
+                                      ]
+                      },
+                      {
+                          "text":  "Esc",
+                          "count":  16,
+                          "source":  "canvas-measure",
+                          "sources":  [
+                                          "canvas-measure",
+                                          "attr-aria-label"
+                                      ]
+                      },
+                      {
+                          "text":  "Shift",
+                          "count":  13,
+                          "source":  "canvas-measure",
+                          "sources":  [
+                                          "canvas-measure",
+                                          "dom-text"
+                                      ]
+                      },
+                      {
+                          "text":  "17:12, Golden Hour",
+                          "count":  11,
+                          "source":  "attr-aria-label",
+                          "sources":  [
+                                          "attr-aria-label"
+                                      ]
+                      },
+                      {
+                          "text":  "Hold",
+                          "count":  2,
+                          "source":  "canvas-measure",
+                          "sources":  [
+                                          "canvas-measure"
+                                      ]
+                      },
+                      {
+                          "text":  "to skip",
+                          "count":  2,
+                          "source":  "canvas-measure",
+                          "sources":  [
+                                          "canvas-measure"
+                                      ]
+                      }
+                  ],
+    "toast":  "漏译诊断已导出：\nH:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\data\\diagnostics\\b07ed42e5377222ebb25b98a418a035c-miss-20261226-020138-881.json\n未命中 95 次 · 样本 8 条（上限 50）",
+    "sessionLogLine":  "[02:01:38] 漏译诊断已导出：H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-export-diag\\work\\data\\diagnostics\\b07ed42e5377222ebb25b98a418a035c-miss-20261226-020138-881.json（missTotal=95，样本 8 条）",
+    "beforeScrollMiss":  {
+                             "statsCapturedAtFromUi":  "01:54:58",
+                             "missTotal":  0,
+                             "topMissesCount":  0,
+                             "purpose":  "title屏早于导出，未导出；非本次按钮证据"
+                         }
+}

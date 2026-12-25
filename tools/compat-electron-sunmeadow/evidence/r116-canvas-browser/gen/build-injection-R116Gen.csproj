@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>R116Gen</AssemblyName>
+    <RootNamespace>R116Gen</RootNamespace>
+    <NoWarn>$(NoWarn);CS8618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 只编译 HEAD 里的真实 RuntimeInjection.cs / RuntimeDictionary.cs，避免把其他并发改动带进来。 -->
+    <Compile Include="H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeInjection.cs" Link="RuntimeInjection.cs" />
+    <Compile Include="H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs" Link="RuntimeDictionary.cs" />
+  </ItemGroup>
+</Project>

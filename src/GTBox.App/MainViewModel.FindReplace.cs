@@ -393,6 +393,7 @@ public partial class MainViewModel
             var msg = (result.Error.Length > 0 ? result.Error : "预览已失效。") + " 请重新预览。";
             _findReplaceSummary = msg;
             StatusText = msg;
+            if (result.RejectedTemplates > 0) Ui.Error(msg);
             PublishProofreadState();
             return result with { Error = msg, Summary = msg };
         }

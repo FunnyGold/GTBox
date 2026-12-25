@@ -130,6 +130,7 @@ public sealed record FindReplaceApplyResult
     public int AppliedSegments { get; init; }
     public int AppliedMatches { get; init; }
     public int SkippedStale { get; init; }
+    public int RejectedTemplates { get; init; }
     public FindReplaceUndoBatch? Batch { get; init; }
     public string Summary { get; init; } = "";
 }
@@ -371,6 +372,17 @@ public static class FindReplaceEngine
         var stale = candidates.Count - targets.Count;
         if (targets.Count == 0)
             return ApplyFail("预览已过期：原定修改的译文在预览之后已变化，请重新预览。", project.GameId, stale);
+
+        // M1/R116：批量替换前先守卫 runtime-template 占位符；任一条非法则整批不应用（全部旧值/普通段均不动）。
+        var rejectedTemplates = targets.Count(e =>
+            !GTBox.Core.Translation.TemplatePlaceholderGuard.IsAcceptableSegment(e.Segment.Kind, e.Segment.Original, e.After));
+        if (rejectedTemplates > 0)
+        {
+            return ApplyFail($"查找替换被拒绝：{rejectedTemplates} 条动态模板译文占位符非法（须保留相同 ⟦n⟧ 编号集合且每个恰好一次），已保留全部原译文、未应用本次替换。", project.GameId, stale) with
+            {
+                RejectedTemplates = rejectedTemplates
+            };
+        }
 
         foreach (var e in targets) e.Segment.Translated = e.After;
 

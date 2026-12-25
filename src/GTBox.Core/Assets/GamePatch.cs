@@ -174,6 +174,8 @@ public sealed class GamePatchImportResult
     public int ExistingChanged { get; set; }
     /// <summary>预检/实际将写入的条目总数 = Filled + Updated。</summary>
     public int ChangedSegments { get; set; }
+    /// <summary>R116：被占位符守卫拒绝的 runtime-template 变更数（整批不应用）。</summary>
+    public int RejectedTemplates { get; set; }
     public List<string> MissingSamples { get; set; } = new();
     public List<string> ControlCodeSamples { get; set; } = new();
     public string Summary { get; set; } = "";
@@ -1083,6 +1085,16 @@ public static class GamePatch
         }
 
         // 以下均在 await 续体所在上下文（WPF 下为 UI 线程）同步完成：应用、入队保存、失败回滚。
+        var rejectedTemplates = plan.Changes.Count(c =>
+            !GTBox.Core.Translation.TemplatePlaceholderGuard.IsAcceptableSegment(c.Segment.Kind, c.Segment.Original, c.NewTranslated));
+        if (rejectedTemplates > 0)
+        {
+            r.Saved = false;
+            r.RejectedTemplates = rejectedTemplates;
+            r.Summary = $"补丁导入被拒绝：{rejectedTemplates} 条动态模板译文占位符非法（须保留相同 ⟦n⟧ 编号集合且每个恰好一次），已保留全部原译文、未改动项目。";
+            GTBox.Core.Log.Warn(r.Summary);
+            return r;
+        }
         foreach (var c in plan.Changes)
         {
             c.Segment.Translated = c.NewTranslated;

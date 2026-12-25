@@ -1,0 +1,475 @@
+{
+  "startedAt": "2026-12-25T17:58:54.199Z",
+  "mode": "real-microsoft-edge-headless+cdp",
+  "notNodeVm": true,
+  "edgePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "edgeFileVersion": "159.0.4402.78",
+  "browser": "Edg/159.0.4402.78",
+  "protocolVersion": "1.3",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "debugPort": 60285,
+  "launchArgs": [
+    "--headless=new",
+    "--remote-debugging-port=60285",
+    "--user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\profile",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-crash-reporter",
+    "--disable-features=Translate,msEdgeTranslate",
+    "--window-size=1200,820",
+    "--force-device-scale-factor=1",
+    "--hide-scrollbars",
+    "--remote-allow-origins=*",
+    "--allow-file-access-from-files",
+    "about:blank"
+  ],
+  "profileDir": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\profile",
+  "testUrl": "file:///H:/File/DeepSeek/gtbox-audit-20261224/r116-canvas-browser/test.html",
+  "auditDir": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser",
+  "injectionFile": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\gen\\out\\injection.js",
+  "injectionMethod": "Page.addScriptToEvaluateOnNewDocument (prelude first, then RuntimeInjection.BuildScript), then Page.navigate file:// test.html",
+  "target": {
+    "id": "DBBA4F6081D97D737E66E40CA5471054",
+    "type": "page",
+    "url": "about:blank"
+  },
+  "injection": {
+    "file": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\gen\\out\\injection.js",
+    "bytes": 53598,
+    "chars": 47177,
+    "sha256": "a5e768601c5d43d07ff5a60c4460714d0b9acfa6c96a24699d19d856103a3566",
+    "preludeIdentifier": "1",
+    "scriptIdentifier": "2",
+    "registeredBeforeNavigate": true
+  },
+  "pageLoaded": true,
+  "documentUrl": "file:///H:/File/DeepSeek/gtbox-audit-20261224/r116-canvas-browser/test.html",
+  "probeError": null,
+  "pageTitle": "GTBox R116 real Canvas2D verification page",
+  "canvas": {
+    "id": "stage",
+    "width": 1000,
+    "height": 560,
+    "clientWidth": 1000,
+    "clientHeight": 560,
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 1000,
+      "height": 560,
+      "top": 0,
+      "right": 1000,
+      "bottom": 560,
+      "left": 0
+    },
+    "dpr": 1,
+    "visibility": "visible",
+    "hasFocus": false,
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "vendor": "Google Inc."
+  },
+  "initialFramesWait": {
+    "startFrame": 11,
+    "endFrame": 24,
+    "waitedMs": 215
+  },
+  "nativeReferences": {
+    "baselineEnglish": {
+      "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\00-baseline-english-native.png",
+      "bytes": 54917,
+      "sha256": "8394020f94fa663fc07bf35bec040fd72a797337fbb708d97e10d6e2bb143e1f"
+    },
+    "expectedChinese": {
+      "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\00-expected-chinese-native.png",
+      "bytes": 61225,
+      "sha256": "3b49fe126020d6fb456071f9fa54296187e29fd78f02241760b42b5fbe5793dc"
+    },
+    "widths": {
+      "englishOptions": 96.49609375,
+      "chineseOptions": 56,
+      "ethanEnglish": 73.171875,
+      "ethanChinese": 56
+    }
+  },
+  "measureProbe": {
+    "hookMeasureOptions": 56,
+    "nativeMeasureEnglishOptions": 96.49609375,
+    "nativeMeasureChineseOptions": 56,
+    "lastFrameMeasure": 56,
+    "hookEqualsNativeZh": true,
+    "hookDiffersFromEnglish": true,
+    "widthBar_english": 96.49609375,
+    "widthBar_chinese": 56
+  },
+  "consoleEvents": [],
+  "exceptionEvents": [],
+  "logEntries": [],
+  "snapshots": {
+    "enabledInitial": {
+      "tag": "01-enabled",
+      "statsRaw": "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":0,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":0,\"enHits\":0,\"uiHits\":0,\"decoratedHits\":0,\"fragmentHits\":0,\"templateHits\":58,\"templateMisses\":30,\"looked\":1,\"misses\":1,\"missTotal\":29,\"topMisses\":[{\"text\":\"Zyx 42\",\"count\":29,\"source\":\"canvas-fill\",\"sources\":[\"canvas-fill\"]}],\"nodes\":8,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"canvasHookInstalled\":true,\"canvasHits\":174,\"canvasMisses\":29,\"canvasCalls\":232,\"canvasFillHits\":145,\"canvasStrokeHits\":29,\"canvasMeasureHits\":29,\"typewriterHits\":0,\"typewriterOverlay\":false,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+      "frames": 29,
+      "lastDraw": {
+        "frame": 29,
+        "at": 709.5999999940395
+      },
+      "lastMeasure": {
+        "frame": 29,
+        "text": "Options",
+        "width": 56
+      },
+      "nativeWidths": {
+        "englishOptions": 96.49609375,
+        "chineseOptions": 56,
+        "ethanEnglish": 73.171875,
+        "ethanChinese": 56
+      },
+      "hookAtPageScriptStart": {
+        "hasNativePrelude": true,
+        "hasStats": true,
+        "installed": true,
+        "enginePatchRequested": false,
+        "canvasHookInstalled": true,
+        "protoPatched": true,
+        "protoMethodsAreWrappers": true
+      },
+      "protoStillPatched": true,
+      "fillTextIsWrapper": true,
+      "domText": "",
+      "domCanvasCount": 1,
+      "canvasPng": {
+        "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\01-enabled-canvas.png",
+        "bytes": 61225,
+        "sha256": "3b49fe126020d6fb456071f9fa54296187e29fd78f02241760b42b5fbe5793dc"
+      },
+      "screenshotPng": {
+        "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\01-enabled-screenshot.png",
+        "bytes": 43674,
+        "sha256": "aa877653e782c68f8c59a1d643d4eec51b3d060411eb02c8d6b358db780f3a87"
+      },
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 0,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 0,
+        "enHits": 0,
+        "uiHits": 0,
+        "decoratedHits": 0,
+        "fragmentHits": 0,
+        "templateHits": 58,
+        "templateMisses": 30,
+        "looked": 1,
+        "misses": 1,
+        "missTotal": 29,
+        "topMisses": [
+          {
+            "text": "Zyx 42",
+            "count": 29,
+            "source": "canvas-fill",
+            "sources": [
+              "canvas-fill"
+            ]
+          }
+        ],
+        "nodes": 8,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "canvasHookInstalled": true,
+        "canvasHits": 174,
+        "canvasMisses": 29,
+        "canvasCalls": 232,
+        "canvasFillHits": 145,
+        "canvasStrokeHits": 29,
+        "canvasMeasureHits": 29,
+        "typewriterHits": 0,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      }
+    },
+    "disabled": {
+      "tag": "02-disabled",
+      "statsRaw": "{\"installed\":true,\"enabled\":false,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":0,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":0,\"enHits\":0,\"uiHits\":0,\"decoratedHits\":0,\"fragmentHits\":0,\"templateHits\":90,\"templateMisses\":46,\"looked\":2,\"misses\":1,\"missTotal\":45,\"topMisses\":[{\"text\":\"Zyx 42\",\"count\":45,\"source\":\"canvas-fill\",\"sources\":[\"canvas-fill\"]}],\"nodes\":8,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"canvasHookInstalled\":true,\"canvasHits\":270,\"canvasMisses\":45,\"canvasCalls\":512,\"canvasFillHits\":225,\"canvasStrokeHits\":45,\"canvasMeasureHits\":45,\"typewriterHits\":0,\"typewriterOverlay\":false,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+      "frames": 64,
+      "lastDraw": {
+        "frame": 64,
+        "at": 1293.3999999761581
+      },
+      "lastMeasure": {
+        "frame": 64,
+        "text": "Options",
+        "width": 96.49609375
+      },
+      "nativeWidths": {
+        "englishOptions": 96.49609375,
+        "chineseOptions": 56,
+        "ethanEnglish": 73.171875,
+        "ethanChinese": 56
+      },
+      "hookAtPageScriptStart": {
+        "hasNativePrelude": true,
+        "hasStats": true,
+        "installed": true,
+        "enginePatchRequested": false,
+        "canvasHookInstalled": true,
+        "protoPatched": true,
+        "protoMethodsAreWrappers": true
+      },
+      "protoStillPatched": true,
+      "fillTextIsWrapper": true,
+      "domText": "",
+      "domCanvasCount": 1,
+      "canvasPng": {
+        "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\02-disabled-canvas.png",
+        "bytes": 54917,
+        "sha256": "8394020f94fa663fc07bf35bec040fd72a797337fbb708d97e10d6e2bb143e1f"
+      },
+      "screenshotPng": {
+        "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\02-disabled-screenshot.png",
+        "bytes": 37213,
+        "sha256": "a2c33def66943cf9616662bbf4061c022ccc21c71e428f821089096715836d22"
+      },
+      "stats": {
+        "installed": true,
+        "enabled": false,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 0,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 0,
+        "enHits": 0,
+        "uiHits": 0,
+        "decoratedHits": 0,
+        "fragmentHits": 0,
+        "templateHits": 90,
+        "templateMisses": 46,
+        "looked": 2,
+        "misses": 1,
+        "missTotal": 45,
+        "topMisses": [
+          {
+            "text": "Zyx 42",
+            "count": 45,
+            "source": "canvas-fill",
+            "sources": [
+              "canvas-fill"
+            ]
+          }
+        ],
+        "nodes": 8,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "canvasHookInstalled": true,
+        "canvasHits": 270,
+        "canvasMisses": 45,
+        "canvasCalls": 512,
+        "canvasFillHits": 225,
+        "canvasStrokeHits": 45,
+        "canvasMeasureHits": 45,
+        "typewriterHits": 0,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "enabledReturn": false,
+      "framesWait": {
+        "startFrame": 45,
+        "endFrame": 53,
+        "waitedMs": 121
+      },
+      "statsBeforeDisable": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 0,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 0,
+        "enHits": 0,
+        "uiHits": 0,
+        "decoratedHits": 0,
+        "fragmentHits": 0,
+        "templateHits": 90,
+        "templateMisses": 46,
+        "looked": 1,
+        "misses": 1,
+        "missTotal": 45,
+        "topMisses": [
+          {
+            "text": "Zyx 42",
+            "count": 45,
+            "source": "canvas-fill",
+            "sources": [
+              "canvas-fill"
+            ]
+          }
+        ],
+        "nodes": 8,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "canvasHookInstalled": true,
+        "canvasHits": 270,
+        "canvasMisses": 45,
+        "canvasCalls": 360,
+        "canvasFillHits": 225,
+        "canvasStrokeHits": 45,
+        "canvasMeasureHits": 45,
+        "typewriterHits": 0,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      }
+    },
+    "reenabled": {
+      "tag": "03-reenabled",
+      "statsRaw": "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":false,\"scriptVersion\":\"p0-3\",\"hits\":0,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":0,\"enHits\":0,\"uiHits\":0,\"decoratedHits\":0,\"fragmentHits\":0,\"templateHits\":126,\"templateMisses\":66,\"looked\":4,\"misses\":3,\"missTotal\":63,\"topMisses\":[{\"text\":\"Zyx 42\",\"count\":63,\"source\":\"canvas-fill\",\"sources\":[\"canvas-fill\"]}],\"nodes\":8,\"enginePatched\":false,\"windowBasePatched\":false,\"bitmapPatched\":false,\"messageWrapped\":false,\"messageHits\":0,\"engineHits\":0,\"canvasHookInstalled\":true,\"canvasHits\":378,\"canvasMisses\":63,\"canvasCalls\":744,\"canvasFillHits\":315,\"canvasStrokeHits\":63,\"canvasMeasureHits\":63,\"typewriterHits\":0,\"typewriterOverlay\":false,\"cheatInstalled\":false,\"cheatPanelOpened\":false}",
+      "frames": 93,
+      "lastDraw": {
+        "frame": 93,
+        "at": 1776.7999999821186
+      },
+      "lastMeasure": {
+        "frame": 93,
+        "text": "Options",
+        "width": 56
+      },
+      "nativeWidths": {
+        "englishOptions": 96.49609375,
+        "chineseOptions": 56,
+        "ethanEnglish": 73.171875,
+        "ethanChinese": 56
+      },
+      "hookAtPageScriptStart": {
+        "hasNativePrelude": true,
+        "hasStats": true,
+        "installed": true,
+        "enginePatchRequested": false,
+        "canvasHookInstalled": true,
+        "protoPatched": true,
+        "protoMethodsAreWrappers": true
+      },
+      "protoStillPatched": true,
+      "fillTextIsWrapper": true,
+      "domText": "",
+      "domCanvasCount": 1,
+      "canvasPng": {
+        "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\03-reenabled-canvas.png",
+        "bytes": 61225,
+        "sha256": "3b49fe126020d6fb456071f9fa54296187e29fd78f02241760b42b5fbe5793dc"
+      },
+      "screenshotPng": {
+        "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r116-canvas-browser\\shots\\03-reenabled-screenshot.png",
+        "bytes": 43674,
+        "sha256": "aa877653e782c68f8c59a1d643d4eec51b3d060411eb02c8d6b358db780f3a87"
+      },
+      "stats": {
+        "installed": true,
+        "enabled": true,
+        "enginePatchRequested": false,
+        "scriptVersion": "p0-3",
+        "hits": 0,
+        "sentenceHits": 0,
+        "subHits": 0,
+        "attrHits": 0,
+        "enNodes": 0,
+        "enHits": 0,
+        "uiHits": 0,
+        "decoratedHits": 0,
+        "fragmentHits": 0,
+        "templateHits": 126,
+        "templateMisses": 66,
+        "looked": 4,
+        "misses": 3,
+        "missTotal": 63,
+        "topMisses": [
+          {
+            "text": "Zyx 42",
+            "count": 63,
+            "source": "canvas-fill",
+            "sources": [
+              "canvas-fill"
+            ]
+          }
+        ],
+        "nodes": 8,
+        "enginePatched": false,
+        "windowBasePatched": false,
+        "bitmapPatched": false,
+        "messageWrapped": false,
+        "messageHits": 0,
+        "engineHits": 0,
+        "canvasHookInstalled": true,
+        "canvasHits": 378,
+        "canvasMisses": 63,
+        "canvasCalls": 744,
+        "canvasFillHits": 315,
+        "canvasStrokeHits": 63,
+        "canvasMeasureHits": 63,
+        "typewriterHits": 0,
+        "typewriterOverlay": false,
+        "cheatInstalled": false,
+        "cheatPanelOpened": false
+      },
+      "enabledReturn": true,
+      "framesWait": {
+        "startFrame": 76,
+        "endFrame": 82,
+        "waitedMs": 107
+      }
+    }
+  },
+  "checks": {
+    "statsInstalled": true,
+    "enginePatchRequestedFalse": true,
+    "canvasHookInstalled": true,
+    "hookInstalledBeforePageScript": true,
+    "canvasCallsPositive": true,
+    "canvasFillHitsPositive": true,
+    "canvasStrokeHitsPositive": true,
+    "canvasMeasureHitsPositive": true,
+    "canvasHitsEqFillPlusStroke": true,
+    "rafMultipleFrames": true,
+    "disabledStopsDrawingHits": true,
+    "reenabledResumesDrawingHits": true,
+    "wrapperNotStackedAfterToggle": true,
+    "measureHookEqualsNativeChinese": true,
+    "measureHookDiffersFromEnglish": true,
+    "domOnlyHasStageCanvas": true,
+    "noBodyDomTextSmuggling": true,
+    "noPageExceptions": true
+  },
+  "perFrameDeltas": {
+    "enabledFrames": 29,
+    "fillHitsPerFrame": 5,
+    "strokeHitsPerFrame": 1,
+    "measureHitsPerFrame": 1,
+    "canvasCallsPerFrame": 8,
+    "canvasMissesPerFrame": 1
+  },
+  "finishedAt": "2026-12-25T17:58:58.773Z"
+}
