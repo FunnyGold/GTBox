@@ -1246,6 +1246,27 @@ test('R118 递归/复合结果禁用恢复、重开、重注入空模板均无�
   assert.equal(stats(env).compositeHits, 0);
 });
 
+test('R118b 相邻占位非空+模板大小写不敏感+捕获大写词形回退（Farming/Lv/MAX）', () => {
+  const env = makeEnv();
+  const skillTemplates = [
+    { original: '⟦0⟧ — Lv ⟦1⟧⟦2⟧', translated: '⟦0⟧ — ⟦1⟧ 级⟦2⟧' },
+    { original: '⟦0⟧ is here', translated: '⟦0⟧ 在这里' }
+  ];
+  const skillDict = { 'Farming': '耕种', 'MAX': '满级' };
+  assert.equal(run(env, skillDict, false, skillDict, skillTemplates), 'ok');
+  const a = translateDomText(env, 'Farming — Lv 1');
+  assert.equal(a, '耕种 — 1 级', '相邻⟦1⟧⟦2⟧第一个必须非空：' + a);
+  const b = translateDomText(env, 'Farming — Lv 5 MAX');
+  assert.equal(b, '耕种 — 5 级满级', b);
+  const c = translateDomText(env, 'FARMING — LV 1');
+  assert.equal(c, '耕种 — 1 级', 'literal大小写不敏感+捕获大小写词形回退：' + c);
+  const d = translateDomText(env, 'FARMING — LV 5 MAX');
+  assert.equal(d, '耕种 — 5 级满级', d);
+  const unknown = translateDomText(env, 'UNKNOWN — LV 1');
+  assert.equal(unknown, 'UNKNOWN — 1 级', '未知捕获保持原始大小写原文：' + unknown);
+  assert.ok(!/[⟦⟧]/.test(a + b + c + d + unknown));
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);
 if (failed.length) process.exit(1);

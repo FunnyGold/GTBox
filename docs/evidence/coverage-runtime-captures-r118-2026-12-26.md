@@ -61,3 +61,13 @@
 - 递归深度3/占位上限8/每次模板尝试300/缓存500；复合最多8段/1200字符；避免性能爆炸。若捕获含中文或纯数字/符号不递归（保持原样）；嵌套模板仍找不到时保留捕获原文，不会乱译。
 - 复合分段仅精确 `" · "`；不使用 ` | `、逗号等其它分隔符；每段为整段直接词典/单词/lookupWord/有界模板，不做段内 R110 词级片段兜底（防乱译）；未知段整句不采用，可能随后由 R110 片段兜底处理纯词级组合。
 - 本轮未改 RuntimeDictionary/提取/翻译管线/ProjectStore，未 commit/push/bump；轻证据仅 Node 日志与本报告（无产品工程改动）。
+
+## 5. R118b 真机小修（H1.87.85 技能标题/大写详情）
+
+仅改 `RuntimeInjection.cs` 与 Node 回归；Node vm 最新 **37/37 PASS**（原36+R118b新增1组），日志已刷新 `evidence\r118-runtime-captures\node-vm-r118.txt`；Core Debug build **0错误**。
+
+- **相邻占位非空**：模板编译时按 original 的占位顺序检测“当前占位后紧邻下一占位且两者之间无任何 literal”（`nextPos - (om.index + om[0].length) === 0`），此当前占位捕获正则用 `(.{1,120}?)`；最后一个/普通/后跟 literal 的占位仍 `(.{0,120}?)`（保留 HUD `Feed` 末尾 `${u}` 空捕获）。
+  - 模板 `⟦0⟧ — Lv ⟦1⟧⟦2⟧` → `⟦0⟧ — ⟦1⟧ 级⟦2⟧`：`Farming — Lv 1` → `耕种 — 1 级`（不再 `耕种 — 级1`）；`Farming — Lv 5 MAX` → `耕种 — 5 级满级`；`Feed 6 Bag 3/10` 空尾捕获仍正常（旧测试通过）。
+- **literal 大小写不敏感**：模板 `new RegExp(re, 'i')`；中文/原外部文本不变；捕获保留原始输入大小写。
+- **捕获词形回退**：`translateDirectOrTemplate` 直接用 caseForms 顺序 `[原文规整, 全小写, 首字母大写, 全大写, 每词TitleCase]` 查 `dict[form]` 与 `weakDict[form.toLowerCase()]`（再 lookupWord），支持 `FARMING→Farming→耕种`、`MAX→满级`；不命中保持原捕获大小写（`UNKNOWN — LV 1`→`UNKNOWN — 1 级` 测试）。
+- 新增 Node `R118b` 测试（实际夹具）：`Farming — Lv 1`→`耕种 — 1 级`；`Farming — Lv 5 MAX`→`耕种 — 5 级满级`；`FARMING — LV 1`→`耕种 — 1 级`；`FARMING — LV 5 MAX`→`耕种 — 5 级满级`；未知捕获 `UNKNOWN — LV 1`→`UNKNOWN — 1 级`；无 `⟦⟧` 残留；原36项全部仍过。

@@ -324,17 +324,22 @@ const translatedOwned = new WeakMap();
         let groupNo = 1;
         let literalLength = 0;
         const captureGroup = Object.create(null);
-        for (const om of oms) {
+        for (let omIdx = 0; omIdx < oms.length; omIdx++) {
+          const om = oms[omIdx];
           const literal = orig.slice(last, om.index);
           re += escapeTemplateRegex(literal).replace(/ /g, '\\s+');
           literalLength += literal.replace(/\s+/g, '').length;
           captureGroup[Number(om[1])] = groupNo++;
-          // 允许空捕获：HUD 模板末尾可选 ${u} 可能为空；限制单占位≤120，防跨句贪吞。
-          re += '(.{0,' + MAX_TEMPLATE_CAPTURE + '}?)';
+          // R118b：后紧邻下一占位（中间无任何 literal）时当前占位必须非空，避免相邻⟦1⟧⟦2⟧把 "1" 全给可选尾洞；
+          // 最后一个/普通占位仍允许空捕获（HUD 末尾可选 ${u} 为空）。上限≤120 防跨句贪吞。
+          const nextPos = omIdx + 1 < oms.length ? oms[omIdx + 1].index : orig.length;
+          const nextLiteralLen = nextPos - (om.index + om[0].length);
+          const minCapture = (omIdx + 1 < oms.length && nextLiteralLen === 0) ? 1 : 0;
+          re += '(.{' + minCapture + ',' + MAX_TEMPLATE_CAPTURE + '}?)';
           last = om.index + om[0].length;
         }
         re += escapeTemplateRegex(orig.slice(last)).replace(/ /g, '\\s+') + '$';
-        templateRules.push({ rx: new RegExp(re), trans, captureGroup, literalLength, holes: oms.length, origLength: orig.length });
+        templateRules.push({ rx: new RegExp(re, 'i'), trans, captureGroup, literalLength, holes: oms.length, origLength: orig.length });
       } catch (e) { }
     }
     templateRules.sort((a, b) => (b.literalLength - a.literalLength) || (a.holes - b.holes) || (b.origLength - a.origLength));
@@ -347,11 +352,15 @@ const translatedOwned = new WeakMap();
     if (!text || !text.trim()) return null;
     const sk = norm(text);
     if (!sk) return null;
-    const direct = dict[sk];
-    if (direct !== undefined) return direct;
     const skLow = sk.toLowerCase();
-    const weak = weakDict[skLow];
-    if (weak !== undefined) return weak;
+    const titleWords = sk.split(' ').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w).join(' ');
+    const caseForms = [sk, skLow, sk.charAt(0).toUpperCase() + sk.slice(1).toLowerCase(), sk.toUpperCase(), titleWords];
+    for (const form of caseForms) {
+      const direct = dict[form];
+      if (direct !== undefined) return direct;
+      const weak = weakDict[form.toLowerCase()];
+      if (weak !== undefined) return weak;
+    }
     const trimmedWeak = skLow.replace(/[\s:：!！?？.。,，]+$/, '');
     if (trimmedWeak !== skLow && weakDict[trimmedWeak] !== undefined) return weakDict[trimmedWeak];
     const lv = lookupWord(text);
