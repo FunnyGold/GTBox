@@ -1,0 +1,43 @@
+{
+  "verifier": "chona-r108-attach-autolaunch-topmost",
+  "selftest": "1590/1590 PASS source 2026-12-25 13:29:43",
+  "build": "external audit Debug 0 errors",
+  "realH_worldA": {
+    "status": "completed",
+    "checks": {
+      "auto-launched-sunmeadow-when-not-running": true,
+      "overlay-window-appeared": true,
+      "overlay-WS_EX_TOPMOST": true,
+      "overlay-no-owner-external-topmost": true,
+      "overlay-remains-topmost-after-foreground-change": true,
+      "cdp-debug-port-on-launched-electron": true,
+      "overlay-shows-injected-or-translation-state": false,
+      "log-has-electron-start": false,
+      "main-status-mentions-auto-start": true
+    },
+    "sunmeadowPids": [
+      35392,
+      35852,
+      31196,
+      43632
+    ],
+    "overlayHwnd": 13699098,
+    "exStyle": "0x80008",
+    "owner": 0,
+    "button": {
+      "name": "附加运行/注入…",
+      "enabled": true,
+      "left": 587,
+      "top": 651,
+      "width": 102,
+      "height": 36
+    }
+  },
+  "explainLogFalse": "ElectronHostController start/inject logs are held in overlay in-memory _log, file log only warnings; process with --remote-debugging-port + overlay + main Info prove launch path",
+  "notVerified": [
+    "CDP session connection/injection state via UIA/DOM not captured (overlay UIA only GT text, panel did not open in script)",
+    "existing-CDP adopt PID-unchanged not re-run in R108 (code path unchanged)",
+    "embedded WpfHost overlay real-H regression not re-run",
+    "RunInJapanese Electron launch and NoPort-existing-instance single-instance behavior not real-tested"
+  ]
+}
