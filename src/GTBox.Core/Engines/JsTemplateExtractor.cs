@@ -23,7 +23,7 @@ public sealed class JsTemplateCandidate
     public string File { get; set; } = "";
     public int Start { get; set; }
     public int Length { get; set; }
-    /// <summary>dynamic-template（含动态 ${...}）或 static-folded（同文件常量全部折叠成具体句）。</summary>
+    /// <summary>dynamic-template（含动态 ${...}）、static-folded（同文件常量全部折叠成具体句）、nested-static（嵌套内层静态分支）或 static-template（玩家上下文中的纯静态反引号短语）。</summary>
     public string Kind { get; set; } = "dynamic-template";
     public string Template { get; set; } = "";
     public string RawTemplate { get; set; } = "";
@@ -55,6 +55,8 @@ public sealed class JsTemplateStats
     public int NestedInnerDynamicCandidates { get; set; }
     /// <summary>嵌套内层纯静态模板（顶层纯静态仍由旧静态提取负责）产出的 nested-static 候选数。</summary>
     public int NestedStaticCandidates { get; set; }
+    /// <summary>玩家字段/文案收集器上下文中的顶层纯静态反引号短语（Kind=static-template，R118 新增）。</summary>
+    public int StaticTemplateCandidates { get; set; }
 }
 
 public sealed class JsTemplateExtraction
@@ -90,6 +92,15 @@ public static class JsTemplateExtractor
     private static readonly Regex IdentifierShapeRx = new(@"^[A-Za-z_$][\w$-]*(?:[.:=][^\s]*)?$", RegexOptions.Compiled);
     private static readonly Regex StructuralRx = new(@"[\d·•/|:：—–−×%]|[.?!。！？]", RegexOptions.Compiled);
     private static readonly Regex RegexSourceRx = new(@"\\[sSdDwWbB]|\(\?:|\.\*|\.\+|\[\^", RegexOptions.Compiled);
+    // R118 玩家文案字段上下文：仅在模板紧邻玩家可见字段/赋值时放行短句（不把整文件短串都当文案）。
+    private static readonly Regex PlayerFieldContextRx = new(
+        @"(?:(?:^|[{,(\[])\s*(?:title|text|note|label|objective|subtitle|hint|description|desc|caption|message|prompt|question|tip|journal|entry|summary|speaker)\s*:\s*(?:[A-Za-z_$][\w$]*\s*=>\s*)?$" +
+        @"|\.(?:title|textContent|innerText|label|placeholder)\s*=\s*$)", RegexOptions.Compiled);
+    // 收集器 push 的放宽只用于自然语言短句；开发/解析诊断用词仍拒绝，避免把日志当玩家文案。
+    private static readonly Regex NonPlayerPushTextRx = new(
+        @"\b(?:malformed|invalid|ignored|unexpected|unrecognized|unsupported|deprecated|warning|error|failed|failure|corrupt(?:ed)?|missing|unknown|not\s+found|must\s+be|should\s+be|is\s+not|not\s+an?|dropped|skipped|renamed" +
+        @"|used\s+twice|twice|expected|declared|newer\s+than|fetch|hex\s+digits?|leads\s+nowhere|walkable\s+ground|outside\s+the\s+map|is\s+outside|cannot\s+walk|upper\s+case|has\s+length|must\s+start\s+as|text\s+key|bar\s+line|whole\s+number|index\s+lists|already\s+stands|read\s+as|no\s+fetch|no\s+levels|does\s+not\s+match|takes\s+the\s+screen|line\s+longer\s+than|both\s+called|exits\s+find)\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase);
     // 诊断/开发日志上下文：模板由 throw Error/console.warn/_warn*/warn*/error*/收集器 push 调用产出，不作为玩家候选。
     private static readonly Regex DiagnosticContextRx = new(@"(?:throw\s+(?:new\s+)?Error\s*\(|new\s+Error\s*\(|console\.(?:warn|error|log|debug)\s*\(|_\w*warn\w*\s*\(|(?<![\w$])(?:warn|error)\s*\(|\.push\s*\([^`]{0,35})$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -151,25 +162,24 @@ public static class JsTemplateExtractor
         result.Stats.TemplateLiterals = templates.Count;
         var consts = CollectSimpleConstants(js, templates);
         var seen = new HashSet<string>(StringComparer.Ordinal);
+        // R118：static-template 延后合并，保证旧 static-folded / nested-static 文本优先且不重复。
+        var staticTemplates = new List<(JsTemplateCandidate Cand, string Text)>();
+        var legacyPureTexts = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var tpl in templates)
         {
             var stats = result.Stats;
             bool hasNested = tpl.HasNestedTemplateInExpression;
             if (tpl.NestingDepth > 0) stats.NestedTemplateLiterals++;
-            // 外层表达式里含嵌套反引号模板时，只有排除占位符后的 literal 骨架自身仍有 >=2 个自然词时才按普通动态模板保留
-            // （例如 `Planted ${n} seed${n>1?`s`:``}. Water them every day!`）；`Hello ${cond?`dear`:...}!` 这类单字骨架仍跳过。
-            // 内层模板在 ScanTemplates 中已独立列出，不受此门槛影响，会继续走下面同一套过滤。
-            if (hasNested && CountTemplateWords(tpl) < 2)
+            bool topLevelPureStatic = tpl.Expressions.Count == 0 && tpl.NestingDepth == 0;
+            var contextBefore = ContextBefore(js, tpl.Start, 105);
+            bool playerField = PlayerFieldContextRx.IsMatch(contextBefore);
+            bool insidePush = IsInsidePushArgument(contextBefore);
+            if (topLevelPureStatic && !insidePush)
             {
-                stats.RejectedNested++;
-                stats.NestedTemplateExpressionsSkipped++;
+                // 顶层纯静态默认仍由既有静态提取负责；只有玩家文案收集器 push 里的小写玩家短语走 R118 static-template。
+                stats.PureStaticLiteralsSkipped++;
                 continue;
-            }
-            if (tpl.Expressions.Count == 0)
-            {
-                // 顶层纯静态仍由既有静态提取负责；嵌套内层纯静态模板此前被整条外层跳过吞掉，这里单独产出 nested-static。
-                if (tpl.NestingDepth == 0) { stats.PureStaticLiteralsSkipped++; continue; }
             }
 
             var sb = new StringBuilder();
@@ -201,7 +211,24 @@ public static class JsTemplateExtractor
             if (normalized.Contains('⟦') && Regex.IsMatch(normalized, @"⟦(?!\d+⟧)")) continue;
             // 原文字符串自身含 marker（几乎不可能）：拒绝避免占位符歧义。
             if (tpl.LiteralChunks.Any(c => c.Contains('⟦') || c.Contains('⟧'))) { stats.RejectedCodeLike++; continue; }
-            var contextBefore = ContextBefore(js, tpl.Start, 105);
+            bool pushDiagText = insidePush && NonPlayerPushTextRx.IsMatch(normalized);
+            bool pushPlayer = insidePush && !pushDiagText;
+            bool playerShort = playerField && tpl.NestingDepth == 0;
+            if (topLevelPureStatic && (!pushPlayer || !StartsLowercasePhrase(normalized)))
+            {
+                // 纯静态只补旧静态提取覆盖不到的小写玩家短语（pi 物品说明等）；大写句/标题仍交旧静态提取，避免重复。
+                stats.PureStaticLiteralsSkipped++;
+                continue;
+            }
+            // R118：外层表达式里含嵌套反引号模板时，排除占位符后的 literal 骨架需 >=2 个自然词；
+            // 仅在玩家字段上下文（title:/text:/note:/... 或 x=>）才允许短骨架保留（如技能标题 `${r.name} — Lv ${i}${i>=qc?` MAX`:``}`），
+            // 旧的 `_say(Hello ${cond?`dear`:...}!)` 短骨架行为保持不变（自测5仍排除）。
+            if (hasNested && CountTemplateWords(tpl) < 2 && !playerShort)
+            {
+                stats.RejectedNested++;
+                stats.NestedTemplateExpressionsSkipped++;
+                continue;
+            }
             if (hasNested)
             {
                 // 嵌套外层额外护栏：不把含条件分支的 CSS 类名拼接、正则源串、i18n 键路径或 _warn 诊断句当可译句
@@ -212,12 +239,12 @@ public static class JsTemplateExtractor
                 bool warnContext = Regex.IsMatch(contextBefore, @"(?<![\w$])_warn\w*\s*\(");
                 if (regexLike || cssClassLike || noNaturalSpace || warnContext) { stats.RejectedCodeLike++; continue; }
             }
-            if (DiagnosticContextRx.IsMatch(contextBefore)) { stats.RejectedDiagnostic++; continue; }
+            if (DiagnosticContextRx.IsMatch(contextBefore) && !pushPlayer) { stats.RejectedDiagnostic++; continue; }
 
             string? reject = null;
             if (normalized.Length < 3) reject = "short";
             else if (HtmlTagRx.IsMatch(rawTemplate.Replace("\\<", "<"))) reject = "html";
-            else reject = LooksCodeLike(normalized, rawTemplate, expressions);
+            else reject = LooksCodeLike(normalized, rawTemplate, expressions, playerField);
             if (reject is not null)
             {
                 if (reject == "short") stats.RejectedTooShort++;
@@ -231,14 +258,22 @@ public static class JsTemplateExtractor
             int letterCount = 0;
             int maxWordLen = 0;
             foreach (Match w in words) { letterCount += w.Length; if (w.Length > maxWordLen) maxWordLen = w.Length; }
-            if (words.Count == 0 || letterCount < 4) { stats.RejectedNotProse++; continue; }
+            bool letterEnough = words.Count > 0 && (letterCount >= 4 || (playerShort && expressions.Count > 0 && letterCount >= 2));
+            if (!letterEnough) { stats.RejectedNotProse++; continue; }
             bool prose = words.Count >= 2
                 || (maxWordLen >= 3 && StructuralRx.IsMatch(plain));
+            // R118 玩家字段上下文：允许一个短词+占位符/结构标点的目标句（如 `⟦0⟧ — Lv ⟦1⟧⟦2⟧`、`Now: ⟦0⟧`）。
+            if (!prose && playerShort && expressions.Count > 0)
+                prose = words.Count >= 1 && letterCount >= 2
+                    && (StructuralRx.IsMatch(plain) || normalized.Contains('—') || normalized.Contains('–'));
             if (!prose) { stats.RejectedNotProse++; continue; }
 
             // 占位符数量上限：∞/重复表达式不在此处处理，但单个模板最多 8 个洞，避免 regex 组合爆炸。
             if (expressions.Count > 8) { stats.RejectedCodeLike++; continue; }
-            string kind = anyHole ? "dynamic-template" : (tpl.NestingDepth > 0 && tpl.Expressions.Count == 0 ? "nested-static" : "static-folded");
+            string kind = anyHole ? "dynamic-template"
+                : tpl.Expressions.Count == 0
+                    ? (tpl.NestingDepth > 0 ? "nested-static" : "static-template")
+                    : "static-folded";
             var candidate = new JsTemplateCandidate
             {
                 File = file,
@@ -252,7 +287,17 @@ public static class JsTemplateExtractor
                 FoldedConstants = folded,
                 Context = BuildContext(js, tpl.Start, tpl.Length)
             };
-            if (!seen.Add((anyHole ? "D|" : kind == "nested-static" ? "N|" : "S|") + normalized)) continue;
+            string seenKey = anyHole ? "D|" + normalized
+                : kind == "nested-static" ? "N|" + normalized
+                : kind == "static-template" ? "T|" + normalized
+                : "S|" + normalized;
+            if (!seen.Add(seenKey)) continue;
+            if (kind == "static-template")
+            {
+                // 延后到循环结束：若同文本已是旧 nested-static/static-folded，则不重复产出。
+                staticTemplates.Add((candidate, normalized));
+                continue;
+            }
             result.Candidates.Add(candidate);
             if (anyHole)
             {
@@ -260,10 +305,42 @@ public static class JsTemplateExtractor
                 if (hasNested) stats.NestedOuterRetained++;
                 if (tpl.NestingDepth > 0) stats.NestedInnerDynamicCandidates++;
             }
-            else if (kind == "nested-static") stats.NestedStaticCandidates++;
-            else stats.StaticFoldedCandidates++;
+            else if (kind == "nested-static") { stats.NestedStaticCandidates++; legacyPureTexts.Add(normalized); }
+            else { stats.StaticFoldedCandidates++; legacyPureTexts.Add(normalized); }
+        }
+        foreach (var (cand, text) in staticTemplates)
+        {
+            if (legacyPureTexts.Contains(text)) continue;
+            result.Candidates.Add(cand);
+            result.Stats.StaticTemplateCandidates++;
         }
         return result;
+    }
+
+    /// <summary>contextBefore 末尾是否仍位于最近一次 `.push(` 的实参中（未被该调用的 ) 闭合）。</summary>
+    private static bool IsInsidePushArgument(string contextBefore)
+    {
+        int p = contextBefore.LastIndexOf(".push(", StringComparison.Ordinal);
+        if (p < 0) return false;
+        int balance = 0;
+        for (int i = p + 6; i < contextBefore.Length; i++)
+        {
+            char c = contextBefore[i];
+            if (c is '(' or '[' or '{') balance++;
+            else if (c is ')' or ']' or '}')
+            {
+                if (balance == 0) return false;
+                balance--;
+            }
+        }
+        return true;
+    }
+
+    private static bool StartsLowercasePhrase(string s)
+    {
+        int i = 0;
+        while (i < s.Length && (char.IsWhiteSpace(s[i]) || "\"'‘’“”([{—–-*·…".IndexOf(s[i]) >= 0)) i++;
+        return i < s.Length && char.IsLower(s[i]);
     }
 
     private static int CountTemplateWords(JsTemplateLiteral tpl)
@@ -273,7 +350,7 @@ public static class JsTemplateExtractor
         return count;
     }
 
-    private static string? LooksCodeLike(string template, string rawTemplate, List<string> expressions)
+    private static string? LooksCodeLike(string template, string rawTemplate, List<string> expressions, bool relaxedLabel = false)
     {
         var plain = MarkerRx.Replace(template, " ");
         var plainTrim = plain.Trim();
@@ -288,12 +365,14 @@ public static class JsTemplateExtractor
         if (plain.TrimStart().StartsWith('.') || plain.TrimStart().StartsWith('#') || plain.TrimStart().StartsWith('/')) return "path";
         // 路径/标识符/属性键形态：无自然空白且带连字符/冒号/等号；或整体只有 identifier 形态。
         bool hasSpace = plainTrim.Any(char.IsWhiteSpace);
-        if (!hasSpace && (plainTrim.Contains('-') || plainTrim.Contains(':') || plainTrim.Contains('_') || plainTrim.Contains('/') || plainTrim.Contains('.') || IdentifierShapeRx.IsMatch(plainTrim))) return "identifier";
+        // R118：玩家字段里的 `Now: ⟦0⟧` 等“标签: + 占位符”句，去标记后只剩 `Now:`（无空白）；仅在字段上下文按 trailing label 放行。
+        bool relaxedTrailingLabel = relaxedLabel && plainTrim.EndsWith(':') && MarkerRx.IsMatch(template);
+        if (!hasSpace && !relaxedTrailingLabel && (plainTrim.Contains('-') || plainTrim.Contains(':') || plainTrim.Contains('_') || plainTrim.Contains('/') || plainTrim.Contains('.') || IdentifierShapeRx.IsMatch(plainTrim))) return "identifier";
         if (!hasSpace && plainTrim.Any(ch => "×·|—–−%".Contains(ch)) && WordRx.Matches(plainTrim).Count < 2) return "identifier";
         // 只含少量代码式标点的 minified 片段：至少要有自然词间空格，否则多半是表达式/属性拼接。
-        if (!hasSpace) return "nospace";
+        if (!hasSpace && !relaxedTrailingLabel) return "nospace";
         // 明确的数据路径/变量命名值（例如 "low", "rain", "en-US"）且无任何句子籽。
-        if (plain.Trim().EndsWith(':')) return "labelkey";
+        if (!relaxedLabel && plain.Trim().EndsWith(':')) return "labelkey";
         return null;
     }
 

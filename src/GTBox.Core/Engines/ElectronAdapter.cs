@@ -324,16 +324,21 @@ public sealed class ElectronAdapter : IEngineAdapter
                 var fileTag = StableTemplateFileTag(rel);
                 foreach (var cand in dynTemplates)
                 {
-                    if (string.Equals(cand.Kind, "nested-static", StringComparison.Ordinal))
+                    if (string.Equals(cand.Kind, "nested-static", StringComparison.Ordinal)
+                        || string.Equals(cand.Kind, "static-template", StringComparison.Ordinal))
                     {
                         if (!IsSafeNestedStatic(cand)) continue;
                         var nkey = Overlay.OverlayPackage.Normalize(cand.Template);
                         if (nkey.Length == 0 || !seen.Add(nkey)) continue;
+                        var staticKind = string.Equals(cand.Kind, "static-template", StringComparison.Ordinal)
+                            ? "static" : "nested";
                         result.Segments.Add(new Segment
                         {
-                            Id = $"el-js-tpl-nested-{fileTag}-{cand.Start}-{cand.Length}",
+                            Id = $"el-js-tpl-{staticKind}-{fileTag}-{cand.Start}-{cand.Length}",
                             File = rel,
-                            Locator = $"js-tpl-nested-static:{cand.Start}:{cand.Length}",
+                            Locator = staticKind == "static"
+                                ? $"js-tpl-static:{cand.Start}:{cand.Length}"
+                                : $"js-tpl-nested-static:{cand.Start}:{cand.Length}",
                             Original = cand.Template,
                             Translated = "",
                             Kind = "runtime",

@@ -1173,6 +1173,79 @@ test('M3 stats 回执：missTotal 与 topMisses 位于同一 JSON 字符串内�
   for (const k of ['installed', 'enabled', 'hits', 'misses', 'canvasMisses', 'templateMisses']) assert.ok(k in parsed, '缺字段 ' + k);
 });
 
+const TEMPLATES_R118 = [
+  { original: 'Now: ⟦0⟧', translated: '现在：⟦0⟧' },
+  { original: 'At Lv ⟦0⟧: ⟦1⟧', translated: '在 ⟦0⟧ 级：⟦1⟧' },
+  { original: 'Tools −⟦0⟧% stamina · double harvest ⟦1⟧%', translated: '工具 −⟦0⟧% 体力 · 双倍收获 ⟦1⟧%' },
+  { original: 'eat: +⟦0⟧ stamina', translated: '吃：+⟦0⟧ 体力' }
+];
+const DICT_R118 = {
+  'MAX': '最大',
+  'cooking ingredient': '烹饪食材',
+  'cook, gift or sell': '可烹饪、赠送或出售'
+};
+
+test('R118 有界递归模板捕获：外层Now/At Lv内层工具模板→中文，捕获MAX走直接词典，templateHits只计外层', () => {
+  const env = makeEnv();
+  assert.equal(run(env, DICT_R118, false, DICT_R118, TEMPLATES_R118), 'ok');
+  const now = translateDomText(env, 'Now: Tools −0% stamina · double harvest 2%');
+  assert.equal(now, '现在：工具 −0% 体力 · 双倍收获 2%', now);
+  assert.ok(!/[⟦⟧]/.test(now), now);
+  assert.equal(stats(env).templateHits, 1, '内层模板递归不得重复计 templateHits：' + JSON.stringify(stats(env)));
+  const lv = translateDomText(env, 'At Lv 2: Tools −0% stamina · double harvest 2%');
+  assert.equal(lv, '在 2 级：工具 −0% 体力 · 双倍收获 2%', lv);
+  assert.equal(stats(env).templateHits, 2);
+  const max = translateDomText(env, 'Now: MAX');
+  assert.equal(max, '现在：最大', '捕获MAX应由词典直接回填：' + max);
+  assert.equal(stats(env).templateHits, 3);
+});
+
+test('R118 递归模板有界防循环/自匹配：模板⟦0⟧→甲⟦0⟧不死循环、无marker残留', () => {
+  const env = makeEnv();
+  const loopTemplates = [{ original: '⟦0⟧', translated: '甲⟦0⟧' }];
+  const initialDict = { 'Start Game': '开始游戏' };
+  assert.equal(run(env, initialDict, false, initialDict, loopTemplates), 'ok');
+  const out = translateDomText(env, 'Loop');
+  assert.equal(out, '甲Loop', '自匹配捕获应被active栈拒绝，仅回填一层：' + out);
+  assert.equal(stats(env).templateHits, 1);
+  assert.ok(!/[⟦⟧]/.test(out));
+});
+
+test('R118 保守复合分段：模板+词典混合三段全译；未知段整段不采用；纯数字符号段保留；▶前缀保留', () => {
+  const env = makeEnv();
+  assert.equal(run(env, DICT_R118, false, DICT_R118, TEMPLATES_R118), 'ok');
+  const mixed = translateDomText(env, 'eat: +20 stamina · cooking ingredient · cook, gift or sell');
+  assert.equal(mixed, '吃：+20 体力 · 烹饪食材 · 可烹饪、赠送或出售', mixed);
+  assert.ok(stats(env).compositeHits >= 1);
+  assert.equal(stats(env).templateHits, 0, '复合内直接用模板不得重复计templateHits');
+  const decorated = translateDomText(env, '▶ eat: +20 stamina · cooking ingredient · cook, gift or sell');
+  assert.equal(decorated, '▶ 吃：+20 体力 · 烹饪食材 · 可烹饪、赠送或出售', decorated);
+  const numeric = translateDomText(env, 'eat: +20 stamina · 100% · cook, gift or sell');
+  assert.equal(numeric, '吃：+20 体力 · 100% · 可烹饪、赠送或出售', numeric);
+  const before = stats(env).compositeHits;
+  const unknownInput = 'eat: +20 stamina · mystery phrase · cook, gift or sell';
+  assert.equal(translateDomText(env, unknownInput), unknownInput, '存在未知实质段时应放弃复合、保持原文');
+  assert.equal(stats(env).compositeHits, before, '未知复合不得计 compositeHits');
+});
+
+test('R118 递归/复合结果禁用恢复、重开、重注入空模板均无残留marker', () => {
+  const env = makeEnv();
+  const dict = { ...DICT_R118 };
+  assert.equal(run(env, dict, false, dict, TEMPLATES_R118), 'ok');
+  const input = 'Now: Tools −0% stamina · double harvest 2%';
+  const zh = translateDomText(env, input);
+  assert.equal(zh, '现在：工具 −0% 体力 · 双倍收获 2%');
+  env.__gtboxSetEnabled(false);
+  assert.equal(env.__textNode.nodeValue, input, '禁用应恢复原始动态捕获串');
+  env.__gtboxSetEnabled(true);
+  assert.equal(env.__textNode.nodeValue, zh, '重开应恢复递归模板结果');
+  const reply = run(env, dict, false, dict, []);
+  assert.equal(reply, 'ok');
+  assert.equal(env.__textNode.nodeValue, input, '重注入空模板应还原原文且无模板译文残留');
+  assert.equal(stats(env).templateHits, 0);
+  assert.equal(stats(env).compositeHits, 0);
+});
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);
 if (failed.length) process.exit(1);

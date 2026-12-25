@@ -1,0 +1,82 @@
+暖阳草甸牧场
+你的农场
+08:00
+早晨
+操作
+WASD
+移动
+Shift（轻按）
+奔跑
+Space
+交谈 / 检查
+F
+进入
+选择答案
+Q
+E
+旋转视角
+Z
+X
+缩放（或滚轮）
+N
+Tab
+世界地图
+B
+日志
+I
+背包
+O
+保存 / 读取
+C
+日历
+K
+狩猎图鉴
+P
+拍照模式
+M
+音乐
+调试面板
+H
+隐藏操作提示
+N
+日志
+Q
+任务
+7
+物品
+技能
+E
+选择
+Esc
+关闭
+技能
+6
+Farming — Lv 1
+Ranching — Lv 1
+Foraging — Lv 1
+Fishing — Lv 1
+Mining — Lv 1
+Hunting — Lv 1
+金钱
+1
+账本
+FARMING — LV 1
+进行中
+除草、翻地、浇水、播种和收获都能锻炼它。
+目标
+下一级:0%
+Now: Tools −0% stamina · double harvest 2%
+At Lv 2: Tools −3% stamina · double harvest 4%
+周一 · 春季 1
+晴朗
+100 G
+体力
+100%
+饲料 6/0 背包 0/10
+水量 0/12 I：背包 · B：日志
+▶ 进屋去见克莱尔。
+1
+2
+3
+4
+5

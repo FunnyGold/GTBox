@@ -85,7 +85,7 @@ public static class RuntimeInjection
 
   // installed 只有整个脚本装完才置 true；主机以该回执（而不是日志/引擎名）判断注入成功。
   const stats = window.__gtbox = {
-    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, templateHits: 0, templateMisses: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
+    hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, compositeHits: 0, templateHits: 0, templateMisses: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
     canvasHits: 0, canvasMisses: 0, canvasCalls: 0, canvasFillHits: 0, canvasStrokeHits: 0, canvasMeasureHits: 0, canvasHookInstalled: false,
     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
@@ -339,39 +339,98 @@ const translatedOwned = new WeakMap();
     }
     templateRules.sort((a, b) => (b.literalLength - a.literalLength) || (a.holes - b.holes) || (b.origLength - a.origLength));
   }
-  const matchTemplate = (key) => {
-    if (!key || !templateRules.length) return null;
-    if (templateCache.has(key)) return templateCache.get(key);
+  // R118：有界直接翻译（整句词典→弱词典→结尾标点弱匹配→单词词形→嵌套模板）。
+  // 只供捕获回填/保守复合段使用：不调用 translateText，不进入 R110 片段兜底/DOM，不增加 templateHits。
+  const MAX_TEMPLATE_DEPTH = 3;
+  const templateActive = new Set();
+  const translateDirectOrTemplate = (text, depth) => {
+    if (!text || !text.trim()) return null;
+    const sk = norm(text);
+    if (!sk) return null;
+    const direct = dict[sk];
+    if (direct !== undefined) return direct;
+    const skLow = sk.toLowerCase();
+    const weak = weakDict[skLow];
+    if (weak !== undefined) return weak;
+    const trimmedWeak = skLow.replace(/[\s:：!！?？.。,，]+$/, '');
+    if (trimmedWeak !== skLow && weakDict[trimmedWeak] !== undefined) return weakDict[trimmedWeak];
+    const lv = lookupWord(text);
+    if (lv !== null) return lv;
+    if ((depth || 0) < MAX_TEMPLATE_DEPTH && templateRules.length && sk.length <= 1200) {
+      const nested = matchTemplate(sk, (depth || 0) + 1);
+      if (nested !== null) return nested;
+    }
+    return null;
+  };
+  // 捕获值回填优先：直接整句/弱词典/单词一次，再尝试嵌套模板（深度受限、活动栈防循环、独立缓存）。
+  const translateCaptureValue = (val, depth) => {
+    if (!val || !/[A-Za-z]{2,}/.test(val) || /[\u3400-\u9fff]/.test(val)) return val;
+    const hit = translateDirectOrTemplate(val, depth || 0);
+    return hit !== null && hit !== val ? hit : val;
+  };
+  const matchTemplate = (key, depth = 0) => {
+    if (!key || !templateRules.length || depth > MAX_TEMPLATE_DEPTH) return null;
+    const cacheKey = depth + '|' + key;
+    if (templateCache.has(cacheKey)) return templateCache.get(cacheKey);
+    if (templateActive.has(key)) return null;
     let result = null;
-    if (key.length <= 1200) {
-      let attempts = 0;
-      for (const rule of templateRules) {
-        if (++attempts > MAX_TEMPLATE_ATTEMPTS) break;
-        const m = rule.rx.exec(key);
-        if (!m) continue;
-        result = rule.trans.replace(/⟦(\d+)⟧/g, (all, d) => {
-          const gi = rule.captureGroup[Number(d)];
-          if (gi === undefined) return all;
-          const val = m[gi];
-          if (val === undefined) return all;
-          // 捕获值优先按完整普通词典/弱词典翻译（可覆盖条件分支的 nested-static 整句/短语），
-          // 再回退单词词形查词；不递归模板/片段，避免动态值无限展开。
-          if (/[A-Za-z]{2,}/.test(val) && !/[\u3400-\u9fff]/.test(val)) {
-            const vk = norm(val);
-            if (vk) {
-              const direct = dict[vk] !== undefined ? dict[vk] : weakDict[vk.toLowerCase()];
-              if (direct !== undefined && direct !== val) return direct;
-            }
-            const lv = lookupWord(val);
-            if (lv !== null && lv !== val) return lv;
-          }
-          return val;
-        });
-        break;
+    templateActive.add(key);
+    try {
+      if (key.length <= 1200) {
+        let attempts = 0;
+        for (const rule of templateRules) {
+          if (++attempts > MAX_TEMPLATE_ATTEMPTS) break;
+          const m = rule.rx.exec(key);
+          if (!m) continue;
+          result = rule.trans.replace(/⟦(\d+)⟧/g, (all, d) => {
+            const gi = rule.captureGroup[Number(d)];
+            if (gi === undefined) return all;
+            const val = m[gi];
+            if (val === undefined) return all;
+            return translateCaptureValue(val, depth);
+          });
+          break;
+        }
       }
+    } finally {
+      templateActive.delete(key);
     }
     if (templateCache.size >= 500) templateCache.clear();
-    templateCache.set(key, result);
+    templateCache.set(cacheKey, result);
+    return result;
+  };
+  // R118：保守复合分段（仅 ` · `）。整句/模板/逐句/CJK都未命中后、R110片段兜底前调用。
+  // 每段只用直接整句/弱词典/单词/有界模板；所有含>=2字母的实质段都必须有译文，纯数字/符号/单字母保持；
+  // 至少一段实际变化才采用；任何未知实质段→整段复合放弃（返回null）。保留分隔符样式及外层空白。
+  const compositeCache = new Map();
+  const MAX_COMPOSITE_SEGMENTS = 8;
+  const translateCompositeSegments = (t) => {
+    if (!t || t.length > 1200) return null;
+    const rawTrim = t.trim();
+    if (rawTrim.length < 5 || !/[A-Za-z]{2,}/.test(rawTrim) || !rawTrim.includes(' · ')) return null;
+    if (compositeCache.has(rawTrim)) return compositeCache.get(rawTrim);
+    let result = null;
+    try {
+      const parts = rawTrim.split(/(\s+·\s+)/);
+      const segCount = (parts.length + 1) / 2;
+      if (parts.length >= 3 && parts.length % 2 === 1 && segCount >= 2 && segCount <= MAX_COMPOSITE_SEGMENTS) {
+        let ok = true;
+        let changed = false;
+        for (let i = 0; i < parts.length; i += 2) {
+          const seg = parts[i].trim();
+          if (!seg) { ok = false; break; }
+          // 纯数字/符号/单字母等无需翻译的段保持原样（不参与 unknown 判定）。
+          if (!/[A-Za-z]{2,}/.test(seg)) { parts[i] = seg; continue; }
+          const hit = translateDirectOrTemplate(seg, 0);
+          if (hit === null) { ok = false; break; }
+          if (hit !== seg) changed = true;
+          parts[i] = hit;
+        }
+        if (ok && changed) result = parts.join('').trim();
+      }
+    } catch (e) { result = null; }
+    if (compositeCache.size >= 500) compositeCache.clear();
+    compositeCache.set(rawTrim, result);
     return result;
   };
   // 只在整句/弱/逐句/中文子串都失败后使用；仅替换有译文的拉丁片段，数字/标点/未知词保持。
@@ -447,6 +506,8 @@ const translatedOwned = new WeakMap();
     if (s !== null) { stats.sentenceHits++; return s; }
     const sub = bySubstring(t);
     if (sub !== null) { stats.subHits++; return sub; }
+    const comp = translateCompositeSegments(t);
+    if (comp !== null) { stats.compositeHits++; return t.replace(rawTrim, comp); }
     const frag = translateFragments(t);
     if (frag !== null) { stats.fragmentHits++; return frag; }
     return null;
@@ -1041,6 +1102,7 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
     hits: stats.hits, sentenceHits: stats.sentenceHits, subHits: stats.subHits, attrHits: stats.attrHits,
     enNodes: stats.enNodes, enHits: stats.enHits, uiHits: stats.uiHits,
     decoratedHits: stats.decoratedHits || 0, fragmentHits: stats.fragmentHits || 0,
+    compositeHits: stats.compositeHits || 0,
     templateHits: stats.templateHits || 0, templateMisses: stats.templateMisses || 0,
     looked: stats.looked, misses: stats.misses,
     // M3：运行时未命中总量与有界去重样本（按次数降序、同次数先见在前；缺省旧字段解析为 0/空）

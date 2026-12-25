@@ -1,0 +1,41 @@
+﻿=== 新增 dynamic-template（30） ===
+1. [RanchSystem-DEdHLsp6.js+47938] eat: +⟦0⟧ stamina
+2. [RanchSystem-DEdHLsp6.js+338502] ⟦0⟧ — Lv ⟦1⟧⟦2⟧
+3. [RanchSystem-DEdHLsp6.js+338659] Now: ⟦0⟧
+4. [RanchSystem-DEdHLsp6.js+338712] At Lv ⟦0⟧: ⟦1⟧
+5. [RanchSystem-DEdHLsp6.js+418487] 🏹 ⟦0⟧/15 · ⟦1⟧ · Hold mouse / G to draw, release to shoot · V: ⟦2⟧
+6. [RanchSystem-DEdHLsp6.js+488475] milked ⟦0⟧ cow⟦1⟧
+7. [RanchSystem-DEdHLsp6.js+488532] sheared ⟦0⟧ sheep (wool in the stash)
+8. [RanchSystem-DEdHLsp6.js+488594] gathered ⟦0⟧ egg⟦1⟧
+9. [RanchSystem-DEdHLsp6.js+488656] watered ⟦0⟧ plot⟦1⟧
+10. [RanchSystem-DEdHLsp6.js+488726] harvested ⟦0⟧ crop⟦1⟧ (kept in the storage at home)
+11. [RanchSystem-DEdHLsp6.js+576003] Its wool will be ready in ⟦0⟧ day(s) of feeding.
+12. [RanchSystem-DEdHLsp6.js+576101] It has gone hungry for ⟦0⟧ day(s)...
+13. [RanchSystem-DEdHLsp6.js+577218] Cup ⟦0⟧: an egg — hatches in ⟦1⟧ day⟦2⟧
+14. [RanchSystem-DEdHLsp6.js+577359] (⟦0⟧ more cup⟦1⟧: upgrade the incubator at the builder's sign)
+15. [RanchSystem-DEdHLsp6.js+589071] Today: the ⟦0⟧! ⟦1⟧
+16. [RanchSystem-DEdHLsp6.js+589180] ⟦0⟧ crop(s) withered: the season changed.
+17. [RanchSystem-DEdHLsp6.js+589252] You slept well: +⟦0⟧% stamina (now ⟦1⟧%).
+18. [RanchSystem-DEdHLsp6.js+589344] You slept late and still feel drained: ⟦0⟧% stamina.
+19. [RanchSystem-DEdHLsp6.js+589428] ⟦0⟧ has arrived! Today: ⟦1⟧.
+20. [RanchSystem-DEdHLsp6.js+589536] ⟦0⟧ went unfed yesterday and made nothing.
+21. [RanchSystem-DEdHLsp6.js+589612] ⟦0⟧ animal good(s) spoiled because nobody collected them.
+22. [RanchSystem-DEdHLsp6.js+589697] ⟦0⟧ crop(s) in the field are ripe!
+23. [RanchSystem-DEdHLsp6.js+589764] ⟦0⟧ died — no food for more than four days. Feed your animals every day!
+24. [RanchSystem-DEdHLsp6.js+589865] Claire brought home her hospital pay: +⟦0⟧ G.
+25. [RanchSystem-DEdHLsp6.js+589939] The sprinklers watered ⟦0⟧ plot(s).
+26. [RanchSystem-DEdHLsp6.js+590007] Weeds crept back over ⟦0⟧ empty plot(s) in the night.
+27. [RanchSystem-DEdHLsp6.js+590126] Yesterday's earnings: ⟦0⟧ G (courier ⟦1⟧, sold ⟦2⟧).
+28. [RanchSystem-DEdHLsp6.js+590249] ⟦0⟧ item(s) wait in the stash — the courier comes at 17:00.
+29. [RanchSystem-DEdHLsp6.js+590390] ⟦0⟧ animal good(s) are waiting: eggs in the nest box, milk and wool on the animals.
+30. [RanchSystem-DEdHLsp6.js+590705] Forecast for tomorrow: ⟦0⟧.
+=== 新增 static-template（7） ===
+1. [RanchSystem-DEdHLsp6.js+47992] cooking ingredient
+2. [RanchSystem-DEdHLsp6.js+48074] cook, gift or sell
+3. [RanchSystem-DEdHLsp6.js+48193] dress it at the butcher's table
+4. [RanchSystem-DEdHLsp6.js+48227] cook it · keep it in the cold cellar
+5. [RanchSystem-DEdHLsp6.js+48293] gone off: not for eating or cooking
+6. [RanchSystem-DEdHLsp6.js+488441] fed the animals
+7. [RanchSystem-DEdHLsp6.js+488840] petted the animals
+=== 新增 static-folded（1） ===
+[RanchSystem-DEdHLsp6.js+588919] Ethan fell asleep before reaching the bed... Claire tucked him in quietly.

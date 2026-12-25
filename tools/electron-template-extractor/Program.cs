@@ -48,6 +48,7 @@ foreach (var file in Directory.EnumerateFiles(dir, "*.js", SearchOption.AllDirec
     total.NestedOuterRetained += s.NestedOuterRetained;
     total.NestedInnerDynamicCandidates += s.NestedInnerDynamicCandidates;
     total.NestedStaticCandidates += s.NestedStaticCandidates;
+    total.StaticTemplateCandidates += s.StaticTemplateCandidates;
     foreach (var c in ex.Candidates)
     {
         if (!seen.Add(c.Kind + "|" + c.Template)) continue;
@@ -60,6 +61,7 @@ foreach (var file in Directory.EnumerateFiles(dir, "*.js", SearchOption.AllDirec
 total.DynamicCandidates = all.Count(c => c.Kind == "dynamic-template");
 total.StaticFoldedCandidates = all.Count(c => c.Kind == "static-folded");
 total.NestedStaticCandidates = all.Count(c => c.Kind == "nested-static");
+total.StaticTemplateCandidates = all.Count(c => c.Kind == "static-template");
 var payload = new
 {
     generatedAt = DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss"),
@@ -68,7 +70,8 @@ var payload = new
     stats = total,
     dynamicCandidates = all.Where(c => c.Kind == "dynamic-template").ToList(),
     staticFoldedCandidates = all.Where(c => c.Kind == "static-folded").ToList(),
-    nestedStaticCandidates = all.Where(c => c.Kind == "nested-static").ToList()
+    nestedStaticCandidates = all.Where(c => c.Kind == "nested-static").ToList(),
+    staticTemplateCandidates = all.Where(c => c.Kind == "static-template").ToList()
 };
 Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
 var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions
@@ -78,7 +81,7 @@ var json = JsonSerializer.Serialize(payload, new JsonSerializerOptions
     Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
 });
 File.WriteAllText(outPath, json, new UTF8Encoding(false));
-Console.WriteLine($"files={files} literals={total.TemplateLiterals} nestedLiterals={total.NestedTemplateLiterals} dynamic={total.DynamicCandidates} staticFolded={total.StaticFoldedCandidates} nestedStatic={total.NestedStaticCandidates} nestedOuterRetained={total.NestedOuterRetained} nestedInnerDynamic={total.NestedInnerDynamicCandidates} rejectedNested={total.RejectedNested} rejectedHtml={total.RejectedHtml} rejectedCode={total.RejectedCodeLike} rejectedShort={total.RejectedTooShort} rejectedNotProse={total.RejectedNotProse} rejectedDiagnostic={total.RejectedDiagnostic} foldedExpr={total.FoldedExpressionCount}");
+Console.WriteLine($"files={files} literals={total.TemplateLiterals} nestedLiterals={total.NestedTemplateLiterals} dynamic={total.DynamicCandidates} staticFolded={total.StaticFoldedCandidates} nestedStatic={total.NestedStaticCandidates} staticTemplate={total.StaticTemplateCandidates} nestedOuterRetained={total.NestedOuterRetained} nestedInnerDynamic={total.NestedInnerDynamicCandidates} rejectedNested={total.RejectedNested} rejectedHtml={total.RejectedHtml} rejectedCode={total.RejectedCodeLike} rejectedShort={total.RejectedTooShort} rejectedNotProse={total.RejectedNotProse} rejectedDiagnostic={total.RejectedDiagnostic} foldedExpr={total.FoldedExpressionCount}");
 Console.WriteLine("out=" + outPath);
 return 0;
 
@@ -253,6 +256,55 @@ static int RunSelfTests()
     var r16 = JsTemplateExtractor.Extract(js16, "t16.js");
     Check(r16.Candidates.Count == 0 && r16.Stats.RejectedCodeLike > 0,
         "嵌套内层/外层 CSS/GLSL/class/i18n key 不泄漏", System.Text.Json.JsonSerializer.Serialize(r16.Candidates));
+
+    // 17) R118 玩家字段上下文：技能标题短骨架嵌套 MAX、Now/At Lv（labelkey/短散文）恢复，⟦n⟧ 编号正确。
+    var js17 = "const o={title:`${r.name} — Lv ${i}${i>=qc?` MAX`:``}`,goals:[{text:`Now: ${r.perk(i)}`},{text:`At Lv ${i+1}: ${r.perk(i+1)}`}]};";
+    var r17 = JsTemplateExtractor.Extract(js17, "t17.js");
+    Check(r17.Candidates.Count == 3
+        && r17.Candidates[0].Kind == "dynamic-template" && r17.Candidates[0].Template == "⟦0⟧ — Lv ⟦1⟧⟦2⟧"
+        && r17.Candidates[0].PlaceholderCount == 3 && r17.Candidates[0].Expressions[0] == "r.name"
+        && r17.Candidates[0].Expressions[2] == "i>=qc?` MAX`:``"
+        && r17.Candidates[1].Template == "Now: ⟦0⟧" && r17.Candidates[1].Expressions.SequenceEqual(new[] { "r.perk(i)" })
+        && r17.Candidates[2].Template == "At Lv ⟦0⟧: ⟦1⟧" && r17.Candidates[2].Expressions.SequenceEqual(new[] { "i+1", "r.perk(i+1)" }),
+        "玩家字段：技能标题含 MAX 嵌套 ⟦2⟧ + Now/At Lv 恢复",
+        System.Text.Json.JsonSerializer.Serialize(r17.Candidates));
+
+    // 18) R118 pi(e) 文案收集器：eat: +⟦0⟧ stamina 不再被 .push 诊断规则误杀。
+    var js18 = "function pi(e){let t=D[e];if(!t)return``;let n=[];return t.energy&&n.push(`eat: +${t.energy} stamina`),n.join(` · `)}";
+    var r18 = JsTemplateExtractor.Extract(js18, "t18.js");
+    Check(r18.Candidates.Count == 1 && r18.Candidates[0].Kind == "dynamic-template"
+        && r18.Candidates[0].Template == "eat: +⟦0⟧ stamina" && r18.Candidates[0].PlaceholderCount == 1
+        && r18.Candidates[0].Expressions.SequenceEqual(new[] { "t.energy" })
+        && r18.Candidates[0].Context.Contains("n.push("),
+        "玩家 push 上下文：eat: +⟦0⟧ stamina 恢复", System.Text.Json.JsonSerializer.Serialize(r18.Candidates));
+
+    // 19) R118 纯静态玩家短语（pi 物品说明）：小写短语产新 Kind=static-template；大写句交旧静态提取；上下文外静态仍跳过。
+    var js19 = "function pi(e){let n=[];t.energy&&n.push(`eat: +${t.energy} stamina`),t.cat===`staple`&&n.push(`cooking ingredient`),t.cat===`dish`&&n.push(`Claire loves home cooking`),t.cat===`meat`&&n.push(e.endsWith(`Carcass`)?`dress it at the butcher's table`:`cook it · keep it in the cold cellar`),e===`spoiledMeat`&&n.push(`gone off: not for eating or cooking`),n.join(` · `)}const plain=`not in player context`;";
+    var r19 = JsTemplateExtractor.Extract(js19, "t19.js");
+    var st19 = r19.Candidates.Where(c => c.Kind == "static-template").Select(c => c.Template).ToList();
+    Check(st19.Count == 4
+        && new[] { "cooking ingredient", "dress it at the butcher's table", "cook it · keep it in the cold cellar", "gone off: not for eating or cooking" }.All(st19.Contains)
+        && !st19.Contains("Claire loves home cooking")
+        && !st19.Contains("not in player context")
+        && r19.Stats.StaticTemplateCandidates == 4 && r19.Candidates.Count(c => c.Kind == "static-folded") == 0
+        && r19.Candidates.Count(c => c.Kind == "dynamic-template") == 1,
+        "玩家 push 纯静态物品短语 → static-template（4条小写），大写句与上下文外静态跳过",
+        System.Text.Json.JsonSerializer.Serialize(r19.Candidates));
+
+    // 20) R118 任务目标字段 Go to ${t.where.place}. 保留并编号。
+    var js20 = "t.push({goals:[{text:`Go to ${t.where.place}.`,done:n}]});";
+    var r20 = JsTemplateExtractor.Extract(js20, "t20.js");
+    Check(r20.Candidates.Count == 1 && r20.Candidates[0].Kind == "dynamic-template"
+        && r20.Candidates[0].Template == "Go to ⟦0⟧." && r20.Candidates[0].Expressions.SequenceEqual(new[] { "t.where.place" }),
+        "任务目标字段：Go to ⟦0⟧. 保留", System.Text.Json.JsonSerializer.Serialize(r20.Candidates));
+
+    // 21) R118 上下文外不放宽：短骨架技能标题/Now/At Lv/静态物品短语/诊断 push 全部拒绝。
+    var js21 = "const a=`${r.name} — Lv ${i}${i>=qc?` MAX`:``}`;\nconst b=`Now: ${r.perk(i)}`;\nconst c=`At Lv ${i+1}: ${r.perk(i+1)}`;\nconst d=`cooking ingredient`;\nconst e=`Claire loves home cooking`;\nr.push(`campaign ${id} is malformed — ignored`);";
+    var r21 = JsTemplateExtractor.Extract(js21, "t21.js");
+    Check(r21.Candidates.Count == 0 && r21.Stats.RejectedNested == 1
+        && r21.Stats.RejectedCodeLike >= 2 && r21.Stats.RejectedDiagnostic >= 1,
+        "上下文外短代码仍拒绝（无 static-template/Now/At Lv/技能标题泄漏）",
+        System.Text.Json.JsonSerializer.Serialize(r21.Candidates) + " " + System.Text.Json.JsonSerializer.Serialize(r21.Stats));
 
     Console.WriteLine($"M1 extractor self-test: {passed}/{total} PASS");
     return passed == total ? 0 : 1;
