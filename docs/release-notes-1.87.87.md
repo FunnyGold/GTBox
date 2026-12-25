@@ -25,3 +25,11 @@
 - 已知边界：`.lu-dialog__text`快捷键提示/人物选项ask原文不在overlay范围；HUD截断`…`完整锚定模板仍不匹配；132→130嵌套外层跳过、17条受控P1候选（Water HUD/Buy/Missing/种子行/Cooked等）未自动恢复；人物动态对白特定NPC仍未真机到达；真实物品测试为隔离受控state，不是正常游玩获得；其他引擎/其他游戏未测（用户允许目标后继续试）。
 - 报告/证据：`sunmeadow-items-dialogue-r119-2026-12-26.md`、`window-contrast-audit-r119-2026-12-26.md`、`runmode-rename-contrast-r119-2026-12-26.md`、`window-contrast-fix-r119b-2026-12-26.md`、`coverage-nested-remnants-r119-2026-12-26.md`；证据`r119-items-dialogue/`、`r119-window-contrast/`、`r119-runmode/`、`r119b-window-contrast/`、`r119-nested-remnants/`。
 - 最终H1.87.87 selftest/UIA/RunMode/背包真机结果见补记；未签名未push。
+
+
+## 最终真机验收补记（H1.87.87+6bffec5cf079ab6ff58e78d70e1e9af55239f3d0；本地构建安装，未push/Release）
+- selftest1613/1613、全页UIA97/97 6/6（规则已改“运行”）、CLI info16845/16845全译；extractor23/23、Node41/41、Core/App0错。
+- 真实H1.87.87附加Sunmeadow（隔离真实存档副本，CDP60386）：RunMode按钮UIA名=运行、弹窗标题=运行 · Sunmeadow；6个Aid全在；晨报多行逐字`_say` Shadow overlay实读中文4行（早上好/Tue·Spring2、畜产品、下雨提示、明日预报），stats hits87 templateHits6 typewriterHits1；按I快速背包有6物品实读`鸡蛋 ×1 · 售价5G 可烹饪、赠送或出售`中文（Egg词典生效）；真实项目16845/16845。空背包三行overlay由Node41验证（H存档已非空未真机重测）。详见r119b-ui-runtime-verify-2026-12-26.md。
+- UI审计/修复详情：runmode-rename-contrast-r119、window-contrast-audit-r119、window-contrast-fix-r119b；LegacyMigration真机fixture修复前后1.16→5.62/14.82；Clipboard静态8/8≥4.5未热键开窗；TranslationProjectChoice共用修但未真机到达。
+- 工程：R119新增14模板+Seeds模板+Egg=16项→16845/16845（message12957/runtime3583/runtime-template305），Rev10 9,995,172B SHA256 b6eec032c60b2f0e5811b4c7daaf97557da69be9d489595d2a65e9f64401b6af；Rev8/Rev9备份在audit；原patch保留。
+- 仍未闭环：HUD截断…、人物当面对话ask/NPC特定分支、R119受控17条P1、130嵌套跳过、其它游戏/引擎未全量；镜像82?实际去重后83–87中85删除；H dist仅1.87.87；未签名未推送（需新授权）。其它游戏实测待用户目标后续继续。
