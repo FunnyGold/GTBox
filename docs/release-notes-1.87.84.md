@@ -31,3 +31,10 @@ Electron 完整化目标 `goal-d022eb30-7a1e-42fd-90f0-7ed7114f91bc` 收尾验�
 ## 门禁/边界
 - R116：Debug全新隔离1614/1614；App编译0错；Node32/32保持；H安装版selftest/UIA/最终构建见补记；未签名未推送（需新授权）。
 - 当前仍存：Overlay状态页导出tile位置偏低（滚动可达）；WebGL/纹理/位图字体不覆盖；真实Electron Canvas2D游戏未真机；Sunmeadow measureText布局副作用未像素级对比；嵌套模板138条跳过/1旧模板缺重提；全量其它引擎未回归。
+
+
+## 最终安装版验收补记（H1.87.84+2a4ad0e7b0f47fced0b2f08924789946f8fee783；本地构建安装，未push/Release）
+- 验证：Debug全新隔离 selftest **1614/1614 PASS**（R116新增3项全过）；Node **32/32 PASS**；Core/App编译0错；H1.87.84 selftest **1613/1613 PASS**（`r116-build-1.87.84\selftest\logs\selftest-20261226-021601.log`）；全页UIA **97/97、6/6 PASS**（`r116-uia-smoke-H1884`）；CLI info真实工程 **16788/16788全译，0待译**。
+- 真实按钮导出验证基于H1.87.83（RuntimeInjection/M3代码与1.87.84相同；1.87.84只改guard直接路径与测试/版本）：真实点击落盘2415B JSON、missTotal95/topMisses8来源分类、重读实时stats；详见export报告。真实Edge159 Canvas2D验证基于HEAD R115 RuntimeInjection/RuntimeDictionary（R116未改RuntimeInjection）：18/18 checks、真实像素0diff/OCR中文/禁用还原英文；详见canvas报告。R116未重新实点导出/重跑Edge（代码未变），不冒充重复实测。
+- 仍未闭环/边界（诚实）：Overlay状态页导出tile默认位于窗口下方需滚动（功能可达，UX可后续优化）；WebGL纹理/位图字体/字形几何不覆盖；真实Electron Canvas2D游戏未真机（真实Edge Chromium Canvas2D已验证）；Sunmeadow measureText布局副作用未像素级对比；嵌套模板138条外层跳过/1条旧模板不再重提但工程保留；GamePatch即时拒绝已加但未单独App selftest（core守卫+编译+报告）；其它引擎未全量回归。
+- Setup96,275,046B / zip105,751,009B；H安装1.87.84；H dist仅1.87.84；镜像80–84五版；未签名未推送（需新授权发布）。
