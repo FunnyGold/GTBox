@@ -1,0 +1,8 @@
+R107 H1.87.75+e7494c84ede50b0fd19b0a073cbe2d95cb48d710 re-test (2026-12-25 12:32–12:37)
+Real game .gtbproj updated 16170/16170 (message12957/runtime3213), 9,552,247B SHA89EC0CAFAFF73D13CC40D8D752F529F96B79BF49262079008E428CE12AE132E1; includes ...The farm looks just like I remember. -> ……农场看起来和我记忆中一模一样。 (Kind runtime, File app.asar|game/assets/RanchSystem-DEdHLsp6.js, Locator js-tpl:2198).
+H auto read status: 自动读取：Sunmeadow Ranch-win32-x64.zh-CN.gtbproj · 16170/16170.
+H self-launched game PID27876 port51430; title CDP installed=true enabled=true hits=150 looked=1305 dictKeys=4617 cn=138 latin=8 title=暖阳草甸牧场 (old 4142 -> +475).
+CDP clicked visible 继续 (915,583); after click CDP Exchange aborted repeatedly (also with 30s timeout); used real ActivateWindow + SendKeys Enter/Space to advance.
+OCR zh evidence: opening narration 五年来，伊森一直在城里工作——远离家乡，远离妻子克莱尔。; 也许失去那份工作并不是终点。也许，那正是回家的路。; HUD 暖阳草甸牧场/选择答案/操作 移动 WASD Shift 交谈/检查 Space 旋转视角 缩放（或滚轮）世界地图 保存/读取 日历 狩猎图鉴 拍照模式 音乐 调试面板 隐藏操作提示.
+NOT captured this run: specific ...The farm looks... line / #gtbox_type_overlay shadow text / DOM after click (CDP aborted); game crashed at ~12:37:04 per Electron stderr Network service crashed, restarting service; GPU process exited unexpectedly exit_code=-1; no game window afterwards.
+Current after cleanup: own H PID15180 killed; game gone; external GTBox PID31652 at12:38:58 not ours; Sunmeadow0; real gtbproj sha unchanged 89EC..., real .gtbox=False.
