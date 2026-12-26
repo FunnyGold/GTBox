@@ -1,0 +1,1109 @@
+{
+ "project": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r123-newgames\\nw-rpg\\copies\\kingdom\\kingdom.zh-CN.gtbproj",
+ "identity": {
+  "Format": "gtbox-translation",
+  "FormatVersion": 1,
+  "GameTitle": "kingdom",
+  "GameId": "efafea7a81ebf62bdc7b62bcb9440747",
+  "EngineId": "mz",
+  "SourceLang": "en",
+  "TargetLang": "zh-CN",
+  "Revision": 1
+ },
+ "total": 18262,
+ "translated_nonempty": 0,
+ "excluded": 0,
+ "failed": 0,
+ "kinds": {
+  "name": 1647,
+  "description": 512,
+  "message": 15679,
+  "choice": 424
+ },
+ "kind_lang": {
+  "name": {
+   "has_latin": 992,
+   "has_cjk": 605,
+   "has_kana": 583
+  },
+  "description": {
+   "has_latin": 462,
+   "has_cjk": 51,
+   "has_kana": 53
+  },
+  "message": {
+   "has_latin": 15678,
+   "has_kana": 8
+  },
+  "choice": {
+   "has_latin": 423
+  }
+ },
+ "kind_duplicates": {
+  "name": {
+   "total": 1647,
+   "unique": 1647,
+   "extra": 0
+  },
+  "description": {
+   "total": 512,
+   "unique": 512,
+   "extra": 0
+  },
+  "message": {
+   "total": 15679,
+   "unique": 15679,
+   "extra": 0
+  },
+  "choice": {
+   "total": 424,
+   "unique": 424,
+   "extra": 0
+  }
+ },
+ "files": {
+  "count": 251,
+  "top": [
+   [
+    "data/CommonEvents.json",
+    1193
+   ],
+   [
+    "data/System.json",
+    688
+   ],
+   [
+    "data/Map002.json",
+    554
+   ],
+   [
+    "data/Troops.json",
+    511
+   ],
+   [
+    "data/Map270.json",
+    371
+   ],
+   [
+    "data/Skills.json",
+    360
+   ],
+   [
+    "data/Map051.json",
+    296
+   ],
+   [
+    "data/Map230.json",
+    274
+   ],
+   [
+    "data/Map087.json",
+    273
+   ],
+   [
+    "data/Map234.json",
+    267
+   ],
+   [
+    "data/MapInfos.json",
+    265
+   ],
+   [
+    "data/Map257.json",
+    261
+   ],
+   [
+    "data/Map202.json",
+    251
+   ],
+   [
+    "data/Map201.json",
+    242
+   ],
+   [
+    "data/Map013.json",
+    228
+   ]
+  ]
+ },
+ "lang": {
+  "has_latin": 17555,
+  "ascii_only": 13155,
+  "non_ascii_no_cjk": 4451,
+  "has_cjk": 656,
+  "has_kana": 644,
+  "non_ascii_with_cjk": 656,
+  "cjk_latin_mixed": 55
+ },
+ "length": {
+  "avg": 65.98,
+  "max": 462,
+  "max_example": {
+   "index": 4057,
+   "file": "data/Map002.json",
+   "kind": "message",
+   "text": "\\}You're truly irreplaceable. One way or\\nanother, everyone tends to tease you, \\N[2],\\nbut the truth is, you're talented at\\njust about everything. You always\\nsupport me, but you're the best partner\\nI could ever ask for, too... I'm so glad\\nI fell in love with you. I want you to\\nstay by my side "
+  },
+  "buckets": {
+   "11-30": 3093,
+   "3-10": 1271,
+   "<=2": 14,
+   "31-100": 10179,
+   "101-300": 3696,
+   ">300": 9
+  },
+  "multiline_entries": 11426
+ },
+ "exact_duplicates": {
+  "unique": 18262,
+  "total_occurrences": 18262,
+  "repeated_groups": 0,
+  "extra_occurrences": 0,
+  "occurrences_in_repeated_groups": 0,
+  "top": []
+ },
+ "whitespace_normalized_duplicates": {
+  "unique": 18247,
+  "repeated_groups": 15,
+  "extra_occurrences": 15
+ },
+ "indicator_counts": {
+  "percent_placeholder": 85,
+  "esc_markup": 7424,
+  "script_like": 291,
+  "esc_ctrl": 2525
+ },
+ "noise_examples": {
+  "percent_placeholder": [
+   {
+    "index": 721,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 attacked!"
+   },
+   {
+    "index": 722,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 is guarding."
+   },
+   {
+    "index": 729,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 asked her for %2."
+   },
+   {
+    "index": 735,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "Used %2!"
+   },
+   {
+    "index": 740,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 received %2!"
+   },
+   {
+    "index": 756,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "Mono cast %2!"
+   },
+   {
+    "index": 765,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 sang a lullaby!"
+   },
+   {
+    "index": 768,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 sang a song of temptation!"
+   },
+   {
+    "index": 771,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 sang a song of silence!"
+   },
+   {
+    "index": 774,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 cast %2!"
+   },
+   {
+    "index": 784,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 caused an earthquake!"
+   },
+   {
+    "index": 787,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 caused a tsunami!"
+   }
+  ],
+  "esc_markup": [
+   {
+    "index": 849,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 inexplicably asked \\N[8] to use %2."
+   },
+   {
+    "index": 852,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\N[8]: \"What are you doing?"
+   },
+   {
+    "index": 854,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\N[8]: \"Now's my chance♡"
+   },
+   {
+    "index": 860,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 asked \\N[8] to use %2 for some reason."
+   },
+   {
+    "index": 861,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "Couldn't take your eyes off \\N[8]...♡"
+   },
+   {
+    "index": 864,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\N[8]: \"You can do it♡ You can do it♡ Goooo♡"
+   },
+   {
+    "index": 867,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\N[8]: \"I'll make you come♡"
+   },
+   {
+    "index": 872,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\N[8]: \"Die♡ Die♡"
+   },
+   {
+    "index": 970,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\C[18]Shares a sweet kiss with Rarufa."
+   },
+   {
+    "index": 972,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\C[18]Hugs Rarufa tightly."
+   },
+   {
+    "index": 974,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\C[18]Caresses Rarufa."
+   },
+   {
+    "index": 976,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "\\C[18]Has sex with Rarufa outdoors."
+   }
+  ],
+  "esc_ctrl": [
+   {
+    "index": 1637,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "First, as you probably know, I, \\N[2], can't\\ntake part in direct combat. \\}I'm weak,\\nyou see..."
+   },
+   {
+    "index": 1640,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\N[1]-sama can use three types of elemental\\nsword techniques, so if you strike their\\nweaknesses just right, you'll lan"
+   },
+   {
+    "index": 1663,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Here goes! Please work!\\n\\|\\C[6]\\{Collar Break\\n(Unchained)!!"
+   },
+   {
+    "index": 1668,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\{What???"
+   },
+   {
+    "index": 1683,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\>The Resistance Operative's HP recovered by 150! \\|\\^"
+   },
+   {
+    "index": 1695,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "All right, \\C[18] \\|crush \\.～ \\.～ \\.～ \\.～ \\.～ \\.it\\.♡\\. And now\\n\\|it's over!"
+   },
+   {
+    "index": 1697,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "A-ah...\\| How... \\.how can someone like\\nher...\\| be this strong...?"
+   },
+   {
+    "index": 1698,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "You're just a weakling♡\\| Now, \\C[18]I'll crush\\nyour dick under my foot～♡"
+   },
+   {
+    "index": 1699,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\N[3]...\\| \\{\\C[18]stomped on \\N[1]'s genitals with all her might!"
+   },
+   {
+    "index": 1704,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "M-My attacks aren't getting through... \\.\\nWhat's going on?"
+   },
+   {
+    "index": 1708,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "...\\| I see. This isn't your power, but\\nthe Witch's."
+   },
+   {
+    "index": 1709,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "So what if it is? Whoever the power\\nbelongs to, it doesn't change the fact\\nthat I'm going to beat you to a pulp. \\|"
+   }
+  ],
+  "html_tag": [],
+  "template_var": [],
+  "script_like": [
+   {
+    "index": 1189,
+    "file": "data/Items.json",
+    "kind": "description",
+    "text": "Tissues that let God forgive the sinful act of masturbating\\nto \\N[5]-sama. Already soaked in semen..."
+   },
+   {
+    "index": 1349,
+    "file": "data/Armors.json",
+    "kind": "description",
+    "text": "Clothing said to let you breathe underwater. Reduces damage\\nfrom water attacks."
+   },
+   {
+    "index": 1644,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Damn, I let my guard down..."
+   },
+   {
+    "index": 1743,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\N[2], get back! I won't let it lay a hand on\\nyou!"
+   },
+   {
+    "index": 1771,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\C[18]And now, let the execution begin♡"
+   },
+   {
+    "index": 1802,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "As if I'd let you."
+   },
+   {
+    "index": 1896,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "I won't let you... break the sequence!"
+   },
+   {
+    "index": 1964,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Hehe... Well, it's not like I'd let that\\nhappen anyway...♡\\! \\{\\C[2]\"Change of Heart\"♡"
+   },
+   {
+    "index": 1994,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "If Prince-y does something for me...\\nmaybe I'll let you go～"
+   },
+   {
+    "index": 2006,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Now, make up your mind... Will you let\\nme beat you down... or \\C[2]\"masturbate\"\\C[0] and\\nkeep your hopes alive...? Wha"
+   },
+   {
+    "index": 2059,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\C[18]Ah...ah...\\! I-I came...\\N[9]-sama...♡\\! Y-you'll\\nlet me go now...right?"
+   },
+   {
+    "index": 2063,
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\C[18]You perverted maso Prince-y...is your\\nbrain in your dick? You think I'd let\\nyou go just because you jerked off?\\"
+   }
+  ],
+  "digits_punct_only": [],
+  "empty": [],
+  "whitespace_only": []
+ },
+ "cjk_examples": [
+  {
+   "index": 75,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "----ジャンプ許可----"
+  },
+  {
+   "index": 76,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "OPイベ進行１"
+  },
+  {
+   "index": 77,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "OPイベ進行２"
+  },
+  {
+   "index": 78,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "OPイベ進行３(２戦目後)"
+  },
+  {
+   "index": 79,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "OPイベ進行４（最終戦後）"
+  },
+  {
+   "index": 80,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "帰還時演出"
+  },
+  {
+   "index": 81,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "帰還イベント終了"
+  },
+  {
+   "index": 82,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "自室初おわり"
+  },
+  {
+   "index": 83,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "鍛冶でモノ登場"
+  },
+  {
+   "index": 84,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "鍛冶イベ１終わり"
+  },
+  {
+   "index": 85,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "戦闘チュートリアル１"
+  },
+  {
+   "index": 86,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "主人公倒れる"
+  },
+  {
+   "index": 88,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "レジスタンス隊員かち"
+  },
+  {
+   "index": 89,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "ウラーリィ敗北イベ"
+  },
+  {
+   "index": 90,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "天井裏宝"
+  },
+  {
+   "index": 91,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "漁村カラクリボス"
+  },
+  {
+   "index": 92,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "体験版開始"
+  },
+  {
+   "index": 94,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "メギミーティング開始"
+  },
+  {
+   "index": 95,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "斥候あらわる"
+  },
+  {
+   "index": 96,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "爺の資料"
+  },
+  {
+   "index": 97,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "お屋敷の敵会話おわり"
+  },
+  {
+   "index": 98,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "メギ捕獲作戦開始！"
+  },
+  {
+   "index": 99,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "秘密通路発見"
+  },
+  {
+   "index": 100,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": true,
+   "text": "3階のメギ発見"
+  },
+  {
+   "index": 101,
+   "file": "data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "伯爵救出！"
+  }
+ ],
+ "name_examples": [
+  {
+   "file": "data/System.json",
+   "text": "Kingdom of Collars"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Level"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Lv"
+  },
+  {
+   "file": "data/System.json",
+   "text": "ＨＰ"
+  },
+  {
+   "file": "data/System.json",
+   "text": "HP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "ＭＰ"
+  },
+  {
+   "file": "data/System.json",
+   "text": "MP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "ＴＰ"
+  },
+  {
+   "file": "data/System.json",
+   "text": "TP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "EXP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Fight"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Escape"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Attack"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Defend"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Items"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Skills"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Equipment"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Status"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Formation"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Save"
+  }
+ ],
+ "description_examples": [
+  {
+   "file": "data/Actors.json",
+   "text": "A dog Mono picked up. Somehow, all the slaves like it."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 attacked!"
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 is guarding."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "This is a skill slot for skills you want displayed above\\ncombat skills when opening the menu."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Check an enemy's weaknesses with Mono's unique sensing.\\n※Cannot be used twice in the same turn (Witch's interference)."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 asked her for %2."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Check an enemy's weaknesses using Mono's unique sensing\\nability. ※Comes with an unnecessary comment from Mono."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Convert TP to HP. Restores HP to its maximum, but can only\\nbe used when TP is full."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Open the gate to the teleportation circle at the base. It\\nrequires concentration, so it cannot be used in battle."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Used %2!"
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Convert TP (%) to HP (%). Consumes all TP after use."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Raise Max HP by 50% with a mysterious cheer. The effect\\nlasts for 1,000 turns."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 received %2!"
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "With all our hearts...! S-u-p...port!"
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Cure status ailments with Mono's mysterious power."
+  }
+ ],
+ "longest_examples": [
+  {
+   "index": 4057,
+   "file": "data/Map002.json",
+   "kind": "message",
+   "len": 462,
+   "text": "\\}You're truly irreplaceable. One way or\\nanother, everyone tends to tease you, \\N[2],\\nbut the truth is, you're talented at\\njust about everything. You always\\"
+  },
+  {
+   "index": 4056,
+   "file": "data/Map002.json",
+   "kind": "message",
+   "len": 443,
+   "text": "\\}I thought it was a classic meat dish,\\nbut when you bite into it, the texture\\nof the vegetables mixed into the meat\\nstimulates not only your taste buds but\\"
+  },
+  {
+   "index": 4685,
+   "file": "data/Map013.json",
+   "kind": "message",
+   "len": 386,
+   "text": "\\}(Still, I never expected you to make\\nlove to me so passionately. I wonder if\\npeople get all fired up when they're\\ntired? Is that some kind of survival\\nins"
+  },
+  {
+   "index": 4316,
+   "file": "data/Map004.json",
+   "kind": "message",
+   "len": 349,
+   "text": "\\C[6]11. How the collar's power is activated (details)\\nThe collars are designed to interfere with the\\nbrain by transmitting their effects along the\\nbody's sp"
+  },
+  {
+   "index": 17276,
+   "file": "data/Map261.json",
+   "kind": "message",
+   "len": 344,
+   "text": "\\C[18]Th\\.is\\. is\\. on\\.e\\. of\\. Mi\\.ko's\\. fa\\.vo\\.ri\\.tes\\n\\....\\. We\\. we\\.re\\. sh\\.ow\\.er\\.ing\\. to\\.ge\\.th\\.er\\.,\\n\\.ki\\.ss\\.ing\\. an\\.d\\. ki\\.ss\\.ing♡\\. A"
+  },
+  {
+   "index": 17277,
+   "file": "data/Map261.json",
+   "kind": "message",
+   "len": 324,
+   "text": "\\C[18]Th\\.is\\....\\. is\\. a\\. me\\.mo\\.ry\\. of\\. wh\\.en \\.Mi\\.ko\\.\\nte\\.mp\\.ted\\. yo\\.u\\. ju\\.st\\. a\\. li\\.ttle\\., \\.\\nan\\.d\\. yo\\.u\\. cu\\.m\\. in\\.si\\.de\\. Mi\\.ko"
+  },
+  {
+   "index": 10179,
+   "file": "data/Map120.json",
+   "kind": "message",
+   "len": 309,
+   "text": "This is a standard \\C[6]leather collar\\C[0], and for girls\\nwho care about how their slaves look, this one\\nwith a \\C[6]wide range of colors\\C[0] is popular～. O"
+  },
+  {
+   "index": 4310,
+   "file": "data/Map004.json",
+   "kind": "message",
+   "len": 309,
+   "text": "5. Knowledge of the collars seems to be restricted\\nto certain circles, presumably only high-ranking\\nnobles who are close associates of the female\\nsorceress. "
+  },
+  {
+   "index": 2933,
+   "file": "data/CommonEvents.json",
+   "kind": "message",
+   "len": 307,
+   "text": "This is the standard \\C[6]leather collar\\C[0]～, and for\\ngirls who care about their slaves' looks, this\\none's popular for its \\C[6]wide range of colors\\C[0]. O"
+  },
+  {
+   "index": 5762,
+   "file": "data/Map035.json",
+   "kind": "message",
+   "len": 283,
+   "text": "Yohito had many supporters within the church,\\nthanks to his character, and there was plenty of\\nevidence of wrongdoing, including the underground\\nfacility ben"
+  },
+  {
+   "index": 5764,
+   "file": "data/Map035.json",
+   "kind": "message",
+   "len": 277,
+   "text": "The witch's faction had ties to the Southern\\nOrthodox Church behind the scenes, but had\\npublicly advocated for the separation of church\\nand state, so they co"
+  },
+  {
+   "index": 4288,
+   "file": "data/Map004.json",
+   "kind": "message",
+   "len": 277,
+   "text": "5. Knowledge of the collars' existence seems\\nlimited to certain circles, probably only the\\nupper nobility serving as the witch's aides. (This\\nis our one chan"
+  },
+  {
+   "index": 10196,
+   "file": "data/Map120.json",
+   "kind": "message",
+   "len": 274,
+   "text": "In terms of functionality, those thin collars I\\nmentioned earlier are an option, but they're at\\nconstant risk of tearing, so I can't recommend\\nthem... Unless"
+  },
+  {
+   "index": 7616,
+   "file": "data/Map056.json",
+   "kind": "message",
+   "len": 268,
+   "text": "Let's hurry to the destination without being\\nspotted by the Seraph members.\\! If they find you,\\nthe aftereffects of destroying the collar will\\ngradually drai"
+  },
+  {
+   "index": 17274,
+   "file": "data/Map261.json",
+   "kind": "message",
+   "len": 267,
+   "text": "\\C[18]A\\.ha\\....\\.♡ \\.Th\\.is\\. is\\. a\\. me\\.mo\\.ry\\. of\\. wh\\.en\\.\\nyou\\. ha\\.d\\. an\\. af\\.fa\\.ir\\. wi\\.th\\. Mi\\.ko.\\...\\n\\.Ri\\.ght\\. he\\.re\\.,\\. Mi\\.ko\\. go\\.t"
+  }
+ ],
+ "samples_by_kind": {
+  "name": [
+   {
+    "index": 0,
+    "file": "data/System.json",
+    "locator": "gameTitle",
+    "text": "Kingdom of Collars"
+   },
+   {
+    "index": 1,
+    "file": "data/System.json",
+    "locator": "terms.basic[0]",
+    "text": "Level"
+   },
+   {
+    "index": 2,
+    "file": "data/System.json",
+    "locator": "terms.basic[1]",
+    "text": "Lv"
+   },
+   {
+    "index": 3,
+    "file": "data/System.json",
+    "locator": "terms.basic[2]",
+    "text": "ＨＰ"
+   },
+   {
+    "index": 4,
+    "file": "data/System.json",
+    "locator": "terms.basic[3]",
+    "text": "HP"
+   },
+   {
+    "index": 5,
+    "file": "data/System.json",
+    "locator": "terms.basic[4]",
+    "text": "ＭＰ"
+   },
+   {
+    "index": 6,
+    "file": "data/System.json",
+    "locator": "terms.basic[5]",
+    "text": "MP"
+   },
+   {
+    "index": 7,
+    "file": "data/System.json",
+    "locator": "terms.basic[6]",
+    "text": "ＴＰ"
+   }
+  ],
+  "description": [
+   {
+    "index": 700,
+    "file": "data/Actors.json",
+    "locator": "[13].profile",
+    "text": "A dog Mono picked up. Somehow, all the slaves like it."
+   },
+   {
+    "index": 721,
+    "file": "data/Skills.json",
+    "locator": "[1].message1",
+    "text": "%1 attacked!"
+   },
+   {
+    "index": 722,
+    "file": "data/Skills.json",
+    "locator": "[2].message1",
+    "text": "%1 is guarding."
+   },
+   {
+    "index": 724,
+    "file": "data/Skills.json",
+    "locator": "[3].description",
+    "text": "This is a skill slot for skills you want displayed above\\ncombat skills when opening the menu."
+   },
+   {
+    "index": 728,
+    "file": "data/Skills.json",
+    "locator": "[11].description",
+    "text": "Check an enemy's weaknesses with Mono's unique sensing.\\n※Cannot be used twice in the same turn (Witch's interference)."
+   },
+   {
+    "index": 729,
+    "file": "data/Skills.json",
+    "locator": "[11].message1",
+    "text": "%1 asked her for %2."
+   },
+   {
+    "index": 730,
+    "file": "data/Skills.json",
+    "locator": "[12].description",
+    "text": "Check an enemy's weaknesses using Mono's unique sensing\\nability. ※Comes with an unnecessary comment from Mono."
+   },
+   {
+    "index": 732,
+    "file": "data/Skills.json",
+    "locator": "[13].description",
+    "text": "Convert TP to HP. Restores HP to its maximum, but can only\\nbe used when TP is full."
+   }
+  ],
+  "message": [
+   {
+    "index": 1633,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[15].parameters[0]",
+    "text": "\\N[1]-sama, hasn't it been a while since you\\nlast fought?"
+   },
+   {
+    "index": 1634,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[17].parameters[0]",
+    "text": "If you'd like, this humble \\N[2] could give\\nyou a few pointers."
+   },
+   {
+    "index": 1637,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[21].parameters[0]",
+    "text": "First, as you probably know, I, \\N[2], can't\\ntake part in direct combat. \\}I'm weak,\\nyou see..."
+   },
+   {
+    "index": 1638,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[23].parameters[0]",
+    "text": "But from the \\C[6]\"Assist\"\\C[0] command, I can\\nhelp you in various ways without using\\nup a turn!"
+   },
+   {
+    "index": 1639,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[25].parameters[0]",
+    "text": "The most useful thing in battle is\\n\\C[6]\"Weakness Check\"\\C[0]. I'll tell you the\\nenemy's weaknesses."
+   },
+   {
+    "index": 1640,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[27].parameters[0]",
+    "text": "\\N[1]-sama can use three types of elemental\\nsword techniques, so if you strike their\\nweaknesses just right, you'll land a\\ndevastating blow. \\}It'll be a lovi"
+   },
+   {
+    "index": 1641,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[29].parameters[0]",
+    "text": "(Did she say something at the end...? )\\nAh, right. I remember now. I'll give it\\na try!"
+   },
+   {
+    "index": 1642,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[33].parameters[0]",
+    "text": "Eeeek... I'm sorry for overstepping my\\nbounds. Well then, let's do our best,\\n\\N[1]-sama!"
+   }
+  ],
+  "choice": [
+   {
+    "index": 1635,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[18].parameters[0][0]",
+    "text": "Please do."
+   },
+   {
+    "index": 1636,
+    "file": "data/Troops.json",
+    "locator": "[1].pages[0].list[18].parameters[0][1]",
+    "text": "I'm fine."
+   },
+   {
+    "index": 1679,
+    "file": "data/Troops.json",
+    "locator": "[7].pages[2].list[36].parameters[0][0]",
+    "text": "Endure it...!"
+   },
+   {
+    "index": 1680,
+    "file": "data/Troops.json",
+    "locator": "[7].pages[2].list[36].parameters[0][1]",
+    "text": "\\C[18]Start masturbating..."
+   },
+   {
+    "index": 2007,
+    "file": "data/Troops.json",
+    "locator": "[30].pages[1].list[81].parameters[0][0]",
+    "text": "\\C[18]Fight \\N[9] as you are"
+   },
+   {
+    "index": 2008,
+    "file": "data/Troops.json",
+    "locator": "[30].pages[1].list[81].parameters[0][1]",
+    "text": "\\C[18]Let her watch you masturbate..."
+   },
+   {
+    "index": 2009,
+    "file": "data/Troops.json",
+    "locator": "[30].pages[1].list[81].parameters[0][2]",
+    "text": "Think of a third option"
+   },
+   {
+    "index": 2235,
+    "file": "data/CommonEvents.json",
+    "locator": "[2].list[8].parameters[0][0]",
+    "text": "Yes"
+   }
+  ]
+ }
+}

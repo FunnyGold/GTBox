@@ -1,0 +1,515 @@
+﻿{
+    "project":  {
+                    "format":  "gtbox-translation",
+                    "formatVersion":  1,
+                    "gameId":  "71125341899702d8d6c19c36d6b9fd45",
+                    "gameTitle":  "srankbreeder",
+                    "engineId":  "renpy",
+                    "sourceLang":  "en",
+                    "targetLang":  "zh-CN",
+                    "revision":  1,
+                    "total":  10828,
+                    "translated":  0,
+                    "excluded":  0,
+                    "failed":  0,
+                    "sha256":  "926141ed6f110053b06a26b0cc307a0686fe010f5a009e05418e20346757d2b1",
+                    "bytes":  3978418
+                },
+    "byKind":  [
+                   {
+                       "kind":  "message",
+                       "count":  10145
+                   },
+                   {
+                       "kind":  "runtime",
+                       "count":  377
+                   },
+                   {
+                       "kind":  "ui",
+                       "count":  306
+                   }
+               ],
+    "byFileMarker":  [
+                         {
+                             "marker":  "rpyc|/_()/__() marked UI",
+                             "count":  306
+                         },
+                         {
+                             "marker":  "direct .rpy source",
+                             "count":  10522
+                         }
+                     ],
+    "kindByMarker":  [
+                         {
+                             "group":  "message / source",
+                             "count":  10145
+                         },
+                         {
+                             "group":  "runtime / source",
+                             "count":  377
+                         },
+                         {
+                             "group":  "ui / markedUI",
+                             "count":  306
+                         }
+                     ],
+    "byFile":  [
+                   {
+                       "file":  "game/scripts/Chapter4.rpy",
+                       "count":  1956,
+                       "uniqueOriginal":  1933
+                   },
+                   {
+                       "file":  "game/scripts/Chapter2.rpy",
+                       "count":  1912,
+                       "uniqueOriginal":  1904
+                   },
+                   {
+                       "file":  "game/scripts/Chapter3.rpy",
+                       "count":  1848,
+                       "uniqueOriginal":  1843
+                   },
+                   {
+                       "file":  "game/scripts/Chapter6.rpy",
+                       "count":  1557,
+                       "uniqueOriginal":  1555
+                   },
+                   {
+                       "file":  "game/scripts/Chapter5.rpy",
+                       "count":  1416,
+                       "uniqueOriginal":  1410
+                   },
+                   {
+                       "file":  "game/scripts/Chapter1.rpy",
+                       "count":  1103,
+                       "uniqueOriginal":  1099
+                   },
+                   {
+                       "file":  "game/definitions/academy.rpy",
+                       "count":  364,
+                       "uniqueOriginal":  345
+                   },
+                   {
+                       "file":  "rpyc|game/screens.rpy",
+                       "count":  103,
+                       "uniqueOriginal":  101
+                   },
+                   {
+                       "file":  "game/definitions/replica_doll.rpy",
+                       "count":  99,
+                       "uniqueOriginal":  99
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/gallery_data.rpy",
+                       "count":  79,
+                       "uniqueOriginal":  79
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/free_build.rpy",
+                       "count":  61,
+                       "uniqueOriginal":  60
+                   },
+                   {
+                       "file":  "game/definitions/partner_agreement.rpy",
+                       "count":  39,
+                       "uniqueOriginal":  39
+                   },
+                   {
+                       "file":  "game/definitions/ch5_systems.rpy",
+                       "count":  35,
+                       "uniqueOriginal":  35
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/gallery.rpy",
+                       "count":  31,
+                       "uniqueOriginal":  31
+                   },
+                   {
+                       "file":  "game/definitions/chirper.rpy",
+                       "count":  30,
+                       "uniqueOriginal":  30
+                   },
+                   {
+                       "file":  "game/definitions/lore.rpy",
+                       "count":  28,
+                       "uniqueOriginal":  28
+                   },
+                   {
+                       "file":  "game/definitions/ch6_systems.rpy",
+                       "count":  24,
+                       "uniqueOriginal":  24
+                   },
+                   {
+                       "file":  "game/definitions/analysis.rpy",
+                       "count":  20,
+                       "uniqueOriginal":  20
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/academy.rpy",
+                       "count":  17,
+                       "uniqueOriginal":  17
+                   },
+                   {
+                       "file":  "game/definitions/ch2_systems.rpy",
+                       "count":  17,
+                       "uniqueOriginal":  17
+                   },
+                   {
+                       "file":  "game/screens.rpy",
+                       "count":  12,
+                       "uniqueOriginal":  12
+                   },
+                   {
+                       "file":  "game/definitions/videocall.rpy",
+                       "count":  10,
+                       "uniqueOriginal":  10
+                   },
+                   {
+                       "file":  "game/definitions/player_names.rpy",
+                       "count":  10,
+                       "uniqueOriginal":  10
+                   },
+                   {
+                       "file":  "game/definitions/replica_compare.rpy",
+                       "count":  8,
+                       "uniqueOriginal":  8
+                   },
+                   {
+                       "file":  "game/definitions/variables.rpy",
+                       "count":  8,
+                       "uniqueOriginal":  8
+                   },
+                   {
+                       "file":  "game/definitions/standby.rpy",
+                       "count":  6,
+                       "uniqueOriginal":  6
+                   },
+                   {
+                       "file":  "game/definitions/photoscreen.rpy",
+                       "count":  6,
+                       "uniqueOriginal":  6
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/credits.rpy",
+                       "count":  6,
+                       "uniqueOriginal":  6
+                   },
+                   {
+                       "file":  "game/definitions/partner_tracker.rpy",
+                       "count":  6,
+                       "uniqueOriginal":  6
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/chirper.rpy",
+                       "count":  4,
+                       "uniqueOriginal":  4
+                   },
+                   {
+                       "file":  "game/definitions/phone.rpy",
+                       "count":  3,
+                       "uniqueOriginal":  3
+                   },
+                   {
+                       "file":  "game/definitions/save_compat.rpy",
+                       "count":  3,
+                       "uniqueOriginal":  3
+                   },
+                   {
+                       "file":  "game/script.rpy",
+                       "count":  2,
+                       "uniqueOriginal":  2
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/ui_overlay_view.rpy",
+                       "count":  2,
+                       "uniqueOriginal":  2
+                   },
+                   {
+                       "file":  "rpyc|game/options.rpy",
+                       "count":  1,
+                       "uniqueOriginal":  1
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/pov.rpy",
+                       "count":  1,
+                       "uniqueOriginal":  1
+                   },
+                   {
+                       "file":  "rpyc|game/definitions/save_compat.rpy",
+                       "count":  1,
+                       "uniqueOriginal":  1
+                   }
+               ],
+    "text":  {
+                 "empty":  0,
+                 "uniqueExact":  10662,
+                 "uniqueTrimmed":  10662,
+                 "hasCjk":  0,
+                 "hasHangul":  0,
+                 "hasKana":  0,
+                 "hasAsciiLetter":  10828,
+                 "startsOrEndsWhitespace":  271,
+                 "hasBackslashEscape":  260,
+                 "hasRenpyTag":  752,
+                 "hasPercentFormat":  1
+             },
+    "duplicates":  {
+                       "extraOccurrences":  166,
+                       "groups":  99,
+                       "top":  [
+                                   {
+                                       "count":  8,
+                                       "text":  "Understood."
+                                   },
+                                   {
+                                       "count":  7,
+                                       "text":  "LOCKED"
+                                   },
+                                   {
+                                       "count":  7,
+                                       "text":  "Yes."
+                                   },
+                                   {
+                                       "count":  6,
+                                       "text":  "Pov Change"
+                                   },
+                                   {
+                                       "count":  6,
+                                       "text":  "Pool: OPEN."
+                                   },
+                                   {
+                                       "count":  6,
+                                       "text":  "Neto."
+                                   },
+                                   {
+                                       "count":  5,
+                                       "text":  "Always."
+                                   },
+                                   {
+                                       "count":  5,
+                                       "text":  "Hey."
+                                   },
+                                   {
+                                       "count":  5,
+                                       "text":  "Footage withheld from linked accounts. Standing: DECLINED. "
+                                   },
+                                   {
+                                       "count":  4,
+                                       "text":  "NEW"
+                                   },
+                                   {
+                                       "count":  4,
+                                       "text":  "(No.)"
+                                   },
+                                   {
+                                       "count":  4,
+                                       "text":  "No."
+                                   },
+                                   {
+                                       "count":  4,
+                                       "text":  "Okay."
+                                   },
+                                   {
+                                       "count":  4,
+                                       "text":  "...Okay."
+                                   },
+                                   {
+                                       "count":  4,
+                                       "text":  "I know."
+                                   }
+                               ]
+                   },
+    "sourceOnly":  {
+                       "count":  10522,
+                       "uniqueExact":  10376,
+                       "extraDuplicates":  146,
+                       "maxCopies":  8
+                   },
+    "samples":  [
+                    {
+                        "kind":  "message",
+                        "examples":  [
+                                         {
+                                             "id":  "game/script.rpy|L589",
+                                             "file":  "game/script.rpy",
+                                             "text":  "Smoke test seeded. Click BODY PROGRESS on Angelie\u0027s status (pink).",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/script.rpy|L590",
+                                             "file":  "game/script.rpy",
+                                             "text":  "Then close, switch POV to Neto, and verify Neto\u0027s body shows blue.",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/definitions/academy.rpy|L107",
+                                             "file":  "game/definitions/academy.rpy",
+                                             "text":  "A-grade placement, near-S projection curve. Ranked #1 in the ",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/definitions/academy.rpy|L108",
+                                             "file":  "game/definitions/academy.rpy",
+                                             "text":  "academy for sexual performance output and stamina endurance.\\n\\n",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/definitions/academy.rpy|L109",
+                                             "file":  "game/definitions/academy.rpy",
+                                             "text":  "{color=#FFD700}Sexual Power:{/color} S-threshold\\n",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/definitions/academy.rpy|L110",
+                                             "file":  "game/definitions/academy.rpy",
+                                             "text":  "{color=#FFD700}Physical Endurance:{/color} S-threshold\\n",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/definitions/academy.rpy|L111",
+                                             "file":  "game/definitions/academy.rpy",
+                                             "text":  "{color=#FFD700}Academic Performance:{/color} below S-threshold\\n\\n",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/definitions/academy.rpy|L112",
+                                             "file":  "game/definitions/academy.rpy",
+                                             "text":  "{i}Academy note: Academic score is the only reason Chad has ",
+                                             "speaker":  ""
+                                         }
+                                     ]
+                    },
+                    {
+                        "kind":  "choice",
+                        "examples":  [
+
+                                     ]
+                    },
+                    {
+                        "kind":  "runtime",
+                        "examples":  [
+                                         {
+                                             "id":  "game/screens.rpy|rt473",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "v[config.version]",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/screens.rpy|rt967",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "[skip_speed_display]ms",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/screens.rpy|rt1289",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "Shift+A",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/screens.rpy|rt1820",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "END OF CHAPTER 1",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/screens.rpy|rt1827",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "Thank you for playing.",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/screens.rpy|rt1842",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "Check out my support page",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/screens.rpy|rt2083",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "►  PREVIEW ON PATREON",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "game/screens.rpy|rt2187",
+                                             "file":  "game/screens.rpy",
+                                             "text":  "Click a dress to see it full size",
+                                             "speaker":  ""
+                                         }
+                                     ]
+                    },
+                    {
+                        "kind":  "ui",
+                        "examples":  [
+                                         {
+                                             "id":  "rpyc|game/options.rpy#ui0",
+                                             "file":  "rpyc|game/options.rpy",
+                                             "text":  "S Rank Breeder",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "rpyc|game/screens.rpy#ui1",
+                                             "file":  "rpyc|game/screens.rpy",
+                                             "text":  "History",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "rpyc|game/screens.rpy#ui2",
+                                             "file":  "rpyc|game/screens.rpy",
+                                             "text":  "Skip",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "rpyc|game/screens.rpy#ui3",
+                                             "file":  "rpyc|game/screens.rpy",
+                                             "text":  "Auto",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "rpyc|game/screens.rpy#ui4",
+                                             "file":  "rpyc|game/screens.rpy",
+                                             "text":  "Save",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "rpyc|game/screens.rpy#ui5",
+                                             "file":  "rpyc|game/screens.rpy",
+                                             "text":  "Q.Save",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "rpyc|game/screens.rpy#ui6",
+                                             "file":  "rpyc|game/screens.rpy",
+                                             "text":  "Q.Load",
+                                             "speaker":  ""
+                                         },
+                                         {
+                                             "id":  "rpyc|game/screens.rpy#ui7",
+                                             "file":  "rpyc|game/screens.rpy",
+                                             "text":  "Prefs",
+                                             "speaker":  ""
+                                         }
+                                     ]
+                    }
+                ],
+    "noiseHeuristics":  {
+                            "identifierWithUnderscoreOrDot":  2,
+                            "codeLike":  2,
+                            "assetLike":  0,
+                            "urlLike":  0,
+                            "examplesIdentifier":  [
+                                                       "Q.Save",
+                                                       "Q.Load"
+                                                   ],
+                            "examplesCode":  [
+                                                 "Return to Main Menu",
+                                                 "Return to the date."
+                                             ],
+                            "examplesAsset":  [
+
+                                              ],
+                            "examplesUrl":  [
+
+                                            ]
+                        }
+}

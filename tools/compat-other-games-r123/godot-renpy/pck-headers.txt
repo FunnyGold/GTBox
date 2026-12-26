@@ -1,0 +1,5 @@
+﻿GTBox 1.87.87 CLI observed: both standalone .pck file tables are encrypted (extract exit 2).
+Source parse in src/GTBox.Core/Saves/GodotPck.cs: PackDirEncrypted=1; flags bit 0 set => ReadCore throws before reading entries.
+
+借金天国.pck: size=2427509628; magic=GDPC; pack_format_version=3; Godot=4.6.3; flags=3 (PackDirEncrypted bit set); file_base=0x70; first40hex=47 44 50 43 03 00 00 00 04 00 00 00 06 00 00 00 03 00 00 00 03 00 00 00 70 00 00 00 00 00 00 00 10 E2 87 90 00 00 00 00
+HakoniwaHaremColony.pck: size=3165505571; magic=GDPC; pack_format_version=4; Godot=4.7.1; flags=3 (PackDirEncrypted bit set); file_base=0x70; first40hex=47 44 50 43 04 00 00 00 04 00 00 00 07 00 00 00 01 00 00 00 03 00 00 00 70 00 00 00 00 00 00 00 E7 D1 A1 BC 00 00 00 00

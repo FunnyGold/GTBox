@@ -1,0 +1,1856 @@
+{
+ "seedmaster": {
+  "choices_total": 417,
+  "choices_technical_pipe_or_if": 212,
+  "choices_technical_examples": [
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[27].list[6].parameters[0][0]",
+    "text": "ninja1|750|720"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[27].list[6].parameters[0][1]",
+    "text": "ninja1|1110|720"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[66].list[202].parameters[0][0]",
+    "text": "if(v[401]!==0)ninja1|520|592"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[66].list[202].parameters[0][1]",
+    "text": "if(v[402]!==0)ninja1|881|592"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[66].list[202].parameters[0][2]",
+    "text": "if(v[403]!==0)ninja1|1241|592"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[66].list[202].parameters[0][3]",
+    "text": "if(v[404]!==0)ninja1|1602|592"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[109].list[16].parameters[0][2]",
+    "text": "en(v[634])榨乳"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[50].parameters[0][0]",
+    "text": "if(v[170]!==0)\\V[170]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[50].parameters[0][1]",
+    "text": "if(v[171]!==0)\\V[171]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[50].parameters[0][2]",
+    "text": "if(v[172]!==0)\\V[172]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[50].parameters[0][3]",
+    "text": "if(v[173]!==0)\\V[173]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[50].parameters[0][4]",
+    "text": "if(v[174]!==0)\\V[174]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[67].parameters[0][0]",
+    "text": "if(s[446])\\V[175]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[67].parameters[0][1]",
+    "text": "if(s[447])\\V[176]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[67].parameters[0][2]",
+    "text": "if(s[448])\\V[177]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[67].parameters[0][3]",
+    "text": "if(s[449])\\V[178]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[67].parameters[0][4]",
+    "text": "if(s[450])\\V[179]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[144].list[90].parameters[0][0]",
+    "text": "if(v[180]!==0)\\V[180]"
+   }
+  ],
+  "choices_text_examples": [
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "显示"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "隐藏"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "有衣服"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "无服装"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "是"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "否"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "en(!s[77])调教"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "en(s[77])生产"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "放弃"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "第1行"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "第2行"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "第3行"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "第4行"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "确定"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "en(s[407])无"
+   }
+  ],
+  "names_total": 2927,
+  "names_with_kana": 1716,
+  "names_with_kana_by_file": [
+   [
+    "www/data/System.json",
+    1204
+   ],
+   [
+    "www/data/CommonEvents.json",
+    512
+   ]
+  ],
+  "names_with_kana_examples": [
+   {
+    "file": "www/data/System.json",
+    "text": "---システムスイッチ（竜田定食）---"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "メニュー開閉"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "ウィンドウ再描画"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "装備_挿れる表示"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "装備_抜く表示"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "連打ゲーム"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "エロCGの脱衣"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "うさラストノーツ"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "脱衣モード"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "うさ譜面スタート"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "ハイスコア更新"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "タイマー非表示"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "タイマーカウントアップ"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "初めてのプレイ"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "エロシーン（ピストン可）"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "エロシーン_第二フェーズ"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "エロシーン（ピストンオート）"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "ターゲットポインタ"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "わかなの状態（上）"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "セクハラ会見_ゲームスタート"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "次の態勢変化設定"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "ピストン拡大演出"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "ピストン拡大演出機能ON"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "エロシーン用ウィンドウ"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "cg_じゃないよ"
+   }
+  ],
+  "names_ascii_total": 14,
+  "names_ascii_examples": [
+   {
+    "file": "www/data/System.json",
+    "text": "Lv"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "TP"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "EXP"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "--DLC--"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "SLOT_REPLAY"
+   },
+   {
+    "file": "www/data/System.json",
+    "text": "SLOT_Payout"
+   },
+   {
+    "file": "www/data/Items.json",
+    "text": "---DLC---"
+   },
+   {
+    "file": "www/data/Enemies.json",
+    "text": "----DLC-----"
+   },
+   {
+    "file": "www/data/Enemies.json",
+    "text": "Cyber-Miku ver1.0.2"
+   },
+   {
+    "file": "www/data/Enemies.json",
+    "text": "MSG-0721"
+   },
+   {
+    "file": "www/data/MapInfos.json",
+    "text": "MAP001"
+   },
+   {
+    "file": "www/data/MapInfos.json",
+    "text": "LoveShower"
+   },
+   {
+    "file": "www/data/MapInfos.json",
+    "text": "eighteen"
+   },
+   {
+    "file": "www/data/MapInfos.json",
+    "text": "OMECO BOOKS"
+   }
+  ],
+  "names_technical_pipe_or_if": 0,
+  "descriptions_total": 1082,
+  "descriptions_with_kana": 469,
+  "descriptions_with_kana_by_file": [
+   [
+    "www/data/CommonEvents.json",
+    429
+   ],
+   [
+    "www/data/Map014.json",
+    10
+   ],
+   [
+    "www/data/Map051.json",
+    5
+   ],
+   [
+    "www/data/Map071.json",
+    4
+   ],
+   [
+    "www/data/Map129.json",
+    3
+   ],
+   [
+    "www/data/Map017.json",
+    2
+   ],
+   [
+    "www/data/Map050.json",
+    2
+   ],
+   [
+    "www/data/Map073.json",
+    2
+   ]
+  ],
+  "descriptions_with_kana_examples": [
+   {
+    "file": "www/data/Troops.json",
+    "text": "どんなバトルでも必要な処理"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "作業効率用のメモ"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "＝＝＝＝＝＝＝＝ゆい"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "＝＝＝＝＝＝＝＝セルフスイッチ"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "＝＝＝＝＝＝＝＝体の表示"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "＝＝＝＝＝＝＝＝スクリプト"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "＝＝＝＝＝＝＝＝バトルログ"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "＝＝＝＝＝＝＝＝喘ぎ声"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "＝＝＝＝＝＝＝＝アニメーション"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "立ち絵を表示する"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "このコモンイベントを使う前に"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "変数1「表示_キャラ」：キャラ名の文字列"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "変数2「表示_表情」：表情名の文字列"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "変数3「表示_身体」：ポーズ名の文字列"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "を設定する"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "立ち絵を退場させる"
+   }
+  ],
+  "messages_with_kana": 402,
+  "messages_with_kana_examples": [
+   {
+    "file": "www/data/Troops.json",
+    "locator": "[85].pages[1].list[4].parameters[0]",
+    "text": "【\\N[1]】\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[34].list[30].parameters[0]",
+    "text": "【\\N[1]】\\SE[間抜け2]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[34].list[40].parameters[0]",
+    "text": "【由依】\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[39].list[81].parameters[0]",
+    "text": "【由依】\\FA[komaru]\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[39].list[113].parameters[0]",
+    "text": "【由依】\\FA[nagomi]\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[303].list[143].parameters[0]",
+    "text": "【芽衣】\\SE[間抜け2]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[305].list[56].parameters[0]",
+    "text": "【文香】\\SE[間抜け2]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[305].list[109].parameters[0]",
+    "text": "【由依】\\SE[間抜け2]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[306].list[83].parameters[0]",
+    "text": "【森田】\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[307].list[16].parameters[0]",
+    "text": "【早濑学姐】\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[307].list[115].parameters[0]",
+    "text": "【早濑学姐】\\SE[中だし後]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[308].list[51].parameters[0]",
+    "text": "\\SE[中だし後]唔啊啊啊啊…………"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[310].list[37].parameters[0]",
+    "text": "【观众1】\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[310].list[42].parameters[0]",
+    "text": "【观众2】\\SE[間抜け3]"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "locator": "[311].list[71].parameters[0]",
+    "text": "【男人2】\\SE[間抜け3]"
+   }
+  ],
+  "messages_ascii_multiword": 4,
+  "messages_ascii_multiword_examples": [
+   {
+    "file": "www/data/Map014.json",
+    "text": "\\SE[\\V[41]]"
+   },
+   {
+    "file": "www/data/Map093.json",
+    "text": "\\c[27]ALL PERFECT"
+   },
+   {
+    "file": "www/data/Map093.json",
+    "text": "\\c[10]FULLCOMBO"
+   },
+   {
+    "file": "www/data/Map093.json",
+    "text": "\\c[14]CLEAR"
+   }
+  ],
+  "messages_code_like": 57,
+  "messages_code_like_examples": [
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "这次的结果：\\v[544]次"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "强拉女孩子手腕！\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "公主抱嘛！\\|\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "道歉呢？\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "我可是成熟女性！\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "永恒的睡美人也……\\|\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "请好好休息。\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "其实……\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "交给我保管的…说是以防万一……\\|"
+   },
+   {
+    "file": "www/data/CommonEvents.json",
+    "text": "你看！你还不是笑了！！\\|"
+   }
+  ],
+  "short_entries_le2": [
+   "円",
+   "等级",
+   "Lv",
+   "理性",
+   "体力",
+   "ＴＰ",
+   "TP",
+   "战斗",
+   "逃跑",
+   "攻击",
+   "防御",
+   "道具",
+   "技能",
+   "装备",
+   "状态",
+   "编队",
+   "设置",
+   "防具",
+   "取消",
+   "购买",
+   "售出",
+   "技巧",
+   "忍耐",
+   "敏捷",
+   "蔬菜",
+   "玩具",
+   "粉末",
+   "点心",
+   "鱼",
+   "嘴",
+   "胸",
+   "阴道",
+   "尾",
+   "到着",
+   "桥",
+   "豊作",
+   "乱数",
+   "报酬",
+   "胎児",
+   "澪"
+  ]
+ },
+ "cavesntr": {
+  "messages_total": 4732,
+  "messages_common": 3714,
+  "messages_non_common": 1018,
+  "placeholder_rx_count": 25,
+  "placeholder_examples": [
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[10].list[3].parameters[0]",
+    "text": "sex event is going"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[10].list[8].parameters[0]",
+    "text": "its pass event"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[11].list[1].parameters[0]",
+    "text": "this is event 1 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[11].list[3].parameters[0]",
+    "text": "+50 CORRUPTION AND -1 WILL"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[12].list[1].parameters[0]",
+    "text": "this is event 2 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[13].list[1].parameters[0]",
+    "text": "this is event 3 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[14].list[1].parameters[0]",
+    "text": "this is event 4 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[15].list[1].parameters[0]",
+    "text": "this is event 5 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[50].list[52].parameters[0]",
+    "text": "Asuka’s will defeated corruption!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[112].list[33].parameters[0]",
+    "text": "It must be level 1 of corruption."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[112].list[96].parameters[0]",
+    "text": "It must be level 2 of corruption."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[112].list[159].parameters[0]",
+    "text": "It must be level 3 of corruption."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[112].list[222].parameters[0]",
+    "text": "It must be level 4 of corruption."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[112].list[285].parameters[0]",
+    "text": "It must be level 5 of corruption."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[137].list[61].parameters[0]",
+    "text": "+20 exp Corruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[138].list[61].parameters[0]",
+    "text": "+30 exp Corruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[160].list[21].parameters[0]",
+    "text": "Asuka's corruption and can watch an 18+ scene!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[193].list[26].parameters[0]",
+    "text": "Time to test you..."
+   },
+   {
+    "file": "data/Map003.json",
+    "locator": "events[22].pages[1].list[50].parameters[0]",
+    "text": "+150 XP to corruption"
+   },
+   {
+    "file": "data/Map003.json",
+    "locator": "events[22].pages[1].list[56].parameters[0]",
+    "text": "+50 XP to corruption"
+   },
+   {
+    "file": "data/Map003.json",
+    "locator": "events[22].pages[1].list[62].parameters[0]",
+    "text": "+300 XP to corruption"
+   },
+   {
+    "file": "data/Map003.json",
+    "locator": "events[22].pages[1].list[68].parameters[0]",
+    "text": "+100 XP to corruption"
+   },
+   {
+    "file": "data/Map006.json",
+    "locator": "events[2].pages[0].list[65].parameters[0]",
+    "text": "Even with high willpower, once \\C[5]corruption LVL\\C[0] increase , "
+   },
+   {
+    "file": "data/Map036.json",
+    "locator": "events[4].pages[0].list[50].parameters[0]",
+    "text": "\\c[5]Asuka Corruption lvl:\\v[4]     \\c[17]Asuka Will lvl:\\v[1]"
+   },
+   {
+    "file": "data/Map038.json",
+    "locator": "events[32].pages[0].list[3].parameters[0]",
+    "text": "Asuka's corruption level 5    ( 1 scene )"
+   }
+  ],
+  "all_lowercase_messages": 140,
+  "all_lowercase_examples": [
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[10].list[3].parameters[0]",
+    "text": "sex event is going"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[10].list[8].parameters[0]",
+    "text": "its pass event"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[11].list[1].parameters[0]",
+    "text": "this is event 1 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[12].list[1].parameters[0]",
+    "text": "this is event 2 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[13].list[1].parameters[0]",
+    "text": "this is event 3 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[14].list[1].parameters[0]",
+    "text": "this is event 4 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[15].list[1].parameters[0]",
+    "text": "this is event 5 lvl coruption"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[19].list[116].parameters[0]",
+    "text": "..more valuable than gold."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[19].list[142].parameters[0]",
+    "text": "for calling me a stupid pervert!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[19].list[150].parameters[0]",
+    "text": "or go explore the caves alone. "
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[19].list[241].parameters[0]",
+    "text": "for my gaze is unworthy to meet yours!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[19].list[246].parameters[0]",
+    "text": "and forgiveness!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[25].list[205].parameters[0]",
+    "text": "zzzzz-zzzzz"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[26].list[4].parameters[0]",
+    "text": "sex event"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[26].list[9].parameters[0]",
+    "text": "normal event"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[27].list[87].parameters[0]",
+    "text": "if anything happens!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[29].list[21].parameters[0]",
+    "text": "hmm.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[29].list[1057].parameters[0]",
+    "text": "he-he.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[29].list[1064].parameters[0]",
+    "text": "clearly! "
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[41].list[298].parameters[0]",
+    "text": "do something like that."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[41].list[387].parameters[0]",
+    "text": "do something like that.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[41].list[389].parameters[0]",
+    "text": "yes..?"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[41].list[472].parameters[0]",
+    "text": "... y-yeah."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[44].list[12].parameters[0]",
+    "text": "your strength back."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[52].list[21].parameters[0]",
+    "text": "...mhh..."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[53].list[231].parameters[0]",
+    "text": "...haa...haa.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[56].list[34].parameters[0]",
+    "text": "hehe..then.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[56].list[159].parameters[0]",
+    "text": "...i-it sounds logical.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[57].list[165].parameters[0]",
+    "text": "..., it really... feels stronger..."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[58].list[135].parameters[0]",
+    "text": "symbol!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[59].list[150].parameters[0]",
+    "text": "gl... gl... gl.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[59].list[224].parameters[0]",
+    "text": "ahhh!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[60].list[288].parameters[0]",
+    "text": "...yeah."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[72].list[12].parameters[0]",
+    "text": "hooo!!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[80].list[29].parameters[0]",
+    "text": "despite their injuries!"
+   }
+  ],
+  "common_first_40": [
+   "sex event is going",
+   "its pass event",
+   "this is event 1 lvl coruption",
+   "+50 CORRUPTION AND -1 WILL",
+   "this is event 2 lvl coruption",
+   "this is event 3 lvl coruption",
+   "this is event 4 lvl coruption",
+   "this is event 5 lvl coruption",
+   "Learn how Portals work.",
+   "Keep this in mind...",
+   "\\C[1]Energy\\C[0] now is: \\C[26]\\V[10]\\C[0]",
+   "\\C[6]Gold\\C[0] now is: \\C[26]\\V[29]\\C[0]",
+   "\\C[2]Power\\C[0] now is: \\C[26]\\V[9]\\C[0]",
+   "So… what exactly did you want to discuss?",
+   "Don’t tell me I’m so cool, ",
+   "you’ve decided to betray your boys and become my woman?",
+   "You...! What kind of sick crap are you spewing!?",
+   "Huh? That’s quite a change of tone.",
+   "You started off all sweet: “Sir.. sir..”",
+   "Do I look like an idiot to you?",
+   "You think I don’t see through your little act?",
+   "Trying to butter me up and get a discount?",
+   "I wasn’t— ",
+   "I mean...",
+   "Now it’s gonna cost you 4,000 gold!",
+   "But!! Grrr..",
+   "\"Get it together, Asuka! ",
+   "Takahiro’s counting on you.. I can’t mess this up!\"",
+   "\"Besides, if I fail now, he’ll never let me hear the end of ",
+   "it - always acting like he’s the brains of the team...",
+   "No way! No! No! No!!\"",
+   "What’s the matter? you forgot how to speak?",
+   "What if I give you 30% of my share?",
+   "Your party looks pretty weak...",
+   "I doubt you’ll make it far. 30% of nothing is still nothing.",
+   "Fine! 50%!",
+   "Gods... what was your name again? Asura?",
+   "Asuka!",
+   "Right, right. Asuka.",
+   "Listen — even if you offered me 100%,"
+  ],
+  "non_common_message_examples": [
+   {
+    "file": "data/Map001.json",
+    "text": "\\c[0]Have you read and \\c[10]agree to play?\\c[0]"
+   },
+   {
+    "file": "data/Map001.json",
+    "text": "内容を確認し、\\c[10]プレイに同意しますか？"
+   },
+   {
+    "file": "data/Map001.json",
+    "text": "Do you want to start with the prologue or New Game+?"
+   },
+   {
+    "file": "data/Map001.json",
+    "text": "(If this is your first time playing, I recommend starting "
+   },
+   {
+    "file": "data/Map001.json",
+    "text": "with the prologue! It’s short - about 10 minutes.)"
+   },
+   {
+    "file": "data/Map001.json",
+    "text": "Maybe another time!"
+   },
+   {
+    "file": "data/Map001.json",
+    "text": "また今度で！"
+   },
+   {
+    "file": "data/Map002.json",
+    "text": "The world of Auria was created by a great Creator."
+   },
+   {
+    "file": "data/Map002.json",
+    "text": "But after the Creator left, the world’s will became independent."
+   },
+   {
+    "file": "data/Map002.json",
+    "text": "It began to gather more and more life energy and "
+   },
+   {
+    "file": "data/Map002.json",
+    "text": "continued to grow."
+   },
+   {
+    "file": "data/Map002.json",
+    "text": "Over time, many wars and stories unfolded."
+   }
+  ],
+  "names_total": 1054,
+  "names_by_file": [
+   [
+    "data/System.json",
+    347
+   ],
+   [
+    "data/CommonEvents.json",
+    303
+   ],
+   [
+    "data/Skills.json",
+    144
+   ],
+   [
+    "data/Armors.json",
+    91
+   ],
+   [
+    "data/MapInfos.json",
+    56
+   ],
+   [
+    "data/Weapons.json",
+    42
+   ],
+   [
+    "data/Items.json",
+    25
+   ],
+   [
+    "data/States.json",
+    20
+   ],
+   [
+    "data/Classes.json",
+    8
+   ],
+   [
+    "data/Enemies.json",
+    5
+   ]
+  ],
+  "names_examples": [
+   {
+    "file": "data/System.json",
+    "text": "Going in the caves NTR"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Level"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Lv"
+   },
+   {
+    "file": "data/System.json",
+    "text": "HP"
+   },
+   {
+    "file": "data/System.json",
+    "text": "MP"
+   },
+   {
+    "file": "data/System.json",
+    "text": "TP"
+   },
+   {
+    "file": "data/System.json",
+    "text": "EXP"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Fight"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Escape"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Attack"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Guard"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Item"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Skill"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Equip"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Status"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Formation"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Save"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Game End"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Options"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Weapon"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Armor"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Key Item"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Optimize"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Clear"
+   },
+   {
+    "file": "data/System.json",
+    "text": "New Game"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Continue"
+   },
+   {
+    "file": "data/System.json",
+    "text": "To Title"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Cancel"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Buy"
+   },
+   {
+    "file": "data/System.json",
+    "text": "Sell"
+   }
+  ],
+  "names_technical_pipe_or_if": 0,
+  "choices_technical_pipe_or_if": 0,
+  "strict_script_all_kinds": [
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\"Besides, if I fail now, he’ll never let me hear the end of "
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "and you’ve let them down — right when the deal was almost done."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Just please, don’t let anyone walk in and see this..\""
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Oh yes, Takahiro.. let’s go to sleep."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Alright.. let’s keep going!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Tsk! fine.. let’s go if you’re in such a hurry."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "choice",
+    "text": "Yeah, let’s do it now."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "choice",
+    "text": "Alright... let’s start the training now."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Master Sadao, let’s start training. Takahiro agrees."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Master Sadao, let’s start the training. "
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Today, we’ll add something new to your training..."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Yes.. let’s finish for today.."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Alright, let’s forget it and move on."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Yeah? Then let me help you!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "let’s change the pose so Takahiro can see everything."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "After the victory, you return to Asuka in a safe place."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "You won’t always return without injuries..."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Alright then, let’s begin!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Thanks.. let’s move on."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Sadao, you’re right... let’s begin."
+   }
+  ],
+  "strict_script_count": 105,
+  "kana_entries": [
+   {
+    "file": "data/Map001.json",
+    "kind": "message",
+    "text": "内容を確認し、\\c[10]プレイに同意しますか？"
+   },
+   {
+    "file": "data/Map001.json",
+    "kind": "message",
+    "text": "また今度で！"
+   }
+  ],
+  "description_examples_15": [
+   {
+    "file": "data/Skills.json",
+    "text": "%1 attacks!"
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "%1 guards."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Below are spaces for when you would like to display\\nthings above skills when you open the menu."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Performs a series of attacks on an enemy."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Performs a double attack on a random enemy."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Performs a triple attack on a random enemy."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "The user flees from battle."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "%1 flees."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Waits to see what happens."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "%1 is waiting to see what happens."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Absorbs HP from an enemy."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "%1 sucks blood!"
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Restores the user’s HP."
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "%1 meditates!"
+   },
+   {
+    "file": "data/Skills.json",
+    "text": "Stabs an enemy with paralyzing needles."
+   }
+  ]
+ },
+ "kingdom": {
+  "messages_total": 15679,
+  "strict_script_count": 538,
+  "strict_script_examples": [
+   {
+    "file": "data/Items.json",
+    "kind": "description",
+    "text": "Tissues that let God forgive the sinful act of masturbating\\nto \\N[5]-sama. Already soaked in semen..."
+   },
+   {
+    "file": "data/Armors.json",
+    "kind": "description",
+    "text": "Clothing said to let you breathe underwater. Reduces damage\\nfrom water attacks."
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Eeeek... I'm sorry for overstepping my\\nbounds. Well then, let's do our best,\\n\\N[1]-sama!"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Damn, I let my guard down..."
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\N[2], get back! I won't let it lay a hand on\\nyou!"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\C[18]And now, let the execution begin♡"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "As if I'd let you."
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Then let's show your Resistance comrades\\nthat their leader submitted to me of his\\nown free will♡"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Got it now? Then let's despair and wait\\nfor time to pass♡"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "I won't let you... break the sequence!"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Hehe... Well, it's not like I'd let that\\nhappen anyway...♡\\! \\{\\C[2]\"Change of Heart\"♡"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "If Prince-y does something for me...\\nmaybe I'll let you go～"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "Now, make up your mind... Will you let\\nme beat you down... or \\C[2]\"masturbate\"\\C[0] and\\nkeep your hopes alive...? What'll it be,\\n"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\C[18]Ah...ah...\\! I-I came...\\N[9]-sama...♡\\! Y-you'll\\nlet me go now...right?"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "message",
+    "text": "\\C[18]You perverted maso Prince-y...is your\\nbrain in your dick? You think I'd let\\nyou go just because you jerked off?\\nThat's not h"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "She's one of \\N[3] Winter's close associates.\\nIf we leave her alive, she'll attack us\\nfrom behind, so let's take her out\\nfirst! \\|"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "I feel like we've met him somewhere\\nbefore... \\.He's weak to Fire after all,\\nso let's disinfect him! (Extreme\\nstatement)"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\C[6]I think you can withstand it a few\\ntimes\\C[0], but let's use my \"\\C[6]Status\\nRecovery\\C[0]\" to cure it each time. If your\\nTP "
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "If anything feels even a little off,\\nlet's make sure to avoid it. With your\\nstrength, \\N[1]-sama, you should be able to\\nbeat them "
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "A snake that lives in the coal mines. It\\npacks quite a punch, so let's be\\ncareful!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "You can't return to Base right now...!"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\N[1] let out a pathetic cry as he stroked his cock,\\nthen sprayed out a huge amount of cum..."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\N[1] couldn't say a word. He let \\N[3] do as she pleased and\\noffered her his cock..."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\N[1] let out a pathetic moan as he offered a huge load\\nof cum to Master..."
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\N[1] let out a pathetic moan and sprayed a huge load of\\ncum..."
+   }
+  ],
+  "cjk_by_file": [
+   [
+    "data/System.json",
+    557
+   ],
+   [
+    "data/CommonEvents.json",
+    46
+   ],
+   [
+    "data/Troops.json",
+    20
+   ],
+   [
+    "data/Map033.json",
+    4
+   ],
+   [
+    "data/Map004.json",
+    3
+   ],
+   [
+    "data/Map195.json",
+    3
+   ],
+   [
+    "data/Map035.json",
+    2
+   ],
+   [
+    "data/Map090.json",
+    2
+   ],
+   [
+    "data/Map006.json",
+    1
+   ],
+   [
+    "data/Map009.json",
+    1
+   ],
+   [
+    "data/Map013.json",
+    1
+   ],
+   [
+    "data/Map027.json",
+    1
+   ]
+  ],
+  "cjk_by_kind": {
+   "name": 605,
+   "description": 51
+  },
+  "kana_by_kind": {
+   "name": 583,
+   "description": 53,
+   "message": 8
+  },
+  "kana_message_examples": [
+   {
+    "file": "data/CommonEvents.json",
+    "locator": "[49].list[121].parameters[0]",
+    "text": "\\C[18]Right...♡\\| \\{\" \\|Per \\|・ \\|vert \\|・ \\|♡\""
+   },
+   {
+    "file": "data/Map004.json",
+    "locator": "events[7].pages[1].list[12].parameters[0]",
+    "text": "2. Wearing a Slave Collar causes the following\nsymptoms: ・Physical and mental deterioration\n・Increased sexual arousal ・H"
+   },
+   {
+    "file": "data/Map004.json",
+    "locator": "events[7].pages[2].list[12].parameters[0]",
+    "text": "2. Wearing a Slave Collar causes the following\nsymptoms: ・Physical and mental weakness ・Increased\nsexual arousal ・Halluc"
+   },
+   {
+    "file": "data/Map004.json",
+    "locator": "events[7].pages[3].list[12].parameters[0]",
+    "text": "2. Wearing a Slave Collar causes the following\nsymptoms: ・Physical and mental weakness ・Increased\nsexual arousal ・Halluc"
+   },
+   {
+    "file": "data/Map127.json",
+    "locator": "events[12].pages[0].list[113].parameters[0]",
+    "text": "Wait, no, blowing your load is fine, but\nI can't make you a slave without putting\na collar on you...! Stop that\nejaculat"
+   },
+   {
+    "file": "data/Map199.json",
+    "locator": "events[7].pages[0].list[1].parameters[0]",
+    "text": "\\>＜－House Husker Annex, House Husker Private\nGroundsー＞"
+   },
+   {
+    "file": "data/Map216.json",
+    "locator": "events[19].pages[0].list[5].parameters[0]",
+    "text": "・Have a conversation +50 points ・Share a meal +100\npoints ・Shake hands +200 points ........."
+   },
+   {
+    "file": "data/Map216.json",
+    "locator": "events[19].pages[0].list[13].parameters[0]",
+    "text": "・Serve as a masturbatory fantasy and make them cum\n+10,000 points ・Make them cum on your breasts\n+500,000 points ・Make t"
+   }
+  ],
+  "kana_description_examples": [
+   {
+    "file": "data/Troops.json",
+    "text": "### 弱点チェックで死亡 ###"
+   },
+   {
+    "file": "data/Troops.json",
+    "text": "### 回復の祈りで死亡 ###"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "▼▼初期ウラーリィ▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "▼▼メギ変身前▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "▼▼メギ変身後▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "▼▼セノー▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "▼▼ラルファ▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "▼▼ルミカタイマン▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "▼▼ウラーリィ最終▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "text": "■■　キス　■■"
+   }
+  ],
+  "cjk_non_name_examples": [
+   {
+    "file": "data/Troops.json",
+    "kind": "description",
+    "text": "### 弱点チェックで死亡 ###"
+   },
+   {
+    "file": "data/Troops.json",
+    "kind": "description",
+    "text": "### 回復の祈りで死亡 ###"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "▼▼初期ウラーリィ▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "▼▼メギ変身前▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "▼▼メギ変身後▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "▼▼ウラーリィ最終▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "■■　愛撫　■■"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "■■　青姦　■■"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "▼▼　スキップ：2段ジャンプと即時着地の残骸　▼▼"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "▲▲　スキップ：2段ジャンプと即時着地の残骸　▲▲"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "移動できない場合で特定地形タグにいる場合"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "ジャンプ前の場所にジャンプ"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "プレイヤーすり抜けONでジャンプ中でない場合"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "すり抜けOFFにする。"
+   },
+   {
+    "file": "data/CommonEvents.json",
+    "kind": "description",
+    "text": "■TP算出からの回復量算出"
+   }
+  ],
+  "names_cjk_in_which_files": [
+   [
+    "data/System.json",
+    557
+   ],
+   [
+    "data/CommonEvents.json",
+    30
+   ],
+   [
+    "data/Troops.json",
+    18
+   ]
+  ],
+  "names_technical_pipe_or_if": 0,
+  "choices_technical_pipe_or_if": 27
+ },
+ "overlap": {
+  "kingdom__cavesntr": {
+   "count": 260,
+   "examples": [
+    "HP",
+    "Lv",
+    "MP",
+    "No",
+    "TP",
+    "Axe",
+    "Bow",
+    "Buy",
+    "EXP",
+    "Gun",
+    "Ice",
+    "Yes",
+    "Claw",
+    "Crow",
+    "Fire",
+    "Hide",
+    "Huh?",
+    "Luck",
+    "Save",
+    "Sell",
+    "Stun",
+    "Whip",
+    "Wind",
+    "Ah...",
+    "Armor",
+    "Charm",
+    "Earth",
+    "Equip",
+    "Fight",
+    "Flail",
+    "Glove",
+    "Guard",
+    "Ice I",
+    "Knife",
+    "Level",
+    "Light",
+    "Sleep",
+    "Spear",
+    "Staff",
+    "Sword",
+    "Water",
+    "What?",
+    "Attack",
+    "Cancel",
+    "Cestus",
+    "Dagger",
+    "Elixir",
+    "Escape",
+    "Ice II",
+    "Knight"
+   ],
+   "kind_pairs": [
+    {
+     "kinds": [
+      "name",
+      "name"
+     ],
+     "count": 217
+    },
+    {
+     "kinds": [
+      "message",
+      "message"
+     ],
+     "count": 31
+    },
+    {
+     "kinds": [
+      "description",
+      "description"
+     ],
+     "count": 8
+    },
+    {
+     "kinds": [
+      "choice",
+      "choice"
+     ],
+     "count": 3
+    },
+    {
+     "kinds": [
+      "description",
+      "name"
+     ],
+     "count": 1
+    }
+   ]
+  },
+  "kingdom__seedmaster": {
+   "count": 4,
+   "examples": [
+    "Lv",
+    "TP",
+    "ＴＰ",
+    "EXP"
+   ]
+  },
+  "cavesntr__seedmaster": {
+   "count": 3,
+   "examples": [
+    "Lv",
+    "TP",
+    "EXP"
+   ]
+  },
+  "all_three": {
+   "count": 3,
+   "examples": [
+    "Lv",
+    "TP",
+    "EXP"
+   ]
+  },
+  "unique_normalized_counts": {
+   "seedmaster": 25655,
+   "kingdom": 18247,
+   "cavesntr": 6318
+  }
+ }
+}

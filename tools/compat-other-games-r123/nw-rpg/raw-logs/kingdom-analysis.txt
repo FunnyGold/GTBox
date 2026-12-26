@@ -1,0 +1,107 @@
+﻿{
+ "identity": {
+  "Format": "gtbox-translation",
+  "FormatVersion": 1,
+  "GameTitle": "kingdom",
+  "GameId": "efafea7a81ebf62bdc7b62bcb9440747",
+  "EngineId": "mz",
+  "SourceLang": "en",
+  "TargetLang": "zh-CN",
+  "Revision": 1
+ },
+ "total": 18262,
+ "translated_nonempty": 0,
+ "excluded": 0,
+ "failed": 0,
+ "kinds": {
+  "name": 1647,
+  "description": 512,
+  "message": 15679,
+  "choice": 424
+ },
+ "lang": {
+  "has_latin": 17555,
+  "ascii_only": 13155,
+  "non_ascii_no_cjk": 4451,
+  "has_cjk": 656,
+  "has_kana": 644,
+  "non_ascii_with_cjk": 656,
+  "cjk_latin_mixed": 55
+ },
+ "length": {
+  "avg": 65.98,
+  "max": 462,
+  "max_example": {
+   "index": 4057,
+   "file": "data/Map002.json",
+   "kind": "message",
+   "text": "\\}You're truly irreplaceable. One way or\\nanother, everyone tends to tease you, \\N[2],\\nbut the truth is, you're talented at\\njust about everything. You always\\nsupport me, but you're the best partner\\nI could ever ask for, too... I'm so glad\\nI fell in love with you. I want you to\\nstay by my side "
+  },
+  "buckets": {
+   "11-30": 3093,
+   "3-10": 1271,
+   "<=2": 14,
+   "31-100": 10179,
+   "101-300": 3696,
+   ">300": 9
+  },
+  "multiline_entries": 11426
+ },
+ "exact_duplicates": {
+  "unique": 18262,
+  "total_occurrences": 18262,
+  "repeated_groups": 0,
+  "extra_occurrences": 0,
+  "occurrences_in_repeated_groups": 0,
+  "top": []
+ },
+ "whitespace_normalized_duplicates": {
+  "unique": 18247,
+  "repeated_groups": 15,
+  "extra_occurrences": 15
+ },
+ "indicator_counts": {
+  "percent_placeholder": 85,
+  "esc_markup": 7424,
+  "script_like": 291,
+  "esc_ctrl": 2525
+ }
+}
+files: {'count': 251, 'top': [('data/CommonEvents.json', 1193), ('data/System.json', 688), ('data/Map002.json', 554), ('data/Troops.json', 511), ('data/Map270.json', 371), ('data/Skills.json', 360), ('data/Map051.json', 296), ('data/Map230.json', 274), ('data/Map087.json', 273), ('data/Map234.json', 267), ('data/MapInfos.json', 265), ('data/Map257.json', 261), ('data/Map202.json', 251), ('data/Map201.json', 242), ('data/Map013.json', 228)]}
+samples by kind:
+  name
+    data/System.json | Kingdom of Collars
+    data/System.json | Level
+    data/System.json | Lv
+    data/System.json | �ȣ�
+    data/System.json | HP
+    data/System.json | �ͣ�
+    data/System.json | MP
+    data/System.json | �ԣ�
+  description
+    data/Actors.json | A dog Mono picked up. Somehow, all the slaves like it.
+    data/Skills.json | %1 attacked!
+    data/Skills.json | %1 is guarding.
+    data/Skills.json | This is a skill slot for skills you want displayed above\ncombat skills when opening the menu.
+    data/Skills.json | Check an enemy's weaknesses with Mono's unique sensing.\n��Cannot be used twice in the same turn (Witch's interference).
+    data/Skills.json | %1 asked her for %2.
+    data/Skills.json | Check an enemy's weaknesses using Mono's unique sensing\nability. ��Comes with an unnecessary comment from Mono.
+    data/Skills.json | Convert TP to HP. Restores HP to its maximum, but can only\nbe used when TP is full.
+  message
+    data/Troops.json | \N[1]-sama, hasn't it been a while since you\nlast fought?
+    data/Troops.json | If you'd like, this humble \N[2] could give\nyou a few pointers.
+    data/Troops.json | First, as you probably know, I, \N[2], can't\ntake part in direct combat. \}I'm weak,\nyou see...
+    data/Troops.json | But from the \C[6]"Assist"\C[0] command, I can\nhelp you in various ways without using\nup a turn!
+    data/Troops.json | The most useful thing in battle is\n\C[6]"Weakness Check"\C[0]. I'll tell you the\nenemy's weaknesses.
+    data/Troops.json | \N[1]-sama can use three types of elemental\nsword techniques, so if you strike their\nweaknesses just right, you'll lan
+    data/Troops.json | (Did she say something at the end...? )\nAh, right. I remember now. I'll give it\na try!
+    data/Troops.json | Eeeek... I'm sorry for overstepping my\nbounds. Well then, let's do our best,\n\N[1]-sama!
+  choice
+    data/Troops.json | Please do.
+    data/Troops.json | I'm fine.
+    data/Troops.json | Endure it...!
+    data/Troops.json | \C[18]Start masturbating...
+    data/Troops.json | \C[18]Fight \N[9] as you are
+    data/Troops.json | \C[18]Let her watch you masturbate...
+    data/Troops.json | Think of a third option
+    data/CommonEvents.json | Yes

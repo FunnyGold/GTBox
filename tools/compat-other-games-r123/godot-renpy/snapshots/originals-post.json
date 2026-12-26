@@ -1,0 +1,195 @@
+﻿{
+    "capturedAt":  "2026-12-26T14:52:25.9913394+08:00",
+    "games":  [
+                  {
+                      "key":  "jiejin",
+                      "path":  "E:\\Other\\Game\\F95Zon\\SLG\\[SLG.官中] 借金天国",
+                      "fileCount":  17,
+                      "totalBytes":  2511141545,
+                      "topLevel":  [
+                                       {
+                                           "name":  ".gtbox",
+                                           "mode":  "d--h--",
+                                           "length":  1,
+                                           "mtimeUtc":  "1901-12-13T20:45:52.0000000Z"
+                                       },
+                                       {
+                                           "name":  "licenses",
+                                           "mode":  "d-----",
+                                           "length":  1,
+                                           "mtimeUtc":  "2026-12-19T16:27:10.0799920Z"
+                                       },
+                                       {
+                                           "name":  "はじめに.txt",
+                                           "mode":  "-a----",
+                                           "length":  1449,
+                                           "mtimeUtc":  "2026-12-02T21:02:26.0000000Z"
+                                       },
+                                       {
+                                           "name":  "借金天国.exe",
+                                           "mode":  "-a----",
+                                           "length":  81036288,
+                                           "mtimeUtc":  "2026-12-18T00:31:58.0000000Z"
+                                       },
+                                       {
+                                           "name":  "借金天国.pck",
+                                           "mode":  "-a----",
+                                           "length":  2427509628,
+                                           "mtimeUtc":  "2026-12-18T00:32:46.0000000Z"
+                                       }
+                                   ],
+                      "extra":  {
+                                    "gtboxCacheSha256":  "BB86F618677415E78D91C9F826ED3A23376496C6131EEED8F13D0B2F299E2C7B",
+                                    "gtboxCacheMtimeUtc":  "2026-12-26T03:33:22.3098194Z"
+                                },
+                      "topLevelIdentical":  true,
+                      "extraIdentical":  true
+                  },
+                  {
+                      "key":  "hakoniwa",
+                      "path":  "E:\\Other\\Game\\F95Zon\\GoDot\\HakoniwaHaremColony 1.0.1",
+                      "fileCount":  46,
+                      "totalBytes":  3263172828,
+                      "topLevel":  [
+                                       {
+                                           "name":  "licenses",
+                                           "mode":  "d-----",
+                                           "length":  1,
+                                           "mtimeUtc":  "2026-12-17T17:26:08.0000000Z"
+                                       },
+                                       {
+                                           "name":  "manual",
+                                           "mode":  "d-----",
+                                           "length":  1,
+                                           "mtimeUtc":  "2026-12-17T17:26:08.0000000Z"
+                                       },
+                                       {
+                                           "name":  "x86_64",
+                                           "mode":  "d-----",
+                                           "length":  1,
+                                           "mtimeUtc":  "2026-12-17T17:26:08.0000000Z"
+                                       },
+                                       {
+                                           "name":  "CREDITS.txt",
+                                           "mode":  "-a----",
+                                           "length":  2036,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       },
+                                       {
+                                           "name":  "harem-colony.exe",
+                                           "mode":  "-a----",
+                                           "length":  82470400,
+                                           "mtimeUtc":  "2026-12-15T15:52:46.0000000Z"
+                                       },
+                                       {
+                                           "name":  "harem-colony.pck",
+                                           "mode":  "-a----",
+                                           "length":  3165505571,
+                                           "mtimeUtc":  "2026-12-15T15:53:28.0000000Z"
+                                       },
+                                       {
+                                           "name":  "manual_en.html",
+                                           "mode":  "-a----",
+                                           "length":  42854,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       },
+                                       {
+                                           "name":  "manual_ja.html",
+                                           "mode":  "-a----",
+                                           "length":  54089,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       },
+                                       {
+                                           "name":  "manual_zh_cn.html",
+                                           "mode":  "-a----",
+                                           "length":  41110,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       },
+                                       {
+                                           "name":  "manual_zh_tw.html",
+                                           "mode":  "-a----",
+                                           "length":  41119,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       },
+                                       {
+                                           "name":  "readme_en.txt",
+                                           "mode":  "-a----",
+                                           "length":  5064,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       },
+                                       {
+                                           "name":  "readme_ja.txt",
+                                           "mode":  "-a----",
+                                           "length":  6490,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       },
+                                       {
+                                           "name":  "readme_zh_cn.txt",
+                                           "mode":  "-a----",
+                                           "length":  5195,
+                                           "mtimeUtc":  "2026-12-17T17:27:04.0000000Z"
+                                       },
+                                       {
+                                           "name":  "readme_zh_tw.txt",
+                                           "mode":  "-a----",
+                                           "length":  5149,
+                                           "mtimeUtc":  "2026-12-15T15:53:40.0000000Z"
+                                       }
+                                   ],
+                      "extra":  {
+
+                                },
+                      "topLevelIdentical":  true,
+                      "extraIdentical":  true
+                  },
+                  {
+                      "key":  "srankbreeder",
+                      "path":  "E:\\Other\\Game\\F95Zon\\VN\\[VN] SRankBreeder-6.5-win",
+                      "fileCount":  4548,
+                      "totalBytes":  3236127306,
+                      "topLevel":  [
+                                       {
+                                           "name":  "game",
+                                           "mode":  "d-----",
+                                           "length":  1,
+                                           "mtimeUtc":  "2026-12-18T08:46:04.0000000Z"
+                                       },
+                                       {
+                                           "name":  "lib",
+                                           "mode":  "d-----",
+                                           "length":  1,
+                                           "mtimeUtc":  "2025-09-01T22:34:30.0000000Z"
+                                       },
+                                       {
+                                           "name":  "renpy",
+                                           "mode":  "d-----",
+                                           "length":  1,
+                                           "mtimeUtc":  "2026-04-11T01:55:22.0000000Z"
+                                       },
+                                       {
+                                           "name":  "LICENSE.txt",
+                                           "mode":  "-a----",
+                                           "length":  101413,
+                                           "mtimeUtc":  "2026-04-11T01:54:02.0000000Z"
+                                       },
+                                       {
+                                           "name":  "SRankBreeder.exe",
+                                           "mode":  "-a----",
+                                           "length":  88576,
+                                           "mtimeUtc":  "2026-12-18T08:46:06.0000000Z"
+                                       },
+                                       {
+                                           "name":  "SRankBreeder.py",
+                                           "mode":  "-a----",
+                                           "length":  8944,
+                                           "mtimeUtc":  "2026-04-11T01:55:22.0000000Z"
+                                       }
+                                   ],
+                      "extra":  {
+
+                                },
+                      "topLevelIdentical":  true,
+                      "extraIdentical":  true
+                  }
+              ]
+}

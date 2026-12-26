@@ -1,0 +1,877 @@
+{
+ "project": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r123-newgames\\nw-rpg\\copies\\cavesntr\\cavesntr.zh-CN.gtbproj",
+ "identity": {
+  "Format": "gtbox-translation",
+  "FormatVersion": 1,
+  "GameTitle": "cavesntr",
+  "GameId": "66e87a6b32f5b975e67493eee061d4f3",
+  "EngineId": "mz",
+  "SourceLang": "en",
+  "TargetLang": "zh-CN",
+  "Revision": 1
+ },
+ "total": 6320,
+ "translated_nonempty": 0,
+ "excluded": 0,
+ "failed": 0,
+ "kinds": {
+  "name": 1054,
+  "description": 293,
+  "message": 4732,
+  "choice": 241
+ },
+ "kind_lang": {
+  "name": {
+   "has_latin": 1054
+  },
+  "description": {
+   "has_latin": 293
+  },
+  "message": {
+   "has_latin": 4731,
+   "has_cjk": 2,
+   "has_kana": 2
+  },
+  "choice": {
+   "has_latin": 241
+  }
+ },
+ "kind_duplicates": {
+  "name": {
+   "total": 1054,
+   "unique": 1054,
+   "extra": 0
+  },
+  "description": {
+   "total": 293,
+   "unique": 293,
+   "extra": 0
+  },
+  "message": {
+   "total": 4732,
+   "unique": 4732,
+   "extra": 0
+  },
+  "choice": {
+   "total": 241,
+   "unique": 241,
+   "extra": 0
+  }
+ },
+ "files": {
+  "count": 44,
+  "top": [
+   [
+    "data/CommonEvents.json",
+    4195
+   ],
+   [
+    "data/System.json",
+    347
+   ],
+   [
+    "data/Skills.json",
+    260
+   ],
+   [
+    "data/Armors.json",
+    174
+   ],
+   [
+    "data/Map037.json",
+    169
+   ],
+   [
+    "data/Map015.json",
+    146
+   ],
+   [
+    "data/Map002.json",
+    122
+   ],
+   [
+    "data/Map038.json",
+    91
+   ],
+   [
+    "data/Weapons.json",
+    88
+   ],
+   [
+    "data/Map036.json",
+    84
+   ],
+   [
+    "data/Map032.json",
+    77
+   ],
+   [
+    "data/MapInfos.json",
+    56
+   ],
+   [
+    "data/Map039.json",
+    51
+   ],
+   [
+    "data/States.json",
+    49
+   ],
+   [
+    "data/Map008.json",
+    47
+   ]
+  ]
+ },
+ "lang": {
+  "has_latin": 6319,
+  "ascii_only": 5602,
+  "non_ascii_no_cjk": 716,
+  "has_cjk": 2,
+  "has_kana": 2,
+  "cjk_latin_mixed": 1,
+  "non_ascii_with_cjk": 2
+ },
+ "length": {
+  "avg": 28.37,
+  "max": 95,
+  "max_example": {
+   "index": 362,
+   "file": "data/Skills.json",
+   "kind": "description",
+   "text": "Below are spaces for when you would like to display\\nthings above skills when you open the menu."
+  },
+  "buckets": {
+   "11-30": 2714,
+   "3-10": 937,
+   "<=2": 5,
+   "31-100": 2664
+  },
+  "multiline_entries": 74
+ },
+ "exact_duplicates": {
+  "unique": 6320,
+  "total_occurrences": 6320,
+  "repeated_groups": 0,
+  "extra_occurrences": 0,
+  "occurrences_in_repeated_groups": 0,
+  "top": []
+ },
+ "whitespace_normalized_duplicates": {
+  "unique": 6318,
+  "repeated_groups": 2,
+  "extra_occurrences": 2
+ },
+ "indicator_counts": {
+  "percent_placeholder": 58,
+  "esc_markup": 364,
+  "script_like": 36,
+  "esc_ctrl": 1
+ },
+ "noise_examples": {
+  "percent_placeholder": [
+   {
+    "index": 359,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 attacks!"
+   },
+   {
+    "index": 360,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 guards."
+   },
+   {
+    "index": 371,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 flees."
+   },
+   {
+    "index": 374,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 is waiting to see what happens."
+   },
+   {
+    "index": 377,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 sucks blood!"
+   },
+   {
+    "index": 380,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 meditates!"
+   },
+   {
+    "index": 383,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 does %2!"
+   },
+   {
+    "index": 386,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 does bodyslam!"
+   },
+   {
+    "index": 391,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 shoots out slime!"
+   },
+   {
+    "index": 394,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 uses %2!"
+   },
+   {
+    "index": 397,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 rouses their fighting spirit!"
+   },
+   {
+    "index": 400,
+    "file": "data/Skills.json",
+    "kind": "description",
+    "text": "%1 dances bizarrely!"
+   }
+  ],
+  "esc_markup": [
+   {
+    "index": 742,
+    "file": "data/Weapons.json",
+    "kind": "description",
+    "text": "A small blade \\ngives \\c[3]+5 strength\\c[0] to the owner if equipped.."
+   },
+   {
+    "index": 743,
+    "file": "data/Weapons.json",
+    "kind": "description",
+    "text": "A small blade \\ngives \\c[3]+25 strength\\c[0] to the owner if equipped.."
+   },
+   {
+    "index": 744,
+    "file": "data/Weapons.json",
+    "kind": "description",
+    "text": "A small blade \\ngives \\c[3]+50 strength\\c[0] to the owner if equipped.."
+   },
+   {
+    "index": 746,
+    "file": "data/Weapons.json",
+    "kind": "description",
+    "text": "The owners of the blade love to roast food on it..\\n\\c[4]+35\\c[0] Power"
+   },
+   {
+    "index": 748,
+    "file": "data/Weapons.json",
+    "kind": "description",
+    "text": "The Blade of Darkness - a powerful weapon, especially in caves\\n\\c[4]+70\\c[0] Power"
+   },
+   {
+    "index": 750,
+    "file": "data/Weapons.json",
+    "kind": "description",
+    "text": "This is a \\c[10]legendary\\c[0] blade!\\nEvery swing of it creates legends \\c[10]+200\\c[0] Power"
+   },
+   {
+    "index": 924,
+    "file": "data/Armors.json",
+    "kind": "description",
+    "text": "Possesses remnants of dragon power, \\ngives \\c[7]+3 to maximum energy, \\c[3]+50 Power"
+   },
+   {
+    "index": 1009,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\C[1]Energy\\C[0] now is: \\C[26]\\V[10]\\C[0]"
+   },
+   {
+    "index": 1010,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\C[6]Gold\\C[0] now is: \\C[26]\\V[29]\\C[0]"
+   },
+   {
+    "index": 1011,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\\C[2]Power\\C[0] now is: \\C[26]\\V[9]\\C[0]"
+   },
+   {
+    "index": 1203,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "You rested with Asuka... \\c[4]+5 Energy\\c[0] recovered!"
+   },
+   {
+    "index": 1708,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "You found some \\C[6] 5 gold \\C[0]"
+   }
+  ],
+  "esc_ctrl": [
+   {
+    "index": 5985,
+    "file": "data/Map036.json",
+    "kind": "message",
+    "text": "Right now:  \\c[2]Power +\\v[9] \\\\  \\c[4]Energy +\\v[10] \\\\ \\c[6]Gold \\v[29]"
+   }
+  ],
+  "html_tag": [],
+  "template_var": [],
+  "script_like": [
+   {
+    "index": 1030,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "\"Besides, if I fail now, he’ll never let me hear the end of "
+   },
+   {
+    "index": 1098,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "and you’ve let them down — right when the deal was almost done."
+   },
+   {
+    "index": 1117,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Just please, don’t let anyone walk in and see this..\""
+   },
+   {
+    "index": 1458,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Today, we’ll add something new to your training..."
+   },
+   {
+    "index": 1644,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Yeah? Then let me help you!"
+   },
+   {
+    "index": 1755,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "After the victory, you return to Asuka in a safe place."
+   },
+   {
+    "index": 1815,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "You won’t always return without injuries..."
+   },
+   {
+    "index": 2280,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": " absorption process...\""
+   },
+   {
+    "index": 2323,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Takahiro! Fight! Don't let her defeat you!"
+   },
+   {
+    "index": 2386,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Just let me drink from the source!"
+   },
+   {
+    "index": 2519,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "Before, Asuka wouldn't even let me touch her like that...\""
+   },
+   {
+    "index": 2528,
+    "file": "data/CommonEvents.json",
+    "kind": "message",
+    "text": "We're on a new floor now..."
+   }
+  ],
+  "digits_punct_only": [],
+  "empty": [],
+  "whitespace_only": []
+ },
+ "cjk_examples": [
+  {
+   "index": 5234,
+   "file": "data/Map001.json",
+   "kind": "message",
+   "kana": true,
+   "text": "内容を確認し、\\c[10]プレイに同意しますか？"
+  },
+  {
+   "index": 5241,
+   "file": "data/Map001.json",
+   "kind": "message",
+   "kana": true,
+   "text": "また今度で！"
+  }
+ ],
+ "name_examples": [
+  {
+   "file": "data/System.json",
+   "text": "Going in the caves NTR"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Level"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Lv"
+  },
+  {
+   "file": "data/System.json",
+   "text": "HP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "MP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "TP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "EXP"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Fight"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Escape"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Attack"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Guard"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Item"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Skill"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Equip"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Status"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Formation"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Save"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Game End"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Options"
+  },
+  {
+   "file": "data/System.json",
+   "text": "Weapon"
+  }
+ ],
+ "description_examples": [
+  {
+   "file": "data/Skills.json",
+   "text": "%1 attacks!"
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 guards."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Below are spaces for when you would like to display\\nthings above skills when you open the menu."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Performs a series of attacks on an enemy."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Performs a double attack on a random enemy."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Performs a triple attack on a random enemy."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "The user flees from battle."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 flees."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Waits to see what happens."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 is waiting to see what happens."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Absorbs HP from an enemy."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 sucks blood!"
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Restores the user’s HP."
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "%1 meditates!"
+  },
+  {
+   "file": "data/Skills.json",
+   "text": "Stabs an enemy with paralyzing needles."
+  }
+ ],
+ "longest_examples": [
+  {
+   "index": 362,
+   "file": "data/Skills.json",
+   "kind": "description",
+   "len": 95,
+   "text": "Below are spaces for when you would like to display\\nthings above skills when you open the menu."
+  },
+  {
+   "index": 750,
+   "file": "data/Weapons.json",
+   "kind": "description",
+   "len": 93,
+   "text": "This is a \\c[10]legendary\\c[0] blade!\\nEvery swing of it creates legends \\c[10]+200\\c[0] Power"
+  },
+  {
+   "index": 900,
+   "file": "data/Armors.json",
+   "kind": "description",
+   "len": 92,
+   "text": "[Accessory] A ring that entirely prevents Sleep,\\nSilence, Confusion, Charm, and Rage states."
+  },
+  {
+   "index": 898,
+   "file": "data/Armors.json",
+   "kind": "description",
+   "len": 88,
+   "text": "[Accessory] A ring that helps prevent Sleep,\\nSilence, Confusion, Charm, and Rage states."
+  },
+  {
+   "index": 563,
+   "file": "data/Skills.json",
+   "kind": "description",
+   "len": 87,
+   "text": "Rouses all allies’ fighting spirit and increases\\nAttack. Usable up to 2 times in a row."
+  },
+  {
+   "index": 549,
+   "file": "data/Skills.json",
+   "kind": "description",
+   "len": 86,
+   "text": "Rouses the user’s fighting spirit and increases\\nAttack. Usable up to 2 times in a row."
+  },
+  {
+   "index": 827,
+   "file": "data/Armors.json",
+   "kind": "description",
+   "len": 85,
+   "text": "[General Equipment] A thick cloth layered and wrapped\\naround the head for protection."
+  },
+  {
+   "index": 924,
+   "file": "data/Armors.json",
+   "kind": "description",
+   "len": 84,
+   "text": "Possesses remnants of dragon power, \\ngives \\c[7]+3 to maximum energy, \\c[3]+50 Power"
+  },
+  {
+   "index": 619,
+   "file": "data/Items.json",
+   "kind": "description",
+   "len": 83,
+   "text": "Below are spaces for when you would like to display\\nitems above the recovery items."
+  },
+  {
+   "index": 748,
+   "file": "data/Weapons.json",
+   "kind": "description",
+   "len": 82,
+   "text": "The Blade of Darkness - a powerful weapon, especially in caves\\n\\c[4]+70\\c[0] Power"
+  },
+  {
+   "index": 912,
+   "file": "data/Armors.json",
+   "kind": "description",
+   "len": 79,
+   "text": "[Accessory] Damage inflicted by Fire, Water, Wind,\\nand Earth attacks is halved."
+  },
+  {
+   "index": 4935,
+   "file": "data/CommonEvents.json",
+   "kind": "message",
+   "len": 75,
+   "text": "You dealt:\\c[10] \\v[123] damage \\c[0] | Enemy damage you: \\c[2]\\v[129]\\c[0]"
+  },
+  {
+   "index": 558,
+   "file": "data/Skills.json",
+   "kind": "description",
+   "len": 75,
+   "text": "Increases all allies’ Defense and M.Defense.\\nUsable up to 2 times in a row."
+  },
+  {
+   "index": 4946,
+   "file": "data/CommonEvents.json",
+   "kind": "message",
+   "len": 73,
+   "text": "Your HP now is - \\v[121]|\\c[10]\\v[122]\\c[0]  Your Energy is - \\c[1]\\v[10]"
+  },
+  {
+   "index": 4938,
+   "file": "data/CommonEvents.json",
+   "kind": "message",
+   "len": 73,
+   "text": "Your HP now is - \\v[121]|\\c[10]\\v[122]\\c[0]  Your Energy is - \\c[4]\\v[10]"
+  }
+ ],
+ "samples_by_kind": {
+  "name": [
+   {
+    "index": 0,
+    "file": "data/System.json",
+    "locator": "gameTitle",
+    "text": "Going in the caves NTR"
+   },
+   {
+    "index": 1,
+    "file": "data/System.json",
+    "locator": "terms.basic[0]",
+    "text": "Level"
+   },
+   {
+    "index": 2,
+    "file": "data/System.json",
+    "locator": "terms.basic[1]",
+    "text": "Lv"
+   },
+   {
+    "index": 3,
+    "file": "data/System.json",
+    "locator": "terms.basic[2]",
+    "text": "HP"
+   },
+   {
+    "index": 4,
+    "file": "data/System.json",
+    "locator": "terms.basic[4]",
+    "text": "MP"
+   },
+   {
+    "index": 5,
+    "file": "data/System.json",
+    "locator": "terms.basic[6]",
+    "text": "TP"
+   },
+   {
+    "index": 6,
+    "file": "data/System.json",
+    "locator": "terms.basic[8]",
+    "text": "EXP"
+   },
+   {
+    "index": 7,
+    "file": "data/System.json",
+    "locator": "terms.commands[0]",
+    "text": "Fight"
+   }
+  ],
+  "description": [
+   {
+    "index": 359,
+    "file": "data/Skills.json",
+    "locator": "[1].message1",
+    "text": "%1 attacks!"
+   },
+   {
+    "index": 360,
+    "file": "data/Skills.json",
+    "locator": "[2].message1",
+    "text": "%1 guards."
+   },
+   {
+    "index": 362,
+    "file": "data/Skills.json",
+    "locator": "[3].description",
+    "text": "Below are spaces for when you would like to display\\nthings above skills when you open the menu."
+   },
+   {
+    "index": 365,
+    "file": "data/Skills.json",
+    "locator": "[12].description",
+    "text": "Performs a series of attacks on an enemy."
+   },
+   {
+    "index": 367,
+    "file": "data/Skills.json",
+    "locator": "[13].description",
+    "text": "Performs a double attack on a random enemy."
+   },
+   {
+    "index": 369,
+    "file": "data/Skills.json",
+    "locator": "[14].description",
+    "text": "Performs a triple attack on a random enemy."
+   },
+   {
+    "index": 370,
+    "file": "data/Skills.json",
+    "locator": "[15].description",
+    "text": "The user flees from battle."
+   },
+   {
+    "index": 371,
+    "file": "data/Skills.json",
+    "locator": "[15].message1",
+    "text": "%1 flees."
+   }
+  ],
+  "message": [
+   {
+    "index": 992,
+    "file": "data/CommonEvents.json",
+    "locator": "[10].list[3].parameters[0]",
+    "text": "sex event is going"
+   },
+   {
+    "index": 993,
+    "file": "data/CommonEvents.json",
+    "locator": "[10].list[8].parameters[0]",
+    "text": "its pass event"
+   },
+   {
+    "index": 995,
+    "file": "data/CommonEvents.json",
+    "locator": "[11].list[1].parameters[0]",
+    "text": "this is event 1 lvl coruption"
+   },
+   {
+    "index": 996,
+    "file": "data/CommonEvents.json",
+    "locator": "[11].list[3].parameters[0]",
+    "text": "+50 CORRUPTION AND -1 WILL"
+   },
+   {
+    "index": 998,
+    "file": "data/CommonEvents.json",
+    "locator": "[12].list[1].parameters[0]",
+    "text": "this is event 2 lvl coruption"
+   },
+   {
+    "index": 1000,
+    "file": "data/CommonEvents.json",
+    "locator": "[13].list[1].parameters[0]",
+    "text": "this is event 3 lvl coruption"
+   },
+   {
+    "index": 1002,
+    "file": "data/CommonEvents.json",
+    "locator": "[14].list[1].parameters[0]",
+    "text": "this is event 4 lvl coruption"
+   },
+   {
+    "index": 1004,
+    "file": "data/CommonEvents.json",
+    "locator": "[15].list[1].parameters[0]",
+    "text": "this is event 5 lvl coruption"
+   }
+  ],
+  "choice": [
+   {
+    "index": 1156,
+    "file": "data/CommonEvents.json",
+    "locator": "[24].list[13].parameters[0][0]",
+    "text": "Yes, I want to."
+   },
+   {
+    "index": 1157,
+    "file": "data/CommonEvents.json",
+    "locator": "[24].list[13].parameters[0][1]",
+    "text": "No, another time."
+   },
+   {
+    "index": 1160,
+    "file": "data/CommonEvents.json",
+    "locator": "[24].list[31].parameters[0][0]",
+    "text": "1 path"
+   },
+   {
+    "index": 1161,
+    "file": "data/CommonEvents.json",
+    "locator": "[24].list[31].parameters[0][1]",
+    "text": "2 path"
+   },
+   {
+    "index": 1162,
+    "file": "data/CommonEvents.json",
+    "locator": "[24].list[31].parameters[0][2]",
+    "text": "3 path"
+   },
+   {
+    "index": 1182,
+    "file": "data/CommonEvents.json",
+    "locator": "[25].list[190].parameters[0][0]",
+    "text": "Stop her by force (–2 Strength)"
+   },
+   {
+    "index": 1183,
+    "file": "data/CommonEvents.json",
+    "locator": "[25].list[190].parameters[0][1]",
+    "text": "Do nothing"
+   },
+   {
+    "index": 1211,
+    "file": "data/CommonEvents.json",
+    "locator": "[27].list[26].parameters[0][0]",
+    "text": "Yes, peek at Asuka!"
+   }
+  ]
+ }
+}

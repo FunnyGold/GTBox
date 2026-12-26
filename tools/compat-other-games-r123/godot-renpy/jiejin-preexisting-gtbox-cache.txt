@@ -1,0 +1,6 @@
+﻿Preexisting .gtbox cache observed in original before any test (read-only) and byte-identical in copy.
+path=game_root\.gtbox\cache\translation-cache.json
+bytes=2545616
+sha256=bb86f618677415e78d91c9f826ed3a23376496c6131eeed8f13d0b2f299e2c7b
+entries=20000; valuesWithChinese=17598; emptyValues=0; minValueLength=1; maxValueLength=466
+GTBox info says no project; extract exit2; this is a cache file, not a .gtbproj and did not enable extraction.

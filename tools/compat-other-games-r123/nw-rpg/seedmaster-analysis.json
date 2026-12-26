@@ -1,0 +1,983 @@
+{
+ "project": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r123-newgames\\nw-rpg\\copies\\seedmaster\\seedmaster.zh-CN.gtbproj",
+ "identity": {
+  "Format": "gtbox-translation",
+  "FormatVersion": 1,
+  "GameTitle": "seedmaster",
+  "GameId": "a9c33230843edf8bd65afca284a18b52",
+  "EngineId": "mv",
+  "SourceLang": "en",
+  "TargetLang": "zh-CN",
+  "Revision": 1
+ },
+ "total": 25655,
+ "translated_nonempty": 0,
+ "excluded": 0,
+ "failed": 0,
+ "kinds": {
+  "name": 2927,
+  "description": 1082,
+  "message": 21229,
+  "choice": 417
+ },
+ "kind_lang": {
+  "name": {
+   "has_cjk": 2532,
+   "has_latin": 1084,
+   "has_kana": 1716
+  },
+  "description": {
+   "has_cjk": 1005,
+   "has_latin": 174,
+   "has_kana": 469
+  },
+  "message": {
+   "has_cjk": 21172,
+   "has_latin": 3940,
+   "has_kana": 402
+  },
+  "choice": {
+   "has_latin": 296,
+   "has_cjk": 302
+  }
+ },
+ "kind_duplicates": {
+  "name": {
+   "total": 2927,
+   "unique": 2927,
+   "extra": 0
+  },
+  "description": {
+   "total": 1082,
+   "unique": 1082,
+   "extra": 0
+  },
+  "message": {
+   "total": 21229,
+   "unique": 21229,
+   "extra": 0
+  },
+  "choice": {
+   "total": 417,
+   "unique": 417,
+   "extra": 0
+  }
+ },
+ "files": {
+  "count": 167,
+  "top": [
+   [
+    "www/data/CommonEvents.json",
+    14260
+   ],
+   [
+    "www/data/System.json",
+    1547
+   ],
+   [
+    "www/data/Map014.json",
+    569
+   ],
+   [
+    "www/data/Map136.json",
+    366
+   ],
+   [
+    "www/data/Map154.json",
+    249
+   ],
+   [
+    "www/data/Map158.json",
+    249
+   ],
+   [
+    "www/data/Armors.json",
+    241
+   ],
+   [
+    "www/data/Items.json",
+    231
+   ],
+   [
+    "www/data/Map002.json",
+    209
+   ],
+   [
+    "www/data/Map013.json",
+    205
+   ],
+   [
+    "www/data/Map011.json",
+    202
+   ],
+   [
+    "www/data/Map100.json",
+    199
+   ],
+   [
+    "www/data/Map024.json",
+    192
+   ],
+   [
+    "www/data/Map072.json",
+    186
+   ],
+   [
+    "www/data/Map017.json",
+    176
+   ]
+  ]
+ },
+ "lang": {
+  "has_cjk": 25011,
+  "has_latin": 5494,
+  "cjk_latin_mixed": 5085,
+  "non_ascii_with_cjk": 25011,
+  "ascii_only": 128,
+  "non_ascii_no_cjk": 516,
+  "has_kana": 2587
+ },
+ "length": {
+  "avg": 11.91,
+  "max": 94,
+  "max_example": {
+   "index": 13996,
+   "file": "www/data/CommonEvents.json",
+   "kind": "description",
+   "text": "CSS_カスタム画像変更 [アクター または パーティー] [アクターID または パーティー順番] [カスタム画像ID] [画像名] [X座標] [Y座標] [幅] [高さ] [拡大率]"
+  },
+  "buckets": {
+   "11-30": 12149,
+   "<=2": 329,
+   "3-10": 12502,
+   "31-100": 675
+  },
+  "multiline_entries": 188
+ },
+ "exact_duplicates": {
+  "unique": 25655,
+  "total_occurrences": 25655,
+  "repeated_groups": 0,
+  "extra_occurrences": 0,
+  "occurrences_in_repeated_groups": 0,
+  "top": []
+ },
+ "whitespace_normalized_duplicates": {
+  "unique": 25655,
+  "repeated_groups": 0,
+  "extra_occurrences": 0
+ },
+ "indicator_counts": {
+  "html_tag": 1,
+  "percent_placeholder": 2,
+  "esc_markup": 3862,
+  "esc_ctrl": 1660
+ },
+ "noise_examples": {
+  "percent_placeholder": [
+   {
+    "index": 1674,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "咏唱了%1！"
+   },
+   {
+    "index": 1681,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "的%1！"
+   }
+  ],
+  "esc_markup": [
+   {
+    "index": 1680,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "减少对手的理性。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]20　\\c[30]范围: \\c[9]雄\\c[0]单体"
+   },
+   {
+    "index": 1683,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "当春香在时，威力为1.3倍。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]20　\\c[30]范围: \\c[0]单体"
+   },
+   {
+    "index": 1685,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "降低敏捷，减少对手的理性。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]30　\\c[30]范围: \\c[9]雄\\c[0]单体"
+   },
+   {
+    "index": 1687,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "以40％机率承受攻击。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[0]全体"
+   },
+   {
+    "index": 1690,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "减少对手的理性。\\n\\c[6]【效果】\\c[0]嘴　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[9]雄\\c[0]单体"
+   },
+   {
+    "index": 1692,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "减少对手的理性。以20％机率附加恍惚。\\n\\c[6]【效果】\\c[0]屁　\\c[20]消耗体力: \\c[0]20　\\c[30]范围: \\c[0]单体"
+   },
+   {
+    "index": 1694,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "因愤怒使自身的理性减少，但会大幅减少敌人的理性。\\n\\c[6]【效果】\\c[0]胸　\\c[20]消耗体力: \\c[0]20　\\c[30]范围: \\c[10]雌\\c[0]单体"
+   },
+   {
+    "index": 1696,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "大幅消耗体力，减少对手全体的理性。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[0]全体"
+   },
+   {
+    "index": 1698,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "减少对手的理性。以10％机率造成麻痹。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[10]雌\\c[0]单体"
+   },
+   {
+    "index": 1700,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "减少对手的理性。以10％机率造成麻痹。\\n\\c[6]【效果】\\c[0]屁　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[10]雌\\c[0]单体"
+   },
+   {
+    "index": 1702,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "些微降低敏捷，减少对手的理性。\\n\\c[6]【效果】\\c[0]屁　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[9]雄\\c[0]单体"
+   },
+   {
+    "index": 1704,
+    "file": "www/data/Skills.json",
+    "kind": "description",
+    "text": "降低自身的忍耐，减少对手的理性。\\n\\c[6]【效果】\\c[0]胸　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[0]单体"
+   }
+  ],
+  "esc_ctrl": [
+   {
+    "index": 2456,
+    "file": "www/data/Troops.json",
+    "kind": "message",
+    "text": "嘴吧啊♪\\.就是为了被插入而存在的♪"
+   },
+   {
+    "index": 2460,
+    "file": "www/data/Troops.json",
+    "kind": "message",
+    "text": "要来个小穴吗？ \\.才怪呢。"
+   },
+   {
+    "index": 2505,
+    "file": "www/data/Troops.json",
+    "kind": "message",
+    "text": "这里……\\.是哪里？"
+   },
+   {
+    "index": 2509,
+    "file": "www/data/Troops.json",
+    "kind": "message",
+    "text": "啊、\\.刚才那家伙！！！"
+   },
+   {
+    "index": 2652,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "好～～马上开始了！ \\."
+   },
+   {
+    "index": 2658,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "我特地为此整理制作了资料喔～♪\\."
+   },
+   {
+    "index": 2661,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "嘿咻♪\\.嘿咻♪"
+   },
+   {
+    "index": 2663,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "啊，\\.等……！ ！ ！"
+   },
+   {
+    "index": 2665,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "啊、喂……\\.妳没事吧？"
+   },
+   {
+    "index": 2667,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "唔唔……\\.痛痛痛痛痛。"
+   },
+   {
+    "index": 2669,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "啊，\\.等一下！ ！"
+   },
+   {
+    "index": 2693,
+    "file": "www/data/CommonEvents.json",
+    "kind": "message",
+    "text": "呃……\\.刚才的是……？"
+   }
+  ],
+  "html_tag": [
+   {
+    "index": 347,
+    "file": "www/data/System.json",
+    "kind": "name",
+    "text": "敵のメモが<man>"
+   }
+  ],
+  "template_var": [],
+  "script_like": [],
+  "digits_punct_only": [],
+  "empty": [],
+  "whitespace_only": []
+ },
+ "cjk_examples": [
+  {
+   "index": 0,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "播种狂魔 ～残命时限～ ver1.0.8 + DLC"
+  },
+  {
+   "index": 1,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "円"
+  },
+  {
+   "index": 2,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "等级"
+  },
+  {
+   "index": 4,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "理性"
+  },
+  {
+   "index": 5,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "体力"
+  },
+  {
+   "index": 8,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "经验值"
+  },
+  {
+   "index": 10,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "战斗"
+  },
+  {
+   "index": 11,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "逃跑"
+  },
+  {
+   "index": 12,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "攻击"
+  },
+  {
+   "index": 13,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "防御"
+  },
+  {
+   "index": 14,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "道具"
+  },
+  {
+   "index": 15,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "技能"
+  },
+  {
+   "index": 16,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "装备"
+  },
+  {
+   "index": 17,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "状态"
+  },
+  {
+   "index": 18,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "编队"
+  },
+  {
+   "index": 19,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "储存进度"
+  },
+  {
+   "index": 20,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "结束游戏"
+  },
+  {
+   "index": 21,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "设置"
+  },
+  {
+   "index": 22,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "防具"
+  },
+  {
+   "index": 23,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "重要物品"
+  },
+  {
+   "index": 24,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "最强装备"
+  },
+  {
+   "index": 25,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "全部卸除"
+  },
+  {
+   "index": 26,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "开始游戏"
+  },
+  {
+   "index": 27,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "继续游戏"
+  },
+  {
+   "index": 28,
+   "file": "www/data/System.json",
+   "kind": "name",
+   "kana": false,
+   "text": "回到标题"
+  }
+ ],
+ "name_examples": [
+  {
+   "file": "www/data/System.json",
+   "text": "播种狂魔 ～残命时限～ ver1.0.8 + DLC"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "円"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "等级"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "Lv"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "理性"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "体力"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "ＴＰ"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "TP"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "经验值"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "EXP"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "战斗"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "逃跑"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "攻击"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "防御"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "道具"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "技能"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "装备"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "状态"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "编队"
+  },
+  {
+   "file": "www/data/System.json",
+   "text": "储存进度"
+  }
+ ],
+ "description_examples": [
+  {
+   "file": "www/data/Actors.json",
+   "text": "在游戏中心是个有名的高手玩家。\\n喜欢游戏，甚至能一天玩13个小时。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "每天都以不限时方案泡在猫咪啡厅的女生。\\n会用高超的逗猫技巧抢走其他客人的猫。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "喜欢冰淇淋和捉弄大叔\\n把值日生的工作推给男生做"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "拥有参加全国大赛的短跑实力。\\n很容易流汗。有男朋友。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "住在网咖，持续拒学。\\n电脑相关的知识很丰富"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "凡是自己知道的事，都会忍不住说出来。\\n一起看电影时要小心被剧透。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "拥有全国模拟考综合第九名的学力的女生。\\n自尊心高，容易以偏差值来评断他人。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "对自己的贫乳、个子矮小很介意。\\n会诅咒巨乳与个子高挑的女性。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "总是在滑手机。\\n经常会不小心就窝在厕所里。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "以西点师为目标的技职学生。\\n有打算想找人试吃。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "觉得主人公比垃圾还不如的OMECO咖啡厅店员。\\n自尊高、态度基本很冷淡"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "在地下宠物商店中贩售的兔子。\\n小心别被老实的外表欺骗了……"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "在地下宠物商店中贩售的猫。\\n缺乏与性相关的知识。"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "冷酷的魔法传教士。但是拿下OK绷的\\n眼罩后……？"
+  },
+  {
+   "file": "www/data/Actors.json",
+   "text": "敲竹杠酒吧的店员。\\n不觉得敲别人竹杠有怎样。"
+  }
+ ],
+ "longest_examples": [
+  {
+   "index": 13996,
+   "file": "www/data/CommonEvents.json",
+   "kind": "description",
+   "len": 94,
+   "text": "CSS_カスタム画像変更 [アクター または パーティー] [アクターID または パーティー順番] [カスタム画像ID] [画像名] [X座標] [Y座標] [幅] [高さ] [拡大率]"
+  },
+  {
+   "index": 1782,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 85,
+   "text": "因愤怒使自身的理性减少，但会大幅减少敌人的理性。\\n\\c[6]【效果】\\c[0]胸　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[10]雌\\c[0]单体"
+  },
+  {
+   "index": 1694,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 85,
+   "text": "因愤怒使自身的理性减少，但会大幅减少敌人的理性。\\n\\c[6]【效果】\\c[0]胸　\\c[20]消耗体力: \\c[0]20　\\c[30]范围: \\c[10]雌\\c[0]单体"
+  },
+  {
+   "index": 1722,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 81,
+   "text": "以30％机率使对手陷入恍惚，但有20％机率会受到侵犯。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]20　\\c[30]范围: \\c[0]全体"
+  },
+  {
+   "index": 1700,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 80,
+   "text": "减少对手的理性。以10％机率造成麻痹。\\n\\c[6]【效果】\\c[0]屁　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[10]雌\\c[0]单体"
+  },
+  {
+   "index": 1698,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 80,
+   "text": "减少对手的理性。以10％机率造成麻痹。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[10]雌\\c[0]单体"
+  },
+  {
+   "index": 1739,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 78,
+   "text": "4～5回合内，变成无敌状态。有66%机率被丈夫发现而失败。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]10　\\c[30]范围: 单体"
+  },
+  {
+   "index": 1731,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 78,
+   "text": "使一名我方巨乳成员变成无法战斗，使自身完全回复。\\n\\c[6]【效果】\\c[0]胸　\\c[20]消耗体力: \\c[0]15　\\c[30]范围: \\c[0]我方"
+  },
+  {
+   "index": 1719,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 78,
+   "text": "减少对手的理性。以30％机率使对手陷入恍惚状态。\\n\\c[6]【效果】\\c[0]嘴　\\c[20]消耗体力: \\c[0]30　\\c[30]范围: \\c[0]单体"
+  },
+  {
+   "index": 1708,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 77,
+   "text": "自身得到性病，大幅减少对手的理性。\\n\\c[6]【效果】\\c[0]嘴　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[9]雄\\c[0]单体"
+  },
+  {
+   "index": 1743,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 75,
+   "text": "减少对手的理性，陷入恍惚状态。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]10　\\c[30]范围: \\c[9]雄\\c[0]单体"
+  },
+  {
+   "index": 1726,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 75,
+   "text": "诱惑拘束对手2～3回合。自身变成无法战斗。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]45　\\c[30]范围: \\c[0]单体"
+  },
+  {
+   "index": 1702,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 75,
+   "text": "些微降低敏捷，减少对手的理性。\\n\\c[6]【效果】\\c[0]屁　\\c[20]消耗体力: \\c[0]40　\\c[30]范围: \\c[9]雄\\c[0]单体"
+  },
+  {
+   "index": 1692,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 73,
+   "text": "减少对手的理性。以20％机率附加恍惚。\\n\\c[6]【效果】\\c[0]屁　\\c[20]消耗体力: \\c[0]20　\\c[30]范围: \\c[0]单体"
+  },
+  {
+   "index": 1685,
+   "file": "www/data/Skills.json",
+   "kind": "description",
+   "len": 73,
+   "text": "降低敏捷，减少对手的理性。\\n\\c[6]【效果】\\c[0]穴　\\c[20]消耗体力: \\c[0]30　\\c[30]范围: \\c[9]雄\\c[0]单体"
+  }
+ ],
+ "samples_by_kind": {
+  "name": [
+   {
+    "index": 0,
+    "file": "www/data/System.json",
+    "locator": "gameTitle",
+    "text": "播种狂魔 ～残命时限～ ver1.0.8 + DLC"
+   },
+   {
+    "index": 1,
+    "file": "www/data/System.json",
+    "locator": "currencyUnit",
+    "text": "円"
+   },
+   {
+    "index": 2,
+    "file": "www/data/System.json",
+    "locator": "terms.basic[0]",
+    "text": "等级"
+   },
+   {
+    "index": 3,
+    "file": "www/data/System.json",
+    "locator": "terms.basic[1]",
+    "text": "Lv"
+   },
+   {
+    "index": 4,
+    "file": "www/data/System.json",
+    "locator": "terms.basic[2]",
+    "text": "理性"
+   },
+   {
+    "index": 5,
+    "file": "www/data/System.json",
+    "locator": "terms.basic[4]",
+    "text": "体力"
+   },
+   {
+    "index": 6,
+    "file": "www/data/System.json",
+    "locator": "terms.basic[6]",
+    "text": "ＴＰ"
+   },
+   {
+    "index": 7,
+    "file": "www/data/System.json",
+    "locator": "terms.basic[7]",
+    "text": "TP"
+   }
+  ],
+  "description": [
+   {
+    "index": 1550,
+    "file": "www/data/Actors.json",
+    "locator": "[2].profile",
+    "text": "在游戏中心是个有名的高手玩家。\\n喜欢游戏，甚至能一天玩13个小时。"
+   },
+   {
+    "index": 1553,
+    "file": "www/data/Actors.json",
+    "locator": "[3].profile",
+    "text": "每天都以不限时方案泡在猫咪啡厅的女生。\\n会用高超的逗猫技巧抢走其他客人的猫。"
+   },
+   {
+    "index": 1556,
+    "file": "www/data/Actors.json",
+    "locator": "[4].profile",
+    "text": "喜欢冰淇淋和捉弄大叔\\n把值日生的工作推给男生做"
+   },
+   {
+    "index": 1559,
+    "file": "www/data/Actors.json",
+    "locator": "[5].profile",
+    "text": "拥有参加全国大赛的短跑实力。\\n很容易流汗。有男朋友。"
+   },
+   {
+    "index": 1562,
+    "file": "www/data/Actors.json",
+    "locator": "[6].profile",
+    "text": "住在网咖，持续拒学。\\n电脑相关的知识很丰富"
+   },
+   {
+    "index": 1565,
+    "file": "www/data/Actors.json",
+    "locator": "[7].profile",
+    "text": "凡是自己知道的事，都会忍不住说出来。\\n一起看电影时要小心被剧透。"
+   },
+   {
+    "index": 1568,
+    "file": "www/data/Actors.json",
+    "locator": "[8].profile",
+    "text": "拥有全国模拟考综合第九名的学力的女生。\\n自尊心高，容易以偏差值来评断他人。"
+   },
+   {
+    "index": 1571,
+    "file": "www/data/Actors.json",
+    "locator": "[9].profile",
+    "text": "对自己的贫乳、个子矮小很介意。\\n会诅咒巨乳与个子高挑的女性。"
+   }
+  ],
+  "message": [
+   {
+    "index": 2453,
+    "file": "www/data/Troops.json",
+    "locator": "[5].pages[1].list[7].parameters[0]",
+    "text": "【深喉男】\\SE[Jump1]"
+   },
+   {
+    "index": 2454,
+    "file": "www/data/Troops.json",
+    "locator": "[5].pages[1].list[8].parameters[0]",
+    "text": "深喉口交，太棒了♪"
+   },
+   {
+    "index": 2455,
+    "file": "www/data/Troops.json",
+    "locator": "[5].pages[1].list[14].parameters[0]",
+    "text": "妳的女孩子的嘴，能让我使用吗？"
+   },
+   {
+    "index": 2456,
+    "file": "www/data/Troops.json",
+    "locator": "[5].pages[1].list[20].parameters[0]",
+    "text": "嘴吧啊♪\\.就是为了被插入而存在的♪"
+   },
+   {
+    "index": 2457,
+    "file": "www/data/Troops.json",
+    "locator": "[6].pages[1].list[7].parameters[0]",
+    "text": "【迷途少女】\\SE[Jump1]"
+   },
+   {
+    "index": 2458,
+    "file": "www/data/Troops.json",
+    "locator": "[6].pages[1].list[8].parameters[0]",
+    "text": "…………变态。"
+   },
+   {
+    "index": 2459,
+    "file": "www/data/Troops.json",
+    "locator": "[6].pages[1].list[14].parameters[0]",
+    "text": "这里…………是哪里？"
+   },
+   {
+    "index": 2460,
+    "file": "www/data/Troops.json",
+    "locator": "[6].pages[1].list[20].parameters[0]",
+    "text": "要来个小穴吗？ \\.才怪呢。"
+   }
+  ],
+  "choice": [
+   {
+    "index": 2603,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[27].list[6].parameters[0][0]",
+    "text": "ninja1|750|720"
+   },
+   {
+    "index": 2604,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[27].list[6].parameters[0][1]",
+    "text": "ninja1|1110|720"
+   },
+   {
+    "index": 2720,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[37].list[17].parameters[0][0]",
+    "text": "显示"
+   },
+   {
+    "index": 2721,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[37].list[17].parameters[0][1]",
+    "text": "隐藏"
+   },
+   {
+    "index": 2905,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[52].list[8].parameters[0][0]",
+    "text": "有衣服"
+   },
+   {
+    "index": 2906,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[52].list[8].parameters[0][1]",
+    "text": "无服装"
+   },
+   {
+    "index": 2950,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[66].list[202].parameters[0][0]",
+    "text": "if(v[401]!==0)ninja1|520|592"
+   },
+   {
+    "index": 2951,
+    "file": "www/data/CommonEvents.json",
+    "locator": "[66].list[202].parameters[0][1]",
+    "text": "if(v[402]!==0)ninja1|881|592"
+   }
+  ]
+ }
+}
