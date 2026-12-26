@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""G2.1 真实运行验证：Bastion 审计副本 + BepInEx5/XUnity5.6.1 + GTBox H1.87.89 xunity-serve。
+"""【未完成、未执行、禁止直接运行的草稿】G2.1 真实运行验证。
+
+2026-12-27 收口：Lead 要求不再启动/测试，本文件从未执行。临时用户启动分支尚未接入
+argparse/start_game；默认旧分支会改真实 LocalLow/注册表，绝对不要运行。保留仅为后续改写参考，
+真实运行验证仍未进行。见 docs/evidence/g21-unity-runtime-verify-2026-12-27.md。
+
+原设计意图：Bastion 审计副本 + BepInEx5/XUnity5.6.1 + GTBox H1.87.89 xunity-serve。
 
 只做本轮一次性取证：
   * 只读调用安装版 CLI 起 xunity-serve（GTBOX_DATA_DIR 指向隔离 env\\data-runtime）；
@@ -1006,6 +1012,7 @@ class Runner:
 
 
 def main():
+    raise SystemExit("REFUSED: 本文件是未完成、未执行的草稿，未接入临时用户隔离，禁止运行；见 docs/evidence/g21-unity-runtime-verify-2026-12-27.md")
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", required=True)
     ap.add_argument("--cli", default=r"H:\Game\Other\GTBox\gtbox-cli.exe")

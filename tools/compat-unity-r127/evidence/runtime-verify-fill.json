@@ -1,0 +1,160 @@
+{
+  "project": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\bastion-run.zh-CN.gtbproj",
+  "sha256Before": "65c9a0ec26da7720486dfe9322d4b9fd33571e9523ce067520488f9d6dc01182",
+  "sha256After": "fdd61f1eb9242fb3a10b6af30010e7eb4929369af5012e3f34e2625591ea1865",
+  "revisionBefore": 2,
+  "revisionAfter": 3,
+  "updatedAtBefore": 1798304529661,
+  "updatedAtAfter": 1798312027567,
+  "segmentCount": 226,
+  "existingTranslatedBefore": 1,
+  "translatedAfter": 20,
+  "changedCount": 19,
+  "excludedTestEntries": [
+    "High Scores",
+    "Continue",
+    "Gallery",
+    "Quit"
+  ],
+  "changed": [
+    {
+      "index": 73,
+      "id": "unity|globalgamemanagers.assets#73",
+      "original": "Save",
+      "translated": "保存",
+      "excluded": false
+    },
+    {
+      "index": 74,
+      "id": "unity|globalgamemanagers.assets#74",
+      "original": "Start",
+      "translated": "开始",
+      "excluded": false
+    },
+    {
+      "index": 114,
+      "id": "unity|level0#114",
+      "original": "Full Window",
+      "translated": "全屏窗口",
+      "excluded": false
+    },
+    {
+      "index": 115,
+      "id": "unity|level0#115",
+      "original": "Display Mode:",
+      "translated": "显示模式：",
+      "excluded": false
+    },
+    {
+      "index": 116,
+      "id": "unity|level0#116",
+      "original": "Submit",
+      "translated": "提交",
+      "excluded": false
+    },
+    {
+      "index": 117,
+      "id": "unity|level0#117",
+      "original": "Cancel",
+      "translated": "取消",
+      "excluded": false
+    },
+    {
+      "index": 121,
+      "id": "unity|level0#121",
+      "original": "New Game",
+      "translated": "新游戏",
+      "excluded": false
+    },
+    {
+      "index": 127,
+      "id": "unity|level0#127",
+      "original": "High Scores",
+      "translated": "高分榜",
+      "excluded": true
+    },
+    {
+      "index": 129,
+      "id": "unity|level0#129",
+      "original": "Continue",
+      "translated": "继续游戏",
+      "excluded": true
+    },
+    {
+      "index": 130,
+      "id": "unity|level0#130",
+      "original": "Gallery",
+      "translated": "画廊",
+      "excluded": true
+    },
+    {
+      "index": 133,
+      "id": "unity|level0#133",
+      "original": "Credits",
+      "translated": "制作人员",
+      "excluded": false
+    },
+    {
+      "index": 137,
+      "id": "unity|level0#137",
+      "original": "Fullscreen",
+      "translated": "全屏",
+      "excluded": false
+    },
+    {
+      "index": 143,
+      "id": "unity|level0#143",
+      "original": "Quit",
+      "translated": "退出",
+      "excluded": true
+    },
+    {
+      "index": 156,
+      "id": "unity|level10#156",
+      "original": "Exit",
+      "translated": "退出",
+      "excluded": false
+    },
+    {
+      "index": 188,
+      "id": "unity|level11#188",
+      "original": "Accept and Continue",
+      "translated": "接受并继续",
+      "excluded": false
+    },
+    {
+      "index": 192,
+      "id": "unity|level15#192",
+      "original": "Skip",
+      "translated": "跳过",
+      "excluded": false
+    },
+    {
+      "index": 194,
+      "id": "unity|level16#194",
+      "original": "Enter",
+      "translated": "进入",
+      "excluded": false
+    },
+    {
+      "index": 195,
+      "id": "unity|level2#195",
+      "original": "Main Menu",
+      "translated": "主菜单",
+      "excluded": false
+    },
+    {
+      "index": 212,
+      "id": "unity|level6#212",
+      "original": "Reset",
+      "translated": "重置",
+      "excluded": false
+    }
+  ],
+  "invariants": [
+    "只读核对通过：仅选中片段的 Translated/Excluded 变化",
+    "第0条原有译文未动",
+    "其余片段逐字段相等",
+    "Revision 2->3；UpdatedAt 刷新"
+  ]
+}
