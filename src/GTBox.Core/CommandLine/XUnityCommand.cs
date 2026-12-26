@@ -54,6 +54,8 @@ public static class XUnityCommand
             ExePath = det.ExePath, RootDir = det.RootDir,
             EngineId = det.EngineId, EngineName = det.EngineName, Title = det.Title
         };
+        // --check/export/import 都按项目工作：CLI extract 写游戏根 .gtbproj，必须先绑定新路由再 Load。
+        if (!ProjectCliAccess.TryBindProject(game, o.GetValueOrDefault("to"))) return 2;
         if (game.EngineId != "unity")
         {
             // --check 是只读体检，给别的引擎跑只会输出一堆"没找到 *_Data / 没装 BepInEx"的噪音，

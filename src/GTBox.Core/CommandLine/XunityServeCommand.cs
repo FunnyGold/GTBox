@@ -55,7 +55,13 @@ public static class XunityServeCommand
         if (!File.Exists(probe)) { Console.WriteLine("找不到文件：" + probe); return 1; }
 
         var det = EngineDetector.Detect(probe);
-        var gameId = LibraryStore.ComputeId(det.ExePath);
+        var game = new GameEntry
+        {
+            Id = LibraryStore.ComputeId(det.ExePath), ExePath = det.ExePath, RootDir = det.RootDir,
+            EngineId = det.EngineId, EngineName = det.EngineName, Title = det.Title
+        };
+        if (!ProjectCliAccess.TryBindProject(game, o.GetValueOrDefault("to"))) return 2;
+        var gameId = game.Id;
         var project = ProjectStore.Load(gameId);
         if (project is null || project.Segments.Count == 0)
         {

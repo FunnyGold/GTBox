@@ -1,0 +1,254 @@
+{
+  "overlay": "E:\\Other\\Game\\F95Zon\\VN\\[VN] BrokenSky-V0.7.1-win\\game\\gtbox_translations.rpy",
+  "overlay_size": 2942018,
+  "entries_parsed": 15842,
+  "dict_values": 15731,
+  "string_new_values": 111,
+  "total_chars": 454726,
+  "unique_chars": 2971,
+  "non_bmp_unique": 0,
+  "non_bmp_chars": [],
+  "whitespace_or_control": 1,
+  "top_non_bmp_ascii": [
+    {
+      "char": "\n",
+      "cp": "U+000A",
+      "count": 5,
+      "name": ""
+    },
+    {
+      "char": " ",
+      "cp": "U+0020",
+      "count": 289,
+      "name": "SPACE"
+    },
+    {
+      "char": "!",
+      "cp": "U+0021",
+      "count": 2,
+      "name": "EXCLAMATION MARK"
+    },
+    {
+      "char": "\"",
+      "cp": "U+0022",
+      "count": 27,
+      "name": "QUOTATION MARK"
+    },
+    {
+      "char": "#",
+      "cp": "U+0023",
+      "count": 42,
+      "name": "NUMBER SIGN"
+    },
+    {
+      "char": "%",
+      "cp": "U+0025",
+      "count": 6,
+      "name": "PERCENT SIGN"
+    },
+    {
+      "char": "'",
+      "cp": "U+0027",
+      "count": 121,
+      "name": "APOSTROPHE"
+    },
+    {
+      "char": "(",
+      "cp": "U+0028",
+      "count": 19,
+      "name": "LEFT PARENTHESIS"
+    },
+    {
+      "char": ")",
+      "cp": "U+0029",
+      "count": 20,
+      "name": "RIGHT PARENTHESIS"
+    },
+    {
+      "char": "*",
+      "cp": "U+002A",
+      "count": 125,
+      "name": "ASTERISK"
+    },
+    {
+      "char": "+",
+      "cp": "U+002B",
+      "count": 6,
+      "name": "PLUS SIGN"
+    },
+    {
+      "char": ",",
+      "cp": "U+002C",
+      "count": 14,
+      "name": "COMMA"
+    },
+    {
+      "char": "-",
+      "cp": "U+002D",
+      "count": 78,
+      "name": "HYPHEN-MINUS"
+    },
+    {
+      "char": ".",
+      "cp": "U+002E",
+      "count": 5005,
+      "name": "FULL STOP"
+    },
+    {
+      "char": "/",
+      "cp": "U+002F",
+      "count": 715,
+      "name": "SOLIDUS"
+    },
+    {
+      "char": "0",
+      "cp": "U+0030",
+      "count": 288,
+      "name": "DIGIT ZERO"
+    },
+    {
+      "char": "1",
+      "cp": "U+0031",
+      "count": 121,
+      "name": "DIGIT ONE"
+    },
+    {
+      "char": "2",
+      "cp": "U+0032",
+      "count": 133,
+      "name": "DIGIT TWO"
+    },
+    {
+      "char": "3",
+      "cp": "U+0033",
+      "count": 61,
+      "name": "DIGIT THREE"
+    },
+    {
+      "char": "4",
+      "cp": "U+0034",
+      "count": 44,
+      "name": "DIGIT FOUR"
+    },
+    {
+      "char": "5",
+      "cp": "U+0035",
+      "count": 106,
+      "name": "DIGIT FIVE"
+    },
+    {
+      "char": "6",
+      "cp": "U+0036",
+      "count": 26,
+      "name": "DIGIT SIX"
+    },
+    {
+      "char": "7",
+      "cp": "U+0037",
+      "count": 68,
+      "name": "DIGIT SEVEN"
+    },
+    {
+      "char": "8",
+      "cp": "U+0038",
+      "count": 27,
+      "name": "DIGIT EIGHT"
+    },
+    {
+      "char": "9",
+      "cp": "U+0039",
+      "count": 16,
+      "name": "DIGIT NINE"
+    },
+    {
+      "char": ":",
+      "cp": "U+003A",
+      "count": 18,
+      "name": "COLON"
+    },
+    {
+      "char": "=",
+      "cp": "U+003D",
+      "count": 168,
+      "name": "EQUALS SIGN"
+    },
+    {
+      "char": "?",
+      "cp": "U+003F",
+      "count": 21,
+      "name": "QUESTION MARK"
+    },
+    {
+      "char": "A",
+      "cp": "U+0041",
+      "count": 189,
+      "name": "LATIN CAPITAL LETTER A"
+    },
+    {
+      "char": "B",
+      "cp": "U+0042",
+      "count": 18,
+      "name": "LATIN CAPITAL LETTER B"
+    },
+    {
+      "char": "C",
+      "cp": "U+0043",
+      "count": 27,
+      "name": "LATIN CAPITAL LETTER C"
+    },
+    {
+      "char": "D",
+      "cp": "U+0044",
+      "count": 35,
+      "name": "LATIN CAPITAL LETTER D"
+    },
+    {
+      "char": "E",
+      "cp": "U+0045",
+      "count": 42,
+      "name": "LATIN CAPITAL LETTER E"
+    },
+    {
+      "char": "F",
+      "cp": "U+0046",
+      "count": 44,
+      "name": "LATIN CAPITAL LETTER F"
+    },
+    {
+      "char": "G",
+      "cp": "U+0047",
+      "count": 9,
+      "name": "LATIN CAPITAL LETTER G"
+    },
+    {
+      "char": "H",
+      "cp": "U+0048",
+      "count": 6,
+      "name": "LATIN CAPITAL LETTER H"
+    },
+    {
+      "char": "I",
+      "cp": "U+0049",
+      "count": 167,
+      "name": "LATIN CAPITAL LETTER I"
+    },
+    {
+      "char": "J",
+      "cp": "U+004A",
+      "count": 64,
+      "name": "LATIN CAPITAL LETTER J"
+    },
+    {
+      "char": "K",
+      "cp": "U+004B",
+      "count": 55,
+      "name": "LATIN CAPITAL LETTER K"
+    },
+    {
+      "char": "L",
+      "cp": "U+004C",
+      "count": 1521,
+      "name": "LATIN CAPITAL LETTER L"
+    }
+  ]
+}

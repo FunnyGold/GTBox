@@ -49,6 +49,8 @@ public static class RenpyOverlayCommand
             RootDir = det.RootDir, ExePath = det.ExePath,
             EngineId = det.EngineId, EngineName = det.EngineName
         };
+        // CLI 新格式工程在游戏根目录：先绑定路由，--check/--build 才能看到 extract 写出的 .gtbproj。
+        if (!ProjectCliAccess.TryBindProject(game, o.GetValueOrDefault("to"))) return 2;
 
         if (!game.EngineId.Equals("renpy", StringComparison.OrdinalIgnoreCase))
             Console.WriteLine($"提示：这个游戏识别为 {game.EngineName}，覆盖层只对 Ren'Py 有意义；仍按你的要求继续。");

@@ -1,0 +1,81 @@
+﻿{
+    "capturedAt":  "2026-12-27T01:05:50.3140084+08:00",
+    "sample":  "cavesntr",
+    "ownExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+    "recordedRootPid":  29180,
+    "processCount":  9,
+    "processes":  [
+                      {
+                          "pid":  29180,
+                          "parentPid":  27692,
+                          "creationDate":  "2026-12-27T01:05:46.7670150+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "browser(root)",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --remote-debugging-port=64058 --remote-debugging-address=127.0.0.1 --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata --no-sandbox --no-first-run --no-default-browser-check --enable-logging=stderr --log-file=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log "
+                      },
+                      {
+                          "pid":  29528,
+                          "parentPid":  29180,
+                          "creationDate":  "2026-12-27T01:05:47.2626670+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "crashpad-handler",
+                          "commandLine":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe --type=crashpad-handler --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler --monitor-self-argument=--user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler --database=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\\Crashpad --metrics-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x28c,0x290,0x294,0x268,0x298,0x7ffa5d8e6ec8,0x7ffa5d8e6ed8,0x7ffa5d8e6ee8"
+                      },
+                      {
+                          "pid":  25812,
+                          "parentPid":  29528,
+                          "creationDate":  "2026-12-27T01:05:47.3307760+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "crashpad-handler",
+                          "commandLine":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe --type=crashpad-handler --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\\Crashpad --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x224,0x228,0x22c,0x1fc,0x230,0x7ff7dc871f30,0x7ff7dc871f40,0x7ff7dc871f50"
+                      },
+                      {
+                          "pid":  25956,
+                          "parentPid":  29180,
+                          "creationDate":  "2026-12-27T01:05:47.5248420+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "gpu-process",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --type=gpu-process --field-trial-handle=1736,11314311145471720664,14082886390181803760,131072 --no-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log\" --mojo-platform-channel-handle=1776 /prefetch:2"
+                      },
+                      {
+                          "pid":  26668,
+                          "parentPid":  29180,
+                          "creationDate":  "2026-12-27T01:05:47.5590330+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "utility",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1736,11314311145471720664,14082886390181803760,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\" --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log\" --mojo-platform-channel-handle=2028 /prefetch:8"
+                      },
+                      {
+                          "pid":  21152,
+                          "parentPid":  29180,
+                          "creationDate":  "2026-12-27T01:05:47.6079480+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "utility",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1736,11314311145471720664,14082886390181803760,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\" --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log\" --mojo-platform-channel-handle=2304 /prefetch:8"
+                      },
+                      {
+                          "pid":  28552,
+                          "parentPid":  29180,
+                          "creationDate":  "2026-12-27T01:05:47.6547130+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "renderer",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --type=renderer --no-sandbox --enable-logging=stderr --file-url-path-alias=\"/gen=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\gen\" --force-color-profile=srgb --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log\" --no-zygote --remote-debugging-port=64058 --field-trial-handle=1736,11314311145471720664,14082886390181803760,131072 --lang=zh-CN --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2892 /prefetch:1"
+                      },
+                      {
+                          "pid":  23624,
+                          "parentPid":  29180,
+                          "creationDate":  "2026-12-27T01:05:47.7033080+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "renderer",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --type=renderer --no-sandbox --enable-logging=stderr --file-url-path-alias=\"/gen=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\gen\" --force-color-profile=srgb --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log\" --no-zygote --remote-debugging-port=64058 --field-trial-handle=1736,11314311145471720664,14082886390181803760,131072 --lang=zh-CN --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=3008 /prefetch:1"
+                      },
+                      {
+                          "pid":  22824,
+                          "parentPid":  29180,
+                          "creationDate":  "2026-12-27T01:05:49.3483230+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                          "type":  "utility",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1736,11314311145471720664,14082886390181803760,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\" --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log\" --mojo-platform-channel-handle=3628 /prefetch:8"
+                      }
+                  ]
+}

@@ -1,0 +1,297 @@
+{
+  "sample": "kingdom",
+  "port": 64057,
+  "startedAt": "2026-12-26T17:02:25.509Z",
+  "stage": "done",
+  "discovery": {
+    "attempts": [
+      {
+        "at": "2026-12-26T17:02:25.635Z",
+        "elapsedMs": 126,
+        "tcpOpen": true,
+        "versionStatus": 200,
+        "versionError": null,
+        "listStatus": 200,
+        "listError": null,
+        "listTargetCount": 3
+      }
+    ],
+    "tcpEverOpen": true,
+    "httpEverAnswered": true,
+    "elapsedToHttpMs": 127
+  },
+  "errors": [],
+  "evidence": {
+    "version": {
+      "Browser": "Chrome/85.0.4183.121",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.121 Safari/537.36",
+      "V8-Version": "8.5.210.26",
+      "WebKit-Version": "537.36 (@ac9418ba9c3bd7f6baaffa0b055dfe147e0f8364)"
+    },
+    "targets": [
+      {
+        "id": "8A22A5C458A8F40E81A6D45B02C26472",
+        "type": "page",
+        "title": "rmmz-game",
+        "url": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+        "description": ""
+      },
+      {
+        "id": "8381081A9B901207BAAA5A5CF8DE9963",
+        "type": "background_page",
+        "title": "rmmz-game",
+        "url": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/_generated_background_page.html",
+        "description": ""
+      },
+      {
+        "id": "1DC99B08F0409CAD955D3A150AA93BB3",
+        "type": "background_page",
+        "title": "CryptoTokenExtension",
+        "url": "chrome-extension://kmendfapggjehodndflmmgagdbamhnfd/_generated_background_page.html",
+        "description": ""
+      }
+    ],
+    "selectedTarget": {
+      "id": "8A22A5C458A8F40E81A6D45B02C26472",
+      "type": "page",
+      "title": "rmmz-game",
+      "url": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html"
+    },
+    "firstState": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "首輪の王国",
+      "readyState": "complete",
+      "bodyText": "",
+      "bodyTextLength": 0,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function"
+      },
+      "sceneClass": "Scene_Boot",
+      "graphics": {
+        "width": 0,
+        "height": 0,
+        "boxWidth": 0,
+        "boxHeight": 0,
+        "frameCount": 3
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\index.html",
+        "title": "首輪の王国",
+        "chromiumArgs": "--force-color-profile=srgb --disable-devtools"
+      },
+      "injected": {
+        "globalMarker": null,
+        "overlayPresent": false,
+        "overlayText": null,
+        "sceneMarker": null,
+        "preloadMarker": null,
+        "preloadOverlayPresent": false,
+        "preloadOverlayText": null
+      }
+    },
+    "initial": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Kingdom of Collars",
+      "readyState": "complete",
+      "bodyText": "",
+      "bodyTextLength": 0,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 816,
+        "height": 624,
+        "boxWidth": 808,
+        "boxHeight": 616,
+        "frameCount": 75
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\index.html",
+        "title": "首輪の王国",
+        "chromiumArgs": "--force-color-profile=srgb --disable-devtools"
+      },
+      "injected": {
+        "globalMarker": null,
+        "overlayPresent": false,
+        "overlayText": null,
+        "sceneMarker": null,
+        "preloadMarker": null,
+        "preloadOverlayPresent": false,
+        "preloadOverlayText": null
+      }
+    },
+    "sceneNonBootObservedAtMs": 796,
+    "beforeScreenshot": {
+      "ok": true,
+      "file": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-other-games-r127\\evidence\\kingdom-before.png",
+      "bytes": 37299,
+      "base64Sha256": null
+    },
+    "inpageWriteResult": {
+      "domAdded": true,
+      "overlayText": "GTBox R127 CDP PILOT",
+      "overlayRect": {
+        "x": 16,
+        "y": 16,
+        "width": 265.3125,
+        "height": 51
+      },
+      "titleBefore": "Kingdom of Collars",
+      "titleAfter": "GTBOX_R127_CDP_OK | Kingdom of Collars",
+      "marker": "GTBOX_R127_CDP_OK",
+      "scenePatched": true,
+      "sceneClass": "Scene_Title",
+      "sceneError": null
+    },
+    "afterInpage": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "GTBOX_R127_CDP_OK | Kingdom of Collars",
+      "readyState": "complete",
+      "bodyText": "GTBox R127 CDP PILOT",
+      "bodyTextLength": 20,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 816,
+        "height": 624,
+        "boxWidth": 808,
+        "boxHeight": 616,
+        "frameCount": 152
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\index.html",
+        "title": "首輪の王国",
+        "chromiumArgs": "--force-color-profile=srgb --disable-devtools"
+      },
+      "injected": {
+        "globalMarker": {
+          "marker": "GTBOX_R127_CDP_OK",
+          "at": 1798304548114,
+          "titleBefore": "Kingdom of Collars",
+          "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html"
+        },
+        "overlayPresent": true,
+        "overlayText": "GTBox R127 CDP PILOT",
+        "sceneMarker": "GTBOX_R127_SCENE_PATCH_OK",
+        "preloadMarker": null,
+        "preloadOverlayPresent": false,
+        "preloadOverlayText": null
+      }
+    },
+    "afterScreenshot": {
+      "ok": true,
+      "file": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-other-games-r127\\evidence\\kingdom-after.png",
+      "bytes": 41754,
+      "base64Sha256": null
+    },
+    "preloadScriptIdentifier": "1",
+    "afterReload": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Kingdom of Collars",
+      "readyState": "complete",
+      "bodyText": "GTBox R127 PRELOAD OK",
+      "bodyTextLength": 21,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 816,
+        "height": 624,
+        "boxWidth": 808,
+        "boxHeight": 616,
+        "frameCount": 44
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\index.html",
+        "title": "首輪の王国",
+        "chromiumArgs": "--force-color-profile=srgb --disable-devtools"
+      },
+      "injected": {
+        "globalMarker": null,
+        "overlayPresent": false,
+        "overlayText": null,
+        "sceneMarker": null,
+        "preloadMarker": {
+          "marker": "GTBOX_R127_PRELOAD_OK",
+          "at": 1798304549165,
+          "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html"
+        },
+        "preloadOverlayPresent": true,
+        "preloadOverlayText": "GTBox R127 PRELOAD OK"
+      }
+    },
+    "reloadScreenshot": {
+      "ok": true,
+      "file": "H:\\File\\DeepSeek\\GTBox\\tools\\compat-other-games-r127\\evidence\\kingdom-preload-after-reload.png",
+      "bytes": 42279,
+      "base64Sha256": null
+    },
+    "preloadRemoved": true,
+    "cdpEvents": {
+      "runtimeExceptions": 0,
+      "consoleErrors": 0
+    }
+  },
+  "finishedAt": "2026-12-26T17:02:32.225Z"
+}

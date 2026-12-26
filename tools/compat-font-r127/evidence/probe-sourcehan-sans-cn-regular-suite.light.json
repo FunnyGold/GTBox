@@ -1,0 +1,1919 @@
+{
+  "schema": "gtbox-g7-font-probe/1",
+  "toolVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-26T17:28:22+00:00",
+  "sourceJson": "probe-sourcehan-sans-cn-regular-suite.json",
+  "font": {
+    "path": "C:\\Windows\\Fonts\\SourceHanSansCN-Regular.otf",
+    "size": 8364840,
+    "sha256": "14ec9d09dad83098938370be17170a747d63084022b05710e3d34b4ddb359091",
+    "faceIndex": 0,
+    "sfntVersion": "OpenType/CFF",
+    "displayName": "Source Han Sans CN",
+    "tables": [
+      "BASE",
+      "CFF ",
+      "DSIG",
+      "GPOS",
+      "GSUB",
+      "OS/2",
+      "VORG",
+      "cmap",
+      "head",
+      "hhea",
+      "hmtx",
+      "maxp",
+      "name",
+      "post",
+      "vhea",
+      "vmtx"
+    ],
+    "numGlyphs": 30888,
+    "head": {
+      "present": true,
+      "majorVersion": 1,
+      "minorVersion": 0,
+      "unitsPerEm": 1000,
+      "xMin": -1002,
+      "yMin": -1048,
+      "xMax": 2928,
+      "yMax": 1808,
+      "indexToLocFormat": 0,
+      "glyphDataFormat": 0
+    },
+    "post": {
+      "present": true,
+      "version": "0x00030000",
+      "italicAngle": 0.0,
+      "underlinePosition": -125,
+      "isFixedPitch": 0
+    },
+    "os2": {
+      "present": true,
+      "length": 96,
+      "version": 4,
+      "xAvgCharWidth": 988,
+      "usWeightClass": 400,
+      "usWidthClass": 5,
+      "fsType": 8,
+      "achVendID": "ADBE",
+      "fsSelection": 448,
+      "sTypoAscender": 880,
+      "sTypoDescender": -120,
+      "sTypoLineGap": 500,
+      "usWinAscent": 1082,
+      "usWinDescent": 304,
+      "ulCodePageRange1": 1611006215,
+      "ulCodePageRange2": 0,
+      "sxHeight": 543,
+      "sCapHeight": 733,
+      "fsTypeLabels": [
+        "No subsetting"
+      ]
+    },
+    "outlineCheck": "CFF/CFF2（仅查 cmap，不判定空轮廓）",
+    "cmap": {
+      "selected": {
+        "platform": 3,
+        "encoding": 10,
+        "format": 12
+      },
+      "subtables": [
+        {
+          "platform": 0,
+          "encoding": 3,
+          "format": 4,
+          "valid": true,
+          "selected": false,
+          "note": ""
+        },
+        {
+          "platform": 0,
+          "encoding": 4,
+          "format": 12,
+          "valid": true,
+          "selected": false,
+          "note": ""
+        },
+        {
+          "platform": 1,
+          "encoding": 25,
+          "format": 6,
+          "valid": true,
+          "selected": false,
+          "note": ""
+        },
+        {
+          "platform": 3,
+          "encoding": 1,
+          "format": 4,
+          "valid": true,
+          "selected": false,
+          "note": ""
+        },
+        {
+          "platform": 3,
+          "encoding": 10,
+          "format": 12,
+          "valid": true,
+          "selected": true,
+          "note": ""
+        }
+      ]
+    },
+    "names": {
+      "0": "Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.",
+      "1": "Source Han Sans CN Regular",
+      "2": "Regular",
+      "3": "1.000;ADBE;SourceHanSansCN-Regular;ADOBE",
+      "4": "Source Han Sans CN Regular",
+      "5": "Version 1.000;PS 1;hotconv 1.0.78;makeotf.lib2.5.61930",
+      "6": "SourceHanSansCN-Regular",
+      "7": "Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.",
+      "8": "Adobe Systems Incorporated",
+      "9": "Ryoko NISHIZUKA 西塚涼子 (kana & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Wenlong ZHANG 张文龙 (bopomofo); Sandoll Communication 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+      "11": "http://www.adobe.com/type/",
+      "12": "",
+      "13": "Copyright © 2014 Adobe Systems Incorporated\r\nLicensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.html\r\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "14": "http://www.apache.org/licenses/LICENSE-2.0.html",
+      "16": "Source Han Sans CN",
+      "17": "",
+      "18": "",
+      "19": ""
+    },
+    "license": {
+      "copyright": "Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.",
+      "licenseDescription": "Copyright © 2014 Adobe Systems Incorporated\r\nLicensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.html\r\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "licenseUrl": "http://www.apache.org/licenses/LICENSE-2.0.html",
+      "manufacturer": "Adobe Systems Incorporated",
+      "designer": "Ryoko NISHIZUKA 西塚涼子 (kana & ideographs); Paul D. Hunt (Latin, Greek & Cyrillic); Wenlong ZHANG 张文龙 (bopomofo); Sandoll Communication 산돌커뮤니케이션, Soo-young JANG 장수영 & Joo-yeon KANG 강주연 (hangul elements, letters & syllables)",
+      "vendorID": "ADBE",
+      "fsType": 8,
+      "fsTypeLabels": [
+        "No subsetting"
+      ],
+      "note": "name/OS.2 元数据原样读出，不等于法律许可结论；是否允许再分发请查原始授权文本。"
+    }
+  },
+  "suite": [
+    {
+      "id": "common_highfreq",
+      "label": "常用高频汉字",
+      "description": "现代汉语高频字约 500 个（含跨类别重复；不是完整的通用规范汉字表）"
+    },
+    {
+      "id": "common_daily",
+      "label": "日常/游戏界面常用词",
+      "description": "对白、菜单、属性、存档与系统提示常见字（与高频字有重叠，分类内单独算）"
+    },
+    {
+      "id": "rare_cjk",
+      "label": "生僻汉字（BMP/扩展 A/B/G）",
+      "description": "龘、靐、齉、爨、麤、彧等生僻字，扩展 A 的 䶮/㐀/㙓/㵘，扩展 B 的 𠮷/𤋮/𠀀/𪚥，扩展 G 的 𰻝/𰻞"
+    },
+    {
+      "id": "cjk_punctuation",
+      "label": "中文标点与全角符号",
+      "description": "常见中文标点、括号、书名号、破折号/省略号/间隔号及全角符号"
+    },
+    {
+      "id": "kana_hiragana",
+      "label": "平假名",
+      "description": "平假名五十音、浊音/半浊音、小假名与叠字符"
+    },
+    {
+      "id": "kana_katakana",
+      "label": "片假名",
+      "description": "片假名五十音、浊音/半浊音、小假名、长音与叠字符"
+    },
+    {
+      "id": "kana_halfwidth",
+      "label": "半角片假名",
+      "description": "半角片假名与半角浊点/半浊点"
+    },
+    {
+      "id": "emoji",
+      "label": "Emoji/表情/CJK 旗帜与组合序列",
+      "description": "Smileys、手势、肤色、ZWJ 家庭/职业、彩虹旗、区域旗帜；按码点拆开，包含 U+FE0F/U+200D 等非独立显示码点"
+    },
+    {
+      "id": "fullwidth_latin_digits",
+      "label": "全角拉丁字母与数字",
+      "description": "全角大写/小写 A-Z、0-9"
+    },
+    {
+      "id": "fullwidth_punctuation",
+      "label": "全角 ASCII 标点与半角片假名标点",
+      "description": "全角 ！＂＃… 等 ASCII 标点映射，及 U+FF61-FF65 半角标点"
+    },
+    {
+      "id": "halfwidth_latin_digits",
+      "label": "半角拉丁字母与数字",
+      "description": "ASCII A-Z、a-z、0-9"
+    },
+    {
+      "id": "ascii_symbols",
+      "label": "ASCII 标点/程序占位符字符",
+      "description": "ASCII 可打印标点（含 {}[]%\\ 等，用于检查富文本/格式占位符本身是否有字形；不是检查模板语义）"
+    },
+    {
+      "id": "tofu_placeholders",
+      "label": "占位符/替代字符",
+      "description": "常见 tofu/缺失替代符与问号（探针自身用；不是要游戏显示的文案）"
+    },
+    {
+      "id": "symbols_units",
+      "label": "游戏常用符号/单位/拉丁扩展",
+      "description": "温度/面积/罗马数字/圈数字/男女/箭头/星形/几何/货币/重音拉丁字母与版权符号"
+    }
+  ],
+  "summary": {
+    "unique": {
+      "total": 1347,
+      "present": 1159,
+      "blank": 0,
+      "missing": 188,
+      "coverage": 0.8604,
+      "mappedCoverage": 0.8604
+    },
+    "occurrences": 1586
+  },
+  "categories": [
+    {
+      "id": "common_highfreq",
+      "label": "常用高频汉字",
+      "description": "现代汉语高频字约 500 个（含跨类别重复；不是完整的通用规范汉字表）",
+      "total": 497,
+      "present": 497,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "common_daily",
+      "label": "日常/游戏界面常用词",
+      "description": "对白、菜单、属性、存档与系统提示常见字（与高频字有重叠，分类内单独算）",
+      "total": 316,
+      "present": 316,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "rare_cjk",
+      "label": "生僻汉字（BMP/扩展 A/B/G）",
+      "description": "龘、靐、齉、爨、麤、彧等生僻字，扩展 A 的 䶮/㐀/㙓/㵘，扩展 B 的 𠮷/𤋮/𠀀/𪚥，扩展 G 的 𰻝/𰻞",
+      "total": 16,
+      "present": 10,
+      "blank": 0,
+      "missing": 6,
+      "coverage": 0.625,
+      "missingCodepoints": [
+        "U+20BB7",
+        "U+242EE",
+        "U+20000",
+        "U+2A6A5",
+        "U+30EDD",
+        "U+30EDE"
+      ]
+    },
+    {
+      "id": "cjk_punctuation",
+      "label": "中文标点与全角符号",
+      "description": "常见中文标点、括号、书名号、破折号/省略号/间隔号及全角符号",
+      "total": 50,
+      "present": 50,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "kana_hiragana",
+      "label": "平假名",
+      "description": "平假名五十音、浊音/半浊音、小假名与叠字符",
+      "total": 87,
+      "present": 87,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "kana_katakana",
+      "label": "片假名",
+      "description": "片假名五十音、浊音/半浊音、小假名、长音与叠字符",
+      "total": 88,
+      "present": 88,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "kana_halfwidth",
+      "label": "半角片假名",
+      "description": "半角片假名与半角浊点/半浊点",
+      "total": 58,
+      "present": 58,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "emoji",
+      "label": "Emoji/表情/CJK 旗帜与组合序列",
+      "description": "Smileys、手势、肤色、ZWJ 家庭/职业、彩虹旗、区域旗帜；按码点拆开，包含 U+FE0F/U+200D 等非独立显示码点",
+      "total": 186,
+      "present": 1,
+      "blank": 0,
+      "missing": 185,
+      "coverage": 0.0054,
+      "missingCodepoints": [
+        "U+1F600",
+        "U+1F603",
+        "U+1F604",
+        "U+1F601",
+        "U+1F606",
+        "U+1F605",
+        "U+1F602",
+        "U+1F923",
+        "U+1F60A",
+        "U+1F607",
+        "U+1F642",
+        "U+1F643",
+        "U+1F609",
+        "U+1F60D",
+        "U+1F970",
+        "U+1F618",
+        "U+1F617",
+        "U+1F619",
+        "U+1F61A",
+        "U+1F60B",
+        "U+1F61B",
+        "U+1F61D",
+        "U+1F61C",
+        "U+1F92A",
+        "U+1F928",
+        "U+1F9D0",
+        "U+1F913",
+        "U+1F60E",
+        "U+1F973",
+        "U+1F929",
+        "U+1F60F",
+        "U+1F612",
+        "U+1F61E",
+        "U+1F614",
+        "U+1F61F",
+        "U+1F615",
+        "U+1F641",
+        "U+1F622",
+        "U+1F62D",
+        "U+1F624",
+        "U+1F620",
+        "U+1F621",
+        "U+1F92C",
+        "U+1F92F",
+        "U+1F633",
+        "U+1F975",
+        "U+1F976",
+        "U+1F631",
+        "U+1F628",
+        "U+1F630",
+        "U+1F625",
+        "U+1F613",
+        "U+1F917",
+        "U+1F914",
+        "U+1F92D",
+        "U+1F92B",
+        "U+1F925",
+        "U+1F636",
+        "U+1F610",
+        "U+1F611",
+        "U+1F62C",
+        "U+1F644",
+        "U+1F62F",
+        "U+1F626",
+        "U+1F627",
+        "U+1F62E",
+        "U+1F632",
+        "U+1F971",
+        "U+1F634",
+        "U+1F924",
+        "U+1F62A",
+        "U+1F635",
+        "U+1F910",
+        "U+1F974",
+        "U+1F922",
+        "U+1F92E",
+        "U+1F927",
+        "U+1F637",
+        "U+1F912",
+        "U+1F915",
+        "U+1F911",
+        "U+1F920",
+        "U+1F608",
+        "U+1F47F",
+        "U+1F479",
+        "U+1F47A",
+        "U+1F921",
+        "U+1F4A9",
+        "U+1F47B",
+        "U+1F480",
+        "U+1F47D",
+        "U+1F47E",
+        "U+1F916",
+        "U+1F383",
+        "U+1F63A",
+        "U+1F638",
+        "U+1F639",
+        "U+1F63B",
+        "U+1F63C",
+        "U+1F63D",
+        "U+1F640",
+        "U+1F63F",
+        "U+1F63E",
+        "U+1F648",
+        "U+1F649",
+        "U+1F64A",
+        "U+1F44B",
+        "U+1F91A",
+        "U+1F590",
+        "U+FE0F",
+        "U+270B",
+        "U+1F596",
+        "U+1F44C",
+        "U+1F90F",
+        "U+270C",
+        "U+FE0F",
+        "U+1F91E",
+        "U+1F91F",
+        "U+1F918",
+        "U+1F919",
+        "U+1F448",
+        "U+1F449",
+        "U+1F446",
+        "U+1F447",
+        "U+FE0F",
+        "U+1F44D",
+        "U+1F44E",
+        "U+270A",
+        "U+1F44A",
+        "U+1F91B",
+        "U+1F91C",
+        "U+1F44F",
+        "U+1F64C",
+        "U+1F450",
+        "U+1F932",
+        "U+1F91D",
+        "U+1F64F",
+        "U+270D",
+        "U+FE0F",
+        "U+1F485",
+        "U+1F4AA",
+        "U+2764",
+        "U+FE0F",
+        "U+1F9E1",
+        "U+1F49B",
+        "U+1F49A",
+        "U+1F499",
+        "U+1F49C",
+        "U+1F5A4",
+        "U+1F90D",
+        "U+1F90E",
+        "U+1F494",
+        "U+1F495",
+        "U+1F49E",
+        "U+1F493",
+        "U+1F497",
+        "U+1F496",
+        "U+1F498",
+        "U+1F49D",
+        "U+1F49F",
+        "U+1F44D",
+        "U+1F3FB",
+        "U+1F44D",
+        "U+1F3FD",
+        "U+1F1E8",
+        "U+1F1F3",
+        "U+1F1FA",
+        "U+1F1F8",
+        "U+1F3F3",
+        "U+FE0F",
+        "U+200D",
+        "U+1F308",
+        "U+1F468",
+        "U+200D",
+        "U+1F469",
+        "U+200D",
+        "U+1F467",
+        "U+200D",
+        "U+1F466",
+        "U+1F469",
+        "U+200D",
+        "U+1F4BB",
+        "U+1F9D1",
+        "U+200D",
+        "U+1F680"
+      ]
+    },
+    {
+      "id": "fullwidth_latin_digits",
+      "label": "全角拉丁字母与数字",
+      "description": "全角大写/小写 A-Z、0-9",
+      "total": 62,
+      "present": 62,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "fullwidth_punctuation",
+      "label": "全角 ASCII 标点与半角片假名标点",
+      "description": "全角 ！＂＃… 等 ASCII 标点映射，及 U+FF61-FF65 半角标点",
+      "total": 44,
+      "present": 44,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "halfwidth_latin_digits",
+      "label": "半角拉丁字母与数字",
+      "description": "ASCII A-Z、a-z、0-9",
+      "total": 62,
+      "present": 62,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "ascii_symbols",
+      "label": "ASCII 标点/程序占位符字符",
+      "description": "ASCII 可打印标点（含 {}[]%\\ 等，用于检查富文本/格式占位符本身是否有字形；不是检查模板语义）",
+      "total": 32,
+      "present": 32,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    },
+    {
+      "id": "tofu_placeholders",
+      "label": "占位符/替代字符",
+      "description": "常见 tofu/缺失替代符与问号（探针自身用；不是要游戏显示的文案）",
+      "total": 16,
+      "present": 6,
+      "blank": 0,
+      "missing": 10,
+      "coverage": 0.375,
+      "missingCodepoints": [
+        "U+25AF",
+        "U+25FB",
+        "U+25FC",
+        "U+25FD",
+        "U+25FE",
+        "U+FFFD",
+        "U+2B1C",
+        "U+2B1B",
+        "U+2610",
+        "U+2612"
+      ]
+    },
+    {
+      "id": "symbols_units",
+      "label": "游戏常用符号/单位/拉丁扩展",
+      "description": "温度/面积/罗马数字/圈数字/男女/箭头/星形/几何/货币/重音拉丁字母与版权符号",
+      "total": 72,
+      "present": 72,
+      "blank": 0,
+      "missing": 0,
+      "coverage": 1.0,
+      "missingCodepoints": []
+    }
+  ],
+  "uniqueMissing": [
+    {
+      "char": "𠮷",
+      "codepoint": "U+20BB7",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CJK UNIFIED IDEOGRAPH-20BB7"
+    },
+    {
+      "char": "𤋮",
+      "codepoint": "U+242EE",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CJK UNIFIED IDEOGRAPH-242EE"
+    },
+    {
+      "char": "𠀀",
+      "codepoint": "U+20000",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CJK UNIFIED IDEOGRAPH-20000"
+    },
+    {
+      "char": "𪚥",
+      "codepoint": "U+2A6A5",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CJK UNIFIED IDEOGRAPH-2A6A5"
+    },
+    {
+      "char": "𰻝",
+      "codepoint": "U+30EDD",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CJK UNIFIED IDEOGRAPH-30EDD"
+    },
+    {
+      "char": "𰻞",
+      "codepoint": "U+30EDE",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CJK UNIFIED IDEOGRAPH-30EDE"
+    },
+    {
+      "char": "😀",
+      "codepoint": "U+1F600",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GRINNING FACE"
+    },
+    {
+      "char": "😃",
+      "codepoint": "U+1F603",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH OPEN MOUTH"
+    },
+    {
+      "char": "😄",
+      "codepoint": "U+1F604",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH OPEN MOUTH AND SMILING EYES"
+    },
+    {
+      "char": "😁",
+      "codepoint": "U+1F601",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GRINNING FACE WITH SMILING EYES"
+    },
+    {
+      "char": "😆",
+      "codepoint": "U+1F606",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH OPEN MOUTH AND TIGHTLY-CLOSED EYES"
+    },
+    {
+      "char": "😅",
+      "codepoint": "U+1F605",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH OPEN MOUTH AND COLD SWEAT"
+    },
+    {
+      "char": "😂",
+      "codepoint": "U+1F602",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH TEARS OF JOY"
+    },
+    {
+      "char": "🤣",
+      "codepoint": "U+1F923",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ROLLING ON THE FLOOR LAUGHING"
+    },
+    {
+      "char": "😊",
+      "codepoint": "U+1F60A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH SMILING EYES"
+    },
+    {
+      "char": "😇",
+      "codepoint": "U+1F607",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH HALO"
+    },
+    {
+      "char": "🙂",
+      "codepoint": "U+1F642",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SLIGHTLY SMILING FACE"
+    },
+    {
+      "char": "🙃",
+      "codepoint": "U+1F643",
+      "glyph": 0,
+      "status": "missing",
+      "name": "UPSIDE-DOWN FACE"
+    },
+    {
+      "char": "😉",
+      "codepoint": "U+1F609",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WINKING FACE"
+    },
+    {
+      "char": "😍",
+      "codepoint": "U+1F60D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH HEART-SHAPED EYES"
+    },
+    {
+      "char": "🥰",
+      "codepoint": "U+1F970",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH SMILING EYES AND THREE HEARTS"
+    },
+    {
+      "char": "😘",
+      "codepoint": "U+1F618",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE THROWING A KISS"
+    },
+    {
+      "char": "😗",
+      "codepoint": "U+1F617",
+      "glyph": 0,
+      "status": "missing",
+      "name": "KISSING FACE"
+    },
+    {
+      "char": "😙",
+      "codepoint": "U+1F619",
+      "glyph": 0,
+      "status": "missing",
+      "name": "KISSING FACE WITH SMILING EYES"
+    },
+    {
+      "char": "😚",
+      "codepoint": "U+1F61A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "KISSING FACE WITH CLOSED EYES"
+    },
+    {
+      "char": "😋",
+      "codepoint": "U+1F60B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE SAVOURING DELICIOUS FOOD"
+    },
+    {
+      "char": "😛",
+      "codepoint": "U+1F61B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH STUCK-OUT TONGUE"
+    },
+    {
+      "char": "😝",
+      "codepoint": "U+1F61D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH STUCK-OUT TONGUE AND TIGHTLY-CLOSED EYES"
+    },
+    {
+      "char": "😜",
+      "codepoint": "U+1F61C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH STUCK-OUT TONGUE AND WINKING EYE"
+    },
+    {
+      "char": "🤪",
+      "codepoint": "U+1F92A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GRINNING FACE WITH ONE LARGE AND ONE SMALL EYE"
+    },
+    {
+      "char": "🤨",
+      "codepoint": "U+1F928",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH ONE EYEBROW RAISED"
+    },
+    {
+      "char": "🧐",
+      "codepoint": "U+1F9D0",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH MONOCLE"
+    },
+    {
+      "char": "🤓",
+      "codepoint": "U+1F913",
+      "glyph": 0,
+      "status": "missing",
+      "name": "NERD FACE"
+    },
+    {
+      "char": "😎",
+      "codepoint": "U+1F60E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH SUNGLASSES"
+    },
+    {
+      "char": "🥳",
+      "codepoint": "U+1F973",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH PARTY HORN AND PARTY HAT"
+    },
+    {
+      "char": "🤩",
+      "codepoint": "U+1F929",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GRINNING FACE WITH STAR EYES"
+    },
+    {
+      "char": "😏",
+      "codepoint": "U+1F60F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMIRKING FACE"
+    },
+    {
+      "char": "😒",
+      "codepoint": "U+1F612",
+      "glyph": 0,
+      "status": "missing",
+      "name": "UNAMUSED FACE"
+    },
+    {
+      "char": "😞",
+      "codepoint": "U+1F61E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "DISAPPOINTED FACE"
+    },
+    {
+      "char": "😔",
+      "codepoint": "U+1F614",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PENSIVE FACE"
+    },
+    {
+      "char": "😟",
+      "codepoint": "U+1F61F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WORRIED FACE"
+    },
+    {
+      "char": "😕",
+      "codepoint": "U+1F615",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CONFUSED FACE"
+    },
+    {
+      "char": "🙁",
+      "codepoint": "U+1F641",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SLIGHTLY FROWNING FACE"
+    },
+    {
+      "char": "😢",
+      "codepoint": "U+1F622",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CRYING FACE"
+    },
+    {
+      "char": "😭",
+      "codepoint": "U+1F62D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "LOUDLY CRYING FACE"
+    },
+    {
+      "char": "😤",
+      "codepoint": "U+1F624",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH LOOK OF TRIUMPH"
+    },
+    {
+      "char": "😠",
+      "codepoint": "U+1F620",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ANGRY FACE"
+    },
+    {
+      "char": "😡",
+      "codepoint": "U+1F621",
+      "glyph": 0,
+      "status": "missing",
+      "name": "POUTING FACE"
+    },
+    {
+      "char": "🤬",
+      "codepoint": "U+1F92C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SERIOUS FACE WITH SYMBOLS COVERING MOUTH"
+    },
+    {
+      "char": "🤯",
+      "codepoint": "U+1F92F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SHOCKED FACE WITH EXPLODING HEAD"
+    },
+    {
+      "char": "😳",
+      "codepoint": "U+1F633",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FLUSHED FACE"
+    },
+    {
+      "char": "🥵",
+      "codepoint": "U+1F975",
+      "glyph": 0,
+      "status": "missing",
+      "name": "OVERHEATED FACE"
+    },
+    {
+      "char": "🥶",
+      "codepoint": "U+1F976",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FREEZING FACE"
+    },
+    {
+      "char": "😱",
+      "codepoint": "U+1F631",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE SCREAMING IN FEAR"
+    },
+    {
+      "char": "😨",
+      "codepoint": "U+1F628",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FEARFUL FACE"
+    },
+    {
+      "char": "😰",
+      "codepoint": "U+1F630",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH OPEN MOUTH AND COLD SWEAT"
+    },
+    {
+      "char": "😥",
+      "codepoint": "U+1F625",
+      "glyph": 0,
+      "status": "missing",
+      "name": "DISAPPOINTED BUT RELIEVED FACE"
+    },
+    {
+      "char": "😓",
+      "codepoint": "U+1F613",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH COLD SWEAT"
+    },
+    {
+      "char": "🤗",
+      "codepoint": "U+1F917",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HUGGING FACE"
+    },
+    {
+      "char": "🤔",
+      "codepoint": "U+1F914",
+      "glyph": 0,
+      "status": "missing",
+      "name": "THINKING FACE"
+    },
+    {
+      "char": "🤭",
+      "codepoint": "U+1F92D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH SMILING EYES AND HAND COVERING MOUTH"
+    },
+    {
+      "char": "🤫",
+      "codepoint": "U+1F92B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH FINGER COVERING CLOSED LIPS"
+    },
+    {
+      "char": "🤥",
+      "codepoint": "U+1F925",
+      "glyph": 0,
+      "status": "missing",
+      "name": "LYING FACE"
+    },
+    {
+      "char": "😶",
+      "codepoint": "U+1F636",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITHOUT MOUTH"
+    },
+    {
+      "char": "😐",
+      "codepoint": "U+1F610",
+      "glyph": 0,
+      "status": "missing",
+      "name": "NEUTRAL FACE"
+    },
+    {
+      "char": "😑",
+      "codepoint": "U+1F611",
+      "glyph": 0,
+      "status": "missing",
+      "name": "EXPRESSIONLESS FACE"
+    },
+    {
+      "char": "😬",
+      "codepoint": "U+1F62C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GRIMACING FACE"
+    },
+    {
+      "char": "🙄",
+      "codepoint": "U+1F644",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH ROLLING EYES"
+    },
+    {
+      "char": "😯",
+      "codepoint": "U+1F62F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HUSHED FACE"
+    },
+    {
+      "char": "😦",
+      "codepoint": "U+1F626",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FROWNING FACE WITH OPEN MOUTH"
+    },
+    {
+      "char": "😧",
+      "codepoint": "U+1F627",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ANGUISHED FACE"
+    },
+    {
+      "char": "😮",
+      "codepoint": "U+1F62E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH OPEN MOUTH"
+    },
+    {
+      "char": "😲",
+      "codepoint": "U+1F632",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ASTONISHED FACE"
+    },
+    {
+      "char": "🥱",
+      "codepoint": "U+1F971",
+      "glyph": 0,
+      "status": "missing",
+      "name": "YAWNING FACE"
+    },
+    {
+      "char": "😴",
+      "codepoint": "U+1F634",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SLEEPING FACE"
+    },
+    {
+      "char": "🤤",
+      "codepoint": "U+1F924",
+      "glyph": 0,
+      "status": "missing",
+      "name": "DROOLING FACE"
+    },
+    {
+      "char": "😪",
+      "codepoint": "U+1F62A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SLEEPY FACE"
+    },
+    {
+      "char": "😵",
+      "codepoint": "U+1F635",
+      "glyph": 0,
+      "status": "missing",
+      "name": "DIZZY FACE"
+    },
+    {
+      "char": "🤐",
+      "codepoint": "U+1F910",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ZIPPER-MOUTH FACE"
+    },
+    {
+      "char": "🥴",
+      "codepoint": "U+1F974",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH UNEVEN EYES AND WAVY MOUTH"
+    },
+    {
+      "char": "🤢",
+      "codepoint": "U+1F922",
+      "glyph": 0,
+      "status": "missing",
+      "name": "NAUSEATED FACE"
+    },
+    {
+      "char": "🤮",
+      "codepoint": "U+1F92E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH OPEN MOUTH VOMITING"
+    },
+    {
+      "char": "🤧",
+      "codepoint": "U+1F927",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SNEEZING FACE"
+    },
+    {
+      "char": "😷",
+      "codepoint": "U+1F637",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH MEDICAL MASK"
+    },
+    {
+      "char": "🤒",
+      "codepoint": "U+1F912",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH THERMOMETER"
+    },
+    {
+      "char": "🤕",
+      "codepoint": "U+1F915",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH HEAD-BANDAGE"
+    },
+    {
+      "char": "🤑",
+      "codepoint": "U+1F911",
+      "glyph": 0,
+      "status": "missing",
+      "name": "MONEY-MOUTH FACE"
+    },
+    {
+      "char": "🤠",
+      "codepoint": "U+1F920",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FACE WITH COWBOY HAT"
+    },
+    {
+      "char": "😈",
+      "codepoint": "U+1F608",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING FACE WITH HORNS"
+    },
+    {
+      "char": "👿",
+      "codepoint": "U+1F47F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "IMP"
+    },
+    {
+      "char": "👹",
+      "codepoint": "U+1F479",
+      "glyph": 0,
+      "status": "missing",
+      "name": "JAPANESE OGRE"
+    },
+    {
+      "char": "👺",
+      "codepoint": "U+1F47A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "JAPANESE GOBLIN"
+    },
+    {
+      "char": "🤡",
+      "codepoint": "U+1F921",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CLOWN FACE"
+    },
+    {
+      "char": "💩",
+      "codepoint": "U+1F4A9",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PILE OF POO"
+    },
+    {
+      "char": "👻",
+      "codepoint": "U+1F47B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GHOST"
+    },
+    {
+      "char": "💀",
+      "codepoint": "U+1F480",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SKULL"
+    },
+    {
+      "char": "👽",
+      "codepoint": "U+1F47D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "EXTRATERRESTRIAL ALIEN"
+    },
+    {
+      "char": "👾",
+      "codepoint": "U+1F47E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ALIEN MONSTER"
+    },
+    {
+      "char": "🤖",
+      "codepoint": "U+1F916",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ROBOT FACE"
+    },
+    {
+      "char": "🎃",
+      "codepoint": "U+1F383",
+      "glyph": 0,
+      "status": "missing",
+      "name": "JACK-O-LANTERN"
+    },
+    {
+      "char": "😺",
+      "codepoint": "U+1F63A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING CAT FACE WITH OPEN MOUTH"
+    },
+    {
+      "char": "😸",
+      "codepoint": "U+1F638",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GRINNING CAT FACE WITH SMILING EYES"
+    },
+    {
+      "char": "😹",
+      "codepoint": "U+1F639",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CAT FACE WITH TEARS OF JOY"
+    },
+    {
+      "char": "😻",
+      "codepoint": "U+1F63B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SMILING CAT FACE WITH HEART-SHAPED EYES"
+    },
+    {
+      "char": "😼",
+      "codepoint": "U+1F63C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CAT FACE WITH WRY SMILE"
+    },
+    {
+      "char": "😽",
+      "codepoint": "U+1F63D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "KISSING CAT FACE WITH CLOSED EYES"
+    },
+    {
+      "char": "🙀",
+      "codepoint": "U+1F640",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WEARY CAT FACE"
+    },
+    {
+      "char": "😿",
+      "codepoint": "U+1F63F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CRYING CAT FACE"
+    },
+    {
+      "char": "😾",
+      "codepoint": "U+1F63E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "POUTING CAT FACE"
+    },
+    {
+      "char": "🙈",
+      "codepoint": "U+1F648",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SEE-NO-EVIL MONKEY"
+    },
+    {
+      "char": "🙉",
+      "codepoint": "U+1F649",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HEAR-NO-EVIL MONKEY"
+    },
+    {
+      "char": "🙊",
+      "codepoint": "U+1F64A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SPEAK-NO-EVIL MONKEY"
+    },
+    {
+      "char": "👋",
+      "codepoint": "U+1F44B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WAVING HAND SIGN"
+    },
+    {
+      "char": "🤚",
+      "codepoint": "U+1F91A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "RAISED BACK OF HAND"
+    },
+    {
+      "char": "🖐",
+      "codepoint": "U+1F590",
+      "glyph": 0,
+      "status": "missing",
+      "name": "RAISED HAND WITH FINGERS SPLAYED"
+    },
+    {
+      "char": "️",
+      "codepoint": "U+FE0F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "VARIATION SELECTOR-16"
+    },
+    {
+      "char": "✋",
+      "codepoint": "U+270B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "RAISED HAND"
+    },
+    {
+      "char": "🖖",
+      "codepoint": "U+1F596",
+      "glyph": 0,
+      "status": "missing",
+      "name": "RAISED HAND WITH PART BETWEEN MIDDLE AND RING FINGERS"
+    },
+    {
+      "char": "👌",
+      "codepoint": "U+1F44C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "OK HAND SIGN"
+    },
+    {
+      "char": "🤏",
+      "codepoint": "U+1F90F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PINCHING HAND"
+    },
+    {
+      "char": "✌",
+      "codepoint": "U+270C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "VICTORY HAND"
+    },
+    {
+      "char": "🤞",
+      "codepoint": "U+1F91E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HAND WITH INDEX AND MIDDLE FINGERS CROSSED"
+    },
+    {
+      "char": "🤟",
+      "codepoint": "U+1F91F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "I LOVE YOU HAND SIGN"
+    },
+    {
+      "char": "🤘",
+      "codepoint": "U+1F918",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SIGN OF THE HORNS"
+    },
+    {
+      "char": "🤙",
+      "codepoint": "U+1F919",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CALL ME HAND"
+    },
+    {
+      "char": "👈",
+      "codepoint": "U+1F448",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE LEFT POINTING BACKHAND INDEX"
+    },
+    {
+      "char": "👉",
+      "codepoint": "U+1F449",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE RIGHT POINTING BACKHAND INDEX"
+    },
+    {
+      "char": "👆",
+      "codepoint": "U+1F446",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE UP POINTING BACKHAND INDEX"
+    },
+    {
+      "char": "👇",
+      "codepoint": "U+1F447",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE DOWN POINTING BACKHAND INDEX"
+    },
+    {
+      "char": "👍",
+      "codepoint": "U+1F44D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "THUMBS UP SIGN"
+    },
+    {
+      "char": "👎",
+      "codepoint": "U+1F44E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "THUMBS DOWN SIGN"
+    },
+    {
+      "char": "✊",
+      "codepoint": "U+270A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "RAISED FIST"
+    },
+    {
+      "char": "👊",
+      "codepoint": "U+1F44A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FISTED HAND SIGN"
+    },
+    {
+      "char": "🤛",
+      "codepoint": "U+1F91B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "LEFT-FACING FIST"
+    },
+    {
+      "char": "🤜",
+      "codepoint": "U+1F91C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "RIGHT-FACING FIST"
+    },
+    {
+      "char": "👏",
+      "codepoint": "U+1F44F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "CLAPPING HANDS SIGN"
+    },
+    {
+      "char": "🙌",
+      "codepoint": "U+1F64C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PERSON RAISING BOTH HANDS IN CELEBRATION"
+    },
+    {
+      "char": "👐",
+      "codepoint": "U+1F450",
+      "glyph": 0,
+      "status": "missing",
+      "name": "OPEN HANDS SIGN"
+    },
+    {
+      "char": "🤲",
+      "codepoint": "U+1F932",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PALMS UP TOGETHER"
+    },
+    {
+      "char": "🤝",
+      "codepoint": "U+1F91D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HANDSHAKE"
+    },
+    {
+      "char": "🙏",
+      "codepoint": "U+1F64F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PERSON WITH FOLDED HANDS"
+    },
+    {
+      "char": "✍",
+      "codepoint": "U+270D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WRITING HAND"
+    },
+    {
+      "char": "💅",
+      "codepoint": "U+1F485",
+      "glyph": 0,
+      "status": "missing",
+      "name": "NAIL POLISH"
+    },
+    {
+      "char": "💪",
+      "codepoint": "U+1F4AA",
+      "glyph": 0,
+      "status": "missing",
+      "name": "FLEXED BICEPS"
+    },
+    {
+      "char": "❤",
+      "codepoint": "U+2764",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HEAVY BLACK HEART"
+    },
+    {
+      "char": "🧡",
+      "codepoint": "U+1F9E1",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ORANGE HEART"
+    },
+    {
+      "char": "💛",
+      "codepoint": "U+1F49B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "YELLOW HEART"
+    },
+    {
+      "char": "💚",
+      "codepoint": "U+1F49A",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GREEN HEART"
+    },
+    {
+      "char": "💙",
+      "codepoint": "U+1F499",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BLUE HEART"
+    },
+    {
+      "char": "💜",
+      "codepoint": "U+1F49C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PURPLE HEART"
+    },
+    {
+      "char": "🖤",
+      "codepoint": "U+1F5A4",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BLACK HEART"
+    },
+    {
+      "char": "🤍",
+      "codepoint": "U+1F90D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE HEART"
+    },
+    {
+      "char": "🤎",
+      "codepoint": "U+1F90E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BROWN HEART"
+    },
+    {
+      "char": "💔",
+      "codepoint": "U+1F494",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BROKEN HEART"
+    },
+    {
+      "char": "💕",
+      "codepoint": "U+1F495",
+      "glyph": 0,
+      "status": "missing",
+      "name": "TWO HEARTS"
+    },
+    {
+      "char": "💞",
+      "codepoint": "U+1F49E",
+      "glyph": 0,
+      "status": "missing",
+      "name": "REVOLVING HEARTS"
+    },
+    {
+      "char": "💓",
+      "codepoint": "U+1F493",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BEATING HEART"
+    },
+    {
+      "char": "💗",
+      "codepoint": "U+1F497",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GROWING HEART"
+    },
+    {
+      "char": "💖",
+      "codepoint": "U+1F496",
+      "glyph": 0,
+      "status": "missing",
+      "name": "SPARKLING HEART"
+    },
+    {
+      "char": "💘",
+      "codepoint": "U+1F498",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HEART WITH ARROW"
+    },
+    {
+      "char": "💝",
+      "codepoint": "U+1F49D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HEART WITH RIBBON"
+    },
+    {
+      "char": "💟",
+      "codepoint": "U+1F49F",
+      "glyph": 0,
+      "status": "missing",
+      "name": "HEART DECORATION"
+    },
+    {
+      "char": "🏻",
+      "codepoint": "U+1F3FB",
+      "glyph": 0,
+      "status": "missing",
+      "name": "EMOJI MODIFIER FITZPATRICK TYPE-1-2"
+    },
+    {
+      "char": "🏽",
+      "codepoint": "U+1F3FD",
+      "glyph": 0,
+      "status": "missing",
+      "name": "EMOJI MODIFIER FITZPATRICK TYPE-4"
+    },
+    {
+      "char": "🇨",
+      "codepoint": "U+1F1E8",
+      "glyph": 0,
+      "status": "missing",
+      "name": "REGIONAL INDICATOR SYMBOL LETTER C"
+    },
+    {
+      "char": "🇳",
+      "codepoint": "U+1F1F3",
+      "glyph": 0,
+      "status": "missing",
+      "name": "REGIONAL INDICATOR SYMBOL LETTER N"
+    },
+    {
+      "char": "🇺",
+      "codepoint": "U+1F1FA",
+      "glyph": 0,
+      "status": "missing",
+      "name": "REGIONAL INDICATOR SYMBOL LETTER U"
+    },
+    {
+      "char": "🇸",
+      "codepoint": "U+1F1F8",
+      "glyph": 0,
+      "status": "missing",
+      "name": "REGIONAL INDICATOR SYMBOL LETTER S"
+    },
+    {
+      "char": "🏳",
+      "codepoint": "U+1F3F3",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WAVING WHITE FLAG"
+    },
+    {
+      "char": "‍",
+      "codepoint": "U+200D",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ZERO WIDTH JOINER"
+    },
+    {
+      "char": "🌈",
+      "codepoint": "U+1F308",
+      "glyph": 0,
+      "status": "missing",
+      "name": "RAINBOW"
+    },
+    {
+      "char": "👨",
+      "codepoint": "U+1F468",
+      "glyph": 0,
+      "status": "missing",
+      "name": "MAN"
+    },
+    {
+      "char": "👩",
+      "codepoint": "U+1F469",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WOMAN"
+    },
+    {
+      "char": "👧",
+      "codepoint": "U+1F467",
+      "glyph": 0,
+      "status": "missing",
+      "name": "GIRL"
+    },
+    {
+      "char": "👦",
+      "codepoint": "U+1F466",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BOY"
+    },
+    {
+      "char": "💻",
+      "codepoint": "U+1F4BB",
+      "glyph": 0,
+      "status": "missing",
+      "name": "PERSONAL COMPUTER"
+    },
+    {
+      "char": "🧑",
+      "codepoint": "U+1F9D1",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ADULT"
+    },
+    {
+      "char": "🚀",
+      "codepoint": "U+1F680",
+      "glyph": 0,
+      "status": "missing",
+      "name": "ROCKET"
+    },
+    {
+      "char": "▯",
+      "codepoint": "U+25AF",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE VERTICAL RECTANGLE"
+    },
+    {
+      "char": "◻",
+      "codepoint": "U+25FB",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE MEDIUM SQUARE"
+    },
+    {
+      "char": "◼",
+      "codepoint": "U+25FC",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BLACK MEDIUM SQUARE"
+    },
+    {
+      "char": "◽",
+      "codepoint": "U+25FD",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE MEDIUM SMALL SQUARE"
+    },
+    {
+      "char": "◾",
+      "codepoint": "U+25FE",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BLACK MEDIUM SMALL SQUARE"
+    },
+    {
+      "char": "�",
+      "codepoint": "U+FFFD",
+      "glyph": 0,
+      "status": "missing",
+      "name": "REPLACEMENT CHARACTER"
+    },
+    {
+      "char": "⬜",
+      "codepoint": "U+2B1C",
+      "glyph": 0,
+      "status": "missing",
+      "name": "WHITE LARGE SQUARE"
+    },
+    {
+      "char": "⬛",
+      "codepoint": "U+2B1B",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BLACK LARGE SQUARE"
+    },
+    {
+      "char": "☐",
+      "codepoint": "U+2610",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BALLOT BOX"
+    },
+    {
+      "char": "☒",
+      "codepoint": "U+2612",
+      "glyph": 0,
+      "status": "missing",
+      "name": "BALLOT BOX WITH X"
+    }
+  ]
+}

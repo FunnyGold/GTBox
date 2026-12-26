@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-27",
+  "python": "3.13.5",
+  "os": "Windows",
+  "tests": [
+    {
+      "name": "py_compile probe_font.py",
+      "exit": 0
+    },
+    {
+      "name": "BrokenSky gtbox_cjk_font.ttf + default suite",
+      "exit": 0,
+      "unique": {
+        "total": 1347,
+        "present": 1072,
+        "blank": 1,
+        "missing": 274
+      },
+      "note": "blank=U+3000 IDEOGRAPHIC SPACE; glyf outlines checked"
+    },
+    {
+      "name": "SimHei --text 中文😀 --fail-on-missing",
+      "exit": 2,
+      "missing": [
+        "U+1F600"
+      ],
+      "expectedExit": 2
+    },
+    {
+      "name": "SimHei --text 中文爱 --fail-on-missing",
+      "exit": 0,
+      "expectedExit": 0
+    },
+    {
+      "name": "msyh.ttc face 0 --text 中文𠮷Ａ，😀",
+      "exit": 0,
+      "total": 6,
+      "present": 4,
+      "missing": [
+        "U+20BB7",
+        "U+1F600"
+      ],
+      "displayName": "Microsoft YaHei"
+    },
+    {
+      "name": "msyh.ttc --face-index 9",
+      "exit": 1,
+      "expectedExit": 1,
+      "error": "TTC 只有 2 个 face，face-index=9 越界"
+    },
+    {
+      "name": "BrokenSky real overlay chars + SimHei",
+      "exit": 0,
+      "uniqueReadable": 2970,
+      "present": 2969,
+      "blank": 1,
+      "missing": 0,
+      "note": "blank=U+0020 SPACE; newline ignored by probe",
+      "entriesParsed": 15842,
+      "totalChars": 454726,
+      "rawUniqueIncludingNewline": 2971
+    },
+    {
+      "name": "Noto Sans CJK Regular + default suite",
+      "exit": 0,
+      "unique": {
+        "total": 1347,
+        "present": 1161,
+        "blank": 0,
+        "missing": 186
+      },
+      "note": "CFF: cmap only, no outline check"
+    },
+    {
+      "name": "Source Han Sans CN Regular + default suite",
+      "exit": 0,
+      "unique": {
+        "total": 1347,
+        "present": 1159,
+        "blank": 0,
+        "missing": 188
+      },
+      "note": "CFF: cmap only, no outline check"
+    }
+  ]
+}

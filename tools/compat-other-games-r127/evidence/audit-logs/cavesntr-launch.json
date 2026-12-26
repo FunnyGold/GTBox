@@ -1,0 +1,32 @@
+﻿{
+    "sample":  "cavesntr",
+    "port":  64058,
+    "rootPid":  29180,
+    "startedAt":  "2026-12-27T01:05:47.6747448+08:00",
+    "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+    "workingDirectory":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr",
+    "cmdLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe\" --remote-debugging-port=64058 --remote-debugging-address=127.0.0.1 --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata --no-sandbox --no-first-run --no-default-browser-check --enable-logging=stderr --log-file=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log ",
+    "args":  [
+                 "--remote-debugging-port=64058",
+                 "--remote-debugging-address=127.0.0.1",
+                 "--user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\nw-userdata",
+                 "--no-sandbox",
+                 "--no-first-run",
+                 "--no-default-browser-check",
+                 "--enable-logging=stderr",
+                 "--log-file=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\cavesntr-chromium.log"
+             ],
+    "launcherPid":  27692,
+    "env":  {
+                "USERPROFILE":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\profile",
+                "APPDATA":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\appdata\\Roaming",
+                "LOCALAPPDATA":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\appdata\\Local",
+                "TEMP":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\temp",
+                "TMP":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\temp",
+                "GTBOX_DATA_DIR":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\cavesntr\\gtbox-data",
+                "removedNodeMode":  [
+                                        "ELECTRON_RUN_AS_NODE",
+                                        "NW_JS_AS_NODE"
+                                    ]
+            }
+}

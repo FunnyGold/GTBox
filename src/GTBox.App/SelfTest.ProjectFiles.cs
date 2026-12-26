@@ -227,6 +227,21 @@ public static partial class SelfTest
                 conflict.Conflicts == 1 && conflict.Migrated == 0 && conflict.Items[0].Status == "ConflictTargetExists"
                 && File.ReadAllText(target2, Encoding.UTF8) == beforeTarget2 && File.Exists(legacy2),
                 $"conflicts={conflict.Conflicts} status={conflict.Items.FirstOrDefault()?.Status}");
+
+            // 9) CLI 独立命令（xunity/renpyoverlay/xunity-serve）也必须走游戏根 .gtbproj 路由，不能退回 legacy data\projects。
+            var cliRoot = Path.Combine(temp, "cli-root"); Directory.CreateDirectory(cliRoot);
+            var cliGame = new GameEntry
+            {
+                Id = idBase + "-cli", Title = "CLI Game", RootDir = cliRoot,
+                ExePath = Path.Combine(cliRoot, "Game.exe"), EngineId = "unity"
+            };
+            createdIds.Add(cliGame.Id);
+            R106WriteGtbproj(Path.Combine(cliRoot, "CLI Game.zh-CN.gtbproj"), R106Project(cliGame.Id, "CLI Game", "CLI 路由译文"));
+            var cliBound = GTBox.Core.ProjectCliAccess.TryBindProject(cliGame, "zh-CN");
+            var cliLoaded = ProjectStore.Load(cliGame.Id);
+            Check("CLI新gbproj路由：独立命令绑定后能从游戏根读回译文（不再误报还没提取）",
+                cliBound && cliLoaded is { Segments.Count: 2 } && cliLoaded.Segments[0].Translated == "CLI 路由译文",
+                $"bound={cliBound} count={cliLoaded?.Segments.Count} translated={cliLoaded?.Segments.FirstOrDefault()?.Translated}");
         }
         catch (Exception ex)
         {

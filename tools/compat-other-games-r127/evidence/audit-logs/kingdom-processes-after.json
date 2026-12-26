@@ -1,0 +1,81 @@
+﻿{
+    "capturedAt":  "2026-12-27T01:02:25.2453077+08:00",
+    "sample":  "kingdom",
+    "ownExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+    "recordedRootPid":  22824,
+    "processCount":  9,
+    "processes":  [
+                      {
+                          "pid":  22824,
+                          "parentPid":  23372,
+                          "creationDate":  "2026-12-27T01:02:21.7792920+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "browser(root)",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --remote-debugging-port=64057 --remote-debugging-address=127.0.0.1 --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata --no-sandbox --no-first-run --no-default-browser-check --enable-logging=stderr --log-file=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log "
+                      },
+                      {
+                          "pid":  21488,
+                          "parentPid":  22824,
+                          "creationDate":  "2026-12-27T01:02:22.2570690+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "crashpad-handler",
+                          "commandLine":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe --type=crashpad-handler --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata /prefetch:7 --monitor-self --monitor-self-argument=--type=crashpad-handler --monitor-self-argument=--user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata --monitor-self-argument=/prefetch:7 --monitor-self-annotation=ptype=crashpad-handler --database=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\\Crashpad --metrics-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x284,0x288,0x28c,0x260,0x290,0x7ffa5dad6ec8,0x7ffa5dad6ed8,0x7ffa5dad6ee8"
+                      },
+                      {
+                          "pid":  13092,
+                          "parentPid":  21488,
+                          "creationDate":  "2026-12-27T01:02:22.3224830+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "crashpad-handler",
+                          "commandLine":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe --type=crashpad-handler --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata /prefetch:7 --no-periodic-tasks --monitor-self-annotation=ptype=crashpad-handler --database=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\\Crashpad --annotation=plat=Win64 --annotation=prod=rmmz-game --annotation=ver= --initial-client-data=0x228,0x22c,0x230,0x1e4,0x234,0x7ff697e51f30,0x7ff697e51f40,0x7ff697e51f50"
+                      },
+                      {
+                          "pid":  26160,
+                          "parentPid":  22824,
+                          "creationDate":  "2026-12-27T01:02:22.5042930+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "gpu-process",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --type=gpu-process --field-trial-handle=1728,187438653812495498,4889037150942304839,131072 --no-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\" --start-stack-profiler --gpu-preferences=MAAAAAAAAADgAAAwAAAAAAAAAAAAAAAAAABgAAAAAAAQAAAAAAAAAAAAAAAAAAAAKAAAAAQAAAAgAAAAAAAAACgAAAAAAAAAMAAAAAAAAAA4AAAAAAAAABAAAAAAAAAAAAAAAAUAAAAQAAAAAAAAAAAAAAAGAAAAEAAAAAAAAAABAAAABQAAABAAAAAAAAAAAQAAAAYAAAA= --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log\" --mojo-platform-channel-handle=1772 /prefetch:2"
+                      },
+                      {
+                          "pid":  10336,
+                          "parentPid":  22824,
+                          "creationDate":  "2026-12-27T01:02:22.5428380+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "utility",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --field-trial-handle=1728,187438653812495498,4889037150942304839,131072 --lang=zh-CN --service-sandbox-type=network --no-sandbox --enable-audio-service-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\" --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log\" --mojo-platform-channel-handle=2040 /prefetch:8"
+                      },
+                      {
+                          "pid":  26684,
+                          "parentPid":  22824,
+                          "creationDate":  "2026-12-27T01:02:22.5838200+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "utility",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --type=utility --utility-sub-type=storage.mojom.StorageService --field-trial-handle=1728,187438653812495498,4889037150942304839,131072 --lang=zh-CN --service-sandbox-type=none --no-sandbox --enable-audio-service-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\" --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log\" --mojo-platform-channel-handle=2300 /prefetch:8"
+                      },
+                      {
+                          "pid":  26728,
+                          "parentPid":  22824,
+                          "creationDate":  "2026-12-27T01:02:22.6293170+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "renderer",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --type=renderer --no-sandbox --enable-logging=stderr --file-url-path-alias=\"/gen=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\gen\" --force-color-profile=srgb --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log\" --no-zygote --remote-debugging-port=64057 --field-trial-handle=1728,187438653812495498,4889037150942304839,131072 --lang=zh-CN --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2912 /prefetch:1"
+                      },
+                      {
+                          "pid":  26760,
+                          "parentPid":  22824,
+                          "creationDate":  "2026-12-27T01:02:22.6670190+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "renderer",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --type=renderer --no-sandbox --enable-logging=stderr --file-url-path-alias=\"/gen=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\gen\" --force-color-profile=srgb --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log\" --no-zygote --remote-debugging-port=64057 --field-trial-handle=1728,187438653812495498,4889037150942304839,131072 --lang=zh-CN --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2964 /prefetch:1"
+                      },
+                      {
+                          "pid":  27704,
+                          "parentPid":  22824,
+                          "creationDate":  "2026-12-27T01:02:24.2775820+08:00",
+                          "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                          "type":  "utility",
+                          "commandLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --type=utility --utility-sub-type=audio.mojom.AudioService --field-trial-handle=1728,187438653812495498,4889037150942304839,131072 --lang=zh-CN --service-sandbox-type=audio --no-sandbox --enable-audio-service-sandbox --enable-logging=stderr --user-data-dir=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata\" --nwapp-path=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\" --enable-logging=stderr --log-file=\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log\" --mojo-platform-channel-handle=3352 /prefetch:8"
+                      }
+                  ]
+}

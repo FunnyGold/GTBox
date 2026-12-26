@@ -1,0 +1,32 @@
+﻿{
+    "sample":  "kingdom",
+    "port":  64057,
+    "rootPid":  22824,
+    "startedAt":  "2026-12-27T01:02:22.7681806+08:00",
+    "exePath":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+    "workingDirectory":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom",
+    "cmdLine":  "\"H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe\" --remote-debugging-port=64057 --remote-debugging-address=127.0.0.1 --user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata --no-sandbox --no-first-run --no-default-browser-check --enable-logging=stderr --log-file=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log ",
+    "args":  [
+                 "--remote-debugging-port=64057",
+                 "--remote-debugging-address=127.0.0.1",
+                 "--user-data-dir=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\nw-userdata",
+                 "--no-sandbox",
+                 "--no-first-run",
+                 "--no-default-browser-check",
+                 "--enable-logging=stderr",
+                 "--log-file=H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\logs\\kingdom-chromium.log"
+             ],
+    "launcherPid":  23372,
+    "env":  {
+                "USERPROFILE":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\profile",
+                "APPDATA":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\appdata\\Roaming",
+                "LOCALAPPDATA":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\appdata\\Local",
+                "TEMP":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\temp",
+                "TMP":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\temp",
+                "GTBOX_DATA_DIR":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\env\\kingdom\\gtbox-data",
+                "removedNodeMode":  [
+                                        "ELECTRON_RUN_AS_NODE",
+                                        "NW_JS_AS_NODE"
+                                    ]
+            }
+}

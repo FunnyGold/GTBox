@@ -1,0 +1,27 @@
+﻿{
+    "cleanedAt":  "2026-12-27T01:07:40.9129391+08:00",
+    "sample":  "cavesntr",
+    "ownExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+    "actions":  [
+                    {
+                        "pid":  29180,
+                        "exe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                        "startedAt":  "2026-12-27T01:05:46.7670151+08:00",
+                        "round":  1
+                    },
+                    {
+                        "pid":  29528,
+                        "exe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\Game.exe",
+                        "startedAt":  "2026-12-27T01:05:47.2626674+08:00",
+                        "round":  1
+                    },
+                    {
+                        "pid":  25812,
+                        "error":  "找不到进程标识符为 25812 的进程。",
+                        "round":  1
+                    }
+                ],
+    "remainingOwnPids":  [
+
+                         ]
+}

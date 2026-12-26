@@ -1,0 +1,22 @@
+﻿{
+    "cleanedAt":  "2026-12-27T01:05:20.2242794+08:00",
+    "sample":  "kingdom",
+    "ownExe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+    "actions":  [
+                    {
+                        "pid":  22824,
+                        "exe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                        "startedAt":  "2026-12-27T01:02:21.7792925+08:00",
+                        "round":  1
+                    },
+                    {
+                        "pid":  21488,
+                        "exe":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\kingdom\\Game.exe",
+                        "startedAt":  "2026-12-27T01:02:22.2570694+08:00",
+                        "round":  1
+                    }
+                ],
+    "remainingOwnPids":  [
+
+                         ]
+}

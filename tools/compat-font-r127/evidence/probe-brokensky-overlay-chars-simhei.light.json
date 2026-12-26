@@ -1,0 +1,165 @@
+{
+  "schema": "gtbox-g7-font-probe/1",
+  "toolVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-26T17:29:15+00:00",
+  "sourceJson": "probe-brokensky-overlay-chars-simhei.json",
+  "font": {
+    "path": "C:\\Windows\\Fonts\\simhei.ttf",
+    "size": 9753388,
+    "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+    "faceIndex": 0,
+    "sfntVersion": "TrueType",
+    "displayName": "SimHei",
+    "tables": [
+      "DSIG",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "fpgm",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "meta",
+      "name",
+      "post",
+      "prep",
+      "vhea",
+      "vmtx"
+    ],
+    "numGlyphs": 28562,
+    "head": {
+      "present": true,
+      "majorVersion": 1,
+      "minorVersion": 0,
+      "unitsPerEm": 256,
+      "xMin": -3,
+      "yMin": -40,
+      "xMax": 255,
+      "yMax": 220,
+      "indexToLocFormat": 1,
+      "glyphDataFormat": 0
+    },
+    "post": {
+      "present": true,
+      "version": "0x00030000",
+      "italicAngle": 0.0,
+      "underlinePosition": -22,
+      "isFixedPitch": 0
+    },
+    "os2": {
+      "present": true,
+      "length": 96,
+      "version": 3,
+      "xAvgCharWidth": 128,
+      "usWeightClass": 400,
+      "usWidthClass": 5,
+      "fsType": 8,
+      "achVendID": "ZYEC",
+      "fsSelection": 64,
+      "sTypoAscender": 220,
+      "sTypoDescender": -36,
+      "sTypoLineGap": 36,
+      "usWinAscent": 220,
+      "usWinDescent": 36,
+      "ulCodePageRange1": 262145,
+      "ulCodePageRange2": 0,
+      "sxHeight": 117,
+      "sCapHeight": 176,
+      "fsTypeLabels": [
+        "No subsetting"
+      ]
+    },
+    "outlineCheck": "glyf（已检查空轮廓）",
+    "cmap": {
+      "selected": {
+        "platform": 3,
+        "encoding": 1,
+        "format": 4
+      },
+      "subtables": [
+        {
+          "platform": 3,
+          "encoding": 1,
+          "format": 4,
+          "valid": true,
+          "selected": true,
+          "note": ""
+        }
+      ]
+    },
+    "names": {
+      "0": "© Beijing ZhongYi Electronics Co., 1995-2005, All rights reserved",
+      "1": "SimHei",
+      "2": "Regular",
+      "3": "SimHei",
+      "4": "SimHei",
+      "5": "Version 5.03",
+      "6": "SimHei",
+      "7": "Trademark of Beijing ZhongYi Electronics Co., China",
+      "8": "",
+      "9": "",
+      "11": "",
+      "12": "",
+      "13": "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.",
+      "14": "",
+      "16": "",
+      "17": "",
+      "18": "",
+      "19": ""
+    },
+    "license": {
+      "copyright": "© Beijing ZhongYi Electronics Co., 1995-2005, All rights reserved",
+      "licenseDescription": "Microsoft supplied font. You may use this font to create, display, and print content as permitted by the license terms or terms of use, of the Microsoft product, service, or content in which this font was included. You may only (i) embed this font in content as permitted by the embedding restrictions included in this font; and (ii) temporarily download this font to a printer or other output device to help print content. Any other use is prohibited.",
+      "licenseUrl": "",
+      "manufacturer": "",
+      "designer": "",
+      "vendorID": "ZYEC",
+      "fsType": 8,
+      "fsTypeLabels": [
+        "No subsetting"
+      ],
+      "note": "name/OS.2 元数据原样读出，不等于法律许可结论；是否允许再分发请查原始授权文本。"
+    }
+  },
+  "summary": {
+    "unique": {
+      "total": 2970,
+      "present": 2969,
+      "blank": 1,
+      "missing": 0,
+      "coverage": 0.9997,
+      "mappedCoverage": 1.0
+    },
+    "occurrences": 2970
+  },
+  "categories": [
+    {
+      "id": "file",
+      "label": "文本文件",
+      "description": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-font\\brokensky-overlay-chars.txt",
+      "total": 2970,
+      "present": 2969,
+      "blank": 1,
+      "missing": 0,
+      "coverage": 0.9997,
+      "missingCodepoints": []
+    }
+  ],
+  "uniqueMissing": [],
+  "nonPresent": [
+    {
+      "char": " ",
+      "codepoint": "U+0020",
+      "glyph": 3,
+      "status": "blank",
+      "name": "SPACE"
+    }
+  ]
+}
