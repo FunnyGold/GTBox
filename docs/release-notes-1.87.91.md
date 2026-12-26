@@ -12,3 +12,6 @@
 - 实测 BrokenSky 审计副本：`GTBOX_CJK_FONT=NotoSansCJK-Regular.otf` 重新生成覆盖层后启动，窗口截图 OCR `破碎天空 / *重要通知*`，OTF/CFF FontGroup 正常；selftest新增5断言，总计1622/1622。
 
 详见 `docs/evidence/round128-mz-cdp-product-g7-font-2026-12-27.md`；本地构建/安装H、未push/未Release/未签名；未改原件。
+
+## 最终门禁/安装补记
+- 从干净HEAD 5abef4d2重建publish+setup成功；H安装`1.87.91+5abef4d2d1fdd5b3c748dcc3a82bf189ef00c12c`；H release selftest **1621/1621 PASS**（Debug 1622含1条既有debug-only差异；新增6条断言）；未push/Release/签名。
