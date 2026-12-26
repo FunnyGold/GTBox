@@ -54,10 +54,13 @@ public static partial class SelfTest
             var toolDll = FindToolPocDll();
             var toolBytes = toolDll is null ? Array.Empty<byte>() : File.ReadAllBytes(toolDll);
             var embeddedSha = Convert.ToHexString(SHA256.HashData(embedded));
+            // 安装版（Release 发布目录）不带 tools/ 源码工具；此时以内嵌资源的固定长度/SHA 为准，
+            // 只有在仓库/开发树能定位工具 POC DLL 时才额外要求逐字节一致。
+            var expectedBytes = toolDll is not null ? toolBytes : embedded;
             Check("TMP fallback：内嵌 DLL 长度/SHA256 与工具 POC DLL 一致",
-                toolDll is not null && embedded.Length == 15360 && toolBytes.Length == embedded.Length &&
-                SameBytes(embedded, toolBytes) && embeddedSha == pocSha256,
-                $"embedded={embedded.Length} tool={toolBytes.Length} sha={embeddedSha}");
+                embedded.Length == 15360 && embeddedSha == pocSha256 &&
+                (toolDll is null || (toolBytes.Length == embedded.Length && SameBytes(embedded, toolBytes))),
+                $"embedded={embedded.Length} tool={(toolDll is null ? "absent(installed)" : toolBytes.Length.ToString())} sha={embeddedSha}");
 
             // 准备 fake 字体（仅 selftest 临时目录；POC 不运行，安装器只校验路径/扩展/大小并写路径）。
             var fontsDir = Path.Combine(work, "fonts");
@@ -85,7 +88,7 @@ public static partial class SelfTest
                 rAuto.Message.Contains("fail-open"),
                 rAuto.Message);
             Check("TMP fallback auto：提取的 DLL 字节/SHA 与工具一致",
-                SameBytes(written, toolBytes) && Convert.ToHexString(SHA256.HashData(written)) == pocSha256,
+                SameBytes(written, expectedBytes) && Convert.ToHexString(SHA256.HashData(written)) == pocSha256,
                 $"len={written.Length} sha={Convert.ToHexString(SHA256.HashData(written))}");
             Check("TMP fallback auto：font-path.txt 为 UTF-8 无 BOM 的字体绝对路径，字体未复制进游戏",
                 noBom && cfgText == noto + "\n" &&
@@ -134,7 +137,7 @@ public static partial class SelfTest
                 rRel.State == XUnityTmpCjkFontState.Invalid && !rRel.Deployed && rRel.Message.Contains("绝对路径") &&
                 rExt.State == XUnityTmpCjkFontState.Invalid && !rExt.Deployed && rExt.Message.Contains("扩展名") &&
                 rTiny.State == XUnityTmpCjkFontState.Invalid && !rTiny.Deployed && rTiny.Message.Contains("字体大小") &&
-                SameBytes(File.ReadAllBytes(dllPath), toolBytes) &&
+                SameBytes(File.ReadAllBytes(dllPath), expectedBytes) &&
                 File.ReadAllText(cfgPath, Encoding.UTF8) == explicitFont + "\n",
                 $"{rRel.Message} | {rExt.Message} | {rTiny.Message}");
 
@@ -152,7 +155,7 @@ public static partial class SelfTest
             var filesAfterRepeat = Directory.GetFiles(pluginDir).Select(Path.GetFileName).OrderBy(x => x, StringComparer.OrdinalIgnoreCase).ToArray();
             Check("TMP fallback 重复安装幂等：内容一致不改写、无临时残留",
                 rAgain.Deployed && !rAgain.Changed &&
-                SameBytes(File.ReadAllBytes(dllPath), toolBytes) &&
+                SameBytes(File.ReadAllBytes(dllPath), expectedBytes) &&
                 File.ReadAllText(cfgPath, Encoding.UTF8) == sourceHan + "\n" &&
                 filesAfterRepeat.SequenceEqual(new[] { cfgName, dllName }),
                 $"changed={rAgain.Changed} files={string.Join(",", filesAfterRepeat)}");
@@ -162,7 +165,7 @@ public static partial class SelfTest
             var rOverwrite = XUnityTmpCjkFont.Deploy(game, null, false, fontsDir2);
             Check("TMP fallback 更新：旧 DLL 与旧配置都被覆盖回当前版本",
                 rOverwrite.Deployed && rOverwrite.Changed &&
-                SameBytes(File.ReadAllBytes(dllPath), toolBytes) &&
+                SameBytes(File.ReadAllBytes(dllPath), expectedBytes) &&
                 File.ReadAllText(cfgPath, Encoding.UTF8) == sourceHan + "\n",
                 rOverwrite.Message);
 
