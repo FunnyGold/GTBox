@@ -73,6 +73,16 @@ public static partial class SelfTest
             var envPairs = new List<(string Original, string Translated)> { ("Hello", "你好") };
             var envOverlay = Path.Combine(envGameDir, RenpyTranslationOverlay.FileName);
             var envDst = Path.Combine(envGameDir, RenpyTranslationOverlay.CjkFontName);
+            // 版本策略纯检查：8.x 优先宽字库；7.x/无版本文件保持保守默认。
+            Directory.CreateDirectory(Path.Combine(envDir, "renpy"));
+            File.WriteAllText(Path.Combine(envDir, "renpy", "vc_version.py"), "version = '8.4.1.25071908'\n");
+            var wide8 = RenpyTranslationOverlay.ShouldPreferWideCjkFont(envGameDir);
+            File.WriteAllText(Path.Combine(envDir, "renpy", "vc_version.py"), "version = '7.6.3.230918'\n");
+            var old7 = RenpyTranslationOverlay.ShouldPreferWideCjkFont(envGameDir);
+            File.Delete(Path.Combine(envDir, "renpy", "vc_version.py"));
+            var unknown = RenpyTranslationOverlay.ShouldPreferWideCjkFont(envGameDir);
+            Check("Ren'Py 覆盖层字体：Ren'Py8 默认优先宽字库，7/未知版本保持 SimHei 优先",
+                wide8 && !old7 && !unknown, $"8={wide8} 7={old7} unknown={unknown}");
 
             Environment.SetEnvironmentVariable(RenpyTranslationOverlay.CjkFontEnvVar, fakeFont);
             var (eok, emsg, _) = RenpyTranslationOverlay.Write(envGame, envPairs);

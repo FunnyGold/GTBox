@@ -39,12 +39,15 @@ public static class RenpyTranslationOverlay
     public const string CjkFontEnvVar = "GTBOX_CJK_FONT";
     public const string Header = "# GTBox 译文覆盖层（自动生成，删除本文件即可卸载；不要手改）";
 
-    // 默认仍优先 SimHei：本机 OTF（Noto/Source Han）在 Ren'Py FontGroup 下的实际加载尚未在本轮实测，
-    // 不能拿默认路径冒险；需要更广覆盖时用 GTBOX_CJK_FONT 显式指定（如 NotoSansCJK-Regular.otf）。
+    // Ren'Py 8 已实测 FontGroup 可加载 Noto OTF（BrokenSky 8.4.1：覆盖层实际中文渲染）；对 Ren'Py 8 优先覆盖更广的
+    // Noto/Source Han（本机存在时），Ren'Py 7/未知版本仍保守优先 SimHei。GTBOX_CJK_FONT 始终最高优先。
+    private static readonly string[] WideCjkFontCandidates =
+    {
+        "NotoSansCJK-Regular.otf", "SourceHanSansCN-Regular.otf"
+    };
     private static readonly string[] DefaultCjkFontCandidates =
     {
-        "simhei.ttf", "Deng.ttf", "msyh.ttc", "simsun.ttc",
-        "NotoSansCJK-Regular.otf", "SourceHanSansCN-Regular.otf", "simfang.ttf"
+        "simhei.ttf", "Deng.ttf", "msyh.ttc", "simsun.ttc", "simfang.ttf"
     };
 
     /// <summary>字体选择结果：供写入回执/覆盖层注释记录实际选中的字体，失败不算致命错误。</summary>
@@ -95,7 +98,12 @@ public static class RenpyTranslationOverlay
         // 环境变量无效时也优先复用游戏目录已有字体（避免一次路径写错把可用回退字体覆盖掉）。
         if (IsUsableCjkFont(dst))
             return new CjkFontSelection { Ok = true, DisplayName = CjkFontName, Reused = true, Note = string.Join("；", notes) };
-        foreach (var name in DefaultCjkFontCandidates)
+        var candidates = new List<string>();
+        var preferWide = ShouldPreferWideCjkFont(gameDir);
+        if (preferWide) candidates.AddRange(WideCjkFontCandidates);
+        candidates.AddRange(DefaultCjkFontCandidates);
+        if (!preferWide) candidates.AddRange(WideCjkFontCandidates);
+        foreach (var name in candidates.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             var src = Path.Combine(fontsDir, name);
             if (!IsUsableCjkFont(src)) continue;
@@ -105,6 +113,25 @@ public static class RenpyTranslationOverlay
         }
         notes.Add("未找到可用中文系统字体（可用 " + CjkFontEnvVar + " 指定 .ttf/.otf/.ttc 绝对路径或字体目录内文件名）");
         return new CjkFontSelection { Ok = false, Note = string.Join("；", notes) };
+    }
+
+    /// <summary>
+    /// 仅当游戏自带 renpy/vc_version.py 且主版本≥8 时，默认优先更广的 Noto/Source Han OTF；
+    /// Ren'Py7/无法识别版本仍用 SimHei，避免把未在本机验证过的字体当默认。
+    /// </summary>
+    internal static bool ShouldPreferWideCjkFont(string gameDir)
+    {
+        try
+        {
+            var root = Directory.GetParent(gameDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))?.FullName;
+            if (string.IsNullOrWhiteSpace(root)) return false;
+            var versionFile = Path.Combine(root, "renpy", "vc_version.py");
+            if (!File.Exists(versionFile)) return false;
+            var text = File.ReadAllText(versionFile);
+            var m = System.Text.RegularExpressions.Regex.Match(text, @"version\s*=\s*['""]([0-9]+)\.");
+            return m.Success && int.TryParse(m.Groups[1].Value, out var major) && major >= 8;
+        }
+        catch { return false; }
     }
 
     private static bool IsUsableCjkFont(string? path)
