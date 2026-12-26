@@ -48,6 +48,8 @@ public sealed class ElectronHostController
     private bool _injectionFailed;
     private bool _injected;
     private bool _translationEnabled;
+    private bool _cheatInstalled;
+    private string _cheatStatus = "";
     private bool _actionBusy;
     private bool _ending;
     private bool _closed;
@@ -224,6 +226,26 @@ public sealed class ElectronHostController
             }
 
             if (_closed || !ReferenceEquals(_session, activeSession)) return;
+            // MZ 实验路径：翻译注入后等待 Game_* 就绪，再分块下载/安装现有作弊面板（不写 plugins.js）；
+            // 作弊面板失败只记诊断，不影响翻译/截图/统计。
+            if (_isMvMz)
+            {
+                try
+                {
+                    var cheat = await activeSession.InjectCheatAsync();
+                    if (_closed || !ReferenceEquals(_session, activeSession)) return;
+                    _cheatInstalled = cheat.ok;
+                    _cheatStatus = cheat.message;
+                    Log((cheat.ok ? "作弊面板：" : "作弊面板未启用：") + cheat.message);
+                    try { GTBox.Core.Log.Info($"MZ CDP 作弊面板：{_game.DisplayTitle}：{(cheat.ok ? "已注入" : "失败")} {cheat.message}"); } catch { }
+                }
+                catch (Exception ex)
+                {
+                    _cheatInstalled = false;
+                    _cheatStatus = "作弊面板注入异常：" + ex.Message;
+                    Log("作弊面板注入异常（不影响翻译）：" + ex.Message);
+                }
+            }
             await RefreshStatsCoreAsync(activeSession);
         }
         catch (Exception ex)
@@ -673,7 +695,11 @@ public sealed class ElectronHostController
         sb.AppendLine("端口：" + (_port > 0 ? _port.ToString() : "—"));
         sb.AppendLine("页面：" + (string.IsNullOrWhiteSpace(_pageUrl) ? "—" : _pageUrl));
         sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{(_dict.Count == 0 ? "无可用译文" : (_injected ? (_translationEnabled ? "开" : "关") : "未就绪"))}");
-        sb.AppendLine("能力：运行 ✓ · 翻译 " + (_dict.Count > 0 ? "✓" : "—") + " · 截图 ✓ · 修改器 — · 实时地图 —");
+        sb.AppendLine(_isMvMz
+            ? "能力：运行 ✓ · 翻译 " + (_dict.Count > 0 ? "✓" : "—") + " · 截图 ✓ · 作弊面板 " + (_cheatInstalled ? "✓（F8）" : "—") + " · 实时地图 —"
+            : "能力：运行 ✓ · 翻译 " + (_dict.Count > 0 ? "✓" : "—") + " · 截图 ✓ · 修改器 — · 实时地图 —");
+        if (_isMvMz)
+            sb.AppendLine("作弊面板：" + (_cheatInstalled ? "已注入（F8 开关；仅单机离线自有游戏；未写 plugins.js）" : string.IsNullOrWhiteSpace(_cheatStatus) ? "未注入/页面未就绪" : _cheatStatus));
         sb.AppendLine(_isMvMz
             ? (_adoptExisting
                 ? "提示：显式附加仅连接已运行 MV/MZ 原窗口的 --remote-debugging-port 本机回环调试端口注入运行时译文（可开关）；不嵌入、不改文件、不启动新进程；断开附加不会结束游戏。"
@@ -716,6 +742,13 @@ public sealed class ElectronHostController
 
     private string OverlayCheatText()
     {
+        if (_isMvMz)
+        {
+            return (_cheatInstalled
+                ? "MV/MZ 原窗口 · CDP 注入（实验）：按 F8 打开/关闭 GTBox 修改器面板（无敌/穿墙/不遇敌/始终冲刺/移速等）。作弊面板由 GTBox 运行时注入，不写 plugins.js/游戏文件；仅限单机离线自有游戏，实际效果随游戏/版本而异。\n\n"
+                : "MV/MZ 原窗口 · CDP 注入（实验）：当前未注入作弊面板（可能页面尚未就绪或注入失败，详见日志）；运行时翻译/统计/截图仍可用。\n\n") +
+                "这里的翻译/作弊面板通过 CDP 注入到由 GTBox 启动的原窗口，不改写游戏文件；关闭工具栏只断开 CDP，游戏继续运行。实时地图尚未接入 MZ 原窗口实验路径。";
+        }
         return _channelLabel + " 通道当前只提供运行时翻译、统计、截图与诊断，未接入修改器或实时地图。\n\n" +
                (_adoptExisting
                    ? $"这里的翻译通过 CDP 注入到显式附加的已运行 {_engineName} 窗口（--remote-debugging-port），不改写游戏文件，断开附加不会结束游戏。"

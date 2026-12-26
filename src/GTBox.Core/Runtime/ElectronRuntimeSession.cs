@@ -253,6 +253,57 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         => _cdp.EvaluateRawAsync(RuntimeInjection.BuildScript(dict, enginePatch: IsMvMzEngine(Game)));
 
     /// <summary>
+    /// MZ 原窗口实验路径的作弊面板注入：必须等页面/游戏类就绪后，按 MvMzInjector 既有做法
+    /// 把 MvMzCheats.BuildInlineScript() 分块写入并 eval（整段 16KB 直发会让 Chromium85 WebSocket Aborted；
+    /// 且 NewDocument 预加载时 Game_* 类尚未定义，被动 hook 安装会静默失败）。失败不影响翻译。
+    /// 仅单机离线自有游戏；不写 plugins.js/游戏文件，面板内作弊项默认关闭由用户 F8 后自行切换。
+    /// </summary>
+    public async Task<(bool ok, string message)> InjectCheatAsync(int readyTimeoutMs = 12000, CancellationToken ct = default)
+    {
+        if (!IsMvMzEngine(Game)) return (false, "仅 MV/MZ 原窗口实验路径支持运行时作弊面板");
+        var deadline = DateTime.UtcNow + TimeSpan.FromMilliseconds(Math.Max(1000, readyTimeoutMs));
+        var ready = false;
+        while (DateTime.UtcNow < deadline)
+        {
+            ct.ThrowIfCancellationRequested();
+            try
+            {
+                var probe = await _cdp.EvaluateStringAsync(
+                    "(typeof Game_Battler==='function'&&typeof Game_Player==='function'&&typeof SceneManager!=='undefined'&&!!SceneManager._scene)?'1':'0'", 3000);
+                if (probe == "1") { ready = true; break; }
+            }
+            catch { }
+            await Task.Delay(400, ct);
+        }
+        if (!ready) return (false, "等待游戏页面/Game_* 类就绪超时，未注入作弊面板（翻译不受影响）");
+        try
+        {
+            var cheatSrc = GTBox.Core.Engines.MvMzCheats.BuildInlineScript();
+            await _cdp.EvaluateStringAsync("window.__gtboxCheatSrc = ''; ''", 8000);
+            const int chunkSize = 3000;
+            var sentChars = 0;
+            for (int i = 0; i < cheatSrc.Length; i += chunkSize)
+            {
+                var piece = cheatSrc.Substring(i, Math.Min(chunkSize, cheatSrc.Length - i));
+                var literal = System.Text.Json.JsonSerializer.Serialize(piece);
+                await _cdp.EvaluateStringAsync("window.__gtboxCheatSrc += " + literal + "; ''", 8000);
+                sentChars += piece.Length;
+            }
+            var applied = await _cdp.EvaluateStringAsync(
+                "try { eval(window.__gtboxCheatSrc); window.__gtboxCheatSrc = null; 'ok' } catch (e) { window.__gtboxCheatSrc = null; 'ERR: ' + e.message }", 20000);
+            var installed = await _cdp.EvaluateStringAsync("window.__gtboxCheatInstalled === true ? '1' : '0'", 4000);
+            var ok = applied == "ok" && installed == "1";
+            return (ok, ok
+                ? $"作弊面板已注入（{sentChars} 字符）；F8 打开/关闭"
+                : $"作弊面板注入结果：{applied ?? "<空>"}；installed={installed ?? "<空>"}");
+        }
+        catch (Exception ex)
+        {
+            return (false, "作弊面板注入失败（翻译不受影响）：" + ex.Message);
+        }
+    }
+
+    /// <summary>
     /// 显式附加已运行 Electron：只连接本机 127.0.0.1:{port} 的调试端口；校验 /json/list 页面与 ws 都属本地/游戏目录。
     /// 任何失败只释放 CDP/Process 句柄并抛中文原因，绝不 Kill 既有进程。
     /// </summary>
