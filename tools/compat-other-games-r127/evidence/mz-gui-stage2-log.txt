@@ -1,0 +1,107 @@
+﻿05:09:37.148 start pid=27240
+05:09:47.645 selected LaunchAttach+Confirm
+05:09:48.934 GAME root=12220 cmd="H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom\Game.exe" --remote-debugging-port=64640 --remote-debugging-address=127.0.0.1 --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\data\nw-cdp\f848ca69225ab8a170a551a7309e07ea"
+05:10:01.089 GAME window title='Kingdom of Collars' hwnd=0x1609AC rect=544,208,832,663
+05:10:01.189 saved game window H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\evidence\kingdom-gui-window.png
+05:10:01.357 OVERLAY hwnd=0x40BCC rect=1290,262,64,44
+05:10:01.457 click GT aid= name=GT rect=1309,274,26x20
+05:10:04.121 windows after GT click: GTBox 覆盖层 [924,262,430,560] hwnd=0x40BCC | GTBox — 游戏翻译工作台 [320,110,1280,860] hwnd=0x5E0A90
+05:10:04.229 WIN title='GTBox 覆盖层' hwnd=0x40BCC rect=924,262,430,560
+05:10:04.267   Text aid= name='GTBOX · 运行覆盖层' rect=938,273,364x11 en=True
+05:10:04.271   Text aid= name='kingdom' rect=938,284,364x17 en=True
+05:10:04.275   Text aid= name='MV/MZ 原窗口 · CDP 注入（实验）' rect=938,304,364x11 en=True
+05:10:04.279   Text aid= name='关闭 ×' rect=1310,273,32x13 en=True
+05:10:04.284   Text aid= name='运行' rect=950,340,22x14 en=True
+05:10:04.287   Text aid= name='状态' rect=1006,340,22x14 en=True
+05:10:04.291   Text aid= name='修改' rect=1062,340,22x14 en=True
+05:10:04.295   Text aid= name='日志' rect=1118,340,22x14 en=True
+05:10:04.299   Text aid= name='运行时翻译：开（点击关闭）' rect=946,386,116x27 en=True
+05:10:04.302   Text aid= name='运行时统计' rect=1088,386,96x22 en=True
+05:10:04.306   Text aid= name='截图' rect=1210,386,96x22 en=True
+05:10:04.310   Text aid= name='结束游戏' rect=946,433,96x22 en=True
+05:10:04.314   Text aid= name='关闭工具栏' rect=1068,433,96x22 en=True
+05:10:04.318   Text aid= name='新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接' rect=936,803,406x12 en=True
+05:10:05.159 WIN title='GTBox — 游戏翻译工作台' hwnd=0x5E0A90 rect=320,110,1280,860
+05:10:05.165   Text aid= name='GT' rect=354,151,32x22 en=True
+05:10:05.169   Text aid= name='GTBox' rect=410,138,74x22 en=True
+05:10:05.173   Text aid= name='游戏翻译工作台' rect=410,164,74x13 en=True
+05:10:05.176   Text aid= name='01' rect=345,236,32x13 en=True
+05:10:05.181   Text aid= name='游戏库' rect=377,234,146x18 en=True
+05:10:05.185   Text aid= name='02' rect=345,284,32x13 en=True
+05:10:05.189   Text aid= name='翻译中心' rect=377,282,146x18 en=True
+05:10:05.193   Text aid= name='03' rect=345,332,32x13 en=True
+05:10:05.197   Text aid= name='术语表' rect=377,330,146x17 en=True
+05:10:05.204   Text aid= name='04' rect=345,380,32x13 en=True
+05:10:05.208   Text aid= name='工具箱' rect=377,377,146x18 en=True
+05:10:05.212   Text aid= name='05' rect=345,428,32x12 en=True
+05:10:05.217   Text aid= name='设置' rect=377,425,146x18 en=True
+05:10:05.220   Text aid= name='06' rect=345,475,32x13 en=True
+05:10:05.224   Text aid= name='更新与关于' rect=377,473,146x18 en=True
+05:10:05.228   Text aid= name='本地优先 · 运行时注入' rect=344,873,184x14 en=True
+05:10:05.232   Text aid= name='v1.87.91' rect=344,892,184x12 en=True
+05:10:05.236   Button aid= name='命令面板 Ctrl+K' rect=344,914,130x36 en=True
+05:10:05.239   Text aid= name='命令面板 Ctrl+K' rect=360,924,98x16 en=True
+05:10:05.242   Text aid= name='GTBox — 游戏翻译工作台' rect=570,121,125x12 en=True
+05:10:05.246   Button aid= name='折叠到任务栏' rect=1464,113,40x28 en=True
+05:10:05.251   Text aid= name='—' rect=1476,116,16x22 en=True
+05:10:05.254   Button aid= name='放大或还原窗口' rect=1508,113,40x28 en=True
+05:10:05.257   Text aid= name='□' rect=1521,116,14x22 en=True
+05:10:05.261   Button aid= name='关闭窗口' rect=1552,113,40x28 en=True
+05:10:05.266   Text aid= name='✕' rect=1565,116,14x22 en=True
+05:10:05.270   Text aid= name='LIBRARY · 游戏库' rect=578,170,396x13 en=True
+05:10:05.273   Text aid= name='游戏库' rect=578,187,396x50 en=True
+05:10:05.277   Text aid= name='1 个游戏 · 1 个可运行 · 拖入游戏文件夹或 Game.exe 即添加' rect=578,239,396x16 en=True
+05:10:05.281   Text aid=LibraryTranslationFileStatusText name='自动读取：kingdom.zh-CN.gtbproj · 3/18262' rect=578,257,222x13 en=True
+05:10:05.285   Button aid= name='标签管理' rect=1174,217,84x36 en=True
+05:10:05.288   Text aid= name='标签管理' rect=1190,227,52x16 en=True
+05:10:05.291   Button aid=FillCoversButton name='补全缺失封面' rect=1268,217,84x36 en=True
+05:10:05.295   Text aid= name='补全封面' rect=1284,227,52x16 en=True
+05:10:05.299   Button aid= name='扫描文件夹' rect=1362,217,97x36 en=True
+05:10:05.301   Text aid= name='扫描文件夹' rect=1378,227,65x16 en=True
+05:10:05.305   Button aid= name='＋ 添加游戏' rect=1469,217,101x36 en=True
+05:10:05.308   Text aid= name='＋ 添加游戏' rect=1485,227,69x16 en=True
+05:10:05.312   Text aid= name='1' rect=578,308,230x32 en=True
+05:10:05.316   Text aid= name='游戏总数' rect=578,342,230x14 en=True
+05:10:05.320   Text aid= name='1' rect=832,308,230x32 en=True
+05:10:05.323   Text aid= name='可运行（目录存在）' rect=832,342,230x14 en=True
+05:10:05.327   Text aid=LibraryCompletedText name='0' rect=1086,308,230x32 en=True
+05:10:05.331   Text aid= name='已译完项目' rect=1086,342,230x14 en=True
+05:10:05.335   Text aid=LibraryTranslatedText name='0' rect=1340,308,230x32 en=True
+05:10:05.338   Text aid= name='已译条目' rect=1340,342,230x14 en=True
+05:10:05.341   Button aid= name='全部 1' rect=578,372,70x36 en=True
+05:10:05.346   Text aid=ChipAllText name='全部 1' rect=594,381,38x17 en=True
+05:10:05.349   Button aid= name='已译完 0' rect=654,372,83x36 en=True
+05:10:05.353   Text aid=ChipDoneText name='已译完 0' rect=670,381,51x17 en=True
+05:10:05.355   Button aid= name='翻译中' rect=743,372,71x36 en=True
+05:10:05.358   Text aid= name='翻译中' rect=759,381,39x17 en=True
+05:10:05.363   Button aid= name='未翻译 1' rect=820,372,83x36 en=True
+05:10:05.367   Text aid=ChipUntranslatedText name='未翻译 1' rect=836,381,51x17 en=True
+05:10:05.370   Button aid= name='不可运行 0' rect=909,372,96x36 en=True
+05:10:05.374   Text aid=ChipBrokenText name='不可运行 0' rect=925,381,64x17 en=True
+05:10:05.377   Text aid= name='仅显示收藏' rect=1049,382,57x15 en=True
+05:10:05.382   Text aid= name='显示已隐藏' rect=1142,382,58x15 en=True
+05:10:05.386   Text aid=LibrarySortDescription name='排序：收藏优先 · 最近启动 ↓' rect=1392,383,132x13 en=True
+05:10:05.389   Text aid= name='当前选中' rect=602,438,42x13 en=True
+05:10:05.393   Text aid=LibrarySelectedTitle name='kingdom' rect=662,434,72x21 en=True
+05:10:05.397   Text aid= name='RPG Maker MZ · 支持回写' rect=746,438,133x14 en=True
+05:10:05.401   Text aid= name=' · 翻译中心正在使用此游戏' rect=879,438,130x14 en=True
+05:10:05.404   Text aid= name='RPG Maker MZ' rect=608,536,74x33 en=True
+05:10:05.407   Text aid= name='✓ 已选中' rect=604,508,43x13 en=True
+05:10:05.411   Text aid= name='RPG Maker MZ' rect=715,503,86x15 en=True
+05:10:05.415   Text aid= name='kingdom' rect=707,528,90x16 en=True
+05:10:05.419   Text aid= name='尚未提取 · 可扫描' rect=707,548,90x16 en=True
+05:10:05.423   Text aid= name='待翻译' rect=718,571,39x17 en=True
+05:10:05.426   Button aid=CardMoreButton name='更多操作' rect=801,501,60x32 en=True
+05:10:05.431   Text aid= name='更多' rect=820,509,23x15 en=True
+05:10:05.435   Button aid=CardFavoriteButton name='收藏' rect=801,537,60x32 en=True
+05:10:05.439   Text aid= name='☆' rect=814,545,9x15 en=True
+05:10:05.442   Text aid= name='收藏' rect=825,545,23x15 en=True
+05:10:05.446   Button aid=CardHideButton name='隐藏' rect=801,573,60x32 en=True
+05:10:05.450   Text aid= name='隐藏' rect=820,581,23x15 en=True
+05:10:05.455   Text aid= name='默认封面 · 素材封面' rect=595,633,266x12 en=True
+05:10:05.458   Button aid=RunModeButton name='运行' rect=733,651,42x36 en=True
+05:10:05.461   Text aid= name='运行' rect=743,662,22x14 en=True
+05:10:05.466   Button aid= name='开始翻译' rect=781,651,80x36 en=True
+05:10:05.469   Text aid= name='开始翻译' rect=797,662,48x15 en=True
+05:10:05.473   Text aid= name='拖入游戏文件夹或 Game.exe 即添加 · Ctrl+K 命令面板' rect=578,943,992x13 en=True
+05:10:07.677 cleanup done

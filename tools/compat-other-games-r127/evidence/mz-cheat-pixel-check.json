@@ -1,0 +1,58 @@
+﻿{
+    "method":  "Pillow exact near-color scan for opaque GTBox header #1d2636 (RGB 29,38,54, L1\u003c=6) in DOM panel header strip x1580..1891,y15..54; whole-image decode RGB",
+    "limitation":  "Corroborates visible dark panel header pixels with DOM rect and header text; not OCR; no OCR engine/provider available",
+    "runtimeBefore":  {
+                          "image":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-04-runtime-before.png",
+                          "size":  [
+                                       1904,
+                                       1041
+                                   ],
+                          "headerRGB":  [
+                                            29,
+                                            38,
+                                            54
+                                        ],
+                          "headerNearColorPixels":  0,
+                          "headerNearColorBBoxInclusive":  [
+                                                               1904,
+                                                               1041,
+                                                               0,
+                                                               0
+                                                           ],
+                          "panelRectFromDom":  {
+                                                   "x":  1584,
+                                                   "y":  18,
+                                                   "width":  302,
+                                                   "height":  482
+                                               },
+                          "sampledDarkPixelsInsidePanelRect":  23705,
+                          "sampledDarkPixelsInControlStrip310pxLeft":  22586
+                      },
+    "runtimeF8Open":  {
+                          "image":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-06-runtime-f8-open.png",
+                          "size":  [
+                                       1904,
+                                       1041
+                                   ],
+                          "headerRGB":  [
+                                            29,
+                                            38,
+                                            54
+                                        ],
+                          "headerNearColorPixels":  10021,
+                          "headerNearColorBBoxInclusive":  [
+                                                               1585,
+                                                               19,
+                                                               1884,
+                                                               54
+                                                           ],
+                          "panelRectFromDom":  {
+                                                   "x":  1584,
+                                                   "y":  18,
+                                                   "width":  302,
+                                                   "height":  482
+                                               },
+                          "sampledDarkPixelsInsidePanelRect":  32381,
+                          "sampledDarkPixelsInControlStrip310pxLeft":  22601
+                      }
+}

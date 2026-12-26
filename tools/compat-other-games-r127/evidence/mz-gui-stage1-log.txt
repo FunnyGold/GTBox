@@ -1,0 +1,34 @@
+﻿05:07:43.532 start GTBox pid=5572 data=H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\data
+05:07:49.122 main hwnd=0x330974 title=GTBox — 游戏翻译工作台 rect=320,110,1280,860
+05:07:50.485 RunModeButton name='运行' rect=733,589,42x36 enabled=True
+05:07:52.078 DIALOG title='运行 · kingdom' hwnd=0x2607D4 rect=540,175,840,730
+05:07:52.261 UIA Text aid= name='RUN · 运行' rect=595,249,730x14 enabled=True offscreen=False
+05:07:52.266 UIA Text aid= name='运行 · kingdom' rect=595,269,730x36 enabled=True offscreen=False
+05:07:52.270 UIA Text aid= name='不修改游戏文件；运行时译文仅在本次运行生效。' rect=595,312,730x22 enabled=True offscreen=False
+05:07:52.274 UIA RadioButton aid=RunModeEmbedButton name='嵌入模式' rect=608,358,690x40 enabled=True offscreen=False
+05:07:52.279 UIA Text aid= name='1. 嵌入模式' rect=646,368,84x21 enabled=True offscreen=False
+05:07:52.282 UIA Text aid= name='在 GTBox 窗口内运行游戏并做运行时注入；不写回游戏文件。' rect=644,401,654x21 enabled=True offscreen=False
+05:07:52.286 UIA RadioButton aid=RunModeLaunchAttachButton name='启动游戏后附加运行' rect=608,453,690x40 enabled=True offscreen=False
+05:07:52.290 UIA Text aid= name='2. 启动游戏后附加运行' rect=646,463,164x21 enabled=True offscreen=False
+05:07:52.293 UIA Text aid= name='实验路径（MZ）：由 GTBox 启动原 exe 并附带本机回环 CDP 端口，再注入运行时翻译（不改游戏文件）；使用 GTBox 数据目录下的独立浏览器配置，不写游戏备份。仅适用于支持 Chromium 调试端口的 NW.js；若旧版 NW.js 不支持这些端口参数会明确失败，可改用嵌入模式或仅打开游戏。' rect=644,496,654x63 enabled=True offscreen=False
+05:07:52.298 UIA RadioButton aid=RunModeLaunchOnlyButton name='仅打开游戏（无注入）' rect=608,590,690x40 enabled=True offscreen=False
+05:07:52.301 UIA Text aid= name='3. 仅打开游戏（无注入）' rect=646,600,180x21 enabled=True offscreen=False
+05:07:52.305 UIA Text aid= name='普通启动游戏，不带调试/注入参数，不建宿主、不显示工具栏、不改游戏文件。' rect=644,633,654x21 enabled=True offscreen=False
+05:07:52.309 UIA Text aid= name='次级入口' rect=595,697,716x14 enabled=True offscreen=False
+05:07:52.313 UIA Button aid=RunModeAttachExistingButton name='附加到已打开的游戏…' rect=595,717,180x40 enabled=False offscreen=False
+05:07:52.317 UIA Text aid= name='附加到已打开的游戏…' rect=615,727,140x20 enabled=False offscreen=False
+05:07:52.320 UIA Text aid= name='只接管已经运行的同款游戏（带调试端口的 Electron / 原生窗口），不重启、不结束原游戏；未检测到实例时明确提示，不自动启动。' rect=595,764,716x42 enabled=True offscreen=False
+05:07:52.348 UIA Text aid= name='禁用原因：该引擎（RPG Maker MZ）不支持显式附加已打开的游戏窗口；请选择嵌入模式或仅打开游戏' rect=595,810,716x21 enabled=True offscreen=False
+05:07:52.352 UIA Button aid=RunModeCancelButton name='取消' rect=1069,818,108x40 enabled=True offscreen=False
+05:07:52.355 UIA Text aid= name='取消' rect=1109,828,28x20 enabled=True offscreen=False
+05:07:52.358 UIA Button aid=RunModeConfirmButton name='以所选方式运行' rect=1187,818,138x40 enabled=True offscreen=False
+05:07:52.362 UIA Text aid= name='以所选方式运行' rect=1207,828,98x20 enabled=True offscreen=False
+05:07:53.816 LaunchAttach clicked -> Confirm clicked
+05:07:59.126 GAME FOUND elapsed=5.3s pids=1768,15900,16692
+05:07:59.135   cmd="H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom\Game.exe" --remote-debugging-port=64425 --remote-debugging-address=127.0.0.1 --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\data\nw-cdp\f848ca69225ab8a170a551a7309e07ea"
+05:07:59.139   cmd="H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom\Game.exe" --type=renderer --no-sandbox --file-url-path-alias="/gen=H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom\gen" --force-color-profile=srgb --no-zygote --remote-debugging-port=64425 --field-trial-handle=1784,13042703602315860977,661768944242250565,131072 --lang=zh-CN --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\data\nw-cdp\f848ca69225ab8a170a551a7309e07ea" --nwapp-path="H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --mojo-platform-channel-handle=2996 /prefetch:1
+05:07:59.143   cmd="H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom\Game.exe" --type=renderer --no-sandbox --file-url-path-alias="/gen=H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom\gen" --force-color-profile=srgb --no-zygote --remote-debugging-port=64425 --field-trial-handle=1784,13042703602315860977,661768944242250565,131072 --lang=zh-CN --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\data\nw-cdp\f848ca69225ab8a170a551a7309e07ea" --nwapp-path="H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom" --nwjs --extension-process --enable-auto-reload --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --mojo-platform-channel-handle=2520 /prefetch:1
+05:08:11.372 GTBox windows after start: GTBox 覆盖层 [1290,262,64,44] | GTBox — 游戏翻译工作台 [320,110,1280,860]
+05:08:11.525 overlay candidate title='GTBox 覆盖层' hwnd=0x709E4 rect=1290,262,64,44
+05:08:11.568   OV Text aid= name='GT' rect=1309,274,26x20 enabled=True
+05:08:14.469 cleanup done ownGTBox=5572 alive=False gameAlive=0

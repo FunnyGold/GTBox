@@ -1,0 +1,12 @@
+﻿05:23:20.944 start pid=29140
+05:23:30.779 LaunchAttach+Confirm
+05:23:32.054 game root pid=19644
+05:23:43.084 BEFORE CLOSE rootAlive=True
+05:23:47.429 windows after close: GTBox | GTBox 覆盖层 | GTBox — 游戏翻译工作台
+05:23:47.522   dlg Pane aid=6 name='是(Y)'
+05:23:47.526   dlg Pane aid=7 name='否(N)'
+05:23:47.530   dlg Pane aid=65535 name='关闭后将仅断开 CDP 连接，游戏会继续运行，运行时翻译也会停止。 /  / 确定关闭悬浮工具栏吗？'
+05:23:47.927 clicked 是(Y)
+05:23:50.091 AFTER CLOSE: gameAlivePids=; overlayWindows=0; gtboxAlive=True
+05:23:50.127 AFTER CLOSE rootAlive=True allGameCount=8 ids=4820:;12596:;13624:;19180:;19644:Kingdom of Collars;25176:;26340:;30324:
+05:23:52.174 cleanup done

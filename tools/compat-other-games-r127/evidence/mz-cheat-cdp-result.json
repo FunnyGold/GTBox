@@ -1,0 +1,1678 @@
+{
+  "test": "G3.2 MZ CDP cheat pilot (real H1.87.91 BuildInlineScript)",
+  "sample": "Going To The Caves NTR (existing audit copy cavesntr)",
+  "port": 51575,
+  "stage": "done",
+  "startedAt": "2026-12-26T21:06:39.570Z",
+  "payload": {
+    "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\payload\\mz-cheat-inline.js",
+    "bytesUtf8": 17560,
+    "chars": 17084,
+    "sha256": "d32e73806c1ec9584deaf5ca7c3d1068ffeef7adbeff83f6c964fdb172869920"
+  },
+  "discovery": {
+    "version": {
+      "Browser": "Chrome/85.0.4183.121",
+      "Protocol-Version": "1.3",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.121 Safari/537.36",
+      "V8-Version": "8.5.210.26"
+    },
+    "targets": [
+      {
+        "id": "366F05F778E8F2CDC5E6CEDC4CADD359",
+        "type": "page",
+        "title": "rmmz-game",
+        "url": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html"
+      },
+      {
+        "id": "15105F69D390B9B4DA631A8E51269C53",
+        "type": "background_page",
+        "title": "rmmz-game",
+        "url": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/_generated_background_page.html"
+      },
+      {
+        "id": "E1A908D318A04476293ECDD921D16D95",
+        "type": "background_page",
+        "title": "CryptoTokenExtension",
+        "url": "chrome-extension://kmendfapggjehodndflmmgagdbamhnfd/_generated_background_page.html"
+      }
+    ],
+    "selectedTarget": {
+      "id": "366F05F778E8F2CDC5E6CEDC4CADD359",
+      "type": "page",
+      "title": "rmmz-game",
+      "url": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html"
+    }
+  },
+  "cdp": {
+    "calls": [],
+    "sentRuntimeEvals": [
+      {
+        "index": 0,
+        "chars": 3000,
+        "messageChars": 3160
+      },
+      {
+        "index": 1,
+        "chars": 3000,
+        "messageChars": 3152
+      },
+      {
+        "index": 2,
+        "chars": 3000,
+        "messageChars": 3130
+      },
+      {
+        "index": 3,
+        "chars": 3000,
+        "messageChars": 3194
+      },
+      {
+        "index": 4,
+        "chars": 3000,
+        "messageChars": 3126
+      },
+      {
+        "index": 5,
+        "chars": 2084,
+        "messageChars": 2188
+      }
+    ],
+    "exceptions": [],
+    "consoleWarnings": [
+      {
+        "at": "2026-12-26T21:06:41.894Z",
+        "type": "warning",
+        "args": [
+          "GTBoxCheats",
+          "ReferenceError: Game_Battler is not defined\n    at <anonymous>:37:22\n    at safe (<anonymous>:33:31)\n    at <anonymous>:36:5\n    at <anonymous>:352:3"
+        ]
+      },
+      {
+        "at": "2026-12-26T21:06:41.895Z",
+        "type": "warning",
+        "args": [
+          "GTBoxCheats",
+          "ReferenceError: Game_Player is not defined\n    at <anonymous>:44:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:43:5\n    at <anonymous>:352:3"
+        ]
+      },
+      {
+        "at": "2026-12-26T21:06:41.895Z",
+        "type": "warning",
+        "args": [
+          "GTBoxCheats",
+          "ReferenceError: Game_Player is not defined\n    at <anonymous>:50:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:49:5\n    at <anonymous>:352:3"
+        ]
+      },
+      {
+        "at": "2026-12-26T21:06:41.895Z",
+        "type": "warning",
+        "args": [
+          "GTBoxCheats",
+          "ReferenceError: Game_Player is not defined\n    at <anonymous>:57:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:56:5\n    at <anonymous>:352:3"
+        ]
+      },
+      {
+        "at": "2026-12-26T21:06:41.896Z",
+        "type": "warning",
+        "args": [
+          "GTBoxCheats",
+          "ReferenceError: Game_CharacterBase is not defined\n    at <anonymous>:63:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:62:5\n    at <anonymous>:352:3"
+        ]
+      }
+    ],
+    "consoleErrors": [],
+    "loadEvents": 2,
+    "beforeClose": {
+      "runtimeExceptions": 0,
+      "consoleErrors": 0,
+      "consoleWarnings": 5,
+      "loadEvents": 2
+    }
+  },
+  "evidence": {
+    "initialWait": {
+      "ok": true,
+      "elapsedMs": 9,
+      "sceneClass": "Scene_Title"
+    },
+    "initial": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Going in the caves NTR",
+      "readyState": "complete",
+      "bodyTextLength": 0,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function",
+        "$gameParty": "object",
+        "$gamePlayer": "object",
+        "$gameMap": "object",
+        "$gameSystem": "object"
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+        "title": "Going in the caves NTR"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 1920,
+        "height": 1080,
+        "boxWidth": 1892,
+        "boxHeight": 1052,
+        "frameCount": 16977
+      },
+      "injected": {
+        "installedType": "undefined",
+        "installed": null,
+        "panelOpenType": "undefined",
+        "panelOpen": null,
+        "enabledGlobalType": "undefined",
+        "liveGlobalType": "undefined",
+        "windowKeys": [],
+        "srcResidualType": "undefined",
+        "srcResidualIsNull": false
+      },
+      "panel": {
+        "exists": false
+      },
+      "storage": {
+        "key": "gtbox-cheats",
+        "raw": null,
+        "parsed": null
+      },
+      "hookInfo": {
+        "gainHp": {
+          "exists": true,
+          "text": "function(value) {\n    this._result.hpDamage = -value;\n    this._result.hpAffected = true;\n    this.setHp(this.hp + value);\n}"
+        },
+        "isCollided": {
+          "exists": true,
+          "text": "function(x, y) {\n    if (this.isThrough()) {\n        return false;\n    } else {\n        return this.pos(x, y) || this._followers.isSomeoneCollided(x, y);\n    }\n}"
+        },
+        "updateEncounterCount": {
+          "exists": true,
+          "text": "function() {\n    if (this.canEncounter()) {\n        this._encounterCount -= this.encounterProgressValue();\n    }\n}"
+        },
+        "isDashButtonPressed": {
+          "exists": true,
+          "text": "function() {\n    const shift = Input.isPressed(\"shift\");\n    if (ConfigManager.alwaysDash) {\n        return !shift;\n    } else {\n        return shift;\n    }\n}"
+        },
+        "distancePerFrame": {
+          "exists": true,
+          "text": "function() {\n    return Math.pow(2, this.realMoveSpeed()) / 256;\n}"
+        }
+      },
+      "hooks": {
+        "gainHpGod": false,
+        "isCollidedNoclip": false,
+        "updateEncounterCountNoEncounter": false,
+        "isDashButtonPressedAlwaysDash": false,
+        "distancePerFrameSpeed": false
+      },
+      "liveGameState": {
+        "party": {
+          "members": 3,
+          "gold": 0
+        },
+        "player": {
+          "through": false,
+          "encounterCount": 0,
+          "x": 0,
+          "y": 0
+        },
+        "mapId": 0,
+        "encounterEnabled": true
+      },
+      "screenshot": {
+        "ok": true,
+        "file": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-01-initial.png",
+        "bytes": 961108,
+        "sha256": "5edbf5deaed7de6a7a1576110d10f51d663e95d6fc3840b4fd741e5fcd02c308"
+      }
+    },
+    "preloadAddResult": {
+      "identifier": "1"
+    },
+    "preload": {
+      "wait": {
+        "ok": true,
+        "elapsedMs": 1137
+      },
+      "state": {
+        "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+        "title": "Going in the caves NTR",
+        "readyState": "complete",
+        "bodyTextLength": 0,
+        "types": {
+          "SceneManager": "function",
+          "Graphics": "function",
+          "nw": "object",
+          "require": "function",
+          "process": "object",
+          "DataManager": "function",
+          "Window_Base": "function",
+          "Bitmap": "function",
+          "$gameParty": "object",
+          "$gamePlayer": "object",
+          "$gameMap": "object",
+          "$gameSystem": "object"
+        },
+        "processVersions": {
+          "nw": "0.48.4",
+          "chromium": "85.0.4183.121",
+          "node": "14.12.0",
+          "v8": "8.5.210.26"
+        },
+        "manifest": {
+          "name": "rmmz-game",
+          "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+          "title": "Going in the caves NTR"
+        },
+        "sceneClass": "Scene_Title",
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "boxWidth": 1892,
+          "boxHeight": 1052,
+          "frameCount": 76
+        },
+        "injected": {
+          "installedType": "boolean",
+          "installed": true,
+          "panelOpenType": "boolean",
+          "panelOpen": false,
+          "enabledGlobalType": "undefined",
+          "liveGlobalType": "undefined",
+          "windowKeys": [
+            "__gtboxCheatInstalled",
+            "__gtboxCheatPanelOpen"
+          ],
+          "srcResidualType": "undefined",
+          "srcResidualIsNull": false
+        },
+        "panel": {
+          "exists": true,
+          "inlineDisplay": "",
+          "computedDisplay": "none",
+          "visible": false,
+          "headerText": "GTBox 修改器✕",
+          "headerTitle": "GTBox 修改器",
+          "labels": [
+            "无敌",
+            "穿墙",
+            "不遇敌",
+            "始终冲刺"
+          ],
+          "checkboxes": {
+            "god": {
+              "exists": true,
+              "checked": true,
+              "value": "on"
+            },
+            "noclip": {
+              "exists": true,
+              "checked": true,
+              "value": "on"
+            },
+            "noEncounter": {
+              "exists": true,
+              "checked": true,
+              "value": "on"
+            },
+            "alwaysDash": {
+              "exists": true,
+              "checked": true,
+              "value": "on"
+            }
+          },
+          "speed": {
+            "exists": true,
+            "checked": false,
+            "value": "2"
+          },
+          "coord": "",
+          "status": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          }
+        },
+        "storage": {
+          "key": "gtbox-cheats",
+          "raw": null,
+          "parsed": null
+        },
+        "hookInfo": {
+          "gainHp": {
+            "exists": true,
+            "text": "function(value) {\n    this._result.hpDamage = -value;\n    this._result.hpAffected = true;\n    this.setHp(this.hp + value);\n}"
+          },
+          "isCollided": {
+            "exists": true,
+            "text": "function(x, y) {\n    if (this.isThrough()) {\n        return false;\n    } else {\n        return this.pos(x, y) || this._followers.isSomeoneCollided(x, y);\n    }\n}"
+          },
+          "updateEncounterCount": {
+            "exists": true,
+            "text": "function() {\n    if (this.canEncounter()) {\n        this._encounterCount -= this.encounterProgressValue();\n    }\n}"
+          },
+          "isDashButtonPressed": {
+            "exists": true,
+            "text": "function() {\n    const shift = Input.isPressed(\"shift\");\n    if (ConfigManager.alwaysDash) {\n        return !shift;\n    } else {\n        return shift;\n    }\n}"
+          },
+          "distancePerFrame": {
+            "exists": true,
+            "text": "function() {\n    return Math.pow(2, this.realMoveSpeed()) / 256;\n}"
+          }
+        },
+        "hooks": {
+          "gainHpGod": false,
+          "isCollidedNoclip": false,
+          "updateEncounterCountNoEncounter": false,
+          "isDashButtonPressedAlwaysDash": false,
+          "distancePerFrameSpeed": false
+        },
+        "liveGameState": {
+          "party": {
+            "members": 3,
+            "gold": 0
+          },
+          "player": {
+            "through": false,
+            "encounterCount": 0,
+            "x": 0,
+            "y": 0
+          },
+          "mapId": 0,
+          "encounterEnabled": true
+        }
+      },
+      "screenshotClosed": {
+        "ok": true,
+        "file": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-02-preload-closed.png",
+        "bytes": 959734,
+        "sha256": "2bf39e9626b1fa111efeb7b510a5e80678804390ad1a349d3e5e514356bd5460"
+      },
+      "warningsDuringPreload": [
+        {
+          "at": "2026-12-26T21:06:41.894Z",
+          "type": "warning",
+          "args": [
+            "GTBoxCheats",
+            "ReferenceError: Game_Battler is not defined\n    at <anonymous>:37:22\n    at safe (<anonymous>:33:31)\n    at <anonymous>:36:5\n    at <anonymous>:352:3"
+          ]
+        },
+        {
+          "at": "2026-12-26T21:06:41.895Z",
+          "type": "warning",
+          "args": [
+            "GTBoxCheats",
+            "ReferenceError: Game_Player is not defined\n    at <anonymous>:44:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:43:5\n    at <anonymous>:352:3"
+          ]
+        },
+        {
+          "at": "2026-12-26T21:06:41.895Z",
+          "type": "warning",
+          "args": [
+            "GTBoxCheats",
+            "ReferenceError: Game_Player is not defined\n    at <anonymous>:50:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:49:5\n    at <anonymous>:352:3"
+          ]
+        },
+        {
+          "at": "2026-12-26T21:06:41.895Z",
+          "type": "warning",
+          "args": [
+            "GTBoxCheats",
+            "ReferenceError: Game_Player is not defined\n    at <anonymous>:57:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:56:5\n    at <anonymous>:352:3"
+          ]
+        },
+        {
+          "at": "2026-12-26T21:06:41.896Z",
+          "type": "warning",
+          "args": [
+            "GTBoxCheats",
+            "ReferenceError: Game_CharacterBase is not defined\n    at <anonymous>:63:20\n    at safe (<anonymous>:33:31)\n    at <anonymous>:62:5\n    at <anonymous>:352:3"
+          ]
+        }
+      ],
+      "errorsDuringPreload": [],
+      "f8": {
+        "label": "preload-open",
+        "calls": [
+          "Input.dispatchKeyEvent rawKeyDown F8",
+          "Input.dispatchKeyEvent keyUp F8"
+        ],
+        "down": {},
+        "up": {},
+        "observed": {
+          "panelOpen": true,
+          "visible": true,
+          "display": "block"
+        }
+      }
+    },
+    "preloadAfterF8": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Going in the caves NTR",
+      "readyState": "complete",
+      "bodyTextLength": 4184,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function",
+        "$gameParty": "object",
+        "$gamePlayer": "object",
+        "$gameMap": "object",
+        "$gameSystem": "object"
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+        "title": "Going in the caves NTR"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 1920,
+        "height": 1080,
+        "boxWidth": 1892,
+        "boxHeight": 1052,
+        "frameCount": 144
+      },
+      "injected": {
+        "installedType": "boolean",
+        "installed": true,
+        "panelOpenType": "boolean",
+        "panelOpen": true,
+        "enabledGlobalType": "undefined",
+        "liveGlobalType": "undefined",
+        "windowKeys": [
+          "__gtboxCheatInstalled",
+          "__gtboxCheatPanelOpen"
+        ],
+        "srcResidualType": "undefined",
+        "srcResidualIsNull": false
+      },
+      "panel": {
+        "exists": true,
+        "inlineDisplay": "block",
+        "computedDisplay": "block",
+        "visible": true,
+        "headerText": "GTBox 修改器\n✕",
+        "headerTitle": "GTBox 修改器",
+        "labels": [
+          "无敌",
+          "穿墙",
+          "不遇敌",
+          "始终冲刺"
+        ],
+        "checkboxes": {
+          "god": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noclip": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noEncounter": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "alwaysDash": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          }
+        },
+        "speed": {
+          "exists": true,
+          "checked": false,
+          "value": "2"
+        },
+        "coord": "当前：地图 0  X 0  Y 0",
+        "status": "",
+        "rect": {
+          "x": 1584,
+          "y": 18,
+          "width": 302,
+          "height": 482
+        }
+      },
+      "storage": {
+        "key": "gtbox-cheats",
+        "raw": "{\"god\":true,\"noclip\":true,\"noEncounter\":true,\"alwaysDash\":true,\"speed\":2}",
+        "parsed": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "hookInfo": {
+        "gainHp": {
+          "exists": true,
+          "text": "function(value) {\n    this._result.hpDamage = -value;\n    this._result.hpAffected = true;\n    this.setHp(this.hp + value);\n}"
+        },
+        "isCollided": {
+          "exists": true,
+          "text": "function(x, y) {\n    if (this.isThrough()) {\n        return false;\n    } else {\n        return this.pos(x, y) || this._followers.isSomeoneCollided(x, y);\n    }\n}"
+        },
+        "updateEncounterCount": {
+          "exists": true,
+          "text": "function() {\n    if (this.canEncounter()) {\n        this._encounterCount -= this.encounterProgressValue();\n    }\n}"
+        },
+        "isDashButtonPressed": {
+          "exists": true,
+          "text": "function() {\n    const shift = Input.isPressed(\"shift\");\n    if (ConfigManager.alwaysDash) {\n        return !shift;\n    } else {\n        return shift;\n    }\n}"
+        },
+        "distancePerFrame": {
+          "exists": true,
+          "text": "function() {\n    return Math.pow(2, this.realMoveSpeed()) / 256;\n}"
+        }
+      },
+      "hooks": {
+        "gainHpGod": false,
+        "isCollidedNoclip": false,
+        "updateEncounterCountNoEncounter": false,
+        "isDashButtonPressedAlwaysDash": false,
+        "distancePerFrameSpeed": false
+      },
+      "liveGameState": {
+        "party": {
+          "members": 3,
+          "gold": 0
+        },
+        "player": {
+          "through": false,
+          "encounterCount": 0,
+          "x": 0,
+          "y": 0
+        },
+        "mapId": 0,
+        "encounterEnabled": true
+      },
+      "screenshot": {
+        "ok": true,
+        "file": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-03-preload-f8-open.png",
+        "bytes": 963841,
+        "sha256": "8964d09618a99f1b07ee50b9376c624837f2cf78ba013da828e25a471129336c"
+      }
+    },
+    "preloadRemoved": true,
+    "cleanAfterRemovePreload": {
+      "ok": true,
+      "state": {
+        "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+        "title": "Going in the caves NTR",
+        "readyState": "complete",
+        "bodyTextLength": 0,
+        "types": {
+          "SceneManager": "function",
+          "Graphics": "function",
+          "nw": "object",
+          "require": "function",
+          "process": "object",
+          "DataManager": "function",
+          "Window_Base": "function",
+          "Bitmap": "function",
+          "$gameParty": "object",
+          "$gamePlayer": "object",
+          "$gameMap": "object",
+          "$gameSystem": "object"
+        },
+        "processVersions": {
+          "nw": "0.48.4",
+          "chromium": "85.0.4183.121",
+          "node": "14.12.0",
+          "v8": "8.5.210.26"
+        },
+        "manifest": {
+          "name": "rmmz-game",
+          "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+          "title": "Going in the caves NTR"
+        },
+        "sceneClass": "Scene_Title",
+        "graphics": {
+          "width": 1920,
+          "height": 1080,
+          "boxWidth": 1892,
+          "boxHeight": 1052,
+          "frameCount": 60
+        },
+        "injected": {
+          "installedType": "undefined",
+          "installed": null,
+          "panelOpenType": "undefined",
+          "panelOpen": null,
+          "enabledGlobalType": "undefined",
+          "liveGlobalType": "undefined",
+          "windowKeys": [],
+          "srcResidualType": "undefined",
+          "srcResidualIsNull": false
+        },
+        "panel": {
+          "exists": false
+        },
+        "storage": {
+          "key": "gtbox-cheats",
+          "raw": "{\"god\":true,\"noclip\":true,\"noEncounter\":true,\"alwaysDash\":true,\"speed\":2}",
+          "parsed": {
+            "god": true,
+            "noclip": true,
+            "noEncounter": true,
+            "alwaysDash": true,
+            "speed": 2
+          }
+        },
+        "hookInfo": {
+          "gainHp": {
+            "exists": true,
+            "text": "function(value) {\n    this._result.hpDamage = -value;\n    this._result.hpAffected = true;\n    this.setHp(this.hp + value);\n}"
+          },
+          "isCollided": {
+            "exists": true,
+            "text": "function(x, y) {\n    if (this.isThrough()) {\n        return false;\n    } else {\n        return this.pos(x, y) || this._followers.isSomeoneCollided(x, y);\n    }\n}"
+          },
+          "updateEncounterCount": {
+            "exists": true,
+            "text": "function() {\n    if (this.canEncounter()) {\n        this._encounterCount -= this.encounterProgressValue();\n    }\n}"
+          },
+          "isDashButtonPressed": {
+            "exists": true,
+            "text": "function() {\n    const shift = Input.isPressed(\"shift\");\n    if (ConfigManager.alwaysDash) {\n        return !shift;\n    } else {\n        return shift;\n    }\n}"
+          },
+          "distancePerFrame": {
+            "exists": true,
+            "text": "function() {\n    return Math.pow(2, this.realMoveSpeed()) / 256;\n}"
+          }
+        },
+        "hooks": {
+          "gainHpGod": false,
+          "isCollidedNoclip": false,
+          "updateEncounterCountNoEncounter": false,
+          "isDashButtonPressedAlwaysDash": false,
+          "distancePerFrameSpeed": false
+        },
+        "liveGameState": {
+          "party": {
+            "members": 3,
+            "gold": 0
+          },
+          "player": {
+            "through": false,
+            "encounterCount": 0,
+            "x": 0,
+            "y": 0
+          },
+          "mapId": 0,
+          "encounterEnabled": true
+        }
+      },
+      "screenshot": {
+        "ok": true,
+        "file": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-04-runtime-before.png",
+        "bytes": 960456,
+        "sha256": "a2dee3696ecf3786546d3e4a2abe76a7dd7c415ce69c2bec6e2a296cc5acb734"
+      }
+    },
+    "runtimeInjection": {
+      "initSrc": "ok",
+      "chunks": 6,
+      "chunkSize": 3000,
+      "accumulatedChars": 17084,
+      "evalResult": "ok",
+      "srcResidualIsNull": true
+    },
+    "afterRuntimeInjection": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Going in the caves NTR",
+      "readyState": "complete",
+      "bodyTextLength": 0,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function",
+        "$gameParty": "object",
+        "$gamePlayer": "object",
+        "$gameMap": "object",
+        "$gameSystem": "object"
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+        "title": "Going in the caves NTR"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 1920,
+        "height": 1080,
+        "boxWidth": 1892,
+        "boxHeight": 1052,
+        "frameCount": 159
+      },
+      "injected": {
+        "installedType": "boolean",
+        "installed": true,
+        "panelOpenType": "boolean",
+        "panelOpen": false,
+        "enabledGlobalType": "undefined",
+        "liveGlobalType": "undefined",
+        "windowKeys": [
+          "__gtboxCheatInstalled",
+          "__gtboxCheatPanelOpen",
+          "__gtboxCheatSrc"
+        ],
+        "srcResidualType": "object",
+        "srcResidualIsNull": true
+      },
+      "panel": {
+        "exists": true,
+        "inlineDisplay": "",
+        "computedDisplay": "none",
+        "visible": false,
+        "headerText": "GTBox 修改器✕",
+        "headerTitle": "GTBox 修改器",
+        "labels": [
+          "无敌",
+          "穿墙",
+          "不遇敌",
+          "始终冲刺"
+        ],
+        "checkboxes": {
+          "god": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noclip": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noEncounter": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "alwaysDash": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          }
+        },
+        "speed": {
+          "exists": true,
+          "checked": false,
+          "value": "2"
+        },
+        "coord": "当前：地图 0  X 0  Y 0",
+        "status": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      "storage": {
+        "key": "gtbox-cheats",
+        "raw": "{\"god\":true,\"noclip\":true,\"noEncounter\":true,\"alwaysDash\":true,\"speed\":2}",
+        "parsed": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "hookInfo": {
+        "gainHp": {
+          "exists": true,
+          "text": "function (value) {\r\n            if (value < 0 && live.god && this.isActor && this.isActor()) return;\r\n            return gainHp.call(this, value);\r\n        }"
+        },
+        "isCollided": {
+          "exists": true,
+          "text": "function (x, y) {\r\n            return live.noclip ? false : base.call(this, x, y);\r\n        }"
+        },
+        "updateEncounterCount": {
+          "exists": true,
+          "text": "function () {\r\n            if (live.noEncounter) return;\r\n            return base.call(this);\r\n        }"
+        },
+        "isDashButtonPressed": {
+          "exists": true,
+          "text": "function () {\r\n            return live.alwaysDash ? true : base.call(this);\r\n        }"
+        },
+        "distancePerFrame": {
+          "exists": true,
+          "text": "function () {\r\n            return base.call(this) * (live.speed > 1 ? live.speed : 1);\r\n        }"
+        }
+      },
+      "hooks": {
+        "gainHpGod": true,
+        "isCollidedNoclip": true,
+        "updateEncounterCountNoEncounter": true,
+        "isDashButtonPressedAlwaysDash": true,
+        "distancePerFrameSpeed": true
+      },
+      "liveGameState": {
+        "party": {
+          "members": 3,
+          "gold": 0
+        },
+        "player": {
+          "through": false,
+          "encounterCount": 0,
+          "x": 0,
+          "y": 0
+        },
+        "mapId": 0,
+        "encounterEnabled": true
+      },
+      "screenshot": {
+        "ok": true,
+        "file": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-05-runtime-installed-closed.png",
+        "bytes": 960318,
+        "sha256": "efab824704b8a76911b080f82936d1b2deb9f714f274e0afd5f6e7cea4b607f0"
+      }
+    },
+    "runtimeF8": {
+      "label": "runtime-open",
+      "calls": [
+        "Input.dispatchKeyEvent rawKeyDown F8",
+        "Input.dispatchKeyEvent keyUp F8"
+      ],
+      "down": {},
+      "up": {},
+      "observed": {
+        "panelOpen": true,
+        "visible": true,
+        "display": "block"
+      },
+      "newWarnings": []
+    },
+    "runtimeAfterF8": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Going in the caves NTR",
+      "readyState": "complete",
+      "bodyTextLength": 4184,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function",
+        "$gameParty": "object",
+        "$gamePlayer": "object",
+        "$gameMap": "object",
+        "$gameSystem": "object"
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+        "title": "Going in the caves NTR"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 1920,
+        "height": 1080,
+        "boxWidth": 1892,
+        "boxHeight": 1052,
+        "frameCount": 243
+      },
+      "injected": {
+        "installedType": "boolean",
+        "installed": true,
+        "panelOpenType": "boolean",
+        "panelOpen": true,
+        "enabledGlobalType": "undefined",
+        "liveGlobalType": "undefined",
+        "windowKeys": [
+          "__gtboxCheatInstalled",
+          "__gtboxCheatPanelOpen",
+          "__gtboxCheatSrc"
+        ],
+        "srcResidualType": "object",
+        "srcResidualIsNull": true
+      },
+      "panel": {
+        "exists": true,
+        "inlineDisplay": "block",
+        "computedDisplay": "block",
+        "visible": true,
+        "headerText": "GTBox 修改器\n✕",
+        "headerTitle": "GTBox 修改器",
+        "labels": [
+          "无敌",
+          "穿墙",
+          "不遇敌",
+          "始终冲刺"
+        ],
+        "checkboxes": {
+          "god": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noclip": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noEncounter": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "alwaysDash": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          }
+        },
+        "speed": {
+          "exists": true,
+          "checked": false,
+          "value": "2"
+        },
+        "coord": "当前：地图 0  X 0  Y 0",
+        "status": "",
+        "rect": {
+          "x": 1584,
+          "y": 18,
+          "width": 302,
+          "height": 482
+        }
+      },
+      "storage": {
+        "key": "gtbox-cheats",
+        "raw": "{\"god\":true,\"noclip\":true,\"noEncounter\":true,\"alwaysDash\":true,\"speed\":2}",
+        "parsed": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "hookInfo": {
+        "gainHp": {
+          "exists": true,
+          "text": "function (value) {\r\n            if (value < 0 && live.god && this.isActor && this.isActor()) return;\r\n            return gainHp.call(this, value);\r\n        }"
+        },
+        "isCollided": {
+          "exists": true,
+          "text": "function (x, y) {\r\n            return live.noclip ? false : base.call(this, x, y);\r\n        }"
+        },
+        "updateEncounterCount": {
+          "exists": true,
+          "text": "function () {\r\n            if (live.noEncounter) return;\r\n            return base.call(this);\r\n        }"
+        },
+        "isDashButtonPressed": {
+          "exists": true,
+          "text": "function () {\r\n            return live.alwaysDash ? true : base.call(this);\r\n        }"
+        },
+        "distancePerFrame": {
+          "exists": true,
+          "text": "function () {\r\n            return base.call(this) * (live.speed > 1 ? live.speed : 1);\r\n        }"
+        }
+      },
+      "hooks": {
+        "gainHpGod": true,
+        "isCollidedNoclip": true,
+        "updateEncounterCountNoEncounter": true,
+        "isDashButtonPressedAlwaysDash": true,
+        "distancePerFrameSpeed": true
+      },
+      "liveGameState": {
+        "party": {
+          "members": 3,
+          "gold": 0
+        },
+        "player": {
+          "through": false,
+          "encounterCount": 0,
+          "x": 0,
+          "y": 0
+        },
+        "mapId": 0,
+        "encounterEnabled": true
+      },
+      "screenshot": {
+        "ok": true,
+        "file": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\evidence\\mz-cheat-06-runtime-f8-open.png",
+        "bytes": 963839,
+        "sha256": "fbf38a0fbe69c9acd5237fd3f9cd196b253f9557920b1f0bd50a27d6ecace003"
+      }
+    },
+    "runtimeF8Close": {
+      "label": "runtime-close",
+      "calls": [
+        "Input.dispatchKeyEvent rawKeyDown F8",
+        "Input.dispatchKeyEvent keyUp F8"
+      ],
+      "down": {},
+      "up": {},
+      "observed": {
+        "panelOpen": false,
+        "visible": false,
+        "display": "none"
+      }
+    },
+    "afterF8Close": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Going in the caves NTR",
+      "readyState": "complete",
+      "bodyTextLength": 0,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function",
+        "$gameParty": "object",
+        "$gamePlayer": "object",
+        "$gameMap": "object",
+        "$gameSystem": "object"
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+        "title": "Going in the caves NTR"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 1920,
+        "height": 1080,
+        "boxWidth": 1892,
+        "boxHeight": 1052,
+        "frameCount": 325
+      },
+      "injected": {
+        "installedType": "boolean",
+        "installed": true,
+        "panelOpenType": "boolean",
+        "panelOpen": false,
+        "enabledGlobalType": "undefined",
+        "liveGlobalType": "undefined",
+        "windowKeys": [
+          "__gtboxCheatInstalled",
+          "__gtboxCheatPanelOpen",
+          "__gtboxCheatSrc"
+        ],
+        "srcResidualType": "object",
+        "srcResidualIsNull": true
+      },
+      "panel": {
+        "exists": true,
+        "inlineDisplay": "none",
+        "computedDisplay": "none",
+        "visible": false,
+        "headerText": "GTBox 修改器✕",
+        "headerTitle": "GTBox 修改器",
+        "labels": [
+          "无敌",
+          "穿墙",
+          "不遇敌",
+          "始终冲刺"
+        ],
+        "checkboxes": {
+          "god": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noclip": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noEncounter": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "alwaysDash": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          }
+        },
+        "speed": {
+          "exists": true,
+          "checked": false,
+          "value": "2"
+        },
+        "coord": "当前：地图 0  X 0  Y 0",
+        "status": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      "storage": {
+        "key": "gtbox-cheats",
+        "raw": "{\"god\":true,\"noclip\":true,\"noEncounter\":true,\"alwaysDash\":true,\"speed\":2}",
+        "parsed": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "hookInfo": {
+        "gainHp": {
+          "exists": true,
+          "text": "function (value) {\r\n            if (value < 0 && live.god && this.isActor && this.isActor()) return;\r\n            return gainHp.call(this, value);\r\n        }"
+        },
+        "isCollided": {
+          "exists": true,
+          "text": "function (x, y) {\r\n            return live.noclip ? false : base.call(this, x, y);\r\n        }"
+        },
+        "updateEncounterCount": {
+          "exists": true,
+          "text": "function () {\r\n            if (live.noEncounter) return;\r\n            return base.call(this);\r\n        }"
+        },
+        "isDashButtonPressed": {
+          "exists": true,
+          "text": "function () {\r\n            return live.alwaysDash ? true : base.call(this);\r\n        }"
+        },
+        "distancePerFrame": {
+          "exists": true,
+          "text": "function () {\r\n            return base.call(this) * (live.speed > 1 ? live.speed : 1);\r\n        }"
+        }
+      },
+      "hooks": {
+        "gainHpGod": true,
+        "isCollidedNoclip": true,
+        "updateEncounterCountNoEncounter": true,
+        "isDashButtonPressedAlwaysDash": true,
+        "distancePerFrameSpeed": true
+      },
+      "liveGameState": {
+        "party": {
+          "members": 3,
+          "gold": 0
+        },
+        "player": {
+          "through": false,
+          "encounterCount": 0,
+          "x": 0,
+          "y": 0
+        },
+        "mapId": 0,
+        "encounterEnabled": true
+      }
+    },
+    "runtimeF8Reopen": {
+      "label": "runtime-reopen",
+      "calls": [
+        "Input.dispatchKeyEvent rawKeyDown F8",
+        "Input.dispatchKeyEvent keyUp F8"
+      ],
+      "down": {},
+      "up": {},
+      "observed": {
+        "panelOpen": true,
+        "visible": true,
+        "display": "block"
+      }
+    },
+    "runtimeAfterReopen": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Going in the caves NTR",
+      "readyState": "complete",
+      "bodyTextLength": 4184,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function",
+        "$gameParty": "object",
+        "$gamePlayer": "object",
+        "$gameMap": "object",
+        "$gameSystem": "object"
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+        "title": "Going in the caves NTR"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 1920,
+        "height": 1080,
+        "boxWidth": 1892,
+        "boxHeight": 1052,
+        "frameCount": 344
+      },
+      "injected": {
+        "installedType": "boolean",
+        "installed": true,
+        "panelOpenType": "boolean",
+        "panelOpen": true,
+        "enabledGlobalType": "undefined",
+        "liveGlobalType": "undefined",
+        "windowKeys": [
+          "__gtboxCheatInstalled",
+          "__gtboxCheatPanelOpen",
+          "__gtboxCheatSrc"
+        ],
+        "srcResidualType": "object",
+        "srcResidualIsNull": true
+      },
+      "panel": {
+        "exists": true,
+        "inlineDisplay": "block",
+        "computedDisplay": "block",
+        "visible": true,
+        "headerText": "GTBox 修改器\n✕",
+        "headerTitle": "GTBox 修改器",
+        "labels": [
+          "无敌",
+          "穿墙",
+          "不遇敌",
+          "始终冲刺"
+        ],
+        "checkboxes": {
+          "god": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noclip": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noEncounter": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "alwaysDash": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          }
+        },
+        "speed": {
+          "exists": true,
+          "checked": false,
+          "value": "2"
+        },
+        "coord": "当前：地图 0  X 0  Y 0",
+        "status": "",
+        "rect": {
+          "x": 1584,
+          "y": 18,
+          "width": 302,
+          "height": 482
+        }
+      },
+      "storage": {
+        "key": "gtbox-cheats",
+        "raw": "{\"god\":true,\"noclip\":true,\"noEncounter\":true,\"alwaysDash\":true,\"speed\":2}",
+        "parsed": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "hookInfo": {
+        "gainHp": {
+          "exists": true,
+          "text": "function (value) {\r\n            if (value < 0 && live.god && this.isActor && this.isActor()) return;\r\n            return gainHp.call(this, value);\r\n        }"
+        },
+        "isCollided": {
+          "exists": true,
+          "text": "function (x, y) {\r\n            return live.noclip ? false : base.call(this, x, y);\r\n        }"
+        },
+        "updateEncounterCount": {
+          "exists": true,
+          "text": "function () {\r\n            if (live.noEncounter) return;\r\n            return base.call(this);\r\n        }"
+        },
+        "isDashButtonPressed": {
+          "exists": true,
+          "text": "function () {\r\n            return live.alwaysDash ? true : base.call(this);\r\n        }"
+        },
+        "distancePerFrame": {
+          "exists": true,
+          "text": "function () {\r\n            return base.call(this) * (live.speed > 1 ? live.speed : 1);\r\n        }"
+        }
+      },
+      "hooks": {
+        "gainHpGod": true,
+        "isCollidedNoclip": true,
+        "updateEncounterCountNoEncounter": true,
+        "isDashButtonPressedAlwaysDash": true,
+        "distancePerFrameSpeed": true
+      },
+      "liveGameState": {
+        "party": {
+          "members": 3,
+          "gold": 0
+        },
+        "player": {
+          "through": false,
+          "encounterCount": 0,
+          "x": 0,
+          "y": 0
+        },
+        "mapId": 0,
+        "encounterEnabled": true
+      }
+    },
+    "behaviorProbes": {
+      "god": {
+        "patched": true,
+        "activeHpAfter50Damage": 100,
+        "inactiveHpAfter50Damage": 50,
+        "checkboxAfterDisable": false,
+        "checkboxAfterRestore": true,
+        "storageAfterRestore": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "noclip": {
+        "patched": true,
+        "activeCollided": false,
+        "inactiveBaseCollided": true,
+        "checkboxAfterDisable": false,
+        "checkboxAfterRestore": true,
+        "storageAfterRestore": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "noEncounter": {
+        "patched": true,
+        "activeCounterAfterUpdate": 100,
+        "inactiveBaseCounterAfterUpdate": 90,
+        "checkboxAfterDisable": false,
+        "checkboxAfterRestore": true,
+        "storageAfterRestore": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "alwaysDash": {
+        "patched": true,
+        "activeResult": true,
+        "inactiveBaseResult": false,
+        "checkboxAfterDisable": false,
+        "checkboxAfterRestore": true,
+        "storageAfterRestore": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "speed": {
+        "patched": true,
+        "activeDistancePerFrameAtX2": 0.125,
+        "inactiveBaseDistancePerFrameAtX1": 0.0625,
+        "restoredDistancePerFrameAtX2": 0.125,
+        "storageImmediatelyAfterSelectX1": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        },
+        "storageAfterNormalToggleFlush": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        },
+        "selectAfterRestore": "2"
+      },
+      "scope": "Synthetic title-screen prototype probes on fresh plain JS dummy objects; no new game, no save, no movement, no battle, no real actor/player state mutated."
+    },
+    "afterBehaviorProbes": {
+      "href": "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+      "title": "Going in the caves NTR",
+      "readyState": "complete",
+      "bodyTextLength": 4195,
+      "types": {
+        "SceneManager": "function",
+        "Graphics": "function",
+        "nw": "object",
+        "require": "function",
+        "process": "object",
+        "DataManager": "function",
+        "Window_Base": "function",
+        "Bitmap": "function",
+        "$gameParty": "object",
+        "$gamePlayer": "object",
+        "$gameMap": "object",
+        "$gameSystem": "object"
+      },
+      "processVersions": {
+        "nw": "0.48.4",
+        "chromium": "85.0.4183.121",
+        "node": "14.12.0",
+        "v8": "8.5.210.26"
+      },
+      "manifest": {
+        "name": "rmmz-game",
+        "main": "file://H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-cdp\\copies\\cavesntr\\index.html",
+        "title": "Going in the caves NTR"
+      },
+      "sceneClass": "Scene_Title",
+      "graphics": {
+        "width": 1920,
+        "height": 1080,
+        "boxWidth": 1892,
+        "boxHeight": 1052,
+        "frameCount": 345
+      },
+      "injected": {
+        "installedType": "boolean",
+        "installed": true,
+        "panelOpenType": "boolean",
+        "panelOpen": true,
+        "enabledGlobalType": "undefined",
+        "liveGlobalType": "undefined",
+        "windowKeys": [
+          "__gtboxCheatInstalled",
+          "__gtboxCheatPanelOpen",
+          "__gtboxCheatSrc"
+        ],
+        "srcResidualType": "object",
+        "srcResidualIsNull": true
+      },
+      "panel": {
+        "exists": true,
+        "inlineDisplay": "block",
+        "computedDisplay": "block",
+        "visible": true,
+        "headerText": "GTBox 修改器\n✕",
+        "headerTitle": "GTBox 修改器",
+        "labels": [
+          "无敌",
+          "穿墙",
+          "不遇敌",
+          "始终冲刺"
+        ],
+        "checkboxes": {
+          "god": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noclip": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "noEncounter": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          },
+          "alwaysDash": {
+            "exists": true,
+            "checked": true,
+            "value": "on"
+          }
+        },
+        "speed": {
+          "exists": true,
+          "checked": false,
+          "value": "2"
+        },
+        "coord": "当前：地图 0  X 0  Y 0",
+        "status": "god = true",
+        "rect": {
+          "x": 1584,
+          "y": 18,
+          "width": 302,
+          "height": 484
+        }
+      },
+      "storage": {
+        "key": "gtbox-cheats",
+        "raw": "{\"god\":true,\"noclip\":true,\"noEncounter\":true,\"alwaysDash\":true,\"speed\":2}",
+        "parsed": {
+          "god": true,
+          "noclip": true,
+          "noEncounter": true,
+          "alwaysDash": true,
+          "speed": 2
+        }
+      },
+      "hookInfo": {
+        "gainHp": {
+          "exists": true,
+          "text": "function (value) {\r\n            if (value < 0 && live.god && this.isActor && this.isActor()) return;\r\n            return gainHp.call(this, value);\r\n        }"
+        },
+        "isCollided": {
+          "exists": true,
+          "text": "function (x, y) {\r\n            return live.noclip ? false : base.call(this, x, y);\r\n        }"
+        },
+        "updateEncounterCount": {
+          "exists": true,
+          "text": "function () {\r\n            if (live.noEncounter) return;\r\n            return base.call(this);\r\n        }"
+        },
+        "isDashButtonPressed": {
+          "exists": true,
+          "text": "function () {\r\n            return live.alwaysDash ? true : base.call(this);\r\n        }"
+        },
+        "distancePerFrame": {
+          "exists": true,
+          "text": "function () {\r\n            return base.call(this) * (live.speed > 1 ? live.speed : 1);\r\n        }"
+        }
+      },
+      "hooks": {
+        "gainHpGod": true,
+        "isCollidedNoclip": true,
+        "updateEncounterCountNoEncounter": true,
+        "isDashButtonPressedAlwaysDash": true,
+        "distancePerFrameSpeed": true
+      },
+      "liveGameState": {
+        "party": {
+          "members": 3,
+          "gold": 0
+        },
+        "player": {
+          "through": false,
+          "encounterCount": 0,
+          "x": 0,
+          "y": 0
+        },
+        "mapId": 0,
+        "encounterEnabled": true
+      }
+    }
+  },
+  "errors": [],
+  "finishedAt": "2026-12-26T21:06:53.614Z"
+}

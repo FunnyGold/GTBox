@@ -51,6 +51,12 @@ public static partial class SelfTest
         Check("作弊插件：战斗与地图传送", js.Contains("gtb-battlewin") && js.Contains("processVictory") &&
                                      js.Contains("gtb-battleescape") && js.Contains("processEscape") &&
                                      js.Contains("$dataMapInfos") && js.Contains("fillMaps"), "battle/map");
+        var speedAt = js.IndexOf("gtb-speed').onchange", StringComparison.Ordinal);
+        var speedBlock = speedAt >= 0 ? js.Substring(speedAt, Math.Min(420, js.Length - speedAt)) : "";
+        var speedWrite = speedBlock.IndexOf("live.speed =", StringComparison.Ordinal);
+        var speedPersist = speedBlock.IndexOf("persist();", StringComparison.Ordinal);
+        Check("作弊插件：移速先更新live再持久化（切回×1不回滚成旧值）",
+            speedWrite >= 0 && speedPersist > speedWrite, $"write={speedWrite} persist={speedPersist}");
 
         // 更新配置：重新安装应覆盖，且不重复注册
         var options2 = new CheatOptions { Noclip = true };

@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-27T05:01:01.0616351+08:00",
+  "generator": "audit-only harness -> GTBox.Core.dll MvMzCheats.BuildInlineScript(CheatOptions)",
+  "api": "public static string BuildInlineScript(CheatOptions? o = null)",
+  "coreAssembly": {
+    "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\harness\\out\\GTBox.Core.dll",
+    "assemblyName": "GTBox.Core",
+    "assemblyVersion": "1.87.91.0",
+    "fileVersion": "1.87.91.0",
+    "informationalVersion": "1.87.91+5abef4d2d1fdd5b3c748dcc3a82bf189ef00c12c",
+    "sha256": "7da9c4bd5bb073575abfb2c7868d121793ff6ffa0aca4afa26a2b360e1fb52e0"
+  },
+  "options": {
+    "GodMode": true,
+    "Noclip": true,
+    "NoEncounter": true,
+    "AlwaysDash": true,
+    "SpeedMultiplier": 2,
+    "InGamePanel": true,
+    "Hotkey": "F8"
+  },
+  "optionsSummary": "无敌、穿墙、不遇敌、始终冲刺、移速×2、面板 F8",
+  "payloadPath": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r129-mz-cheat\\payload\\mz-cheat-inline.js",
+  "payloadBytesUtf8": 17560,
+  "payloadChars": 17084,
+  "payloadSha256": "d32e73806c1ec9584deaf5ca7c3d1068ffeef7adbeff83f6c964fdb172869920",
+  "expectedCfg": "{ god: true, noclip: true, noEncounter: true, alwaysDash: true, speed: 2, panel: true, hotkey: 'F8' }",
+  "embeddedCfgExact": true,
+  "exposesInjectedGuard": true,
+  "exposesPanelOpenMarker": true,
+  "exposesEnabledOrLiveGlobal": false,
+  "usesUnsafeRuntimeOnlyPrototypeHooks": true,
+  "hasBom": false
+}

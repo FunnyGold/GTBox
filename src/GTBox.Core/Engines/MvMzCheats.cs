@@ -467,8 +467,9 @@ public static class MvMzCheats
             box.onchange = function () { live[k] = box.checked; persist(); setStatus(k + ' = ' + box.checked); };
         });
         document.getElementById('gtb-speed').onchange = function (e) {
-            persist();
             live.speed = parseFloat(e.target.value) || 1;
+            // 先更新 live.speed 再持久化：此前顺序反了，切回 ×1 时 localStorage 仍写旧 ×2，重开面板会回滚。
+            persist();
             setStatus('移速 ×' + live.speed);
         };
         document.getElementById('gtb-swset').onclick = function () {
