@@ -17,3 +17,10 @@
 
 ## 产物
 - 版本1.87.88（本地，未push/未Release/未签名）；补丁文件见git diff；测试证据audit `r124-embed-debug`；详细文档见补记/P0。
+
+
+## 最终验收补记
+- publish.ps1 干净提交26d534ea构建通过；Setup/zip生成；安装到H后 `ProductVersion=1.87.88+26d534ea71838a263df946d7c28cfd17915861d7`；H1.87.88完整selftest **1614/1614 PASS**（比1.87.87+1新增窗口缺失宽限断言）；未push/未Release/未签名。
+- 最终已安装H1.87.88隔离真实GUI（BrokenSky审计副本；GTBOX_DATA_DIR/APPDATA/TEMP/USERPROFILE全部audit）：23:15:06点击运行→嵌入确认；日志23:15:18宽高比4.000→1.778，23:15:21 `游戏窗口句柄失效：已重找 HWND=0x110A66 并重新嵌入` + `启动等待：游戏窗口被引擎替换，已按同一PID重找并重新嵌入`，23:15:22 `启动加载完成：宿主已显示（[VN] BrokenSky-V0.7.1-win，窗口1280×860 DIP，位置320,110）`；加载窗消失，宿主+覆盖层窗存在，BrokenSky PID21828 Responding=True；随后仅精确清理自启PID。日志audit `r124-embed-debug\\broken-after-gui-H188.log`。
+- Debug补丁构建0错；先期补丁Debug版同路径BrokenSky成功与Godot Going Flat成功（23:02:14嵌入→23:02:24宿主显示，无失败）日志 `broken-after-gui.log`/`godot-after-gui.log`。
+- 已知边界：Not every Godot/RenPy error is this race；若游戏进程真退出/独占全屏/加密PCK无法准备覆盖包/被安全软件终止，仍会按原逻辑失败并显示原因；其它新导入游戏未逐款实测；截图OCR不能可靠读GPU嵌入内容，以日志+子窗标题+进程状态为证据。
