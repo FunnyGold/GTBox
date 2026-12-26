@@ -157,14 +157,26 @@ public sealed partial class MainViewModel
         if (ReferenceEquals(SelectedGame, game)) StatusText = "嵌入模式（GTBox 窗口内运行 + 运行时注入）：" + game.DisplayTitle;
     }
 
-    /// <summary>Round109 运行方式2「启动游戏后附加运行」：仅 Electron CdPAttach——GTBox 启动独立窗口 + CDP 注入 + Topmost [GT] 工具栏。</summary>
+    /// <summary>
+    /// Round109 运行方式2「启动游戏后附加运行」：Electron CdPAttach，以及 G2.2 实验路径 MV/MZ 原 exe（NW.js）——
+    /// GTBox 启动独立窗口 + 本机回环 CDP 注入 + Topmost [GT] 工具栏；嵌入模式默认不变。
+    /// </summary>
     public async Task LaunchAndAttachAsync(GameEntry game)
     {
         if (game is null || Busy) return;
         var plan = RuntimeHostPlanner.Plan(game);
-        if (plan.Mode != RuntimeHostMode.CdPAttach)
+        var isMvMz = ElectronRuntimeSession.IsMvMzEngine(game);
+        var isMz = string.Equals(game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
+        var exeExists = !string.IsNullOrWhiteSpace(game.ExePath) && System.IO.File.Exists(game.ExePath);
+        var allowed = plan.Mode == RuntimeHostMode.CdPAttach
+            || (isMz && plan.Mode == RuntimeHostMode.StaticHttp && exeExists);
+        if (!allowed)
         {
-            Ui.Info("该引擎不支持由 GTBox 独立启动后通过 CDP/运行时附加注入；请选择嵌入模式或仅打开游戏。");
+            Ui.Info(isMvMz
+                ? (isMz ? "MZ 实验路径不可用：" : "MV 原 exe CDP 附加路径尚未验证（先只开放 MZ）；")
+                  + (!isMz ? "" : !plan.Supported ? plan.Reason : !exeExists ? "找不到游戏可执行文件，无法由 GTBox 启动原 exe 后附加" : "当前运行规划不是本地静态服务")
+                  + "\n\n请选择嵌入模式或仅打开游戏；本次未启动、未结束、未改动任何游戏进程。"
+                : "该引擎不支持由 GTBox 独立启动后通过 CDP/运行时附加注入；请选择嵌入模式或仅打开游戏。");
             return;
         }
         if (!await SelectGameForRunAsync(game)) return;
@@ -172,7 +184,9 @@ public sealed partial class MainViewModel
         if (existing is not null)
         {
             existing.Activate();
-            StatusText = $"Electron 悬浮工具栏：{game.DisplayTitle}（已打开）";
+            StatusText = isMvMz
+                ? $"MV/MZ 原窗口 · CDP 注入（实验）：{game.DisplayTitle}（已打开）"
+                : $"Electron 悬浮工具栏：{game.DisplayTitle}（已打开）";
             return;
         }
         var project = Project;
@@ -184,9 +198,11 @@ public sealed partial class MainViewModel
             project = await Task.Run(() => ProjectStore.Load(game.Id));
             if (!ReferenceEquals(SelectedGame, game)) return;
         }
-        var electron = new ElectronHostController(game, project);
-        electron.Start();
-        StatusText = $"启动游戏后附加运行（GTBox 启动独立窗口 + CDP 运行时注入）：{game.DisplayTitle}";
+        var host = new ElectronHostController(game, project);
+        host.Start();
+        StatusText = isMvMz
+            ? $"启动游戏后附加运行（MV/MZ 原窗口 · CDP 注入，实验；GTBox 启动原 exe + 本机回环调试端口）：{game.DisplayTitle}"
+            : $"启动游戏后附加运行（GTBox 启动独立窗口 + CDP 运行时注入）：{game.DisplayTitle}";
     }
 
     /// <summary>Round109「仅打开游戏（无注入）」：先安全断开同游戏 GTBox 注入宿主/工具栏（绝不杀外部游戏），再复用现有普通启动路径（RunInJapanese/工作目录/去ELECTRON_RUN_AS_NODE，不带调试参数）。</summary>

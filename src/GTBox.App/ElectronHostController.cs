@@ -12,12 +12,16 @@ namespace GTBox.App;
 
 /// <summary>
 /// Electron/CDP 运行时宿主控制器（无 Window/XAML）：持有 ElectronRuntimeSession 与从零新前端的 ConstructivistHostOverlayWindow。
-/// 游戏仍是独立 Electron 窗口；覆盖层只提供统一的悬浮按钮、三页签、状态/动作与危险确认。
+/// 游戏仍是独立窗口（Electron，或 G2.2 实验路径的 MV/MZ 原 exe 带本机回环 CDP 端口）；
+/// 覆盖层只提供统一的悬浮按钮、三页签、状态/动作与危险确认，不嵌入、不改游戏文件。
 /// </summary>
 public sealed class ElectronHostController
 {
     private const int MaxLogChars = 12000;
     private readonly GameEntry _game;
+    private readonly bool _isMvMz;
+    private readonly string _engineName;
+    private readonly string _channelLabel;
     private readonly RuntimeDictionary _dict;
     private readonly ElectronWindowAnchor _anchor;
     private readonly ConstructivistHostOverlayWindow _overlay;
@@ -50,7 +54,7 @@ public sealed class ElectronHostController
     private bool _overlayClosed;
     private bool _started;
 
-    /// <summary>当前打开的 Electron 悬浮宿主（与 RuntimeHostWindow.OpenWindows 同思路：同一游戏只开一个）。</summary>
+    /// <summary>当前打开的 Electron / MV/MZ（实验）悬浮宿主（与 RuntimeHostWindow.OpenWindows 同思路：同一游戏只开一个）。</summary>
     public static readonly List<ElectronHostController> OpenHosts = new();
 
     public GameEntry Game => _game;
@@ -62,6 +66,9 @@ public sealed class ElectronHostController
         string? attachPageUrl = null, string? attachTargetId = null)
     {
         _game = game;
+        _isMvMz = ElectronRuntimeSession.IsMvMzEngine(game);
+        _engineName = _isMvMz ? "MV/MZ" : "Electron";
+        _channelLabel = _isMvMz ? "MV/MZ 原窗口 · CDP 注入（实验）" : "Electron";
         _adoptExisting = attachExistingPid > 0 || attachExistingPort != 0 || !string.IsNullOrWhiteSpace(attachPageUrl);
         _attachConfigValid = attachExistingPid > 0 && attachExistingPort is >= 1 and <= 65535 && !string.IsNullOrWhiteSpace(attachPageUrl);
         _attachPid = _adoptExisting ? attachExistingPid : 0;
@@ -76,7 +83,11 @@ public sealed class ElectronHostController
             _anchor,
             game.Id,
             game.DisplayTitle,
-            _adoptExisting ? "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）" : "Electron 独立窗口 · CDP 附加（不改游戏文件）",
+            _adoptExisting
+                ? (_isMvMz
+                    ? "显式附加已运行 MV/MZ 原窗口 · CDP 注入（实验）（不嵌入/不启动/不改游戏文件）"
+                    : "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）")
+                : (_isMvMz ? "MV/MZ 原窗口 · CDP 注入（实验）" : "Electron 独立窗口 · CDP 附加（不改游戏文件）"),
             BuildActions, OverlaySummary, OverlayDetails, () => _log,
             OverlayDiagnostics, OverlayCheatText);
         _overlay.Closed += OnOverlayClosed;
@@ -111,7 +122,7 @@ public sealed class ElectronHostController
             ElectronRuntimeSession? session = null;
             if (_adoptExisting)
             {
-                Log($"显式附加已运行 Electron：PID {_attachPid}，端口 {_attachPort}（只连接本地调试端口注入；不嵌入、不启动、不写回）");
+                Log($"显式附加已运行 {_engineName}：PID {_attachPid}，端口 {_attachPort}（只连接本地调试端口注入；不嵌入、不启动、不写回）");
                 Process? existing = null;
                 try
                 {
@@ -139,7 +150,7 @@ public sealed class ElectronHostController
                         Log("附加失败：" + ex.Message);
                         try { _overlay.ShowToast("附加失败：" + ex.Message, true); } catch { }
                         try { _overlay.SetEngineLabel("显式附加失败：未连接 CDP（详见日志或关闭工具栏）"); } catch { }
-                        try { GTBox.Core.Log.Warn($"显式附加已运行 Electron 失败：{_game.DisplayTitle}（PID {_attachPid}，端口 {_attachPort}）：{ex.Message}"); } catch { }
+                        try { GTBox.Core.Log.Warn($"显式附加已运行 {_engineName} 失败：{_game.DisplayTitle}（PID {_attachPid}，端口 {_attachPort}）：{ex.Message}"); } catch { }
                     }
                     return;
                 }
@@ -153,7 +164,7 @@ public sealed class ElectronHostController
                 _anchor.Bind(session.ProcessId, () => session.HasExited, () => session.MainWindowHandle);
                 if (_closed) return;
                 Log($"已显式附加：{_pageUrl}（PID {session.ProcessId}，端口 {_attachPort}）");
-                try { GTBox.Core.Log.Info($"显式附加已运行 Electron：{_game.DisplayTitle}（PID {session.ProcessId}，端口 {_attachPort}，页面 {_pageUrl}）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。"); } catch { }
+                try { GTBox.Core.Log.Info($"显式附加已运行 {_engineName}：{_game.DisplayTitle}（PID {session.ProcessId}，端口 {_attachPort}，页面 {_pageUrl}）；仅连接本地 CDP 注入运行时译文，不嵌入/不启动/不写回，断开附加不结束游戏。"); } catch { }
                 goto Injection;
             }
             Log("启动游戏并等待调试端口…");
@@ -169,7 +180,7 @@ public sealed class ElectronHostController
                 {
                     _startFailed = true;
                     Log("附加失败：" + ex.Message);
-                    try { _overlay.SetEngineLabel("Electron 启动/附加失败：未建立 CDP 连接（详见日志或关闭工具栏）"); } catch { }
+                    try { _overlay.SetEngineLabel(LaunchFailedLabel()); } catch { }
                 }
                 return;
             }
@@ -222,7 +233,7 @@ public sealed class ElectronHostController
                 if (_session is null)
                 {
                     _startFailed = true;
-                    try { _overlay.SetEngineLabel(_adoptExisting ? "显式附加失败：未连接 CDP（详见日志或关闭工具栏）" : "Electron 启动/附加失败：未建立 CDP 连接（详见日志或关闭工具栏）"); } catch { }
+                    try { _overlay.SetEngineLabel(_adoptExisting ? "显式附加失败：未连接 CDP（详见日志或关闭工具栏）" : LaunchFailedLabel()); } catch { }
                 }
                 Log("启动失败：" + ex.Message);
             }
@@ -475,7 +486,7 @@ public sealed class ElectronHostController
         CloseOverlaySafely();
     }
 
-    /// <summary>Round109：仅打开游戏前断开此 GTBox Electron 注入宿主/覆盖层，绝不结束已有游戏进程（含 GTBox 启动/外部实例）。</summary>
+    /// <summary>Round109：仅打开游戏前断开此 GTBox Electron / MV/MZ（实验）注入宿主/覆盖层，绝不结束已有游戏进程（含 GTBox 启动/外部实例）。</summary>
     public async Task CloseForNormalLaunchAsync()
     {
         try
@@ -504,7 +515,7 @@ public sealed class ElectronHostController
         OpenHosts.Remove(this);
         try { Closed?.Invoke(this, EventArgs.Empty); } catch { }
         // 覆盖层关闭（游戏自行退出/结束游戏/关闭工具栏/标题栏关闭）后把 GTBox 主界面还原并带回前台；
-        // Electron 窗口退出后系统会把焦点交给其他程序，若不主动还原，主窗会留在后台像“关不掉”。
+        // 独立游戏窗口退出后系统会把焦点交给其他程序，若不主动还原，主窗会留在后台像“关不掉”。
         try { NativeHostWindow.ReturnShellToFront(_overlay); } catch { }
 
         // 覆盖层关闭（包括游戏自行退出导致的关闭）：若还有会话，只断开 CDP，不结束游戏进程。
@@ -619,10 +630,16 @@ public sealed class ElectronHostController
     {
         if (_ending) return "正在关闭";
         if (_startFailed) return "附加失败，详见状态页日志";
-        if (_session is null) return _starting ? (_adoptExisting ? "正在连接已运行 Electron 调试端口" : "正在启动游戏并等待 CDP 附加") : "游戏尚未附加";
+        if (_session is null) return _starting ? (_adoptExisting ? $"正在连接已运行 {_engineName} 调试端口" : "正在启动游戏并等待 CDP 附加") : "游戏尚未附加";
         if (_actionBusy) return "正在处理上一个操作";
         return "当前不可用";
     }
+
+    /// <summary>启动/附加失败时的引擎标签：Electron 保持原文，MV/MZ 明确是实验路径并提示可回退。</summary>
+    private string LaunchFailedLabel()
+        => _isMvMz
+            ? "MV/MZ 原窗口 · CDP 注入（实验）失败：未建立 CDP 连接。若旧版 NW.js 不支持调试端口，请关闭工具栏后改用「嵌入模式」或「仅打开游戏」（详见日志）"
+            : "Electron 启动/附加失败：未建立 CDP 连接（详见日志或关闭工具栏）";
 
     private string OverlaySummary()
     {
@@ -630,7 +647,9 @@ public sealed class ElectronHostController
         if (_startFailed) return "附加失败";
         if (_starting)
             return _session is null
-                ? (_adoptExisting ? "正在连接已运行 Electron 的调试端口…" : "正在启动 Electron 游戏并等待调试端口…")
+                ? (_adoptExisting
+                    ? $"正在连接已运行 {_engineName} 的调试端口…"
+                    : (_isMvMz ? "正在启动 MV/MZ 原窗口并等待本机回环调试端口…" : "正在启动 Electron 游戏并等待调试端口…"))
                 : (_dict.Count == 0 ? "已附加 · 正在读取统计…" : "已附加 · 正在注入运行时翻译…");
         if (_injectionFailed) return "已附加 · 注入失败";
         if (_dict.Count == 0) return "已附加 · 未加载译文（先只附加）";
@@ -642,18 +661,26 @@ public sealed class ElectronHostController
     {
         var sb = new StringBuilder();
         sb.AppendLine($"引擎：{_game.EngineName}（{_game.EngineId}）");
-        sb.AppendLine(_adoptExisting
-            ? "宿主：Electron 独立窗口 · 显式附加已运行实例（CDP 注入，不嵌入/不启动/不写回）"
-            : "宿主：Electron 独立窗口 · CDP 附加注入（不改游戏文件）");
+        sb.AppendLine(_isMvMz
+            ? (_adoptExisting
+                ? "宿主：MV/MZ 原窗口 · CDP 注入（实验）· 显式附加已运行实例（不嵌入/不启动/不写回）"
+                : "宿主：MV/MZ 原窗口 · CDP 注入（实验）· 由 GTBox 启动原 exe 并附带本机回环调试端口（不嵌入/不改游戏文件）")
+            : (_adoptExisting
+                ? "宿主：Electron 独立窗口 · 显式附加已运行实例（CDP 注入，不嵌入/不启动/不写回）"
+                : "宿主：Electron 独立窗口 · CDP 附加注入（不改游戏文件）"));
         sb.AppendLine("状态：" + OverlaySummary());
         sb.AppendLine("最后错误：" + (string.IsNullOrWhiteSpace(_lastError) ? "无" : _lastError));
         sb.AppendLine("端口：" + (_port > 0 ? _port.ToString() : "—"));
         sb.AppendLine("页面：" + (string.IsNullOrWhiteSpace(_pageUrl) ? "—" : _pageUrl));
         sb.AppendLine($"词典：{_dict.Count:N0} 条 · 运行时翻译：{(_dict.Count == 0 ? "无可用译文" : (_injected ? (_translationEnabled ? "开" : "关") : "未就绪"))}");
         sb.AppendLine("能力：运行 ✓ · 翻译 " + (_dict.Count > 0 ? "✓" : "—") + " · 截图 ✓ · 修改器 — · 实时地图 —");
-        sb.AppendLine(_adoptExisting
-            ? "提示：显式附加仅连接已运行 Electron 的 --remote-debugging-port 本地调试端口注入运行时译文（可开关）；不嵌入、不改文件、不启动新进程；断开附加不会结束游戏。日区启动仅对 GTBox 新建进程生效，附加不适用。"
-            : "提示：仅支持由 GTBox 启动的实例；已有游戏实例请先退出，且游戏需支持 --remote-debugging-port。");
+        sb.AppendLine(_isMvMz
+            ? (_adoptExisting
+                ? "提示：显式附加仅连接已运行 MV/MZ 原窗口的 --remote-debugging-port 本机回环调试端口注入运行时译文（可开关）；不嵌入、不改文件、不启动新进程；断开附加不会结束游戏。"
+                : "提示：MV/MZ 实验路径——由 GTBox 启动原 exe 并附带 --remote-debugging-port 与 --remote-debugging-address=127.0.0.1，通过 CDP 注入运行时译文（可开关）；仅接受本机 127.0.0.1 的 http 页面、游戏目录内的 file 页面或 chrome-extension://…/index.html。若旧版 NW.js 不支持这些端口参数会明确失败（并结束本次 GTBox 启动的进程），请改用「嵌入模式」或「仅打开游戏」。")
+            : (_adoptExisting
+                ? "提示：显式附加仅连接已运行 Electron 的 --remote-debugging-port 本地调试端口注入运行时译文（可开关）；不嵌入、不改文件、不启动新进程；断开附加不会结束游戏。日区启动仅对 GTBox 新建进程生效，附加不适用。"
+                : "提示：仅支持由 GTBox 启动的实例；已有游戏实例请先退出，且游戏需支持 --remote-debugging-port。"));
         sb.AppendLine("统计：" + (string.IsNullOrWhiteSpace(_stats) ? "暂无" : _stats));
         if (_parsedStats is not null)
         {
@@ -675,7 +702,9 @@ public sealed class ElectronHostController
     private string OverlayDiagnostics()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("GTBox Electron 悬浮工具栏 · 诊断信息");
+        sb.AppendLine(_isMvMz
+            ? "GTBox MV/MZ 原窗口 · CDP 注入（实验）· 悬浮工具栏诊断信息"
+            : "GTBox Electron 悬浮工具栏 · 诊断信息");
         sb.AppendLine("时间：" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         sb.AppendLine("版本：" + (System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "?"));
         sb.AppendLine("游戏：" + _game.DisplayTitle + " / " + _game.Id);
@@ -687,9 +716,9 @@ public sealed class ElectronHostController
 
     private string OverlayCheatText()
     {
-        return "Electron 通道当前只提供运行时翻译、统计、截图与诊断，未接入修改器或实时地图。\n\n" +
+        return _channelLabel + " 通道当前只提供运行时翻译、统计、截图与诊断，未接入修改器或实时地图。\n\n" +
                (_adoptExisting
-                   ? "这里的翻译通过 CDP 注入到显式附加的已运行 Electron 窗口（--remote-debugging-port），不改写游戏文件，断开附加不会结束游戏。"
+                   ? $"这里的翻译通过 CDP 注入到显式附加的已运行 {_engineName} 窗口（--remote-debugging-port），不改写游戏文件，断开附加不会结束游戏。"
                    : "这里的翻译通过 CDP 注入到由 GTBox 启动的游戏窗口，不改写游戏文件。");
     }
 }

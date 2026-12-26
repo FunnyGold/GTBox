@@ -18,10 +18,23 @@ public static class RunModeChoices
         string embedReason = !plan.Supported ? plan.Reason
             : plan.Mode == RuntimeHostMode.CdPAttach ? "Electron 独立窗口引擎不支持嵌入 GTBox 窗口；请选择「启动游戏后附加运行」或「仅打开游戏」"
             : "";
-        bool attachLaunchEnabled = plan.Mode == RuntimeHostMode.CdPAttach;
-        string launchAttachReason = !plan.Supported ? plan.Reason
+        // G2.2 实验路径：先只开放 MZ 原 exe（NW.js）由 GTBox 带本机回环调试端口启动后走 CDP 附加；默认仍是嵌入模式。
+        // MV 的 LocalStorage 存档受浏览器配置目录影响，待单独验证存档兼容前不随 MZ 一起开放。
+        bool isMvMz = ElectronRuntimeSession.IsMvMzEngine(game);
+        bool isMz = string.Equals(game?.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
+        bool mzExperimentalAttach = isMz && plan.Mode == RuntimeHostMode.StaticHttp && exeExists;
+        bool attachLaunchEnabled = plan.Mode == RuntimeHostMode.CdPAttach || mzExperimentalAttach;
+        string launchAttachReason = attachLaunchEnabled ? ""
+            : isMvMz && plan.Mode == RuntimeHostMode.StaticHttp && !exeExists
+                ? "找不到游戏可执行文件，无法由 GTBox 启动原 exe 后附加；可改用嵌入模式或仅打开游戏"
+            : isMvMz && !isMz && plan.Mode == RuntimeHostMode.StaticHttp
+                ? "MV 原 exe 的 CDP 附加路径尚未验证（存档可能受浏览器配置目录影响），当前先只开放 MZ；请选择嵌入模式或仅打开游戏"
+            : !plan.Supported ? plan.Reason
             : plan.Mode != RuntimeHostMode.CdPAttach ? "该引擎不支持由 GTBox 独立启动后通过 CDP/运行时附加注入；请选择嵌入模式或仅打开游戏"
             : "";
+        string launchAttachDescription = isMz
+            ? "实验路径（MZ）：由 GTBox 启动原 exe 并附带本机回环 CDP 端口，再注入运行时翻译（不改游戏文件）；使用 GTBox 数据目录下的独立浏览器配置，不写游戏备份。仅适用于支持 Chromium 调试端口的 NW.js；若旧版 NW.js 不支持这些端口参数会明确失败，可改用嵌入模式或仅打开游戏。"
+            : "由 GTBox 启动独立游戏窗口，再通过 CDP/运行时附加注入；Electron 会显示始终置顶的 [GT] 工具栏。";
         bool openOnlyEnabled = exeExists;
         string openOnlyReason = exeExists ? "" : "找不到游戏可执行文件，无法普通启动；若引擎支持可改用嵌入模式";
         bool attachExistingEnabled = plan.Mode == RuntimeHostMode.CdPAttach || NativeEmbedSession.SupportsExplicitAttach(plan.Mode);
@@ -31,7 +44,7 @@ public static class RunModeChoices
         return new[]
         {
             new RunModeChoice(GameRunMode.Embed, "嵌入模式", "在 GTBox 窗口内运行游戏并做运行时注入；不写回游戏文件。", embedEnabled, embedReason),
-            new RunModeChoice(GameRunMode.LaunchAttach, "启动游戏后附加运行", "由 GTBox 启动独立游戏窗口，再通过 CDP/运行时附加注入；Electron 会显示始终置顶的 [GT] 工具栏。", attachLaunchEnabled, launchAttachReason),
+            new RunModeChoice(GameRunMode.LaunchAttach, "启动游戏后附加运行", launchAttachDescription, attachLaunchEnabled, launchAttachReason),
             new RunModeChoice(GameRunMode.OpenOnly, "仅打开游戏（无注入）", "普通启动游戏，不带调试/注入参数，不建宿主、不显示工具栏、不改游戏文件。", openOnlyEnabled, openOnlyReason),
             new RunModeChoice(GameRunMode.AttachExisting, "附加到已打开的游戏…", "只接管已经运行的同款游戏（带调试端口的 Electron / 原生窗口），不重启、不结束原游戏；未检测到实例时明确提示，不自动启动。", attachExistingEnabled, attachReason)
         };

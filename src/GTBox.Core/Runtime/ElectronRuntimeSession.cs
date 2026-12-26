@@ -29,6 +29,54 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
     /// <summary>纯决策：只有非既有进程且调用方要求 killGame 时才允许结束进程；AdoptedExisting 永远 false。</summary>
     public static bool ShouldKillOnStop(bool adoptedExisting, bool killGame) => !adoptedExisting && killGame;
 
+    /// <summary>MV/MZ：原版 exe 是 NW.js（Chromium）外壳，可由 GTBox 带本机回环调试端口启动后走 CDP 附加（实验路径）。</summary>
+    public static bool IsMvMzEngine(GameEntry? game)
+    {
+        var engine = (game?.EngineId ?? "").Trim().ToLowerInvariant();
+        return engine is "mv" or "mz";
+    }
+
+    /// <summary>
+    /// MZ 原 exe（NW.js）实验路径的独立浏览器配置目录。NW.js 在没有有效默认配置目录时会直接崩溃
+    /// （实测 Chromium85：FATAL variations_service，仅 --remote-debugging-port 且隔离环境时）；放到 GTBox 数据目录，
+    /// 不往游戏文件夹写备份/配置。MZ 的存档位于游戏 save 目录，不受浏览器配置目录影响。
+    /// </summary>
+    public static string GetNwUserDataDir(GameEntry game) =>
+        Path.Combine(AppPaths.DataDir, "nw-cdp", game.Id);
+
+    /// <summary>
+    /// MV/MZ 页面 target 选择：仅接受本机回环 http://127.0.0.1、位于游戏 RootDir 内的 file://，或 chrome-extension://…/index.html；
+    /// devtools/about/background/扩展 service worker 等一律跳过。Electron 不走此校验。
+    /// </summary>
+    public static bool IsMvMzAttachPageTarget(string? pageUrl, string? gameRootDir)
+    {
+        if (string.IsNullOrWhiteSpace(pageUrl) || !Uri.TryCreate(pageUrl, UriKind.Absolute, out var page)) return false;
+        if (page.Scheme.Equals(Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase))
+            return string.Equals(page.Host, "127.0.0.1", StringComparison.Ordinal);
+        if (page.Scheme.Equals(Uri.UriSchemeFile, StringComparison.OrdinalIgnoreCase))
+        {
+            if (string.IsNullOrWhiteSpace(gameRootDir)) return false;
+            try
+            {
+                var full = Path.GetFullPath(page.LocalPath);
+                var root = Path.GetFullPath(gameRootDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                return full.StartsWith(root, StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
+        if (page.Scheme.Equals("chrome-extension", StringComparison.OrdinalIgnoreCase))
+            return !string.IsNullOrWhiteSpace(page.Host) && page.AbsolutePath.EndsWith("/index.html", StringComparison.OrdinalIgnoreCase);
+        return false;
+    }
+
+    /// <summary>MV/MZ：只连接本机回环、端口与本次启动一致的调试 WebSocket，避免被其它调试端点冒充。</summary>
+    public static bool IsMvMzDebuggerWebSocket(string? wsUrl, int port)
+    {
+        if (port < 1 || port > 65535) return false;
+        if (!Uri.TryCreate(wsUrl, UriKind.Absolute, out var ws) || !ws.Scheme.Equals("ws", StringComparison.OrdinalIgnoreCase)) return false;
+        return ElectronAttachDiscovery.IsLoopbackHost(ws.Host) && ws.Port == port;
+    }
+
     /// <summary>只读观察面：进程是否已经退出；进程对象已释放/异常时按已退出处理。</summary>
     public bool HasExited
     {
@@ -74,8 +122,14 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
     /// </summary>
     public static ProcessStartInfo BuildStartInfo(GameEntry game, int port)
     {
-        var args = $"--remote-debugging-port={port}";
-        if (game.RunInJapanese)
+        var isMvMz = IsMvMzEngine(game);
+        // MV/MZ（NW.js 原 exe）只开放本机回环调试端口，并使用 GTBox 数据目录下的独立浏览器配置目录。
+        // 实测 Chromium85 在无有效默认配置目录时会 FATAL（variations_service），必须给 --user-data-dir；
+        // 该目录只影响浏览器缓存/网页设置，不动游戏 save。不默认加 --no-sandbox。Electron 参数与日区逻辑不变。
+        var args = isMvMz
+            ? $"--remote-debugging-port={port} --remote-debugging-address=127.0.0.1 --user-data-dir=\"{GetNwUserDataDir(game)}\""
+            : $"--remote-debugging-port={port}";
+        if (!isMvMz && game.RunInJapanese)
         {
             var support = OwnLocaleSupport.Evaluate(game);
             if (!support.Supported || support.Capability != OwnLocaleCapability.ElectronLanguageArgs)
@@ -93,6 +147,8 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         };
         // 本机环境可能继承了 ELECTRON_RUN_AS_NODE：会让 Electron 以 Node 模式启动（窗口都不出来）
         psi.EnvironmentVariables.Remove("ELECTRON_RUN_AS_NODE");
+        // NW.js 同理会把 NW_JS_AS_NODE 当作纯 Node 模式，窗口与调试端口都不会出来。
+        psi.EnvironmentVariables.Remove("NW_JS_AS_NODE");
         return psi;
     }
 
@@ -104,8 +160,14 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
 
         var useLocale = game.RunInJapanese;
+        var isMvMz = IsMvMzEngine(game);
         // 日区启动只附加 Chromium 语言参数（见 BuildStartInfo）；不支持时这里直接抛出中文原因。
         var psi = BuildStartInfo(game, port);
+        if (isMvMz)
+        {
+            try { Directory.CreateDirectory(GetNwUserDataDir(game)); }
+            catch (Exception ex) { throw new InvalidOperationException("无法创建 MZ/NW.js 运行配置目录：" + ex.Message + "（未启动游戏）", ex); }
+        }
 
         Process proc;
         try { proc = Process.Start(psi) ?? throw new InvalidOperationException("启动游戏失败"); }
@@ -126,6 +188,8 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
                 ct.ThrowIfCancellationRequested();
                 if (proc.HasExited)
                 {
+                    if (isMvMz)
+                        throw new InvalidOperationException("游戏启动后退出了（exit=" + proc.ExitCode + "）；若该版本 NW.js 不支持 --remote-debugging-port，请改用「嵌入模式」或「仅打开游戏」");
                     throw new InvalidOperationException(useLocale
                         ? "游戏启动后退出了（exit=" + proc.ExitCode + "；日区启动：Electron 仅附加日语界面语言参数）"
                         : "游戏启动后退出了（exit=" + proc.ExitCode + "）");
@@ -140,7 +204,17 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
                             if (t?["type"]?.GetValue<string>() != "page") continue;
                             var url = t["url"]?.GetValue<string>() ?? "";
                             if (url.StartsWith("devtools://", StringComparison.OrdinalIgnoreCase)) continue;
-                            wsUrl = t["webSocketDebuggerUrl"]?.GetValue<string>();
+                            var ws = t["webSocketDebuggerUrl"]?.GetValue<string>();
+                            if (isMvMz)
+                            {
+                                // MV/MZ 实验路径：只接受本机回环 http://127.0.0.1、游戏 RootDir 内 file:// 或 chrome-extension://…/index.html 的 page。
+                                if (!IsMvMzAttachPageTarget(url, game.RootDir)) continue;
+                                if (!IsMvMzDebuggerWebSocket(ws, port)) continue;
+                                wsUrl = ws;
+                                pageUrl = url;
+                                break;
+                            }
+                            wsUrl = ws;
                             pageUrl = url;
                             if (wsUrl is not null) break;
                         }
@@ -148,12 +222,15 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
                 }
                 catch (HttpRequestException) { }
                 catch (TaskCanceledException) { }
+                catch (System.Text.Json.JsonException) { }
                 if (wsUrl is not null) break;
                 await Task.Delay(600, ct);
             }
 
             if (wsUrl is null)
-                throw new TimeoutException(useLocale
+                throw new TimeoutException(isMvMz
+                    ? $"等不到 MV/MZ 原窗口的可附加页面（端口 {port}；仅接受本机 127.0.0.1 的 http 页面、游戏目录内的 file 页面或 chrome-extension://…/index.html，devtools/about/后台页与扩展 service worker 会被跳过）。可能该版本 NW.js 不支持 --remote-debugging-port/--remote-debugging-address，或游戏已退出；请改用「嵌入模式」或「仅打开游戏」。"
+                    : useLocale
                     ? "等不到游戏的调试端口（可能游戏未启动、不支持 --remote-debugging-port 或被安全软件拦截；日区启动仅附加了日语界面语言参数）"
                     : "等不到游戏的调试端口（可能游戏不支持 --remote-debugging-port，或被安全软件拦截）");
 
@@ -172,7 +249,8 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         return new ElectronRuntimeSession(game, proc, port, cdp, pageUrl ?? "");
     }
 
-    public Task InjectAsync(RuntimeDictionary dict) => _cdp.EvaluateRawAsync(RuntimeInjection.BuildScript(dict));
+    public Task InjectAsync(RuntimeDictionary dict)
+        => _cdp.EvaluateRawAsync(RuntimeInjection.BuildScript(dict, enginePatch: IsMvMzEngine(Game)));
 
     /// <summary>
     /// 显式附加已运行 Electron：只连接本机 127.0.0.1:{port} 的调试端口；校验 /json/list 页面与 ws 都属本地/游戏目录。

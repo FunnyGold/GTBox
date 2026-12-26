@@ -35,34 +35,110 @@ public static class RenpyTranslationOverlay
 {
     public const string FileName = "gtbox_translations.rpy";
     public const string CjkFontName = "gtbox_cjk_font.ttf";
+    /// <summary>可选：指定本机中文字体（绝对路径，或 Windows 字体目录内的文件名）；仅运行时复制到游戏目录。</summary>
+    public const string CjkFontEnvVar = "GTBOX_CJK_FONT";
     public const string Header = "# GTBox 译文覆盖层（自动生成，删除本文件即可卸载；不要手改）";
 
+    // 默认仍优先 SimHei：本机 OTF（Noto/Source Han）在 Ren'Py FontGroup 下的实际加载尚未在本轮实测，
+    // 不能拿默认路径冒险；需要更广覆盖时用 GTBOX_CJK_FONT 显式指定（如 NotoSansCJK-Regular.otf）。
+    private static readonly string[] DefaultCjkFontCandidates =
+    {
+        "simhei.ttf", "Deng.ttf", "msyh.ttc", "simsun.ttc",
+        "NotoSansCJK-Regular.otf", "SourceHanSansCN-Regular.otf", "simfang.ttf"
+    };
+
+    /// <summary>字体选择结果：供写入回执/覆盖层注释记录实际选中的字体，失败不算致命错误。</summary>
+    internal sealed class CjkFontSelection
+    {
+        public bool Ok { get; init; }
+        public string DisplayName { get; init; } = "";
+        public bool FromOverride { get; init; }
+        public bool Reused { get; init; }
+        public string Note { get; init; } = "";
+
+        public string Describe()
+        {
+            if (!Ok) return "未找到可用中文字体" + (Note.Length > 0 ? "（" + Note + "）" : "");
+            var how = FromOverride ? "由 " + CjkFontEnvVar + " 指定" : Reused ? "复用游戏目录已有文件" : "本机系统字体候选";
+            return DisplayName + "（" + how + "）" + (Note.Length > 0 ? "；" + Note : "");
+        }
+    }
+
     /// <summary>
-    /// 从本机 Windows 字体目录复制一份中文 TrueType 字体到隔离游戏的 game 目录（仅本地使用、不随安装包分发），
-    /// 供覆盖层的 FontGroup 做 CJK 字形回退。优先单文件 TTF（simhei/Deng），其次 OTF/TTC；找不到则跳过，
-    /// 中文仍会被 filter 替换但可能显示为方框。
+    /// 从本机 Windows 字体目录复制一份中文字体到隔离游戏的 game 目录（仅本地使用、不随安装包分发），
+    /// 供覆盖层的 FontGroup 做 CJK 字形回退。GTBOX_CJK_FONT 可指定绝对路径或字体目录内文件名，
+    /// 不存在/不可用时记录原因并回退系统候选，不抛异常。找不到则跳过，中文仍会被 filter 替换但可能显示为方框。
     /// </summary>
-    private static bool EnsureCjkFont(string gameDir)
+    internal static CjkFontSelection EnsureCjkFont(string gameDir)
+    {
+        var dst = Path.Combine(gameDir, CjkFontName);
+        var fontsDir = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+        if (string.IsNullOrWhiteSpace(fontsDir) || !Directory.Exists(fontsDir))
+            fontsDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Fonts");
+        var notes = new List<string>();
+        string? requested = null;
+        try { requested = Environment.GetEnvironmentVariable(CjkFontEnvVar)?.Trim().Trim('"'); }
+        catch { }
+        if (!string.IsNullOrWhiteSpace(requested))
+        {
+            var src = "";
+            try { src = Path.IsPathRooted(requested) ? requested : Path.Combine(fontsDir, requested); }
+            catch { }
+            if (src.Length > 0 && IsUsableCjkFont(src))
+            {
+                if (TryCopyCjkFont(src, dst, out var err))
+                    return new CjkFontSelection { Ok = true, DisplayName = Path.GetFileName(src), FromOverride = true };
+                notes.Add($"复制 {CjkFontEnvVar} 指定字体失败：{err}");
+            }
+            else notes.Add($"{CjkFontEnvVar} 指定的字体不存在或不可用：{requested}");
+        }
+        // 环境变量无效时也优先复用游戏目录已有字体（避免一次路径写错把可用回退字体覆盖掉）。
+        if (IsUsableCjkFont(dst))
+            return new CjkFontSelection { Ok = true, DisplayName = CjkFontName, Reused = true, Note = string.Join("；", notes) };
+        foreach (var name in DefaultCjkFontCandidates)
+        {
+            var src = Path.Combine(fontsDir, name);
+            if (!IsUsableCjkFont(src)) continue;
+            if (TryCopyCjkFont(src, dst, out var err))
+                return new CjkFontSelection { Ok = true, DisplayName = name, Note = string.Join("；", notes) };
+            notes.Add($"复制 {name} 失败：{err}");
+        }
+        notes.Add("未找到可用中文系统字体（可用 " + CjkFontEnvVar + " 指定 .ttf/.otf/.ttc 绝对路径或字体目录内文件名）");
+        return new CjkFontSelection { Ok = false, Note = string.Join("；", notes) };
+    }
+
+    private static bool IsUsableCjkFont(string? path)
     {
         try
         {
-            var dst = Path.Combine(gameDir, CjkFontName);
-            if (File.Exists(dst) && new FileInfo(dst).Length > 100000) return true;
-            var fontsDir = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
-            if (string.IsNullOrWhiteSpace(fontsDir) || !Directory.Exists(fontsDir))
-                fontsDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Fonts");
-            foreach (var name in new[] { "simhei.ttf", "Deng.ttf", "msyh.ttc", "simsun.ttc", "NotoSansCJK-Regular.otf", "SourceHanSansCN-Regular.otf", "simfang.ttf" })
-            {
-                var src = Path.Combine(fontsDir, name);
-                if (!File.Exists(src)) continue;
-                var tmp = dst + ".tmp";
-                File.Copy(src, tmp, true);
-                File.Move(tmp, dst, true);
-                return true;
-            }
+            if (string.IsNullOrWhiteSpace(path)) return false;
+            var ext = Path.GetExtension(path);
+            if (!ext.Equals(".ttf", StringComparison.OrdinalIgnoreCase) &&
+                !ext.Equals(".otf", StringComparison.OrdinalIgnoreCase) &&
+                !ext.Equals(".ttc", StringComparison.OrdinalIgnoreCase) &&
+                !ext.Equals(".otc", StringComparison.OrdinalIgnoreCase)) return false;
+            var fi = new FileInfo(path);
+            return fi.Exists && fi.Length > 100000;
         }
-        catch { }
-        return false;
+        catch { return false; }
+    }
+
+    private static bool TryCopyCjkFont(string src, string dst, out string error)
+    {
+        error = "";
+        var tmp = dst + ".tmp";
+        try
+        {
+            File.Copy(src, tmp, true);
+            File.Move(tmp, dst, true);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
+            return false;
+        }
     }
 
     public static string? GameDir(GameEntry game)
@@ -324,6 +400,17 @@ public static class RenpyTranslationOverlay
         sb.Append("    import os as _gtbox_os\n");
         sb.Append("    _gtbox_cjk = \"gtbox_cjk_font.ttf\"\n");
         sb.Append("    _gtbox_font_cache = {}\n");
+        // 额外回退范围只列 SimHei、Noto Sans CJK Regular、Source Han Sans CN Regular 三者都有字形的码位
+        // （tools/compat-font-r127/probe_font.py 只读核对：58 段/164 码点全部 present）。FontGroup 按范围选字体，
+        // 不做逐字回退；所以不把缺字范围（emoji、ExtB/G 等）划给中文字体，避免把原字体能显示的字变成方框。
+        sb.Append("    _gtbox_cjk_extra = (\n");
+        sb.Append("        (0x00A4, 0x00A4), (0x00A7, 0x00A8), (0x00B0, 0x00B1), (0x00B7, 0x00B7), (0x00D7, 0x00D7), (0x00F7, 0x00F7),\n");
+        sb.Append("        (0x2010, 0x2010), (0x2013, 0x2016), (0x2018, 0x2019), (0x201C, 0x201D), (0x2025, 0x2026), (0x2030, 0x2030), (0x2032, 0x2033), (0x2035, 0x2035), (0x203B, 0x203B),\n");
+        sb.Append("        (0x20AC, 0x20AC), (0x2103, 0x2103), (0x2116, 0x2116), (0x2160, 0x216B), (0x2170, 0x2179),\n");
+        sb.Append("        (0x2190, 0x2193), (0x2196, 0x2199), (0x2208, 0x2208), (0x220F, 0x220F), (0x2211, 0x2211), (0x2215, 0x2215), (0x221A, 0x221A), (0x221D, 0x2220), (0x2223, 0x2223), (0x2225, 0x2225), (0x2227, 0x222A), (0x222E, 0x222E), (0x2234, 0x2237), (0x223D, 0x223D), (0x2248, 0x2248), (0x224C, 0x224C), (0x2252, 0x2252), (0x2260, 0x2261), (0x2264, 0x2267), (0x226E, 0x226F), (0x2295, 0x2295), (0x2299, 0x2299), (0x22A5, 0x22A5), (0x22BF, 0x22BF),\n");
+        sb.Append("        (0x2312, 0x2312), (0x2460, 0x2469), (0x2474, 0x249B), (0x25A0, 0x25A1), (0x25B2, 0x25B3), (0x25BC, 0x25BD), (0x25C6, 0x25C7), (0x25CB, 0x25CB), (0x25CE, 0x25CF), (0x25E2, 0x25E5),\n");
+        sb.Append("        (0x2605, 0x2606), (0x2609, 0x2609), (0x2640, 0x2640), (0x2642, 0x2642)\n");
+        sb.Append("    )\n");
         sb.Append("    def _gtbox_wrap_font(_gtbox_of):\n");
         sb.Append("        try:\n");
         sb.Append("            if not isinstance(_gtbox_of, _gtbox_string_types) or not _gtbox_of: return _gtbox_of\n");
@@ -333,13 +420,16 @@ public static class RenpyTranslationOverlay
         sb.Append("                _gtbox_fg.add(_gtbox_cjk, 0x2E80, 0x9FFF)\n");
         sb.Append("                _gtbox_fg.add(_gtbox_cjk, 0xF900, 0xFAFF)\n");
         sb.Append("                _gtbox_fg.add(_gtbox_cjk, 0xFF00, 0xFFEF)\n");
+        sb.Append("                for _gtbox_a, _gtbox_b in _gtbox_cjk_extra:\n");
+        sb.Append("                    _gtbox_fg.add(_gtbox_cjk, _gtbox_a, _gtbox_b)\n");
         sb.Append("                _gtbox_fg.add(_gtbox_of, None, None)\n");
         sb.Append("                _gtbox_font_cache[_gtbox_of] = _gtbox_fg\n");
         sb.Append("            return _gtbox_font_cache[_gtbox_of]\n");
         sb.Append("        except Exception:\n");
         sb.Append("            return _gtbox_of\n");
         sb.Append("    if _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_cjk)):\n");
-        sb.Append("        for _gtbox_sn in (\"default\", \"say_dialogue\", \"say_label\", \"say_thought\", \"namebox\", \"namebox_label\", \"input\", \"input_prompt\", \"button_text\", \"choice_button_text\", \"choice_label\", \"nvl_dialogue\", \"notify_text\", \"menu_text\"):\n");
+        // 前 14 项是原有白名单（顺序不变）；后面追加标准/常见样式名，不存在的名字由下面的 try/except 忽略。
+        sb.Append("        for _gtbox_sn in (\"default\", \"say_dialogue\", \"say_label\", \"say_thought\", \"namebox\", \"namebox_label\", \"input\", \"input_prompt\", \"button_text\", \"choice_button_text\", \"choice_label\", \"nvl_dialogue\", \"notify_text\", \"menu_text\", \"text\", \"button\", \"label\", \"label_text\", \"notify\", \"prompt\", \"prompt_text\", \"history\", \"history_text\", \"quick_menu\", \"tooltip\", \"tooltip_text\", \"menu\", \"menu_item\", \"menu_item_text\", \"choice_button\", \"nvl_button\", \"nvl_button_text\", \"say_bubblehead\"):\n");
         sb.Append("            try:\n");
         sb.Append("                _gtbox_st = getattr(style, _gtbox_sn)\n");
         sb.Append("                _gtbox_of = getattr(_gtbox_st, \"font\", None)\n");
@@ -476,9 +566,10 @@ public static class RenpyTranslationOverlay
             File.Move(tmp, path, true);
             // 旧 .rpyc 若比新 .rpy 新，Ren'Py 可能仍用旧编译结果 → 直接删掉让它重编
             DeleteCompiled(path);
-            EnsureCjkFont(dir);
+            var font = EnsureCjkFont(dir);
+            AppendFontTrace(path, font);
             int entries = plan.TotalEntries;
-            return (true, $"已生成 {FileName}（{Describe(plan)}；重启游戏生效；删除 {FileName}、同名 .rpyc 与 {CjkFontName} 即可卸载）", entries);
+            return (true, $"已生成 {FileName}（{Describe(plan)}；中文字体：{font.Describe()}；重启游戏生效；删除 {FileName}、同名 .rpyc 与 {CjkFontName} 即可卸载）", entries);
         }
         catch (Exception ex) { return (false, "写入失败：" + ex.Message, 0); }
     }
@@ -502,11 +593,26 @@ public static class RenpyTranslationOverlay
             File.WriteAllText(path, content, new UTF8Encoding(false));
             // 旧 .rpyc 若比新 .rpy 新，Ren'Py 可能仍用旧编译结果 → 直接删掉让它重编
             DeleteCompiled(path);
-            EnsureCjkFont(dir);
+            var font = EnsureCjkFont(dir);
+            AppendFontTrace(path, font);
             int entries = content.Split('\n').Count(l => l.TrimStart().StartsWith("old \"", StringComparison.Ordinal));
-            return (true, $"已生成 {FileName}（{entries} 条译文，重启游戏生效）", entries);
+            return (true, $"已生成 {FileName}（{entries} 条译文；中文字体：{font.Describe()}；重启游戏生效）", entries);
         }
         catch (Exception ex) { return (false, "写入失败：" + ex.Message, 0); }
+    }
+
+    // 把实际选中字体（及回退原因）记进覆盖层末尾注释；只是 Python/Ren'Py 注释，失败不影响覆盖层写入。
+    private static void AppendFontTrace(string rpyPath, CjkFontSelection font)
+    {
+        try
+        {
+            static string OneLine(string s) => s.Replace("\r", " ").Replace("\n", " ");
+            var trace = font.Ok
+                ? "# GTBox CJK 字体：" + OneLine(font.DisplayName) + (font.Note.Length > 0 ? "（" + OneLine(font.Note) + "）" : "")
+                : "# GTBox CJK 字体不可用：" + OneLine(font.Note);
+            File.AppendAllText(rpyPath, "\n" + trace + "\n", new UTF8Encoding(false));
+        }
+        catch { }
     }
 
     /// <summary>卸载：删覆盖层 + 它编译出的 .rpyc。</summary>
