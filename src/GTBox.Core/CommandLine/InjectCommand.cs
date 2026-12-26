@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
@@ -41,6 +41,7 @@ public static class InjectCommand
             ExePath = det.ExePath, RootDir = det.RootDir,
             EngineId = det.EngineId, EngineName = det.EngineName, Title = det.Title
         };
+        if (!ProjectCliAccess.TryBindProject(game, o.GetValueOrDefault("to"))) return 2;
         if (game.EngineId != "mv" && game.EngineId != "mz")
             Console.WriteLine($"提示：{game.EngineName} 不是 MV/MZ，注入脚本只 hook MV/MZ 的 Bitmap.drawText，可能无效。");
 

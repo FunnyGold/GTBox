@@ -1,0 +1,14 @@
+{
+ "before": {
+  "title": "首輪の王国",
+  "scene": null,
+  "gtbox": "undefined"
+ },
+ "after": {
+  "title": "Kingdom of Collars",
+  "scene": "Scene_Title",
+  "gtbox": "function",
+  "dictKeys": 3,
+  "statsRaw": "{\"installed\":true,\"enabled\":true,\"enginePatchRequested\":true,\"scriptVersion\":\"p0-3\",\"hits\":0,\"sentenceHits\":0,\"subHits\":0,\"attrHits\":0,\"enNodes\":0,\"enHits\":0,\"uiHits\":0,\"decoratedHits\":0,\"fragmentHits\":0,\"compositeHits\":0,\"templateHits\":0,\"templateMisses\":0,\"looked\":24,\"misses\":24,\"missTotal\":0,\"topMisses\":[],\"nodes\":66,\"enginePatched\":true,\"windowBasePatched\":true,\"bitmapPatched\":true,\"messageWrapped\":true,\"messageHits\":0,\"engineHits\":3,\"canvasHookInstalled\":false,\"canvasHits\":0,\"canvasMisses\":0,\"canvasCalls\":0,\"canvasFillHits\":0,\"canvasStrokeHits\":0,\"canvasMeasureHits\":0,\"typewriterHits\":0,\"typewriterOverlay\":false,\"cheatInstalled\":false,\"cheatPanelOpened\":false}"
+ }
+}

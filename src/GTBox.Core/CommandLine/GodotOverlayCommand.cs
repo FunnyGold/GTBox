@@ -52,6 +52,8 @@ public static class GodotOverlayCommand
             EngineName = EngineCatalog.Get(o.TryGetValue("engine", out var eng2) ? eng2 : det.EngineId).Name,
             Title = det.Title
         };
+        // 与 extract/translate 共用新 .gtbproj 路由：工程在游戏根目录，不能只看 legacy data\projects。
+        if (!ProjectCliAccess.TryBindProject(game, o.GetValueOrDefault("to"))) return 2;
         if (!string.Equals(game.EngineId, "godot", StringComparison.OrdinalIgnoreCase))
         {
             Console.WriteLine($"这个游戏是 {game.EngineName}（{game.EngineId}），覆盖包只适用于 Godot。");

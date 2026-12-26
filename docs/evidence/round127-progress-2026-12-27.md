@@ -26,3 +26,10 @@
 - 已落盘报告：`g22-mz-cdp-pilot-2026-12-27.md`；轻证据 `tools/compat-other-games-r127/`（约2.94MB）。
 - `tools/compat-font-r127/`（探针+证据+README）；Unity/Bastion已有隔离副本与CLI日志在audit `r127-unity`；G1原生底座审计尚未落报告（下轮继续或改由Lead）。
 - 未 push/未 Release；未改真实H数据；共享任务待收尾检查。
+
+
+## 5. 续：MZ 真实 RuntimeInjection 载荷验证成功（G2.2关键证明）
+- `docs/evidence/g22-mz-runtime-payload-2026-12-27.md` + `tools/compat-other-games-r127/evidence/kingdom-real-*` / `caves-real-*`：用H1.87.89的GTBox.Core.dll生成真实载荷（`MvMzInjector.BuildScript`，3条合成词典 New Game→新游戏/Continue→继续/Options→选项，60,984B SHA c90a431d…）；CDP `Page.addScriptToEvaluateOnNewDocument`+`reload`注入Kingdom/Caves原exe。
+- 结果两样本：`__gtboxStats` installed=true enabled=true scriptVersion=p0-3 enginePatchRequested=true; enginePatched/windowBasePatched/bitmapPatched/messageWrapped均true；`engineHits=3`；Scene_Title。OCR实际识别 Kingdom：`Kingdom/of/Collars/新游戏/继续/选项/TL:BlueLatex`；Caves：`RTR/Going/Caves/新游戏/继续/选项`。自有Game PID清理/残留0；audit副本源文件未写、原件未写。
+- 边界：仅标题菜单3条小词典；未验证全量翻译/Canvas缺字/动态文本/多周目/不同NW构建；下一步将MZ CDP产品化为可选运行路径（默认仍保留现有WebView，失败回退；127.0.0.1/页面校验/进程归属/取消清理）。
+- 续修CLI其它命令统一新gbproj路由：`GodotOverlayCommand`、`InjectCommand`、`OverlayCommand`也调用`ProjectCliAccess.TryBindProject`；Debug CLI实测BrokenSky audit副本`overlay --build`读回并生成15847条外挂包；`inject`在无项目Kingdom副本正确提示“还没有项目”。（待下一版构建安装）

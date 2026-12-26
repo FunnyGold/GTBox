@@ -51,6 +51,7 @@ public static class OverlayCommand
             EngineName = EngineCatalog.Get(det.EngineId).Name,
             Title = det.Title
         };
+        if (!ProjectCliAccess.TryBindProject(game, o.GetValueOrDefault("to"))) return 2;
         Console.WriteLine($"游戏：{game.Title}（{game.EngineId}）");
         Console.WriteLine($"外挂包：{OverlayPackage.PathFor(game.Id)}");
 

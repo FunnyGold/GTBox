@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-27T02:59:50.1994364+08:00",
+  "generator": "audit-only harness -> GTBox.Core.dll MvMzInjector.BuildScript(dict)",
+  "equivalentTo": "RuntimeInjection.BuildScript(RuntimeDictionary.FromSegments(...), enginePatch: true)",
+  "coreAssembly": {
+    "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-runtime\\harness\\out\\GTBox.Core.dll",
+    "assemblyVersion": "1.87.89.0",
+    "fileVersion": "1.87.89.0",
+    "informationalVersion": "1.87.89+ec9e6dee9cad97056e772c1b79e925e6e7dd136c"
+  },
+  "entryCount": 3,
+  "entries": {
+    "New Game": "新游戏",
+    "Continue": "继续",
+    "Options": "选项"
+  },
+  "rawEntries": {
+    "New Game": "新游戏",
+    "Continue": "继续",
+    "Options": "选项"
+  },
+  "templateCount": 0,
+  "payloadPath": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-mz-runtime\\payload\\kingdom-title-payload.js",
+  "payloadBytesUtf8": 60984,
+  "payloadChars": 53798,
+  "payloadSha256": "c90a431dba6eca2701960074491b26035c35896a254fa870d0573ddc59e52bca",
+  "scriptVersionMarker": "p0-3",
+  "enginePatchTrue": true
+}
