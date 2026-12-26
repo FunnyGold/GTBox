@@ -18,3 +18,6 @@
 - RapidOCR main menu截图（1920x1080 RGB 83,371B，sha4065afb1…）：14行，新增原缺的中文 **`显示模式：`**（0.7843，框243,960–373,990）与 **`全屏窗口`**（0.7849，框256,1004–370,1034）；还读到新游戏/高分榜/画廊/制作人员/退出；左下角放大3×复核显示模式0.7399/全屏窗口0.7977/退出0.6602。→TMP缺字修复真机有效（主菜单可见帧；未进独立设置页/New Game/剧情）。
 - 恢复：精确PID29556/24588停止、UnityCrashHandler退出、18791无监听；LocalLow四文件hash/size/mtime全匹配；注册表导出sha e2b1ba6f…逐字节相同；INI恢复315B sha b4696d8c…；全副本恢复309文件=基线309，remainingNew=[]/remainingChanged=[]；新增11文件+2目录删除；备份仅保留在副本游戏文件夹内`_gtbox_runtime_backup`。未改原件/真实H数据/无新游戏副本。
 - 注意：Lead随后用产品安装器在副本做过部署smoke（exit0、文件核对）并已恢复INI/删除部署插件目录；副本基线保持。产品安装器端到端加载由既有POC同DLL同font-path日志+安装文件一致互证；1.87.95安装版 H selftest见release notes。
+
+## 最终门禁补记
+- 最终HEAD `52c24bc4`（d35bac81为初版产品化；修复TMP自测在安装版无tools/POC DLL时改用内嵌固定长度/SHA期望，解决Release 5条误报）；Debug selftest **1641/1641**；H安装`1.87.95+52c24bc4…`；H release selftest **1640/1640 PASS**；H/镜像dist仅1.87.95；未push。
