@@ -1,0 +1,54 @@
+G3.2 H1.87.93 真实 GUI+CDP 目标运行：会话工具回执摘录（二次整理，不是原始 JSON 原件）
+================================================================================
+重要：本文件是从执行该次测试时的工具回执整理的摘要。该次运行（下文 run2）的原始落盘文件在随后一次探针修订复跑时被覆盖；复跑时 H 已自动更新为 1.87.94。1.87.94 的原始证据归档在 evidence\h18794-inadvertent-rerun\。请勿把该目录的截图/JSON 当作 1.87.93 的原始文件。最终报告：H:\File\DeepSeek\GTBox\docs\evidence\g32-mz-cheat-gui-uia-2026-12-27.md
+
+一、目标版本与启动（run2，真实已安装 H 路径）
+- 开始：2026-12-27 06:14:32.575（本机 UTC+8）。
+- Get-Item H:\Game\Other\GTBox\GTBox.exe VersionInfo：productVersion=1.87.93+57efa924883ff92511fb9aa0173e262ad516037e，fileVersion=1.87.93.0；此时安装目录 exe 大小 72,291,042 字节（同日上午首次核对值）。
+- GTBOX_DATA_DIR=H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\data；USERPROFILE/APPDATA/LOCALAPPDATA/TEMP/TMP 指向 r129-gui-mz\home 下隔离位置；GTBOX_NEW_OVERLAY_SKIP_GUIDE=1。
+- 06:14:32.712 启动 GTBox pid=23308。
+- 06:14:38.986 主窗口标题 'GTBox — 游戏翻译工作台'；06:14:40.372 主界面版本标签读取为 'v1.87.93'。
+- 06:14:40.816 RealClick RunModeButton rect=733,651,42x36；06:14:43.138 RealClick RunModeLaunchAttachButton + RunModeConfirmButton。
+- 06:14:44.759 Game.exe root pid=23844，命令行：
+  "H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom\Game.exe" --remote-debugging-port=64313 --remote-debugging-address=127.0.0.1 --user-data-dir="H:\File\DeepSeek\gtbox-audit-20261224\r129-gui-mz\data\nw-cdp\f848ca69225ab8a170a551a7309e07ea"
+  该次启动时 preexisting Game/GTBox 列表为空。
+- 06:14:56.804（约 12s 后）root alive=True responding=True；06:14:56.963 游戏窗口 title='Kingdom of Collars' hwnd=0xE0C00 rect=544,208,832,663。
+
+二、真实 GTBox 覆盖层 UIA（同一 run2，真实鼠标点击）
+- 展开前 overlay hwnd=0x760A66 rect=1290,262,64,44；06:15:00.587 RealClick GT rect=1309,274,26x20。
+- 展开后 06:15:03.255 overlay hwnd=0x760A66 rect=924,262,430,560；窗口列表：GTBox 覆盖层 | GTBox — 游戏翻译工作台。
+- 默认“运行”页 UIA 共 15 个元素（仅 Text），完整名称顺序：
+  GTBOX · 运行覆盖层 / kingdom / MV/MZ 原窗口 · CDP 注入（实验） / 关闭 × / 运行 / 状态 / 修改 / 日志 / 运行时翻译：开（点击关闭） / 运行时统计 / 截图 / 结束游戏 / 关闭工具栏 / 新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接
+- 未在已采样的默认“运行”页 UIA 中观察到字面量“作弊面板 ✓（F8）”或旧的“未接入修改器”；仅页脚出现“快速修改器”。本轮没有逐个点开“状态/日志”等其余标签，不能据此断言这些页不含该能力行。
+- 06:15:03.645 RealClick “修改”标签 rect=1062,340,22x14；06:15:05.357 UIA 共 12 个元素（仅 Text）。关键文本：
+  * 标题（rect=936,379,406x12）：“修改器状态（只读摘要）”
+  * 正文（rect=936,397,406x133，UIA 原文，段落换行显示为 ' / '）：
+    “MV/MZ 原窗口 · CDP 注入（实验）：按 F8 打开/关闭 GTBox 修改器面板（无敌/穿墙/不遇敌/始终冲刺/移速等）。作弊面板由 GTBox 运行时注入，不写 plugins.js/游戏文件；仅限单机离线自有游戏，实际效果随游戏/版本而异。
+    这里的翻译/作弊面板通过 CDP 注入到由 GTBox 启动的原窗口，不改写游戏文件；关闭工具栏只断开 CDP，游戏继续运行。实时地图尚未接入 MZ 原窗口实验路径。”
+  * 页脚仍为：“新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接”
+- 06:15:05.434/05.543 落盘 cheat-tab-modify.png / cheat-tab-modify-screen.png（后被 .94 复跑覆盖）。
+
+三、CDP 探针（同一 run2，端口 64313，仅回环，未点击任何作弊控件）
+- Node 探针退出码=3 仅因当时报告汇总器读错了嵌套字段（读 report.evals.initial.installed 而实际是 .state.installed），导致 result.installedTrue/ok 汇总误写 false；原始 Runtime.evaluate 值均为 true。修订后的探针在下方 .94 复跑退出码=0。
+- 发现 page target：type=page title='rmmz-game' url='chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html'；Runtime.evaluate 的 document.title='Kingdom of Collars'，readyState='complete'，location.href 为该 chrome-extension 页。
+- 22:14:57.772Z（本地 06:14:57）F8 前：
+  __gtboxCheatInstalled: typeof boolean, value true；__gtboxCheatPanelOpen: typeof boolean, value false。
+  window keys 匹配 gtbox|cheat：__gtbox, __gtboxCheatInstalled, __gtboxCheatPanelOpen, __gtboxCheatSrc, __gtboxDict, __gtboxDispose, __gtboxNorm, __gtboxSetEnabled, __gtboxStats。
+  __gtboxStats() 为可 stringify 的对象，关键值：installed=true, enabled=true, enginePatchRequested=true, scriptVersion='p0-3', enginePatched=true, windowBasePatched=true, bitmapPatched=true, messageWrapped=true, engineHits=3, cheatInstalled=true, cheatPanelOpened=false。
+  #gtb-panel 存在 display='none', visibility='visible', rect 0x0；innerText 以 'GTBox 修改器' 开头，包含“金钱”“+1000”“全员恢复”“补满 HP/MP”等。
+- 通过 CDP Input.dispatchKeyEvent 发送 rawKeyDown + keyUp：key='F8', code='F8', windowsVirtualKeyCode=119, nativeVirtualKeyCode=119。
+- 22:14:59.089Z（本地 06:14:59）第一次 F8 后：
+  __gtboxCheatInstalled=true；__gtboxCheatPanelOpen=true；#gtb-panel display='block', visibility='visible', opacity='1', rect=(x=496,y=18,w=302,h=482)。
+  panel.innerText 以 'GTBox 修改器\n✕\n金钱\n设置\n+1000\n全员恢复\n补满 HP/MP\n物品\n道具\n武器\n防具…' 开头，后含 '全体学习'、'当前：地图 0 X 0 Y 0'、'战斗胜利'、'逃跑'、'无敌'、'穿墙'、'不遇敌'、'始终冲刺'、'移速'、'原速'、'×2'、'×3'、'开关'、'开/关'、'变量'、'设置'、'传送' 等可见文本（innerText 采样上限 6000 字符；htmlLength=31415）。
+  stats 关键值同前，且 cheatPanelOpened=true；enNodes 由 0 变 2，nodes=755。
+  DOM 只读探针：存在 #gtb-god,#gtb-noclip,#gtb-noEncounter,#gtb-alwaysDash（各为未勾选 checkbox，#gtb-speed 为 select），并存在 gtb-close、gtb-setgold、gtb-addgold、gtb-recover、gtb-itemtype、gtb-itemid、gtb-itemcount、gtb-itemadd、gtb-itemhave、gtb-skillid、gtb-skilladd、gtb-coord、gtb-battlewin、gtb-battleescape、gtb-battlestate、gtb-swid、gtb-swset、gtb-varid、gtb-varval、gtb-varset、gtb-map、gtb-x 等 id（仅列 id，未操作）。
+- 22:15:00.232Z（本地 06:15:00）第二次 F8 后：
+  __gtboxCheatInstalled=true；__gtboxCheatPanelOpen=false；#gtb-panel display='none', rect 0x0；stats.installed=true，stats.cheatInstalled=true，stats.cheatPanelOpened=false。可反复开/关。
+- 仅验证注入、面板真实 DOM、F8 开合及统计；没有点击“金钱/全员恢复/无敌/穿墙/…”任何作弊按钮，未进入地图/战斗实玩。
+
+四、清理（run2 finally，仅本次自启 PID）
+- cleanup attemptedPids=12140,23844,23308，全部 taskkill /PID <精确已记录PID> /T /F；aliveAfter=0；residualOwnGames 为空；gtboxAliveAfter=False。
+- 未按名称清其他代理的进程；未改产品源码/游戏原件/真实 H 数据或 APPDATA；未 push/Release/签名；未用 cavesntr。
+
+五、随后复跑的事实（不是 .93）
+- 06:17:27 再启动时 H 已被并行发布流程更新：productVersion=1.87.94+3355a0c7392cb580bb18a235d58cbc95b749c6f1，主界面 v1.87.94。该次成功运行的原始 UIA/截图/CDP JSON 归档在 evidence\h18794-inadvertent-rerun\，日志 logs\lead-gui-cheat-h18794-inadvertent.txt；其内置版本标签 v1.87.94 与 meta 均可核对。归档只说明更新后的 .94 补充复测，不冒充目标 .93 原件。

@@ -1,0 +1,336 @@
+{
+ "schema": "gtbox-g21-unity-runtime-verification/1",
+ "checked_date": "2026-12-27",
+ "timezone": "Asia/Shanghai",
+ "result": "主菜单端到端运行成功；有 TMP 字形缺口；CLI 版本偏离 H1.87.93（实际运行 H1.87.94）",
+ "requested_cli_version": "1.87.93",
+ "actual_cli_version": "1.87.94",
+ "actual_cli_build_info": {
+  "schemaVersion": 1,
+  "product": "GTBox",
+  "version": "1.87.94",
+  "sourceCommit": "3355a0c7392cb580bb18a235d58cbc95b749c6f1",
+  "sourceTreeClean": true,
+  "builtAtUtc": "2026-12-26T22:14:25Z",
+  "configuration": "Release",
+  "runtime": "win-x64"
+ },
+ "actual_cli_path": "H:\\Game\\Other\\GTBox\\gtbox-cli.exe",
+ "actual_cli_sha256": "ce0dbd410239d45aee39918973fcf24c57f5c78ab51b49703f8144b01403a03c",
+ "actual_cli_size": 76077993,
+ "actual_cli_mtime": "2026-12-27T06:14:24+08:00",
+ "version_deviation_note": "准备初期只读 --version 显示 GTBox CLI 1.87.93；随后并发更新把安装版与 dist 更新为 1.87.94（构建于 06:14:24–29，早于实际服务 PID 27948 启动 06:21:48）。收口复核安装版 --version 为 1.87.94，旧 1.87.93 构建目录已被替换；因此实际运行是 1.87.94，严格不能记作 H1.87.93 已验。",
+ "copy_dir": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run",
+ "service": {
+  "pid": 27948,
+  "cmd": [
+   "--cli",
+   "xunity-serve",
+   "--game",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run",
+   "--port",
+   "18791"
+  ],
+  "listen": "127.0.0.1:18791",
+  "stdout_sha256": "2a8b0e5ce9dee2966180200dcf7046f9ef3a4f2a8d8b0ab39ee018fba1220aa7",
+  "stderr_bytes": 0,
+  "loaded_segments": 226,
+  "usable_translations": 20,
+  "hits_this_process": 3,
+  "misses_this_process": 2,
+  "hit_lines": [
+   "High Scores → 高分榜",
+   "Gallery → 画廊",
+   "Quit → 退出"
+  ],
+  "miss_keys": [
+   "The looming shape of the Bastion is finally …",
+   "v6d"
+  ]
+ },
+ "game": {
+  "pid": 1272,
+  "exe": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\Bastion.exe",
+  "started_at": "2026-12-27T06:22:23+08:00",
+  "window_title": "Bastion",
+  "hwnd": 2558590,
+  "window_rect": [
+   0,
+   0,
+   1920,
+   1080
+  ],
+  "foreground_at_capture": true,
+  "child_pid": 23172,
+  "child_exe": "UnityCrashHandler64.exe"
+ },
+ "screenshot": {
+  "png": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity-runtime\\01-main-menu-runtime.png",
+  "sha256": "81b3132d5dade198d1190eb6ea8b2a379b65368cc54c77799b01318f6935ab4f",
+  "width": 1920,
+  "height": 1080,
+  "mode": "RGB",
+  "meanRGB": [
+   37.819,
+   13.087,
+   52.31
+  ],
+  "captured_at": "2026-12-27T06:24:17+08:00"
+ },
+ "ocr": {
+  "engine": "rapidocr_onnxruntime",
+  "count": 12,
+  "rows": [
+   {
+    "text": "新游戏",
+    "score": 0.6602
+   },
+   {
+    "text": "高分榜",
+    "score": 0.7492
+   },
+   {
+    "text": "画廊",
+    "score": 0.5725
+   },
+   {
+    "text": "制作人员",
+    "score": 0.7507
+   },
+   {
+    "text": "v6d",
+    "score": 0.7407
+   },
+   {
+    "text": "The looming shape of the",
+    "score": 0.8967
+   },
+   {
+    "text": "Bastion is finally in sight. Two",
+    "score": 0.9272
+   },
+   {
+    "text": "brothers stand ready to unlock",
+    "score": 0.9303
+   },
+   {
+    "text": "its many doors and unseal the",
+    "score": 0.9195
+   },
+   {
+    "text": "mysteries of this forgotten",
+    "score": 0.9038
+   },
+   {
+    "text": "place.",
+    "score": 0.7255
+   },
+   {
+    "text": "退出",
+    "score": 0.6662
+   }
+  ],
+  "chinese_menu_items": [
+   {
+    "text": "新游戏",
+    "score": 0.6602
+   },
+   {
+    "text": "高分榜",
+    "score": 0.7492
+   },
+   {
+    "text": "画廊",
+    "score": 0.5725
+   },
+   {
+    "text": "制作人员",
+    "score": 0.7507
+   },
+   {
+    "text": "退出",
+    "score": 0.6662
+   }
+  ]
+ },
+ "runtime_plugins": {
+  "BepInEx": "5.4.23.2",
+  "Unity": "2021.3.13f1",
+  "XUnity.AutoTranslator": "5.6.1",
+  "XUnity.ResourceRedirector": "2.1.0",
+  "TextMesh Pro": "1.4.0",
+  "Mono_clr": "4.0.30319.42000",
+  "LogOutput_sha256": "d638a1b987be8b7b8d48b3039bfcd2c90d182311b8aeec46ec97566073e56fdf",
+  "Player_runtime_log_sha256": "daf97e2c3b0c346c7ce2d522c0ea72cc17fc7c4a3d587ae229be22394531c2ff"
+ },
+ "findings": {
+  "static_gtbox_txt": {
+   "bytes": 782,
+   "sha256": "b46013f8f81338551e0ea4e1f57a479dc5bcaf671eba3ffc90658e56419eb2e6",
+   "used_by_ocr_labels": [
+    "新游戏",
+    "制作人员"
+   ]
+  },
+  "backend_only_labels": [
+   "高分榜",
+   "画廊",
+   "退出"
+  ],
+  "untranslated_visible": [
+   "v6d",
+   "The looming shape of the Bastion is finally in sight. Two brothers stand ready to unlock its many doors and unseal the mysteries of this forgotten place..."
+  ],
+  "tmp_glyph_warnings": {
+   "count": 9,
+   "chars_missing_from_Chelsea_SDF": [
+    "全",
+    "屏",
+    "窗",
+    "口",
+    "显",
+    "示",
+    "模",
+    "式",
+    "："
+   ],
+   "replacement": "□ (U+25A1)",
+   "source_translations": [
+    "全屏窗口",
+    "显示模式："
+   ],
+   "config": {
+    "OverrideFont": "Microsoft YaHei",
+    "FallbackFont": "Microsoft YaHei",
+    "OverrideFontTextMeshPro": "(empty)",
+    "FallbackFontTextMeshPro": "(empty)"
+   },
+   "scope_note": "Player.log 出具的缺字对象为 [Label]/[Text]；该帧 RapidOCR 未读到这两项，不能宣称全屏窗口/显示模式：已在屏幕正确显示；这是 TMP/Chelsea SDF 字形覆盖缺口。"
+  },
+  "other_warning": "TMP_Text_SetCharArray_Hook3 未挂载（签名差异），但主菜单译文已由 XUnity 替换并被 OCR 读到。"
+ },
+ "backup": {
+  "dir": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\_gtbox_runtime_backup",
+  "location_note": "仅在副本游戏文件夹内新建备份；未复制游戏或备份到 H 盘根/audit 外层",
+  "baseline_sha256": {
+   "Player-prev.log": "7c4dc91ca91ee6fd71e5db4c97c1c56e0ec67da137c9ff8ba8f4d529c4587f6d",
+   "Player.log": "b43781cf7d5630c90845a6afb1e537e4fda00847ef7ef77df1548a0608f704ec",
+   "awards.sav": "b5e3c878b0133fb389db0d4655e6ef0bc1a8f25bf3d4fc0f5da51ef340d6c3e4",
+   "settings.sav": "9416f77c622976d61599a72b78e2dfa92a3c260ff2ed6a11548b22c47dde7c57"
+  },
+  "registry_export_sha256": "e2b1ba6f402266f0ade8ea4d0f8780defd99816d3b5a5f3c314520eac44b86be",
+  "ini_orig_sha256": "b4696d8cce63f9f33e8a989698e2696ee43f31425d60c20a3d19ec89b2802395"
+ },
+ "after_run_changes": {
+  "locallow": [
+   {
+    "name": "awards.sav",
+    "size": 49,
+    "mtime_ns": 1797869697651383900,
+    "sha256": "b5e3c878b0133fb389db0d4655e6ef0bc1a8f25bf3d4fc0f5da51ef340d6c3e4",
+    "changed_vs_baseline": false
+   },
+   {
+    "name": "Player-prev.log",
+    "size": 16392,
+    "mtime_ns": 1797983481887393400,
+    "sha256": "b43781cf7d5630c90845a6afb1e537e4fda00847ef7ef77df1548a0608f704ec",
+    "changed_vs_baseline": true
+   },
+   {
+    "name": "Player.log",
+    "size": 6615,
+    "mtime_ns": 1798323810883834400,
+    "sha256": "daf97e2c3b0c346c7ce2d522c0ea72cc17fc7c4a3d587ae229be22394531c2ff",
+    "changed_vs_baseline": true
+   },
+   {
+    "name": "settings.sav",
+    "size": 50,
+    "mtime_ns": 1798323758879961100,
+    "sha256": "9416f77c622976d61599a72b78e2dfa92a3c260ff2ed6a11548b22c47dde7c57",
+    "changed_vs_baseline": false
+   }
+  ],
+  "registry_changed_values": [
+   "unity.player_session_count_h922449978: 363000→363100 (REG_BINARY 显示值)",
+   "unity.player_sessionid_h1351336811: 353238...→353531..."
+  ],
+  "ini": "AutoTranslatorConfig.ini 315B→3624B（XUnity 运行时展开/归一化），恢复原文",
+  "new_files_removed": [
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\cache\\chainloader_typeloader.dat",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\cache\\harmony_interop_cache.dat",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\config\\BepInEx.cfg",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\config\\gravydevsupreme.xunity.resourceredirector.cfg",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\LogOutput.log",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\Translation\\zh\\Text\\_AutoGeneratedTranslations.txt",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\Translation\\zh\\Text\\_Postprocessors.txt",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\Translation\\zh\\Text\\_Preprocessors.txt",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\Translation\\zh\\Text\\_Substitutions.txt",
+   "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\cache (empty dir)"
+  ]
+ },
+ "restore": {
+  "locallow": {
+   "all_hash_size_mtime_match": true,
+   "extra": [],
+   "files": [
+    {
+     "name": "Player-prev.log",
+     "size": 15757,
+     "mtime_ns": 1797983369532393800,
+     "sha256": "7c4dc91ca91ee6fd71e5db4c97c1c56e0ec67da137c9ff8ba8f4d529c4587f6d",
+     "hash_match": true,
+     "size_match": true,
+     "mtime_match": true
+    },
+    {
+     "name": "Player.log",
+     "size": 16392,
+     "mtime_ns": 1797983481887393400,
+     "sha256": "b43781cf7d5630c90845a6afb1e537e4fda00847ef7ef77df1548a0608f704ec",
+     "hash_match": true,
+     "size_match": true,
+     "mtime_match": true
+    },
+    {
+     "name": "awards.sav",
+     "size": 49,
+     "mtime_ns": 1797869697651383900,
+     "sha256": "b5e3c878b0133fb389db0d4655e6ef0bc1a8f25bf3d4fc0f5da51ef340d6c3e4",
+     "hash_match": true,
+     "size_match": true,
+     "mtime_match": true
+    },
+    {
+     "name": "settings.sav",
+     "size": 50,
+     "mtime_ns": 1797983422841828500,
+     "sha256": "9416f77c622976d61599a72b78e2dfa92a3c260ff2ed6a11548b22c47dde7c57",
+     "hash_match": true,
+     "size_match": true,
+     "mtime_match": true
+    }
+   ]
+  },
+  "registry": {
+   "byte_equal": true,
+   "backup_sha256": "e2b1ba6f402266f0ade8ea4d0f8780defd99816d3b5a5f3c314520eac44b86be",
+   "restored_sha256": "e2b1ba6f402266f0ade8ea4d0f8780defd99816d3b5a5f3c314520eac44b86be"
+  },
+  "ini": {
+   "restored_size": 315,
+   "restored_sha256": "b4696d8cce63f9f33e8a989698e2696ee43f31425d60c20a3d19ec89b2802395",
+   "hash_match": true
+  },
+  "copy_files_remaining_new": [],
+  "copy_files_remaining_changed": [],
+  "processes_stopped": [
+   1272,
+   27948
+  ],
+  "child_23172_gone": true,
+  "port_18791_listening": false
+ },
+ "evidence_grade": "强运行时证据（真实 window 截图+PIL彩色抓取+RapidOCR；BepInEx/Player.log 与服务 stdio 互证）；OCR五条中文置信度中等(0.57–0.75)，本代理无可用视觉模型未直接目视截图，结论依赖OCR+日志交叉印证。仅验证主菜单单帧，不覆盖点击/设置/全流程或版本 H1.87.93。"
+}

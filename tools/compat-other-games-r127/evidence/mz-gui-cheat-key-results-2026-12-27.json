@@ -1,0 +1,172 @@
+{
+    "schema":  "g32-mz-cheat-gui-uia-key-summary/v1",
+    "generatedAt":  "2026-12-27T06:28:29.3678044+08:00",
+    "note":  "由审计原始证据派生的精简摘要；未点任何作弊控件、未实玩地图/战斗。",
+    "targetRun_18793":  {
+                            "version":  "1.87.93+57efa924883ff92511fb9aa0173e262ad516037e",
+                            "fileVersion":  "1.87.93.0",
+                            "installedPath":  "H:\\Game\\Other\\GTBox\\GTBox.exe",
+                            "ranAtLocal":  "2026-12-27 06:14:32 - 06:15:08 +08:00",
+                            "preexistingGameOrGtboxPids":  [
+
+                                                           ],
+                            "rawArtifactsAvailable":  false,
+                            "rawArtifactsNote":  "随后修订探针复跑时原始文件被覆盖，复跑已落到自动更新后的1.87.94；第2次(.93)关键回执见 mz-gui-cheat-h18793-session-receipt.txt（会话工具回执摘录，非原始JSON）",
+                            "ui":  {
+                                       "mainVersionLabel":  "v1.87.93",
+                                       "gameWindowTitle":  "Kingdom of Collars",
+                                       "gameRootPid":  23844,
+                                       "runMode":  "LaunchAttach + Confirm",
+                                       "overlayRunUiaElements":  15,
+                                       "literalCheatPanelCheckSeenInSampledRunTab":  false,
+                                       "literalOldNotIntegratedCheerSeen":  false,
+                                       "footer":  "新覆盖层 · 实时状态/动作/日志 · 地图网格/事件筛选/传送 · 快速修改器 · 小地图与首次引导已接",
+                                       "modifyTabHeading":  "修改器状态（只读摘要）",
+                                       "modifyTabF8Text":  "MV/MZ 原窗口 · CDP 注入（实验）：按 F8 打开/关闭 GTBox 修改器面板（无敌/穿墙/不遇敌/始终冲刺/移速等）。作弊面板由 GTBox 运行时注入，不写 plugins.js/游戏文件；仅限单机离线自有游戏，实际效果随游戏/版本而异。",
+                                       "otherTabsStatus":  "状态/日志等未逐个点开"
+                                   },
+                            "cdp":  {
+                                        "port":  64313,
+                                        "selectedPageType":  "page",
+                                        "docTitle":  "Kingdom of Collars",
+                                        "readyState":  "complete",
+                                        "targetPageUrl":  "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+                                        "installedBefore":  true,
+                                        "panelOpenBefore":  false,
+                                        "panelDisplayBefore":  "none",
+                                        "statsCheatInstalled":  true,
+                                        "statsCheatPanelOpenedBefore":  false,
+                                        "f8First_open":  true,
+                                        "f8First_display":  "block",
+                                        "f8First_statsCheatPanelOpened":  true,
+                                        "panelRectAfterOpen":  {
+                                                                   "y":  18,
+                                                                   "w":  302,
+                                                                   "h":  482,
+                                                                   "x":  496
+                                                               },
+                                        "panelTextStartsWith":  "GTBox 修改器",
+                                        "f8Second_open":  false,
+                                        "f8Second_display":  "none",
+                                        "f8Second_statsCheatPanelOpened":  false,
+                                        "probeExitCode":  3,
+                                        "probeExitNote":  "仅汇总器嵌套字段读错导致ok误写false；Runtime.evaluate原始值均正确，修订后.94复跑exit0"
+                                    },
+                            "gameAliveAfter12s":  true,
+                            "rootResponding":  true,
+                            "gameplayActuallyPlayed":  false,
+                            "cheatButtonsClicked":  [
+
+                                                    ],
+                            "cleanupAttemptedPids":  [
+                                                         12140,
+                                                         23844,
+                                                         23308
+                                                     ],
+                            "cleanupAliveAfter":  [
+
+                                                  ],
+                            "residualOwnGames":  [
+
+                                                 ],
+                            "gtboxAliveAfter":  false
+                        },
+    "supplementalRun_18794":  {
+                                  "version":  "1.87.94+3355a0c7392cb580bb18a235d58cbc95b749c6f1",
+                                  "fileVersion":  "1.87.94.0",
+                                  "startedAt":  "2026-12-27T06:17:27.432+08:00",
+                                  "hostPid":  19244,
+                                  "gameRootPid":  12608,
+                                  "cdpPort":  49282,
+                                  "exeSizeBytes":  72291549,
+                                  "note":  "目标运行期间并行发布流程将已安装 H 更新为 1.87.94；这是修订探针后的真实 GUI+CDP 复跑，原始文件见 audit evidence\\h18794-inadvertent-rerun\\；本目录仅存派生/复制的 .94 证据，绝不冒充 .93 原件。",
+                                  "ui":  {
+                                             "mainVersionLabel":  "v1.87.94",
+                                             "overlayRunUiaElements":  12,
+                                             "overlayRunUiaNote":  ".94复跑前隔离 data 已保存上次选中“修改”页，故展开先落在修改页；修改页正文与.93回执一致",
+                                             "modifyTabHeading":  "修改器状态（只读摘要）",
+                                             "modifyTabParagraph":  "MV/MZ 原窗口 · CDP 注入（实验）：按 F8 打开/关闭 GTBox 修改器面板（无敌/穿墙/不遇敌/始终冲刺/移速等）。作弊面板由 GTBox 运行时注入，不写 plugins.js/游戏文件；仅限单机离线自有游戏，实际效果随游戏/版本而异。\n\n这里的翻译/作弊面板通过 CDP 注入到由 GTBox 启动的原窗口，不改写游戏文件；关闭工具栏只断开 CDP，游戏继续运行。实时地图尚未接入 MZ 原窗口实验路径。"
+                                         },
+                                  "cdp":  {
+                                              "targetType":  "page",
+                                              "targetUrl":  "chrome-extension://njgcanhfjdabfmnlmpmdedalocpafnhl/index.html",
+                                              "docTitle":  "Kingdom of Collars",
+                                              "titleBeforeF8":  "Kingdom of Collars",
+                                              "installedBefore":  true,
+                                              "panelOpenBefore":  false,
+                                              "panelDisplayBefore":  "none",
+                                              "statsCheatInstalled":  true,
+                                              "statsCheatPanelOpenedBefore":  false,
+                                              "f8FirstEvents":  [
+                                                                    "rawKeyDown F8 windowsVirtualKeyCode=119",
+                                                                    "keyUp F8 windowsVirtualKeyCode=119"
+                                                                ],
+                                              "f8First_open":  true,
+                                              "f8First_display":  "block",
+                                              "f8First_panelRect":  {
+                                                                        "x":  496,
+                                                                        "y":  18,
+                                                                        "w":  302,
+                                                                        "h":  482
+                                                                    },
+                                              "f8First_statsCheatPanelOpened":  true,
+                                              "f8Second_open":  false,
+                                              "f8Second_display":  "none",
+                                              "f8Second_statsCheatPanelOpened":  false,
+                                              "statsSelected":  {
+                                                                    "scriptVersion":  "p0-3",
+                                                                    "installed":  true,
+                                                                    "enabled":  true,
+                                                                    "enginePatched":  true,
+                                                                    "windowBasePatched":  true,
+                                                                    "bitmapPatched":  true,
+                                                                    "messageWrapped":  true,
+                                                                    "engineHits":  3,
+                                                                    "cheatInstalled":  true,
+                                                                    "cheatPanelOpened":  true
+                                                                },
+                                              "globalsMatching":  [
+                                                                      "__gtbox",
+                                                                      "__gtboxCheatInstalled",
+                                                                      "__gtboxCheatPanelOpen",
+                                                                      "__gtboxCheatSrc",
+                                                                      "__gtboxDict",
+                                                                      "__gtboxDispose",
+                                                                      "__gtboxNorm",
+                                                                      "__gtboxSetEnabled",
+                                                                      "__gtboxStats"
+                                                                  ],
+                                              "panelTextExcerpt":  "GTBox 修改器 | ✕ | 金钱 | 设置 | +1000 | 全员恢复 | 补满 HP/MP | 物品 | 道具 | 武器 | 防具 | 1：-----Spare | 2： | 3： | 4： | 5： | 6：-----Recovery | 7：Potion | 8：Hi-Potion | 9：Full Potion | 10：Quick TP Manju | 11：Stimulant | 12：Dispel Herb | 13：Antidote | 14：Miracle Drop | 15：Elixir | 16：Quick MP Daifuku | 17：-----Special | 18：Sparkle Medal | 19：Drop Upper | 20：TP Manju | 21：MP Daifuku | 22：-----Enhancement | 23：Life Up | 24：Mana Up | 25：Power Up | 26：Guard Up | 27：Magic Up | 28：Resist Up | 29：Speed Up | 30：Luck Up | 31：",
+                                              "keyControlIds":  [
+                                                                    "gtb-god",
+                                                                    "gtb-noclip",
+                                                                    "gtb-noEncounter",
+                                                                    "gtb-alwaysDash",
+                                                                    "gtb-speed",
+                                                                    "gtb-battlewin",
+                                                                    "gtb-battleescape"
+                                                                ],
+                                              "probeExitCode":  0,
+                                              "probeOk":  true
+                                          },
+                                  "gameAliveAfter12s":  true,
+                                  "rootResponding":  true,
+                                  "cheatButtonsClicked":  [
+
+                                                          ],
+                                  "cleanup":  {
+                                                  "attemptedPids":  [
+                                                                        5136,
+                                                                        12608,
+                                                                        19244
+                                                                    ],
+                                                  "aliveAfter":  [
+
+                                                                 ],
+                                                  "residualOwnGames":  [
+
+                                                                       ],
+                                                  "gtboxAliveAfter":  false
+                                              }
+                              }
+}
