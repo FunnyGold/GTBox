@@ -6,3 +6,6 @@ w-cdp\<id>"`启动；Kingdom窗口RapidOCR实读中文`新游戏/继续/选项`�
 - Caves产品Core会话通过（engineHits3、OCR新游戏/继续/选项、Stop(false)不杀/Dispose清理）。
 - G3.2作弊试点：MZ原exe经CDP不写plugins.js注入现有MvMzCheats脚本；**仅NewDocument预加载不够（面板有、被动hook未安装）**；按现有“reload后分块Runtime.evaluate”通过，F8面板可开关、合成对象功能探针五项由开到关可恢复；未做真实地图/战斗/遇敌/存档验收，不夸大。报告`docs/evidence/g32-mz-cheat-cdp-pilot-2026-12-27.md`、`round129-mz-gui-cheat-product-2026-12-27.md`。
 - 本地构建/安装H/镜像同步；未push/Release/签名；未改原件；无新H/audit游戏副本。
+
+## 最终门禁/安装补记
+- 从干净HEAD 8b097ef1重建publish+setup成功；H安装`1.87.92+8b097ef1ce551fd44d2ac213d8cfc6bf3390347e`；H release selftest **1622/1622 PASS**；Debug selftest **1623/1623**（新增移速顺序断言1条）；未push/Release/签名。
