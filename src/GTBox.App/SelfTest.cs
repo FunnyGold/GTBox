@@ -196,6 +196,7 @@ public static partial class SelfTest
             TestTwineMarkup(root);
             TestBsscript(root);
             TestXUnity(root);
+            TestXUnityTmpCjkFont(root);
             TestUnityLiterals(root);
             TestGodotI18n(root);
             TestInjectionScripts(root);

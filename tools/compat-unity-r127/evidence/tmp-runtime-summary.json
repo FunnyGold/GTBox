@@ -1,0 +1,606 @@
+{
+  "schema": "gtbox.g7.tmp-fallback-runtime.v1",
+  "generatedAt": "2026-12-27T07:02:24+08:00",
+  "verdict": "PASS_MAIN_MENU_TMP_FALLBACK_RUNTIME",
+  "conclusion": "既有GtboxTmpCjkPoc2.dll在Bastion既有副本真机运行成功：主菜单原缺字中文“显示模式：”“全屏窗口”已被RapidOCR识别；Player.log原9条[Chelsea SDF]缺字warning全部消失，插件报告missingChars=0、fallbackCharacters=9。",
+  "scope": "仅主菜单真实运行帧与日志；主菜单左下角直接可见“显示模式：”“全屏窗口”，未进入独立设置/显示模式页面，未进行UI点击/键盘导航，未进入剧情/新游戏，未创建或覆盖存档。",
+  "repoRoot": "E:\\LinShi\\AI\\DSH\\软件\\GTBox",
+  "testedCopy": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run",
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai (UTC+08:00)",
+  "service": {
+    "path": "H:\\Game\\Other\\GTBox\\gtbox-cli.exe",
+    "pid": 24588,
+    "startedAt": "2026-12-27T06:49:24.0139805+08:00",
+    "args": [
+      "--cli",
+      "xunity-serve",
+      "--game",
+      "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run",
+      "--port",
+      "18791"
+    ],
+    "version": "GTBox CLI 1.87.94",
+    "dataDir": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity-runtime\\g7-tmp-20261227\\data",
+    "address": "http://127.0.0.1:18791/",
+    "stdoutBytes": 655,
+    "stdoutSha256": "2a8b0e5ce9dee2966180200dcf7046f9ef3a4f2a8d8b0ab39ee018fba1220aa7",
+    "stderrBytes": 0,
+    "backendHits": [
+      "High Scores -> 高分榜",
+      "Gallery -> 画廊",
+      "Quit -> 退出"
+    ],
+    "backendMisses": 2
+  },
+  "game": {
+    "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\Bastion.exe",
+    "pid": 29556,
+    "startedAt": "2026-12-27T06:50:00.9338396+08:00",
+    "mainWindowTitle": "Bastion",
+    "responding": true,
+    "unity": "2021.3.13f1",
+    "bepinex": "5.4.23.2",
+    "xunityAutoTranslator": "5.6.1",
+    "textMeshPro": "1.4.0",
+    "screen": "1920x1080",
+    "envGTBOX_TMP_CJK_FONT": "absent",
+    "tempRedirectedTo": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity-runtime\\g7-tmp-20261227\\run\\tmp"
+  },
+  "poc": {
+    "loadedPlugin": "GTBox TMP CJK Font POC2 (hardened) 0.3.0",
+    "sourceDll": "E:\\LinShi\\AI\\DSH\\软件\\GTBox\\tools\\compat-new-unity-xunity\\tmp-font-poc\\GtboxTmpCjkPoc2.dll",
+    "sha256": "9eef8cf876ae6f83b6a8f0997ed2e9fab0d1b8742e28411c3fed048a037fc3d8",
+    "size": 15360,
+    "copiedByteIdenticalIntoCopy": true,
+    "deployedRelativePath": "BepInEx\\plugins\\GtboxTmpCjkPoc2\\GtboxTmpCjkPoc2.dll",
+    "fontPathSource": "plugin-dir font-path.txt",
+    "fontPathRelativeFile": "BepInEx\\plugins\\GtboxTmpCjkPoc2\\font-path.txt",
+    "fontPathFileBytes": 41,
+    "fontPathFileSha256": "ea30717f16154b7c08698ad9d71ca63d497491f695f7fc30c1024c103e6e0ecf",
+    "fontPath": "C:\\Windows\\Fonts\\NotoSansCJK-Regular.otf",
+    "fontFileBytes": 16558780,
+    "fontCopiedToRepoOrGame": false,
+    "xunityConfigBaseline": {
+      "bytes": 315,
+      "sha256": "b4696d8cce63f9f33e8a989698e2696ee43f31425d60c20a3d19ec89b2802395",
+      "Endpoint": "CustomTranslate",
+      "Custom.Url": "http://127.0.0.1:18791/",
+      "Language": "zh",
+      "FromLanguage": "en",
+      "OverrideFont": "Microsoft YaHei",
+      "FallbackFont": "Microsoft YaHei",
+      "OverrideFontTextMeshPro": "",
+      "FallbackFontTextMeshPro": ""
+    },
+    "xunityConfigRuntimeExpanded": {
+      "bytes": 3624,
+      "sha256": "44668df0b14f998de691f6624450ebe18a32b0a68bca168a64bc9dcae12f6421",
+      "note": "XUnity运行期间自动展开；未人工改值；已从备份恢复315B原文"
+    }
+  },
+  "runtimeLogs": {
+    "bepInExLogOutput": {
+      "runtimeRelativePath": "BepInEx\\LogOutput.log",
+      "bytes": 2925,
+      "sha256": "de52afe70c64026ed88b36d1a702d0c1cb523d2d64324b3ed1ecccb6ed213eb9",
+      "totalLines": 33,
+      "errors": 0,
+      "pocWarnings": 0,
+      "preexistingHarmonyXUnityWarnings": 2,
+      "pocLines": [
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] v0.3.0 font path source=plugin-dir font-path.txt path=C:\\Windows\\Fonts\\NotoSansCJK-Regular.otf",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] probe FontEngine.LoadFontFace(path,90)=Success (0) size=16558780",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] font accepted: family=Noto Sans CJK style=Regular pointSize=90",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] OS dynamic Font created: Noto Sans CJK SC",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] Harmony patched UnityEngine.TextCore.LowLevel.FontEngine.LoadFontFace with fail-open prefix",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] TMP_FontAsset.CreateFontAsset(osFont)=ok patchCalls=2 patchSuccess=2",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] dynamic TMP_FontAsset: GTBoxPoc2CjkFallback face=Noto Sans CJK/Regular pointSize=90 atlas=1024x1024",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] fallback registered: globalAdded=1 fontTables=5 textsUpdated=6 why=awake",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] after text update: updated=6 missingChars=0 fallbackCharacters=9 patchCalls=5 patchSuccess=5",
+        "[Info   :GTBox TMP CJK Font POC2 (hardened)] [TmpCjkPoc2] scene loaded: main menu"
+      ],
+      "otherWarnings": [
+        "[Warning:  HarmonyX] AccessTools.Method: Could not find method for type TMPro.TMP_Text and name SetCharArray and parameters (int[], int, int)",
+        "[Warning:XUnity.AutoTranslator] Could not hook 'TMP_Text_SetCharArray_Hook3'. Likely due differences between different versions of the engine or text framework."
+      ]
+    },
+    "playerLog": {
+      "runtimeRelativePath": "LocalLow\\Impy\\Bastion\\Player.log",
+      "bytes": 6352,
+      "sha256": "4ebdc711879157d476911904ff503950c6561f1bc53a7d45f09edf71fbd05ca9",
+      "lines": 80,
+      "playerLogLines": 80,
+      "chelseaSdfMentions": 0,
+      "unicode25A1Mentions": 0,
+      "wasNotFoundInFontWarnings": 0,
+      "pocLines": 10
+    },
+    "g21BaselineForComparison": {
+      "fileInAudit": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity-runtime\\Player.runtime.log",
+      "bytes": 6615,
+      "sha256": "daf97e2c3b0c346c7ce2d522c0ea72cc17fc7c4a3d587ae229be22394531c2ff",
+      "chelseaSdfMissingCharWarnings": 9,
+      "missingChars": [
+        "全",
+        "屏",
+        "窗",
+        "口",
+        "显",
+        "示",
+        "模",
+        "式",
+        "："
+      ],
+      "note": "前次G21无POC运行基线：9条[Chelsea SDF]缺字warning，本次同副本启用POC2后同项为0"
+    }
+  },
+  "screenshot": {
+    "capturedAt": "2026-12-27T06:51:52+08:00",
+    "pid": 29556,
+    "hwnd": 4458486,
+    "title": "Bastion",
+    "foreground": true,
+    "foregroundHwnd": 4458486,
+    "rect": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "bounds": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "mode": "RGB",
+    "meanRGB": [
+      37.94,
+      13.16,
+      52.37
+    ],
+    "extrema": [
+      [
+        0,
+        255
+      ],
+      [
+        0,
+        204
+      ],
+      [
+        0,
+        224
+      ]
+    ],
+    "pngBytes": 83371,
+    "pngSha256": "4065afb1b1889b5c89ecd7234c8a24fbee00933fc17516cb18fe98d14fff284a"
+  },
+  "ocr": {
+    "engine": "rapidocr_onnxruntime",
+    "file": "tmp-main-menu.ocr.json",
+    "rows": 14,
+    "keyRows": [
+      {
+        "box": [
+          [
+            99.0,
+            61.0
+          ],
+          [
+            189.0,
+            61.0
+          ],
+          [
+            189.0,
+            95.0
+          ],
+          [
+            99.0,
+            95.0
+          ]
+        ],
+        "text": "新游戏",
+        "score": 0.6602004319429398
+      },
+      {
+        "box": [
+          [
+            1532.0,
+            72.0
+          ],
+          [
+            1621.0,
+            72.0
+          ],
+          [
+            1621.0,
+            107.0
+          ],
+          [
+            1532.0,
+            107.0
+          ]
+        ],
+        "text": "高分榜",
+        "score": 0.7492302656173706
+      },
+      {
+        "box": [
+          [
+            1307.0,
+            76.0
+          ],
+          [
+            1367.0,
+            76.0
+          ],
+          [
+            1367.0,
+            105.0
+          ],
+          [
+            1307.0,
+            105.0
+          ]
+        ],
+        "text": "画廊",
+        "score": 0.5725211103757223
+      },
+      {
+        "box": [
+          [
+            1730.0,
+            70.0
+          ],
+          [
+            1876.0,
+            70.0
+          ],
+          [
+            1876.0,
+            108.0
+          ],
+          [
+            1730.0,
+            108.0
+          ]
+        ],
+        "text": "制作人员",
+        "score": 0.7490058183670044
+      },
+      {
+        "box": [
+          [
+            243.0,
+            960.0
+          ],
+          [
+            373.0,
+            960.0
+          ],
+          [
+            373.0,
+            990.0
+          ],
+          [
+            243.0,
+            990.0
+          ]
+        ],
+        "text": "显示模式：",
+        "score": 0.7843336462974548
+      },
+      {
+        "box": [
+          [
+            63.0,
+            986.0
+          ],
+          [
+            126.0,
+            986.0
+          ],
+          [
+            126.0,
+            1017.0
+          ],
+          [
+            63.0,
+            1017.0
+          ]
+        ],
+        "text": "退出",
+        "score": 0.6568689942359924
+      },
+      {
+        "box": [
+          [
+            256.0,
+            1004.0
+          ],
+          [
+            370.0,
+            1004.0
+          ],
+          [
+            370.0,
+            1034.0
+          ],
+          [
+            256.0,
+            1034.0
+          ]
+        ],
+        "text": "全屏窗口",
+        "score": 0.7849323153495789
+      }
+    ],
+    "allTexts": [
+      "新游戏",
+      "高分榜",
+      "画廊",
+      "制作人员",
+      "v6d",
+      "The looming shape of the",
+      "Bastion is finally in sight. Two",
+      "brothers stand ready to unlock",
+      "its many doors and unseal the",
+      "mysteries of this forgotten",
+      "place.",
+      "显示模式：",
+      "退出",
+      "全屏窗口"
+    ],
+    "bottomLeftCrop3xRecheck": {
+      "sourceCropPx": [
+        0,
+        920,
+        460,
+        1060
+      ],
+      "upscale": 3,
+      "rows": [
+        {
+          "box": [
+            [
+              241.7,
+              959.7
+            ],
+            [
+              373.0,
+              959.0
+            ],
+            [
+              373.3,
+              988.7
+            ],
+            [
+              241.7,
+              989.0
+            ]
+          ],
+          "text": "显示模式：",
+          "score": 0.7398774723211924
+        },
+        {
+          "box": [
+            [
+              256.0,
+              1004.0
+            ],
+            [
+              367.7,
+              1004.3
+            ],
+            [
+              367.3,
+              1032.7
+            ],
+            [
+              256.0,
+              1032.3
+            ]
+          ],
+          "text": "全屏窗口",
+          "score": 0.797706663608551
+        }
+      ]
+    }
+  },
+  "restore": {
+    "backupDir": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\_gtbox_runtime_backup",
+    "backupInsideGameFolderOnly": true,
+    "backupReusedFromPreviousRun": true,
+    "baselineMatchedBackupBeforeRun": {
+      "localLow": true,
+      "registry": true,
+      "ini": true
+    },
+    "servicePidStopped": 24588,
+    "gamePidStopped": 29556,
+    "remainingRelatedProcessesAfterStop": [],
+    "port18791ListeningAfterStop": false,
+    "localLowRestored": true,
+    "localLowFiles": [
+      {
+        "name": "awards.sav",
+        "backup": {
+          "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\_gtbox_runtime_backup\\LocalLow_Bastion\\awards.sav",
+          "length": 49,
+          "lastWriteUtc": "2026-12-21T16:14:57.6513839Z",
+          "ft": 134423432976513839,
+          "sha256": "b5e3c878b0133fb389db0d4655e6ef0bc1a8f25bf3d4fc0f5da51ef340d6c3e4"
+        },
+        "restored": {
+          "path": "C:\\Users\\Administrator\\AppData\\LocalLow\\Impy\\Bastion\\awards.sav",
+          "length": 49,
+          "lastWriteUtc": "2026-12-21T16:14:57.6513839Z",
+          "ft": 134423432976513839,
+          "sha256": "b5e3c878b0133fb389db0d4655e6ef0bc1a8f25bf3d4fc0f5da51ef340d6c3e4"
+        },
+        "equal": true
+      },
+      {
+        "name": "Player-prev.log",
+        "backup": {
+          "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\_gtbox_runtime_backup\\LocalLow_Bastion\\Player-prev.log",
+          "length": 15757,
+          "lastWriteUtc": "2026-12-22T23:49:29.5323938Z",
+          "ft": 134424569695323938,
+          "sha256": "7c4dc91ca91ee6fd71e5db4c97c1c56e0ec67da137c9ff8ba8f4d529c4587f6d"
+        },
+        "restored": {
+          "path": "C:\\Users\\Administrator\\AppData\\LocalLow\\Impy\\Bastion\\Player-prev.log",
+          "length": 15757,
+          "lastWriteUtc": "2026-12-22T23:49:29.5323938Z",
+          "ft": 134424569695323938,
+          "sha256": "7c4dc91ca91ee6fd71e5db4c97c1c56e0ec67da137c9ff8ba8f4d529c4587f6d"
+        },
+        "equal": true
+      },
+      {
+        "name": "Player.log",
+        "backup": {
+          "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\_gtbox_runtime_backup\\LocalLow_Bastion\\Player.log",
+          "length": 16392,
+          "lastWriteUtc": "2026-12-22T23:51:21.8873934Z",
+          "ft": 134424570818873934,
+          "sha256": "b43781cf7d5630c90845a6afb1e537e4fda00847ef7ef77df1548a0608f704ec"
+        },
+        "restored": {
+          "path": "C:\\Users\\Administrator\\AppData\\LocalLow\\Impy\\Bastion\\Player.log",
+          "length": 16392,
+          "lastWriteUtc": "2026-12-22T23:51:21.8873934Z",
+          "ft": 134424570818873934,
+          "sha256": "b43781cf7d5630c90845a6afb1e537e4fda00847ef7ef77df1548a0608f704ec"
+        },
+        "equal": true
+      },
+      {
+        "name": "settings.sav",
+        "backup": {
+          "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\_gtbox_runtime_backup\\LocalLow_Bastion\\settings.sav",
+          "length": 50,
+          "lastWriteUtc": "2026-12-22T23:50:22.8418285Z",
+          "ft": 134424570228418285,
+          "sha256": "9416f77c622976d61599a72b78e2dfa92a3c260ff2ed6a11548b22c47dde7c57"
+        },
+        "restored": {
+          "path": "C:\\Users\\Administrator\\AppData\\LocalLow\\Impy\\Bastion\\settings.sav",
+          "length": 50,
+          "lastWriteUtc": "2026-12-22T23:50:22.8418285Z",
+          "ft": 134424570228418285,
+          "sha256": "9416f77c622976d61599a72b78e2dfa92a3c260ff2ed6a11548b22c47dde7c57"
+        },
+        "equal": true
+      }
+    ],
+    "localLowExtraFiles": [],
+    "registryRestored": true,
+    "registryBackupSha256": "e2b1ba6f402266f0ade8ea4d0f8780defd99816d3b5a5f3c314520eac44b86be",
+    "registryRestoredExportSha256": "e2b1ba6f402266f0ade8ea4d0f8780defd99816d3b5a5f3c314520eac44b86be",
+    "inisRestored": true,
+    "iniRestored": {
+      "path": "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r127-unity\\copies\\bastion-run\\BepInEx\\config\\AutoTranslatorConfig.ini",
+      "length": 315,
+      "lastWriteUtc": "2026-12-26T17:02:10.1010543Z",
+      "ft": 134427781301010543,
+      "sha256": "b4696d8cce63f9f33e8a989698e2696ee43f31425d60c20a3d19ec89b2802395"
+    },
+    "gameBaselineFileCount": 309,
+    "gameAfterRestoreFileCount": 309,
+    "remainingNewFiles": [],
+    "remainingChangedFiles": [],
+    "backupPreservedInGameFolder": true,
+    "deletedRuntimeNewFilesAndDirs": [
+      {
+        "rel": "BepInEx\\LogOutput.log",
+        "length": 2925,
+        "sha256": "de52afe70c64026ed88b36d1a702d0c1cb523d2d64324b3ed1ecccb6ed213eb9",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\cache\\chainloader_typeloader.dat",
+        "length": 4618,
+        "sha256": "c3bd868378d956ad0b78ce957c706dd9fc878197adddd59c188307550af0767b",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\cache\\harmony_interop_cache.dat",
+        "length": 3426,
+        "sha256": "0c95b2833083c625e6ee2c016f2451485ce56ffa057299619306fa0d5fa35379",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\config\\BepInEx.cfg",
+        "length": 5564,
+        "sha256": "8443d78f427027c263511cf66eec454ddf96dee397d042b4f8e00673d3653719",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\config\\gravydevsupreme.xunity.resourceredirector.cfg",
+        "length": 316,
+        "sha256": "9a89919f8b680e13db9f92a156a09151dbe8c14981c2bb795d92bda1c6fd75e6",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\plugins\\GtboxTmpCjkPoc2\\font-path.txt",
+        "length": 41,
+        "sha256": "ea30717f16154b7c08698ad9d71ca63d497491f695f7fc30c1024c103e6e0ecf",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\plugins\\GtboxTmpCjkPoc2\\GtboxTmpCjkPoc2.dll",
+        "length": 15360,
+        "sha256": "9eef8cf876ae6f83b6a8f0997ed2e9fab0d1b8742e28411c3fed048a037fc3d8",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\Translation\\zh\\Text\\_AutoGeneratedTranslations.txt",
+        "length": 377,
+        "sha256": "7151e2143b4ba4a4f89850b3661103ae3cef84d0c28f644ad7e4bcdde141cdea",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\Translation\\zh\\Text\\_Postprocessors.txt",
+        "length": 3,
+        "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\Translation\\zh\\Text\\_Preprocessors.txt",
+        "length": 3,
+        "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\Translation\\zh\\Text\\_Substitutions.txt",
+        "length": 3,
+        "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "action": "deleted-new-runtime-file"
+      },
+      {
+        "rel": "BepInEx\\cache",
+        "action": "removed-runtime-created-dir"
+      },
+      {
+        "rel": "BepInEx\\plugins\\GtboxTmpCjkPoc2",
+        "action": "removed-runtime-created-dir"
+      }
+    ],
+    "pluginRemoved": true,
+    "cacheRemoved": true,
+    "autoGeneratedTranslationsRemoved": true,
+    "restoredToPreTestStateExceptInGameBackup": true
+  },
+  "limitations": [
+    "仅既有Bastion副本、Unity 2021.3.13f1 / TMP 1.4.0 / BepInEx 5.4.23.2 / XUnity.AutoTranslator 5.6.1实测；其它Unity/TMP/BepInEx版本未验证，按POC设计fail-open。",
+    "仅验证主菜单实帧可见文字与日志；未进入独立设置/显示模式页、未点击、未进剧情/New Game；不声称其它界面或整游戏全部中文缺字清零。",
+    "结论依赖RapidOCR与插件/Player日志互证；模型无图像输入，未人工目视截图。",
+    "POC为实验opt-in工具，未改产品源码/默认安装器；本轮不commit/push/Release/签名/未测魔女，未新建游戏副本。"
+  ]
+}

@@ -7,8 +7,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox.Core</AssemblyName>
     <RootNamespace>GTBox.Core</RootNamespace>
-    <Version>1.87.94</Version>
-    <FileVersion>1.87.94.0</FileVersion>
+    <Version>1.87.95</Version>
+    <FileVersion>1.87.95.0</FileVersion>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
 
@@ -19,6 +19,10 @@
   <ItemGroup>
     <EmbeddedResource Include="Assets\native\GTBoxAgent32.dll">
       <LogicalName>GTBox.NativeAgent32.dll</LogicalName>
+    </EmbeddedResource>
+    <!-- TMP 中文字体 fallback 插件（POC 原样内嵌，不打包字体）。逻辑名与 XUnityTmpCjkFont.ResourceName 一致。 -->
+    <EmbeddedResource Include="Resources\GtboxTmpCjkPoc2.dll">
+      <LogicalName>GTBox.TmpCjkFont.GtboxTmpCjkPoc2.dll</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 

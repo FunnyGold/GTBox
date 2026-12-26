@@ -2,6 +2,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
 using GTBox.Core;
+using GTBox.Core.Engines;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.CommandLine;
@@ -45,8 +46,9 @@ public static class XUnityInstallCommand
 
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--font <字体族或ttf>] [--tmp-font <TMP bundle>] [--il2cpp-auto] [--force]");
+            Console.WriteLine("用法：xunity --install --game <游戏目录> [--port 8731] [--from <BepInEx目录>] [--font <字体族或ttf>] [--tmp-font <TMP bundle>] [--tmp-cjk-font <字体绝对路径|auto|none>] [--il2cpp-auto] [--force]");
             Console.WriteLine("  字体：XUnity 只认**系统已装的字体族名**（如 Microsoft YaHei），GTBox 会自动挑一个中文字体");
+            Console.WriteLine("  TMP fallback：--tmp-cjk-font auto（默认）在 Windows Fonts 找 Noto/Source Han Regular；none 关闭；也可给用户自备 .ttf/.otf 的绝对路径（只写路径，不复制字体）");
             Console.WriteLine();
             Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
             Console.WriteLine("  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录");
@@ -168,10 +170,26 @@ public static class XUnityInstallCommand
         var tmpResult = CopyTmpFont(path, tmpSrc);
         if (!string.IsNullOrEmpty(tmpResult.note)) Console.WriteLine("  TMP 字体：" + tmpResult.note);
 
+        // ③b TMP 中文字体 fallback（产品化内置 POC 插件）：只在 BepInEx+XUnity 就绪后部署。
+        // 只写插件 DLL 与 font-path.txt（字体绝对路径），不复制字体；IL2CPP 分支返回 Unsupported 不写盘。
+        var tmpCjk = XUnityTmpCjkFont.Deploy(path, o.GetValueOrDefault("tmp-cjk-font"), il2cpp);
+        Console.WriteLine("  " + tmpCjk.Message);
+        if (!string.IsNullOrWhiteSpace(tmpCjk.Warning)) Console.WriteLine("  ⚠ " + tmpCjk.Warning);
+
         // ④ 写配置
         var cfgPath = Path.Combine(path, "BepInEx", "config", "AutoTranslatorConfig.ini");
         var cfgResult = WriteConfig(cfgPath, port, force, fontResult.family, tmpResult.relative);
         Console.WriteLine("  配置：" + cfgResult);
+
+        // 显式字体不可用或插件写入失败 = 本次安装未完整完成（退出码 2，沿用“部分文件未成功”的语义）。
+        // auto 没找到字体只是提示，不算失败；none 主动关闭也不算失败。
+        if (tmpCjk.State is XUnityTmpCjkFontState.Invalid or XUnityTmpCjkFontState.Failed)
+        {
+            Console.WriteLine();
+            Console.WriteLine("安装未完全成功：BepInEx + XUnity 已处理，但 TMP 中文字体 fallback 未部署（原因见上方）。");
+            Console.WriteLine("  修正后可用 --tmp-cjk-font <字体绝对路径|auto|none> 重跑本命令；不需要该功能可加 --tmp-cjk-font none。");
+            return 2;
+        }
 
         Console.WriteLine();
         Console.WriteLine("安装完成。接下来：");

@@ -177,6 +177,8 @@ public static class XUnityCommand
         Console.WriteLine("  ① BepInEx 注入框架：" +
             ((Directory.Exists(bep) || doorstop is not null) ? "已装" + (doorstop is not null ? $"，Doorstop={Path.GetFileName(doorstop)}" : "") : "没装"));
         Console.WriteLine("  ② XUnity.AutoTranslator：" + (xunity is not null ? "已装 " + Path.GetFileName(xunity) : "没装"));
+        // TMP 中文字体 fallback（内嵌插件）只读状态：不写盘、不改变既有返回码。
+        Console.WriteLine("     " + GTBox.Core.Engines.XUnityTmpCjkFont.DescribeStatus(root, File.Exists(Path.Combine(root, "GameAssembly.dll"))));
 
         var trBep = Path.Combine(bep, "Translation");
         var trRoot = Path.Combine(root, "Translation");
