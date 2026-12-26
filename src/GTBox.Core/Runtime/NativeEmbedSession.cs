@@ -2109,10 +2109,12 @@ public sealed class NativeEmbedSession : IDisposable
     /// 若当前 GameHwnd 已不是有效窗口，按同一 PID 重新 PickGameWindow 并重新嵌入（回到原宿主子窗口）。
     /// 返回是否发生了重找并成功重新嵌入。可在 UI 定时检查里调用。
     /// </summary>
-    public bool TryRecoverGameWindow()
+    public bool TryRecoverGameWindow(bool allowHiddenCurrent = false)
     {
         if (!IsEmbedded || _disposed) return false;
-        if (GameHwnd != IntPtr.Zero && IsWindow(GameHwnd)) return false;
+        // 正常运行时只在旧句柄被销毁后重找；启动等待期额外允许“旧窗口还在但已隐藏”：
+        // SDL/Godot 等引擎会用临时窗口启动，再隐藏/销毁它并显示真正主窗。
+        if (GameHwnd != IntPtr.Zero && IsWindow(GameHwnd) && (!allowHiddenCurrent || IsWindowVisible(GameHwnd))) return false;
         var host = HostHwnd;
         if (host == IntPtr.Zero || !IsWindow(host)) return false;
         IntPtr fresh = IntPtr.Zero;
@@ -2121,7 +2123,7 @@ public sealed class NativeEmbedSession : IDisposable
             fresh = PickGameWindow(Process);
             if (fresh == IntPtr.Zero) fresh = UsableMainWindowHandle(Process);
             if (fresh == IntPtr.Zero) fresh = Process.MainWindowHandle;
-            if (fresh == IntPtr.Zero) return false;
+            if (fresh == IntPtr.Zero || fresh == GameHwnd) return false;
             _styleBefore = GetWindowLongPtr(fresh, GWL_STYLE).ToInt64();
             _exStyleBefore = GetWindowLongPtr(fresh, GWL_EXSTYLE).ToInt64();
             GameHwnd = fresh;

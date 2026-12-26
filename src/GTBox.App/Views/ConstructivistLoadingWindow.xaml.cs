@@ -246,4 +246,11 @@ internal static class StartupLoadingPolicy
         if (elapsedMs >= Math.Max(0, maxWaitMs)) return StartupReadinessDecision.TimedOut;
         return StartupReadinessDecision.Waiting;
     }
+
+    /// <summary>
+    /// 启动期旧句柄失效/隐藏的恢复宽限：进程还活着就等待引擎重建窗口（调用方会先尝试按同一 PID 重找并重新嵌入），
+    /// 只有进程退出或窗口缺失持续超过宽限期才按启动失败处理。运行期即时判失效的 policy 保持不变。
+    /// </summary>
+    public static bool ShouldAbandonMissingStartupWindow(bool alive, long invalidForMs, long graceMs)
+        => !alive || invalidForMs >= Math.Max(0, graceMs);
 }

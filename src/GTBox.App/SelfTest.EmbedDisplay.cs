@@ -408,6 +408,12 @@ public static partial class SelfTest
                 && StartupLoadingPolicy.EvaluateStartupReadiness(true, true, true, "UTW_Gothic  ", 400, 1000, 800, 12000) == StartupReadinessDecision.Waiting
                 && StartupLoadingPolicy.EvaluateStartupReadiness(false, true, true, "UTW_Gothic  ", 0, 1000, 800, 12000) == StartupReadinessDecision.Gone
                 && StartupLoadingPolicy.EvaluateStartupReadiness(true, false, true, "UTW_Gothic  ", 0, 1000, 800, 12000) == StartupReadinessDecision.Gone, "readiness transitions");
+            Check("启动加载：进程活着时窗口短暂失效/隐藏有恢复宽限；进程退出或超过宽限才失败",
+                !StartupLoadingPolicy.ShouldAbandonMissingStartupWindow(true, 1000, 12000)
+                && !StartupLoadingPolicy.ShouldAbandonMissingStartupWindow(true, 11999, 12000)
+                && StartupLoadingPolicy.ShouldAbandonMissingStartupWindow(true, 12000, 12000)
+                && StartupLoadingPolicy.ShouldAbandonMissingStartupWindow(false, 0, 12000),
+                "startup window-loss grace");
         }
         catch (Exception ex) { Check("启动加载：自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
 

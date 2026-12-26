@@ -928,6 +928,7 @@ public partial class NativeHostWindow : Window
         _loadingWindow?.Report("等待游戏启动就绪…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.WaitingReady));
         var sw = System.Diagnostics.Stopwatch.StartNew();
         long stableSince = -1;
+        long invalidSince = -1;
         var timedOut = false;
         var lastResponding = false;
         var lastWindowValid = false;
@@ -963,6 +964,38 @@ public partial class NativeHostWindow : Window
             lastResponding = responding;
             lastWindowValid = windowValid;
             lastTitle = title;
+            if (!alive)
+            {
+                throw new InvalidOperationException("游戏在启动完成前退出");
+            }
+            if (!windowValid)
+            {
+                // 启动期临时窗口/旧句柄被引擎替换：旧句柄失效或隐藏时先按同一 PID 重找并重新嵌入，
+                // 不能像运行期那样立即判 Gone —— 就绪轮询120ms，比1.5s的_hwndWatch更早看到失效，
+                // 会在它恢复前误报“游戏窗口在启动完成前失效”。（Ren'Py/Godot冷启动实测）
+                try
+                {
+                    if (session.TryRecoverGameWindow(allowHiddenCurrent: true))
+                    {
+                        ResizeSessionToHost();
+                        Log("启动等待：游戏窗口被引擎替换，已按同一 PID 重找并重新嵌入。");
+                        GTBox.Core.Log.Info("启动等待：游戏窗口被引擎替换，已按同一 PID 重找并重新嵌入。");
+                        stableSince = -1;
+                        invalidSince = -1;
+                        await Task.Delay(120);
+                        continue;
+                    }
+                }
+                catch (Exception ex) { Log("启动等待：重找游戏窗口失败（将重试）：" + ex.Message); }
+                if (invalidSince < 0) invalidSince = sw.ElapsedMilliseconds;
+                // 给引擎重建主窗口留出时间；进程仍活着时窗口短暂失效/隐藏不是致命错误。
+                if (StartupLoadingPolicy.ShouldAbandonMissingStartupWindow(true, sw.ElapsedMilliseconds - invalidSince, maxWait))
+                    throw new InvalidOperationException("游戏窗口在启动完成前失效");
+                _loadingWindow?.Report("等待游戏重新创建窗口…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.WaitingReady));
+                await Task.Delay(120);
+                continue;
+            }
+            invalidSince = -1;
             var transient = StartupLoadingPolicy.IsTransientStartupTitle(title);
             if (alive && windowValid && responding && !transient)
             {
