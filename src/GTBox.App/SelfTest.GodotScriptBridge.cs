@@ -181,6 +181,17 @@ public static partial class SelfTest
                 && autoloadScript.Contains("        return get_tree()");
             Check("G2.3 godotscript Godot4.6 autoload模式：Node脚本/_ready/_root/current_scene/marker/无change_scene/目标get_tree转换正确",
                 autoOk, $"autoLen={autoloadScript.Length} starts=" + autoloadScript.Split('\n')[0]);
+            var ownCfg = GodotScriptBridge.BuildOverrideCfg("H:/a b/gtbox_boot.gd");
+            var ownOk = GodotScriptBridge.IsOwnOverrideCfg(ownCfg)
+                && GodotScriptBridge.IsOwnOverrideCfg(ownCfg.Replace("\n", "\r\n"))
+                && !GodotScriptBridge.IsOwnOverrideCfg("[application]\nrun/main_scene=\"res://x\"\n")
+                && !GodotScriptBridge.IsOwnOverrideCfg("[autoload]\nOther=\"*res://x.gd\"\n")
+                && !GodotScriptBridge.IsOwnOverrideCfg("[autoload]\nGTBoxBoot=\"*H:/x.gd\"\n[application]\nconfig/name=\"x\"\n")
+                && !GodotScriptBridge.IsOwnOverrideCfg("[autoload]\nGTBoxBoot=\"*\"\n")
+                && !GodotScriptBridge.IsOwnOverrideCfg("")
+                && !GodotScriptBridge.IsOwnOverrideCfg(null);
+            Check("G2.3 godotscript 4.6 override安全：仅识别遗留GTBox override（含空格路径/CRLF），拒绝其它autoload/application/空内容",
+                ownOk, $"ownLen={ownCfg.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

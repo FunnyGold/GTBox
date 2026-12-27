@@ -237,7 +237,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --selftest
 src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 ```
 
-仓库的 [tools/](tools) 下另有运行时注入的 Node VM 回归、兼容性测试与本地验收脚本；大量实测记录在 [docs/evidence](docs/evidence)，按引擎和版本归档，结论中会区分“已验证 / 未验证 / 受限”。版本说明见 [release-notes-1.88.26.md](docs/release-notes-1.88.26.md)，运行方式设计见 [运行方式弹窗与路由记录](docs/evidence/run-mode-dialog-r109-2026-12-25.md)。
+仓库的 [tools/](tools) 下另有运行时注入的 Node VM 回归、兼容性测试与本地验收脚本；大量实测记录在 [docs/evidence](docs/evidence)，按引擎和版本归档，结论中会区分“已验证 / 未验证 / 受限”。版本说明见 [release-notes-1.88.27.md](docs/release-notes-1.88.27.md)，运行方式设计见 [运行方式弹窗与路由记录](docs/evidence/run-mode-dialog-r109-2026-12-25.md)。
 
 **参与方式**：欢迎通过 [GitHub Issues](https://github.com/FunnyGold/GTBox/issues) 反馈问题、通过 Pull Request 提交改进。提交问题时请尽量附上：游戏引擎与版本、打包方式、复现步骤、GTBox 日志（已脱敏）、是否使用运行时 / 注入 / 外部工具；**不要上传受版权保护的游戏原文或整包、API Key 或隐私数据**。涉及写回、备份、运行时注入或作弊功能的改动，请同时补充自测或实测证据，并在 PR 中说明未验证的边界。
 
@@ -253,6 +253,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 - **Godot PCK 只读检查**：`GTBox.exe --cli pck --file <x.pck/内嵌exe> --list [--filter <子串>] [--all]` 可按路径不区分大小写过滤大型 PCK（默认最多显示 200 条，过滤命中数/截断会明示；不会改包）。例如 Going Flat（Godot 4.4.1，11663 条）经 `--filter font --all` 已查到自带 `NotoSansSC.fontdata`、`NotoColorEmoji.fontdata`、`NotoSansJP/NotoSans` 及 `fonts/.../OFL.txt`、`ui/theme/going_flat.tres.remap`；这为 `override.cfg [gui] theme/custom_font` 提供真实 CJK 字体候选，但字体覆盖是否生效仍需实机验证（目前尚未验证成功）。
 - **OCR 输出编码**：`ocr`（`GTBox.exe --cli ocr`）默认控制台 UTF-8；`--json --out <文件>` 以 UTF-8 无 BOM 写结构化 JSON（title/lines[text,translated]/total/matched，中文不转义）。Windows OCR 中文可能带字间空格，CLI 已在匹配/`--click` 用 `OcrTextNormalizer` 归一化；识别质量仍受截图/字体影响（装饰字体可能误识）。
 - **最终交接与完成度评估**：[docs/最终交接与完成度评估-2026-12-28.md](docs/最终交接与完成度评估-2026-12-28.md)（60轮结束状态：H1.88.25、门禁、各目标G0–G7完成度、已知缺口与恢复步骤）。
+- **Godot 4.6.x override.cfg 安全收尾（1.88.27/Round196）**：`godotscript` 4.6.x autoload 启动前检查已有 override.cfg：仅识别 GTBox 自己格式（两行 `[autoload]` + `GTBoxBoot="*非空路径"`）并替换遗留文件（消息注明）；任何非 GTBox override.cfg 一律拒绝启动且**不改动文件**（exit1 提示备份/移除）。真机：外来 `[application]` override → exit1 原样不变；遗留 GTBox override（指向不存在脚本）→ 自动替换、overlay OCR `GTBox 4.6.3 stale修复：中文吉`、override 运行中已删、无残留。
 - **Godot 4.6.x autoload 模式（1.88.26/Round192）**：`godotscript` 新增 Godot 4.6.x 支持：外部 `override.cfg [autoload] GTBoxBoot="*<脚本绝对路径>"` + Node 版脚本（`_ready`/`_root`/`current_scene`），启动后脚本写 marker，CLI 等 marker 后自动删除临时 override.cfg；原目录已有 override.cfg 时拒绝覆盖；不改 PCK/EXE。4.6.3 温柔妹妹真机：overlay OCR `GTBoX 4.6.3：中文吉` 与标题画面同屏；F8 面板/F9 热键/结果状态/eval/dump-labels/text-map（`故事模式/读取进度`，text_map_replaced=4）全部通过；4.4.1 GoingFlat overlay 回归通过。
 - **Godot 运行时桥完整说明**：[docs/godot运行时桥-使用与验收-2026-12-28.md](docs/godot运行时桥-使用与验收-2026-12-28.md)（截至 1.88.25：godotscript 全部选项、实测验收矩阵、错误路径、字体/翻译/作弊能力、已知边界与证据索引）。
 - **Godot dump+text-map 译文去噪（1.88.25/Round189）**：`--text-map` 同时生成 `TEXT_MAP_VALUES`（译文集合），`--dump-labels` 采集时跳过集合中的译文值，只保留原文模板；修复 Round188 发现的 14 条（9原文+5译文）噪声。真机组合回归：中文年龄门 OCR 正常，`labels.json` **9 条仅原文**（无译文、无 cheat 面板文本），日志 `labels_dumped=4→9`、`text_map_replaced=5`、`eval_result=1.0`。边界：若某原文恰好等于另一条的译文值会被跳过；仅单机离线自有游戏；仅 Godot 4.4.1。

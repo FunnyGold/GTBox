@@ -503,6 +503,19 @@ func _process(_delta):
     public static string MarkerPath(GameEntry game) => Path.Combine(AppPaths.DataDir, DirName, game.Id, "boot.marker");
     public static string BuildOverrideCfg(string scriptPath) => "[autoload]\nGTBoxBoot=\"*" + scriptPath.Replace('\\', '/') + "\"\n";
 
+    /// <summary>仅识别 GTBox 自己生成的 override.cfg：两行 `[autoload]` + `GTBoxBoot="*非空路径"`（忽略 CRLF/行尾空白）；其它任何 override.cfg 都拒绝覆盖。</summary>
+    public static bool IsOwnOverrideCfg(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var lines = text.Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd('\n').Split('\n');
+        if (lines.Length != 2) return false;
+        if (lines[0].Trim() != "[autoload]") return false;
+        var line = lines[1].Trim();
+        const string prefix = "GTBoxBoot=\"*";
+        if (!line.StartsWith(prefix, StringComparison.Ordinal) || !line.EndsWith("\"", StringComparison.Ordinal)) return false;
+        return line.Length > prefix.Length + 1;
+    }
+
     /// <summary>Godot 4.6.x：临时写游戏目录 override.cfg [autoload] 指向绝对脚本；等脚本写 marker 后立即删除 override.cfg；原目录若已有 override.cfg 则拒绝覆盖。</summary>
     public static (bool ok, string message) LaunchAutoload(GameEntry game)
     {
@@ -510,7 +523,17 @@ func _process(_delta):
         if (!File.Exists(scriptPath)) return (false, "还没生成外部脚本，先 --generate。");
         var overridePath = OverridePath(game);
         var markerPath = MarkerPath(game);
-        if (File.Exists(overridePath)) return (false, "游戏目录已有 override.cfg，为避免覆盖未写入；请先备份/移除后重试：" + overridePath);
+        var staleOwn = false;
+        if (File.Exists(overridePath))
+        {
+            string existing;
+            try { existing = File.ReadAllText(overridePath, Encoding.UTF8); }
+            catch (Exception ex) { return (false, "读取已有 override.cfg 失败，未覆盖：" + ex.Message); }
+            if (!IsOwnOverrideCfg(existing))
+                return (false, "游戏目录已有非 GTBox 的 override.cfg，为避免覆盖未写入；请先备份/移除后重试：" + overridePath);
+            try { File.Delete(overridePath); staleOwn = true; }
+            catch (Exception ex) { return (false, "清理遗留 GTBox override.cfg 失败：" + ex.Message); }
+        }
         var wrote = false;
         try
         {
@@ -543,7 +566,8 @@ func _process(_delta):
             try { File.Delete(overridePath); } catch { }
             wrote = false;
             return (true, booted
-                ? $"已用外部 override.cfg [autoload] 启动 Godot 4.6.x 游戏（不改 PCK/EXE）：{game.ExePath}，PID={pi.dwProcessId}；脚本绝对路径已生效（marker 已出现），临时 override.cfg 已删除；日志在游戏 user:// 目录的 {LogFileName}"
+                ? $"已用外部 override.cfg [autoload] 启动 Godot 4.6.x 游戏（不改 PCK/EXE）：{game.ExePath}，PID={pi.dwProcessId}；脚本绝对路径已生效（marker 已出现），临时 override.cfg 已删除" +
+                  (staleOwn ? "（检测到并替换了遗留的 GTBox override.cfg）" : "") + $"；日志在游戏 user:// 目录的 {LogFileName}"
                 : $"已启动游戏（PID={pi.dwProcessId}），但 60 秒内未见脚本启动 marker；临时 override.cfg 已删除（脚本可能未加载，游戏可能仍在运行，请检查日志/目录）。");
         }
         catch (Exception ex) { return (false, "启动失败：" + ex.Message); }
