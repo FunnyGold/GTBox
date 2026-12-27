@@ -6,3 +6,6 @@
 - 真机 GoingFlat（3条规则）：F8 后 OCR `GTBox 工具 (F8)/时间速度×1/暂停游戏/三倍速/引擎类/主场景类`；点击日志 `主场景类→Control`、`三倍速→time_scale=3.0`、`引擎类→Engine`；无错误、按PID清理无残留、游戏目录6项不变。
 - 新增1断言（并更新eval旧断言）；Debug selftest 1719/1719；H门禁/安装见补记。
 - 仅单机离线自有游戏；用户表达式无沙箱/无内置游戏规则/无回滚/按钮不显示结果；仅 Godot 4.4.1。证据：docs/evidence/round185-godot-cheat-rules-2026-12-28.md。未 push/未签名。
+
+## 最终门禁/安装补记
+- 从干净HEAD 230d851f重建publish+setup成功；H安装`1.88.21+230d851f048631e453063e7654f6f44437b559c8`；H release selftest **1718/1718 PASS**（含cheat-rules断言；日志r185-godot-cheat-rules\h-selftest\logs\selftest-20261228-030335.log）；Debug selftest **1719/1719**；安装版`godotscript --launch --no-overlay --cheat-rules rules.json`端到端成功（PID6404：F8后OCR面板含`GTBoX工具 (F8)/时间速度×1/暂停游戏/三倍速/引擎类/主场景类`；点击日志主场景类→Control、三倍速→time_scale=3.0、引擎类→Engine，error均空；清理无残留、游戏目录6项不变）；H/镜像dist同步为1.88.21；未push/Release/签名。
