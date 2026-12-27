@@ -136,6 +136,19 @@ public static partial class SelfTest
                 && ruleScript.Contains("elif not pressed and _cheat_key_down[i]:");
             Check("G3.5/G2.3 godotscript --cheat-rules热键：F1..F12映射/按下沿触发/防连发/日志脚本正确",
                 hotkeyOk, $"hotkeyLen={ruleScript.Length}");
+            var keyGateOk = GodotScriptBridge.IsAllowedRuleKey("F1")
+                && GodotScriptBridge.IsAllowedRuleKey("f9")
+                && GodotScriptBridge.IsAllowedRuleKey("F7")
+                && GodotScriptBridge.IsAllowedRuleKey("F12")
+                && !GodotScriptBridge.IsAllowedRuleKey("F8")
+                && !GodotScriptBridge.IsAllowedRuleKey("f8")
+                && !GodotScriptBridge.IsAllowedRuleKey("F0")
+                && !GodotScriptBridge.IsAllowedRuleKey("F13")
+                && !GodotScriptBridge.IsAllowedRuleKey("G1")
+                && !GodotScriptBridge.IsAllowedRuleKey("")
+                && !GodotScriptBridge.IsAllowedRuleKey(null);
+            Check("G3.5/G2.3 规则热键保留F8：F1..F7/F9..F12允许（大小写不敏感），F8/F0/F13/G1/空拒绝",
+                keyGateOk, "F8 reserved for panel toggle");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

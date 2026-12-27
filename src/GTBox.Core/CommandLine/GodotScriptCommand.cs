@@ -137,8 +137,7 @@ public static class GodotScriptCommand
                 using var doc = JsonDocument.Parse(File.ReadAllText(rulesPath, Encoding.UTF8));
                 if (doc.RootElement.ValueKind != JsonValueKind.Array) { Console.WriteLine("--cheat-rules 需要 JSON 数组：[{\"label\":\"...\",\"target\":\"engine\",\"expr\":\"...\"}]"); return 1; }
                 var list = new List<GodotCheatRule>();
-                var allowedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                for (var n = 1; n <= 12; n++) allowedKeys.Add("F" + n);
+                var usedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var el in doc.RootElement.EnumerateArray())
                 {
                     if (el.ValueKind != JsonValueKind.Object) { Console.WriteLine("--cheat-rules 每项需为对象"); return 1; }
@@ -149,7 +148,8 @@ public static class GodotScriptCommand
                     if (label.Length > 32) { Console.WriteLine("--cheat-rules label 最长 32 字符：" + label); return 1; }
                     if (list.Count >= 8) { Console.WriteLine("--cheat-rules 最多 8 条（面板高度限制）"); return 1; }
                     var key = el.TryGetProperty("key", out var kp) && kp.ValueKind == JsonValueKind.String ? (kp.GetString() ?? "").Trim().ToUpperInvariant() : "";
-                    if (key.Length > 0 && !allowedKeys.Contains(key)) { Console.WriteLine("--cheat-rules key 只支持 F1..F12：" + key); return 1; }
+                    if (key.Length > 0 && !GodotScriptBridge.IsAllowedRuleKey(key)) { Console.WriteLine("--cheat-rules key 只支持 F1..F7/F9..F12（F8 保留为面板开关）：" + key); return 1; }
+                    if (key.Length > 0 && !usedKeys.Add(key)) Console.WriteLine("提示：热键 " + key + " 在多个规则中重复，按下会同时触发这些规则。");
                     list.Add(new GodotCheatRule(label.Trim(), target.Trim(), expr, key.Length > 0 ? key : null));
                 }
                 if (list.Count == 0) { Console.WriteLine("--cheat-rules 里没有规则"); return 1; }
@@ -164,7 +164,7 @@ public static class GodotScriptCommand
         if (labelDumpPath is not null) Console.WriteLine($"标签采集：运行时把见到的文本去重写为 JSON 模板（\"原文\":\"原文\"）→ {labelDumpPath}（可直接翻译 value 后作为 --text-map）");
         if (evalCode is not null) Console.WriteLine($"运行时代码：启动约2秒后用 Expression 执行一次；current_scene/node: 目标等待主场景加载（最多至8秒）。（单机离线自有游戏；作弊/修改风险自担）target={evalTarget}，结果写日志 eval_parse/eval_result/eval_execute_error/eval_time_scale");
         if (cheatPanel) Console.WriteLine("F8工具面板：已启用（F8 显示/隐藏；时间速度按钮循环 Engine.time_scale ×1→×2→×4→×8→×0.5；暂停游戏/继续游戏按钮 time_scale=0 恢复保存倍率；日志 cheat_panel_visible/cheat_time_scale/cheat_paused；单机离线自有游戏）");
-        if (cheatRules is not null) Console.WriteLine($"自定义规则：{cheatRules.Count} 条按钮（其中 {cheatRules.Count(r => r.Key is not null)} 条带 F1..F12 热键；点击/热键对 target 执行 expr，日志 cheat_rule_hotkey/cheat_rule_start/cheat_rule_result/cheat_rule_error/cheat_rule_time_scale；仅单机离线自有游戏，作弊/修改风险自担）");
+        if (cheatRules is not null) Console.WriteLine($"自定义规则：{cheatRules.Count} 条按钮（其中 {cheatRules.Count(r => r.Key is not null)} 条带 F1..F7/F9..F12 热键；F8保留面板开关；点击/热键对 target 执行 expr，日志 cheat_rule_hotkey/cheat_rule_start/cheat_rule_result/cheat_rule_error/cheat_rule_time_scale；仅单机离线自有游戏，作弊/修改风险自担）");
         if (!ok) return 1;
         if (!o.ContainsKey("launch")) return 0;
         var (ok2, msg2) = GodotScriptBridge.Launch(game);
@@ -182,7 +182,7 @@ public static class GodotScriptCommand
         Console.WriteLine("  --dump-labels <文件>：运行时每300ms扫描 Label/Button 等 text，去重按 key 排序后把 JSON 模板（\"原文\":\"原文\"）写为 UTF-8 JSON；可翻译后直接作 --text-map。");
         Console.WriteLine("  --eval-gd <表达式> [--eval-target ...]：启动约2秒后对目标对象执行一次 GDScript Expression（默认 scene=SceneTree；engine=Engine；autoload:Game 约2秒；current_scene/node:/root/... 等主场景加载，最多至8秒）；仅单机离线自有游戏，作弊/修改风险自担；解析/执行错误只记日志不崩。");
         Console.WriteLine("  --cheat-panel：F8 开关的工具面板（时间速度按钮循环 Engine.time_scale ×1/×2/×4/×8/×0.5 + 暂停游戏/继续游戏按钮）；不参与文本映射/标签采集；仅单机离线自有游戏，作弊风险自担。");
-        Console.WriteLine("  --cheat-rules <JSON>：最多8条 [{\"label\":\"按钮名\",\"target\":\"engine|scene|current_scene|autoload:Name|node:Path\",\"expr\":\"GDScript表达式\",\"key\":\"F9\"}]；key 可选仅 F1..F12；自动启用F8面板并每个规则加一个按钮，点击或按键（按下沿防连发）执行并写 cheat_rule_hotkey/cheat_rule_* 日志；仅单机离线自有游戏，作弊/修改风险自担。");
+        Console.WriteLine("  --cheat-rules <JSON>：最多8条 [{\"label\":\"按钮名\",\"target\":\"engine|scene|current_scene|autoload:Name|node:Path\",\"expr\":\"GDScript表达式\",\"key\":\"F9\"}]；key 可选仅 F1..F7/F9..F12（F8 保留为面板开关，非法即报错；重复键会提示并同时触发）；自动启用F8面板并每个规则加一个按钮，点击或按键（按下沿防连发）执行并写 cheat_rule_hotkey/cheat_rule_* 日志；仅单机离线自有游戏，作弊/修改风险自担。");
         Console.WriteLine("  仅默认支持已实测 Godot 4.4.x（4.4.1 通过）；Godot 4.6.3 release 模板实测忽略 --script、Godot 3/未知版本默认拒绝（--force 才尝试并警告）；不修改 PCK/EXE，不写游戏目录。");
     }
 

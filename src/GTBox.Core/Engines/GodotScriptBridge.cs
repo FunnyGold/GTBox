@@ -26,6 +26,15 @@ public static class GodotScriptBridge
     /// <summary>除已实测 4.4.x 外默认拒绝；--force 才允许尝试未验证版本。</summary>
     public static bool ShouldRefuseVersion(int major, int minor, bool force) => !force && !IsSupportedVersion(major, minor);
 
+    /// <summary>规则热键：F8 保留为面板开关；允许 F1..F7/F9..F12（大小写不敏感）。</summary>
+    public static bool IsAllowedRuleKey(string? key)
+    {
+        if (string.IsNullOrWhiteSpace(key)) return false;
+        var k = key.Trim().ToUpperInvariant();
+        if (k.Length < 2 || k[0] != 'F') return false;
+        return int.TryParse(k.AsSpan(1), out var n) && n >= 1 && n <= 12 && n != 8;
+    }
+
     public static string LaunchArguments(string scriptPath) => "--script \"" + scriptPath.Replace("\"", "\\\"") + "\"";
 
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
