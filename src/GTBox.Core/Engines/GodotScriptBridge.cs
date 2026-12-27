@@ -565,10 +565,10 @@ func _process(_delta):
             }
             try { File.Delete(overridePath); } catch { }
             wrote = false;
-            return (true, booted
-                ? $"已用外部 override.cfg [autoload] 启动 Godot 4.6.x 游戏（不改 PCK/EXE）：{game.ExePath}，PID={pi.dwProcessId}；脚本绝对路径已生效（marker 已出现），临时 override.cfg 已删除" +
-                  (staleOwn ? "（检测到并替换了遗留的 GTBox override.cfg）" : "") + $"；日志在游戏 user:// 目录的 {LogFileName}"
-                : $"已启动游戏（PID={pi.dwProcessId}），但 60 秒内未见脚本启动 marker；临时 override.cfg 已删除（脚本可能未加载，游戏可能仍在运行，请检查日志/目录）。");
+            if (!booted)
+                return (false, $"已启动游戏（PID={pi.dwProcessId}），但 60 秒内未见脚本启动 marker；临时 override.cfg 已删除（脚本可能未加载，游戏可能仍在运行，请检查日志/目录）。");
+            return (true, $"已用外部 override.cfg [autoload] 启动 Godot 4.6.x 游戏（不改 PCK/EXE）：{game.ExePath}，PID={pi.dwProcessId}；脚本绝对路径已生效（marker 已出现），临时 override.cfg 已删除" +
+                  (staleOwn ? "（检测到并替换了遗留的 GTBox override.cfg）" : "") + $"；日志在游戏 user:// 目录的 {LogFileName}");
         }
         catch (Exception ex) { return (false, "启动失败：" + ex.Message); }
         finally
