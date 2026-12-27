@@ -1,4 +1,6 @@
 using System.IO;
+using System.Text;
+using System.Text.Json;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Saves;
@@ -77,8 +79,30 @@ public static class GodotScriptCommand
             PrintUsage();
             return 1;
         }
-        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene);
+        IReadOnlyDictionary<string, string>? textMap = null;
+        if (o.TryGetValue("text-map", out var mapPath) && !string.IsNullOrWhiteSpace(mapPath) && mapPath != "true")
+        {
+            if (!File.Exists(mapPath)) { Console.WriteLine("找不到文本映射文件：" + mapPath); return 1; }
+            try
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(mapPath, Encoding.UTF8));
+                if (doc.RootElement.ValueKind != JsonValueKind.Object) { Console.WriteLine("--text-map 需要 JSON 对象：{\"原文\":\"译文\"}"); return 1; }
+                var map = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var prop in doc.RootElement.EnumerateObject())
+                {
+                    if (prop.Value.ValueKind != JsonValueKind.String) continue;
+                    var key = prop.Name; var val = prop.Value.GetString() ?? "";
+                    if (key.Length == 0 || val.Length == 0) continue;
+                    map[key] = val;
+                }
+                if (map.Count == 0) { Console.WriteLine("--text-map 里没有可用的字符串映射（需非空原文/译文）。"); return 1; }
+                textMap = map;
+            }
+            catch (Exception ex) { Console.WriteLine("读取 --text-map JSON 失败：" + ex.Message); return 1; }
+        }
+        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap);
         Console.WriteLine(msg);
+        if (textMap is not null) Console.WriteLine($"文本映射：{textMap.Count} 条（运行时仅精确替换 Label/Button/LinkButton/CheckBox/CheckButton/OptionButton 的 text，并给替换节点注入 fallback 字体）");
         if (!ok) return 1;
         if (!o.ContainsKey("launch")) return 0;
         var (ok2, msg2) = GodotScriptBridge.Launch(game);
@@ -88,10 +112,11 @@ public static class GodotScriptCommand
 
     private static void PrintUsage()
     {
-        Console.WriteLine("用法：godotscript --game <游戏目录或exe> (--check | --generate | --launch) [--overlay-text <文本>] [--no-overlay] [--main-scene <res://...>] [--force]");
+        Console.WriteLine("用法：godotscript --game <游戏目录或exe> (--check | --generate | --launch) [--overlay-text <文本>] [--no-overlay] [--text-map <JSON>] [--main-scene <res://...>] [--force]");
         Console.WriteLine("  --generate：在 GTBox 数据目录 data\\godot-script\\<游戏ID>\\gtbox_boot.gd 生成外部启动脚本（不写游戏目录）。");
         Console.WriteLine("  --launch：生成后用 `exe --script <脚本绝对路径>` 启动；Godot 先加载 autoload，脚本手动加载 application/run/main_scene。");
         Console.WriteLine("  --overlay-text/--no-overlay：最上层中文/ExtB/emoji fallback 诊断标签（默认开，可自定义文本或关闭）；--main-scene 可覆盖主场景路径。");
+        Console.WriteLine("  --text-map <JSON>：{\"原文\":\"译文\"} 精确替换运行时 Label/Button 等文本，并只给被替换节点注入 fallback 字体；每300ms重扫（加载/换页后出现的新文本也会替换）。");
         Console.WriteLine("  仅 Godot 4（实测 4.4.1）：拒绝 Godot 3/未知版本（除非 --force）；不修改 PCK/EXE，不写游戏目录。");
     }
 

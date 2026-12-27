@@ -1,0 +1,9 @@
+# GTBox 1.88.15 更新说明（Round178；本地构建，未 push/未 Release）
+
+## G2.3/G7：`godotscript --text-map` 运行时文本替换 + fallback 字体注入
+- 新选项：`--text-map <JSON>`，格式 `{"原文":"译文"}`（UTF-8 对象，非空字符串）。坏 JSON/空映射 exit1。
+- 外部启动脚本生成 `TEXT_MAP`，每 300ms 遍历场景（最多6000节点），仅精确替换 `Label/Button/LinkButton/CheckBox/CheckButton/OptionButton` 的 `text`，并仅给被替换节点加 fallback 字体（微软雅黑+Segoe UI Emoji+SimSun-ExtB）；日志 `text_map_replaced=N`。
+- `--no-overlay` 可关闭诊断条，只留游戏内文本替换；`--overlay-text/--main-scene/--force` 沿用。
+- 真机 GoingFlat 年龄门 5 条映射：OCR 读到 `开始之前 / 你已满18岁了吗？ / Going Flat 含成人内容，请确认。 / 是的，我已满18岁`；日志 `font built fallbacks=2 / text_map_replaced=5`；不改 PCK/EXE、无 override.cfg、游戏目录不变。
+- 新增 1 断言（TEXT_MAP 生成/转义/扫描/节点替换/字体注入脚本），Debug selftest 1713/1713；H门禁/安装见补记。
+- 边界：仅精确匹配可见 Label/Button 文本；不处理 RichTextLabel/自绘字/布局裁切/自动翻译；未测其它 Godot 版本/游戏。证据：docs/evidence/round178-godot-textmap-2026-12-28.md。未 push/未签名。

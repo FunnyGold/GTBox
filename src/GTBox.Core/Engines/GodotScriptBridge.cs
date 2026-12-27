@@ -22,7 +22,8 @@ public static class GodotScriptBridge
 
     public static string LaunchArguments(string scriptPath) => "--script \"" + scriptPath.Replace("\"", "\\\"") + "\"";
 
-    public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null)
+    public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
+        IReadOnlyDictionary<string, string>? textMap = null)
     {
         var template = """
 extends SceneTree
@@ -31,6 +32,14 @@ var _frames = 0
 var _scene_loaded = false
 var _reported = false
 var _overlay_added = false
+var _cjk: Font = null
+var _text_scan_ms = 0
+__TEXT_MAP__
+
+func _ensure_font():
+    if _cjk == null:
+        _cjk = _build_font()
+    return _cjk
 
 func _log_line(text):
     if _log != null:
@@ -55,7 +64,7 @@ func _build_font():
     return cjk
 
 func _add_overlay():
-    var cjk = _build_font()
+    var cjk = _ensure_font()
     var layer = CanvasLayer.new()
     layer.layer = 200
     var panel = ColorRect.new()
@@ -76,6 +85,29 @@ func _add_overlay():
     _overlay_added = true
     _log_line("overlay_added text_len=" + str(label.text.length()))
 
+func _apply_text_map():
+    if TEXT_MAP.size() == 0 or current_scene == null:
+        return
+    var stack = [current_scene]
+    var visited = 0
+    var changed = 0
+    while stack.size() > 0 and visited < 6000:
+        var node = stack.pop_back()
+        visited += 1
+        var cls = node.get_class()
+        if cls == "Label" or cls == "Button" or cls == "LinkButton" or cls == "CheckBox" or cls == "CheckButton" or cls == "OptionButton":
+            var v = node.get("text")
+            if v != null:
+                var s = str(v)
+                if TEXT_MAP.has(s):
+                    node.set("text", TEXT_MAP[s])
+                    node.add_theme_font_override("font", _ensure_font())
+                    changed += 1
+        for c in node.get_children():
+            stack.append(c)
+    if changed > 0:
+        _log_line("text_map_replaced=" + str(changed))
+
 func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)
     _log_line("initialize")
@@ -93,24 +125,38 @@ func _process(_delta):
             _log_line("change_scene_to_file " + main_scene + " => " + str(e))
         else:
             _log_line("main_scene_empty")
+    if TEXT_MAP.size() > 0 and Time.get_ticks_msec() - _text_scan_ms >= 300:
+        _text_scan_ms = Time.get_ticks_msec()
+        _apply_text_map()
     if not _reported and _frames >= 90:
         _reported = true
         _log_line("frames=" + str(_frames) + " current_scene=" + str(current_scene))
     return false
 """;
+        var mapText = new StringBuilder();
+        if (textMap is { Count: > 0 })
+        {
+            mapText.Append("const TEXT_MAP = {\n");
+            foreach (var kv in textMap.OrderBy(k => k.Key, StringComparer.Ordinal))
+                mapText.Append("    \"").Append(EscapeGd(kv.Key)).Append("\": \"").Append(EscapeGd(kv.Value)).Append("\",\n");
+            mapText.Append("}");
+        }
+        else mapText.Append("const TEXT_MAP = {}");
         return template
+            .Replace("__TEXT_MAP__", mapText.ToString())
             .Replace("__OVERLAY_TEXT__", EscapeGd(overlayText))
             .Replace("__MAIN_SCENE_OVERRIDE__", EscapeGd(mainSceneOverride ?? ""))
             .Replace("__OVERLAY_CALL__", overlay ? "_add_overlay()" : "pass");
     }
 
-    public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null)
+    public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
+        IReadOnlyDictionary<string, string>? textMap = null)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride), new UTF8Encoding(false));
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap), new UTF8Encoding(false));
             return (true, "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：" + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }

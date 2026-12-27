@@ -26,6 +26,18 @@ public static partial class SelfTest
                 && GodotScriptBridge.LaunchArguments("C:\\带 空格\\x.gd") == "--script \"C:\\带 空格\\x.gd\"";
             Check("G7/G2.3 godotscript：外部.gd生成（转义/主场景/系统字体fallback/开关）与--script参数正确",
                 ok, $"len={withOverlay.Length} noOverlayCall={noOverlay.Contains("    _add_overlay()")}");
+            var map = new Dictionary<string, string> { ["Are you 18 or older?"] = "你已满 18 岁了吗？", ["A\"B"] = "甲\"乙" };
+            var mapped = GodotScriptBridge.BuildBootScript("X", overlay: false, mainSceneOverride: null, textMap: map);
+            var mapOk = mapped.Contains("const TEXT_MAP = {")
+                && mapped.Contains("\"Are you 18 or older?\": \"你已满 18 岁了吗？\",")
+                && mapped.Contains("\"A\\\"B\": \"甲\\\"乙\",")
+                && mapped.Contains("func _apply_text_map():")
+                && mapped.Contains("node.set(\"text\", TEXT_MAP[s])")
+                && mapped.Contains("node.add_theme_font_override(\"font\", _ensure_font())")
+                && mapped.Contains("_apply_text_map()")
+                && mapped.Contains("TEXT_MAP.size() > 0 and Time.get_ticks_msec()");
+            Check("G7/G2.3 godotscript文本映射：TEXT_MAP字典生成/转义/周期扫描/替换节点fallback字体注入脚本正确",
+                mapOk, $"mapLen={mapped.Length} hasReplacer={mapped.Contains("_apply_text_map()")}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
