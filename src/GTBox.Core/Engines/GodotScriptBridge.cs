@@ -29,7 +29,7 @@ public static class GodotScriptBridge
     public static string LaunchArguments(string scriptPath) => "--script \"" + scriptPath.Replace("\"", "\\\"") + "\"";
 
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
-        IReadOnlyDictionary<string, string>? textMap = null)
+        IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null)
     {
         var template = """
 extends SceneTree
@@ -40,7 +40,10 @@ var _reported = false
 var _overlay_added = false
 var _cjk: Font = null
 var _text_scan_ms = 0
+var _seen_texts = {}
+var _last_dump_count = -1
 __TEXT_MAP__
+const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
 
 func _ensure_font():
     if _cjk == null:
@@ -92,8 +95,10 @@ func _add_overlay():
     _log_line("overlay_added text_len=" + str(label.text.length()))
 
 func _apply_text_map():
-    if TEXT_MAP.size() == 0 or current_scene == null:
+    if current_scene == null:
         return
+    var want_map = TEXT_MAP.size() > 0
+    var want_dump = LABEL_DUMP_PATH != ""
     var stack = [current_scene]
     var visited = 0
     var changed = 0
@@ -105,7 +110,9 @@ func _apply_text_map():
             var v = node.get("text")
             if v != null:
                 var s = str(v)
-                if TEXT_MAP.has(s):
+                if s != "" and want_dump:
+                    _seen_texts[s] = true
+                if want_map and TEXT_MAP.has(s):
                     node.set("text", TEXT_MAP[s])
                     node.add_theme_font_override("font", _ensure_font())
                     changed += 1
@@ -113,6 +120,18 @@ func _apply_text_map():
             stack.append(c)
     if changed > 0:
         _log_line("text_map_replaced=" + str(changed))
+    if want_dump and _seen_texts.size() != _last_dump_count:
+        _last_dump_count = _seen_texts.size()
+        var f = FileAccess.open(LABEL_DUMP_PATH, FileAccess.WRITE)
+        if f != null:
+            var keys = _seen_texts.keys()
+            keys.sort()
+            var out = {}
+            for k in keys:
+                out[str(k)] = str(k)
+            f.store_string(JSON.stringify(out, "  "))
+            f.close()
+            _log_line("labels_dumped=" + str(keys.size()))
 
 func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)
@@ -131,7 +150,7 @@ func _process(_delta):
             _log_line("change_scene_to_file " + main_scene + " => " + str(e))
         else:
             _log_line("main_scene_empty")
-    if TEXT_MAP.size() > 0 and Time.get_ticks_msec() - _text_scan_ms >= 300:
+    if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != "") and Time.get_ticks_msec() - _text_scan_ms >= 300:
         _text_scan_ms = Time.get_ticks_msec()
         _apply_text_map()
     if not _reported and _frames >= 90:
@@ -150,19 +169,20 @@ func _process(_delta):
         else mapText.Append("const TEXT_MAP = {}");
         return template
             .Replace("__TEXT_MAP__", mapText.ToString())
+            .Replace("__LABEL_DUMP_PATH__", EscapeGd((labelDumpPath ?? "").Replace('\\', '/')))
             .Replace("__OVERLAY_TEXT__", EscapeGd(overlayText))
             .Replace("__MAIN_SCENE_OVERRIDE__", EscapeGd(mainSceneOverride ?? ""))
             .Replace("__OVERLAY_CALL__", overlay ? "_add_overlay()" : "pass");
     }
 
     public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
-        IReadOnlyDictionary<string, string>? textMap = null)
+        IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap), new UTF8Encoding(false));
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath), new UTF8Encoding(false));
             return (true, "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：" + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }

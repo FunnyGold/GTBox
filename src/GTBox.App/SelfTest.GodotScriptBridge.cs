@@ -35,7 +35,7 @@ public static partial class SelfTest
                 && mapped.Contains("node.set(\"text\", TEXT_MAP[s])")
                 && mapped.Contains("node.add_theme_font_override(\"font\", _ensure_font())")
                 && mapped.Contains("_apply_text_map()")
-                && mapped.Contains("TEXT_MAP.size() > 0 and Time.get_ticks_msec()");
+                && mapped.Contains("(TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\") and Time.get_ticks_msec()");
             Check("G7/G2.3 godotscript文本映射：TEXT_MAP字典生成/转义/周期扫描/替换节点fallback字体注入脚本正确",
                 mapOk, $"mapLen={mapped.Length} hasReplacer={mapped.Contains("_apply_text_map()")}");
             Check("G7/G2.3 godotscript版本门：4.4.x支持；4.6.3/3.5/未知默认拒绝；--force可尝试",
@@ -49,6 +49,16 @@ public static partial class SelfTest
                 && GodotScriptBridge.ShouldRefuseVersion(0, 0, false)
                 && !GodotScriptBridge.ShouldRefuseVersion(0, 0, true),
                 "4.4 allow / 4.6 refuse unless force / unknown refuse unless force");
+            var dumped = GodotScriptBridge.BuildBootScript("X", overlay: false, mainSceneOverride: null, textMap: null, labelDumpPath: "H:\\外\\labels.json");
+            var dumpOk = dumped.Contains("const LABEL_DUMP_PATH = \"H:/外/labels.json\"")
+                && dumped.Contains("_seen_texts")
+                && dumped.Contains("keys.sort()")
+                && dumped.Contains("JSON.stringify(out, \"  \")")
+                && dumped.Contains("labels_dumped=")
+                && dumped.Contains("if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\")")
+                && dumped.Contains("if s != \"\" and want_dump:");
+            Check("G7/G2.3 godotscript标签采集：--dump-labels路径转义/去重排序/JSON模板写出脚本正确",
+                dumpOk, $"dumpLen={dumped.Length} hasDumpConst={dumped.Contains("LABEL_DUMP_PATH")}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
