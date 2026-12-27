@@ -211,6 +211,7 @@ public static partial class SelfTest
         TestRenpyExtbFallback();
         TestFontProbeJson();
         TestRenpyEmojiFallback();
+        TestOcrCommandMatch();
             TestMvSaveBridge();
             TestScanFolderRecursion();
             TestRenpyCheats(root);

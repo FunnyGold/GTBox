@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
@@ -143,7 +143,7 @@ public static class OcrCommand
           {
               for (var round = 0; round < times; round++)
               {
-                  var hitLine = ocrLines.FirstOrDefault(l => l.Text.Contains(want, StringComparison.OrdinalIgnoreCase));
+                  var hitLine = ocrLines.FirstOrDefault(l => LineContains(l.Text, want));
                   if (hitLine is null)
                   {
                       Console.WriteLine(round == 0 ? $"画面里没有找到「{want}」，不点。" : $"第 {round + 1} 轮没找到「{want}」，停止。");
@@ -180,15 +180,18 @@ public static class OcrCommand
         var pairs = new List<(string src, string? dst)>();
         foreach (var l in lines)
         {
+            // Windows OCR 常把中文识别成“说 了 这 么 多”；复用项目已有的 CJK 空白归一化，避免词典精确匹配/中文点击全落空。
+            var src = OcrTextNormalizer.NormalizeText(l.Text).Trim();
+            if (src.Length == 0) src = l.Text.Trim();
             string? dst = null;
             if (project is not null)
             {
                 var seg = project.Segments.FirstOrDefault(s =>
                     !string.IsNullOrWhiteSpace(s.Translated) &&
-                    string.Equals((s.Original ?? "").Trim(), l.Text.Trim(), StringComparison.OrdinalIgnoreCase));
+                    string.Equals(NormalizeForMatch(s.Original), NormalizeForMatch(src), StringComparison.OrdinalIgnoreCase));
                 if (seg is not null) { dst = seg.Translated; hit++; }
             }
-            pairs.Add((l.Text, dst));
+            pairs.Add((src, dst));
         }
 
         if (wantJson)
@@ -212,5 +215,25 @@ public static class OcrCommand
         foreach (var (src, dst) in pairs)
             Console.WriteLine(dst is null ? $"  {src}" : $"  {src}  →  {dst}");
         return pairs.Count > 0 ? 0 : 3;
+    }
+
+    /// <summary>OCR CLI匹配口径：复用已测的CJK归一化并Trim；保留ASCII单词间空格。</summary>
+    internal static string NormalizeForMatch(string? text)
+    {
+        var normalized = OcrTextNormalizer.NormalizeText(text ?? "").Trim();
+        // NormalizeText 保留数字/ASCII前后的空格（保护英文单词）；用于匹配/点击时若该行含CJK/全角字符，再收拢剩余空白，
+        // 这样“说 了 这 么 多 ， 18 岁”可与“说了这么多，18岁”匹配。纯英文行仍保留词间空格，避免 anykey 误命中 any。
+        var hasCjk = false;
+        foreach (var c in normalized)
+            if ((c is >= '\u3000' and <= '\u303F') || (c is >= '\u3040' and <= '\u30FF') || (c is >= '\u3400' and <= '\u9FFF') || (c is >= '\uF900' and <= '\uFAFF') || (c is >= '\uFF00' and <= '\uFFEF')) { hasCjk = true; break; }
+        return hasCjk ? new string(normalized.Where(c => !char.IsWhiteSpace(c)).ToArray()) : normalized;
+    }
+
+    /// <summary>点击目标行匹配：对OCR行与期望文字都做CJK空白归一化后不区分大小写包含。</summary>
+    internal static bool LineContains(string? ocrLine, string? want)
+    {
+        var line = NormalizeForMatch(ocrLine);
+        var w = NormalizeForMatch(want);
+        return w.Length > 0 && line.Contains(w, StringComparison.OrdinalIgnoreCase);
     }
 }
