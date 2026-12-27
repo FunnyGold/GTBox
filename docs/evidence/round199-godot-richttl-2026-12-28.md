@@ -31,6 +31,7 @@
 - 共享字体会全局生效、退出即失，无运行时回滚；后备字体为系统字体（微软雅黑/黑体/Noto、seguiemj、simsunb）仅本机可用。
 - 仅单机离线自有游戏；未测「魔女的侵袭」；未改真实 H/APPDATA；未 push/Release/签名。
 
-## 门禁（待补记）
-- Debug selftest 1727/1727 PASS（r199-godot-richttl\selftest-debug\logs\selftest-20261228-070319.log）。
-- H 1.88.30 安装与 release selftest / 1.88.30 同步待收尾。
+## 门禁/安装（已收尾）
+- Debug selftest **1727/1727 PASS**（r199-godot-richttl\selftest-debug\logs\selftest-20261228-070319.log）。
+- 从干净HEAD 9d6ac221 构建 publish+setup 成功；H 安装 `1.88.30+9d6ac2218b330574f721b9587d13becda882b481`；H release selftest **1726/1726 PASS**（r199-godot-richttl\h-selftest\logs\selftest-20261228-071324.log）。
+- 安装版 H CLI `godotscript --game 温柔妹妹 --generate` exit0：生成 Node autoload 脚本包含 `or cls == "RichTextLabel"`、五字体键列表、`var rtf = node.get_theme_font(fk)`、`node.add_theme_font_override(fk, _ensure_font())`、`arr.append(_ensure_font())`/`f.fallbacks = arr`；生成过程未写 override；无残留进程。
