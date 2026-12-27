@@ -1,0 +1,5 @@
+# H1.88.7 Ren'Py overlay卸载提示修正 + BrokenSky真实Remove验证（2026-12-27，Round156）
+
+- 起点H1.88.6/195e0fda；本地版本1.88.7（commit72d0e285，未push/Release/签名；未改原件/真实H/APPDATA；未测魔女）。针对1.88.3–1.88.6新增ExtB/Emoji/Symbol字体后，`renpyoverlay --build`成功回执仍只写删`gtbox_cjk_font.ttf`的过时提示，修正为推荐`renpyoverlay --remove`或删除overlay/.rpyc及本工具`gtbox_*.ttf`（CJK/ExtB/Emoji/Symbol四类）；无生成行为逻辑变化。
+- 真实卸载验证：H1.88.7安装版 `gtbox-cli --cli renpyoverlay --game <BrokenSky审计副本> --remove` exit0；before为`gtbox_cjk_font.ttf`16,558,780B、`gtbox_emoji_font.ttf`12,417,712B、`gtbox_extb_font.ttf`21,877,944B、`gtbox_symbol_font.ttf`2,454,728B、`gtbox_translations.rpy`2,944,809B、`gtbox_translations.rpyc`2,546,432B共6文件；回执`已删除 gtbox_translations.rpy、...rpyc、...cjk/extb/emoji/symbol...`；after过滤`gtbox*`无任何残留；仅改审计副本（已清空overlay），原件/真实APPDATA/H未动。
+- 门禁：Debug selftest **1705/1705 PASS**（重新构建1.88.7后实测）；H release selftest **1704/1704 PASS**；H安装`1.88.7+72d0e285ccb2b01f6ecd07784f85d521a503f345`；H/镜像dist仅1.88.7；未push。注意：移除后BrokenSky审计副本回到无overlay状态，如需后续验收需重新build（审计副本不是原件）。
