@@ -177,7 +177,7 @@ public sealed record BridgeRequest
     }
 }
 
-/// <summary>v1 响应线格式。响应不带独立 MAC；本模块只验收请求，传输层仍须为本机受控通道。</summary>
+/// <summary>v1 响应线格式。可选的 mac 为响应 HMAC（新传输层使用 BridgeResponseAuth 签名/校验）；旧内存 Gate 直接返回的响应 mac 为空。</summary>
 public sealed record BridgeResponse
 {
     [JsonPropertyName("v")] public int Version { get; init; }
@@ -187,6 +187,7 @@ public sealed record BridgeResponse
     [JsonPropertyName("ok")] public bool Ok { get; init; }
     [JsonPropertyName("code")] public string Code { get; init; } = "";
     [JsonPropertyName("payload")] public string Payload { get; init; } = "";
+    [JsonPropertyName("mac")] public string Mac { get; init; } = "";
 }
 
 /// <summary>

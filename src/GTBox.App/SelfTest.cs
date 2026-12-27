@@ -202,7 +202,8 @@ public static partial class SelfTest
             TestInjectionScripts(root);
             TestRuntimeInjectionP0(root);
             TestNativeMemoryProduct();
-            TestG1Bridge();
+        TestG1Bridge();
+        TestG1BridgeTransport();
             TestMvSaveBridge();
             TestScanFolderRecursion();
             TestRenpyCheats(root);
