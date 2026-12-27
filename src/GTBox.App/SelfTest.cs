@@ -204,6 +204,7 @@ public static partial class SelfTest
             TestNativeMemoryProduct();
         TestG1Bridge();
         TestG1BridgeTransport();
+        TestG1OwnedJob();
             TestMvSaveBridge();
             TestScanFolderRecursion();
             TestRenpyCheats(root);
