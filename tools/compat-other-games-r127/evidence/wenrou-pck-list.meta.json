@@ -1,0 +1,7 @@
+﻿{
+    "command":  "gtbox-cli.exe pck --file \u003cexe\u003e --list",
+    "exitCode":  0,
+    "elapsedMs":  421,
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r139-wenrou-pck\\data",
+    "lines":  203
+}

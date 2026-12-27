@@ -1,0 +1,8 @@
+﻿{
+    "command":  "gtbox-cli.exe pck --file \u003cexe\u003e --unpack \u003caudit\u003e/extract",
+    "exitCode":  0,
+    "elapsedMs":  31066,
+    "dataDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r139-wenrou-pck\\data",
+    "outputDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r139-wenrou-pck\\extract",
+    "lines":  98
+}

@@ -1,0 +1,148 @@
+﻿{
+    "sample":  "溫柔妹妹的調教拍攝記錄 (Godot embedded PCK)",
+    "exe":  "E:\\Other\\Game\\F95Zon\\GoDot\\[RPG.官中] 温柔妹妹的调教拍摄记录\\優しい妹の調教撮影記録.exe",
+    "exeSha256":  "11FCAE6F5523293492FB9B9E1E1038DF65DA11EE343B3E232F91033365F808C1",
+    "exeBytes":  403324464,
+    "pck":  {
+                "magic":  "GDPC",
+                "formatVersion":  3,
+                "godotVersion":  "4.6.3",
+                "packFlags":  2,
+                "packFlagsMeaning":  "REL_FILEBASE only; bit0 PACK_DIR_ENCRYPTED not set",
+                "fileBase":  112,
+                "dirOffset":  296589504,
+                "embeddedBaseOffset":  104636416,
+                "embeddedPckBytes":  298688036,
+                "headerBytes":  40,
+                "fileCount":  18873,
+                "entryLogicalBytes":  250542067,
+                "entryFlagGroups":  {
+                                        "0":  18873
+                                    },
+                "encryptedEntries":  0,
+                "outOfBoundsEntries":  0,
+                "pathTraversalEntries":  0,
+                "dirOffsetHex":  "0x11AD98C0"
+            },
+    "gtbox":  {
+                  "binary":  "H:\\Game\\Other\\GTBox\\gtbox-cli.exe",
+                  "listCommand":  "pck --file \u003cexe\u003e --list",
+                  "listExitCode":  0,
+                  "listElapsedMs":  421,
+                  "listReported":  "pck 格式 v3 · Godot 4.6.3 · 18873 个文件 · 403,324,464 字节 / 标志：相对偏移",
+                  "unpackCommand":  "pck --file \u003cexe\u003e --unpack \u003caudit\u003e\\extract",
+                  "unpackExitCode":  0,
+                  "unpackElapsedMs":  31066,
+                  "extractedFiles":  18873,
+                  "extractedBytes":  250542067,
+                  "manifestBytes":  2248586,
+                  "extractedPlusManifestBytes":  252790653,
+                  "extractedBytesEqualLogicalSum":  true
+              },
+    "gameDirUnchanged":  {
+                             "fileCountBefore":  3,
+                             "fileCountAfter":  3,
+                             "treeAndMtimeEqual":  true,
+                             "exeSha256After":  "11FCAE6F5523293492FB9B9E1E1038DF65DA11EE343B3E232F91033365F808C1"
+                         },
+    "md5SpotChecks":  [
+                          "project.binary 162f995a85b288292934d16a62ce59f3 OK",
+                          "lang/lang.zh.translation a1305273e26c6a6d3322f34ea5f4b763 OK",
+                          "lang/lang.en.translation 29b84fbffd793588ca844bebcf11257f OK",
+                          "lang/ui.zh.translation 9b6dbb35ee4e7c42d64704b066ce49c4 OK",
+                          "ZLabsBitmap_12px_CN fontdata e1ccd10e5e179226049aca8ce42f030a OK",
+                          "pixel_cn fontdata f28203b79872eb2c613e2778bfe10221 OK",
+                          "icon.png 6d24cf4494fbc614b5cabed34999b787 OK"
+                      ],
+    "projectMetadata":  {
+                            "projectGodotInPck":  false,
+                            "projectBinaryBytes":  8881,
+                            "projectBinaryMagic":  "ECFGD",
+                            "projectName":  "温柔妹妹的调教拍摄记录",
+                            "version":  "1.0.0",
+                            "features":  [
+                                             "4.6",
+                                             "Mobile"
+                                         ],
+                            "fallbackLocale":  "zh",
+                            "languageFilter":  [
+                                                   "en",
+                                                   "ja",
+                                                   "zh"
+                                               ],
+                            "customFont":  "res://resource/fonts/ui_multilingual.tres",
+                            "translationRemaps":  [
+                                                      "res://lang/lang.en.translation",
+                                                      "res://lang/lang.ja.translation",
+                                                      "res://lang/lang.zh.translation",
+                                                      "res://lang/ui.en.translation",
+                                                      "res://lang/ui.ja.translation",
+                                                      "res://lang/ui.zh.translation"
+                                                  ]
+                        },
+    "fonts":  {
+                  "count":  8,
+                  "container":  "Godot RSRC FontFile (.fontdata), not raw TTF",
+                  "files":  [
+                                {
+                                    "name":  "ChillBitmap_16px.ttf-0fb27c905d842755e882308eaad49a0b.fontdata",
+                                    "bytes":  4118804
+                                },
+                                {
+                                    "name":  "pixel_cn.ttf-43a38df4db3f95ed9f6249ee49f5191d.fontdata",
+                                    "bytes":  1292676
+                                },
+                                {
+                                    "name":  "RobotoMono-Regular.ttf-cbf5ca197e812826d69b9e018e4d4149.fontdata",
+                                    "bytes":  59051
+                                },
+                                {
+                                    "name":  "ZLabsBitmap_12px_CN.ttf-2a6169df1d958153a59f9edab4c41f7e.fontdata",
+                                    "bytes":  1292686
+                                },
+                                {
+                                    "name":  "ZLabsBitmap_12px_HC.ttf-5a8d17129772e4a342b669631c79b6d8.fontdata",
+                                    "bytes":  1043294
+                                },
+                                {
+                                    "name":  "ZLabsBitmap_12px_HC_FALLBACK.ttf-2e914c145bacb21d55e998e76fdc2322.fontdata",
+                                    "bytes":  1296166
+                                },
+                                {
+                                    "name":  "ZLabsBitmap_12px_JP.ttf-98b692c61317ae3607c69855a2352580.fontdata",
+                                    "bytes":  714373
+                                },
+                                {
+                                    "name":  "ZLabsBitmap_12px_JP_FALLBACK.ttf-5ee36c3283aaf537c3281c599439244f.fontdata",
+                                    "bytes":  1296798
+                                }
+                            ],
+                  "themeResources":  [
+                                         "ui_multilingual.res (FontVariation, 889B)",
+                                         "ui_multilingual_ja.res (FontVariation, 864B)"
+                                     ],
+                  "sizeClue":  "names: ZLabsBitmap_12px_* (12px; CN/HC/JP/fallbacks), ChillBitmap_16px.ttf (16px), pixel_cn.ttf; runtime theme size not executed/verified"
+              },
+    "translations":  {
+                         "lang/lang.en.translation":  239764,
+                         "lang/lang.ja.translation":  390447,
+                         "lang/lang.zh.translation":  293455,
+                         "lang/ui.en.translation":  9784,
+                         "lang/ui.ja.translation":  13271,
+                         "lang/ui.zh.translation":  11783
+                     },
+    "zhHeuristic":  {
+                        "lang/lang.zh.translation CjkOrKanaMatches":  59592,
+                        "lang/lang.zh.translation KanaMatches":  2,
+                        "lang/ui.zh.translation CjkMatches":  1861,
+                        "lang/ui.zh.translation KanaMatches":  0,
+                        "note":  "UTF-8 decoded byte scan heuristic, not parsed key count or display verification"
+                    },
+    "boundaries":  [
+                       "No game launch, no runtime/OCR/display verification",
+                       "No real save/H data touched; APK not analyzed this round",
+                       "GTBox extract/translate/audit pipeline not run; only pck --list/--unpack",
+                       "Full file table stored only in audit data dir, not repository"
+                   ],
+    "auditDir":  "H:\\File\\DeepSeek\\gtbox-audit-20261224\\r139-wenrou-pck"
+}
