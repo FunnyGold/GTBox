@@ -62,6 +62,7 @@ public static class Cli
                 case "xunity-serve": return XunityServeCommand.Run(list.Skip(1).ToArray());
                 case "bridge-child": return BridgeSelfTestCommand.RunChild();
                 case "bridge-selftest": return BridgeSelfTestCommand.Run(list.Skip(1).ToArray()).GetAwaiter().GetResult();
+                case "fontprobe": return FontProbeCommand.Run(list.Skip(1).ToArray());
                 case "inject": return InjectCommand.Run(list.Skip(1).ToArray());
                 case "native-memory": return GTBox.Core.NativeMemory.NativeMemoryCommand.Run(list.Skip(1).ToArray());
                 default:

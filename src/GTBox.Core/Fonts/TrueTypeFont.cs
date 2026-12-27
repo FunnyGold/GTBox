@@ -61,10 +61,14 @@ public sealed class TrueTypeFont
     }
 
     /// <summary>true=有字形；false=没有；null=无法判断（不支持的 cmap 格式）。</summary>
-    public bool? HasGlyph(char c)
+    public bool? HasGlyph(char c) => HasGlyph((int)c);
+
+    /// <summary>按 Unicode 码点查询（支持增补平面 U+10000..U+10FFFF，由 cmap format 12 提供）。</summary>
+    public bool? HasGlyph(int codepoint)
     {
         try
         {
+            if (codepoint < 0 || codepoint > 0x10FFFF) return false;
             int numTables = BinaryPrimitives.ReadUInt16BigEndian(_data.AsSpan(_cmapOffset + 2, 2));
             int best = -1, bestScore = -1;
             for (int i = 0; i < numTables; i++)
@@ -87,16 +91,16 @@ public sealed class TrueTypeFont
             int format = BinaryPrimitives.ReadUInt16BigEndian(_data.AsSpan(best, 2));
             return format switch
             {
-                4 => LookupFormat4(best, c),
-                12 => LookupFormat12(best, c),
-                6 => LookupFormat6(best, c),
+                4 => codepoint <= 0xFFFF ? LookupFormat4(best, codepoint) : false,
+                12 => LookupFormat12(best, codepoint),
+                6 => codepoint <= 0xFFFF ? LookupFormat6(best, codepoint) : false,
                 _ => null
             };
         }
         catch { return null; }
     }
 
-    private bool? LookupFormat4(int sub, char c)
+    private bool? LookupFormat4(int sub, int c)
     {
         int segCountX2 = BinaryPrimitives.ReadUInt16BigEndian(_data.AsSpan(sub + 6, 2));
         int segCount = segCountX2 / 2;
@@ -125,7 +129,7 @@ public sealed class TrueTypeFont
         return false;
     }
 
-    private bool? LookupFormat12(int sub, char c)
+    private bool? LookupFormat12(int sub, int c)
     {
         long nGroups = BinaryPrimitives.ReadUInt32BigEndian(_data.AsSpan(sub + 12, 4));
         int basePos = sub + 16;
@@ -142,7 +146,7 @@ public sealed class TrueTypeFont
         return false;
     }
 
-    private bool? LookupFormat6(int sub, char c)
+    private bool? LookupFormat6(int sub, int c)
     {
         int first = BinaryPrimitives.ReadUInt16BigEndian(_data.AsSpan(sub + 6, 2));
         int count = BinaryPrimitives.ReadUInt16BigEndian(_data.AsSpan(sub + 8, 2));
