@@ -68,6 +68,7 @@ var _cheat_speeds = [1.0, 2.0, 4.0, 8.0, 0.5]
 var _cheat_rules = __CHEAT_RULES__
 var _cheat_key_down = []
 __TEXT_MAP__
+__TEXT_MAP_VALUES__
 const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
 const EVAL_TARGET = "__EVAL_TARGET__"
 const EVAL_CODE = "__EVAL_CODE__"
@@ -140,7 +141,7 @@ func _apply_text_map():
             var v = node.get("text")
             if v != null:
                 var s = str(v)
-                if s != "" and want_dump:
+                if s != "" and want_dump and not TEXT_MAP_VALUES.has(s):
                     _seen_texts[s] = true
                 if want_map and TEXT_MAP.has(s):
                     node.set("text", TEXT_MAP[s])
@@ -389,6 +390,15 @@ func _process(_delta):
             mapText.Append("}");
         }
         else mapText.Append("const TEXT_MAP = {}");
+        var valuesText = new StringBuilder();
+        if (textMap is { Count: > 0 })
+        {
+            valuesText.Append("const TEXT_MAP_VALUES = {\n");
+            foreach (var val in textMap.Values.Distinct(StringComparer.Ordinal).OrderBy(v => v, StringComparer.Ordinal))
+                valuesText.Append("    \"").Append(EscapeGd(val)).Append("\": true,\n");
+            valuesText.Append("}");
+        }
+        else valuesText.Append("const TEXT_MAP_VALUES = {}");
         var rulesText = new StringBuilder("[");
         if (cheatRules is { Count: > 0 })
         {
@@ -407,6 +417,7 @@ func _process(_delta):
         rulesText.Append("]");
         return template
             .Replace("__TEXT_MAP__", mapText.ToString())
+            .Replace("__TEXT_MAP_VALUES__", valuesText.ToString())
             .Replace("__CHEAT_RULES__", rulesText.ToString())
             .Replace("__LABEL_DUMP_PATH__", EscapeGd((labelDumpPath ?? "").Replace('\\', '/')))
             .Replace("__EVAL_TARGET__", EscapeGd(evalTarget ?? "scene"))

@@ -56,7 +56,7 @@ public static partial class SelfTest
                 && dumped.Contains("JSON.stringify(out, \"  \")")
                 && dumped.Contains("labels_dumped=")
                 && dumped.Contains("if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\")")
-                && dumped.Contains("if s != \"\" and want_dump:");
+                && dumped.Contains("if s != \"\" and want_dump and not TEXT_MAP_VALUES.has(s):");
             Check("G7/G2.3 godotscript标签采集：--dump-labels路径转义/去重排序/JSON模板写出脚本正确",
                 dumpOk, $"dumpLen={dumped.Length} hasDumpConst={dumped.Contains("LABEL_DUMP_PATH")}");
             var evalScript = GodotScriptBridge.BuildBootScript("X", overlay: false, mainSceneOverride: null, textMap: null, labelDumpPath: null,
@@ -149,6 +149,15 @@ public static partial class SelfTest
                 && !GodotScriptBridge.IsAllowedRuleKey(null);
             Check("G3.5/G2.3 规则热键保留F8：F1..F7/F9..F12允许（大小写不敏感），F8/F0/F13/G1/空拒绝",
                 keyGateOk, "F8 reserved for panel toggle");
+            var comboMap = new Dictionary<string, string> { ["Are you 18 or older?"] = "你已满 18 岁了吗？", ["BEFORE WE START"] = "开始之前" };
+            var comboScript = GodotScriptBridge.BuildBootScript("X", overlay: false, textMap: comboMap, labelDumpPath: "H:/x.json");
+            var comboOk = comboScript.Contains("const TEXT_MAP_VALUES = {")
+                && comboScript.Contains("\"你已满 18 岁了吗？\": true,")
+                && comboScript.Contains("\"开始之前\": true,")
+                && comboScript.Contains("if s != \"\" and want_dump and not TEXT_MAP_VALUES.has(s):")
+                && comboScript.Contains("const TEXT_MAP = {");
+            Check("G7/G2.3 godotscript dump+text-map：TEXT_MAP_VALUES译文集合/采集跳过译文只留原文脚本正确",
+                comboOk, $"comboLen={comboScript.Length} hasValues={comboScript.Contains("TEXT_MAP_VALUES.has(s)")}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
