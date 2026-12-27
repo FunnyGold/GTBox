@@ -59,11 +59,11 @@ public static partial class SelfTest
                 !Regex.IsMatch(text, @"isinstance\([^,]+,\s*str\)") && Regex.Matches(text, @"isinstance\((?:text|prompt|_gtbox_of), _gtbox_string_types\)").Count >= 4 &&
                 text.Contains("except NameError:") && text.Contains("_gtbox_string_types = (str,)"),
                 $"strOnly={Regex.Matches(text, @"isinstance\([^,]+,\s*str\)").Count}");
-            Check("Ren'Py overlay 组合：FontGroup 追加常见标点/符号安全范围（仅三款候选都有字形的码位）",
+            Check("Ren'Py overlay 组合：FontGroup 追加常见标点/符号安全范围；ExtB仅走可选备用字体安全区段",
                 text.Contains("_gtbox_cjk_extra = (") && text.Contains("(0x00B7, 0x00B7)") && text.Contains("(0x00D7, 0x00D7)") &&
                 text.Contains("(0x00F7, 0x00F7)") && text.Contains("(0x2018, 0x2019)") && text.Contains("(0x201C, 0x201D)") &&
                 text.Contains("(0x2025, 0x2026)") && text.Contains("_gtbox_fg.add(_gtbox_cjk, _gtbox_a, _gtbox_b)") &&
-                !text.Contains("0x1F600") && !text.Contains("0x20000"),
+                !text.Contains("0x1F600") && text.Contains("_gtbox_extb") && text.Contains("_gtbox_fg.add(_gtbox_extb, 0x20000, 0x2A6DF)"),
                 $"len={text.Length}");
             Check("Ren'Py overlay 组合：样式白名单保留原 14 项并追加 button/label/notify/prompt/history 等",
                 text.Contains("\"default\", \"say_dialogue\", \"say_label\", \"say_thought\", \"namebox\", \"namebox_label\", \"input\", \"input_prompt\", \"button_text\", \"choice_button_text\", \"choice_label\", \"nvl_dialogue\", \"notify_text\", \"menu_text\"", StringComparison.Ordinal) &&

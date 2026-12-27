@@ -35,6 +35,8 @@ public static class RenpyTranslationOverlay
 {
     public const string FileName = "gtbox_translations.rpy";
     public const string CjkFontName = "gtbox_cjk_font.ttf";
+    /// <summary>可选的 ExtB 备用字体（同目录复制自本机 SimSun-ExtB；不存在时不启用，不随仓库/安装包分发）。</summary>
+    public const string ExtbFontName = "gtbox_extb_font.ttf";
     /// <summary>可选：指定本机中文字体（绝对路径，或 Windows 字体目录内的文件名）；仅运行时复制到游戏目录。</summary>
     public const string CjkFontEnvVar = "GTBOX_CJK_FONT";
     public const string Header = "# GTBox 译文覆盖层（自动生成，删除本文件即可卸载；不要手改）";
@@ -166,6 +168,25 @@ public static class RenpyTranslationOverlay
             try { if (File.Exists(tmp)) File.Delete(tmp); } catch { }
             return false;
         }
+    }
+
+    /// <summary>可选：复制本机 SimSun-ExtB 为 game/gtbox_extb_font.ttf，供 FontGroup 只对 ExtB 区段使用；失败/缺字体时返回空串，不影响现有中文字体回退。</summary>
+    internal static string EnsureExtbFont(string gameDir)
+    {
+        try
+        {
+            var dst = Path.Combine(gameDir, ExtbFontName);
+            if (File.Exists(dst) && new FileInfo(dst).Length > 100000) return ExtbFontName;
+            var fonts = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+            foreach (var name in new[] { "simsunb.ttf", "mingliub.ttc" })
+            {
+                var src = Path.Combine(fonts, name);
+                if (!IsUsableCjkFont(src)) continue;
+                if (TryCopyCjkFont(src, dst, out _)) return ExtbFontName;
+            }
+        }
+        catch { }
+        return "";
     }
 
     public static string? GameDir(GameEntry game)
@@ -426,6 +447,8 @@ public static class RenpyTranslationOverlay
         sb.Append("        _gtbox_string_types = (str,)\n");
         sb.Append("    import os as _gtbox_os\n");
         sb.Append("    _gtbox_cjk = \"gtbox_cjk_font.ttf\"\n");
+        sb.Append("    _gtbox_extb = \"gtbox_extb_font.ttf\"\n");
+        sb.Append("    _gtbox_has_extb = _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_extb))\n");
         sb.Append("    _gtbox_font_cache = {}\n");
         // 额外回退范围只列 SimHei、Noto Sans CJK Regular、Source Han Sans CN Regular 三者都有字形的码位
         // （tools/compat-font-r127/probe_font.py 只读核对：58 段/164 码点全部 present）。FontGroup 按范围选字体，
@@ -449,6 +472,12 @@ public static class RenpyTranslationOverlay
         sb.Append("                _gtbox_fg.add(_gtbox_cjk, 0xFF00, 0xFFEF)\n");
         sb.Append("                for _gtbox_a, _gtbox_b in _gtbox_cjk_extra:\n");
         sb.Append("                    _gtbox_fg.add(_gtbox_cjk, _gtbox_a, _gtbox_b)\n");
+        // ExtB 区段用本机 SimSun-ExtB 备用字体；旧版/异常 FontGroup.add 不允许增补平面时 fail-open，保留 CJK 回退不破坏。
+        sb.Append("                if _gtbox_has_extb:\n");
+        sb.Append("                    try:\n");
+        sb.Append("                        _gtbox_fg.add(_gtbox_extb, 0x20000, 0x2A6DF)\n");
+        sb.Append("                    except Exception:\n");
+        sb.Append("                        pass\n");
         sb.Append("                _gtbox_fg.add(_gtbox_of, None, None)\n");
         sb.Append("                _gtbox_font_cache[_gtbox_of] = _gtbox_fg\n");
         sb.Append("            return _gtbox_font_cache[_gtbox_of]\n");
@@ -594,7 +623,9 @@ public static class RenpyTranslationOverlay
             // 旧 .rpyc 若比新 .rpy 新，Ren'Py 可能仍用旧编译结果 → 直接删掉让它重编
             DeleteCompiled(path);
             var font = EnsureCjkFont(dir);
+            var extb = EnsureExtbFont(dir);
             AppendFontTrace(path, font);
+            if (extb.Length > 0) AppendExtbTrace(path, extb);
             int entries = plan.TotalEntries;
             return (true, $"已生成 {FileName}（{Describe(plan)}；中文字体：{font.Describe()}；重启游戏生效；删除 {FileName}、同名 .rpyc 与 {CjkFontName} 即可卸载）", entries);
         }
@@ -621,7 +652,9 @@ public static class RenpyTranslationOverlay
             // 旧 .rpyc 若比新 .rpy 新，Ren'Py 可能仍用旧编译结果 → 直接删掉让它重编
             DeleteCompiled(path);
             var font = EnsureCjkFont(dir);
+            var extb = EnsureExtbFont(dir);
             AppendFontTrace(path, font);
+            if (extb.Length > 0) AppendExtbTrace(path, extb);
             int entries = content.Split('\n').Count(l => l.TrimStart().StartsWith("old \"", StringComparison.Ordinal));
             return (true, $"已生成 {FileName}（{entries} 条译文；中文字体：{font.Describe()}；重启游戏生效）", entries);
         }
@@ -642,6 +675,12 @@ public static class RenpyTranslationOverlay
         catch { }
     }
 
+    private static void AppendExtbTrace(string rpyPath, string extb)
+    {
+        try { File.AppendAllText(rpyPath, "\n# GTBox ExtB 备用字体：" + extb + "（仅 U+20000–U+2A6DF 区段；SimSun-ExtB 本机系统字体）\n", new UTF8Encoding(false)); }
+        catch { }
+    }
+
     /// <summary>卸载：删覆盖层 + 它编译出的 .rpyc。</summary>
     public static (bool ok, string message) Remove(GameEntry game)
     {
@@ -650,7 +689,7 @@ public static class RenpyTranslationOverlay
         try
         {
             var removed = new List<string>();
-            foreach (var p in new[] { path, Path.ChangeExtension(path, ".rpyc"), Path.Combine(Path.GetDirectoryName(path)!, CjkFontName) })
+            foreach (var p in new[] { path, Path.ChangeExtension(path, ".rpyc"), Path.Combine(Path.GetDirectoryName(path)!, CjkFontName), Path.Combine(Path.GetDirectoryName(path)!, ExtbFontName) })
             {
                 if (!File.Exists(p)) continue;
                 File.Delete(p);
