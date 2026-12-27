@@ -48,6 +48,7 @@ public static class Cli
                 case "external": return ExternalCommand.Run(list.Skip(1).ToArray());
                 case "pck": return PckCommand.Run(list.Skip(1).ToArray());
                 case "godotoverlay": return GodotOverlayCommand.Run(list.Skip(1).ToArray());
+                case "godotscript": return GodotScriptCommand.Run(list.Skip(1).ToArray());
                 case "renpyoverlay": return RenpyOverlayCommand.Run(list.Skip(1).ToArray());
                 case "embedcalib": return EmbedCalibCommand.Run(list.Skip(1).ToArray());
                 case "clean": return CleanCommand.Run(list.Skip(1).ToArray());
@@ -113,7 +114,7 @@ public static class Cli
 全部 34 个子命令（与 Cli.cs 的 switch 实际支持一致）：
   主流程：extract audit translate apply restore export import info
   格式工具：rpa marshal font lz save scripts archive pck
-  作弊与运行时：cheat godotoverlay renpyoverlay embedcalib overlay xunity xunity-serve inject
+   作弊与运行时：cheat godotoverlay godotscript renpyoverlay embedcalib overlay xunity xunity-serve inject
   维护与库：update diag clean procscan backup project assess library serve external
 
 每个子命令不带参数运行也会打印自己的“用法：”提示；external 的列参数是 --source-col / --target-col。

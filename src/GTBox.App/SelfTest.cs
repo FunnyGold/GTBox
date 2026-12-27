@@ -211,6 +211,7 @@ public static partial class SelfTest
         TestRenpyExtbFallback();
         TestFontProbeJson();
         TestFontProbeGodotData();
+        TestGodotScriptBridge();
         TestRenpyEmojiFallback();
         TestOcrCommandMatch();
         TestOcrCommandOut();
