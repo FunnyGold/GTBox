@@ -66,7 +66,7 @@ public static partial class SelfTest
                 && evalScript.Contains("Expression.new()")
                 && evalScript.Contains("expr.parse(EVAL_CODE)")
                 && evalScript.Contains("expr.execute([], base)")
-                && evalScript.Contains("if EVAL_TARGET == \"engine\":")
+                && evalScript.Contains("if t == \"engine\":")
                 && evalScript.Contains("eval_execute_error=")
                 && evalScript.Contains("eval_time_scale=")
                 && evalScript.Contains("Time.get_ticks_msec() - _start_ms >= 2000");
@@ -97,6 +97,26 @@ public static partial class SelfTest
                 && cheatScript.Contains("buttons=2");
             Check("G3.5/G2.3 godotscript --cheat-panel：暂停/继续按钮（time_scale=0与恢复保存倍率，暂停时调速挂起）脚本正确",
                 pauseOk, $"pauseLen={cheatScript.Length}");
+            var rules = new List<GodotCheatRule>
+            {
+                new("三倍速", "engine", "set('time_scale', 3.0)"),
+                new("主场景类", "current_scene", "get_class()"),
+                new("含\"引号", "engine", "get('time_scale')"),
+            };
+            var ruleScript = GodotScriptBridge.BuildBootScript("X", overlay: false, cheatPanel: true, cheatRules: rules);
+            var rulesOk = ruleScript.Contains("var _cheat_rules = [{")
+                && ruleScript.Contains("\"label\": \"三倍速\", \"target\": \"engine\", \"expr\": \"set('time_scale', 3.0)\"")
+                && ruleScript.Contains("\"label\": \"主场景类\", \"target\": \"current_scene\", \"expr\": \"get_class()\"")
+                && ruleScript.Contains("含\\\"引号")
+                && ruleScript.Contains("_on_cheat_rule.bind(i)")
+                && ruleScript.Contains("136 + _cheat_rules.size() * 40")
+                && ruleScript.Contains("_resolve_target_name(target)")
+                && ruleScript.Contains("cheat_rule_start label=")
+                && ruleScript.Contains("cheat_rule_result=")
+                && ruleScript.Contains("cheat_rule_error=")
+                && ruleScript.Contains("cheat_rule_time_scale=");
+            Check("G3.5/G2.3 godotscript --cheat-rules：规则按钮/目标解析/表达式执行/日志/面板增高脚本正确",
+                rulesOk, $"rulesLen={ruleScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

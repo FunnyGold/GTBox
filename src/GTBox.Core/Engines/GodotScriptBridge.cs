@@ -30,7 +30,8 @@ public static class GodotScriptBridge
 
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
-        string? evalCode = null, string? evalTarget = null, bool cheatPanel = false)
+        string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
+        IReadOnlyList<GodotCheatRule>? cheatRules = null)
     {
         var template = """
 extends SceneTree
@@ -54,6 +55,7 @@ var _cheat_idx = 0
 var _cheat_paused = false
 var _cheat_saved_scale = 1.0
 var _cheat_speeds = [1.0, 2.0, 4.0, 8.0, 0.5]
+var _cheat_rules = __CHEAT_RULES__
 __TEXT_MAP__
 const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
 const EVAL_TARGET = "__EVAL_TARGET__"
@@ -150,21 +152,24 @@ func _apply_text_map():
             f.close()
             _log_line("labels_dumped=" + str(keys.size()))
 
-func _resolve_eval_target():
-    if EVAL_TARGET == "engine":
+func _resolve_target_name(t):
+    if t == "engine":
         return Engine
-    if EVAL_TARGET == "scene" or EVAL_TARGET == "":
+    if t == "scene" or t == "":
         return self
-    if EVAL_TARGET == "current_scene":
+    if t == "current_scene":
         return current_scene
-    if EVAL_TARGET.begins_with("autoload:"):
-        return root.get_node_or_null(EVAL_TARGET.substr(9))
-    if EVAL_TARGET.begins_with("node:"):
-        var p = EVAL_TARGET.substr(5)
+    if t.begins_with("autoload:"):
+        return root.get_node_or_null(t.substr(9))
+    if t.begins_with("node:"):
+        var p = t.substr(5)
         if p.begins_with("/root/"):
             p = p.substr(6)
         return root.get_node_or_null(p)
     return null
+
+func _resolve_eval_target():
+    return _resolve_target_name(EVAL_TARGET)
 
 func _run_eval():
     _log_line("eval_start target=" + EVAL_TARGET + " code_len=" + str(EVAL_CODE.length()))
@@ -190,7 +195,7 @@ func _build_cheat_panel():
     var bg = ColorRect.new()
     bg.color = Color(0.03, 0.03, 0.08, 0.94)
     bg.position = Vector2(10, 40)
-    bg.size = Vector2(220, 136)
+    bg.size = Vector2(220, 136 + _cheat_rules.size() * 40)
     _cheat_layer.add_child(bg)
     var title = Label.new()
     title.text = "GTBox 工具 (F8)"
@@ -216,9 +221,19 @@ func _build_cheat_panel():
     _cheat_pause_btn.size = Vector2(204, 34)
     _cheat_pause_btn.pressed.connect(_on_cheat_pause)
     _cheat_layer.add_child(_cheat_pause_btn)
+    for i in range(_cheat_rules.size()):
+        var rule = _cheat_rules[i]
+        var rb = Button.new()
+        rb.text = str(rule.get("label", "规则" + str(i + 1)))
+        rb.add_theme_font_override("font", _ensure_font())
+        rb.add_theme_font_size_override("font_size", 16)
+        rb.position = Vector2(18, 154 + i * 40)
+        rb.size = Vector2(204, 34)
+        rb.pressed.connect(_on_cheat_rule.bind(i))
+        _cheat_layer.add_child(rb)
     _cheat_layer.visible = false
     root.add_child(_cheat_layer)
-    _log_line("cheat_panel_built speeds=5 buttons=2 initial_scale=" + str(Engine.time_scale))
+    _log_line("cheat_panel_built speeds=5 buttons=2 rules=" + str(_cheat_rules.size()) + " initial_scale=" + str(Engine.time_scale))
 
 func _on_cheat_speed():
     _cheat_idx = (_cheat_idx + 1) % _cheat_speeds.size()
@@ -243,6 +258,28 @@ func _on_cheat_pause():
         Engine.time_scale = _cheat_saved_scale
         _cheat_pause_btn.text = "暂停游戏"
         _log_line("cheat_paused=false time_scale=" + str(Engine.time_scale))
+
+func _on_cheat_rule(index):
+    if index < 0 or index >= _cheat_rules.size():
+        return
+    var rule = _cheat_rules[index]
+    var label = str(rule.get("label", ""))
+    var target = str(rule.get("target", "scene"))
+    var code = str(rule.get("expr", ""))
+    _log_line("cheat_rule_start label=" + label + " target=" + target)
+    var base = _resolve_target_name(target)
+    if base == null:
+        _log_line("cheat_rule_target_null=" + target)
+        return
+    var expr = Expression.new()
+    var pe = expr.parse(code)
+    if pe != OK:
+        _log_line("cheat_rule_parse_error=" + expr.get_error_text())
+        return
+    var rv = expr.execute([], base)
+    _log_line("cheat_rule_result=" + str(rv))
+    _log_line("cheat_rule_error=" + expr.get_error_text())
+    _log_line("cheat_rule_time_scale=" + str(Engine.time_scale))
 
 func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)
@@ -294,8 +331,22 @@ func _process(_delta):
             mapText.Append("}");
         }
         else mapText.Append("const TEXT_MAP = {}");
+        var rulesText = new StringBuilder("[");
+        if (cheatRules is { Count: > 0 })
+        {
+            for (var i = 0; i < cheatRules.Count; i++)
+            {
+                if (i > 0) rulesText.Append(", ");
+                var rule = cheatRules[i];
+                rulesText.Append("{\"label\": \"").Append(EscapeGd(rule.Label))
+                    .Append("\", \"target\": \"").Append(EscapeGd(rule.Target))
+                    .Append("\", \"expr\": \"").Append(EscapeGd(rule.Expr)).Append("\"}");
+            }
+        }
+        rulesText.Append("]");
         return template
             .Replace("__TEXT_MAP__", mapText.ToString())
+            .Replace("__CHEAT_RULES__", rulesText.ToString())
             .Replace("__LABEL_DUMP_PATH__", EscapeGd((labelDumpPath ?? "").Replace('\\', '/')))
             .Replace("__EVAL_TARGET__", EscapeGd(evalTarget ?? "scene"))
             .Replace("__EVAL_CODE__", EscapeGd(evalCode ?? ""))
@@ -307,13 +358,14 @@ func _process(_delta):
 
     public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
-        string? evalCode = null, string? evalTarget = null, bool cheatPanel = false)
+        string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
+        IReadOnlyList<GodotCheatRule>? cheatRules = null)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel), new UTF8Encoding(false));
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules), new UTF8Encoding(false));
             return (true, "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：" + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }
@@ -396,3 +448,6 @@ func _process(_delta):
         return sb.ToString();
     }
 }
+
+/// <summary>G3.5 自定义 F8 面板规则：按钮 label，点击时对 target 执行 GDScript Expression expr（单机离线自有游戏）。</summary>
+public sealed record GodotCheatRule(string Label, string Target, string Expr);

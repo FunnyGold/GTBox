@@ -128,13 +128,39 @@ public static class GodotScriptCommand
             Console.WriteLine("--eval-gd 需要表达式，例如 --eval-target engine --eval-gd \"set('time_scale', 2.0)\"");
             return 1;
         }
-        var cheatPanel = o.ContainsKey("cheat-panel");
-        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel);
+        List<GodotCheatRule>? cheatRules = null;
+        if (o.TryGetValue("cheat-rules", out var rulesPath) && !string.IsNullOrWhiteSpace(rulesPath) && rulesPath != "true")
+        {
+            if (!File.Exists(rulesPath)) { Console.WriteLine("找不到规则文件：" + rulesPath); return 1; }
+            try
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(rulesPath, Encoding.UTF8));
+                if (doc.RootElement.ValueKind != JsonValueKind.Array) { Console.WriteLine("--cheat-rules 需要 JSON 数组：[{\"label\":\"...\",\"target\":\"engine\",\"expr\":\"...\"}]"); return 1; }
+                var list = new List<GodotCheatRule>();
+                foreach (var el in doc.RootElement.EnumerateArray())
+                {
+                    if (el.ValueKind != JsonValueKind.Object) { Console.WriteLine("--cheat-rules 每项需为对象"); return 1; }
+                    var label = el.TryGetProperty("label", out var lp) && lp.ValueKind == JsonValueKind.String ? (lp.GetString() ?? "") : "";
+                    var expr = el.TryGetProperty("expr", out var ep) && ep.ValueKind == JsonValueKind.String ? (ep.GetString() ?? "") : "";
+                    var target = el.TryGetProperty("target", out var tp) && tp.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(tp.GetString()) ? tp.GetString()! : "scene";
+                    if (string.IsNullOrWhiteSpace(label) || string.IsNullOrWhiteSpace(expr)) { Console.WriteLine("--cheat-rules 每条需要非空 label 与 expr"); return 1; }
+                    if (label.Length > 32) { Console.WriteLine("--cheat-rules label 最长 32 字符：" + label); return 1; }
+                    if (list.Count >= 8) { Console.WriteLine("--cheat-rules 最多 8 条（面板高度限制）"); return 1; }
+                    list.Add(new GodotCheatRule(label.Trim(), target.Trim(), expr));
+                }
+                if (list.Count == 0) { Console.WriteLine("--cheat-rules 里没有规则"); return 1; }
+                cheatRules = list;
+            }
+            catch (Exception ex) { Console.WriteLine("读取 --cheat-rules JSON 失败：" + ex.Message); return 1; }
+        }
+        var cheatPanel = o.ContainsKey("cheat-panel") || cheatRules is not null;
+        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules);
         Console.WriteLine(msg);
         if (textMap is not null) Console.WriteLine($"文本映射：{textMap.Count} 条（运行时仅精确替换 Label/Button/LinkButton/CheckBox/CheckButton/OptionButton 的 text，并给替换节点注入 fallback 字体）");
         if (labelDumpPath is not null) Console.WriteLine($"标签采集：运行时把见到的文本去重写为 JSON 模板（\"原文\":\"原文\"）→ {labelDumpPath}（可直接翻译 value 后作为 --text-map）");
         if (evalCode is not null) Console.WriteLine($"运行时代码：启动约2秒后用 Expression 执行一次；current_scene/node: 目标等待主场景加载（最多至8秒）。（单机离线自有游戏；作弊/修改风险自担）target={evalTarget}，结果写日志 eval_parse/eval_result/eval_execute_error/eval_time_scale");
         if (cheatPanel) Console.WriteLine("F8工具面板：已启用（F8 显示/隐藏；时间速度按钮循环 Engine.time_scale ×1→×2→×4→×8→×0.5；暂停游戏/继续游戏按钮 time_scale=0 恢复保存倍率；日志 cheat_panel_visible/cheat_time_scale/cheat_paused；单机离线自有游戏）");
+        if (cheatRules is not null) Console.WriteLine($"自定义规则：{cheatRules.Count} 条按钮（点击对 target 执行 expr，日志 cheat_rule_start/cheat_rule_result/cheat_rule_error/cheat_rule_time_scale；仅单机离线自有游戏，作弊/修改风险自担）");
         if (!ok) return 1;
         if (!o.ContainsKey("launch")) return 0;
         var (ok2, msg2) = GodotScriptBridge.Launch(game);
@@ -144,7 +170,7 @@ public static class GodotScriptCommand
 
     private static void PrintUsage()
     {
-        Console.WriteLine("用法：godotscript --game <游戏目录或exe> (--check | --generate | --launch) [--overlay-text <文本>] [--no-overlay] [--text-map <JSON>] [--dump-labels <文件>] [--eval-gd <表达式>] [--eval-target <scene|engine|current_scene|autoload:Name|node:Path>] [--cheat-panel] [--main-scene <res://...>] [--force]");
+        Console.WriteLine("用法：godotscript --game <游戏目录或exe> (--check | --generate | --launch) [--overlay-text <文本>] [--no-overlay] [--text-map <JSON>] [--dump-labels <文件>] [--eval-gd <表达式>] [--eval-target <scene|engine|current_scene|autoload:Name|node:Path>] [--cheat-panel] [--cheat-rules <JSON>] [--main-scene <res://...>] [--force]");
         Console.WriteLine("  --generate：在 GTBox 数据目录 data\\godot-script\\<游戏ID>\\gtbox_boot.gd 生成外部启动脚本（不写游戏目录）。");
         Console.WriteLine("  --launch：生成后用 `exe --script <脚本绝对路径>` 启动；Godot 先加载 autoload，脚本手动加载 application/run/main_scene。");
         Console.WriteLine("  --overlay-text/--no-overlay：最上层中文/ExtB/emoji fallback 诊断标签（默认开，可自定义文本或关闭）；--main-scene 可覆盖主场景路径。");
@@ -152,6 +178,7 @@ public static class GodotScriptCommand
         Console.WriteLine("  --dump-labels <文件>：运行时每300ms扫描 Label/Button 等 text，去重按 key 排序后把 JSON 模板（\"原文\":\"原文\"）写为 UTF-8 JSON；可翻译后直接作 --text-map。");
         Console.WriteLine("  --eval-gd <表达式> [--eval-target ...]：启动约2秒后对目标对象执行一次 GDScript Expression（默认 scene=SceneTree；engine=Engine；autoload:Game 约2秒；current_scene/node:/root/... 等主场景加载，最多至8秒）；仅单机离线自有游戏，作弊/修改风险自担；解析/执行错误只记日志不崩。");
         Console.WriteLine("  --cheat-panel：F8 开关的工具面板（时间速度按钮循环 Engine.time_scale ×1/×2/×4/×8/×0.5 + 暂停游戏/继续游戏按钮）；不参与文本映射/标签采集；仅单机离线自有游戏，作弊风险自担。");
+        Console.WriteLine("  --cheat-rules <JSON>：最多8条 [{\"label\":\"按钮名\",\"target\":\"engine|scene|current_scene|autoload:Name|node:Path\",\"expr\":\"GDScript表达式\"}]；自动启用F8面板并每个规则加一个按钮，点击执行并写 cheat_rule_* 日志；仅单机离线自有游戏，作弊/修改风险自担。");
         Console.WriteLine("  仅默认支持已实测 Godot 4.4.x（4.4.1 通过）；Godot 4.6.3 release 模板实测忽略 --script、Godot 3/未知版本默认拒绝（--force 才尝试并警告）；不修改 PCK/EXE，不写游戏目录。");
     }
 
