@@ -117,6 +117,14 @@ public static partial class SelfTest
                 && ruleScript.Contains("cheat_rule_time_scale=");
             Check("G3.5/G2.3 godotscript --cheat-rules：规则按钮/目标解析/表达式执行/日志/面板增高脚本正确",
                 rulesOk, $"rulesLen={ruleScript.Length}");
+            var statusOk = ruleScript.Contains("var _cheat_status: Label = null")
+                && ruleScript.Contains("136 + _cheat_rules.size() * 40 + (34 if _cheat_rules.size() > 0 else 0)")
+                && ruleScript.Contains("_cheat_status.text = \"结果: 就绪\"")
+                && ruleScript.Contains("_cheat_status.text = \"结果: \" + str(rv)")
+                && ruleScript.Contains("_cheat_status.text = \"错误: 解析失败\"")
+                && ruleScript.Contains("_cheat_status.text = \"错误: 目标为空\"");
+            Check("G3.5/G2.3 godotscript --cheat-rules结果反馈：面板状态Label/结果显示/错误提示/增高脚本正确",
+                statusOk, $"statusLen={ruleScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

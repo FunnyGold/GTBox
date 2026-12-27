@@ -49,6 +49,7 @@ var _eval_done = false
 var _cheat_layer: CanvasLayer = null
 var _cheat_btn: Button = null
 var _cheat_pause_btn: Button = null
+var _cheat_status: Label = null
 var _cheat_open = false
 var _f8_down = false
 var _cheat_idx = 0
@@ -195,7 +196,7 @@ func _build_cheat_panel():
     var bg = ColorRect.new()
     bg.color = Color(0.03, 0.03, 0.08, 0.94)
     bg.position = Vector2(10, 40)
-    bg.size = Vector2(220, 136 + _cheat_rules.size() * 40)
+    bg.size = Vector2(220, 136 + _cheat_rules.size() * 40 + (34 if _cheat_rules.size() > 0 else 0))
     _cheat_layer.add_child(bg)
     var title = Label.new()
     title.text = "GTBox 工具 (F8)"
@@ -231,6 +232,15 @@ func _build_cheat_panel():
         rb.size = Vector2(204, 34)
         rb.pressed.connect(_on_cheat_rule.bind(i))
         _cheat_layer.add_child(rb)
+    if _cheat_rules.size() > 0:
+        _cheat_status = Label.new()
+        _cheat_status.text = "结果: 就绪"
+        _cheat_status.add_theme_font_override("font", _ensure_font())
+        _cheat_status.add_theme_font_size_override("font_size", 14)
+        _cheat_status.add_theme_color_override("font_color", Color(0.7, 1, 0.7, 1))
+        _cheat_status.position = Vector2(18, 154 + _cheat_rules.size() * 40)
+        _cheat_status.size = Vector2(204, 28)
+        _cheat_layer.add_child(_cheat_status)
     _cheat_layer.visible = false
     root.add_child(_cheat_layer)
     _log_line("cheat_panel_built speeds=5 buttons=2 rules=" + str(_cheat_rules.size()) + " initial_scale=" + str(Engine.time_scale))
@@ -270,13 +280,19 @@ func _on_cheat_rule(index):
     var base = _resolve_target_name(target)
     if base == null:
         _log_line("cheat_rule_target_null=" + target)
+        if _cheat_status != null:
+            _cheat_status.text = "错误: 目标为空"
         return
     var expr = Expression.new()
     var pe = expr.parse(code)
     if pe != OK:
         _log_line("cheat_rule_parse_error=" + expr.get_error_text())
+        if _cheat_status != null:
+            _cheat_status.text = "错误: 解析失败"
         return
     var rv = expr.execute([], base)
+    if _cheat_status != null:
+        _cheat_status.text = "结果: " + str(rv)
     _log_line("cheat_rule_result=" + str(rv))
     _log_line("cheat_rule_error=" + expr.get_error_text())
     _log_line("cheat_rule_time_scale=" + str(Engine.time_scale))
