@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Storage;
@@ -29,6 +30,7 @@ public static class OcrCommand
 
         var lang = o.GetValueOrDefault("lang");
         var wantJson = o.ContainsKey("json");
+        var outPath = o.GetValueOrDefault("out");
 
         if (o.TryGetValue("langs", out _))
         {
@@ -43,15 +45,15 @@ public static class OcrCommand
         {
             if (!File.Exists(image)) { Console.WriteLine("找不到图片：" + image); return 1; }
             var lines = OcrService.RecognizeFileAsync(image, lang).GetAwaiter().GetResult();
-            return Report(lines, null, wantJson, "图片 " + Path.GetFileName(image));
+            return Report(lines, null, wantJson, "图片 " + Path.GetFileName(image), outPath);
         }
 
         // ② 启动游戏 → 截窗口 → 识别 → 查词典
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path))
         {
-            Console.WriteLine("用法：ocr --image <图片> [--lang zh-Hans-CN] [--json]");
+            Console.WriteLine("用法：ocr --image <图片> [--lang zh-Hans-CN] [--json] [--out <UTF8 JSON文件>]");
             Console.WriteLine("      ocr --langs                                      （列出本机可用的 OCR 语言）");
-            Console.WriteLine("      ocr --game <游戏> [--seconds 8] [--lang ...] [--json]");
+            Console.WriteLine("      ocr --game <游戏> [--seconds 8] [--lang ...] [--json] [--out <UTF8 JSON文件>]");
             Console.WriteLine("      ocr --game <游戏> --click \"I AGREE\" [--after 3]   在画面上找到文字并点它（过启动门）");
             return 1;
         }
@@ -168,11 +170,11 @@ public static class OcrCommand
 
         if (!attach) { try { if (!proc.HasExited) proc.Kill(true); } catch { } }
 
-        return Report(ocrLines, project, wantJson, det.Title);
+        return Report(ocrLines, project, wantJson, det.Title, outPath);
     }
 
     /// <summary>输出识别结果；给了项目就顺带报"能查到译文多少条"。</summary>
-    private static int Report(List<OcrLineText> lines, TranslationProject? project, bool wantJson, string title)
+    private static int Report(List<OcrLineText> lines, TranslationProject? project, bool wantJson, string title, string? outPath = null)
     {
         if (OcrService.LastError is not null)
             Console.WriteLine("[OCR 诊断] " + OcrService.LastError);
@@ -194,20 +196,22 @@ public static class OcrCommand
             pairs.Add((src, dst));
         }
 
-        if (wantJson)
+        if (wantJson || !string.IsNullOrWhiteSpace(outPath))
         {
-            var json = System.Text.Json.JsonSerializer.Serialize(new
+            var json = SerializeOcrJson(title, pairs, hit);
+            if (!string.IsNullOrWhiteSpace(outPath))
             {
-                title,
-                lines = pairs.Select(p => new { text = p.src, translated = p.dst }),
-                total = pairs.Count,
-                matched = hit
-            }, new System.Text.Json.JsonSerializerOptions
-            {
-                WriteIndented = true,
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            });
-            Console.WriteLine(json);
+                try
+                {
+                    var full = Path.GetFullPath(outPath);
+                    var dir = Path.GetDirectoryName(full);
+                    if (!string.IsNullOrWhiteSpace(dir)) Directory.CreateDirectory(dir);
+                    File.WriteAllText(full, json, new UTF8Encoding(false));
+                    Console.WriteLine("已写入 UTF-8 JSON：" + full);
+                }
+                catch (Exception ex) { Console.WriteLine("写入 --out 失败：" + ex.Message); return 1; }
+            }
+            if (wantJson) Console.WriteLine(json);
             return pairs.Count > 0 ? 0 : 3;
         }
 
@@ -236,4 +240,18 @@ public static class OcrCommand
         var w = NormalizeForMatch(want);
         return w.Length > 0 && line.Contains(w, StringComparison.OrdinalIgnoreCase);
     }
+
+    /// <summary>结构化JSON文本（UTF-8无BOM写盘用；中文保持可读，字段title/lines(text,translated)/total/matched）。</summary>
+    internal static string SerializeOcrJson(string title, IReadOnlyList<(string src, string? dst)> pairs, int matched)
+        => System.Text.Json.JsonSerializer.Serialize(new
+        {
+            title,
+            lines = pairs.Select(p => new { text = p.src, translated = p.dst }),
+            total = pairs.Count,
+            matched
+        }, new System.Text.Json.JsonSerializerOptions
+        {
+            WriteIndented = true,
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        });
 }
