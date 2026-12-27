@@ -121,3 +121,38 @@ public static class FontFallbackFinder
         return list.OrderByDescending(x => x.CoveredCount).ThenBy(x => x.MissingCount).ThenBy(x => x.FamilyHint, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.FontPath, StringComparer.OrdinalIgnoreCase).ToList();
     }
 }
+
+/// <summary>G7诊断的稳定JSON投影：码点用 U+XXXX 字符串，便于CLI/脚本/报告消费。</summary>
+public static class FontProbeJson
+{
+    public static string Serialize(FontCoverageReport report, IReadOnlyList<FontFallbackCoverage>? fallbacks = null)
+    {
+        ArgumentNullException.ThrowIfNull(report);
+        var coverage = new Dictionary<string, object?>
+        {
+            ["fontPath"] = report.FontPath,
+            ["familyHint"] = report.FamilyHint,
+            ["totalCodepoints"] = report.TotalCodepoints,
+            ["presentCount"] = report.PresentCount,
+            ["missingCount"] = report.MissingCount,
+            ["unknownCount"] = report.UnknownCount,
+            ["missingCodepoints"] = report.MissingCodepoints.Select(Hex).ToArray(),
+            ["unknownCodepoints"] = report.UnknownCodepoints.Select(Hex).ToArray(),
+        };
+        if (fallbacks is not null)
+            coverage["fallbackCandidates"] = fallbacks.Select(f => new Dictionary<string, object?>
+            {
+                ["fontPath"] = f.FontPath,
+                ["familyHint"] = f.FamilyHint,
+                ["coveredCount"] = f.CoveredCount,
+                ["missingCount"] = f.MissingCount,
+                ["missingCodepoints"] = f.MissingCodepoints.Select(Hex).ToArray(),
+            }).ToArray();
+        return System.Text.Json.JsonSerializer.Serialize(coverage, new System.Text.Json.JsonSerializerOptions
+        {
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        });
+    }
+
+    private static string Hex(int cp) => "U+" + cp.ToString("X4");
+}
