@@ -140,7 +140,7 @@ gtbox-cli import    --game "D:\Games\MyGame" --in .\译文.json
 |---|---|
 | 主流程 | `extract` `audit` `translate` `apply` `restore` `export` `import` `info` |
 | 格式与资源 | `rpa` `marshal` `font` `lz` `save` `scripts` `archive` `external` `pck` |
-| 作弊、覆盖层与运行时 | `cheat` `godotoverlay` `renpyoverlay` `embedcalib` `overlay` `xunity` `xunity-serve` `inject` `native-memory` |
+| 作弊、覆盖层与运行时 | `cheat` `godotoverlay` `renpyoverlay` `embedcalib` `overlay` `xunity` `xunity-serve` `inject` `native-memory` `fontprobe` |
 | 维护与库 | `update` `diag` `clean` `procscan` `backup` `project` `assess` `library` `serve` |
 
 > `--cli help` 可查看大多数子命令的用法；`native-memory` 为较新的实验入口。`apply` 会实际修改游戏文件，默认自动备份；除非确认不需要回退，否则不要使用 `--no-backup`。
@@ -184,7 +184,7 @@ GTBox **不是“所有游戏一键全译”**。当前已确认的边界包括�
 - **Ren'Py 与 WOLF 的边界**：Ren'Py 从 `.rpyc` 只能读出部分字符串，写回和官方覆盖层针对可读脚本；WOLF 只能只读提取，不能写回。RM2000/2003、SRPG Studio 未实现主流程适配，只能尝试外部文件流程。
 - **MV/MZ 的 `note` 字段不默认提取**：这些字段可能是插件元数据，误翻会影响插件行为；仅在确认后开启。
 - **机器翻译需要校对**：人名、语气、上下文依赖和格式保护仍可能出错；正式使用前建议用术语表、试翻与漏翻检查，并保留人工校对。
-- **字体与显示**：中文字体缺失可能出现方块字；MV/MZ 可检查并替换字体，Unity 可通过 XUnity 配置字体，但 woff/woff2 等压缩字体无法离线判断字形覆盖，需在游戏中实测。
+- **字体与显示**：中文字体缺失可能出现方块字。`fontprobe` 只读检查 TTF/OTF/TTC cmap（支持增补平面）并可推荐本机备用字体；MV/MZ 可检查并替换字体，Unity 安装器可自动部署 Noto/SourceHan 动态 TMP 回退（兼容版本生效、失败 fail-open）。Ren'Py 覆盖层会运行时从本机 Windows Fonts 可选复制 Noto/SimHei 主中文字体及 SimSun-ExtB、Segoe UI Emoji、Segoe UI Symbol 备用字体到游戏目录（不随安装包分发字体，卸载用 `renpyoverlay --remove` 自动清理）。woff/woff2、位图字体、加密字体无法离线判断字形覆盖，需在游戏中实测。
 - **未签名构建**：本地验证过的发布物未做代码签名，SmartScreen 或杀毒软件可能提示；只从官方 Release 下载并核对校验值，或自行从源码构建。
 
 ## 开源与第三方声明
@@ -240,6 +240,18 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 仓库的 [tools/](tools) 下另有运行时注入的 Node VM 回归、兼容性测试与本地验收脚本；大量实测记录在 [docs/evidence](docs/evidence)，按引擎和版本归档，结论中会区分“已验证 / 未验证 / 受限”。版本说明见 [release-notes-1.88.7.md](docs/release-notes-1.88.7.md)，运行方式设计见 [运行方式弹窗与路由记录](docs/evidence/run-mode-dialog-r109-2026-12-25.md)。
 
 **参与方式**：欢迎通过 [GitHub Issues](https://github.com/FunnyGold/GTBox/issues) 反馈问题、通过 Pull Request 提交改进。提交问题时请尽量附上：游戏引擎与版本、打包方式、复现步骤、GTBox 日志（已脱敏）、是否使用运行时 / 注入 / 外部工具；**不要上传受版权保护的游戏原文或整包、API Key 或隐私数据**。涉及写回、备份、运行时注入或作弊功能的改动，请同时补充自测或实测证据，并在 PR 中说明未验证的边界。
+
+
+## 字体缺字诊断与备用字体（1.88.x）
+
+- **先诊断，不把所有方块都当字体缺失**：`fontprobe` 只读字体的 cmap，区分“字体没有该码位字形 / 文件读不出 / 实际渲染或排版问题”；不会改字体或游戏。
+  ```powershell
+  # 内置样本：常用/生僻汉字、标点、假名、符号、emoji、占位符
+  GTBox.exe --cli fontprobe --font C:\Windows\Fonts\NotoSansCJK-Regular.otf --sample --find-fallbacks --json
+  ```
+  退出码：`0` 全部有字形；`2` 有缺失/无法判断；`1` 参数或字体读取失败。`--find-fallbacks` 仅扫描本机 Windows Fonts 给出候选建议（可能需多个字体组合），不代表已接入回退链，也不代表字体许可允许再分发。
+- **Ren'Py 覆盖层**：Ren'Py 8 默认优先 Noto/Source Han 中文字体；另有可选 ExtB（SimSun-ExtB `U+20000–U+2A6DF`）、Emoji（Segoe UI Emoji `U+1F000–U+1FAFF`）、符号（Segoe UI Symbol `U+2600–U+27BF`）原因子字体区段，各自 fail-open。字体文件只在本机运行时复制到 `game\gtbox_*.ttf`，不提交仓库/不打包安装包；Windows 系统字体仅本机建议，不承诺分发权。删除覆盖层请优先 `renpyoverlay --remove`（会一并清理四类字体）。已实测字形/彩色渲染仅覆盖本机 Ren'Py 8.4.1 合成测试工程与指定字体，其它 Ren'Py 版本/平台/全码位仍需实测。
+- **Unity TMP**：`xunity --install` 默认按 `--tmp-cjk-font auto` 部署 Noto/Source Han 动态回退插件（`--tmp-cjk-font none` 可关闭；运行失败 fail-open）；实测仅部分 Unity 2021.3/TMP 1.4.0 等环境，详见 release notes 与 `docs/evidence`。
 
 ## 许可
 
