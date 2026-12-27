@@ -59,6 +59,19 @@ public static partial class SelfTest
                 && dumped.Contains("if s != \"\" and want_dump:");
             Check("G7/G2.3 godotscript标签采集：--dump-labels路径转义/去重排序/JSON模板写出脚本正确",
                 dumpOk, $"dumpLen={dumped.Length} hasDumpConst={dumped.Contains("LABEL_DUMP_PATH")}");
+            var evalScript = GodotScriptBridge.BuildBootScript("X", overlay: false, mainSceneOverride: null, textMap: null, labelDumpPath: null,
+                evalCode: "set('time_scale', 2.0)", evalTarget: "engine");
+            var evalOk = evalScript.Contains("const EVAL_TARGET = \"engine\"")
+                && evalScript.Contains("const EVAL_CODE = \"set('time_scale', 2.0)\"")
+                && evalScript.Contains("Expression.new()")
+                && evalScript.Contains("expr.parse(EVAL_CODE)")
+                && evalScript.Contains("expr.execute([], base)")
+                && evalScript.Contains("if EVAL_TARGET == \"engine\":")
+                && evalScript.Contains("eval_execute_error=")
+                && evalScript.Contains("eval_time_scale=")
+                && evalScript.Contains("Time.get_ticks_msec() - _start_ms >= 2000");
+            Check("G3.5/G2.3 godotscript运行时代码：Expression解析/执行/engine与autoload目标/日志/延迟触发脚本正确",
+                evalOk, $"evalLen={evalScript.Length} hasExpression={evalScript.Contains("Expression.new()")}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

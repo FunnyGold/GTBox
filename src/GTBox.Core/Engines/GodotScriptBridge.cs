@@ -29,7 +29,8 @@ public static class GodotScriptBridge
     public static string LaunchArguments(string scriptPath) => "--script \"" + scriptPath.Replace("\"", "\\\"") + "\"";
 
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
-        IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null)
+        IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
+        string? evalCode = null, string? evalTarget = null)
     {
         var template = """
 extends SceneTree
@@ -42,8 +43,12 @@ var _cjk: Font = null
 var _text_scan_ms = 0
 var _seen_texts = {}
 var _last_dump_count = -1
+var _start_ms = 0
+var _eval_done = false
 __TEXT_MAP__
 const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
+const EVAL_TARGET = "__EVAL_TARGET__"
+const EVAL_CODE = "__EVAL_CODE__"
 
 func _ensure_font():
     if _cjk == null:
@@ -133,8 +138,41 @@ func _apply_text_map():
             f.close()
             _log_line("labels_dumped=" + str(keys.size()))
 
+func _resolve_eval_target():
+    if EVAL_TARGET == "engine":
+        return Engine
+    if EVAL_TARGET == "scene" or EVAL_TARGET == "":
+        return self
+    if EVAL_TARGET == "current_scene":
+        return current_scene
+    if EVAL_TARGET.begins_with("autoload:"):
+        return root.get_node_or_null(EVAL_TARGET.substr(9))
+    if EVAL_TARGET.begins_with("node:"):
+        var p = EVAL_TARGET.substr(5)
+        if p.begins_with("/root/"):
+            p = p.substr(6)
+        return root.get_node_or_null(p)
+    return null
+
+func _run_eval():
+    _log_line("eval_start target=" + EVAL_TARGET + " code_len=" + str(EVAL_CODE.length()))
+    var base = _resolve_eval_target()
+    if base == null:
+        _log_line("eval_target_null")
+        return
+    var expr = Expression.new()
+    var pe = expr.parse(EVAL_CODE)
+    if pe != OK:
+        _log_line("eval_parse_error=" + expr.get_error_text())
+        return
+    var rv = expr.execute([], base)
+    _log_line("eval_result=" + str(rv))
+    _log_line("eval_execute_error=" + expr.get_error_text())
+    _log_line("eval_time_scale=" + str(Engine.time_scale))
+
 func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)
+    _start_ms = Time.get_ticks_msec()
     _log_line("initialize")
     __OVERLAY_CALL__
 
@@ -153,6 +191,11 @@ func _process(_delta):
     if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != "") and Time.get_ticks_msec() - _text_scan_ms >= 300:
         _text_scan_ms = Time.get_ticks_msec()
         _apply_text_map()
+    if EVAL_CODE != "" and not _eval_done and Time.get_ticks_msec() - _start_ms >= 2000:
+        var target_ready = EVAL_TARGET == "engine" or EVAL_TARGET == "scene" or EVAL_TARGET.begins_with("autoload:")
+        if target_ready or current_scene != null or Time.get_ticks_msec() - _start_ms >= 8000:
+            _eval_done = true
+            _run_eval()
     if not _reported and _frames >= 90:
         _reported = true
         _log_line("frames=" + str(_frames) + " current_scene=" + str(current_scene))
@@ -170,19 +213,22 @@ func _process(_delta):
         return template
             .Replace("__TEXT_MAP__", mapText.ToString())
             .Replace("__LABEL_DUMP_PATH__", EscapeGd((labelDumpPath ?? "").Replace('\\', '/')))
+            .Replace("__EVAL_TARGET__", EscapeGd(evalTarget ?? "scene"))
+            .Replace("__EVAL_CODE__", EscapeGd(evalCode ?? ""))
             .Replace("__OVERLAY_TEXT__", EscapeGd(overlayText))
             .Replace("__MAIN_SCENE_OVERRIDE__", EscapeGd(mainSceneOverride ?? ""))
             .Replace("__OVERLAY_CALL__", overlay ? "_add_overlay()" : "pass");
     }
 
     public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
-        IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null)
+        IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
+        string? evalCode = null, string? evalTarget = null)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath), new UTF8Encoding(false));
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget), new UTF8Encoding(false));
             return (true, "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：" + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }
