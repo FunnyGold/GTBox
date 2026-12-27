@@ -173,7 +173,7 @@ public sealed partial class MainViewModel
         if (!allowed)
         {
             Ui.Info(isMvMz
-                ? (isMz ? "MZ 实验路径不可用：" : "MV 原 exe CDP 附加路径尚未验证（先只开放 MZ）；")
+                ? (isMz ? "MZ 实验路径不可用：" : "MV 原 exe CDP 附加暂未开放（已核实播种狂魔为文件存档，但该旧版 NW.js 不开放调试端口；待版本化 loader/native 后备）；")
                   + (!isMz ? "" : !plan.Supported ? plan.Reason : !exeExists ? "找不到游戏可执行文件，无法由 GTBox 启动原 exe 后附加" : "当前运行规划不是本地静态服务")
                   + "\n\n请选择嵌入模式或仅打开游戏；本次未启动、未结束、未改动任何游戏进程。"
                 : "该引擎不支持由 GTBox 独立启动后通过 CDP/运行时附加注入；请选择嵌入模式或仅打开游戏。");

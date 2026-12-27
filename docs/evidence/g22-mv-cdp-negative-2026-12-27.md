@@ -1,0 +1,10 @@
+# G2.2 MV 原 exe CDP 附加实测（2026-12-27，Round137；失败并保持关闭）
+
+- 结论：**播种狂魔 MV 副本使用旧版 NW.js，不开放 `--remote-debugging-port` 调试端点，产品 ElectronRuntimeSession 等待 `/json/list` 90s超时后自行结束本次进程；MV 原 exe CDP 路线继续关闭，改走嵌入/仅打开/后续版本化 loader 或 native 后备。**
+- 样本：已有审计副本`r123-newgames\nw-rpg\copies\seedmaster`（RPG Maker MV 1.0.8+DLC，中文，原目录在`www\`下，`package.json` main=`www/index.html`，含 `nw.dll`/`node.dll`/`Game.exe`；未新建/复制游戏；未测魔女）。
+- 静态存档机制核验（只读）：`www/js/rpg_managers.js` `StorageManager.isLocalMode = function(){return Utils.isNwjs();}`；`localFileDirectoryPath = path.join(path.dirname(process.mainModule.filename),'save/')`；`saveToLocalFile` 使用`require('fs').writeFileSync`写到 `save/`（game1=file1.rpgsave等）。→MV 本地模式下为**文件存档**（此样本 `www/save` 测试前不存在），不同于旧假设“LocalStorage 存档受浏览器配置目录影响”。**存档不是本次失败原因**。
+- 产品路径真实尝试：H1.87.99 `GTBox.exe --electronhosttest=mv-seedmaster-audit`，隔离`GTBOX_DATA_DIR=r138-mv-cdp\data`，library.json指向审计副本（`EngineId=mv`），`--user-data-dir`由产品指向`data\nw-cdp\mv-seedmaster-audit`。结果exit4，日志`System.TimeoutException: 等不到 MV/MZ 原窗口的可附加页面（端口 52822；仅接受 127.0.0.1 http、游戏目录内 file、chrome-extension index…）`（约90s）。`ElectronRuntimeSession.StartAsync` catch已Kill本次启动进程树，事后无Game.exe/nw.exe残留；`www/save`仍不存在。
+- 手动隔离诊断：`Game.exe --remote-debugging-port=53111 --remote-debugging-address=127.0.0.1 --user-data-dir=<audit>\nw-manual`；12s内每秒尝试`http://127.0.0.1:53111/json/list`均失败，`netstat -ano`无`:53111`监听；进程仍在运行（未早退）→失败是该旧版 NW.js不支持该调试参数，不是安全软件/端口冲突/页面白名单。按精确PID tree结束；`www/save`仍不存在。
+- APPDATA边界说明：测试前确认`%LOCALAPPDATA%\KADOKAWA`不存在；测试后在真实`%LOCALAPPDATA%\KADOKAWA`发现新建的空`RPGMV\User Data\Crashpad`目录树（创建13:05:40、0文件，旧NW即使指定user-data-dir仍触碰此缓存）。已只删除本次测试新建的该目录树并确认不存在（不涉及任何历史文件/存档/备份）；未改真实H库/原件。产品启动参数仍按既定`--user-data-dir`隔离，但旧NW这一Crashpad行为需在后续继续关注。
+- 代码改动（1.88.00）：`RunModeChoices`/`MainViewModel.Runtime` 将MV禁用原因改为已核实的真实原因（文件存档`www/save`已核验；旧版NW.js未开放调试端口；待版本化loader/native后备）；`SelfTest.RunMode` 同步断言新原因含“MV 原 exe 的 CDP 附加暂未开放/旧版 NW.js 未开放/www/save”。MV仍不可选LaunchAttach（Embed/OpenOnly可用），MZ行为不变；Debug selftest **1687/1687**（含Reason断言）。
+- 下一步：MV路径需要版本化NW loader或native后备/嵌入模式回归；不能把MZ的CDP成功外推到MV。G7 Godot/MV-MZ字体fallback、其它样本回归仍待。

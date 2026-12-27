@@ -33,7 +33,9 @@ public static partial class SelfTest
             var mvOk = mvPlan.Mode == RuntimeHostMode.StaticHttp
                 && byModeMv[GameRunMode.Embed].Enabled
                 && !byModeMv[GameRunMode.LaunchAttach].Enabled
-                && byModeMv[GameRunMode.LaunchAttach].DisabledReason.Contains("先只开放 MZ")
+                && byModeMv[GameRunMode.LaunchAttach].DisabledReason.Contains("MV 原 exe 的 CDP 附加暂未开放")
+                && byModeMv[GameRunMode.LaunchAttach].DisabledReason.Contains("旧版 NW.js 未开放")
+                && byModeMv[GameRunMode.LaunchAttach].DisabledReason.Contains("www/save")
                 && byModeMv[GameRunMode.OpenOnly].Enabled
                 && !byModeMv[GameRunMode.AttachExisting].Enabled
                 && RunModeChoices.FirstEnabled(mvChoices) == GameRunMode.Embed;

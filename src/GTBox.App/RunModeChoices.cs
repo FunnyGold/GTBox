@@ -19,7 +19,9 @@ public static class RunModeChoices
             : plan.Mode == RuntimeHostMode.CdPAttach ? "Electron 独立窗口引擎不支持嵌入 GTBox 窗口；请选择「启动游戏后附加运行」或「仅打开游戏」"
             : "";
         // G2.2 实验路径：先只开放 MZ 原 exe（NW.js）由 GTBox 带本机回环调试端口启动后走 CDP 附加；默认仍是嵌入模式。
-        // MV 的 LocalStorage 存档受浏览器配置目录影响，待单独验证存档兼容前不随 MZ 一起开放。
+        // MV 实测（播种狂魔副本，2026-12-27）：StorageManager.isLocalMode()=Utils.isNwjs() 为文件存档，
+        // 存档落在 www/save，不依赖浏览器配置目录；但该旧版 NW.js 不开放 --remote-debugging-port（无 /json/list），
+        // 产品会话等待超时且自行清理了本次进程。待版本化 loader/native 后备前不开放 MV。
         bool isMvMz = ElectronRuntimeSession.IsMvMzEngine(game);
         bool isMz = string.Equals(game?.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
         bool mzExperimentalAttach = isMz && plan.Mode == RuntimeHostMode.StaticHttp && exeExists;
@@ -28,7 +30,7 @@ public static class RunModeChoices
             : isMvMz && plan.Mode == RuntimeHostMode.StaticHttp && !exeExists
                 ? "找不到游戏可执行文件，无法由 GTBox 启动原 exe 后附加；可改用嵌入模式或仅打开游戏"
             : isMvMz && !isMz && plan.Mode == RuntimeHostMode.StaticHttp
-                ? "MV 原 exe 的 CDP 附加路径尚未验证（存档可能受浏览器配置目录影响），当前先只开放 MZ；请选择嵌入模式或仅打开游戏"
+                ? "MV 原 exe 的 CDP 附加暂未开放（已核验播种狂魔 MV 为文件存档 www/save；但该旧版 NW.js 未开放 --remote-debugging-port；待版本化 loader/native 后备）；请选择嵌入模式或仅打开游戏"
             : !plan.Supported ? plan.Reason
             : plan.Mode != RuntimeHostMode.CdPAttach ? "该引擎不支持由 GTBox 独立启动后通过 CDP/运行时附加注入；请选择嵌入模式或仅打开游戏"
             : "";
