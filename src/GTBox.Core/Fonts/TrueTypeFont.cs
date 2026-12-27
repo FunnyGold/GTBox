@@ -4,7 +4,7 @@ namespace GTBox.Core.Fonts;
 
 /// <summary>
 /// 极简 TrueType/OpenType 读取器：只做一件事——判断某个字符在字体里有没有字形（cmap 覆盖）。
-/// 支持 sfnt（TTF/OTF）、TTC 集合（取第一个字体）、cmap format 4 / 12。
+/// 支持 sfnt（TTF/OTF）、TTC 集合（取第一个字体）、cmap format 4 / 12；也直接吃 Godot 导出 .fontdata（RSCC/RSRC 内嵌 sfnt，见 GodotFontData）。
 /// 不做渲染、不解析 glyph 轮廓、不处理 WOFF/WOFF2（压缩字体返回 unknown）。
 /// </summary>
 public sealed class TrueTypeFont
@@ -30,6 +30,7 @@ public sealed class TrueTypeFont
         try
         {
             var data = File.ReadAllBytes(path);
+            if (GodotFontData.TryUnwrapFontData(data, out var sfnt, out _)) data = sfnt;
             if (data.Length < 12) return null;
             int faceOffset = 0;
             if (BinaryPrimitives.ReadUInt32BigEndian(data.AsSpan(0, 4)) == 0x74746366) // 'ttcf'

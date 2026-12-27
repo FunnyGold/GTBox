@@ -210,6 +210,7 @@ public static partial class SelfTest
         TestFontFallbackFinder();
         TestRenpyExtbFallback();
         TestFontProbeJson();
+        TestFontProbeGodotData();
         TestRenpyEmojiFallback();
         TestOcrCommandMatch();
         TestOcrCommandOut();

@@ -237,7 +237,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --selftest
 src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 ```
 
-仓库的 [tools/](tools) 下另有运行时注入的 Node VM 回归、兼容性测试与本地验收脚本；大量实测记录在 [docs/evidence](docs/evidence)，按引擎和版本归档，结论中会区分“已验证 / 未验证 / 受限”。版本说明见 [release-notes-1.88.12.md](docs/release-notes-1.88.12.md)，运行方式设计见 [运行方式弹窗与路由记录](docs/evidence/run-mode-dialog-r109-2026-12-25.md)。
+仓库的 [tools/](tools) 下另有运行时注入的 Node VM 回归、兼容性测试与本地验收脚本；大量实测记录在 [docs/evidence](docs/evidence)，按引擎和版本归档，结论中会区分“已验证 / 未验证 / 受限”。版本说明见 [release-notes-1.88.13.md](docs/release-notes-1.88.13.md)，运行方式设计见 [运行方式弹窗与路由记录](docs/evidence/run-mode-dialog-r109-2026-12-25.md)。
 
 **参与方式**：欢迎通过 [GitHub Issues](https://github.com/FunnyGold/GTBox/issues) 反馈问题、通过 Pull Request 提交改进。提交问题时请尽量附上：游戏引擎与版本、打包方式、复现步骤、GTBox 日志（已脱敏）、是否使用运行时 / 注入 / 外部工具；**不要上传受版权保护的游戏原文或整包、API Key 或隐私数据**。涉及写回、备份、运行时注入或作弊功能的改动，请同时补充自测或实测证据，并在 PR 中说明未验证的边界。
 
@@ -252,6 +252,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
   退出码：`0` 全部有字形；`2` 有缺失/无法判断；`1` 参数或字体读取失败。`--find-fallbacks` 仅扫描本机 Windows Fonts 给出候选建议（可能需多个字体组合），不代表已接入回退链，也不代表字体许可允许再分发。
 - **Godot PCK 只读检查**：`GTBox.exe --cli pck --file <x.pck/内嵌exe> --list [--filter <子串>] [--all]` 可按路径不区分大小写过滤大型 PCK（默认最多显示 200 条，过滤命中数/截断会明示；不会改包）。例如 Going Flat（Godot 4.4.1，11663 条）经 `--filter font --all` 已查到自带 `NotoSansSC.fontdata`、`NotoColorEmoji.fontdata`、`NotoSansJP/NotoSans` 及 `fonts/.../OFL.txt`、`ui/theme/going_flat.tres.remap`；这为 `override.cfg [gui] theme/custom_font` 提供真实 CJK 字体候选，但字体覆盖是否生效仍需实机验证（目前尚未验证成功）。
 - **OCR 输出编码**：`ocr`（`GTBox.exe --cli ocr`）默认控制台 UTF-8；`--json --out <文件>` 以 UTF-8 无 BOM 写结构化 JSON（title/lines[text,translated]/total/matched，中文不转义）。Windows OCR 中文可能带字间空格，CLI 已在匹配/`--click` 用 `OcrTextNormalizer` 归一化；识别质量仍受截图/字体影响（装饰字体可能误识）。
+- **fontprobe 直读 Godot `.fontdata`（1.88.13/Round176）**：`GTBox.exe --cli fontprobe --font <字体.fontdata> [--text ...|--sample] [--find-fallbacks] [--json]` 会只读解包 RSCC（v2 分块 zstd）或 RSRC 资源并提取内嵌 sfnt，再按 cmap 报告覆盖/缺失；不写回 PCK/字体。实测 GoingFlat 的 `NotoSansSC.fontdata`（13,290,728B→解压 17,773,492B、内嵌 TTF 17,772,298B）：`渲染𠮷𠀀𪚥龘靐😀🎮✔` 有 4 缺 6（ExtB×3、😀🎮、✔）；默认样本缺 7，`--find-fallbacks` 给出 Segoe UI Emoji 4/7、SimSun-ExtB 3/7 等候选（仍可能需要组合，只读 cmap）。
 - **Godot 中文字体现状（Round169/175 实测）**：Going Flat 4.4.1 内置 `NotoSansSC` 可显示常用中文与部分复杂字，但不含扩展B（𠮷𠀀𪚥）及 emoji/✔；A1 `override.cfg [gui] theme/custom_font` 只能指定单一字体，不能自动补齐这些字符。审计探针证明 Godot 4.4.1 运行时给字体设置 `fallbacks=[NotoColorEmoji, 系统 SimSun-ExtB]` 可补齐（Emoji 彩色、ExtB 真字形、★）；负向拉丁字体不能显示中文。该能力尚未接入产品（`--script` 探针绕过游戏主场景；A2 autoload 注入仍未成功，不产品化）。
 - **Ren'Py 覆盖层**：Ren'Py 8 默认优先 Noto/Source Han 中文字体；另有可选 ExtB（SimSun-ExtB `U+20000–U+2A6DF`）、Emoji（Segoe UI Emoji `U+1F000–U+1FAFF`）、符号（Segoe UI Symbol `U+2600–U+27BF`）原因子字体区段，各自 fail-open。字体文件只在本机运行时复制到 `game\gtbox_*.ttf`，不提交仓库/不打包安装包；Windows 系统字体仅本机建议，不承诺分发权。删除覆盖层请优先 `renpyoverlay --remove`（会一并清理四类字体）。已实测字形/彩色渲染仅覆盖本机 Ren'Py 8.4.1 合成测试工程与指定字体，其它 Ren'Py 版本/平台/全码位仍需实测。
 - **Unity TMP**：`xunity --install` 默认按 `--tmp-cjk-font auto` 部署 Noto/Source Han 动态回退插件（`--tmp-cjk-font none` 可关闭；运行失败 fail-open）；实测仅部分 Unity 2021.3/TMP 1.4.0 等环境，详见 release notes 与 `docs/evidence`。
