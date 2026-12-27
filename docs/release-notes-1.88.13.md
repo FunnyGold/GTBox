@@ -6,3 +6,6 @@
 - 新增 1 断言（最小 sfnt + 3 块 RSCC 合成），Debug selftest 1711/1711。
 - 实测 GoingFlat NotoSansSC.fontdata：`渲染𠮷𠀀𪚥龘靐😀🎮✔` 有4缺6（ExtB3/😀🎮/✔），默认样本缺7，fallback候选 Segoe UI Emoji 4/7、SimSun-ExtB 3/7；负向损坏 exit1。
 - 证据：docs/evidence/round176-fontprobe-godot-fontdata-2026-12-27.md。H门禁/安装见补记；未push/未签名。
+
+## 最终门禁/安装补记
+- 从干净HEAD 81eb7591重建publish+setup成功；H安装`1.88.13+81eb75911160060cdc107b8c0c5c3b85173fc441`；H release selftest **1710/1710 PASS**（含新增.fontdata断言；日志r176-fontdata-probe\h-selftest\logs\selftest-20261227-234933.log）；Debug selftest **1711/1711**；安装版`gtbox-cli fontprobe --font NotoSansSC.fontdata`实测present4/missing6/exit2（familyHint Noto Sans SC Thin）；H/镜像dist同步为1.88.13；未push/Release/签名。
