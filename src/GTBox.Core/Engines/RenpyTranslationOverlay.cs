@@ -37,6 +37,10 @@ public static class RenpyTranslationOverlay
     public const string CjkFontName = "gtbox_cjk_font.ttf";
     /// <summary>可选的 ExtB 备用字体（同目录复制自本机 SimSun-ExtB；不存在时不启用，不随仓库/安装包分发）。</summary>
     public const string ExtbFontName = "gtbox_extb_font.ttf";
+    /// <summary>可选彩色 emoji 备用字体（本机 Segoe UI Emoji；仅运行时复制到游戏目录，不随仓库/安装包分发）。</summary>
+    public const string EmojiFontName = "gtbox_emoji_font.ttf";
+    /// <summary>可选符号备用字体（本机 Segoe UI Symbol；仅运行时复制，不随仓库/安装包分发）。</summary>
+    public const string SymbolFontName = "gtbox_symbol_font.ttf";
     /// <summary>可选：指定本机中文字体（绝对路径，或 Windows 字体目录内的文件名）；仅运行时复制到游戏目录。</summary>
     public const string CjkFontEnvVar = "GTBOX_CJK_FONT";
     public const string Header = "# GTBox 译文覆盖层（自动生成，删除本文件即可卸载；不要手改）";
@@ -187,6 +191,29 @@ public static class RenpyTranslationOverlay
         }
         catch { }
         return "";
+    }
+
+    /// <summary>可选：复制本机Segoe UI Emoji/Symbol为gtbox_emoji_font.ttf/gtbox_symbol_font.ttf，供FontGroup仅对emoji/符号区段使用；失败/缺字体返回各自空串，不影响原CJK/ExtB回退。</summary>
+    internal static (string emoji, string symbol) EnsureEmojiFonts(string gameDir)
+    {
+        static string CopyOne(string gameDir, string dstName, string[] systemCandidates)
+        {
+            try
+            {
+                var dst = Path.Combine(gameDir, dstName);
+                if (File.Exists(dst) && new FileInfo(dst).Length > 100000) return dstName;
+                var fonts = Environment.GetFolderPath(Environment.SpecialFolder.Fonts);
+                foreach (var name in systemCandidates)
+                {
+                    var src = Path.Combine(fonts, name);
+                    if (!IsUsableCjkFont(src)) continue;
+                    if (TryCopyCjkFont(src, dst, out _)) return dstName;
+                }
+            }
+            catch { }
+            return "";
+        }
+        return (CopyOne(gameDir, EmojiFontName, new[] { "seguiemj.ttf" }), CopyOne(gameDir, SymbolFontName, new[] { "seguisym.ttf" }));
     }
 
     public static string? GameDir(GameEntry game)
@@ -449,6 +476,10 @@ public static class RenpyTranslationOverlay
         sb.Append("    _gtbox_cjk = \"gtbox_cjk_font.ttf\"\n");
         sb.Append("    _gtbox_extb = \"gtbox_extb_font.ttf\"\n");
         sb.Append("    _gtbox_has_extb = _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_extb))\n");
+        sb.Append("    _gtbox_emoji = \"gtbox_emoji_font.ttf\"\n");
+        sb.Append("    _gtbox_symbol = \"gtbox_symbol_font.ttf\"\n");
+        sb.Append("    _gtbox_has_emoji = _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_emoji))\n");
+        sb.Append("    _gtbox_has_symbol = _gtbox_os.path.exists(_gtbox_os.path.join(config.gamedir, _gtbox_symbol))\n");
         sb.Append("    _gtbox_font_cache = {}\n");
         // 额外回退范围只列 SimHei、Noto Sans CJK Regular、Source Han Sans CN Regular 三者都有字形的码位
         // （tools/compat-font-r127/probe_font.py 只读核对：58 段/164 码点全部 present）。FontGroup 按范围选字体，
@@ -476,6 +507,17 @@ public static class RenpyTranslationOverlay
         sb.Append("                if _gtbox_has_extb:\n");
         sb.Append("                    try:\n");
         sb.Append("                        _gtbox_fg.add(_gtbox_extb, 0x20000, 0x2A6DF)\n");
+        sb.Append("                    except Exception:\n");
+        sb.Append("                        pass\n");
+        // emoji/符号放在既有CJK安全范围之后，避免覆盖原先已由中文字体覆盖的标点/符号；每个区段独立fail-open。
+        sb.Append("                if _gtbox_has_emoji:\n");
+        sb.Append("                    try:\n");
+        sb.Append("                        _gtbox_fg.add(_gtbox_emoji, 0x1F000, 0x1FAFF)\n");
+        sb.Append("                    except Exception:\n");
+        sb.Append("                        pass\n");
+        sb.Append("                if _gtbox_has_symbol:\n");
+        sb.Append("                    try:\n");
+        sb.Append("                        _gtbox_fg.add(_gtbox_symbol, 0x2600, 0x27BF)\n");
         sb.Append("                    except Exception:\n");
         sb.Append("                        pass\n");
         sb.Append("                _gtbox_fg.add(_gtbox_of, None, None)\n");
@@ -624,8 +666,10 @@ public static class RenpyTranslationOverlay
             DeleteCompiled(path);
             var font = EnsureCjkFont(dir);
             var extb = EnsureExtbFont(dir);
+            var emoji = EnsureEmojiFonts(dir);
             AppendFontTrace(path, font);
             if (extb.Length > 0) AppendExtbTrace(path, extb);
+            if (emoji.emoji.Length > 0 || emoji.symbol.Length > 0) AppendEmojiTrace(path, emoji.emoji, emoji.symbol);
             int entries = plan.TotalEntries;
             return (true, $"已生成 {FileName}（{Describe(plan)}；中文字体：{font.Describe()}；重启游戏生效；删除 {FileName}、同名 .rpyc 与 {CjkFontName} 即可卸载）", entries);
         }
@@ -653,8 +697,10 @@ public static class RenpyTranslationOverlay
             DeleteCompiled(path);
             var font = EnsureCjkFont(dir);
             var extb = EnsureExtbFont(dir);
+            var emoji = EnsureEmojiFonts(dir);
             AppendFontTrace(path, font);
             if (extb.Length > 0) AppendExtbTrace(path, extb);
+            if (emoji.emoji.Length > 0 || emoji.symbol.Length > 0) AppendEmojiTrace(path, emoji.emoji, emoji.symbol);
             int entries = content.Split('\n').Count(l => l.TrimStart().StartsWith("old \"", StringComparison.Ordinal));
             return (true, $"已生成 {FileName}（{entries} 条译文；中文字体：{font.Describe()}；重启游戏生效）", entries);
         }
@@ -681,6 +727,16 @@ public static class RenpyTranslationOverlay
         catch { }
     }
 
+    private static void AppendEmojiTrace(string rpyPath, string emoji, string symbol)
+    {
+        try
+        {
+            var line = "\n# GTBox Emoji/Symbol 备用字体：" + (emoji.Length > 0 ? emoji + "（U+1F000–U+1FAFF）" : "emoji无") + "；" + (symbol.Length > 0 ? symbol + "（U+2600–U+27BF）" : "symbol无") + "\n";
+            File.AppendAllText(rpyPath, line, new UTF8Encoding(false));
+        }
+        catch { }
+    }
+
     /// <summary>卸载：删覆盖层 + 它编译出的 .rpyc。</summary>
     public static (bool ok, string message) Remove(GameEntry game)
     {
@@ -689,7 +745,7 @@ public static class RenpyTranslationOverlay
         try
         {
             var removed = new List<string>();
-            foreach (var p in new[] { path, Path.ChangeExtension(path, ".rpyc"), Path.Combine(Path.GetDirectoryName(path)!, CjkFontName), Path.Combine(Path.GetDirectoryName(path)!, ExtbFontName) })
+            foreach (var p in new[] { path, Path.ChangeExtension(path, ".rpyc"), Path.Combine(Path.GetDirectoryName(path)!, CjkFontName), Path.Combine(Path.GetDirectoryName(path)!, ExtbFontName), Path.Combine(Path.GetDirectoryName(path)!, EmojiFontName), Path.Combine(Path.GetDirectoryName(path)!, SymbolFontName) })
             {
                 if (!File.Exists(p)) continue;
                 File.Delete(p);
