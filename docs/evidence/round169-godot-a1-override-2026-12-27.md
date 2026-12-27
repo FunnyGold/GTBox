@@ -8,3 +8,9 @@
 - 像素/OCR说明：基线vs有效override截图同尺寸563x1011，OCR文字完全相同（年龄门为英文；NotoSansSC同样含Latin），像素差6152（mean0.613）可能包含游戏背景动画/时间数字(22:34→22:35)/抗锯齿或字体变化，**不能单凭像素差断言字体已替换/中文已修复**；未在可见中文场景验证A1的缺字恢复。A1适用仅无任何可用自定义字体的默认控件；游戏显式Theme/控件字体不会自动修（需要A2/GDExtension/native字体hook）。
 - 清理：每次测试结束删除临时`override.cfg`并打印before/after均为6项（licenses/CHANGELOG/GoingFlat.exe/gtbox_overlay.pck/README/SAVES）；无GoingFlat残留；未改EXE/PCK/存档；`appdata/appdata2/appdata3`均在audit隔离。
 - 结论：**A1第一步（外部override.cfg + `[gui] theme/custom_font` + GoingFlat内置NotoSansSC资源）在Godot4.4.1真机机制验证成功（资源被ThemeDB加载/负向可报错）；中文缺字显示效果仍未验证**。下一步：让GoingFlat显示中文（可用文本overlay/翻译或测试场景，而不是失败的原overlay）后对照A1；或最小Godot项目；产品/TMP/Ren'Py不受影响；未push。
+
+
+## 追加（2026-12-27 22:46，Round171）：GoingFlat基线进入主菜单，界面英文无中文对照文本
+- 普通启动原GoingFlat（隔离APPDATA=r168-godot-a1\appdata4，无override.cfg）后按截图OCR框点击 Yes,I'm18orolder→CONTENT NOTE页点击I understand→进入主菜单；OCR 18行：`Going Flat / A PHONE STORY / GOING / Experimental / Shortanimated clips,with sound,now playin / chats,posts and calls... / Animatedclips / Clip sound / 100% / Youcanchangebothanytimein Settings. / Continue / Deskmode / Quit / SupportonPatreon / vO.4.0 ·Patreon`。
+- 结论：GoingFlat**中文版? 否：原版英语界面**；主菜单没有中文文本，无法在本游戏原始画面中对照“缺字→NotoSansSC修复”的显示效果；A1机制仍以round169的正向无错误/负向资源不存在报错的ThemeDB证据为准，不能说A1已修复GoingFlat中文（本游戏没有可供测试的中文字段；需文本overlay/中文项目后复验）。
+- 清理：每次启动结束按精确PID结束，无GoingFlat残留；APPDATA隔离；未改原件/override.cfg不存在；audit截图`r168-godot-a1\a1-after-yes.png`(CONTENT NOTE)、`a1-after-contentnote.png`(English主菜单)及OCR JSON；产品未改（H1.88.11+3a05ad01）；未push。
