@@ -38,17 +38,24 @@ public static partial class SelfTest
                 && mapped.Contains("(TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\") and Time.get_ticks_msec()");
             Check("G7/G2.3 godotscript文本映射：TEXT_MAP字典生成/转义/周期扫描/替换节点fallback字体注入脚本正确",
                 mapOk, $"mapLen={mapped.Length} hasReplacer={mapped.Contains("_apply_text_map()")}");
-            Check("G7/G2.3 godotscript版本门：4.4.x支持；4.6.3/3.5/未知默认拒绝；--force可尝试",
+            Check("G7/G2.3 godotscript版本门：4.4.x→script、4.6.x→autoload支持；3.5/4.5/未知默认拒绝；--force按script尝试",
                 GodotScriptBridge.IsSupportedVersion(4, 4)
-                && !GodotScriptBridge.IsSupportedVersion(4, 6)
+                && GodotScriptBridge.IsSupportedVersion(4, 6)
                 && !GodotScriptBridge.IsSupportedVersion(3, 5)
+                && !GodotScriptBridge.IsSupportedVersion(4, 5)
                 && !GodotScriptBridge.IsSupportedVersion(0, 0)
                 && !GodotScriptBridge.ShouldRefuseVersion(4, 4, false)
-                && GodotScriptBridge.ShouldRefuseVersion(4, 6, false)
+                && !GodotScriptBridge.ShouldRefuseVersion(4, 6, false)
+                && GodotScriptBridge.ShouldRefuseVersion(4, 5, false)
                 && !GodotScriptBridge.ShouldRefuseVersion(4, 6, true)
                 && GodotScriptBridge.ShouldRefuseVersion(0, 0, false)
-                && !GodotScriptBridge.ShouldRefuseVersion(0, 0, true),
-                "4.4 allow / 4.6 refuse unless force / unknown refuse unless force");
+                && !GodotScriptBridge.ShouldRefuseVersion(0, 0, true)
+                && GodotScriptBridge.GetLaunchMode(4, 4, false) == "script"
+                && GodotScriptBridge.GetLaunchMode(4, 6, false) == "autoload"
+                && GodotScriptBridge.GetLaunchMode(4, 5, false) is null
+                && GodotScriptBridge.GetLaunchMode(4, 5, true) == "script"
+                && GodotScriptBridge.GetLaunchMode(0, 0, true) == "script",
+                "4.4 script / 4.6 autoload / others refuse unless force");
             var dumped = GodotScriptBridge.BuildBootScript("X", overlay: false, mainSceneOverride: null, textMap: null, labelDumpPath: "H:\\外\\labels.json");
             var dumpOk = dumped.Contains("const LABEL_DUMP_PATH = \"H:/外/labels.json\"")
                 && dumped.Contains("_seen_texts")
@@ -158,6 +165,22 @@ public static partial class SelfTest
                 && comboScript.Contains("const TEXT_MAP = {");
             Check("G7/G2.3 godotscript dump+text-map：TEXT_MAP_VALUES译文集合/采集跳过译文只留原文脚本正确",
                 comboOk, $"comboLen={comboScript.Length} hasValues={comboScript.Contains("TEXT_MAP_VALUES.has(s)")}");
+            var autoloadScript = GodotScriptBridge.BuildBootScript("X", overlay: false, autoloadMode: true, markerPath: "H:/marker.txt");
+            var autoOk = autoloadScript.StartsWith("extends Node")
+                && autoloadScript.Contains("var _root: Window")
+                && autoloadScript.Contains("var current_scene: Node = null")
+                && autoloadScript.Contains("func _ready():")
+                && autoloadScript.Contains("_root = get_tree().root")
+                && autoloadScript.Contains("current_scene = get_tree().current_scene")
+                && autoloadScript.Contains("const BOOT_MARKER_PATH = \"H:/marker.txt\"")
+                && autoloadScript.Contains("FileAccess.open(BOOT_MARKER_PATH, FileAccess.WRITE)")
+                && !autoloadScript.Contains("change_scene_to_file")
+                && !autoloadScript.Contains("func _initialize():")
+                && !autoloadScript.Contains("    return false\n")
+                && autoloadScript.Contains("if t == \"scene\" or t == \"\":")
+                && autoloadScript.Contains("        return get_tree()");
+            Check("G2.3 godotscript Godot4.6 autoload模式：Node脚本/_ready/_root/current_scene/marker/无change_scene/目标get_tree转换正确",
+                autoOk, $"autoLen={autoloadScript.Length} starts=" + autoloadScript.Split('\n')[0]);
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

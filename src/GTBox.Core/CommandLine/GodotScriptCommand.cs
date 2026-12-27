@@ -55,9 +55,13 @@ public static class GodotScriptCommand
         var (ver, major, minor) = DetectGodotVersion(game);
         var force = o.ContainsKey("force");
         var supported = GodotScriptBridge.IsSupportedVersion(major, minor);
+        var launchMode = GodotScriptBridge.GetLaunchMode(major, minor, force);
+        var autoloadMode = launchMode == "autoload";
         var supportText = supported
-            ? "已实测支持（4.4.1）"
-            : "未支持/未验证（4.6.3 release 模板实测忽略 --script，脚本不会执行）";
+            ? (GodotScriptBridge.IsAutoloadSupported(major, minor)
+                ? "已实测支持（4.6.x：外部 override.cfg [autoload] 指向脚本绝对路径；4.6.3 验证；该版本忽略 --script）"
+                : "已实测支持（4.4.x：外部 --script；4.4.1 验证）")
+            : "未支持/未验证（默认拒绝；--force 仅按 --script 尝试）";
         var overlay = !o.ContainsKey("no-overlay");
         var overlayText = o.TryGetValue("overlay-text", out var ot) && !string.IsNullOrWhiteSpace(ot) && ot != "true"
             ? ot : GodotScriptBridge.DefaultOverlayText;
@@ -68,8 +72,11 @@ public static class GodotScriptCommand
         {
             Console.WriteLine($"Godot 版本：{ver}；支持状态：{supportText}；游戏：{game.Title}");
             Console.WriteLine($"外部脚本位置：{scriptPath}（{(File.Exists(scriptPath) ? "已存在" : "未生成")}）");
-            Console.WriteLine("启动方式：\"<游戏exe>\" --script \"<外部.gd>\"；不改 PCK/EXE、不写游戏目录。");
-            Console.WriteLine("运行时：Godot 先加载 autoload；脚本在第2帧 change_scene_to_file 加载主场景，并在最上层 CanvasLayer 叠加中文/ExtB/emoji fallback 标签。");
+            if (autoloadMode || GodotScriptBridge.IsAutoloadSupported(major, minor))
+                Console.WriteLine("启动方式（4.6.x）：临时在游戏目录写 override.cfg `[autoload] GTBoxBoot=\"*<脚本绝对路径>\"`，正常启动 exe；脚本 _ready 写 marker 后 CLI 立即删除 override.cfg；原目录已有 override.cfg 时拒绝覆盖；不改 PCK/EXE。");
+            else
+                Console.WriteLine("启动方式（4.4.x）：\"<游戏exe>\" --script \"<外部.gd>\"；不改 PCK/EXE、不写游戏目录。");
+            Console.WriteLine("运行时：Godot 先加载游戏 autoload；脚本加载/接管主场景（4.4: change_scene_to_file；4.6: 游戏自行加载，脚本每帧取 current_scene），并在最上层 CanvasLayer 叠加中文/ExtB/emoji fallback 标签。");
             Console.WriteLine("日志：游戏 user://gtbox_runtime.log（Windows 通常为 %APPDATA%\\Godot\\app_userdata\\<游戏名>\\gtbox_runtime.log）。");
             if (!o.ContainsKey("generate") && !o.ContainsKey("launch")) return 0;
         }
@@ -80,10 +87,11 @@ public static class GodotScriptCommand
         }
         if (GodotScriptBridge.ShouldRefuseVersion(major, minor, force))
         {
-            Console.WriteLine($"godotscript 仅在 Godot 4.4.x 实测通过（检测到：{ver}）；Godot 4.6.3 release 模板实测忽略 --script（脚本不执行，只会启动原游戏），默认拒绝。确需尝试可加 --force。");
+            Console.WriteLine($"godotscript 仅支持已实测 Godot 4.4.x（--script）与 4.6.x（override.cfg autoload；4.6.3 验证）（检测到：{ver}）；其它版本默认拒绝。确需尝试可加 --force（仅按 --script 尝试，不保证生效）。");
             return 1;
         }
-        if (!supported) Console.WriteLine($"警告：Godot {ver} 未验证；4.6.3 实测 --script 被忽略（脚本不会运行）。--force 继续尝试。");
+        if (!supported) Console.WriteLine($"警告：Godot {ver} 未验证；--force 按 --script 尝试（不保证生效）。");
+        if (autoloadMode && mainScene is not null) { Console.WriteLine("提示：4.6.x autoload 模式由游戏自身加载主场景，--main-scene 不适用（忽略）。"); mainScene = null; }
         IReadOnlyDictionary<string, string>? textMap = null;
         if (o.TryGetValue("text-map", out var mapPath) && !string.IsNullOrWhiteSpace(mapPath) && mapPath != "true")
         {
@@ -158,16 +166,17 @@ public static class GodotScriptCommand
             catch (Exception ex) { Console.WriteLine("读取 --cheat-rules JSON 失败：" + ex.Message); return 1; }
         }
         var cheatPanel = o.ContainsKey("cheat-panel") || cheatRules is not null;
-        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules);
+        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode);
         Console.WriteLine(msg);
         if (textMap is not null) Console.WriteLine($"文本映射：{textMap.Count} 条（运行时仅精确替换 Label/Button/LinkButton/CheckBox/CheckButton/OptionButton 的 text，并给替换节点注入 fallback 字体）");
         if (labelDumpPath is not null) Console.WriteLine($"标签采集：运行时把见到的文本去重写为 JSON 模板（\"原文\":\"原文\"）→ {labelDumpPath}（可直接翻译 value 后作为 --text-map）");
         if (evalCode is not null) Console.WriteLine($"运行时代码：启动约2秒后用 Expression 执行一次；current_scene/node: 目标等待主场景加载（最多至8秒）。（单机离线自有游戏；作弊/修改风险自担）target={evalTarget}，结果写日志 eval_parse/eval_result/eval_execute_error/eval_time_scale");
         if (cheatPanel) Console.WriteLine("F8工具面板：已启用（F8 显示/隐藏；时间速度按钮循环 Engine.time_scale ×1→×2→×4→×8→×0.5；暂停游戏/继续游戏按钮 time_scale=0 恢复保存倍率；日志 cheat_panel_visible/cheat_time_scale/cheat_paused；单机离线自有游戏）");
         if (cheatRules is not null) Console.WriteLine($"自定义规则：{cheatRules.Count} 条按钮（其中 {cheatRules.Count(r => r.Key is not null)} 条带 F1..F7/F9..F12 热键；F8保留面板开关；点击/热键对 target 执行 expr，日志 cheat_rule_hotkey/cheat_rule_start/cheat_rule_result/cheat_rule_error/cheat_rule_time_scale；仅单机离线自有游戏，作弊/修改风险自担）");
+        if (autoloadMode) Console.WriteLine($"4.6.x 模式：{GodotScriptBridge.BuildOverrideCfg(scriptPath).Trim()}（--launch 会临时写入并在脚本 marker 出现后删除 override.cfg；原目录已有 override.cfg 时拒绝覆盖）");
         if (!ok) return 1;
         if (!o.ContainsKey("launch")) return 0;
-        var (ok2, msg2) = GodotScriptBridge.Launch(game);
+        var (ok2, msg2) = autoloadMode ? GodotScriptBridge.LaunchAutoload(game) : GodotScriptBridge.Launch(game);
         Console.WriteLine(msg2);
         return ok2 ? 0 : 1;
     }
@@ -183,7 +192,7 @@ public static class GodotScriptCommand
         Console.WriteLine("  --eval-gd <表达式> [--eval-target ...]：启动约2秒后对目标对象执行一次 GDScript Expression（默认 scene=SceneTree；engine=Engine；autoload:Game 约2秒；current_scene/node:/root/... 等主场景加载，最多至8秒）；仅单机离线自有游戏，作弊/修改风险自担；解析/执行错误只记日志不崩。");
         Console.WriteLine("  --cheat-panel：F8 开关的工具面板（时间速度按钮循环 Engine.time_scale ×1/×2/×4/×8/×0.5 + 暂停游戏/继续游戏按钮）；不参与文本映射/标签采集；仅单机离线自有游戏，作弊风险自担。");
         Console.WriteLine("  --cheat-rules <JSON>：最多8条 [{\"label\":\"按钮名\",\"target\":\"engine|scene|current_scene|autoload:Name|node:Path\",\"expr\":\"GDScript表达式\",\"key\":\"F9\"}]；key 可选仅 F1..F7/F9..F12（F8 保留为面板开关，非法即报错；重复键会提示并同时触发）；自动启用F8面板并每个规则加一个按钮，点击或按键（按下沿防连发）执行并写 cheat_rule_hotkey/cheat_rule_* 日志；仅单机离线自有游戏，作弊/修改风险自担。");
-        Console.WriteLine("  仅默认支持已实测 Godot 4.4.x（4.4.1 通过）；Godot 4.6.3 release 模板实测忽略 --script、Godot 3/未知版本默认拒绝（--force 才尝试并警告）；不修改 PCK/EXE，不写游戏目录。");
+        Console.WriteLine("  默认支持：Godot 4.4.x → --script；Godot 4.6.x → 临时 override.cfg [autoload] 指向绝对脚本（4.6.3 实测）；其它版本默认拒绝（--force 仅按 --script 尝试）。4.6.x 不改 PCK/EXE，但启动期间临时写游戏目录 override.cfg，marker 出现后自动删除；已有 override.cfg 拒绝覆盖。");
     }
 
     private static (string version, int major, int minor) DetectGodotVersion(GameEntry game)

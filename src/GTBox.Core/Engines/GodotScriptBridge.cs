@@ -1,6 +1,8 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using GTBox.Core.Models;
 
 namespace GTBox.Core.Engines;
@@ -20,10 +22,23 @@ public static class GodotScriptBridge
 
     public static string ScriptPath(GameEntry game) => Path.Combine(AppPaths.DataDir, DirName, game.Id, "gtbox_boot.gd");
 
-    /// <summary>仅 Godot 4.4.x 经实机验证支持外部 --script；4.6.3 release 模板实测忽略 --script（脚本不执行）。</summary>
-    public static bool IsSupportedVersion(int major, int minor) => major == 4 && minor == 4;
+    /// <summary>Godot 4.4.x：已实测支持外部 --script（4.4.1）。</summary>
+    public static bool IsScriptSupported(int major, int minor) => major == 4 && minor == 4;
 
-    /// <summary>除已实测 4.4.x 外默认拒绝；--force 才允许尝试未验证版本。</summary>
+    /// <summary>Godot 4.6.x：已实测支持外部 override.cfg [autoload] 指向绝对路径脚本（4.6.3；--script 在该版本被忽略）。</summary>
+    public static bool IsAutoloadSupported(int major, int minor) => major == 4 && minor == 6;
+
+    public static bool IsSupportedVersion(int major, int minor) => IsScriptSupported(major, minor) || IsAutoloadSupported(major, minor);
+
+    /// <summary>返回 "script"（--script）/ "autoload"（override.cfg [autoload]）/ null（未支持，需 --force）；--force 对未知版本走 script 尝试。</summary>
+    public static string? GetLaunchMode(int major, int minor, bool force = false)
+    {
+        if (IsScriptSupported(major, minor)) return "script";
+        if (IsAutoloadSupported(major, minor)) return "autoload";
+        return force ? "script" : null;
+    }
+
+    /// <summary>除已实测 4.4.x/4.6.x 外默认拒绝；--force 才允许尝试未验证版本。</summary>
     public static bool ShouldRefuseVersion(int major, int minor, bool force) => !force && !IsSupportedVersion(major, minor);
 
     /// <summary>规则热键：F8 保留为面板开关；允许 F1..F7/F9..F12（大小写不敏感）。</summary>
@@ -40,7 +55,7 @@ public static class GodotScriptBridge
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
         string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
-        IReadOnlyList<GodotCheatRule>? cheatRules = null)
+        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false, string? markerPath = null)
     {
         var template = """
 extends SceneTree
@@ -73,6 +88,7 @@ const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
 const EVAL_TARGET = "__EVAL_TARGET__"
 const EVAL_CODE = "__EVAL_CODE__"
 const CHEAT_PANEL = __CHEAT_PANEL__
+const BOOT_MARKER_PATH = "__BOOT_MARKER_PATH__"
 
 func _ensure_font():
     if _cjk == null:
@@ -104,7 +120,7 @@ func _build_font():
 func _add_overlay():
     var cjk = _ensure_font()
     var layer = CanvasLayer.new()
-    layer.layer = 200
+    layer.layer = 250
     var panel = ColorRect.new()
     panel.color = Color(0.02, 0.02, 0.06, 0.92)
     panel.position = Vector2(0, 0)
@@ -119,7 +135,7 @@ func _add_overlay():
     label.size = Vector2(1560, 40)
     label.clip_text = true
     layer.add_child(label)
-    root.add_child(layer)
+    root.add_child.call_deferred(layer)
     _overlay_added = true
     _log_line("overlay_added text_len=" + str(label.text.length()))
 
@@ -255,7 +271,7 @@ func _build_cheat_panel():
         _cheat_status.size = Vector2(204, 28)
         _cheat_layer.add_child(_cheat_status)
     _cheat_layer.visible = false
-    root.add_child(_cheat_layer)
+    root.add_child.call_deferred(_cheat_layer)
     _log_line("cheat_panel_built speeds=5 buttons=2 rules=" + str(_cheat_rules.size()) + " initial_scale=" + str(Engine.time_scale))
 
 func _on_cheat_speed():
@@ -330,6 +346,11 @@ func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)
     _start_ms = Time.get_ticks_msec()
     _log_line("initialize")
+    if BOOT_MARKER_PATH != "":
+        var mf = FileAccess.open(BOOT_MARKER_PATH, FileAccess.WRITE)
+        if mf != null:
+            mf.store_string("booted")
+            mf.close()
     __OVERLAY_CALL__
     _build_cheat_panel()
 
@@ -415,7 +436,8 @@ func _process(_delta):
             }
         }
         rulesText.Append("]");
-        return template
+        var sourceScript = autoloadMode ? ToAutoloadScript(template) : template;
+        return sourceScript
             .Replace("__TEXT_MAP__", mapText.ToString())
             .Replace("__TEXT_MAP_VALUES__", valuesText.ToString())
             .Replace("__CHEAT_RULES__", rulesText.ToString())
@@ -423,6 +445,7 @@ func _process(_delta):
             .Replace("__EVAL_TARGET__", EscapeGd(evalTarget ?? "scene"))
             .Replace("__EVAL_CODE__", EscapeGd(evalCode ?? ""))
             .Replace("__CHEAT_PANEL__", cheatPanel ? "true" : "false")
+            .Replace("__BOOT_MARKER_PATH__", EscapeGd((markerPath ?? "").Replace('\\', '/')))
             .Replace("__OVERLAY_TEXT__", EscapeGd(overlayText))
             .Replace("__MAIN_SCENE_OVERRIDE__", EscapeGd(mainSceneOverride ?? ""))
             .Replace("__OVERLAY_CALL__", overlay ? "_add_overlay()" : "pass");
@@ -431,14 +454,15 @@ func _process(_delta):
     public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
         string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
-        IReadOnlyList<GodotCheatRule>? cheatRules = null)
+        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules), new UTF8Encoding(false));
-            return (true, "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：" + path);
+            var marker = autoloadMode ? MarkerPath(game).Replace('\\', '/') : null;
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, marker), new UTF8Encoding(false));
+            return (true, (autoloadMode ? "已生成 Godot 4.6.x autoload 脚本（Node；不写游戏目录/PCK/EXE）：" : "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：") + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }
     }
@@ -473,6 +497,77 @@ func _process(_delta):
             }
         }
         catch (Exception ex) { return (false, "启动失败：" + ex.Message); }
+    }
+
+    public static string OverridePath(GameEntry game) => Path.Combine(game.RootDir, "override.cfg");
+    public static string MarkerPath(GameEntry game) => Path.Combine(AppPaths.DataDir, DirName, game.Id, "boot.marker");
+    public static string BuildOverrideCfg(string scriptPath) => "[autoload]\nGTBoxBoot=\"*" + scriptPath.Replace('\\', '/') + "\"\n";
+
+    /// <summary>Godot 4.6.x：临时写游戏目录 override.cfg [autoload] 指向绝对脚本；等脚本写 marker 后立即删除 override.cfg；原目录若已有 override.cfg 则拒绝覆盖。</summary>
+    public static (bool ok, string message) LaunchAutoload(GameEntry game)
+    {
+        var scriptPath = ScriptPath(game);
+        if (!File.Exists(scriptPath)) return (false, "还没生成外部脚本，先 --generate。");
+        var overridePath = OverridePath(game);
+        var markerPath = MarkerPath(game);
+        if (File.Exists(overridePath)) return (false, "游戏目录已有 override.cfg，为避免覆盖未写入；请先备份/移除后重试：" + overridePath);
+        var wrote = false;
+        try
+        {
+            try { if (File.Exists(markerPath)) File.Delete(markerPath); } catch { }
+            File.WriteAllText(overridePath, BuildOverrideCfg(scriptPath), new UTF8Encoding(false));
+            wrote = true;
+            var cmd = new StringBuilder($"\"{game.ExePath}\"");
+            var si = new STARTUPINFOW { cb = Marshal.SizeOf<STARTUPINFOW>() };
+            var created = CreateProcessW(game.ExePath, cmd, IntPtr.Zero, IntPtr.Zero, false,
+                CreateNewProcessGroup, IntPtr.Zero, game.RootDir, ref si, out var pi);
+            if (!created)
+            {
+                var err = Marshal.GetLastWin32Error();
+                return (false, $"启动失败：CreateProcessW Win32={err}（{new Win32Exception(err).Message}）");
+            }
+            var pid = pi.dwProcessId;
+            if (pi.hThread != IntPtr.Zero) CloseHandle(pi.hThread);
+            if (pi.hProcess != IntPtr.Zero) CloseHandle(pi.hProcess);
+            var sw = Stopwatch.StartNew();
+            var booted = false;
+            while (sw.ElapsedMilliseconds < 60000)
+            {
+                if (File.Exists(markerPath)) { booted = true; break; }
+                var exited = false;
+                try { var proc = Process.GetProcessById(pid); if (proc.HasExited) exited = true; }
+                catch { exited = true; }
+                if (exited) break;
+                Thread.Sleep(150);
+            }
+            try { File.Delete(overridePath); } catch { }
+            wrote = false;
+            return (true, booted
+                ? $"已用外部 override.cfg [autoload] 启动 Godot 4.6.x 游戏（不改 PCK/EXE）：{game.ExePath}，PID={pi.dwProcessId}；脚本绝对路径已生效（marker 已出现），临时 override.cfg 已删除；日志在游戏 user:// 目录的 {LogFileName}"
+                : $"已启动游戏（PID={pi.dwProcessId}），但 60 秒内未见脚本启动 marker；临时 override.cfg 已删除（脚本可能未加载，游戏可能仍在运行，请检查日志/目录）。");
+        }
+        catch (Exception ex) { return (false, "启动失败：" + ex.Message); }
+        finally
+        {
+            if (wrote) { try { File.Delete(overridePath); } catch { } }
+        }
+    }
+
+    /// <summary>把 SceneTree 版模板转换为 Godot 4.6.x autoload Node 版：extends Node；_ready 取 get_tree().root；current_scene 每帧取 get_tree().current_scene；不手动加载主场景（游戏自行加载）。</summary>
+    private static string ToAutoloadScript(string script)
+    {
+        script = script.Replace("extends SceneTree\n", "extends Node\nvar _root: Window\nvar current_scene: Node = null\n");
+        script = script.Replace("root.add_child", "_root.add_child")
+            .Replace("root.get_node_or_null", "_root.get_node_or_null")
+            .Replace("root.get_child_count", "_root.get_child_count");
+        script = script.Replace(
+            "func _initialize():\n    _log = FileAccess.open(\"user://gtbox_runtime.log\", FileAccess.WRITE)\n",
+            "func _ready():\n    _root = get_tree().root\n    _log = FileAccess.open(\"user://gtbox_runtime.log\", FileAccess.WRITE)\n");
+        var loadBlock = "    if not _scene_loaded and _frames >= 2:\n        _scene_loaded = true\n        var main_scene = \"__MAIN_SCENE_OVERRIDE__\"\n        if main_scene == \"\":\n            main_scene = str(ProjectSettings.get_setting(\"application/run/main_scene\"))\n        if main_scene != \"\":\n            var e = change_scene_to_file(main_scene)\n            _log_line(\"change_scene_to_file \" + main_scene + \" => \" + str(e))\n        else:\n            _log_line(\"main_scene_empty\")\n";
+        script = script.Replace(loadBlock, "    current_scene = get_tree().current_scene\n");
+        script = script.Replace("    return false\n", "");
+        script = script.Replace("    if t == \"scene\" or t == \"\":\n        return self", "    if t == \"scene\" or t == \"\":\n        return get_tree()");
+        return script;
     }
 
     private const uint CreateNewProcessGroup = 0x00000200;
