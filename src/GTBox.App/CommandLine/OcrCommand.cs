@@ -20,6 +20,8 @@ public static class OcrCommand
 {
     public static int Run(string[] args)
     {
+        // JSON/OCR文本统一以UTF-8输出，避免GBK控制台在UTF-8管道中被误读；失败不影响OCR（例如无控制台句柄时）。
+        try { Console.OutputEncoding = new UTF8Encoding(false); } catch { }
         var o = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < args.Length; i++)
         {
@@ -178,23 +180,7 @@ public static class OcrCommand
     {
         if (OcrService.LastError is not null)
             Console.WriteLine("[OCR 诊断] " + OcrService.LastError);
-        int hit = 0;
-        var pairs = new List<(string src, string? dst)>();
-        foreach (var l in lines)
-        {
-            // Windows OCR 常把中文识别成“说 了 这 么 多”；复用项目已有的 CJK 空白归一化，避免词典精确匹配/中文点击全落空。
-            var src = OcrTextNormalizer.NormalizeText(l.Text).Trim();
-            if (src.Length == 0) src = l.Text.Trim();
-            string? dst = null;
-            if (project is not null)
-            {
-                var seg = project.Segments.FirstOrDefault(s =>
-                    !string.IsNullOrWhiteSpace(s.Translated) &&
-                    string.Equals(NormalizeForMatch(s.Original), NormalizeForMatch(src), StringComparison.OrdinalIgnoreCase));
-                if (seg is not null) { dst = seg.Translated; hit++; }
-            }
-            pairs.Add((src, dst));
-        }
+        var (pairs, hit) = MatchProjectLines(lines, project);
 
         if (wantJson || !string.IsNullOrWhiteSpace(outPath))
         {
@@ -239,6 +225,29 @@ public static class OcrCommand
         var line = NormalizeForMatch(ocrLine);
         var w = NormalizeForMatch(want);
         return w.Length > 0 && line.Contains(w, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>OCR行→项目译文匹配（可单测）：Windows OCR字间空格归一化后与项目Original按同一口径比较；未加转/无项目保留null。</summary>
+    internal static (List<(string src, string? dst)> pairs, int hit) MatchProjectLines(IReadOnlyList<OcrLineText> lines, TranslationProject? project)
+    {
+        var hit = 0;
+        var pairs = new List<(string src, string? dst)>();
+        foreach (var l in lines)
+        {
+            // Windows OCR 常把中文识别成“说 了 这 么 多”；复用项目已有的 CJK 空白归一化，避免词典精确匹配/中文点击全落空。
+            var src = OcrTextNormalizer.NormalizeText(l.Text).Trim();
+            if (src.Length == 0) src = l.Text.Trim();
+            string? dst = null;
+            if (project is not null)
+            {
+                var seg = project.Segments.FirstOrDefault(s =>
+                    !string.IsNullOrWhiteSpace(s.Translated) &&
+                    string.Equals(NormalizeForMatch(s.Original), NormalizeForMatch(src), StringComparison.OrdinalIgnoreCase));
+                if (seg is not null) { dst = seg.Translated; hit++; }
+            }
+            pairs.Add((src, dst));
+        }
+        return (pairs, hit);
     }
 
     /// <summary>结构化JSON文本（UTF-8无BOM写盘用；中文保持可读，字段title/lines(text,translated)/total/matched）。</summary>
