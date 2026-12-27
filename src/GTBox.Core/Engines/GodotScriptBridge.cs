@@ -30,7 +30,7 @@ public static class GodotScriptBridge
 
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
-        string? evalCode = null, string? evalTarget = null)
+        string? evalCode = null, string? evalTarget = null, bool cheatPanel = false)
     {
         var template = """
 extends SceneTree
@@ -45,10 +45,17 @@ var _seen_texts = {}
 var _last_dump_count = -1
 var _start_ms = 0
 var _eval_done = false
+var _cheat_layer: CanvasLayer = null
+var _cheat_btn: Button = null
+var _cheat_open = false
+var _f8_down = false
+var _cheat_idx = 0
+var _cheat_speeds = [1.0, 2.0, 4.0, 8.0, 0.5]
 __TEXT_MAP__
 const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
 const EVAL_TARGET = "__EVAL_TARGET__"
 const EVAL_CODE = "__EVAL_CODE__"
+const CHEAT_PANEL = __CHEAT_PANEL__
 
 func _ensure_font():
     if _cjk == null:
@@ -110,6 +117,8 @@ func _apply_text_map():
     while stack.size() > 0 and visited < 6000:
         var node = stack.pop_back()
         visited += 1
+        if _cheat_layer != null and (node == _cheat_layer or _cheat_layer.is_ancestor_of(node)):
+            continue
         var cls = node.get_class()
         if cls == "Label" or cls == "Button" or cls == "LinkButton" or cls == "CheckBox" or cls == "CheckButton" or cls == "OptionButton":
             var v = node.get("text")
@@ -170,11 +179,48 @@ func _run_eval():
     _log_line("eval_execute_error=" + expr.get_error_text())
     _log_line("eval_time_scale=" + str(Engine.time_scale))
 
+func _build_cheat_panel():
+    if not CHEAT_PANEL:
+        return
+    _cheat_layer = CanvasLayer.new()
+    _cheat_layer.layer = 260
+    var bg = ColorRect.new()
+    bg.color = Color(0.03, 0.03, 0.08, 0.94)
+    bg.position = Vector2(10, 40)
+    bg.size = Vector2(220, 100)
+    _cheat_layer.add_child(bg)
+    var title = Label.new()
+    title.text = "GTBox 工具 (F8)"
+    title.add_theme_font_override("font", _ensure_font())
+    title.add_theme_font_size_override("font_size", 16)
+    title.add_theme_color_override("font_color", Color(1, 1, 0, 1))
+    title.position = Vector2(18, 46)
+    title.size = Vector2(204, 28)
+    _cheat_layer.add_child(title)
+    _cheat_btn = Button.new()
+    _cheat_btn.text = "时间速度 ×1"
+    _cheat_btn.add_theme_font_override("font", _ensure_font())
+    _cheat_btn.add_theme_font_size_override("font_size", 16)
+    _cheat_btn.position = Vector2(18, 78)
+    _cheat_btn.size = Vector2(204, 36)
+    _cheat_btn.pressed.connect(_on_cheat_speed)
+    _cheat_layer.add_child(_cheat_btn)
+    _cheat_layer.visible = false
+    root.add_child(_cheat_layer)
+    _log_line("cheat_panel_built speeds=5 initial_scale=" + str(Engine.time_scale))
+
+func _on_cheat_speed():
+    _cheat_idx = (_cheat_idx + 1) % _cheat_speeds.size()
+    Engine.time_scale = float(_cheat_speeds[_cheat_idx])
+    _cheat_btn.text = "时间速度 ×" + str(_cheat_speeds[_cheat_idx])
+    _log_line("cheat_time_scale=" + str(Engine.time_scale))
+
 func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)
     _start_ms = Time.get_ticks_msec()
     _log_line("initialize")
     __OVERLAY_CALL__
+    _build_cheat_panel()
 
 func _process(_delta):
     _frames += 1
@@ -196,6 +242,15 @@ func _process(_delta):
         if target_ready or current_scene != null or Time.get_ticks_msec() - _start_ms >= 8000:
             _eval_done = true
             _run_eval()
+    if CHEAT_PANEL:
+        var f8 = Input.is_key_pressed(KEY_F8)
+        if f8 and not _f8_down:
+            _f8_down = true
+            _cheat_open = not _cheat_open
+            _cheat_layer.visible = _cheat_open
+            _log_line("cheat_panel_visible=" + str(_cheat_open))
+        elif not f8:
+            _f8_down = false
     if not _reported and _frames >= 90:
         _reported = true
         _log_line("frames=" + str(_frames) + " current_scene=" + str(current_scene))
@@ -215,6 +270,7 @@ func _process(_delta):
             .Replace("__LABEL_DUMP_PATH__", EscapeGd((labelDumpPath ?? "").Replace('\\', '/')))
             .Replace("__EVAL_TARGET__", EscapeGd(evalTarget ?? "scene"))
             .Replace("__EVAL_CODE__", EscapeGd(evalCode ?? ""))
+            .Replace("__CHEAT_PANEL__", cheatPanel ? "true" : "false")
             .Replace("__OVERLAY_TEXT__", EscapeGd(overlayText))
             .Replace("__MAIN_SCENE_OVERRIDE__", EscapeGd(mainSceneOverride ?? ""))
             .Replace("__OVERLAY_CALL__", overlay ? "_add_overlay()" : "pass");
@@ -222,13 +278,13 @@ func _process(_delta):
 
     public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
-        string? evalCode = null, string? evalTarget = null)
+        string? evalCode = null, string? evalTarget = null, bool cheatPanel = false)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget), new UTF8Encoding(false));
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel), new UTF8Encoding(false));
             return (true, "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：" + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }

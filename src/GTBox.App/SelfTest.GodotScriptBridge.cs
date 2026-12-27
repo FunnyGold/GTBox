@@ -72,6 +72,18 @@ public static partial class SelfTest
                 && evalScript.Contains("Time.get_ticks_msec() - _start_ms >= 2000");
             Check("G3.5/G2.3 godotscript运行时代码：Expression解析/执行/engine与autoload目标/日志/延迟触发脚本正确",
                 evalOk, $"evalLen={evalScript.Length} hasExpression={evalScript.Contains("Expression.new()")}");
+            var cheatScript = GodotScriptBridge.BuildBootScript("X", overlay: false, cheatPanel: true);
+            var cheatOk = cheatScript.Contains("const CHEAT_PANEL = true")
+                && cheatScript.Contains("Input.is_key_pressed(KEY_F8)")
+                && cheatScript.Contains("_cheat_layer.layer = 260")
+                && cheatScript.Contains("_cheat_btn.pressed.connect(_on_cheat_speed)")
+                && cheatScript.Contains("Engine.time_scale = float(_cheat_speeds[_cheat_idx])")
+                && cheatScript.Contains("cheat_panel_visible=")
+                && cheatScript.Contains("cheat_time_scale=")
+                && cheatScript.Contains("时间速度 ×")
+                && cheatScript.Contains("_cheat_layer.is_ancestor_of(node)");
+            Check("G3.5/G2.3 godotscript --cheat-panel：F8面板/时间速度循环Engine.time_scale/日志/文本扫描跳过面板脚本正确",
+                cheatOk, $"cheatLen={cheatScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
