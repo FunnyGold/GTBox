@@ -60,6 +60,8 @@ public static class Cli
                 case "overlay": return OverlayCommand.Run(list.Skip(1).ToArray());
                 case "xunity": return XUnityCommand.Run(list.Skip(1).ToArray());
                 case "xunity-serve": return XunityServeCommand.Run(list.Skip(1).ToArray());
+                case "bridge-child": return BridgeSelfTestCommand.RunChild();
+                case "bridge-selftest": return BridgeSelfTestCommand.Run(list.Skip(1).ToArray()).GetAwaiter().GetResult();
                 case "inject": return InjectCommand.Run(list.Skip(1).ToArray());
                 case "native-memory": return GTBox.Core.NativeMemory.NativeMemoryCommand.Run(list.Skip(1).ToArray());
                 default:
