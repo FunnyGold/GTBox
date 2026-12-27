@@ -170,12 +170,19 @@ func _apply_text_map():
         if _cheat_layer != null and (node == _cheat_layer or _cheat_layer.is_ancestor_of(node)):
             continue
         var cls = node.get_class()
-        if cls == "Label" or cls == "Button" or cls == "LinkButton" or cls == "CheckBox" or cls == "CheckButton" or cls == "OptionButton":
+        if cls == "Label" or cls == "Button" or cls == "LinkButton" or cls == "CheckBox" or cls == "CheckButton" or cls == "OptionButton" or cls == "RichTextLabel":
             if FALLBACK_ALL:
-                var tf = node.get_theme_font("font")
-                if tf != null and _append_fallback(tf):
-                    _patched_font_count += 1
-                    new_patched += 1
+                if cls == "RichTextLabel":
+                    for fk in ["normal_font", "bold_font", "italics_font", "bold_italics_font", "mono_font"]:
+                        var rtf = node.get_theme_font(fk)
+                        if rtf != null and _append_fallback(rtf):
+                            _patched_font_count += 1
+                            new_patched += 1
+                else:
+                    var tf = node.get_theme_font("font")
+                    if tf != null and _append_fallback(tf):
+                        _patched_font_count += 1
+                        new_patched += 1
             var v = node.get("text")
             if v != null:
                 var s = str(v)
@@ -183,7 +190,11 @@ func _apply_text_map():
                     _seen_texts[s] = true
                 if want_map and TEXT_MAP.has(s):
                     node.set("text", TEXT_MAP[s])
-                    node.add_theme_font_override("font", _ensure_font())
+                    if cls == "RichTextLabel":
+                        for fk in ["normal_font", "bold_font", "italics_font", "bold_italics_font", "mono_font"]:
+                            node.add_theme_font_override(fk, _ensure_font())
+                    else:
+                        node.add_theme_font_override("font", _ensure_font())
                     changed += 1
         for c in node.get_children():
             stack.append(c)

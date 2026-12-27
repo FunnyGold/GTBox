@@ -204,6 +204,14 @@ public static partial class SelfTest
                 && fbScript.Contains("or FALLBACK_ALL) and Time.get_ticks_msec()");
             Check("G7/G2.3 godotscript --fallback-all：现有字体fallback追加/去重/日志/扫描条件脚本正确",
                 fbOk, $"fbLen={fbScript.Length}");
+            var richMap = new Dictionary<string, string> { ["[b]测试[/b]"] = "[b]译文[/b]" };
+            var richScript = GodotScriptBridge.BuildBootScript("X", overlay: false, textMap: richMap, fallbackAll: true);
+            var richOk = richScript.Contains("or cls == \"RichTextLabel\"")
+                && richScript.Contains("var rtf = node.get_theme_font(fk)")
+                && richScript.Contains("\"normal_font\", \"bold_font\", \"italics_font\", \"bold_italics_font\", \"mono_font\"")
+                && richScript.Contains("node.add_theme_font_override(fk, _ensure_font())");
+            Check("G2.3/G7 godotscript RichTextLabel支持：白名单/RichText字体normal..mono fallback与替换override脚本正确",
+                richOk, $"richLen={richScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
