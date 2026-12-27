@@ -99,7 +99,7 @@ public static partial class SelfTest
                 pauseOk, $"pauseLen={cheatScript.Length}");
             var rules = new List<GodotCheatRule>
             {
-                new("三倍速", "engine", "set('time_scale', 3.0)"),
+                new("三倍速", "engine", "set('time_scale', 3.0)", "F9"),
                 new("主场景类", "current_scene", "get_class()"),
                 new("含\"引号", "engine", "get('time_scale')"),
             };
@@ -125,6 +125,17 @@ public static partial class SelfTest
                 && ruleScript.Contains("_cheat_status.text = \"错误: 目标为空\"");
             Check("G3.5/G2.3 godotscript --cheat-rules结果反馈：面板状态Label/结果显示/错误提示/增高脚本正确",
                 statusOk, $"statusLen={ruleScript.Length}");
+            var hotkeyOk = ruleScript.Contains("\"key\": \"F9\"")
+                && ruleScript.Contains("var _cheat_key_down = []")
+                && ruleScript.Contains("_cheat_key_down.append(false)")
+                && ruleScript.Contains("cheat_rule_hotkey=")
+                && ruleScript.Contains("Input.is_key_pressed(kc)")
+                && ruleScript.Contains("func _key_code(k):")
+                && ruleScript.Contains("\"F9\": return KEY_F9")
+                && ruleScript.Contains("\"F12\": return KEY_F12")
+                && ruleScript.Contains("elif not pressed and _cheat_key_down[i]:");
+            Check("G3.5/G2.3 godotscript --cheat-rules热键：F1..F12映射/按下沿触发/防连发/日志脚本正确",
+                hotkeyOk, $"hotkeyLen={ruleScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

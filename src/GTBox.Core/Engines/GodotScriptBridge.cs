@@ -57,6 +57,7 @@ var _cheat_paused = false
 var _cheat_saved_scale = 1.0
 var _cheat_speeds = [1.0, 2.0, 4.0, 8.0, 0.5]
 var _cheat_rules = __CHEAT_RULES__
+var _cheat_key_down = []
 __TEXT_MAP__
 const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
 const EVAL_TARGET = "__EVAL_TARGET__"
@@ -191,6 +192,8 @@ func _run_eval():
 func _build_cheat_panel():
     if not CHEAT_PANEL:
         return
+    for i in range(_cheat_rules.size()):
+        _cheat_key_down.append(false)
     _cheat_layer = CanvasLayer.new()
     _cheat_layer.layer = 260
     var bg = ColorRect.new()
@@ -297,6 +300,22 @@ func _on_cheat_rule(index):
     _log_line("cheat_rule_error=" + expr.get_error_text())
     _log_line("cheat_rule_time_scale=" + str(Engine.time_scale))
 
+func _key_code(k):
+    match k:
+        "F1": return KEY_F1
+        "F2": return KEY_F2
+        "F3": return KEY_F3
+        "F4": return KEY_F4
+        "F5": return KEY_F5
+        "F6": return KEY_F6
+        "F7": return KEY_F7
+        "F8": return KEY_F8
+        "F9": return KEY_F9
+        "F10": return KEY_F10
+        "F11": return KEY_F11
+        "F12": return KEY_F12
+    return -1
+
 func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)
     _start_ms = Time.get_ticks_msec()
@@ -333,6 +352,20 @@ func _process(_delta):
             _log_line("cheat_panel_visible=" + str(_cheat_open))
         elif not f8:
             _f8_down = false
+        for i in range(_cheat_rules.size()):
+            var kn = str(_cheat_rules[i].get("key", ""))
+            if kn == "":
+                continue
+            var kc = _key_code(kn)
+            if kc < 0:
+                continue
+            var pressed = Input.is_key_pressed(kc)
+            if pressed and not _cheat_key_down[i]:
+                _cheat_key_down[i] = true
+                _log_line("cheat_rule_hotkey=" + kn + " label=" + str(_cheat_rules[i].get("label", "")))
+                _on_cheat_rule(i)
+            elif not pressed and _cheat_key_down[i]:
+                _cheat_key_down[i] = false
     if not _reported and _frames >= 90:
         _reported = true
         _log_line("frames=" + str(_frames) + " current_scene=" + str(current_scene))
@@ -356,7 +389,10 @@ func _process(_delta):
                 var rule = cheatRules[i];
                 rulesText.Append("{\"label\": \"").Append(EscapeGd(rule.Label))
                     .Append("\", \"target\": \"").Append(EscapeGd(rule.Target))
-                    .Append("\", \"expr\": \"").Append(EscapeGd(rule.Expr)).Append("\"}");
+                    .Append("\", \"expr\": \"").Append(EscapeGd(rule.Expr)).Append("\"");
+                if (!string.IsNullOrEmpty(rule.Key))
+                    rulesText.Append(", \"key\": \"").Append(EscapeGd(rule.Key)).Append("\"");
+                rulesText.Append("}");
             }
         }
         rulesText.Append("]");
@@ -465,5 +501,5 @@ func _process(_delta):
     }
 }
 
-/// <summary>G3.5 自定义 F8 面板规则：按钮 label，点击时对 target 执行 GDScript Expression expr（单机离线自有游戏）。</summary>
-public sealed record GodotCheatRule(string Label, string Target, string Expr);
+/// <summary>G3.5 自定义 F8 面板规则：按钮 label，点击或按可选热键(F1..F12)时对 target 执行 GDScript Expression expr（单机离线自有游戏）。</summary>
+public sealed record GodotCheatRule(string Label, string Target, string Expr, string? Key = null);
