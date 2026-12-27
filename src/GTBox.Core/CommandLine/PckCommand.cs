@@ -33,7 +33,7 @@ public static class PckCommand
 
         if (!o.TryGetValue("file", out var file) || !File.Exists(file))
         {
-            Console.WriteLine("用法：pck --file <x.pck> [--list [--filter 子串] [--all]] [--unpack 目录] [--replace 条目 --data 文件 --out 新包]");
+            Console.WriteLine("用法：pck --file <x.pck> [--list [--filter 子串] [--all]] [--get 条目 --out 文件] [--unpack 目录] [--replace 条目 --data 文件 --out 新包]");
             Console.WriteLine("       pck --pack <目录> [--godot-format 1|2|3] [--godot 4.6.0] [--out x.pck]");
             return 1;
         }
@@ -46,6 +46,28 @@ public static class PckCommand
         var baseKind = (pck.PackFlags & GodotPck.PackRelFilebase) != 0 ? "相对偏移" : "绝对偏移";
         var encKind = (pck.PackFlags & GodotPck.PackDirEncrypted) != 0 ? " · 目录加密" : "";
         Console.WriteLine($"标志：{baseKind}{encKind}");
+
+        if (o.TryGetValue("get", out var getEntry) && !string.IsNullOrWhiteSpace(getEntry) && getEntry != "true")
+        {
+            if (!o.TryGetValue("out", out var getOut) || string.IsNullOrWhiteSpace(getOut) || getOut == "true")
+            { Console.WriteLine("--get 需要 --out <文件>；只读取单个条目，不改源包。"); return 1; }
+            var entry = pck.Find(getEntry.Trim());
+            if (entry is null) { Console.WriteLine("包里没有这个条目（用 --list --filter 子串 查找完整路径）：" + getEntry); return 1; }
+            try
+            {
+                if (string.Equals(Path.GetFullPath(getOut), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase))
+                { Console.WriteLine("--out 不能是源包本身。"); return 1; }
+                pck.LoadAllData();
+                var data = entry.Data ?? Array.Empty<byte>();
+                var parent = Path.GetDirectoryName(Path.GetFullPath(getOut));
+                if (!string.IsNullOrWhiteSpace(parent)) Directory.CreateDirectory(parent);
+                File.WriteAllBytes(getOut, data);
+                var sha = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(data));
+                Console.WriteLine($"已提取 {entry.Path} → {Path.GetFullPath(getOut)}（{data.Length:N0} 字节，SHA256 {sha}）");
+                return 0;
+            }
+            catch (Exception ex) { Console.WriteLine("提取条目失败：" + ex.Message); return 1; }
+        }
 
         if (o.ContainsKey("list"))
         {
