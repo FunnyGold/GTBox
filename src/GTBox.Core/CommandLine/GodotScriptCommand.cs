@@ -52,13 +52,12 @@ public static class GodotScriptCommand
             Console.WriteLine("找不到 Godot 主程序 exe：" + game.ExePath);
             return 1;
         }
-        var (ver, major) = DetectGodotVersion(game);
+        var (ver, major, minor) = DetectGodotVersion(game);
         var force = o.ContainsKey("force");
-        if (major != 4 && !force)
-        {
-            Console.WriteLine($"godotscript 仅支持 Godot 4（检测到：{ver}）；未识别/加密 PCK/其它版本不默认尝试，确需尝试可加 --force。");
-            return 1;
-        }
+        var supported = GodotScriptBridge.IsSupportedVersion(major, minor);
+        var supportText = supported
+            ? "已实测支持（4.4.1）"
+            : "未支持/未验证（4.6.3 release 模板实测忽略 --script，脚本不会执行）";
         var overlay = !o.ContainsKey("no-overlay");
         var overlayText = o.TryGetValue("overlay-text", out var ot) && !string.IsNullOrWhiteSpace(ot) && ot != "true"
             ? ot : GodotScriptBridge.DefaultOverlayText;
@@ -67,7 +66,7 @@ public static class GodotScriptCommand
 
         if (o.ContainsKey("check"))
         {
-            Console.WriteLine($"Godot 版本：{ver}（仅支持/已实测 Godot 4.4.1）；游戏：{game.Title}");
+            Console.WriteLine($"Godot 版本：{ver}；支持状态：{supportText}；游戏：{game.Title}");
             Console.WriteLine($"外部脚本位置：{scriptPath}（{(File.Exists(scriptPath) ? "已存在" : "未生成")}）");
             Console.WriteLine("启动方式：\"<游戏exe>\" --script \"<外部.gd>\"；不改 PCK/EXE、不写游戏目录。");
             Console.WriteLine("运行时：Godot 先加载 autoload；脚本在第2帧 change_scene_to_file 加载主场景，并在最上层 CanvasLayer 叠加中文/ExtB/emoji fallback 标签。");
@@ -79,6 +78,12 @@ public static class GodotScriptCommand
             PrintUsage();
             return 1;
         }
+        if (GodotScriptBridge.ShouldRefuseVersion(major, minor, force))
+        {
+            Console.WriteLine($"godotscript 仅在 Godot 4.4.x 实测通过（检测到：{ver}）；Godot 4.6.3 release 模板实测忽略 --script（脚本不执行，只会启动原游戏），默认拒绝。确需尝试可加 --force。");
+            return 1;
+        }
+        if (!supported) Console.WriteLine($"警告：Godot {ver} 未验证；4.6.3 实测 --script 被忽略（脚本不会运行）。--force 继续尝试。");
         IReadOnlyDictionary<string, string>? textMap = null;
         if (o.TryGetValue("text-map", out var mapPath) && !string.IsNullOrWhiteSpace(mapPath) && mapPath != "true")
         {
@@ -117,12 +122,12 @@ public static class GodotScriptCommand
         Console.WriteLine("  --launch：生成后用 `exe --script <脚本绝对路径>` 启动；Godot 先加载 autoload，脚本手动加载 application/run/main_scene。");
         Console.WriteLine("  --overlay-text/--no-overlay：最上层中文/ExtB/emoji fallback 诊断标签（默认开，可自定义文本或关闭）；--main-scene 可覆盖主场景路径。");
         Console.WriteLine("  --text-map <JSON>：{\"原文\":\"译文\"} 精确替换运行时 Label/Button 等文本，并只给被替换节点注入 fallback 字体；每300ms重扫（加载/换页后出现的新文本也会替换）。");
-        Console.WriteLine("  仅 Godot 4（实测 4.4.1）：拒绝 Godot 3/未知版本（除非 --force）；不修改 PCK/EXE，不写游戏目录。");
+        Console.WriteLine("  仅默认支持已实测 Godot 4.4.x（4.4.1 通过）；Godot 4.6.3 release 模板实测忽略 --script、Godot 3/未知版本默认拒绝（--force 才尝试并警告）；不修改 PCK/EXE，不写游戏目录。");
     }
 
-    private static (string version, int major) DetectGodotVersion(GameEntry game)
+    private static (string version, int major, int minor) DetectGodotVersion(GameEntry game)
     {
-        static (string, int) FromPck(GodotPck pck) => ($"{pck.GodotMajor}.{pck.GodotMinor}.{pck.GodotPatch}", (int)pck.GodotMajor);
+        static (string, int, int) FromPck(GodotPck pck) => ($"{pck.GodotMajor}.{pck.GodotMinor}.{pck.GodotPatch}", (int)pck.GodotMajor, (int)pck.GodotMinor);
         try
         {
             var pck = GodotPck.Read(game.ExePath);
@@ -140,6 +145,6 @@ public static class GodotScriptCommand
                 catch { }
         }
         catch { }
-        return ("未知", 0);
+        return ("未知", 0, 0);
     }
 }

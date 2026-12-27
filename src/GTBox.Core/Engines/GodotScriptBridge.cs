@@ -20,6 +20,12 @@ public static class GodotScriptBridge
 
     public static string ScriptPath(GameEntry game) => Path.Combine(AppPaths.DataDir, DirName, game.Id, "gtbox_boot.gd");
 
+    /// <summary>仅 Godot 4.4.x 经实机验证支持外部 --script；4.6.3 release 模板实测忽略 --script（脚本不执行）。</summary>
+    public static bool IsSupportedVersion(int major, int minor) => major == 4 && minor == 4;
+
+    /// <summary>除已实测 4.4.x 外默认拒绝；--force 才允许尝试未验证版本。</summary>
+    public static bool ShouldRefuseVersion(int major, int minor, bool force) => !force && !IsSupportedVersion(major, minor);
+
     public static string LaunchArguments(string scriptPath) => "--script \"" + scriptPath.Replace("\"", "\\\"") + "\"";
 
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,

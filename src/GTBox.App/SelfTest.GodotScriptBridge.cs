@@ -38,6 +38,17 @@ public static partial class SelfTest
                 && mapped.Contains("TEXT_MAP.size() > 0 and Time.get_ticks_msec()");
             Check("G7/G2.3 godotscript文本映射：TEXT_MAP字典生成/转义/周期扫描/替换节点fallback字体注入脚本正确",
                 mapOk, $"mapLen={mapped.Length} hasReplacer={mapped.Contains("_apply_text_map()")}");
+            Check("G7/G2.3 godotscript版本门：4.4.x支持；4.6.3/3.5/未知默认拒绝；--force可尝试",
+                GodotScriptBridge.IsSupportedVersion(4, 4)
+                && !GodotScriptBridge.IsSupportedVersion(4, 6)
+                && !GodotScriptBridge.IsSupportedVersion(3, 5)
+                && !GodotScriptBridge.IsSupportedVersion(0, 0)
+                && !GodotScriptBridge.ShouldRefuseVersion(4, 4, false)
+                && GodotScriptBridge.ShouldRefuseVersion(4, 6, false)
+                && !GodotScriptBridge.ShouldRefuseVersion(4, 6, true)
+                && GodotScriptBridge.ShouldRefuseVersion(0, 0, false)
+                && !GodotScriptBridge.ShouldRefuseVersion(0, 0, true),
+                "4.4 allow / 4.6 refuse unless force / unknown refuse unless force");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
