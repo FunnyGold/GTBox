@@ -166,7 +166,8 @@ public static class GodotScriptCommand
             catch (Exception ex) { Console.WriteLine("读取 --cheat-rules JSON 失败：" + ex.Message); return 1; }
         }
         var cheatPanel = o.ContainsKey("cheat-panel") || cheatRules is not null;
-        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode);
+        var fallbackAll = o.ContainsKey("fallback-all");
+        var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, fallbackAll);
         Console.WriteLine(msg);
         if (textMap is not null) Console.WriteLine($"文本映射：{textMap.Count} 条（运行时仅精确替换 Label/Button/LinkButton/CheckBox/CheckButton/OptionButton 的 text，并给替换节点注入 fallback 字体）");
         if (labelDumpPath is not null) Console.WriteLine($"标签采集：运行时把见到的文本去重写为 JSON 模板（\"原文\":\"原文\"）→ {labelDumpPath}（可直接翻译 value 后作为 --text-map）");
@@ -174,6 +175,7 @@ public static class GodotScriptCommand
         if (cheatPanel) Console.WriteLine("F8工具面板：已启用（F8 显示/隐藏；时间速度按钮循环 Engine.time_scale ×1→×2→×4→×8→×0.5；暂停游戏/继续游戏按钮 time_scale=0 恢复保存倍率；日志 cheat_panel_visible/cheat_time_scale/cheat_paused；单机离线自有游戏）");
         if (cheatRules is not null) Console.WriteLine($"自定义规则：{cheatRules.Count} 条按钮（其中 {cheatRules.Count(r => r.Key is not null)} 条带 F1..F7/F9..F12 热键；F8保留面板开关；点击/热键对 target 执行 expr，日志 cheat_rule_hotkey/cheat_rule_start/cheat_rule_result/cheat_rule_error/cheat_rule_time_scale；仅单机离线自有游戏，作弊/修改风险自担）");
         if (autoloadMode) Console.WriteLine($"4.6.x 模式：{GodotScriptBridge.BuildOverrideCfg(scriptPath).Trim()}（--launch 会临时写入并在脚本 marker 出现后删除 override.cfg；原目录已有 override.cfg 时拒绝覆盖）");
+        if (fallbackAll) Console.WriteLine("字体 fallback：已启用 --fallback-all（给白名单控件现有字体追加系统 CJK/ExtB/emoji fallback 链，保留原字体与文本；日志 font_fallback_patched=N；仅单机离线）");
         if (!ok) return 1;
         if (!o.ContainsKey("launch")) return 0;
         var (ok2, msg2) = autoloadMode ? GodotScriptBridge.LaunchAutoload(game) : GodotScriptBridge.Launch(game);
@@ -183,12 +185,13 @@ public static class GodotScriptCommand
 
     private static void PrintUsage()
     {
-        Console.WriteLine("用法：godotscript --game <游戏目录或exe> (--check | --generate | --launch) [--overlay-text <文本>] [--no-overlay] [--text-map <JSON>] [--dump-labels <文件>] [--eval-gd <表达式>] [--eval-target <scene|engine|current_scene|autoload:Name|node:Path>] [--cheat-panel] [--cheat-rules <JSON>] [--main-scene <res://...>] [--force]");
+        Console.WriteLine("用法：godotscript --game <游戏目录或exe> (--check | --generate | --launch) [--overlay-text <文本>] [--no-overlay] [--text-map <JSON>] [--dump-labels <文件>] [--fallback-all] [--eval-gd <表达式>] [--eval-target <scene|engine|current_scene|autoload:Name|node:Path>] [--cheat-panel] [--cheat-rules <JSON>] [--main-scene <res://...>] [--force]");
         Console.WriteLine("  --generate：在 GTBox 数据目录 data\\godot-script\\<游戏ID>\\gtbox_boot.gd 生成外部启动脚本（不写游戏目录）。");
         Console.WriteLine("  --launch：生成后用 `exe --script <脚本绝对路径>` 启动；Godot 先加载 autoload，脚本手动加载 application/run/main_scene。");
         Console.WriteLine("  --overlay-text/--no-overlay：最上层中文/ExtB/emoji fallback 诊断标签（默认开，可自定义文本或关闭）；--main-scene 可覆盖主场景路径。");
         Console.WriteLine("  --text-map <JSON>：{\"原文\":\"译文\"} 精确替换运行时 Label/Button 等文本，并只给被替换节点注入 fallback 字体；每300ms重扫（加载/换页后出现的新文本也会替换）。");
         Console.WriteLine("  --dump-labels <文件>：运行时每300ms扫描 Label/Button 等 text，去重按 key 排序后把 JSON 模板（\"原文\":\"原文\"）写为 UTF-8 JSON；可翻译后直接作 --text-map。与 --text-map 同时用时跳过映射中的译文值，只采集原文。");
+        Console.WriteLine("  --fallback-all：给白名单控件（Label/Button 等）的现有 Font 追加 fallback（system CJK/ExtB/emoji），保留原字体与原文、不替换节点；日志 font_fallback_patched=N；用于原始文本缺字兜底（仅白名单控件，不是完整原生主题 hook）。");
         Console.WriteLine("  --eval-gd <表达式> [--eval-target ...]：启动约2秒后对目标对象执行一次 GDScript Expression（默认 scene=SceneTree；engine=Engine；autoload:Game 约2秒；current_scene/node:/root/... 等主场景加载，最多至8秒）；仅单机离线自有游戏，作弊/修改风险自担；解析/执行错误只记日志不崩。");
         Console.WriteLine("  --cheat-panel：F8 开关的工具面板（时间速度按钮循环 Engine.time_scale ×1/×2/×4/×8/×0.5 + 暂停游戏/继续游戏按钮）；不参与文本映射/标签采集；仅单机离线自有游戏，作弊风险自担。");
         Console.WriteLine("  --cheat-rules <JSON>：最多8条 [{\"label\":\"按钮名\",\"target\":\"engine|scene|current_scene|autoload:Name|node:Path\",\"expr\":\"GDScript表达式\",\"key\":\"F9\"}]；key 可选仅 F1..F7/F9..F12（F8 保留为面板开关，非法即报错；重复键会提示并同时触发）；自动启用F8面板并每个规则加一个按钮，点击或按键（按下沿防连发）执行并写 cheat_rule_hotkey/cheat_rule_* 日志；仅单机离线自有游戏，作弊/修改风险自担。");

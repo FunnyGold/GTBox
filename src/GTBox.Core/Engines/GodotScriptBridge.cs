@@ -55,7 +55,8 @@ public static class GodotScriptBridge
     public static string BuildBootScript(string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
         string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
-        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false, string? markerPath = null)
+        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false, string? markerPath = null,
+        bool fallbackAll = false)
     {
         var template = """
 extends SceneTree
@@ -82,6 +83,8 @@ var _cheat_saved_scale = 1.0
 var _cheat_speeds = [1.0, 2.0, 4.0, 8.0, 0.5]
 var _cheat_rules = __CHEAT_RULES__
 var _cheat_key_down = []
+var _patched_fonts = {}
+var _patched_font_count = 0
 __TEXT_MAP__
 __TEXT_MAP_VALUES__
 const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
@@ -89,6 +92,7 @@ const EVAL_TARGET = "__EVAL_TARGET__"
 const EVAL_CODE = "__EVAL_CODE__"
 const CHEAT_PANEL = __CHEAT_PANEL__
 const BOOT_MARKER_PATH = "__BOOT_MARKER_PATH__"
+const FALLBACK_ALL = __FALLBACK_ALL__
 
 func _ensure_font():
     if _cjk == null:
@@ -139,6 +143,18 @@ func _add_overlay():
     _overlay_added = true
     _log_line("overlay_added text_len=" + str(label.text.length()))
 
+func _append_fallback(f):
+    if f == null:
+        return false
+    var id = f.get_instance_id()
+    if _patched_fonts.has(id):
+        return false
+    _patched_fonts[id] = true
+    var arr = f.fallbacks
+    arr.append(_ensure_font())
+    f.fallbacks = arr
+    return true
+
 func _apply_text_map():
     if current_scene == null:
         return
@@ -147,6 +163,7 @@ func _apply_text_map():
     var stack = [current_scene]
     var visited = 0
     var changed = 0
+    var new_patched = 0
     while stack.size() > 0 and visited < 6000:
         var node = stack.pop_back()
         visited += 1
@@ -154,6 +171,11 @@ func _apply_text_map():
             continue
         var cls = node.get_class()
         if cls == "Label" or cls == "Button" or cls == "LinkButton" or cls == "CheckBox" or cls == "CheckButton" or cls == "OptionButton":
+            if FALLBACK_ALL:
+                var tf = node.get_theme_font("font")
+                if tf != null and _append_fallback(tf):
+                    _patched_font_count += 1
+                    new_patched += 1
             var v = node.get("text")
             if v != null:
                 var s = str(v)
@@ -167,6 +189,8 @@ func _apply_text_map():
             stack.append(c)
     if changed > 0:
         _log_line("text_map_replaced=" + str(changed))
+    if new_patched > 0:
+        _log_line("font_fallback_patched=" + str(_patched_font_count))
     if want_dump and _seen_texts.size() != _last_dump_count:
         _last_dump_count = _seen_texts.size()
         var f = FileAccess.open(LABEL_DUMP_PATH, FileAccess.WRITE)
@@ -366,7 +390,7 @@ func _process(_delta):
             _log_line("change_scene_to_file " + main_scene + " => " + str(e))
         else:
             _log_line("main_scene_empty")
-    if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != "") and Time.get_ticks_msec() - _text_scan_ms >= 300:
+    if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != "" or FALLBACK_ALL) and Time.get_ticks_msec() - _text_scan_ms >= 300:
         _text_scan_ms = Time.get_ticks_msec()
         _apply_text_map()
     if EVAL_CODE != "" and not _eval_done and Time.get_ticks_msec() - _start_ms >= 2000:
@@ -445,6 +469,7 @@ func _process(_delta):
             .Replace("__EVAL_TARGET__", EscapeGd(evalTarget ?? "scene"))
             .Replace("__EVAL_CODE__", EscapeGd(evalCode ?? ""))
             .Replace("__CHEAT_PANEL__", cheatPanel ? "true" : "false")
+            .Replace("__FALLBACK_ALL__", fallbackAll ? "true" : "false")
             .Replace("__BOOT_MARKER_PATH__", EscapeGd((markerPath ?? "").Replace('\\', '/')))
             .Replace("__OVERLAY_TEXT__", EscapeGd(overlayText))
             .Replace("__MAIN_SCENE_OVERRIDE__", EscapeGd(mainSceneOverride ?? ""))
@@ -454,14 +479,14 @@ func _process(_delta):
     public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
         string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
-        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false)
+        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false, bool fallbackAll = false)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             var marker = autoloadMode ? MarkerPath(game).Replace('\\', '/') : null;
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, marker), new UTF8Encoding(false));
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, marker, fallbackAll), new UTF8Encoding(false));
             return (true, (autoloadMode ? "已生成 Godot 4.6.x autoload 脚本（Node；不写游戏目录/PCK/EXE）：" : "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：") + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }
@@ -589,7 +614,9 @@ func _process(_delta):
             "func _ready():\n    _root = get_tree().root\n    _log = FileAccess.open(\"user://gtbox_runtime.log\", FileAccess.WRITE)\n");
         var loadBlock = "    if not _scene_loaded and _frames >= 2:\n        _scene_loaded = true\n        var main_scene = \"__MAIN_SCENE_OVERRIDE__\"\n        if main_scene == \"\":\n            main_scene = str(ProjectSettings.get_setting(\"application/run/main_scene\"))\n        if main_scene != \"\":\n            var e = change_scene_to_file(main_scene)\n            _log_line(\"change_scene_to_file \" + main_scene + \" => \" + str(e))\n        else:\n            _log_line(\"main_scene_empty\")\n";
         script = script.Replace(loadBlock, "    current_scene = get_tree().current_scene\n");
-        script = script.Replace("    return false\n", "");
+        var lines = script.Replace("\r\n", "\n").Split('\n').ToList();
+        lines.Remove("    return false");
+        script = string.Join("\n", lines);
         script = script.Replace("    if t == \"scene\" or t == \"\":\n        return self", "    if t == \"scene\" or t == \"\":\n        return get_tree()");
         return script;
     }

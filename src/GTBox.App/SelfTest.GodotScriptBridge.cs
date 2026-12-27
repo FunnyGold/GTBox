@@ -35,7 +35,7 @@ public static partial class SelfTest
                 && mapped.Contains("node.set(\"text\", TEXT_MAP[s])")
                 && mapped.Contains("node.add_theme_font_override(\"font\", _ensure_font())")
                 && mapped.Contains("_apply_text_map()")
-                && mapped.Contains("(TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\") and Time.get_ticks_msec()");
+                && mapped.Contains("(TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\" or FALLBACK_ALL) and Time.get_ticks_msec()");
             Check("G7/G2.3 godotscript文本映射：TEXT_MAP字典生成/转义/周期扫描/替换节点fallback字体注入脚本正确",
                 mapOk, $"mapLen={mapped.Length} hasReplacer={mapped.Contains("_apply_text_map()")}");
             Check("G7/G2.3 godotscript版本门：4.4.x→script、4.6.x→autoload支持；3.5/4.5/未知默认拒绝；--force按script尝试",
@@ -62,7 +62,7 @@ public static partial class SelfTest
                 && dumped.Contains("keys.sort()")
                 && dumped.Contains("JSON.stringify(out, \"  \")")
                 && dumped.Contains("labels_dumped=")
-                && dumped.Contains("if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\")")
+                && dumped.Contains("if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\" or FALLBACK_ALL)")
                 && dumped.Contains("if s != \"\" and want_dump and not TEXT_MAP_VALUES.has(s):");
             Check("G7/G2.3 godotscript标签采集：--dump-labels路径转义/去重排序/JSON模板写出脚本正确",
                 dumpOk, $"dumpLen={dumped.Length} hasDumpConst={dumped.Contains("LABEL_DUMP_PATH")}");
@@ -176,7 +176,7 @@ public static partial class SelfTest
                 && autoloadScript.Contains("FileAccess.open(BOOT_MARKER_PATH, FileAccess.WRITE)")
                 && !autoloadScript.Contains("change_scene_to_file")
                 && !autoloadScript.Contains("func _initialize():")
-                && !autoloadScript.Contains("    return false\n")
+                && !autoloadScript.Split('\n').Contains("    return false")
                 && autoloadScript.Contains("if t == \"scene\" or t == \"\":")
                 && autoloadScript.Contains("        return get_tree()");
             Check("G2.3 godotscript Godot4.6 autoload模式：Node脚本/_ready/_root/current_scene/marker/无change_scene/目标get_tree转换正确",
@@ -192,6 +192,18 @@ public static partial class SelfTest
                 && !GodotScriptBridge.IsOwnOverrideCfg(null);
             Check("G2.3 godotscript 4.6 override安全：仅识别遗留GTBox override（含空格路径/CRLF），拒绝其它autoload/application/空内容",
                 ownOk, $"ownLen={ownCfg.Length}");
+            var fbScript = GodotScriptBridge.BuildBootScript("X", overlay: false, fallbackAll: true);
+            var fbOk = fbScript.Contains("const FALLBACK_ALL = true")
+                && fbScript.Contains("var _patched_fonts = {}")
+                && fbScript.Contains("func _append_fallback(f):")
+                && fbScript.Contains("var arr = f.fallbacks")
+                && fbScript.Contains("arr.append(_ensure_font())")
+                && fbScript.Contains("f.fallbacks = arr")
+                && fbScript.Contains("var tf = node.get_theme_font(\"font\")")
+                && fbScript.Contains("font_fallback_patched=")
+                && fbScript.Contains("or FALLBACK_ALL) and Time.get_ticks_msec()");
+            Check("G7/G2.3 godotscript --fallback-all：现有字体fallback追加/去重/日志/扫描条件脚本正确",
+                fbOk, $"fbLen={fbScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
