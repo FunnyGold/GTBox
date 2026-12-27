@@ -671,7 +671,7 @@ public static class RenpyTranslationOverlay
             if (extb.Length > 0) AppendExtbTrace(path, extb);
             if (emoji.emoji.Length > 0 || emoji.symbol.Length > 0) AppendEmojiTrace(path, emoji.emoji, emoji.symbol);
             int entries = plan.TotalEntries;
-            return (true, $"已生成 {FileName}（{Describe(plan)}；中文字体：{font.Describe()}；重启游戏生效；删除 {FileName}、同名 .rpyc 与 {CjkFontName} 即可卸载）", entries);
+            return (true, $"已生成 {FileName}（{Describe(plan)}；中文字体：{font.Describe()}；重启游戏生效；卸载请用 renpyoverlay --remove，或手动删除 {FileName}/同名 .rpyc 与本工具生成的 gtbox_*.ttf（CJK/ExtB/Emoji/Symbol备用字体））", entries);
         }
         catch (Exception ex) { return (false, "写入失败：" + ex.Message, 0); }
     }
