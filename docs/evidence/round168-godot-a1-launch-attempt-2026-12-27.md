@@ -1,0 +1,4 @@
+# Godot A1 启动尝试（2026-12-27，Round168；未取得可见窗口/未完成字体验证）
+
+- 继round166用`pck --list --filter`确认GoingFlat出厂包自带NotoSansSC/NotoColorEmoji `.fontdata`与OFL后，尝试真实启动GoingFlat原exe（不改原件）做A1基线：`GoingFlat.exe --main-pack gtbox_overlay.pck`（工作目录原游戏目录，应用其原有gtbox_overlay.pck；APPDATA/LOCALAPPDATA隔离到audit`r168-godot-a1\appdata/localappdata`）。PID36364；22s后进程仍在运行(stdout/stderr空)；枚举所有可见大窗口未发现GoingFlat窗口（仅本机桌面IDE/浏览器/QQ等）；无法截取基线/A1截图，未放置override.cfg、未改原件/未改APPDATA真实数据；按精确PID tree结束，无残留。audit隔离appdata未见日志文件。
+- 结论：**A1未能实际验证**；GoingFlat在本次headless/自动化会话下未出现可见窗口（与round146/147用audit a2-test.pck时同样现象；进程可能后台启动/窗口不显示）。不能据此判断A1字体override有效/无效，也不声称GoingFlat显示过中文。上一次曾由人工GUI wrapper成功验证该游戏overlay，本轮不重复复杂GUI wrapper。下一步：用GTBox嵌入/GUI宿主或交互桌面启动GoingFlat，将外部临时override.cfg [gui] theme/custom_font指向`res://fonts/NotoSansSC/NotoSansSC.ttf`（或其.fontdata remap）对照中文场景；或继续用最小Godot测试工程（若能找到Godot4.4.1运行时而非编辑器）。产品未新增改动（H1.88.11+3a05ad01）；未push。
