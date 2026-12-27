@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using GTBox.Core.Saves;
 
 namespace GTBox.Core.CommandLine;
@@ -33,7 +33,7 @@ public static class PckCommand
 
         if (!o.TryGetValue("file", out var file) || !File.Exists(file))
         {
-            Console.WriteLine("用法：pck --file <x.pck> [--list] [--unpack 目录] [--replace 条目 --data 文件 --out 新包]");
+            Console.WriteLine("用法：pck --file <x.pck> [--list [--filter 子串] [--all]] [--unpack 目录] [--replace 条目 --data 文件 --out 新包]");
             Console.WriteLine("       pck --pack <目录> [--godot-format 1|2|3] [--godot 4.6.0] [--out x.pck]");
             return 1;
         }
@@ -49,9 +49,15 @@ public static class PckCommand
 
         if (o.ContainsKey("list"))
         {
-            foreach (var e in pck.Entries.Take(200))
+            IEnumerable<GodotPckEntry> query = pck.Entries;
+            var hasFilter = o.TryGetValue("filter", out var filter) && !string.IsNullOrEmpty(filter) && filter != "true";
+            if (hasFilter) query = query.Where(e => (e.Path ?? "").Contains(filter!, StringComparison.OrdinalIgnoreCase));
+            var matched = query.ToList();
+            var shown = o.ContainsKey("all") ? matched : matched.Take(200).ToList();
+            foreach (var e in shown)
                 Console.WriteLine($"  {e.Path,-64} {e.Size,10:N0} B");
-            if (pck.Entries.Count > 200) Console.WriteLine($"  … 还有 {pck.Entries.Count - 200} 个");
+            if (hasFilter) Console.WriteLine($"  过滤「{filter}」共 {matched.Count} / {pck.Entries.Count} 条；显示 {shown.Count} 条");
+            if (matched.Count > shown.Count) Console.WriteLine($"  … 还有 {matched.Count - shown.Count} 个（加 --all 显示全部，或更具体 --filter）");
         }
 
         if (o.TryGetValue("unpack", out var dir))
