@@ -80,3 +80,44 @@ public static class FontCoverageProbe
         return sb.ToString();
     }
 }
+
+/// <summary>候选字体对被探针判缺码点的覆盖度（仅cmap只读；一个码点可能仍需多个字体组合覆盖）。</summary>
+public sealed record FontFallbackCoverage(
+    string FontPath,
+    string FamilyHint,
+    int CoveredCount,
+    int MissingCount,
+    IReadOnlyList<int> MissingCodepoints);
+
+public static class FontFallbackFinder
+{
+    /// <summary>扫描给定候选字体（通常为Windows Fonts目录），优先返回覆盖缺失码点更多的字体；忽略不可读/无效者。</summary>
+    public static IReadOnlyList<FontFallbackCoverage> FindFallbacks(
+        IReadOnlyList<int> missingCodepoints,
+        IEnumerable<string> candidateFontPaths,
+        string? excludeFontPath = null)
+    {
+        if (missingCodepoints is null || missingCodepoints.Count == 0) return Array.Empty<FontFallbackCoverage>();
+        var list = new List<FontFallbackCoverage>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var path in candidateFontPaths)
+        {
+            if (string.IsNullOrWhiteSpace(path) || !seen.Add(path)) continue;
+            if (!string.IsNullOrWhiteSpace(excludeFontPath) && string.Equals(path, excludeFontPath, StringComparison.OrdinalIgnoreCase)) continue;
+            TrueTypeFont? font;
+            try { if (!File.Exists(path) || new FileInfo(path).Length > 80L * 1024 * 1024) continue; font = TrueTypeFont.Load(path); }
+            catch { continue; }
+            if (font is null) continue;
+            var covered = 0;
+            var remaining = new List<int>();
+            foreach (var cp in missingCodepoints)
+            {
+                if (font.HasGlyph(cp) == true) covered++;
+                else remaining.Add(cp);
+            }
+            if (covered > 0)
+                list.Add(new FontFallbackCoverage(path, font.FamilyHint, covered, remaining.Count, remaining));
+        }
+        return list.OrderByDescending(x => x.CoveredCount).ThenBy(x => x.MissingCount).ThenBy(x => x.FamilyHint, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.FontPath, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+}

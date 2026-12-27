@@ -1,0 +1,7 @@
+# G7 备用字体推荐：fontprobe --find-fallbacks（2026-12-27，Round140）
+
+- 起点H1.88.1/commit85c19698（仅docs前）；本地版本1.88.2（未push/Release/签名；未测魔女；未改原件/真实H数据/无新游戏副本）。扩展上轮fontprobe，不仅报缺失码点，还能只读推荐本机可覆盖缺失码点的备用字体。
+- 新增`FontFallbackFinder`（`src/GTBox.Core/Fonts/FontCoverageProbe.cs`）：给定缺失码点与候选字体路径（排除主字体），跳过>80MB/无效/不存在的候选；对每个可读字体调用TrueTypeFont cmap逐码点计覆盖；只保留covered>0，按覆盖数降序/缺失数升序/字体族名/路径排序；返回`FontFallbackCoverage(FontPath,FamilyHint,CoveredCount,MissingCount,MissingCodepoints)`；不安装/不修改字体，不保证单个字体覆盖全部，不判断渲染/许可/实际回退链。
+- `FontProbeCommand.cs`新增`--find-fallbacks`：当主字体有缺失码点时扫描本机Windows Fonts的.ttf/.otf/.ttc，输出Top12候选及覆盖缺失x/y、仍缺z；退出码仍保持0全有/2有缺失或unknown/1参数或字体读取失败；不会修改任何字体/注册表/配置。新增`SelfTest.FontFallback.cs`+4断言（无缺失返回空；Segoe UI Emoji覆盖😀🎮2/2；SimSun-ExtB覆盖U+20000/U+2A6A5 2/2；无效候选忽略不崩）。
+- 实测Debug CLI `fontprobe --font C:\Windows\Fonts\NotoSansCJK-Regular.otf --sample --find-fallbacks`：Noto缺失6码点（U+20000、U+2A6A5、U+2714✔、U+1F600、U+1F3AE、U+25AF▯）；候选Top12中**Segoe UI Emoji（seguiemj.ttf）/Segoe UI Symbol（seguisym.ttf）各覆盖4/6**（emoji/符号），**SimSun-ExtB（simsunb.ttf）/Meiryo/MS Gothic/MS Mincho/全字库正楷體/細明體-ExtB各覆盖2/6**（ExtB）；无单一字体全覆盖→G7多字体fallback组合（Noto+Emoji/Symbol+SimSun-ExtB）在本机样本可补足6/6；这是系统字体cmap建议，**尚未接入Ren'Py FontGroup或Unity TMP多字体fallback，也不打包/分发这些Windows/第三方字体**；许可/字体名/字重/版本/实际渲染待验。备注：Segoe UI Emoji/Symbol、SimSun-ExtB等为Windows系统字体，只作为本机候选提示，不承诺可再分发；产品正式资产仍需OFL Noto/Source Han及单独许可评估。
+- 门禁：Debug selftest **1697/1697 PASS**（1693+4）；H release selftest/构建/安装见release notes。未改字体文件/未推。

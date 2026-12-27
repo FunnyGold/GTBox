@@ -207,6 +207,7 @@ public static partial class SelfTest
         TestG1OwnedJob();
         TestG1BridgeChild();
         TestFontProbe();
+        TestFontFallbackFinder();
             TestMvSaveBridge();
             TestScanFolderRecursion();
             TestRenpyCheats(root);
