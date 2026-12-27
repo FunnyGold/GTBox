@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using Microsoft.Win32.SafeHandles;
 
 namespace GTBox.Core.Injection;
 
@@ -15,24 +16,24 @@ public sealed class OwnedJob : IDisposable
 {
     private const int JobObjectExtendedLimitInformation = 9;
     private const uint JobObjectLimitKillOnJobClose = 0x00002000;
-    private IntPtr _handle;
+    private readonly SafeJobHandle _handle;
     private int _disposed;
 
-    public bool IsDisposed => Volatile.Read(ref _disposed) != 0;
+    public bool IsDisposed => Volatile.Read(ref _disposed) != 0 || _handle.IsClosed || _handle.IsInvalid;
 
-    private OwnedJob(IntPtr handle) { _handle = handle; }
+    private OwnedJob(SafeJobHandle handle) { _handle = handle; }
 
     public static OwnedJob Create()
     {
         if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException("OwnedJob 仅支持 Windows。");
         var h = CreateJobObjectW(IntPtr.Zero, null);
         if (h == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateJobObjectW 失败。");
-        var job = new OwnedJob(h);
+        var job = new OwnedJob(new SafeJobHandle(h, ownsHandle: true));
         try
         {
             var info = new JobObjectExtendedLimitInformationNative();
             info.BasicLimitInformation.LimitFlags = JobObjectLimitKillOnJobClose;
-            if (!SetInformationJobObject(h, JobObjectExtendedLimitInformation, ref info, (uint)Marshal.SizeOf<JobObjectExtendedLimitInformationNative>()))
+            if (!SetInformationJobObject(job._handle, JobObjectExtendedLimitInformation, ref info, (uint)Marshal.SizeOf<JobObjectExtendedLimitInformationNative>()))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "SetInformationJobObject(KILL_ON_JOB_CLOSE) 失败。");
             return job;
         }
@@ -68,11 +69,7 @@ public sealed class OwnedJob : IDisposable
     public void Dispose()
     {
         if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
-        var h = Interlocked.Exchange(ref _handle, IntPtr.Zero);
-        if (h != IntPtr.Zero)
-        {
-            try { CloseHandle(h); } catch { }
-        }
+        try { _handle.Dispose(); } catch { }
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -112,23 +109,30 @@ public sealed class OwnedJob : IDisposable
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetInformationJobObject(IntPtr hJob, int infoClass, ref JobObjectExtendedLimitInformationNative info, uint length);
+    private static extern bool SetInformationJobObject(SafeJobHandle hJob, int infoClass, ref JobObjectExtendedLimitInformationNative info, uint length);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool AssignProcessToJobObject(IntPtr hJob, IntPtr hProcess);
+    private static extern bool AssignProcessToJobObject(SafeJobHandle hJob, IntPtr hProcess);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool TerminateJobObject(IntPtr hJob, uint uExitCode);
+    private static extern bool TerminateJobObject(SafeJobHandle hJob, uint uExitCode);
 
     [DllImport("kernel32.dll", EntryPoint = "IsProcessInJob", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool IsProcessInJobNative(IntPtr hProcess, IntPtr hJob, [MarshalAs(UnmanagedType.Bool)] out bool result);
+    private static extern bool IsProcessInJobNative(IntPtr hProcess, SafeJobHandle hJob, [MarshalAs(UnmanagedType.Bool)] out bool result);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CloseHandle(IntPtr hObject);
+
+    /// <summary>G1：用 SafeHandle 封装 Job 句柄，Dispose/终结器均可安全且仅一次关闭底层句柄（KILL_ON_JOB_CLOSE 由OS触发清理本Job树）。</summary>
+    private sealed class SafeJobHandle : SafeHandleZeroOrMinusOneIsInvalid
+    {
+        public SafeJobHandle(IntPtr existingHandle, bool ownsHandle) : base(ownsHandle) => SetHandle(existingHandle);
+        protected override bool ReleaseHandle() => CloseHandle(handle);
+    }
 }
 
 /// <summary>
