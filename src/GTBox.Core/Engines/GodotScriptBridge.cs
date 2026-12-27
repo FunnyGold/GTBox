@@ -47,9 +47,12 @@ var _start_ms = 0
 var _eval_done = false
 var _cheat_layer: CanvasLayer = null
 var _cheat_btn: Button = null
+var _cheat_pause_btn: Button = null
 var _cheat_open = false
 var _f8_down = false
 var _cheat_idx = 0
+var _cheat_paused = false
+var _cheat_saved_scale = 1.0
 var _cheat_speeds = [1.0, 2.0, 4.0, 8.0, 0.5]
 __TEXT_MAP__
 const LABEL_DUMP_PATH = "__LABEL_DUMP_PATH__"
@@ -187,7 +190,7 @@ func _build_cheat_panel():
     var bg = ColorRect.new()
     bg.color = Color(0.03, 0.03, 0.08, 0.94)
     bg.position = Vector2(10, 40)
-    bg.size = Vector2(220, 100)
+    bg.size = Vector2(220, 136)
     _cheat_layer.add_child(bg)
     var title = Label.new()
     title.text = "GTBox 工具 (F8)"
@@ -205,15 +208,41 @@ func _build_cheat_panel():
     _cheat_btn.size = Vector2(204, 36)
     _cheat_btn.pressed.connect(_on_cheat_speed)
     _cheat_layer.add_child(_cheat_btn)
+    _cheat_pause_btn = Button.new()
+    _cheat_pause_btn.text = "暂停游戏"
+    _cheat_pause_btn.add_theme_font_override("font", _ensure_font())
+    _cheat_pause_btn.add_theme_font_size_override("font_size", 16)
+    _cheat_pause_btn.position = Vector2(18, 116)
+    _cheat_pause_btn.size = Vector2(204, 34)
+    _cheat_pause_btn.pressed.connect(_on_cheat_pause)
+    _cheat_layer.add_child(_cheat_pause_btn)
     _cheat_layer.visible = false
     root.add_child(_cheat_layer)
-    _log_line("cheat_panel_built speeds=5 initial_scale=" + str(Engine.time_scale))
+    _log_line("cheat_panel_built speeds=5 buttons=2 initial_scale=" + str(Engine.time_scale))
 
 func _on_cheat_speed():
     _cheat_idx = (_cheat_idx + 1) % _cheat_speeds.size()
-    Engine.time_scale = float(_cheat_speeds[_cheat_idx])
-    _cheat_btn.text = "时间速度 ×" + str(_cheat_speeds[_cheat_idx])
-    _log_line("cheat_time_scale=" + str(Engine.time_scale))
+    var speed = float(_cheat_speeds[_cheat_idx])
+    _cheat_btn.text = "时间速度 ×" + str(speed)
+    if _cheat_paused:
+        _cheat_saved_scale = speed
+        _log_line("cheat_speed_pending=" + str(speed))
+    else:
+        Engine.time_scale = speed
+        _log_line("cheat_time_scale=" + str(Engine.time_scale))
+
+func _on_cheat_pause():
+    if not _cheat_paused:
+        _cheat_saved_scale = Engine.time_scale
+        _cheat_paused = true
+        Engine.time_scale = 0.0
+        _cheat_pause_btn.text = "继续游戏"
+        _log_line("cheat_paused=true saved_scale=" + str(_cheat_saved_scale) + " time_scale=" + str(Engine.time_scale))
+    else:
+        _cheat_paused = false
+        Engine.time_scale = _cheat_saved_scale
+        _cheat_pause_btn.text = "暂停游戏"
+        _log_line("cheat_paused=false time_scale=" + str(Engine.time_scale))
 
 func _initialize():
     _log = FileAccess.open("user://gtbox_runtime.log", FileAccess.WRITE)

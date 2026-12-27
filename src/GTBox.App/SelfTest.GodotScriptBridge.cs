@@ -77,13 +77,26 @@ public static partial class SelfTest
                 && cheatScript.Contains("Input.is_key_pressed(KEY_F8)")
                 && cheatScript.Contains("_cheat_layer.layer = 260")
                 && cheatScript.Contains("_cheat_btn.pressed.connect(_on_cheat_speed)")
-                && cheatScript.Contains("Engine.time_scale = float(_cheat_speeds[_cheat_idx])")
+                && cheatScript.Contains("var speed = float(_cheat_speeds[_cheat_idx])")
+                && cheatScript.Contains("Engine.time_scale = speed")
                 && cheatScript.Contains("cheat_panel_visible=")
                 && cheatScript.Contains("cheat_time_scale=")
                 && cheatScript.Contains("时间速度 ×")
                 && cheatScript.Contains("_cheat_layer.is_ancestor_of(node)");
             Check("G3.5/G2.3 godotscript --cheat-panel：F8面板/时间速度循环Engine.time_scale/日志/文本扫描跳过面板脚本正确",
                 cheatOk, $"cheatLen={cheatScript.Length}");
+            var pauseOk = cheatScript.Contains("_cheat_pause_btn.text = \"暂停游戏\"")
+                && cheatScript.Contains("_cheat_pause_btn.text = \"继续游戏\"")
+                && cheatScript.Contains("_cheat_pause_btn.pressed.connect(_on_cheat_pause)")
+                && cheatScript.Contains("Engine.time_scale = 0.0")
+                && cheatScript.Contains("_cheat_saved_scale = Engine.time_scale")
+                && cheatScript.Contains("Engine.time_scale = _cheat_saved_scale")
+                && cheatScript.Contains("cheat_paused=true saved_scale=")
+                && cheatScript.Contains("cheat_paused=false time_scale=")
+                && cheatScript.Contains("cheat_speed_pending=")
+                && cheatScript.Contains("buttons=2");
+            Check("G3.5/G2.3 godotscript --cheat-panel：暂停/继续按钮（time_scale=0与恢复保存倍率，暂停时调速挂起）脚本正确",
+                pauseOk, $"pauseLen={cheatScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

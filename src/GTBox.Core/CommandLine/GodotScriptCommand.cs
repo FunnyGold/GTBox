@@ -134,7 +134,7 @@ public static class GodotScriptCommand
         if (textMap is not null) Console.WriteLine($"文本映射：{textMap.Count} 条（运行时仅精确替换 Label/Button/LinkButton/CheckBox/CheckButton/OptionButton 的 text，并给替换节点注入 fallback 字体）");
         if (labelDumpPath is not null) Console.WriteLine($"标签采集：运行时把见到的文本去重写为 JSON 模板（\"原文\":\"原文\"）→ {labelDumpPath}（可直接翻译 value 后作为 --text-map）");
         if (evalCode is not null) Console.WriteLine($"运行时代码：启动约2秒后用 Expression 执行一次；current_scene/node: 目标等待主场景加载（最多至8秒）。（单机离线自有游戏；作弊/修改风险自担）target={evalTarget}，结果写日志 eval_parse/eval_result/eval_execute_error/eval_time_scale");
-        if (cheatPanel) Console.WriteLine("F8工具面板：已启用（F8 显示/隐藏；按钮循环设置 Engine.time_scale ×1→×2→×4→×8→×0.5；日志 cheat_panel_visible/cheat_time_scale；单机离线自有游戏）");
+        if (cheatPanel) Console.WriteLine("F8工具面板：已启用（F8 显示/隐藏；时间速度按钮循环 Engine.time_scale ×1→×2→×4→×8→×0.5；暂停游戏/继续游戏按钮 time_scale=0 恢复保存倍率；日志 cheat_panel_visible/cheat_time_scale/cheat_paused；单机离线自有游戏）");
         if (!ok) return 1;
         if (!o.ContainsKey("launch")) return 0;
         var (ok2, msg2) = GodotScriptBridge.Launch(game);
@@ -151,7 +151,7 @@ public static class GodotScriptCommand
         Console.WriteLine("  --text-map <JSON>：{\"原文\":\"译文\"} 精确替换运行时 Label/Button 等文本，并只给被替换节点注入 fallback 字体；每300ms重扫（加载/换页后出现的新文本也会替换）。");
         Console.WriteLine("  --dump-labels <文件>：运行时每300ms扫描 Label/Button 等 text，去重按 key 排序后把 JSON 模板（\"原文\":\"原文\"）写为 UTF-8 JSON；可翻译后直接作 --text-map。");
         Console.WriteLine("  --eval-gd <表达式> [--eval-target ...]：启动约2秒后对目标对象执行一次 GDScript Expression（默认 scene=SceneTree；engine=Engine；autoload:Game 约2秒；current_scene/node:/root/... 等主场景加载，最多至8秒）；仅单机离线自有游戏，作弊/修改风险自担；解析/执行错误只记日志不崩。");
-        Console.WriteLine("  --cheat-panel：F8 开关的工具面板（时间速度按钮循环 Engine.time_scale ×1/×2/×4/×8/×0.5）；不参与文本映射/标签采集；仅单机离线自有游戏，作弊风险自担。");
+        Console.WriteLine("  --cheat-panel：F8 开关的工具面板（时间速度按钮循环 Engine.time_scale ×1/×2/×4/×8/×0.5 + 暂停游戏/继续游戏按钮）；不参与文本映射/标签采集；仅单机离线自有游戏，作弊风险自担。");
         Console.WriteLine("  仅默认支持已实测 Godot 4.4.x（4.4.1 通过）；Godot 4.6.3 release 模板实测忽略 --script、Godot 3/未知版本默认拒绝（--force 才尝试并警告）；不修改 PCK/EXE，不写游戏目录。");
     }
 
