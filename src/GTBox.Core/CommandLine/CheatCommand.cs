@@ -108,7 +108,9 @@ public static class CheatCommand
         if (opts.ContainsKey("check") || !opts.ContainsKey("apply"))
         {
             Console.WriteLine($"游戏：{game.Title}（{game.EngineName}）");
-            Console.WriteLine(RgssCheats.IsInstalled(game) ? "当前：已安装 RGSS 作弊脚本（F8 面板）" : "当前：未安装");
+            if (RgssCheats.IsInstalled(game)) Console.WriteLine("当前：已安装 RGSS 作弊脚本（F8 面板）");
+            else if (RgssCheats.HasResidual(game)) Console.WriteLine("当前：检测到 GTBox 作弊脚本残留/标记缺失（请执行 --remove 恢复）");
+            else Console.WriteLine("当前：未安装");
             return 0;
         }
 

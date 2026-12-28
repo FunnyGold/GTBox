@@ -52,8 +52,8 @@ public static class RgssCheats
         try
         {
             if (!File.Exists(MarkerPath(g))) return false;
-            var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
-            if (!ini.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase)) return false;
+            var currentScripts = RgssIni.ReadScriptsValue(File.ReadAllBytes(IniPath(g)));
+            if (currentScripts is null || !currentScripts.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase)) return false;
 
             var marker = System.Text.Json.JsonSerializer.Deserialize<RgssCheatMarker>(File.ReadAllText(MarkerPath(g)));
             if (marker is null) return false;
@@ -61,6 +61,19 @@ public static class RgssCheats
                 return File.Exists(marker.ArchivePath) &&
                        RgssArchive.Read(marker.ArchivePath).Find(marker.ArchiveEntry) is not null;
             return File.Exists(ScriptsOut(g));
+        }
+        catch { return false; }
+    }
+
+    /// <summary>Game.ini 仍指向 GTBox 扩展脚本或输出脚本残留（例如数据目录/标记丢失）。</summary>
+    public static bool HasResidual(GameEntry g)
+    {
+        try
+        {
+            if (File.Exists(ScriptsOut(g))) return true;
+            if (!File.Exists(IniPath(g))) return false;
+            var current = RgssIni.ReadScriptsValue(File.ReadAllBytes(IniPath(g)));
+            return current is not null && current.EndsWith(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase);
         }
         catch { return false; }
     }
@@ -75,13 +88,18 @@ public static class RgssCheats
                 return (false, "检测到 RGSS 字体修复已安装：请先卸载字体修复再安装 RGSS 作弊脚本（新版作弊脚本已内置 Font.default_name fallback）。");
 
             var iniBytes = File.ReadAllBytes(IniPath(g));
-            var iniText = Encoding.UTF8.GetString(iniBytes);
+            // 重复安装必须幂等：否则会把当前 Scripts.gtbox 当作原始脚本，再追加一个 GTBoxCheats 段。
+            if (IsInstalled(g))
+                return (true, "RGSS 作弊脚本已安装（未重复写入；如需更改选项请先卸载后重装）。");
+            var currentScripts = RgssIni.ReadScriptsValue(iniBytes);
+            if (currentScripts is not null && currentScripts.EndsWith(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
+                return (false, "Game.ini 已指向 " + ScriptsOutNameFor(g) + " 但安装标记缺失/不匹配；请先卸载后再重新安装。");
 
             var archivePath = Path.Combine(g.RootDir, ArchiveNameFor(g));
             if (File.Exists(archivePath))
-                return InstallArchive(g, options, iniText, archivePath);
+                return InstallArchive(g, options, iniBytes, archivePath);
 
-            var original = ReadScriptsValue(iniText);
+            var original = currentScripts;
             var originalPath = original is null
                 ? Path.Combine(DataDir(g), ScriptsFileName(g))
                 : Path.Combine(g.RootDir, original.Replace('/', '\\'));
@@ -107,7 +125,7 @@ public static class RgssCheats
             var outPath = ScriptsOut(g);
             EncodingHelper.WriteBytes(outPath, appended);
 
-            var newIni = SetScriptsValue(iniText, "Data\\" + ScriptsOutNameFor(g));
+            var newIni = RgssIni.SetScriptsValue(iniBytes, "Data\\" + ScriptsOutNameFor(g));
             var marker = new RgssCheatMarker
             {
                 GameId = g.Id,
@@ -125,7 +143,7 @@ public static class RgssCheats
             try
             {
                 EncodingHelper.WriteText(MarkerPath(g), markerJson, new UTF8Encoding(false));
-                EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(newIni));
+                EncodingHelper.WriteBytes(IniPath(g), newIni);
             }
             catch
             {
@@ -188,12 +206,16 @@ public static class RgssCheats
 
             // 兜底：不管备份是否还原，只要 ini 还指向扩展脚本就改回标准脚本，
             // 否则（比如旧版本重复安装把已改过的 ini 存成了备份）游戏会因找不到脚本而起不来
-            if (File.Exists(IniPath(g)) &&
-                File.ReadAllText(IniPath(g), Encoding.UTF8).Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
+            if (File.Exists(IniPath(g)))
             {
-                var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
-                EncodingHelper.WriteText(IniPath(g), SetScriptsValue(ini, "Data\\" + ScriptsFileName(g)), Encoding.UTF8);
-                notes.Add("Game.ini 已改回标准脚本");
+                var iniBytes = File.ReadAllBytes(IniPath(g));
+                var fallbackScripts = RgssIni.ReadScriptsValue(iniBytes);
+                if (fallbackScripts is not null && fallbackScripts.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
+                {
+                    // 字节级只改 Scripts= 值：标记/备份丢失（如数据目录被清）时仍保留 BOM、其它行与换行风格。
+                    EncodingHelper.WriteBytes(IniPath(g), RgssIni.SetScriptsValue(iniBytes, "Data\\" + ScriptsFileName(g)));
+                    notes.Add("Game.ini 已改回标准脚本");
+                }
             }
 
             // 有任何一步失败就保留备份和标记，让用户能再点一次「卸载」重试
@@ -216,7 +238,7 @@ public static class RgssCheats
         }
     }
 
-    private static (bool ok, string message) InstallArchive(GameEntry g, CheatOptions options, string iniText, string archivePath)
+    private static (bool ok, string message) InstallArchive(GameEntry g, CheatOptions options, byte[] iniBytes, string archivePath)
     {
         var archive = RgssArchive.Read(archivePath);
         var scriptsEntry = archive.Entries.FirstOrDefault(e =>
@@ -276,7 +298,7 @@ public static class RgssCheats
         EncodingHelper.WriteBytes(archivePath, built);
         try
         {
-            EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, entryName)));
+            EncodingHelper.WriteBytes(IniPath(g), RgssIni.SetScriptsValue(iniBytes, entryName));
         }
         catch
         {
@@ -298,30 +320,6 @@ public static class RgssCheats
                 : null;
         }
         catch { return null; }
-    }
-
-    private static string? ReadScriptsValue(string ini)
-    {
-        foreach (var line in ini.Replace("\r\n", "\n").Split('\n'))
-        {
-            var t = line.Trim();
-            if (t.StartsWith("Scripts=", StringComparison.OrdinalIgnoreCase)) return t["Scripts=".Length..].Trim();
-        }
-        return null;
-    }
-
-    private static string SetScriptsValue(string ini, string value)
-    {
-        var lines = ini.Replace("\r\n", "\n").Split('\n');
-        for (int i = 0; i < lines.Length; i++)
-        {
-            if (lines[i].TrimStart().StartsWith("Scripts=", StringComparison.OrdinalIgnoreCase))
-            {
-                var indent = lines[i][..(lines[i].Length - lines[i].TrimStart().Length)];
-                lines[i] = indent + "Scripts=" + value;
-            }
-        }
-        return string.Join("\r\n", lines);
     }
 
     public static string BuildRubyScript(CheatOptions o, GameEntry? g = null)

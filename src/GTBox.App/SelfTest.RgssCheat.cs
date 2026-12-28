@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Text;
 using GTBox.Core;
 using GTBox.Core.Engines;
@@ -21,6 +21,7 @@ public static partial class SelfTest
         File.WriteAllText(iniPath,
             "[Game]\r\nRTP=RPGVXAce\r\nLibrary=System\\RGSS301.dll\r\nScripts=Data\\Scripts.rvdata2\r\nTitle=RgssTest\r\n",
             Encoding.UTF8);
+        var iniOrig = File.ReadAllBytes(iniPath);
 
         var game = new GameEntry
         {
@@ -66,6 +67,44 @@ public static partial class SelfTest
         Check("RGSS 作弊：卸载还原", ok2 && !File.Exists(outPath) && !RgssCheats.IsInstalled(game) &&
               File.ReadAllText(iniPath).Contains("Scripts=Data\\Scripts.rvdata2"),
             msg2);
+
+        // 回归：重复安装必须幂等，不能把 Scripts.gtbox.rvdata2 当原始脚本再追加一个 GTBoxCheats 段
+        var (okIdemA, msgIdemA) = RgssCheats.Install(game, options);
+        var bytesA = File.Exists(outPath) ? File.ReadAllBytes(outPath) : Array.Empty<byte>();
+        var sectionsA = bytesA.Length > 0 ? RgssScripts.ReadAll(bytesA) : new();
+        var (okIdemB, msgIdemB) = RgssCheats.Install(game, options);
+        var bytesB = File.Exists(outPath) ? File.ReadAllBytes(outPath) : Array.Empty<byte>();
+        var sectionsB = bytesB.Length > 0 ? RgssScripts.ReadAll(bytesB) : new();
+        Check("RGSS 作弊：重复安装幂等（不追加第二个GTBoxCheats段/不改写脚本）",
+            okIdemA && okIdemB && msgIdemB.Contains("已安装") && msgIdemB.Contains("未重复写入") &&
+            sectionsA.Count(s => s.Name == "GTBoxCheats") == 1 &&
+            sectionsB.Count(s => s.Name == "GTBoxCheats") == 1 &&
+            sectionsA.Count == sectionsB.Count && bytesA.AsSpan().SequenceEqual(bytesB),
+            $"{msgIdemA} / {msgIdemB}");
+
+        // 标记缺失（例如数据目录被清/更换）时不能重复追加；应拒绝并仍可卸载恢复
+        var markerDir = Path.Combine(AppPaths.DataDir, "cheats", game.Id);
+        var markerGone = false;
+        try
+        {
+            if (Directory.Exists(markerDir)) { Directory.Delete(markerDir, true); markerGone = true; }
+        }
+        catch { }
+        var (okOrphan, msgOrphan) = RgssCheats.Install(game, options);
+        var bytesOrphan = File.Exists(outPath) ? File.ReadAllBytes(outPath) : Array.Empty<byte>();
+        var sectionsOrphan = bytesOrphan.Length > 0 ? RgssScripts.ReadAll(bytesOrphan) : new();
+        var residualBefore = RgssCheats.HasResidual(game);
+        var (okOrphanUn, msgOrphanUn) = RgssCheats.Uninstall(game);
+        var iniAfterOrphan = File.ReadAllText(iniPath);
+        Check("RGSS 作弊：标记缺失时拒绝重复安装（不追加脚本）且卸载逐字节恢复Game.ini",
+            markerGone && !okOrphan && msgOrphan.Contains("标记缺失") &&
+            sectionsOrphan.Count(s => s.Name == "GTBoxCheats") == 1 &&
+            bytesOrphan.AsSpan().SequenceEqual(bytesA) && residualBefore &&
+            okOrphanUn && File.ReadAllBytes(iniPath).AsSpan().SequenceEqual(iniOrig) &&
+            !RgssCheats.HasResidual(game) &&
+            iniAfterOrphan.Contains("Scripts=Data\\Scripts.rvdata2") &&
+            !iniAfterOrphan.Contains("gtbox", StringComparison.OrdinalIgnoreCase) && !File.Exists(outPath),
+            $"{msgOrphan} / {msgOrphanUn}");
 
         // 加密包（v3）：读写 + 安装 + 卸载
         var pack = new RgssArchive();
