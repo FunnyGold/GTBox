@@ -16,7 +16,9 @@
   - `rgssfont --game sayoko --install` exit0（脚本含诊断日志路径）。
   - 启动 `Game.exe` 的命令在 `Start-Process` 阶段挂起 >180s 被移入后台；随后终止后台任务；未发现 sayoko `Game` 进程，`sayoko-data\logs` 只有 `gtbox-20261228.log`，**无 `rgss-font-fix-*.log`**。启动失败/挂起原因未定位（未继续冒险重试真实游戏）。
   - 手动 `rgssfont --game sayoko --uninstall` exit0：`Game.ini` SHA-256 `952EAADB7CC3BB787DD42C941F91A7AFE8E30D91419DFA7D04B95DCE7817FA3C`（与原始一致）；`Scripts.rvdata2` `4DD08CC02BAD4893F348D35729B5D2B90823CF5D73C2ADB60FDEF51C1798741C`；`Scripts.gtboxfont.rvdata2` 不存在；Data 仅 `Scripts.rvdata2`；文件数 4086；无 sayoko/GTBox 进程；隔离 APPDATA 0 文件。
-- H 安装/selftest/镜像同步待补记。
+- 从干净 HEAD 76347cd5 重建 publish+setup 成功；H 安装 `1.88.55+76347cd50b3a898c33ae1af6ce762cde3b0b88c5`（GTBox/CLI 一致）；H release selftest **1761/1761 PASS**（`r225-rgss-runtime-log\h-selftest\logs\selftest-20261228-225652.log`，Ruby 诊断日志断言 734 字符）。
+- 安装版 H CLI 只读复核 `sayoko`：`Scripts=Data\Scripts.rvdata2；脚本段数=182；加密包=False；当前：未安装 RGSS 字体修复`；`iniSame=True scriptsSame=True dataListingSame=True files=4086`；exit0；无残留进程。
+- 本地镜像/dist 同步 1.88.55；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 3. 最终门禁（待补记）
 - H 1.88.55 安装 / release selftest / 镜像同步 待收尾。
