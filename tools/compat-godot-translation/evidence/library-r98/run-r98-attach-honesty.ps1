@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
-param([string]$OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r98-godot-explicit-attach-honesty',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe')
+param([string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r98-godot-explicit-attach-honesty',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe')
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
 $dataDir=Join-Path $OutRoot 'data'; $work=Join-Path $OutRoot 'work'; $homeDir=Join-Path $work 'home'; $gfen=Join-Path $work 'gf-env'; $ev=Join-Path $OutRoot 'evidence\H18769-Godot-ExplicitAttachHonesty'
 if(Test-Path $work){Remove-Item -LiteralPath $work -Recurse -Force}; if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force}; foreach($d in @($homeDir,(Join-Path $homeDir 'AppData\Roaming'),(Join-Path $homeDir 'AppData\Local'),(Join-Path $homeDir 'Temp'),(Join-Path $gfen 'AppData\Roaming'),(Join-Path $gfen 'AppData\Local'),(Join-Path $gfen 'Temp'),$ev)){[void](New-Item -ItemType Directory -Force -Path $d)}
 $exe='E:\Other\Game\F95Zon\完结\Going Flat\GoingFlat.exe'; $gameDir=Split-Path $exe; $ovPath=Join-Path $gameDir 'gtbox_overlay.pck'
@@ -10,7 +10,7 @@ function Names($els){return @($els|Where-Object{$_.name -and -not $_.offscreen}|
 function SaveTxt($name,$text){[IO.File]::WriteAllText((Join-Path $ev $name),$text,(New-Object System.Text.UTF8Encoding($false)))}
 function FindEl($els,$name){return @($els|Where-Object{$_.name -eq $name -and -not $_.offscreen -and $_.width -gt 0 -and $_.height -gt 0}|Select-Object -First 1)}
 function RealClickEl($hwnd,$el){[void][CompatTriage.WinProbe]::ActivateWindow([IntPtr][long]$hwnd);Start-Sleep -Milliseconds 180;[CompatTriage.WinProbe]::RealClick([int]($el.left+$el.width/2),[int]($el.top+$el.height/2))}
-function Shot($name){Add-Type -AssemblyName System.Drawing;Add-Type -AssemblyName System.Windows.Forms;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height;$g=[System.Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Left,$b.Top,0,0,$b.Size);$png=Join-Path $ev $name;$bmp.Save($png,[System.Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$bmp.Dispose();$o='H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe';foreach($lang in @('en-US','zh-Hans-CN')){& $o $png $lang *> (Join-Path $ev ("ocr-"+[IO.Path]::GetFileNameWithoutExtension($name)+"-$lang.txt"))};return $png}
+function Shot($name){Add-Type -AssemblyName System.Drawing;Add-Type -AssemblyName System.Windows.Forms;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height;$g=[System.Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Left,$b.Top,0,0,$b.Size);$png=Join-Path $ev $name;$bmp.Save($png,[System.Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$bmp.Dispose();$o='G:\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe';foreach($lang in @('en-US','zh-Hans-CN')){& $o $png $lang *> (Join-Path $ev ("ocr-"+[IO.Path]::GetFileNameWithoutExtension($name)+"-$lang.txt"))};return $png}
 $app=$null;$appPid=0;$main=$null;$gproc=$null;$gfPid=0;$gfHwnd=[long]0;$err=''
 try{
  if(@(Get-Process -Name GTBox -ErrorAction SilentlyContinue).Count -gt 0){throw '已有GTBox'}; if(@(Get-Process -Name GoingFlat -ErrorAction SilentlyContinue).Count -gt 0){throw '已有GoingFlat'}

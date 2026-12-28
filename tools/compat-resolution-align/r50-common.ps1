@@ -1,9 +1,9 @@
 ﻿#requires -Version 5.1
 # Round47 shared helpers (external audit only; real installed H, isolated data/home, no source edits)
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
 $NoPixels=$true; $AlignText='对齐游戏分辨率'
-$script:OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r50-dynamic-res'
+$script:OutRoot='G:\DeepSeek\gtbox-audit-20261224\r50-dynamic-res'
 if(-not(Test-Path $script:OutRoot)){ [void](New-Item -ItemType Directory -Force -Path $script:OutRoot) }
 $script:notes=New-Object System.Collections.ArrayList
 function N47([string]$m){ $line=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m; [void]$script:notes.Add($line); Write-Host $line }

@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 # Round47 B: Chona Unity gate -> give foreground to top-level Chona game -> real global Esc -> cancel own only -> same H retry inject success -> close residual0
-param([string]$OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r47-edge-coverage',[int]$CancelTimeoutMs=10000,[int]$RetryTimeoutMs=65000)
+param([string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r47-edge-coverage',[int]$CancelTimeoutMs=10000,[int]$RetryTimeoutMs=65000)
 . (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'r47-common.ps1')
 $script:OutRoot=$OutRoot
 $tag='R47B-Chona-Gate-EscCancel-Retry'; $env=New-R47Env $tag 'E:\Other\Game\合集\NTRMAN合集\Chona\Chona.exe' 'E:\Other\Game\合集\NTRMAN合集\Chona' '0e2d6e6391d788c66b290b65af532d38' 'Chona' 'CHONA'

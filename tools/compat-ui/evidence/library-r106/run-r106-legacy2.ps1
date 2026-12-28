@@ -1,9 +1,9 @@
 ﻿#requires -Version 5.1
 param([Parameter(Mandatory=$true)][string]$World,[Parameter(Mandatory=$true)][ValidateSet('no','yes')][string]$Choice)
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 Add-Type -AssemblyName System.Windows.Forms;Add-Type -AssemblyName System.Drawing
-$base='H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe=Join-Path $base 'app\GTBox.exe';$root=Join-Path $base ("worlds\$World");$data=Join-Path $root 'data';$homeDir=Join-Path $root 'home';$gid='d106dcdd787afe4d8daecfd4b8d80d93';$ev=Join-Path $base ("evidence\$World-$Choice");if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
+$base='G:\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe=Join-Path $base 'app\GTBox.exe';$root=Join-Path $base ("worlds\$World");$data=Join-Path $root 'data';$homeDir=Join-Path $root 'home';$gid='d106dcdd787afe4d8daecfd4b8d80d93';$ev=Join-Path $base ("evidence\$World-$Choice");if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
 $script:app=$null
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath (Join-Path $ev 'events.log') -Value $l -Encoding UTF8;Write-Host $l}
 function Save($name,$obj){[IO.File]::WriteAllText((Join-Path $ev $name),($(if($obj -is [string]){$obj}else{$obj|ConvertTo-Json -Depth 8})),(New-Object System.Text.UTF8Encoding($false)))}

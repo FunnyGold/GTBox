@@ -41,7 +41,7 @@ from PIL import Image, ImageGrab
 
 user32 = ctypes.windll.user32
 user32.SetProcessDPIAware()
-OCR = r"H:\File\DeepSeek\GTBox\tools\compat-other-engine\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe"
+OCR = r"G:\DeepSeek\GTBox\tools\compat-other-engine\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe"
 
 
 def now_iso():

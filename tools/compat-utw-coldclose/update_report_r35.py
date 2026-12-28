@@ -1,5 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
-p=r"H:\File\DeepSeek\GTBox\docs\evidence\utw-cold-owned-cleanup-hardening-2026-12-23.md"
+p=r"G:\DeepSeek\GTBox\docs\evidence\utw-cold-owned-cleanup-hardening-2026-12-23.md"
 s=open(p,"r",encoding="utf-8-sig").read()
 def rep(old,new,all=False):
     global s

@@ -2,11 +2,11 @@
 # 真实 UIA 点击 Debug GTBox 1.87.21 游戏卡片的「注入运行」，验收 Godot 安全运行副本 GUI 接线。
 # 只操作隔离数据 main-gui-godot\data 与隔离运行副本；不写原件、不碰 H 数据。
 param(
-    [string]$ExePath = 'H:\File\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe',
-    [string]$Base = 'H:\File\DeepSeek\gtbox-compat-20261221',
+    [string]$ExePath = 'G:\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe',
+    [string]$Base = 'G:\DeepSeek\gtbox-compat-20261221',
     [string]$Tag = 'godot-gui-integration'
 )
-. 'H:\File\DeepSeek\GTBox\tools\compat-embed\common.ps1'
+. 'G:\DeepSeek\GTBox\tools\compat-embed\common.ps1'
 $mg = Join-Path $Base 'main-gui-godot'
 $data = Join-Path $mg 'data'
 $ev = Join-Path $mg "evidence\$Tag"

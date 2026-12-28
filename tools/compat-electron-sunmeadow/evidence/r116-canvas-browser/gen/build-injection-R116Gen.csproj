@@ -11,7 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- 只编译 HEAD 里的真实 RuntimeInjection.cs / RuntimeDictionary.cs，避免把其他并发改动带进来。 -->
-    <Compile Include="H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeInjection.cs" Link="RuntimeInjection.cs" />
-    <Compile Include="H:\File\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs" Link="RuntimeDictionary.cs" />
+    <Compile Include="G:\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeInjection.cs" Link="RuntimeInjection.cs" />
+    <Compile Include="G:\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs" Link="RuntimeDictionary.cs" />
   </ItemGroup>
 </Project>

@@ -13,7 +13,7 @@ param(
  [ValidateSet('WOLF','UTW')] [string[]]$Engines = @('WOLF','UTW'),
  [int]$Repeats = 3,
  [int]$StartRound = 1,
- [string]$OutRoot = 'H:\File\DeepSeek\gtbox-audit-20261224\r41-resolution-align',
+ [string]$OutRoot = 'G:\DeepSeek\gtbox-audit-20261224\r41-resolution-align',
  [string]$AlignText = '对齐游戏分辨率',
  [int]$WaitFreeSec = 90,
  [int]$EmbedSettleMs = 1800,
@@ -29,7 +29,7 @@ Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Windows.Forms
-$repoRoot = 'H:\File\DeepSeek\GTBox'
+$repoRoot = 'G:\DeepSeek\GTBox'
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs') -ReferencedAssemblies @('System.Drawing.dll') }
 if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-aspect\WinAspect.cs') }
 if (-not ('R41Native' -as [type])) {

@@ -15,7 +15,7 @@ param(
  [switch]$FailRetry,
  [string]$EnvOverride='',
  [ValidateSet('','WOLF','UTW')][string]$UnrelatedEngine='',
- [string]$OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r76-utw-cancel-final-esc',
+ [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r76-utw-cancel-final-esc',
  [int]$WaitFreeSec=70,
  [int]$StartupTimeoutMs=45000,
  [int]$AlignSettleMs=1800,
@@ -23,7 +23,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class R76Native { [DllImport("user32.dll")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo); [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vKey); }'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
 $NoPixels=$true; $AlignText='对齐游戏分辨率'
 if(-not(Test-Path -LiteralPath $OutRoot)){ [void](New-Item -ItemType Directory -Path $OutRoot -Force) }
 $script:engineCfg=@{

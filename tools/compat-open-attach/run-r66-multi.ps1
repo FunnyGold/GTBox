@@ -1,10 +1,10 @@
 ﻿#requires -Version 5.1
 param(
- [string]$OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r66-electron-multi',
+ [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r66-electron-multi',
  [string]$HostExe='H:\Game\Other\GTBox\GTBox.exe'
 )
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 $evDir=Join-Path $OutRoot 'evidence\Sunmeadow-r66-multi'
 $work=Join-Path $OutRoot 'work\Sunmeadow-r66-multi'
 $dataDir=Join-Path $work 'data'; $homeDir=Join-Path $work 'home'; $ud1=Join-Path $work 'userdata-9444'; $ud2=Join-Path $work 'userdata-9445'
@@ -23,7 +23,7 @@ function Wait-TopWindow([int]$PidValue,[int]$Sec=40){ $sw=[Diagnostics.Stopwatch
 function Find-Dialog([int]$PidValue,[int]$MainHwnd,[double]$Sec=7){ $sw=[Diagnostics.Stopwatch]::StartNew(); while($sw.Elapsed.TotalSeconds -lt $Sec){ $ws=Get-WinInfoList $PidValue; $d=@($ws | Where-Object { [long]$_.hwndValue -ne $MainHwnd -and $_.title -ne 'GTBox 覆盖层' -and $_.title -ne 'GTBox — 游戏翻译工作台' -and $_.title -notlike 'GTBox · *' } | Select-Object -First 1); if($d.Count -gt 0){ return $d[0] }; Start-Sleep -Milliseconds 150 }; return $null }
 function NamesFromEls($els){ return @($els | Where-Object { $_.name -and -not $_.offscreen } | ForEach-Object { [string]$_.name }) }
 # read-only CDP helper (historical CdpProbe.cs)
-Add-Type -TypeDefinition ([IO.File]::ReadAllText('H:\File\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
+Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
 function Cdp-Eval66($Port,$Expr,$Listen=400){
  try{
   $raw=(Invoke-WebRequest -Uri "http://127.0.0.1:$Port/json/list" -UseBasicParsing -TimeoutSec 3).Content; $targets=$raw | ConvertFrom-Json
@@ -41,7 +41,7 @@ $settings=[ordered]@{ Version=1; SourceLang='ja'; TargetLang='zh-CN'; ProviderId
 [IO.File]::WriteAllText((Join-Path $dataDir 'glossary.json'),'[]',(New-Object System.Text.UTF8Encoding($false))); [IO.File]::WriteAllText((Join-Path $dataDir 'tags.json'),'[]',(New-Object System.Text.UTF8Encoding($false)))
 $entry=[ordered]@{ Id=$gameId; ExePath=$cfg.exe; RootDir=$cfg.gameRoot; EngineId='electron'; EngineName='Electron'; Title=$cfg.title; TitleTranslated=''; CoverPath=''; AddedAt=1797800000000; LastLaunchAt=0; Notes='compat R66 electron multi-instance attach'; Favorite=$false; Hidden=$false; RunInJapanese=$false; TagIds=@() }
 [IO.File]::WriteAllText((Join-Path $dataDir 'library.json'),(ConvertTo-Json -InputObject @($entry) -Depth 8),(New-Object System.Text.UTF8Encoding($false)))
-$seedSrc='H:\File\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'; $seedDst=Join-Path $dataDir ("projects\$gameId.project.json"); Copy-Item -LiteralPath $seedSrc -Destination $seedDst -Force
+$seedSrc='G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'; $seedDst=Join-Path $dataDir ("projects\$gameId.project.json"); Copy-Item -LiteralPath $seedSrc -Destination $seedDst -Force
 $pv=(Get-Item $HostExe).VersionInfo.ProductVersion; $sha=(Get-FileHash $HostExe -Algorithm SHA256).Hash; $startedAt=(Get-Date).ToString('o')
 $script:startedRoots=New-Object System.Collections.ArrayList; $app=$null; $root1=0; $root2=0; $w1=$null; $w2=$null; $pidsBefore=@(); $pidsAfterAttach=@(); $pidsAfterDisc=@(); $afterHExitPids=@(); $finalGt=@(); $finalEl=@()
 AddEvt "R66 multi-instance start H=$pv SHA=$sha out=$OutRoot seed=$((Get-Item $seedDst).Length)"

@@ -1,16 +1,16 @@
 ﻿param(
- [string]$HostExe = 'H:\File\DeepSeek\GTBox\tools\compat-embed-host-exit\build-debug\GTBox.exe',
- [string]$SourceData = 'H:\File\DeepSeek\gtbox-audit-20261223\data\utw_kuro-h18745-r38a',
+ [string]$HostExe = 'G:\DeepSeek\GTBox\tools\compat-embed-host-exit\build-debug\GTBox.exe',
+ [string]$SourceData = 'G:\DeepSeek\gtbox-audit-20261223\data\utw_kuro-h18745-r38a',
  [string]$Tag = 'r38b'
 )
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName System.Drawing
-$repo='H:\File\DeepSeek\GTBox'
+$repo='G:\DeepSeek\GTBox'
 if(-not ('CompatTriage.WinProbe' -as [type])){ Add-Type -Path "$repo\tools\compat-triage\WinProbe.cs" -ReferencedAssemblies @('System.Drawing.dll') }
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
-$root='H:\File\DeepSeek\GTBox\tools\compat-embed-host-exit'
+$root='G:\DeepSeek\GTBox\tools\compat-embed-host-exit'
 $ev=Join-Path $root 'evidence'
 $work=Join-Path $root ("work-"+$Tag)
 if(Test-Path $work){ Remove-Item -LiteralPath $work -Recurse -Force }

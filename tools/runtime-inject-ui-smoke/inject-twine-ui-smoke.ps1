@@ -1,7 +1,7 @@
-﻿param([string]$AuditDir = 'H:\File\DeepSeek\gtbox-audit-20261224\r221-dom-canvas-font-fallback')
+﻿param([string]$AuditDir = 'G:\DeepSeek\gtbox-audit-20261224\r221-dom-canvas-font-fallback')
 $ErrorActionPreference = 'Stop'
-. 'H:\File\DeepSeek\GTBox\tools\compat-embed\common.ps1'
-$root = 'H:\File\DeepSeek\gtbox-compat-20261221\embed'
+. 'G:\DeepSeek\GTBox\tools\compat-embed\common.ps1'
+$root = 'G:\DeepSeek\gtbox-compat-20261221\embed'
 $tag = 'twine-inject-metrics'
 $envRoot = Join-Path $root $tag
 $dataDir = Join-Path $envRoot 'data'
@@ -10,7 +10,7 @@ $localAppData = Join-Path $envRoot 'localappdata'
 $resultPath = Join-Path $AuditDir 'twine-inject.result.json'
 $timeline = New-Object System.Collections.ArrayList
 function Note([string]$m) { [void]$timeline.Add("$(Now-Str) $m"); Log $m }
-$fixture = 'H:\File\DeepSeek\gtbox-audit-20261224\r221-dom-canvas-font-fallback\twine-fixture'
+$fixture = 'G:\DeepSeek\gtbox-audit-20261224\r221-dom-canvas-font-fallback\twine-fixture'
 $html = Join-Path $fixture 'story.html'
 New-Item -ItemType Directory -Force -Path $AuditDir, $appData, $localAppData | Out-Null
 function ListGameFiles { return @(Get-ChildItem -LiteralPath $fixture -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object FullName | ForEach-Object { "$($_.FullName.Substring($fixture.Length))|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }) }

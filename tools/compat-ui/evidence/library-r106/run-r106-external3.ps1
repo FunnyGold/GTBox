@@ -1,8 +1,8 @@
 ﻿#requires -Version 5.1
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 Add-Type -AssemblyName System.Windows.Forms;Add-Type -AssemblyName System.Drawing
-$base='H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe='H:\Game\Other\GTBox\GTBox.exe';$root="$base\worlds\zero-h174";$data="$root\data";$homeDir="$root\home";$ev="$base\evidence\zero-h174-external3";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
+$base='G:\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe='H:\Game\Other\GTBox\GTBox.exe';$root="$base\worlds\zero-h174";$data="$root\data";$homeDir="$root\home";$ev="$base\evidence\zero-h174-external3";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath "$ev\events.log" -Value $l -Encoding UTF8;Write-Host $l}
 function Shot($n){try{$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height;$g=[System.Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Left,$b.Top,0,0,$b.Size);$bmp.Save("$ev\$n",[System.Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$bmp.Dispose()}catch{}}
 $app=$null

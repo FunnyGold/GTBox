@@ -1,12 +1,12 @@
 ﻿param(
     [ValidateSet('close', 'detach', 'game-exit')]
     [string]$Mode = 'close',
-    [string]$AuditDir = 'H:\File\DeepSeek\gtbox-audit-20261224\r208-owned-ui'
+    [string]$AuditDir = 'G:\DeepSeek\gtbox-audit-20261224\r208-owned-ui'
 )
 $ErrorActionPreference = 'Stop'
-. 'H:\File\DeepSeek\GTBox\tools\compat-embed\common.ps1'
+. 'G:\DeepSeek\GTBox\tools\compat-embed\common.ps1'
 $audit = $AuditDir
-$root = 'H:\File\DeepSeek\gtbox-compat-20261221\embed'
+$root = 'G:\DeepSeek\gtbox-compat-20261221\embed'
 $tag = "owned-default-$Mode"
 $dataDir = Join-Path $root "$tag\data"
 $resultPath = Join-Path $audit "$tag.result.json"

@@ -1,12 +1,12 @@
 ﻿#requires -Version 5.1
-param([string]$OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r87-h18768-godot-advisory',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',[int]$WaitSec=100)
+param([string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r87-h18768-godot-advisory',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',[int]$WaitSec=100)
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
-$audit='H:\File\DeepSeek\gtbox-audit-20261224\r84-godot-translation'; $dataDir="$audit\work\Hdata"; $work=Join-Path $OutRoot 'work'; $homeDir=Join-Path $work 'home'; $ev=Join-Path $OutRoot 'evidence\H18768-Godot-Advisory'; $evdir="$env:TEMP\opaque"; if(Test-Path $work){Remove-Item -LiteralPath $work -Recurse -Force}; if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force}; foreach($d in @($homeDir,(Join-Path $homeDir 'AppData\Roaming'),(Join-Path $homeDir 'AppData\Local'),(Join-Path $homeDir 'Temp'),$ev)){[void](New-Item -ItemType Directory -Force -Path $d)}
+. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+$audit='G:\DeepSeek\gtbox-audit-20261224\r84-godot-translation'; $dataDir="$audit\work\Hdata"; $work=Join-Path $OutRoot 'work'; $homeDir=Join-Path $work 'home'; $ev=Join-Path $OutRoot 'evidence\H18768-Godot-Advisory'; $evdir="$env:TEMP\opaque"; if(Test-Path $work){Remove-Item -LiteralPath $work -Recurse -Force}; if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force}; foreach($d in @($homeDir,(Join-Path $homeDir 'AppData\Roaming'),(Join-Path $homeDir 'AppData\Local'),(Join-Path $homeDir 'Temp'),$ev)){[void](New-Item -ItemType Directory -Force -Path $d)}
 function Ev([string]$m){ $line=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m; Add-Content -LiteralPath (Join-Path $ev 'events.log') -Value $line -Encoding UTF8; Write-Host $line }
 function Names($els){ return @($els|Where-Object{$_.name -and -not $_.offscreen}|ForEach-Object{[string]$_.name}) }
 function SaveTxt($name,$text){ [IO.File]::WriteAllText((Join-Path $ev $name),$text,(New-Object System.Text.UTF8Encoding($false))) }
-function Scan($path,$lang){ $o='H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'; if(Test-Path $o){ & $o $path $lang *> (Join-Path $ev ("ocr-"+[IO.Path]::GetFileNameWithoutExtension($path)+"-$lang.txt")); } }
+function Scan($path,$lang){ $o='G:\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'; if(Test-Path $o){ & $o $path $lang *> (Join-Path $ev ("ocr-"+[IO.Path]::GetFileNameWithoutExtension($path)+"-$lang.txt")); } }
 $app=$null; $appPid=0; $main=$null; $rootStarted=$false
 try{
  if(@(Get-Process -Name GTBox -ErrorAction SilentlyContinue).Count -gt 0){throw '已有GTBox'}; if(@(Get-Process -Name GoingFlat -ErrorAction SilentlyContinue).Count -gt 0){throw '已有GoingFlat'}

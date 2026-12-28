@@ -1,8 +1,8 @@
 ﻿#requires -Version 5.1
 param([string]$Name='step',[string]$ClickText='',[string]$Key='',[string]$Eval='',[int]$WaitMs=1500)
 $ErrorActionPreference='Stop'
-$root='H:\File\DeepSeek\gtbox-audit-20261224\r107-sunmeadow-inject-bug';$ev="$root\library-h18775b";$state=Get-Content "$root\state.json" -Raw -Encoding UTF8|ConvertFrom-Json;$Port=[int]$state.port
-Add-Type -TypeDefinition ([IO.File]::ReadAllText('H:\File\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
+$root='G:\DeepSeek\gtbox-audit-20261224\r107-sunmeadow-inject-bug';$ev="$root\library-h18775b";$state=Get-Content "$root\state.json" -Raw -Encoding UTF8|ConvertFrom-Json;$Port=[int]$state.port
+Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath "$ev\events.log" -Value $l -Encoding UTF8;Write-Host $l}
 function CdpCmd([string]$Method,[string]$ParamsJson,[int]$Id=2,[int]$Listen=2500){$raw=(Invoke-WebRequest -Uri "http://127.0.0.1:$Port/json/list" -UseBasicParsing -TimeoutSec 3).Content;$ts=$raw|ConvertFrom-Json;$pg=@($ts|Where-Object{$_.type -eq 'page' -and $_.webSocketDebuggerUrl}|Select-Object -First 1);if($pg.Count -eq 0){throw 'no cdp page'};$msg='{"id":'+$Id+',"method":"'+$Method+'","params":'+$ParamsJson+'}';$r=[ElectronProbe.Cdp2]::Exchange([string]$pg[0].webSocketDebuggerUrl,[string[]]@($msg),$Listen);foreach($line in ($r -split "`n")){if($line -match ('"id"\s*:\s*'+$Id+'\b')){try{return ($line|ConvertFrom-Json)}catch{}}};return $null}
 function CdpEval([string]$Expr,[int]$Listen=2500){$q=ConvertTo-Json -InputObject ([string]$Expr) -Compress;$r=CdpCmd 'Runtime.evaluate' ('{"expression":'+$q+',"returnByValue":true,"awaitPromise":false}') 2 $Listen;if($r -and $r.result -and $r.result.result -and $r.result.result.value -ne $null){return [string]$r.result.result.value};return ('EVAL_ERR:'+($r|ConvertTo-Json -Depth 6 -Compress))}

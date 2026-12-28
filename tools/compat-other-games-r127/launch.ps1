@@ -6,7 +6,7 @@ param(
 
 # G2.2 read-only pilot helper: launches only the audit copy with isolated user dirs.
 $ErrorActionPreference = 'Stop'
-$audit = 'H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp'
+$audit = 'G:\DeepSeek\gtbox-audit-20261224\r127-mz-cdp'
 $copy = Join-Path $audit "copies\$Sample"
 $exe = Join-Path $copy 'Game.exe'
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "audit copy exe missing: $exe" }

@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
-$base='H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe="$base\app\GTBox.exe";$root="$base\worlds\zero";$data="$root\data";$homeDir="$root\home";$ev="$base\evidence\zero-external2";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
+. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+$base='G:\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe="$base\app\GTBox.exe";$root="$base\worlds\zero";$data="$root\data";$homeDir="$root\home";$ev="$base\evidence\zero-external2";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath "$ev\events.log" -Value $l -Encoding UTF8;Write-Host $l}
 $app=$null
 try{

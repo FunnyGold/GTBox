@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 # Round30 task-191: real installed H1.87.45 (or -HostExe) + real UTW under E:\Other\Game; close host during cold/loading placeholder,
 # then keep observing >= ObserveAfterCloseSec for late UTW processes/children, H log, residual and game-dir changes. No game copy/backup.
-# Based on tools/compat-corrupting-close/run-close-test.ps1 (data/home/evidence under H:\File\DeepSeek\gtbox-audit-20261223).
+# Based on tools/compat-corrupting-close/run-close-test.ps1 (data/home/evidence under G:\DeepSeek\gtbox-audit-20261223).
 # task-169：从 compat-library-triage5/run-host-test.ps1 复制。新增 -HostExe（隔离 Debug）、-GameRoot（新路径冷启副本）、
 # -CloseAtSec（加载期按秒关闭）、-CloseAfterEmbedMs（嵌入检测后再等 N ms 关闭）。
 # H1.87.37 部分样本升级复测：真实 H 安装版 + library5 隔离副本/data/home。
@@ -30,7 +30,7 @@ Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Windows.Forms
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$runnerRoot = 'H:\File\DeepSeek\gtbox-audit-20261223\'
+$runnerRoot = 'G:\DeepSeek\gtbox-audit-20261223\'
 $winProbePath = Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs'
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path $winProbePath -ReferencedAssemblies @('System.Drawing.dll') }
 if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-aspect\WinAspect.cs') }
@@ -53,7 +53,7 @@ namespace CompatTriage {
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $hExe = if ($HostExe) { [IO.Path]::GetFullPath($HostExe) } else { [IO.Path]::GetFullPath('H:\Game\Other\GTBox\GTBox.exe') }
-$ocrExe = 'H:\File\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'G:\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $samples = @{
     'genes'      = @{ relExe = 'GoG_V_0603.exe'; engine = 'generic'; engineName = '资料打进 exe 的游戏（暂不支持）'; title = 'Genes_of_Glory_v0.6.0.3_WINDOWS'; observe = 22.0 }
     'immortal'   = @{ relExe = 'AboveImmortalRealms.exe'; engine = 'unity'; engineName = 'Unity'; title = 'Above The Immortality Realm'; observe = 22.0 }

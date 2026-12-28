@@ -9,14 +9,14 @@ GTBox 翻译中心「导入译文 / 导出译文」聚焦 UIA 冒烟（task-206 
 绝不把真实 H 用户数据作为 GTBOX_DATA_DIR。脚本只清理本脚本启动的 PID，不启动任何游戏，不联网，不改源码/版本。
 
 用法（新构建后）：
-  powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tools\release-ui-smoke\translation-transfer-smoke.ps1 -ExePath H:\File\DeepSeek\GTBox\tools\compat-ui-transfer\build-debug\GTBox.exe -ExpectedVersion 1.87.52
+  powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tools\release-ui-smoke\translation-transfer-smoke.ps1 -ExePath G:\DeepSeek\GTBox\tools\compat-ui-transfer\build-debug\GTBox.exe -ExpectedVersion 1.87.52
   powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File tools\release-ui-smoke\translation-transfer-smoke.ps1 -ExePath H:\Game\Other\GTBox\GTBox.exe -ExpectedVersion 1.87.52
 退出码：0=PASS，1=FAIL。输出：tools\release-ui-smoke\runs\<stamp>-translation-transfer\{console.log,summary.json,page1-*.uia.json,export-dialog-*.uia.json,app-logs\}。
 #>
 [CmdletBinding()]
 param(
     [string]$ExePath = 'H:\Game\Other\GTBox\GTBox.exe',
-    [string]$DataDir = 'H:\File\DeepSeek\gtbox-library-test\data-wiring-visual',
+    [string]$DataDir = 'G:\DeepSeek\gtbox-library-test\data-wiring-visual',
     [string]$OutDir = '',
     [string]$TempRoot = '',
     [int]$WindowWidth = 1100,

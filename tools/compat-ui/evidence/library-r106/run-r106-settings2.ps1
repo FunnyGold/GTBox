@@ -1,9 +1,9 @@
 ﻿#requires -Version 5.1
 param([string]$World='settings')
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 Add-Type -AssemblyName System.Windows.Forms;Add-Type -AssemblyName System.Drawing
-$base='H:\File\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe=Join-Path $base 'app\GTBox.exe';$root=Join-Path $base ("worlds\$World");$data=Join-Path $root 'data';$homeDir=Join-Path $root 'home';$ev=Join-Path $base "evidence\$World-settings2";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
+$base='G:\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe=Join-Path $base 'app\GTBox.exe';$root=Join-Path $base ("worlds\$World");$data=Join-Path $root 'data';$homeDir=Join-Path $root 'home';$ev=Join-Path $base "evidence\$World-settings2";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
 $script:app=$null
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath (Join-Path $ev 'events.log') -Value $l -Encoding UTF8;Write-Host $l}
 function Shot($name){try{$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height;$g=[System.Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Left,$b.Top,0,0,$b.Size);$bmp.Save((Join-Path $ev $name),[System.Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$bmp.Dispose()}catch{}}

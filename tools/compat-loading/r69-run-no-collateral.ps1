@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
-param([string]$OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r69-cancel-no-collateral',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe')
+param([string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r69-cancel-no-collateral',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe')
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 $evDir=Join-Path $OutRoot 'evidence\Electron-NoCollateral'
 $work=Join-Path $OutRoot 'work\Electron-NoCollateral'; $ud=Join-Path $work 'userdata-9446'
 if(Test-Path $work){ Remove-Item -LiteralPath $work -Recurse -Force }; if(Test-Path $evDir){ Remove-Item -LiteralPath $evDir -Recurse -Force }; [void](New-Item -ItemType Directory -Force -Path $ud,$evDir)
@@ -12,7 +12,7 @@ function AddCheck([string]$id,[bool]$ok,[string]$detail){ [void]$checks.Add("$id
 function WriteSmall([string]$name,[string]$text){ [IO.File]::WriteAllText((Join-Path $evDir $name),$text,(New-Object System.Text.UTF8Encoding($false))) }
 function Get-OurList($c){ $list=@(); foreach($p in @(Get-Process -Name $c.procName -ErrorAction SilentlyContinue)){ try{ if($p.Path -and ([IO.Path]::GetFullPath($p.Path)).StartsWith($c.gameRoot.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase)){ $list+=$p } }catch{} }; return $list }
 function Wait-TopWindow([int]$PidValue,[int]$Sec=40){ $sw=[Diagnostics.Stopwatch]::StartNew(); while($sw.Elapsed.TotalSeconds -lt $Sec){ $ws=@([CompatAspect.WinAspect]::AllOfPid($PidValue) | Where-Object { $_.visible -and $_.topLevel -and $_.rect[2] -gt 150 -and $_.rect[3] -gt 100 } | Sort-Object @{Expression={$_.rect[2]*$_.rect[3]};Descending=$true}); if($ws.Count -gt 0){ return $ws[0] }; Start-Sleep -Milliseconds 180 }; return $null }
-Add-Type -TypeDefinition ([IO.File]::ReadAllText('H:\File\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
+Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
 function Cdp-Eval69($Port,$Expr,$Listen=1100){ try{ $raw=(Invoke-WebRequest -Uri "http://127.0.0.1:$Port/json/list" -UseBasicParsing -TimeoutSec 3).Content; $targets=$raw|ConvertFrom-Json; $page=@($targets|Where-Object{$_.type -eq 'page' -and $_.webSocketDebuggerUrl}|Select-Object -First 1); if($page.Count -eq 0){ return 'CDP_ERR:no page target' }; $q=ConvertTo-Json -InputObject ([string]$Expr) -Compress; $msg='{"id":1,"method":"Runtime.evaluate","params":{"expression":'+$q+',"returnByValue":true,"awaitPromise":false}}'; $r=[ElectronProbe.Cdp2]::Exchange([string]$page[0].webSocketDebuggerUrl,[string[]]@($msg),$Listen); foreach($line in ($r -split "`n")){ if($line -match '"id"\s*:\s*1\b'){ try{ $o=$line|ConvertFrom-Json; if($o.result.result.value -ne $null){ return [string]$o.result.result.value } }catch{} } }; return 'CDP_ERR:no response' }catch{ return 'CDP_ERR:'+$_.Exception.Message } }
 $exprCdp='(function(){try{var g=window.__gtbox||null;var d=(typeof window.__gtboxDict!=="undefined")?window.__gtboxDict:null;var n=0;if(d){try{n=Array.isArray(d)?d.length:Object.keys(d).length}catch(e){n=-1}}return JSON.stringify({hasGtbox:typeof window.__gtbox,statsFn:typeof window.__gtboxStats,enabled:g?g.enabled:null,installed:g?(g.installed===true):null,hits:g?g.hits:null,dictType:typeof d,dictSize:n,title:document.title});}catch(e){return "ERR:"+e;}})()'
 $root=0; $pre=@(); $post=@(); $finalAll=@(); $r46rc=-1; $r46Status=''; $r46Trigger=@{}; $r46After=@{}; $cdpPre=''; $cdpPost=''; $pidsBeforeH=@(Get-Process -Name GTBox,UTW_Gothic-Win64-Shipping,Game,'Sunmeadow Ranch' -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Name)#$($_.Id)" })
@@ -26,7 +26,7 @@ try{
  $preOk=($root -gt 0 -and $w.visible -and $w.title -eq 'Sunmeadow Ranch' -and $pageUrl -match '^app://' -and $pageTitle -eq 'Sunmeadow Ranch' -and $pre.Count -ge 2)
  AddCheck 'prelaunch-independent-Sunmeadow-9446-window-visible-page-app-pids' $preOk $preTxt
  # B) run R46 Cancel early using real UTW; it must not touch pre-existing Electron
- $r46='H:\File\DeepSeek\gtbox-audit-20261224\r46-multiengine\run-multiengine-r46.ps1'; $console=Join-Path $OutRoot 'run-r69-console.txt'
+ $r46='G:\DeepSeek\gtbox-audit-20261224\r46-multiengine\run-multiengine-r46.ps1'; $console=Join-Path $OutRoot 'run-r69-console.txt'
  & powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File $r46 -HostExe $HostExe -Mode Cancel -Engine UTW -Round 69 -CancelTiming early -CancelVia button -StartupTimeoutMs 60000 -OutRoot $OutRoot *> $console; $r46rc=$LASTEXITCODE; AddEvt "B R46 Cancel early UTW finished rc=$r46rc"
  $r46sumPath=Join-Path $OutRoot 'evidence\Cancel-UTW-early-r69\summary.json'; if(Test-Path $r46sumPath){ $r46s=Get-Content $r46sumPath -Raw -Encoding UTF8 | ConvertFrom-Json; $r46Status=[string]$r46s.status; $r46Trigger=$r46s.trigger; $r46After=$r46s.afterCancel; AddEvt "R46 result status=$r46Status triggerMs=$($r46Trigger.ms) stage=$($r46Trigger.stage) progress=$($r46Trigger.progress) cancelMethod=$($r46s.cancelAction) loaderGoneMs=$($r46After.loaderGoneMs) gameGoneMs=$($r46After.gameGoneMs) residual=[$(@($r46After.residualGamePids)-join ',')] hostOnScreenEver=$($r46After.hostOnScreenEver) overlay=$($r46After.overlayVisible) mainAlive=$($r46After.mainAlive) mainForeground=$($r46After.mainForeground) mainForegroundMs=$($r46After.mainForegroundMs)" } else { AddEvt 'R46 summary missing' }
  # C) verify pre-existing Electron untouched AFTER UTW cancel/H cleanup

@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 param(
- [string]$OutRoot='H:\File\DeepSeek\gtbox-audit-20261224\r50-dynamic-res',
+ [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r50-dynamic-res',
  [ValidateSet('WOLF','UTW')][string]$Engine='WOLF',
  [int]$NewClientWidth=1280,
  [int]$NewClientHeight=720,

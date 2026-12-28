@@ -1,8 +1,8 @@
 ﻿#requires -Version 5.1
 $ErrorActionPreference='Stop'
-. 'H:\File\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
-$root='H:\File\DeepSeek\gtbox-audit-20261224\r110-sunmeadow-english';$data="$root\data";$homeDir="$root\home";$ev="$root\library";$hostExe='H:\Game\Other\GTBox\GTBox.exe'
-Add-Type -TypeDefinition ([IO.File]::ReadAllText('H:\File\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
+. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+$root='G:\DeepSeek\gtbox-audit-20261224\r110-sunmeadow-english';$data="$root\data";$homeDir="$root\home";$ev="$root\library";$hostExe='H:\Game\Other\GTBox\GTBox.exe'
+Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath "$ev\events.log" -Value $l -Encoding UTF8;Write-Host $l}
 function Names($els){return @($els|Where-Object{$_.name -and -not $_.offscreen}|ForEach-Object{[string]$_.name})}
 function RealClickEl($hwnd,$el){[void][CompatTriage.WinProbe]::ActivateWindow([IntPtr][long]$hwnd);Start-Sleep -Milliseconds 180;[CompatTriage.WinProbe]::RealClick([int]($el.left+$el.width/2),[int]($el.top+$el.height/2))}

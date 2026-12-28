@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 param([int]$Port=9444)
 $ErrorActionPreference='Stop'
-$root='H:\File\DeepSeek\gtbox-audit-20261224\r113-canvas-probe'; $ev="$root\library"; $hook=[IO.File]::ReadAllText("$root\probe-hook.js",[Text.Encoding]::UTF8)
+$root='G:\DeepSeek\gtbox-audit-20261224\r113-canvas-probe'; $ev="$root\library"; $hook=[IO.File]::ReadAllText("$root\probe-hook.js",[Text.Encoding]::UTF8)
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath "$ev\events.log" -Value $l -Encoding UTF8;Write-Host $l}
 $ver=(Invoke-WebRequest -Uri "http://127.0.0.1:$Port/json/version" -UseBasicParsing -TimeoutSec 4).Content|ConvertFrom-Json
 $tgt=@(((Invoke-WebRequest -Uri "http://127.0.0.1:$Port/json/list" -UseBasicParsing -TimeoutSec 4).Content|ConvertFrom-Json))[0]

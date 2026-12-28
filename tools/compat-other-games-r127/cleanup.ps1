@@ -4,7 +4,7 @@ param(
 
 # Kills ONLY processes whose ExecutablePath equals this round's unique audit copy exe.
 $ErrorActionPreference = 'Stop'
-$audit = 'H:\File\DeepSeek\gtbox-audit-20261224\r127-mz-cdp'
+$audit = 'G:\DeepSeek\gtbox-audit-20261224\r127-mz-cdp'
 $rec = Get-Content -LiteralPath (Join-Path $audit "logs\$Sample-launch.json") -Raw | ConvertFrom-Json
 $ownExe = $rec.exePath
 if ($ownExe -notlike "$audit\copies\*") { throw "refusing cleanup: executable is not this round's audit copy: $ownExe" }

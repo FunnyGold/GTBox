@@ -6,9 +6,9 @@ R38-B 真实 H1.87.53 统一导入 E2E：真实 OpenFileDialog(Win32/SendKeys)�
 #>
 param(
  [string]$HExe='H:\Game\Other\GTBox\GTBox.exe',
- [string]$DataDir='H:\File\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\data-B-fixture',
- [string]$PlanFile='H:\File\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\inputs\import-plan.json',
- [string]$Evidence='H:\File\DeepSeek\GTBox\tools\compat-ui-transfer\e2e-r38\evidence\import-b1',
+ [string]$DataDir='G:\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\data-B-fixture',
+ [string]$PlanFile='G:\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\inputs\import-plan.json',
+ [string]$Evidence='G:\DeepSeek\GTBox\tools\compat-ui-transfer\e2e-r38\evidence\import-b1',
  [string[]]$Cases=@('csv','jsonl','json','splitWhole','splitSingle','corruptZip','unknownZip','assetpack'),
  [string]$SummaryName='import-summary.json',
  [int]$StartupWaitMs=4000

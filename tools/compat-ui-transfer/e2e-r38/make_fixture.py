@@ -9,7 +9,7 @@ data = os.path.abspath(sys.argv[1])
 assert os.path.isdir(data)
 GID = '6491e4d96d1e22c555b4f48249b057c3'
 proj_path = os.path.join(data, 'projects', GID + '.project.json')
-tpl_proj = r'H:\File\DeepSeek\gtbox-library-test\data-wiring-visual\projects\6491e4d96d1e22c555b4f48249b057c3.project.json'
+tpl_proj = r'G:\DeepSeek\gtbox-library-test\data-wiring-visual\projects\6491e4d96d1e22c555b4f48249b057c3.project.json'
 d = json.load(open(tpl_proj, encoding='utf-8-sig'))
 segs = d['Segments']
 def clean(s):
