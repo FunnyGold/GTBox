@@ -51,4 +51,6 @@
 - 上一轮 `RgssFontFix` 真实运行时验证用的是独立字体修复；本次验证的是**作弊脚本内置 fallback** 的运行时路径，且是首次在真实游戏上读取 `/tmp` 诊断日志证明内置 fallback 执行。
 - `RgssCheats` 的备份/标记位于 GTBox 数据目录（`cheats\<gameId>`），不在游戏目录；卸载成功后删除。本次在隔离 `GTBOX_DATA_DIR` 中验证，无游戏目录备份文件。
 - 未做字体像素/OCR 对比；未验证 F8 面板交互；未验证真实加密包；系统字体依赖；不打包字体；仅单机离线自有游戏。
-- H 安装/selftest/安装版 CLI 验收/镜像同步待补记。
+- 从干净 HEAD e2dd6185 重建 publish+setup 成功；H 安装 `1.88.57+e2dd6185af76d7f0d77b31cf3e77b04ffdddc611`（GTBox/CLI 一致）；H release selftest **1764/1764 PASS**（`r230-rgss-cheat-runtime\\h-selftest\\logs\\selftest-20261229-001335.log`，含新增“作弊脚本内置fallback附带诊断日志路径”断言）。
+- 安装版 H CLI 真实 `sayoko` 复验：`cheat --apply --god` exit0（`Scripts=Data\\Scripts.gtbox.rvdata2`，`Scripts.gtbox.rvdata2` 255,897B，原 `Scripts.rvdata2` 哈希不变）→ Popen PID 41084、窗口 `Sayoko ~ The Summer we Wished Upon the Stars ~`（550×445）→ 未单独安装字体修复时日志87B（`h-sayoko-data\\logs\\rgss-font-fix-5a40c9f25950cfa0fbe0c312696b343d.log`）：`font_default_name=VL Gothic,Microsoft YaHei,Noto Sans SC,SimHei,SimSun,Segoe UI Emoji` → `PostMessageW WM_CLOSE` exit0 → `cheat --remove` exit0（`Game.ini 已从备份还原`）→ `iniSame=True scriptsSame=True outExists=False files=4086 fileListSame=True`、隔离 `cheats` 无 `<gameId>` 子目录残留、隔离 APPDATA 0 文件。
+- 本地镜像/dist 同步 1.88.57；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。

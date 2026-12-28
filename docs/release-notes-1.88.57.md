@@ -25,4 +25,6 @@
 - 作弊脚本内置 fallback 只设置 `Font.default_name`；不打包字体，依赖系统字体；旧版已安装的 RGSS 作弊脚本需卸载后重装才有内嵌 fallback。
 - 加密包 RGSS 作弊仍仅合成 v3 自测；真实加密包游戏未测试。
 - RVData2 脚本本身为压缩格式，安装输出原始字节不含明文字符串；是否内置 fallback 由自测解压验证和真实运行时日志双证。
-- H 安装/selftest/安装版 CLI 真实验收/镜像同步待补记。
+- 从干净 HEAD e2dd6185 重建 publish+setup 成功；H 安装 `1.88.57+e2dd6185af76d7f0d77b31cf3e77b04ffdddc611`；H release selftest **1764/1764 PASS**（`r230-rgss-cheat-runtime\\h-selftest\\logs\\selftest-20261229-001335.log`）。
+- 安装版 H CLI 真实 `sayoko` 复验通过：作弊脚本 255,897B；启动 PID 41084、窗口 550×445；日志 87B 同一 fallback 列表；WM_CLOSE exit0；卸载后 `iniSame=True scriptsSame=True outExists=False files=4086 fileListSame=True`、APPDATA 0 文件。
+- 本地镜像/dist 同步 1.88.57；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。
