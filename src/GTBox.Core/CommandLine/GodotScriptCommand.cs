@@ -170,14 +170,14 @@ public static class GodotScriptCommand
         var themeFont = o.ContainsKey("theme-font");
         var (ok, msg) = GodotScriptBridge.Generate(game, overlayText, overlay, mainScene, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, fallbackAll, themeFont);
         Console.WriteLine(msg);
-        if (textMap is not null) Console.WriteLine($"文本映射：{textMap.Count} 条（运行时仅精确替换 Label/Button/LinkButton/CheckBox/CheckButton/OptionButton/RichTextLabel/LineEdit/TextEdit/CodeEdit 的 text，并给替换节点注入 fallback 字体）");
-        if (labelDumpPath is not null) Console.WriteLine($"标签采集：运行时把见到的文本去重写为 JSON 模板（\"原文\":\"原文\"）→ {labelDumpPath}（可直接翻译 value 后作为 --text-map）");
+        if (textMap is not null) Console.WriteLine($"文本映射：{textMap.Count} 条（运行时仅精确替换 Label/Button/LinkButton/CheckBox/CheckButton/OptionButton/RichTextLabel/LineEdit/TextEdit/CodeEdit 的 text，并给替换节点注入 fallback 字体；输入控件编辑态跳过，已映射节点不重复/不链式替换）");
+        if (labelDumpPath is not null) Console.WriteLine($"标签采集：运行时把见到的文本去重写为 JSON 模板（\"原文\":\"原文\"）→ {labelDumpPath}（可直接翻译 value 后作为 --text-map；LineEdit secret=true/编辑态输入控件不采集，输入控件文本>512字符不采集）");
         if (evalCode is not null) Console.WriteLine($"运行时代码：启动约2秒后用 Expression 执行一次；current_scene/node: 目标等待主场景加载（最多至8秒）。（单机离线自有游戏；作弊/修改风险自担）target={evalTarget}，结果写日志 eval_parse/eval_result/eval_execute_error/eval_time_scale");
         if (cheatPanel) Console.WriteLine("F8工具面板：已启用（F8 显示/隐藏；时间速度按钮循环 Engine.time_scale ×1→×2→×4→×8→×0.5；暂停游戏/继续游戏按钮 time_scale=0 恢复保存倍率；日志 cheat_panel_visible/cheat_time_scale/cheat_paused；单机离线自有游戏）");
         if (cheatRules is not null) Console.WriteLine($"自定义规则：{cheatRules.Count} 条按钮（其中 {cheatRules.Count(r => r.Key is not null)} 条带 F1..F7/F9..F12 热键；F8保留面板开关；点击/热键对 target 执行 expr，日志 cheat_rule_hotkey/cheat_rule_start/cheat_rule_result/cheat_rule_error/cheat_rule_time_scale；仅单机离线自有游戏，作弊/修改风险自担）");
         if (autoloadMode) Console.WriteLine($"4.6.x 模式：{GodotScriptBridge.BuildOverrideCfg(scriptPath).Trim()}（--launch 会临时写入并在脚本 marker 出现后删除 override.cfg；原目录已有 override.cfg 时拒绝覆盖）");
         if (fallbackAll) Console.WriteLine("字体 fallback：已启用 --fallback-all（给白名单控件现有字体追加系统 CJK/ExtB/emoji fallback 链，保留原字体与文本；日志 font_fallback_patched=N；仅单机离线）");
-        if (themeFont) Console.WriteLine("主题字体：已启用 --theme-font（ThemeDB.fallback_font + 默认/项目主题 set_default_font(CJK) + RichTextLabel bold/italics/bold_italics 现有槽追加 fallback；日志 theme_font_applied；会改变使用默认主题字体的控件字形/度量，不修显式控件字体；仅单机离线）");
+        if (themeFont) Console.WriteLine("主题字体：已启用 --theme-font（ThemeDB.fallback_font 兜底[可能覆盖游戏原值] + 默认/项目主题 set_default_font(CJK) + RichTextLabel bold/italics/bold_italics 现有槽追加 fallback；日志 theme_font_applied dt_slots/pt_slots；会改变使用默认主题字体的控件字形/度量，不修显式控件字体；仅单机离线）");
         if (!ok) return 1;
         if (!o.ContainsKey("launch")) return 0;
         var (ok2, msg2) = autoloadMode ? GodotScriptBridge.LaunchAutoload(game) : GodotScriptBridge.Launch(game);
@@ -189,16 +189,17 @@ public static class GodotScriptCommand
     {
         Console.WriteLine("用法：godotscript --game <游戏目录或exe> (--check | --generate | --launch) [--overlay-text <文本>] [--no-overlay] [--text-map <JSON>] [--dump-labels <文件>] [--fallback-all] [--theme-font] [--eval-gd <表达式>] [--eval-target <scene|engine|current_scene|autoload:Name|node:Path>] [--cheat-panel] [--cheat-rules <JSON>] [--main-scene <res://...>] [--force]");
         Console.WriteLine("  --generate：在 GTBox 数据目录 data\\godot-script\\<游戏ID>\\gtbox_boot.gd 生成外部启动脚本（不写游戏目录）。");
-        Console.WriteLine("  --launch：生成后用 `exe --script <脚本绝对路径>` 启动；Godot 先加载 autoload，脚本手动加载 application/run/main_scene。");
+        Console.WriteLine("  --launch：生成后启动；4.4.x 用 `exe --script <脚本绝对路径>`（脚本加载主场景）；4.6.x 临时写游戏目录 override.cfg [autoload] 并正常启动 exe（marker 后自动删除 override）；不改 PCK/EXE。");
         Console.WriteLine("  --overlay-text/--no-overlay：最上层中文/ExtB/emoji fallback 诊断标签（默认开，可自定义文本或关闭）；--main-scene 可覆盖主场景路径。");
-        Console.WriteLine("  --text-map <JSON>：{\"原文\":\"译文\"} 精确替换运行时 Label/Button/RichTextLabel/LineEdit/TextEdit/CodeEdit 等文本，并只给被替换节点注入 fallback 字体；每300ms重扫（加载/换页后出现的新文本也会替换）。");
-        Console.WriteLine("  --dump-labels <文件>：运行时每300ms扫描 Label/Button 等 text，去重按 key 排序后把 JSON 模板（\"原文\":\"原文\"）写为 UTF-8 JSON；可翻译后直接作 --text-map。与 --text-map 同时用时跳过映射中的译文值，只采集原文。");
+        Console.WriteLine("  --text-map <JSON>：{\"原文\":\"译文\"} 精确替换运行时 Label/Button/RichTextLabel/LineEdit/TextEdit/CodeEdit 等文本，并只给被替换节点注入 fallback 字体；每300ms重扫（加载/换页后出现的新文本也会替换）；输入控件编辑态(has_focus)跳过；已映射节点不重复/不链式再替换，自映射忽略；RichTextLabel 保留 mono_font 并给它追加 fallback；不处理 placeholder_text/secret 掩码。");
+        Console.WriteLine("  --dump-labels <文件>：运行时每300ms扫描 Label/Button/RichTextLabel/LineEdit/TextEdit/CodeEdit 等 text，去重按 key 排序后把 JSON 模板（\"原文\":\"原文\"）写为 UTF-8 JSON；可翻译后直接作 --text-map。与 --text-map 同时用时跳过映射中的译文值，只采集原文；LineEdit secret=true、正在编辑的输入控件、以及输入控件文本超过512字符时不采集（避免密码/大文本进入标签文件）。");
         Console.WriteLine("  --fallback-all：给白名单控件（Label/Button/RichTextLabel/LineEdit/TextEdit/CodeEdit 等）的现有 Font 追加 fallback（system CJK/ExtB/emoji），保留原字体与原文、不替换节点；日志 font_fallback_patched=N；用于原始文本缺字兜底（仅白名单控件，不是完整原生主题 hook）。");
-        Console.WriteLine("  --theme-font：opt-in 主题级字体替换：ThemeDB.fallback_font + 默认主题/项目主题 set_default_font(CJK) + RichTextLabel bold/italics/bold_italics 现有槽追加 fallback（日志 theme_font_applied）；用于默认主题控件缺字兜底；会全局改变默认控件字形/度量，不修复显式 Latin-only 字体（请配合 --fallback-all）；可单独开关/按游戏灰度；仅单机离线。");
+        Console.WriteLine("  --theme-font：opt-in 主题级字体替换：ThemeDB.fallback_font 兜底(可能覆盖游戏原值) + 默认主题/项目主题 set_default_font(CJK) + RichTextLabel bold/italics/bold_italics 现有槽追加 fallback（日志 theme_font_applied dt_slots/pt_slots）；用于默认主题控件缺字兜底；会全局改变默认控件字形/度量，不修复显式 Latin-only 字体（请配合 --fallback-all）；可单独开关/按游戏灰度；仅单机离线。");
         Console.WriteLine("  --eval-gd <表达式> [--eval-target ...]：启动约2秒后对目标对象执行一次 GDScript Expression（默认 scene=SceneTree；engine=Engine；autoload:Game 约2秒；current_scene/node:/root/... 等主场景加载，最多至8秒）；仅单机离线自有游戏，作弊/修改风险自担；解析/执行错误只记日志不崩。");
         Console.WriteLine("  --cheat-panel：F8 开关的工具面板（时间速度按钮循环 Engine.time_scale ×1/×2/×4/×8/×0.5 + 暂停游戏/继续游戏按钮）；不参与文本映射/标签采集；仅单机离线自有游戏，作弊风险自担。");
         Console.WriteLine("  --cheat-rules <JSON>：最多8条 [{\"label\":\"按钮名\",\"target\":\"engine|scene|current_scene|autoload:Name|node:Path\",\"expr\":\"GDScript表达式\",\"key\":\"F9\"}]；key 可选仅 F1..F7/F9..F12（F8 保留为面板开关，非法即报错；重复键会提示并同时触发）；自动启用F8面板并每个规则加一个按钮，点击或按键（按下沿防连发）执行并写 cheat_rule_hotkey/cheat_rule_* 日志；仅单机离线自有游戏，作弊/修改风险自担。");
         Console.WriteLine("  默认支持：Godot 4.4.x → --script；Godot 4.6.x → 临时 override.cfg [autoload] 指向绝对脚本（4.6.3 实测）；其它版本默认拒绝（--force 仅按 --script 尝试）。4.6.x 不改 PCK/EXE，但启动期间临时写游戏目录 override.cfg，marker 出现后自动删除；已有 override.cfg 拒绝覆盖。");
+        Console.WriteLine("  布尔开关按参数出现即启用（无值）；如需关闭请不要传该参数（例如 --theme-font false 仍会启用）。");
     }
 
     private static (string version, int major, int minor) DetectGodotVersion(GameEntry game)

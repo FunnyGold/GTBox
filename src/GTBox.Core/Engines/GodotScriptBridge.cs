@@ -153,33 +153,35 @@ func _append_fallback(f):
     var id = f.get_instance_id()
     if _patched_fonts.has(id):
         return false
-    _patched_fonts[id] = true
     var arr = f.fallbacks
     if arr.has(fb):
+        _patched_fonts[id] = true
         return false
     arr.append(fb)
     f.fallbacks = arr
+    _patched_fonts[id] = true
     return true
 
 func _apply_theme_font():
     var fb = _ensure_font()
     ThemeDB.fallback_font = fb
     var dt = ThemeDB.get_default_theme()
-    var patched_slots = 0
+    var dt_slots = 0
     if dt != null:
         dt.set_default_font(fb)
         for fk in ["bold_font", "italics_font", "bold_italics_font"]:
             var rf = dt.get_font(fk, "RichTextLabel")
             if rf != null and _append_fallback(rf):
-                patched_slots += 1
+                dt_slots += 1
     var pt = ThemeDB.get_project_theme()
+    var pt_slots = 0
     if pt != null:
         pt.set_default_font(fb)
         for fk in ["bold_font", "italics_font", "bold_italics_font"]:
             var pf = pt.get_font(fk, "RichTextLabel")
             if pf != null and _append_fallback(pf):
-                patched_slots += 1
-    _log_line("theme_font_applied default_theme=" + str(dt != null) + " project_theme=" + str(pt != null) + " rt_slots_patched=" + str(patched_slots))
+                pt_slots += 1
+    _log_line("theme_font_applied default_theme=" + str(dt != null) + " project_theme=" + str(pt != null) + " dt_slots=" + str(dt_slots) + " pt_slots=" + str(pt_slots))
 
 func _apply_text_map():
     if current_scene == null:
@@ -212,16 +214,29 @@ func _apply_text_map():
             var v = node.get("text")
             if v != null:
                 var s = str(v)
-                if s != "" and want_dump and not TEXT_MAP_VALUES.has(s):
-                    _seen_texts[s] = true
-                if want_map and TEXT_MAP.has(s):
-                    node.set("text", TEXT_MAP[s])
-                    if cls == "RichTextLabel":
-                        for fk in ["normal_font", "bold_font", "italics_font", "bold_italics_font", "mono_font"]:
-                            node.add_theme_font_override(fk, _ensure_font())
-                    else:
-                        node.add_theme_font_override("font", _ensure_font())
-                    changed += 1
+                var is_input = cls == "LineEdit" or cls == "TextEdit" or cls == "CodeEdit"
+                var editing_input = is_input and node.has_focus()
+                if s != "" and want_dump and not TEXT_MAP_VALUES.has(s) and not editing_input:
+                    var skip_dump = is_input and s.length() > 512
+                    if cls == "LineEdit" and node.get("secret") == true:
+                        skip_dump = true
+                    if not skip_dump:
+                        _seen_texts[s] = true
+                if want_map and not editing_input and TEXT_MAP.has(s):
+                    var tgt = TEXT_MAP[s]
+                    var already_mapped = node.has_meta("gtbox_mapped_to") and str(node.get_meta("gtbox_mapped_to")) == s
+                    if tgt != s and not already_mapped:
+                        node.set("text", tgt)
+                        node.set_meta("gtbox_mapped_to", tgt)
+                        if cls == "RichTextLabel":
+                            for fk in ["normal_font", "bold_font", "italics_font", "bold_italics_font"]:
+                                node.add_theme_font_override(fk, _ensure_font())
+                            var mf = node.get_theme_font("mono_font")
+                            if mf != null:
+                                _append_fallback(mf)
+                        else:
+                            node.add_theme_font_override("font", _ensure_font())
+                        changed += 1
         for c in node.get_children():
             stack.append(c)
     if changed > 0:
@@ -579,7 +594,9 @@ func _process(_delta):
         var line = lines[1].Trim();
         const string prefix = "GTBoxBoot=\"*";
         if (!line.StartsWith(prefix, StringComparison.Ordinal) || !line.EndsWith("\"", StringComparison.Ordinal)) return false;
-        return line.Length > prefix.Length + 1;
+        if (line.Length <= prefix.Length + 1) return false;
+        var inner = line.Substring(prefix.Length, line.Length - prefix.Length - 1);
+        return inner.Length > 0 && !inner.Contains('"') && !inner.Contains('\r') && !inner.Contains('\n');
     }
 
     /// <summary>Godot 4.6.x：临时写游戏目录 override.cfg [autoload] 指向绝对脚本；等脚本写 marker 后立即删除 override.cfg；原目录若已有 override.cfg 则拒绝覆盖。</summary>
@@ -587,6 +604,8 @@ func _process(_delta):
     {
         var scriptPath = ScriptPath(game);
         if (!File.Exists(scriptPath)) return (false, "还没生成外部脚本，先 --generate。");
+        if (scriptPath.Contains('"') || scriptPath.Contains('\n') || scriptPath.Contains('\r'))
+            return (false, "脚本路径包含引号/换行，无法安全写入 override.cfg：" + scriptPath);
         var overridePath = OverridePath(game);
         var markerPath = MarkerPath(game);
         var staleOwn = false;
@@ -604,8 +623,8 @@ func _process(_delta):
         try
         {
             try { if (File.Exists(markerPath)) File.Delete(markerPath); } catch { }
-            File.WriteAllText(overridePath, BuildOverrideCfg(scriptPath), new UTF8Encoding(false));
             wrote = true;
+            File.WriteAllText(overridePath, BuildOverrideCfg(scriptPath), new UTF8Encoding(false));
             var cmd = new StringBuilder($"\"{game.ExePath}\"");
             var si = new STARTUPINFOW { cb = Marshal.SizeOf<STARTUPINFOW>() };
             var created = CreateProcessW(game.ExePath, cmd, IntPtr.Zero, IntPtr.Zero, false,

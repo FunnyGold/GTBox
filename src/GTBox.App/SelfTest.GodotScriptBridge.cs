@@ -32,7 +32,7 @@ public static partial class SelfTest
                 && mapped.Contains("\"Are you 18 or older?\": \"你已满 18 岁了吗？\",")
                 && mapped.Contains("\"A\\\"B\": \"甲\\\"乙\",")
                 && mapped.Contains("func _apply_text_map():")
-                && mapped.Contains("node.set(\"text\", TEXT_MAP[s])")
+                && mapped.Contains("node.set(\"text\", tgt)")
                 && mapped.Contains("node.add_theme_font_override(\"font\", _ensure_font())")
                 && mapped.Contains("_apply_text_map()")
                 && mapped.Contains("(TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\" or FALLBACK_ALL) and Time.get_ticks_msec()");
@@ -63,7 +63,7 @@ public static partial class SelfTest
                 && dumped.Contains("JSON.stringify(out, \"  \")")
                 && dumped.Contains("labels_dumped=")
                 && dumped.Contains("if (TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\" or FALLBACK_ALL)")
-                && dumped.Contains("if s != \"\" and want_dump and not TEXT_MAP_VALUES.has(s):");
+                && dumped.Contains("if s != \"\" and want_dump and not TEXT_MAP_VALUES.has(s) and not editing_input:");
             Check("G7/G2.3 godotscript标签采集：--dump-labels路径转义/去重排序/JSON模板写出脚本正确",
                 dumpOk, $"dumpLen={dumped.Length} hasDumpConst={dumped.Contains("LABEL_DUMP_PATH")}");
             var evalScript = GodotScriptBridge.BuildBootScript("X", overlay: false, mainSceneOverride: null, textMap: null, labelDumpPath: null,
@@ -161,7 +161,7 @@ public static partial class SelfTest
             var comboOk = comboScript.Contains("const TEXT_MAP_VALUES = {")
                 && comboScript.Contains("\"你已满 18 岁了吗？\": true,")
                 && comboScript.Contains("\"开始之前\": true,")
-                && comboScript.Contains("if s != \"\" and want_dump and not TEXT_MAP_VALUES.has(s):")
+                && comboScript.Contains("if s != \"\" and want_dump and not TEXT_MAP_VALUES.has(s) and not editing_input:")
                 && comboScript.Contains("const TEXT_MAP = {");
             Check("G7/G2.3 godotscript dump+text-map：TEXT_MAP_VALUES译文集合/采集跳过译文只留原文脚本正确",
                 comboOk, $"comboLen={comboScript.Length} hasValues={comboScript.Contains("TEXT_MAP_VALUES.has(s)")}");
@@ -188,6 +188,8 @@ public static partial class SelfTest
                 && !GodotScriptBridge.IsOwnOverrideCfg("[autoload]\nOther=\"*res://x.gd\"\n")
                 && !GodotScriptBridge.IsOwnOverrideCfg("[autoload]\nGTBoxBoot=\"*H:/x.gd\"\n[application]\nconfig/name=\"x\"\n")
                 && !GodotScriptBridge.IsOwnOverrideCfg("[autoload]\nGTBoxBoot=\"*\"\n")
+                && !GodotScriptBridge.IsOwnOverrideCfg("[autoload]\nGTBoxBoot=\"*a\"b\"\n")
+                && !GodotScriptBridge.IsOwnOverrideCfg(ownCfg + "\nother=1\n")
                 && !GodotScriptBridge.IsOwnOverrideCfg("")
                 && !GodotScriptBridge.IsOwnOverrideCfg(null);
             Check("G2.3 godotscript 4.6 override安全：仅识别遗留GTBox override（含空格路径/CRLF），拒绝其它autoload/application/空内容",
@@ -202,6 +204,8 @@ public static partial class SelfTest
                 && fbScript.Contains("if arr.has(fb):")
                 && fbScript.Contains("arr.append(fb)")
                 && fbScript.Contains("f.fallbacks = arr")
+                && fbScript.IndexOf("if f == fb or fb.fallbacks.has(f):", StringComparison.Ordinal) < fbScript.IndexOf("arr.append(fb)", StringComparison.Ordinal)
+                && fbScript.IndexOf("if arr.has(fb):", StringComparison.Ordinal) < fbScript.IndexOf("arr.append(fb)", StringComparison.Ordinal)
                 && fbScript.Contains("var tf = node.get_theme_font(\"font\")")
                 && fbScript.Contains("font_fallback_patched=")
                 && fbScript.Contains("or FALLBACK_ALL) and Time.get_ticks_msec()");
@@ -230,11 +234,39 @@ public static partial class SelfTest
                 && themeScript.Contains("var pt = ThemeDB.get_project_theme()")
                 && themeScript.Contains("pt.set_default_font(fb)")
                 && themeScript.Contains("dt.get_font(fk, \"RichTextLabel\")")
+                && themeScript.Contains("pt.get_font(fk, \"RichTextLabel\")")
                 && themeScript.Contains("theme_font_applied default_theme=")
+                && themeScript.Contains("dt_slots=") && themeScript.Contains("pt_slots=")
                 && themeScript.Contains("if THEME_FONT:")
                 && GodotScriptBridge.BuildBootScript("X", overlay: false).Contains("const THEME_FONT = false");
             Check("G7/G2.3 godotscript --theme-font：ThemeDB fallback/默认+项目主题default_font/RichTextLabel显式槽fallback与开关脚本正确",
                 themeOk, $"themeLen={themeScript.Length}");
+            var autoTheme = GodotScriptBridge.BuildBootScript("X", overlay: false, autoloadMode: true, markerPath: "H:/m.txt", themeFont: true);
+            var readyPos = autoTheme.IndexOf("func _ready():", StringComparison.Ordinal);
+            var themeIfPos = autoTheme.IndexOf("if THEME_FONT:", StringComparison.Ordinal);
+            var themeCallPos = themeIfPos >= 0 ? autoTheme.IndexOf("_apply_theme_font()", themeIfPos, StringComparison.Ordinal) : -1;
+            var themeCombo = GodotScriptBridge.BuildBootScript("X", overlay: false, textMap: new Dictionary<string, string> { ["A"] = "B", ["B"] = "C" }, fallbackAll: true, themeFont: true);
+            var themeComboOk = autoTheme.StartsWith("extends Node")
+                && readyPos >= 0 && themeIfPos > readyPos && themeCallPos > themeIfPos
+                && themeCombo.Contains("const THEME_FONT = true")
+                && themeCombo.Contains("const FALLBACK_ALL = true")
+                && themeCombo.Contains("const TEXT_MAP = {")
+                && themeCombo.Contains("if f == fb or fb.fallbacks.has(f):");
+            Check("G2.3/G7 godotscript autoload+themeFont：_apply_theme_font调用在_ready且三开关组合脚本完整",
+                themeComboOk, $"autoLen={autoTheme.Length} comboLen={themeCombo.Length}");
+            var safetyOk = inputScript.Contains("var is_input = cls == \"LineEdit\" or cls == \"TextEdit\" or cls == \"CodeEdit\"")
+                && inputScript.Contains("var editing_input = is_input and node.has_focus()")
+                && inputScript.Contains("node.get(\"secret\") == true")
+                && inputScript.Contains("s.length() > 512")
+                && inputScript.Contains("want_dump and not TEXT_MAP_VALUES.has(s) and not editing_input")
+                && inputScript.Contains("want_map and not editing_input and TEXT_MAP.has(s)")
+                && inputScript.Contains("node.has_meta(\"gtbox_mapped_to\")")
+                && inputScript.Contains("if tgt != s and not already_mapped:")
+                && inputScript.Contains("node.set_meta(\"gtbox_mapped_to\", tgt)")
+                && inputScript.Contains("var mf = node.get_theme_font(\"mono_font\")")
+                && inputScript.Contains("_append_fallback(mf)");
+            Check("G7/G2.3 godotscript输入控件安全：secret/编辑态/大文本不采集，编辑态跳过替换，已映射不链式，RichTextLabel保留mono_font",
+                safetyOk, $"safetyLen={inputScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
