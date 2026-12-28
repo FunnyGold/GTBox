@@ -1,0 +1,10 @@
+[package]
+name = "gtbox_g1_bootstrap"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "gtbox_g1_bootstrap"
+crate-type = ["cdylib"]
+
+[dependencies]

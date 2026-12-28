@@ -9,8 +9,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GTBox</AssemblyName>
     <RootNamespace>GTBox.App</RootNamespace>
-    <Version>1.88.62</Version>
-    <FileVersion>1.88.62.0</FileVersion>
+    <Version>1.88.63</Version>
+    <FileVersion>1.88.63.0</FileVersion>
     <ApplicationIcon>Assets\gtbox.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Product>GTBox</Product>
@@ -58,6 +58,9 @@
   <ItemGroup>
     <None Include="..\..\native\locale\bin\x64\gtbox_locale_hook.dll" Link="own-locale\x64\gtbox_locale_hook.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\..\native\locale\bin\x86\gtbox_locale_hook.dll" Link="own-locale\x86\gtbox_locale_hook.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- G1 原生 bootstrap（Rust，x64/x86）：供 EarlyInjector 注入后连接 BridgePipeServer 做 HMAC 认证握手。 -->
+    <None Include="..\..\native\g1\bin\x64\gtbox_g1_bootstrap.dll" Link="g1\x64\gtbox_g1_bootstrap.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\native\g1\bin\x86\gtbox_g1_bootstrap.dll" Link="g1\x86\gtbox_g1_bootstrap.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

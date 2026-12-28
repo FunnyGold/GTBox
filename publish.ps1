@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Version = "1.88.62",
+    [string]$Version = "1.88.63",
     [switch]$SkipZip,
     # 仅本地实验：允许脏工作树构建；产物会写入 sourceTreeClean=false，发布脚本必然拒绝。
     [switch]$AllowDirtyBuild
@@ -85,6 +85,16 @@ foreach ($arch in @("x64", "x86")) {
     $hookDst = Join-Path $outDir "own-locale\$arch"
     New-Item -ItemType Directory -Force -Path $hookDst | Out-Null
     Copy-Item -LiteralPath $hookSrc -Destination (Join-Path $hookDst "gtbox_locale_hook.dll") -Force
+}
+
+Write-Host "== 复制自研 G1 原生 bootstrap DLL ==" -ForegroundColor Cyan
+# G1：自研 Rust bootstrap（x64/x86）必须随包落地为松散文件（单文件发布不会把它打进 exe）。
+foreach ($arch in @("x64", "x86")) {
+    $g1Src = Join-Path $root "native\g1\bin\$arch\gtbox_g1_bootstrap.dll"
+    if (-not (Test-Path -LiteralPath $g1Src)) { throw "缺少自研 G1 bootstrap：$g1Src" }
+    $g1Dst = Join-Path $outDir "g1\$arch"
+    New-Item -ItemType Directory -Force -Path $g1Dst | Out-Null
+    Copy-Item -LiteralPath $g1Src -Destination (Join-Path $g1Dst "gtbox_g1_bootstrap.dll") -Force
 }
 
 Write-Host "== 附带文档 ==" -ForegroundColor Cyan

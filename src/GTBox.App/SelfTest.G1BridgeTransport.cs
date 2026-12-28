@@ -2,6 +2,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Security.Cryptography;
 using System.Collections.Generic;
+using System.Text;
 using GTBox.Core.Injection;
 
 namespace GTBox.App;
@@ -38,6 +39,17 @@ public static partial class SelfTest
         Check("G1响应认证：HMAC签名通过、篡改payload/错误token/空MAC拒绝",
             valid && code == BridgeErrorCodes.Ok && tamperedRejected && wrongTokenRejected && emptyMacRejected,
             $"valid={valid} tamper={tamperedRejected} wrong={wrongTokenRejected} empty={emptyMacRejected}");
+        var canonical = BridgeResponseAuth.BuildCanonicalSigningInput(response);
+        var expectedTail = new byte[] { 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 7, 1 };
+        var expectedLength = Encoding.ASCII.GetByteCount("gtbox.bridge.v1.response-auth\0")
+            + (4 + Encoding.UTF8.GetByteCount(token.SessionId))
+            + (4 + Encoding.UTF8.GetByteCount(response.Nonce))
+            + (4 + Encoding.UTF8.GetByteCount(response.Code))
+            + (4 + Encoding.UTF8.GetByteCount(response.Payload))
+            + 13;
+        Check("G1响应认证：规范含4B version+8B seq+1B ok（version不被覆盖）",
+            canonical.Length == expectedLength && canonical[^13..].SequenceEqual(expectedTail),
+            $"len={canonical.Length}/{expectedLength} tail={Convert.ToHexString(canonical[^13..])}");
 
         Task<List<(string Name, bool Ok, string Detail)>> task = Task.Run(async () =>
         {

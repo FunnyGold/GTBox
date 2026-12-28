@@ -23,9 +23,10 @@ public static class BridgeResponseAuth
         WriteUtf8Field(stream, response.Nonce ?? "");
         WriteUtf8Field(stream, response.Code ?? "");
         WriteUtf8Field(stream, response.Payload ?? "");
-        Span<byte> number = stackalloc byte[8];
+        // 4 字节 version + 8 字节 sequence + 1 字节 ok；三者都参与签名，不能被后续写入覆盖。
+        Span<byte> number = stackalloc byte[12];
         BinaryPrimitives.WriteInt32BigEndian(number[..4], response.Version);
-        BinaryPrimitives.WriteInt64BigEndian(number, response.Sequence);
+        BinaryPrimitives.WriteInt64BigEndian(number[4..], response.Sequence);
         stream.Write(number);
         stream.WriteByte(response.Ok ? (byte)1 : (byte)0);
         return stream.ToArray();
