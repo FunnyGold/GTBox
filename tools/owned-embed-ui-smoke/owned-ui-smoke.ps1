@@ -1,10 +1,11 @@
 ﻿param(
-    [ValidateSet('close', 'detach')]
-    [string]$Mode = 'close'
+    [ValidateSet('close', 'detach', 'game-exit')]
+    [string]$Mode = 'close',
+    [string]$AuditDir = 'H:\File\DeepSeek\gtbox-audit-20261224\r208-owned-ui'
 )
 $ErrorActionPreference = 'Stop'
 . 'H:\File\DeepSeek\GTBox\tools\compat-embed\common.ps1'
-$audit = 'H:\File\DeepSeek\gtbox-audit-20261224\r208-owned-ui'
+$audit = $AuditDir
 $root = 'H:\File\DeepSeek\gtbox-compat-20261221\embed'
 $tag = "owned-default-$Mode"
 $dataDir = Join-Path $root "$tag\data"
@@ -68,7 +69,7 @@ try {
         $final.hostGone = [bool]$hostGone
         $final.gameGone = [bool]$gameGone
         $final.ok = [bool]($hostGone -and $gameGone)
-    } else {
+    } elseif ($Mode -eq 'detach') {
         $detachWin = $null
         $detachBtn = $null
         foreach ($w in @([EmbedProbe.NativeProbe]::WindowsOf([int]$p.Id) | Where-Object { $_.visible -and $_.isTopLevel -and $_.rect[2] -gt 100 })) {
@@ -103,6 +104,26 @@ try {
         $final.gameAliveAfterDetach = $aliveAfterDetach
         $final.gameAliveAfterHostClose = $aliveAfterHostClose
         $final.ok = [bool]($hostGone -and (-not $stillChild) -and $aliveAfterDetach -and $aliveAfterHostClose)
+    } else {
+        # game-exit：强制结束游戏进程（模拟游戏自行退出，非零退出码）；宿主应自动关闭并记录 exit 指标
+        $killed = $false
+        try { Stop-Process -Id $gamePid -Force -ErrorAction Stop; $killed = $true } catch { Note ("结束游戏进程失败：" + $_.Exception.Message) }
+        $gameGone = Wait-Until -timeoutSec 15 -cond { -not (Get-Process -Id $gamePid -ErrorAction SilentlyContinue) }
+        $hostGone = Wait-Until -timeoutSec 15 -cond { -not ([EmbedProbe.NativeProbe]::WindowsOf([int]$p.Id) | Where-Object { $_.hwndValue -eq $hostWin.hwndValue -and $_.visible }) }
+        Start-Sleep -Milliseconds 800
+        $metricsPath = Join-Path $dataDir 'logs\embed-metrics.jsonl'
+        $exitMetric = $null
+        if (Test-Path -LiteralPath $metricsPath) {
+            $rows = @(Get-Content -LiteralPath $metricsPath -Encoding UTF8 | ForEach-Object { try { $_ | ConvertFrom-Json } catch { $null } } | Where-Object { $_ -and $_.kind -eq 'exit' })
+            if ($rows.Count -gt 0) { $exitMetric = $rows[-1] }
+        }
+        $exitMetricText = if ($exitMetric) { $exitMetric | ConvertTo-Json -Compress } else { 'null' }
+        Note "game-exit 后 killed=$killed gameGone=$gameGone hostGone=$hostGone exitMetric=$exitMetricText"
+        $final.hostGone = [bool]$hostGone
+        $final.gameGone = [bool]$gameGone
+        $final.killedByTest = [bool]$killed
+        $final.exitMetric = $exitMetric
+        $final.ok = [bool]($killed -and $gameGone -and $hostGone -and $exitMetric -and ($exitMetric.kind -eq 'exit') -and ($exitMetric.exit_code -ne 0) -and (-not $exitMetric.ok))
     }
     $afterFiles = ListGameFiles
     $final.gameDirUnchanged = ([string]::Join("`n", $beforeFiles) -eq [string]::Join("`n", $afterFiles))

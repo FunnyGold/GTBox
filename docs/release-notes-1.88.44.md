@@ -1,0 +1,20 @@
+# GTBox 1.88.44 更新说明（Round73；本地构建，未 push/未 Release）
+
+## G4.3：游戏退出/异常退出线索指标
+- `EmbedMetrics` 新增 `exit` 事件：
+  - 字段 `exit_code`（`EmbedLaunchMetric.ExitCode`）；`TryRecordGameExit(gameId, engineId, exitCode, stage, path)`。
+  - 只在宿主确认“游戏自行退出”（`NativeHostWindow.HandleGameExited`，非用户关闭宿主）时记录；stage=`runtime`（启动完成后）或 `startup`（启动完成前）。
+  - `exit_code=0` → `ok=true`；非零（或读取失败记为 -1）→ `ok=false`，仅作为异常退出/崩溃线索，**不等同于确认崩溃**。
+- 汇总 `EmbedMetricsSummary` 新增 `Exits/ExitOk/ExitNonZero`；`Stops` 只统计 launch/writeback/exit 之外的停止事件；`embed-metrics` 文本/JSON 输出退出汇总与 `[exit]`/`[EXIT-NONZERO]` 行（含 `exit_code`）。
+- `NativeHostWindow.HandleGameExited`：通过 `HasActuallyExited` 确认后记录指标（含 stage），再走原有启动失败或自动关闭宿主逻辑；退出码读取失败时记 -1 并保持原日志 `exit=?`。
+- `SelfTest.EmbedMetrics`：加入正常/非零退出记录与汇总断言（与停止/回写分开计数）；总数 +1 条 Check。
+- `tools/owned-embed-ui-smoke/owned-ui-smoke.ps1`：新增 `game-exit` 模式与 `-AuditDir` 参数；强制结束游戏进程后等待宿主自动关闭，并校验 `embed-metrics.jsonl` 中 `kind=exit`、`exit_code≠0`、`ok=false`。
+
+## 实测（Debug）
+- Debug selftest **1748/1748 PASS**（`r214-game-exit-metrics\selftest-debug\logs\selftest-20261228-164302.log`）。
+- 真实 UI 冒烟与 H 安装版门禁待补记。
+
+## 边界
+- 非零退出码/被强制结束只是异常退出线索，不能区分崩溃、任务管理器结束、系统关机等；不冒充崩溃确认。
+- 只在 `NativeHostWindow.HandleGameExited` 路径记录，不覆盖 harness/其它宿主/`s.Stop(kill)` 主动关闭路径。
+- 仍不含动态覆盖指标；JSONL 不轮转；仅单机离线；未测魔女；仅合成/GoingFlat 测试，未改真实游戏原文件；未 push/Release/签名。证据：`docs/evidence/round214-game-exit-metrics-2026-12-28.md`。

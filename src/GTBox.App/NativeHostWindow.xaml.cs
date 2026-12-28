@@ -1943,17 +1943,26 @@ private void SetActionButtons(bool enabled)
         if (s is null || (sender is not null && !ReferenceEquals(s.Process, sender))) return;
         // 绝不单信 .NET Process.HasExited / Exited 事件（R30/R31 实证过创建卡住时假 True）：必须经 HasActuallyExited 确认真实退出才 handled/Close。
         if (!ConfirmHostGameExit(s.Process, out _)) return;
-        if (_deferReveal && !_startupReady)
+        var exitKnown = false;
+        var exitCode = -1;
+        try { exitCode = s.Process.ExitCode; exitKnown = true; } catch { }
+        var startupExit = _deferReveal && !_startupReady;
+        try
+        {
+            GTBox.Core.Runtime.EmbedMetrics.TryRecordGameExit(s.Game.Id, s.Game.EngineId,
+                exitKnown ? exitCode : -1, startupExit ? "startup" : "runtime");
+        }
+        catch { }
+        if (startupExit)
         {
             _gameExitHandled = true;
             _ = HandleStartupFailureAsync(new InvalidOperationException("游戏在启动完成前退出"));
             return;
         }
         _gameExitHandled = true;
-        var exitCode = "?";
-        try { exitCode = s.Process.ExitCode.ToString(); } catch { }
-        Log("游戏进程已退出（exit=" + exitCode + "），自动关闭宿主并返回 GTBox 主界面。");
-        try { GTBox.Core.Log.Info("宿主自动关闭：游戏进程已退出（exit=" + exitCode + "），自动关闭宿主并返回 GTBox 主界面。"); } catch { }
+        var exitText = exitKnown ? exitCode.ToString() : "?";
+        Log("游戏进程已退出（exit=" + exitText + "），自动关闭宿主并返回 GTBox 主界面。");
+        try { GTBox.Core.Log.Info("宿主自动关闭：游戏进程已退出（exit=" + exitText + "），自动关闭宿主并返回 GTBox 主界面。"); } catch { }
         try { FitTimer.Stop(); _hwndWatch?.Stop(); _rgssMapTimer?.Stop(); } catch { }
         try { Close(); }
         catch (Exception ex) { Log("关闭宿主失败：" + ex.Message); ReturnToOwnerShell(); }

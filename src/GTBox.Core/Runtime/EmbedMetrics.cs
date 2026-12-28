@@ -19,6 +19,7 @@ public sealed record EmbedLaunchMetric
     [JsonPropertyName("files")] public int FilesChanged { get; init; }
     [JsonPropertyName("values")] public int ValuesChanged { get; init; }
     [JsonPropertyName("bytes")] public long BytesWritten { get; init; }
+    [JsonPropertyName("exit_code")] public int ExitCode { get; init; }
     [JsonPropertyName("note")] public string Note { get; init; } = "";
 }
 
@@ -40,14 +41,17 @@ public sealed record EmbedMetricsSummary(
     int WritebackFailed = 0,
     long WritebackFiles = 0,
     long WritebackValues = 0,
-    long WritebackBytes = 0)
+    long WritebackBytes = 0,
+    int Exits = 0,
+    int ExitOk = 0,
+    int ExitNonZero = 0)
 {
     public double SuccessRate => Launches > 0 ? (double)Ok / Launches : 0;
 }
 
 /// <summary>
 /// G4.3 嵌入启动指标存储：best-effort JSONL 追加（失败不抛、不影响启动），读取时跳过坏行，汇总成功/失败/耗时/Owned。
-/// 统计 NativeEmbedSession 启动/停止与翻译回写（writeback）结果；不含动态覆盖/崩溃（后续扩展）。
+/// 统计 NativeEmbedSession 启动/停止、翻译回写（writeback）与游戏自行退出（exit，退出码线索）；不含动态覆盖/崩溃确认。
 /// </summary>
 public static class EmbedMetrics
 {
@@ -124,6 +128,25 @@ public static class EmbedMetrics
         return TryAppend(record, path);
     }
 
+    /// <summary>
+    /// 记录宿主观测到的“游戏自行退出”（不是用户关闭宿主）：exit_code=0 正常；非零仅作异常退出/崩溃线索，不等同于确认崩溃。
+    /// stage 为 runtime（启动完成后）或 startup（启动完成前）。
+    /// </summary>
+    public static bool TryRecordGameExit(string? gameId, string? engineId, int exitCode, string stage = "runtime", string? path = null)
+    {
+        var record = new EmbedLaunchMetric
+        {
+            Kind = "exit",
+            TimestampUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            Ok = exitCode == 0,
+            GameId = CleanText(gameId, 80),
+            EngineId = CleanText(engineId, 40),
+            ExitCode = exitCode,
+            Note = CleanText("stage=" + (stage ?? "") + ";exit=" + exitCode, 200),
+        };
+        return TryAppend(record, path);
+    }
+
     /// <summary>按变更相对路径合计游戏目录内已存在文件的大小（写后大小，用于写盘量近似）；缺失/越界/异常跳过。</summary>
     public static long SumChangedFileBytes(string? rootDir, IEnumerable<string>? relativePaths)
     {
@@ -196,6 +219,7 @@ public static class EmbedMetrics
         if (list.Count == 0) return new EmbedMetricsSummary(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         var launchList = list.Where(IsLaunch).ToList();
         var writebackList = list.Where(IsWriteback).ToList();
+        var exitList = list.Where(IsExit).ToList();
         var stops = list.Count(IsStop);
         var stopKill = list.Count(r => string.Equals(r.Kind, "stop_kill", StringComparison.Ordinal));
         var stopDetach = list.Count(r => string.Equals(r.Kind, "stop_detach", StringComparison.Ordinal));
@@ -209,11 +233,13 @@ public static class EmbedMetrics
         var max = launches > 0 ? launchList.Max(r => Math.Max(0, r.DurationMs)) : 0;
         var last = list.Max(r => r.TimestampUnixMs);
         var writebackOk = writebackList.Count(r => r.Ok);
+        var exitOk = exitList.Count(r => r.Ok);
         return new EmbedMetricsSummary(launches, ok, failed, adopted, owned, Math.Round(avg, 1), max, last, stops, stopKill, stopDetach, stopAdopted,
             writebackList.Count, writebackOk, writebackList.Count - writebackOk,
             writebackList.Sum(r => (long)Math.Max(0, r.FilesChanged)),
             writebackList.Sum(r => (long)Math.Max(0, r.ValuesChanged)),
-            writebackList.Sum(r => Math.Max(0, r.BytesWritten)));
+            writebackList.Sum(r => Math.Max(0, r.BytesWritten)),
+            exitList.Count, exitOk, exitList.Count - exitOk);
     }
 
     public static bool IsLaunch(EmbedLaunchMetric record) =>
@@ -222,7 +248,10 @@ public static class EmbedMetrics
     public static bool IsWriteback(EmbedLaunchMetric record) =>
         string.Equals(record.Kind, "writeback", StringComparison.Ordinal);
 
-    public static bool IsStop(EmbedLaunchMetric record) => !IsLaunch(record) && !IsWriteback(record);
+    public static bool IsExit(EmbedLaunchMetric record) =>
+        string.Equals(record.Kind, "exit", StringComparison.Ordinal);
+
+    public static bool IsStop(EmbedLaunchMetric record) => !IsLaunch(record) && !IsWriteback(record) && !IsExit(record);
 
     private static string CleanText(string? value, int maxChars)
     {

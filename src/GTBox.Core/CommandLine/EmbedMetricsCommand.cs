@@ -53,15 +53,19 @@ public static class EmbedMetricsCommand
             Console.WriteLine($"  停止 {summary.Stops} 次：kill {summary.StopKill}，detach {summary.StopDetach}，adopted {summary.StopAdopted}");
         if (summary.Writebacks > 0)
             Console.WriteLine($"  回写 {summary.Writebacks} 次：成功 {summary.WritebackOk}，失败 {summary.WritebackFailed}；文件 {summary.WritebackFiles} 个，文本 {summary.WritebackValues} 处，变更文件大小合计 {summary.WritebackBytes} 字节");
+        if (summary.Exits > 0)
+            Console.WriteLine($"  游戏自行退出 {summary.Exits} 次：退出码0 {summary.ExitOk}，非零/未知 {summary.ExitNonZero}（退出码线索，不等同崩溃确认）");
         Console.WriteLine($"  最近 {recent.Count} 条：");
         foreach (var r in recent)
         {
             var ts = DateTimeOffset.FromUnixTimeMilliseconds(r.TimestampUnixMs).ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
             var status = EmbedMetrics.IsLaunch(r) ? (r.Ok ? "ok" : "FAIL")
                 : EmbedMetrics.IsWriteback(r) ? (r.Ok ? "writeback" : "WRITE-FAIL")
+                : EmbedMetrics.IsExit(r) ? (r.Ok ? "exit" : "EXIT-NONZERO")
                 : "stop";
             var extra = EmbedMetrics.IsWriteback(r)
                 ? $" files={r.FilesChanged} values={r.ValuesChanged} bytes={r.BytesWritten}"
+                : EmbedMetrics.IsExit(r) ? $" exit_code={r.ExitCode}"
                 : "";
             Console.WriteLine($"  [{status}] {ts} kind={r.Kind} game={r.GameId} engine={r.EngineId} dur={r.DurationMs}ms adopted={r.AdoptedExisting} owned={r.OwnedChildren}{extra} note={r.Note}");
         }
