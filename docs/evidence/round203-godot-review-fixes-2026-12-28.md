@@ -30,8 +30,10 @@
 - `godot.log` 11 行、ERROR 0（仅既有 UID WARNING）；OCR `GTBox 1.88.34组合：中文吉巴` + `故事模式`/`读取进度`。
 - 发现：`pt_slots=0` 表明该项目主题没有 RichTextLabel 显式 bold/italics 槽，之前的 `rt_slots_patched=3` 实为默认主题的 3 个槽；项目主题仅 `set_default_font` 被调用（无错误），其像素级效果未独立对照。
 
-## 4. 最终门禁（待补记）
-- H 1.88.34 安装 / release selftest / 安装版复测 / 镜像同步 待收尾。
+## 4. 最终门禁（已收尾）
+- 从干净 HEAD f0da41f3 重建 publish+setup 成功；H 安装 `1.88.34+f0da41f334addaa822b799f7a4705a0395b0d6da`；H release selftest **1734/1734 PASS**（`r203-godot-review-fixes\h-selftest\logs\selftest-20261228-123515.log`）；Debug selftest **1735/1735 PASS**。
+- 安装版 H 1.88.34 4.6.3 组合复测（`r203-h-18834\run_h_463.py`）：CLI exit0、PID35444、override 测试前不存在/返回时已删/最终不存在；runtime.log `theme_font_applied default_theme=true project_theme=true dt_slots=3 pt_slots=0` / `overlay_added text_len=22` / `text_map_replaced=4` / `font_fallback_patched=1` / `frames=90 current_scene=Title:<Node2D#129050347360>`；`godot.log` 11 行、ERROR 0；OCR `GTBox H1.88.34组合：中文吉` + `故事模式`/`读取进度`；目录哈希一致；按 PID 清理无残留、无 override。
+- 本地镜像/dist 同步 1.88.34；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 5. 边界与诚实声明
 - 密码/编辑态/大文本保护为静态+自测断言；两个真实样本标题页无输入控件节点，未做真实 `LineEdit/TextEdit` 游戏内运行验收。

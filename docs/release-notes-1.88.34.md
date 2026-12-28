@@ -14,3 +14,4 @@
 - 边界：密码/编辑态/大文本保护为静态+自测断言验证（两个真实样本无输入控件节点）；项目主题非空时 `set_default_font` 的效果未独立像素对照（仅日志 `pt_slots=0` 与无错误运行）；`fallback_font` 仍可能覆盖游戏原值；仅单机离线；未测魔女；未改真实 H/APPDATA；新提交未 push/未 Release/未签名。证据：`docs/evidence/round203-godot-review-fixes-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD f0da41f3重建publish+setup成功；H安装`1.88.34+f0da41f334addaa822b799f7a4705a0395b0d6da`；H release selftest **1734/1734 PASS**（含新安全/组合断言；日志r203-godot-review-fixes\h-selftest\logs\selftest-20261228-123515.log）；Debug selftest **1735/1735**；安装版H 1.88.34 4.6.3组合复测通过（dt_slots=3/pt_slots=0、font_fallback_patched=1、无Cyclic/ERROR、OCR overlay+故事模式/读取进度、override已删、目录哈希一致、无残留）；本地镜像/dist同步1.88.34；GitHub保持45d74f8f（新提交未push）；未Release/签名。
