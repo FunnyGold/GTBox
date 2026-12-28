@@ -32,8 +32,9 @@
   - `kill_pid_gone=True`；收尾 `procs_final=none`。
 - 三次运行均 exit 0；无残留 GoingFlat 进程；未修改游戏目录/存档；未触碰真实 APPDATA。
 
-## 3. 最终门禁（待补记）
-- H 1.88.36 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD 0720a43c 重建 publish+setup 成功；H 安装 `1.88.36+0720a43c81d3ab3f66dd98bb697d2fafd32fbb23`；H release selftest **1736/1736 PASS**（`r205-owned-embed\h-selftest\logs\selftest-20261228-134040.log`）；Debug selftest **1737/1737 PASS**。
+- 本地镜像/dist 同步 1.88.36；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与下一步
 - opt-in 默认关闭；真实 UI 嵌入后的窗口重启/关闭/“脱离窗口”按钮点击未自动化验收；harness 只验证 `StartAsync`/`Stop`/`DetachAndRelease` 所有权语义（`DetachOwnedChildren` 与 `ReleaseOwnedForDetach` 同一路径）。

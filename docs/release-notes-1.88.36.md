@@ -13,3 +13,4 @@
 - 边界：默认关闭；真实 UI 嵌入（SetParent 后关闭/脱离按钮点击）未自动化验收（harness 只验证 StartAsync/Stop 所有权/脱离释放）；`OwnedChildrenCount` 只用于诊断；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round205-owned-embed-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 0720a43c重建publish+setup成功；H安装`1.88.36+0720a43c81d3ab3f66dd98bb697d2fafd32fbb23`；H release selftest **1736/1736 PASS**（日志r205-owned-embed\h-selftest\logs\selftest-20261228-134040.log）；Debug selftest **1737/1737**；本地镜像/dist同步1.88.36；GitHub保持45d74f8f（新提交未push）；未Release/签名。
