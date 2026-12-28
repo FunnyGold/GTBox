@@ -51,12 +51,19 @@ public static class EmbedMetricsCommand
         Console.WriteLine($"  启动 {summary.Launches} 次：成功 {summary.Ok}，失败 {summary.Failed}，成功率 {summary.SuccessRate * 100:0.0}%；adopted {summary.Adopted}；OwnedJob 启动 {summary.OwnedLaunches}；平均 {summary.AvgDurationMs:0.0} ms / 最大 {summary.MaxDurationMs} ms");
         if (summary.Stops > 0)
             Console.WriteLine($"  停止 {summary.Stops} 次：kill {summary.StopKill}，detach {summary.StopDetach}，adopted {summary.StopAdopted}");
+        if (summary.Writebacks > 0)
+            Console.WriteLine($"  回写 {summary.Writebacks} 次：成功 {summary.WritebackOk}，失败 {summary.WritebackFailed}；文件 {summary.WritebackFiles} 个，文本 {summary.WritebackValues} 处，变更文件大小合计 {summary.WritebackBytes} 字节");
         Console.WriteLine($"  最近 {recent.Count} 条：");
         foreach (var r in recent)
         {
             var ts = DateTimeOffset.FromUnixTimeMilliseconds(r.TimestampUnixMs).ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
-            var status = EmbedMetrics.IsLaunch(r) ? (r.Ok ? "ok" : "FAIL") : "stop";
-            Console.WriteLine($"  [{status}] {ts} kind={r.Kind} game={r.GameId} engine={r.EngineId} dur={r.DurationMs}ms adopted={r.AdoptedExisting} owned={r.OwnedChildren} note={r.Note}");
+            var status = EmbedMetrics.IsLaunch(r) ? (r.Ok ? "ok" : "FAIL")
+                : EmbedMetrics.IsWriteback(r) ? (r.Ok ? "writeback" : "WRITE-FAIL")
+                : "stop";
+            var extra = EmbedMetrics.IsWriteback(r)
+                ? $" files={r.FilesChanged} values={r.ValuesChanged} bytes={r.BytesWritten}"
+                : "";
+            Console.WriteLine($"  [{status}] {ts} kind={r.Kind} game={r.GameId} engine={r.EngineId} dur={r.DurationMs}ms adopted={r.AdoptedExisting} owned={r.OwnedChildren}{extra} note={r.Note}");
         }
         return 0;
     }

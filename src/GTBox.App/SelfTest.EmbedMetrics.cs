@@ -4,7 +4,7 @@ using GTBox.Core.Runtime;
 
 namespace GTBox.App;
 
-/// <summary>G4.3 嵌入启动指标自测：临时目录 JSONL 追加/读取/坏行忽略/汇总/失败不抛。</summary>
+/// <summary>G4.3 指标自测：启动/停止/回写 JSONL 追加、读取、坏行忽略、汇总与写盘字节测量。</summary>
 public static partial class SelfTest
 {
     private static void TestEmbedMetrics()
@@ -19,23 +19,44 @@ public static partial class SelfTest
             var r3 = EmbedMetrics.TryRecordLaunch(true, "g3", "renpy", 700, true, 0, "adopted", file);
             var r4 = EmbedMetrics.TryRecordStop(false, true, "g1", "godot", 2000, 1, "kill", file);
             var r5 = EmbedMetrics.TryRecordStop(false, false, "g3", "renpy", 3000, 0, "detach", file);
+            var r6 = EmbedMetrics.TryRecordWriteback(true, "g1", "mz", 150, 2, 10, 4096, "apply-cli", file);
+            var r7 = EmbedMetrics.TryRecordWriteback(false, "g2", "renpy", 50, 0, 0, 0, "apply-ui: boom\nline", file);
             File.AppendAllText(file, "{bad json}\n", new UTF8Encoding(false));
             var rows = EmbedMetrics.ReadAll(file);
             var s = EmbedMetrics.Summarize(rows);
-            var ok = r1 && r2 && r3 && r4 && r5 && rows.Count == 5 && s.Launches == 3 && s.Ok == 2 && s.Failed == 1 &&
+            var ok = r1 && r2 && r3 && r4 && r5 && r6 && r7 && rows.Count == 7 &&
+                     s.Launches == 3 && s.Ok == 2 && s.Failed == 1 &&
                      s.Adopted == 1 && s.OwnedLaunches == 1 && s.AvgDurationMs > 700 && s.MaxDurationMs == 1234 &&
                      s.Stops == 2 && s.StopKill == 1 && s.StopDetach == 1 && s.StopAdopted == 0 &&
-                     !rows[1].Note.Contains('\n') && rows[1].Note.Contains("fail line");
-            Check("G4.3 嵌入指标：启动/停止追加、忽略坏行、汇总成功失败adopted/owned/停kill/detach/耗时/note净化", ok,
-                $"rows={rows.Count} avg={s.AvgDurationMs} max={s.MaxDurationMs} stops={s.Stops} kill={s.StopKill} detach={s.StopDetach} note={rows[1].Note}");
+                     s.Writebacks == 2 && s.WritebackOk == 1 && s.WritebackFailed == 1 &&
+                     s.WritebackFiles == 2 && s.WritebackValues == 10 && s.WritebackBytes == 4096 &&
+                     !rows[1].Note.Contains('\n') && rows[1].Note.Contains("fail line") &&
+                     !rows[6].Note.Contains('\n') && rows[6].Note.Contains("apply-ui: boom line") &&
+                     rows[5].FilesChanged == 2 && rows[5].ValuesChanged == 10 && rows[5].BytesWritten == 4096;
+            Check("G4.3 指标：启动/停止/回写追加、忽略坏行、汇总成功失败adopted/owned/停kill/detach/回写files/values/bytes/note净化", ok,
+                $"rows={rows.Count} avg={s.AvgDurationMs} max={s.MaxDurationMs} stops={s.Stops} kill={s.StopKill} detach={s.StopDetach} wb={s.Writebacks} wbOk={s.WritebackOk} wbFail={s.WritebackFailed} bytes={s.WritebackBytes} note={rows[6].Note}");
+
             var missingPath = Path.Combine(dir, "none.jsonl");
             var missing = EmbedMetrics.ReadAll(missingPath);
             var empty = EmbedMetrics.Summarize(missing);
             var badAppend = !EmbedMetrics.TryRecordLaunch(true, "g", "e", 1, false, 0, "x", dir);
-            Check("G4.3 嵌入指标：缺失文件返回空汇总/追加到目录失败返回false不抛",
-                missing.Count == 0 && empty.Launches == 0 && empty.SuccessRate == 0 && badAppend, "empty+append-fail");
+            var badWritebackAppend = !EmbedMetrics.TryRecordWriteback(true, "g", "e", 1, 1, 1, 1, "x", dir);
+            Check("G4.3 指标：缺失文件返回空汇总/追加到目录失败返回false不抛",
+                missing.Count == 0 && empty.Launches == 0 && empty.SuccessRate == 0 && empty.Writebacks == 0 && badAppend && badWritebackAppend,
+                "empty+append-fail");
+
+            var bytesDir = Path.Combine(dir, "bytes");
+            Directory.CreateDirectory(bytesDir);
+            File.WriteAllText(Path.Combine(bytesDir, "a.json"), "12345", new UTF8Encoding(false));
+            File.WriteAllText(Path.Combine(bytesDir, "b.txt"), "1234567", new UTF8Encoding(false));
+            var measured = EmbedMetrics.SumChangedFileBytes(bytesDir, new[] { "a.json", "b.txt", "missing.txt", "" });
+            var measuredNull = EmbedMetrics.SumChangedFileBytes(null, new[] { "a.json" });
+            var measuredMissingRoot = EmbedMetrics.SumChangedFileBytes(Path.Combine(dir, "no-root"), new[] { "a.json" });
+            Check("G4.3 写盘量：仅统计存在文件字节/缺失路径与空根返回0",
+                measured == 12 && measuredNull == 0 && measuredMissingRoot == 0,
+                $"bytes={measured} null={measuredNull} missingRoot={measuredMissingRoot}");
         }
-        catch (Exception ex) { Check("G4.3 嵌入指标自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
+        catch (Exception ex) { Check("G4.3 指标自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
         finally { try { Directory.Delete(dir, true); } catch { } }
     }
 }

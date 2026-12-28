@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Globalization;
 using System.Text;
@@ -5,6 +6,7 @@ using GTBox.Core;
 using GTBox.Core.CommandLine;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
+using GTBox.Core.Runtime;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
 
@@ -541,8 +543,24 @@ public static class Cli
             Console.WriteLine("只回写：" + file);
             project = filtered;
         }
-        var result = adapter.Apply(game, project, new PatchOptions { CreateBackup = !o.ContainsKey("no-backup") },
-            new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
+        var metricStart = Stopwatch.GetTimestamp();
+        PatchResult result;
+        try
+        {
+            result = adapter.Apply(game, project, new PatchOptions { CreateBackup = !o.ContainsKey("no-backup") },
+                new Progress<string>(m => Console.WriteLine("  " + m)), CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            EmbedMetrics.TryRecordWriteback(false, game.Id, game.EngineId, EmbedMetrics.ElapsedMs(metricStart),
+                filesChanged: 0, valuesChanged: 0, bytesWritten: 0,
+                note: "apply-cli: " + ex.GetType().Name + ": " + ex.Message);
+            throw;
+        }
+        EmbedMetrics.TryRecordWriteback(true, game.Id, game.EngineId, EmbedMetrics.ElapsedMs(metricStart),
+            filesChanged: result.FilesChanged, valuesChanged: result.ValuesChanged,
+            bytesWritten: EmbedMetrics.SumChangedFileBytes(game.RootDir, result.ChangedPaths),
+            note: "apply-cli");
         Console.WriteLine(result.Summary);
         foreach (var w in result.Warnings.Take(20)) Console.WriteLine("  ! " + w);
         // Ren'Py：覆盖层没写成/未获允许/部分失败时不能再用 rc=0 假装成功。

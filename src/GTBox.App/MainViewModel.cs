@@ -2910,10 +2910,26 @@ public sealed partial class MainViewModel : INotifyPropertyChanged
             throw new IOException("备份失败：未生成有效回写备份（未改游戏文件）。可在设置切回 game/appdata 或检查数据目录写入权限。");
         }
         // BackupStorageMode=off：manifest.Id 为空，不写 LastPatchBackupId、不把空 Id 当有效备份；写回继续，当前内存回滚快照仍由 adapter/预览保护。
-        var result = await Task.Run(() => adapter.Apply(game, target, new PatchOptions
+        var writebackStart = Stopwatch.GetTimestamp();
+        PatchResult result;
+        try
         {
-            CreateBackup = false, PreparedBackupId = manifest.Id, ApprovedPaths = preview.ChangedPaths
-        }, null, CancellationToken.None));
+            result = await Task.Run(() => adapter.Apply(game, target, new PatchOptions
+            {
+                CreateBackup = false, PreparedBackupId = manifest.Id, ApprovedPaths = preview.ChangedPaths
+            }, null, CancellationToken.None));
+        }
+        catch (Exception ex)
+        {
+            EmbedMetrics.TryRecordWriteback(false, game.Id, game.EngineId, EmbedMetrics.ElapsedMs(writebackStart),
+                filesChanged: 0, valuesChanged: 0, bytesWritten: 0,
+                note: "apply-ui: " + ex.GetType().Name + ": " + ex.Message);
+            throw;
+        }
+        EmbedMetrics.TryRecordWriteback(true, game.Id, game.EngineId, EmbedMetrics.ElapsedMs(writebackStart),
+            filesChanged: result.FilesChanged, valuesChanged: result.ValuesChanged,
+            bytesWritten: EmbedMetrics.SumChangedFileBytes(game.RootDir, result.ChangedPaths),
+            note: "apply-ui");
         if (result.FilesChanged > 0 && !string.IsNullOrWhiteSpace(manifest.Id))
         {
             result.BackupId = manifest.Id;

@@ -16,6 +16,9 @@ public sealed record EmbedLaunchMetric
     [JsonPropertyName("duration_ms")] public long DurationMs { get; init; }
     [JsonPropertyName("adopted")] public bool AdoptedExisting { get; init; }
     [JsonPropertyName("owned")] public int OwnedChildren { get; init; }
+    [JsonPropertyName("files")] public int FilesChanged { get; init; }
+    [JsonPropertyName("values")] public int ValuesChanged { get; init; }
+    [JsonPropertyName("bytes")] public long BytesWritten { get; init; }
     [JsonPropertyName("note")] public string Note { get; init; } = "";
 }
 
@@ -31,14 +34,20 @@ public sealed record EmbedMetricsSummary(
     int Stops,
     int StopKill,
     int StopDetach,
-    int StopAdopted)
+    int StopAdopted,
+    int Writebacks = 0,
+    int WritebackOk = 0,
+    int WritebackFailed = 0,
+    long WritebackFiles = 0,
+    long WritebackValues = 0,
+    long WritebackBytes = 0)
 {
     public double SuccessRate => Launches > 0 ? (double)Ok / Launches : 0;
 }
 
 /// <summary>
 /// G4.3 嵌入启动指标存储：best-effort JSONL 追加（失败不抛、不影响启动），读取时跳过坏行，汇总成功/失败/耗时/Owned。
-/// 仅统计 NativeEmbedSession.StartAsync 的启动结果；不含写盘量/动态覆盖/崩溃（后续扩展）。
+/// 统计 NativeEmbedSession 启动/停止与翻译回写（writeback）结果；不含动态覆盖/崩溃（后续扩展）。
 /// </summary>
 public static class EmbedMetrics
 {
@@ -92,6 +101,52 @@ public static class EmbedMetrics
         return TryAppend(record, path);
     }
 
+    /// <summary>
+    /// 记录一次翻译回写（apply）：files/values 来自 PatchResult；bytes 为变更文件写后大小合计（近似写盘量，由调用方测）。
+    /// 仅记录元数据，不含文件路径/译文内容。
+    /// </summary>
+    public static bool TryRecordWriteback(bool ok, string? gameId, string? engineId, long durationMs,
+        int filesChanged, int valuesChanged, long bytesWritten, string note = "", string? path = null)
+    {
+        var record = new EmbedLaunchMetric
+        {
+            Kind = "writeback",
+            TimestampUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            Ok = ok,
+            GameId = CleanText(gameId, 80),
+            EngineId = CleanText(engineId, 40),
+            DurationMs = Math.Max(0, durationMs),
+            FilesChanged = Math.Max(0, filesChanged),
+            ValuesChanged = Math.Max(0, valuesChanged),
+            BytesWritten = Math.Max(0, bytesWritten),
+            Note = CleanText(note, 200),
+        };
+        return TryAppend(record, path);
+    }
+
+    /// <summary>按变更相对路径合计游戏目录内已存在文件的大小（写后大小，用于写盘量近似）；缺失/越界/异常跳过。</summary>
+    public static long SumChangedFileBytes(string? rootDir, IEnumerable<string>? relativePaths)
+    {
+        if (string.IsNullOrWhiteSpace(rootDir) || relativePaths is null) return 0;
+        long total = 0;
+        try
+        {
+            foreach (var rel in relativePaths)
+            {
+                if (string.IsNullOrWhiteSpace(rel)) continue;
+                try
+                {
+                    var full = Path.IsPathRooted(rel) ? rel : Path.Combine(rootDir, rel);
+                    var info = new FileInfo(full);
+                    if (info.Exists) total += info.Length;
+                }
+                catch { }
+            }
+        }
+        catch { }
+        return total;
+    }
+
     public static bool TryAppend(EmbedLaunchMetric record, string? path = null)
     {
         ArgumentNullException.ThrowIfNull(record);
@@ -140,7 +195,8 @@ public static class EmbedMetrics
         var list = records.Where(r => r is not null).ToList();
         if (list.Count == 0) return new EmbedMetricsSummary(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         var launchList = list.Where(IsLaunch).ToList();
-        var stops = list.Count - launchList.Count;
+        var writebackList = list.Where(IsWriteback).ToList();
+        var stops = list.Count(IsStop);
         var stopKill = list.Count(r => string.Equals(r.Kind, "stop_kill", StringComparison.Ordinal));
         var stopDetach = list.Count(r => string.Equals(r.Kind, "stop_detach", StringComparison.Ordinal));
         var stopAdopted = list.Count(r => string.Equals(r.Kind, "stop_adopted", StringComparison.Ordinal));
@@ -152,11 +208,21 @@ public static class EmbedMetrics
         var avg = launches > 0 ? launchList.Average(r => (double)Math.Max(0, r.DurationMs)) : 0;
         var max = launches > 0 ? launchList.Max(r => Math.Max(0, r.DurationMs)) : 0;
         var last = list.Max(r => r.TimestampUnixMs);
-        return new EmbedMetricsSummary(launches, ok, failed, adopted, owned, Math.Round(avg, 1), max, last, stops, stopKill, stopDetach, stopAdopted);
+        var writebackOk = writebackList.Count(r => r.Ok);
+        return new EmbedMetricsSummary(launches, ok, failed, adopted, owned, Math.Round(avg, 1), max, last, stops, stopKill, stopDetach, stopAdopted,
+            writebackList.Count, writebackOk, writebackList.Count - writebackOk,
+            writebackList.Sum(r => (long)Math.Max(0, r.FilesChanged)),
+            writebackList.Sum(r => (long)Math.Max(0, r.ValuesChanged)),
+            writebackList.Sum(r => Math.Max(0, r.BytesWritten)));
     }
 
     public static bool IsLaunch(EmbedLaunchMetric record) =>
         string.IsNullOrEmpty(record.Kind) || string.Equals(record.Kind, "launch", StringComparison.Ordinal);
+
+    public static bool IsWriteback(EmbedLaunchMetric record) =>
+        string.Equals(record.Kind, "writeback", StringComparison.Ordinal);
+
+    public static bool IsStop(EmbedLaunchMetric record) => !IsLaunch(record) && !IsWriteback(record);
 
     private static string CleanText(string? value, int maxChars)
     {
