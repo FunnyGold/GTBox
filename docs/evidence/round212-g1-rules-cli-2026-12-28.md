@@ -26,8 +26,10 @@
   - `bridge-audit --json --last 2` → summary 同值、recent 2 条、exit0。
   - `bridge-audit --file missing` → `找不到审计文件` exit1。
 
-## 3. 最终门禁（待补记）
-- H 1.88.42 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD 83f3c138 重建 publish+setup 成功；H 安装 `1.88.42+83f3c138399f7feec166f6a4056500f3a786fcc5`（GTBox 与 CLI 一致）；H release selftest **1745/1745 PASS**（`r212-g1-rules-cli\\h-selftest\\logs\\selftest-20261228-160557.log`）；Debug selftest **1746/1746 PASS**；`bridge-selftest` **16/16 PASS**。
+- 安装版 H CLI 复核：`bridge-rules` → `共 1 条命令，启用 1 条` exit0；`bridge-audit` → `记录 9 条：成功 6，失败 3…payload 总字符 198，最大 70` exit0；缺失文件 exit1。
+- 本地镜像/dist 同步 1.88.42；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仍是合成协议：规则/审计仅 bridge-selftest/合成夹具与 CLI 校验；无真实引擎/宿主/UI 接线，不执行真实命令，不修改游戏。

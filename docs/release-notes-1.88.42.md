@@ -19,3 +19,4 @@
 - 边界：仍为**合成协议层**；规则/审计未接真实引擎/宿主/产品 UI，不执行真实命令；审计不含 payload 内容；JSONL 不轮转、无权限/加密；sink 同步执行。仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round212-g1-rules-cli-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 83f3c138重建publish+setup成功；H安装`1.88.42+83f3c138399f7feec166f6a4056500f3a786fcc5`；H release selftest **1745/1745 PASS**（含规则文件加载/审计汇总断言；日志r212-g1-rules-cli\\h-selftest\\logs\\selftest-20261228-160557.log）；Debug selftest **1746/1746**；bridge-selftest **16/16**；安装版H CLI复核bridge-rules/bridge-audit/缺失文件通过；本地镜像/dist同步1.88.42；GitHub保持45d74f8f（新提交未push）；未Release/签名。
