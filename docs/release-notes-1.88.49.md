@@ -17,3 +17,4 @@
 - 边界：离线度量诊断，不渲染/不改游戏；fallback 仅按 cmap/advance 估算，不代表引擎字体链实际渲染（不同字体基线/行高/字形尺寸可能不一致；行高仍用主字体 hhea）；无 kerning/shaping/位图字；未接引擎布局 hook；仅单机离线；未测魔女；未改真实游戏/APPDATA；未 push/Release/签名。证据：`docs/evidence/round219-font-fallback-chain-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 993cd2ca重建publish+setup成功；H安装`1.88.49+993cd2caeb8d5b4e7478fa39d428bfeb604ef760`；H release selftest **1753/1753 PASS**（含fallback链断言；日志r219-font-fallback-chain\\h-selftest\\logs\\selftest-20261228-192219.log）；Debug selftest **1754/1754**；安装版H CLI复核fontlayout fallback链文本/JSON通过；本地镜像/dist同步1.88.49；GitHub保持45d74f8f（新提交未push）；未Release/签名。

@@ -20,8 +20,10 @@
 - 错误：缺失备用字体 `找不到备用字体文件：...` exit1。
 - H 安装/selftest/镜像同步待补记。
 
-## 3. 最终门禁（待补记）
-- H 1.88.49 安装 / release selftest / 安装版 CLI / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD 993cd2ca 重建 publish+setup 成功；H 安装 `1.88.49+993cd2caeb8d5b4e7478fa39d428bfeb604ef760`（GTBox/CLI 一致）；H release selftest **1753/1753 PASS**（`r219-font-fallback-chain\h-selftest\logs\selftest-20261228-192219.log`，含 fallback 链断言 `missing=0 usages=SimHei=32/SimSun-ExtB=3/Segoe UI Emoji=3 width=878.859`）；Debug selftest **1754/1754 PASS**。
+- 安装版 H CLI 复核：`fontlayout --font simhei.ttf --fallback simsunb.ttf --fallback seguiemj.ttf --size 24 --width 400 --height 60` → `字形来源：SimHei=32 / SimSun-ExtB=3 / Segoe UI Emoji=3（已加载 fallback 2 个）`；`3 行；宽 384px，高 82.13px；溢出 X=False，Y=True；建议缩放=0.731；缺字 0`；行宽 `384 / 372 / 122.86`；exit0；JSON `FontUsages`/`FallbackPaths` 正确，exit0。
+- 本地镜像/dist 同步 1.88.49；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 离线度量诊断，不渲染/不改游戏；fallback 仅基于 cmap/advance 估算，不代表引擎实际字体链渲染；不同字体基线/行高/字形尺寸差异未建模（行高只用主字体 hhea）。
