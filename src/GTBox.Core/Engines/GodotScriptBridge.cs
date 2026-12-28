@@ -56,7 +56,7 @@ public static class GodotScriptBridge
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
         string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
         IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false, string? markerPath = null,
-        bool fallbackAll = false)
+        bool fallbackAll = false, bool themeFont = false)
     {
         var template = """
 extends SceneTree
@@ -93,6 +93,7 @@ const EVAL_CODE = "__EVAL_CODE__"
 const CHEAT_PANEL = __CHEAT_PANEL__
 const BOOT_MARKER_PATH = "__BOOT_MARKER_PATH__"
 const FALLBACK_ALL = __FALLBACK_ALL__
+const THEME_FONT = __THEME_FONT__
 
 func _ensure_font():
     if _cjk == null:
@@ -159,6 +160,26 @@ func _append_fallback(f):
     arr.append(fb)
     f.fallbacks = arr
     return true
+
+func _apply_theme_font():
+    var fb = _ensure_font()
+    ThemeDB.fallback_font = fb
+    var dt = ThemeDB.get_default_theme()
+    var patched_slots = 0
+    if dt != null:
+        dt.set_default_font(fb)
+        for fk in ["bold_font", "italics_font", "bold_italics_font"]:
+            var rf = dt.get_font(fk, "RichTextLabel")
+            if rf != null and _append_fallback(rf):
+                patched_slots += 1
+    var pt = ThemeDB.get_project_theme()
+    if pt != null:
+        pt.set_default_font(fb)
+        for fk in ["bold_font", "italics_font", "bold_italics_font"]:
+            var pf = pt.get_font(fk, "RichTextLabel")
+            if pf != null and _append_fallback(pf):
+                patched_slots += 1
+    _log_line("theme_font_applied default_theme=" + str(dt != null) + " project_theme=" + str(pt != null) + " rt_slots_patched=" + str(patched_slots))
 
 func _apply_text_map():
     if current_scene == null:
@@ -391,6 +412,8 @@ func _initialize():
         if mf != null:
             mf.store_string("booted")
             mf.close()
+    if THEME_FONT:
+        _apply_theme_font()
     __OVERLAY_CALL__
     _build_cheat_panel()
 
@@ -486,6 +509,7 @@ func _process(_delta):
             .Replace("__EVAL_CODE__", EscapeGd(evalCode ?? ""))
             .Replace("__CHEAT_PANEL__", cheatPanel ? "true" : "false")
             .Replace("__FALLBACK_ALL__", fallbackAll ? "true" : "false")
+            .Replace("__THEME_FONT__", themeFont ? "true" : "false")
             .Replace("__BOOT_MARKER_PATH__", EscapeGd((markerPath ?? "").Replace('\\', '/')))
             .Replace("__OVERLAY_TEXT__", EscapeGd(overlayText))
             .Replace("__MAIN_SCENE_OVERRIDE__", EscapeGd(mainSceneOverride ?? ""))
@@ -495,14 +519,15 @@ func _process(_delta):
     public static (bool ok, string message) Generate(GameEntry game, string overlayText, bool overlay = true, string? mainSceneOverride = null,
         IReadOnlyDictionary<string, string>? textMap = null, string? labelDumpPath = null,
         string? evalCode = null, string? evalTarget = null, bool cheatPanel = false,
-        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false, bool fallbackAll = false)
+        IReadOnlyList<GodotCheatRule>? cheatRules = null, bool autoloadMode = false, bool fallbackAll = false,
+        bool themeFont = false)
     {
         try
         {
             var path = ScriptPath(game);
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             var marker = autoloadMode ? MarkerPath(game).Replace('\\', '/') : null;
-            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, marker, fallbackAll), new UTF8Encoding(false));
+            File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, marker, fallbackAll, themeFont), new UTF8Encoding(false));
             return (true, (autoloadMode ? "已生成 Godot 4.6.x autoload 脚本（Node；不写游戏目录/PCK/EXE）：" : "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：") + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }

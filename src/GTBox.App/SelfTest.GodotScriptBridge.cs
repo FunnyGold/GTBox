@@ -221,6 +221,20 @@ public static partial class SelfTest
                 && inputScript.Contains("node.add_theme_font_override(\"font\", _ensure_font())");
             Check("G2.3/G7 godotscript LineEdit/TextEdit/CodeEdit支持：白名单/现有font追加fallback/text替换font override脚本正确",
                 inputOk, $"inputLen={inputScript.Length}");
+            var themeScript = GodotScriptBridge.BuildBootScript("X", overlay: false, themeFont: true);
+            var themeOk = themeScript.Contains("const THEME_FONT = true")
+                && themeScript.Contains("func _apply_theme_font():")
+                && themeScript.Contains("ThemeDB.fallback_font = fb")
+                && themeScript.Contains("var dt = ThemeDB.get_default_theme()")
+                && themeScript.Contains("dt.set_default_font(fb)")
+                && themeScript.Contains("var pt = ThemeDB.get_project_theme()")
+                && themeScript.Contains("pt.set_default_font(fb)")
+                && themeScript.Contains("dt.get_font(fk, \"RichTextLabel\")")
+                && themeScript.Contains("theme_font_applied default_theme=")
+                && themeScript.Contains("if THEME_FONT:")
+                && GodotScriptBridge.BuildBootScript("X", overlay: false).Contains("const THEME_FONT = false");
+            Check("G7/G2.3 godotscript --theme-font：ThemeDB fallback/默认+项目主题default_font/RichTextLabel显式槽fallback与开关脚本正确",
+                themeOk, $"themeLen={themeScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }
