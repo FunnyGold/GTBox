@@ -141,6 +141,7 @@ public sealed class NativeEmbedSession : IDisposable
     {
         if (string.IsNullOrWhiteSpace(game.ExePath) || !File.Exists(game.ExePath))
             throw new FileNotFoundException("找不到游戏 exe：" + game.ExePath);
+        var metricStart = Stopwatch.GetTimestamp();
 
         // 每次 StartAsync（含 adopt/日区/普通启动）递增；旧取消清理循环遇到新 launch generation 必须停止，避免误杀新会话接管的旧进程。
         var launchGeneration = Interlocked.Increment(ref _launchGeneration);
@@ -174,6 +175,8 @@ public sealed class NativeEmbedSession : IDisposable
             var adoptedHwnd = PickGameWindow(adopted);
             if (adoptedHwnd == IntPtr.Zero) adoptedHwnd = UsableMainWindowHandle(adopted);
             if (adoptedHwnd == IntPtr.Zero) adoptedHwnd = adopted.MainWindowHandle;
+            EmbedMetrics.TryRecordLaunch(true, game.Id, game.EngineId, EmbedMetrics.ElapsedMs(metricStart),
+                adoptedExisting: true, ownedChildren: 0, note: "adopted");
             return new NativeEmbedSession(game, adopted, adoptedHwnd)
             {
                 LastLaunchSize = launchSize,
@@ -594,17 +597,23 @@ public sealed class NativeEmbedSession : IDisposable
                 if (proc.HasExited && HasActuallyExited(proc, out _)) throw new InvalidOperationException("游戏在初始化期间退出了");
                 if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
             }
+            var ownedSnapshot = SnapshotOwned(launchedOwned);
+            EmbedMetrics.TryRecordLaunch(true, game.Id, game.EngineId, EmbedMetrics.ElapsedMs(metricStart),
+                adoptedExisting: false, ownedChildren: ownedSnapshot.Count, note: "window");
             return new NativeEmbedSession(game, proc, gameHwnd, state,
-                tookOverLauncherChild ? state.RootPid : 0, tookOverLauncherChild, retriedAfterQuickExit, SnapshotOwned(launchedOwned))
+                tookOverLauncherChild ? state.RootPid : 0, tookOverLauncherChild, retriedAfterQuickExit, ownedSnapshot)
             {
                 LastLaunchSize = launchSize,
                 DesignAspect = launchSize.Item2 > 0 ? (double)launchSize.Item1 / launchSize.Item2 : 0
             };
         }
-        catch
+        catch (Exception ex)
         {
             // 失败/超时/取消：清理本会话启动的 root、已接管/已产生的同根子进程（连同各自进程树），不留孤儿；
             // 启动前快照里的既有进程从未进入 state.Owned，不在这里的清理范围内。
+            EmbedMetrics.TryRecordLaunch(false, game.Id, game.EngineId, EmbedMetrics.ElapsedMs(metricStart),
+                adoptedExisting: false, ownedChildren: SnapshotOwned(launchedOwned).Count,
+                note: ex.GetType().Name + ": " + ex.Message);
             CleanupOwnedForFailure(state, proc);
             DisposeOwnedChildren(SnapshotOwned(launchedOwned));
             throw;

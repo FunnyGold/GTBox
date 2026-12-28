@@ -206,6 +206,7 @@ public static partial class SelfTest
         TestG1BridgeTransport();
         TestG1OwnedJob();
         TestG1BridgeChild();
+        TestEmbedMetrics();
         TestFontProbe();
         TestFontFallbackFinder();
         TestRenpyExtbFallback();

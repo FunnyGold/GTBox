@@ -51,6 +51,7 @@ public static class Cli
                 case "godotscript": return GodotScriptCommand.Run(list.Skip(1).ToArray());
                 case "renpyoverlay": return RenpyOverlayCommand.Run(list.Skip(1).ToArray());
                 case "embedcalib": return EmbedCalibCommand.Run(list.Skip(1).ToArray());
+                case "embed-metrics": return EmbedMetricsCommand.Run(list.Skip(1).ToArray());
                 case "clean": return CleanCommand.Run(list.Skip(1).ToArray());
                 case "procscan": return ProcScanCommand.Run(list.Skip(1).ToArray());
                 case "backup": return BackupCommand.Run(list.Skip(1).ToArray());
