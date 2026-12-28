@@ -10,3 +10,4 @@
 - 边界：本轮只有底座能力 + 合成自测，**`NativeEmbedSession`/`NativeHostWindow` 默认启动/嵌入路径未改**；不杀外部进程；未测真实“脱离窗口”UI；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。
 
 ## 最终门禁/安装补记
+- 从干净HEAD ae22e13a重建publish+setup成功；H安装`1.88.35+ae22e13a26a8b889327b1f5348b85c5c8b48f3a4`；H release selftest **1736/1736 PASS**（含SetKillOnClose/DetachAndRelease断言；日志r204-g1-job-detach\h-selftest\logs\selftest-20261228-131914.log）；Debug selftest **1737/1737**；本地镜像/dist同步1.88.35；GitHub保持45d74f8f（新提交未push）；未Release/签名。

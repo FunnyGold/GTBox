@@ -17,8 +17,9 @@
 - 测试进程仅为自有短命 `cmd.exe /d /c ping -n 20 127.0.0.1 > nul`；不依赖网络/游戏/外部进程；不把当前测试进程放入 Job，不按名/PID 清理外部进程；每个测试均在结束时显式 Kill 自己的测试子进程。
 - 首次测试验证 `SetKillOnClose(false)` 后释放 Job 句柄不杀子进程（进程仍存活），确认 Windows 允许清除该标志并生效；随后 `DetachAndRelease` 封装测试通过。
 
-## 3. 最终门禁（待补记）
-- H 1.88.35 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD ae22e13a 重建 publish+setup 成功；H 安装 `1.88.35+ae22e13a26a8b889327b1f5348b85c5c8b48f3a4`；H release selftest **1736/1736 PASS**（`r204-g1-job-detach\h-selftest\logs\selftest-20261228-131914.log`）；Debug selftest **1737/1737 PASS**。
+- 本地镜像/dist 同步 1.88.35；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 下一步（NativeEmbedSession 接线设计）
 - 普通非日区启动（`useLocale=false`）在 opt-in（如 `GTBOX_OWNED_LAUNCH=1`）时 `OwnedChildProcess.TryStartSuspended(psi, ...)`；记录 OwnedChildProcess 到会话字段；失败回退现有 `Process.Start` 路径。
