@@ -32,7 +32,24 @@ public static class BridgeSelfTestCommand
 
     private static async Task<int> RunChildAsync(BridgeSessionToken token)
     {
-        await using var server = new BridgePipeServer(token);
+        var gate = new BridgeSessionGate(token,
+            captureTextHandler: _ => BridgeOperationResult.Success(BridgeTextProtocol.EncodeCaptureResponse(new BridgeTextCaptureResponse
+            {
+                Events = new[]
+                {
+                    new BridgeTextEvent
+                    {
+                        ObjectId = "label:/root/Title", Text = "合成文本 title", Kind = "label", Generation = 1, Sequence = 7,
+                    },
+                },
+                Truncated = false,
+            })),
+            applyTextHandler: req => BridgeOperationResult.Success("{\"applied\":true,\"generation\":" + req.Generation + "}"),
+            commandHandler: req => req.Name == "get_status"
+                ? BridgeOperationResult.Success("{\"status\":\"ok\",\"generation\":1}")
+                : BridgeOperationResult.Failure(BridgeErrorCodes.Forbidden),
+            allowedCommands: new[] { "get_status" });
+        await using var server = new BridgePipeServer(token, gate);
         server.Start();
         Console.WriteLine(server.PipeName);
         await Console.Out.FlushAsync();
@@ -84,9 +101,27 @@ public static class BridgeSelfTestCommand
             results.Add(("跨进程命名管道 ping → pong 且响应HMAC通过", r1.Ok && r1.Code == BridgeErrorCodes.Ok && r1.Payload == "pong", r1.Code));
             var caps = BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Capabilities, "", now, 2);
             var r2 = await client.SendAsync(caps);
-            results.Add(("跨进程 capabilities 仅三项白名单且无eval", r2.Ok && r2.Payload.Contains("\"operations\":[\"ping\",\"capabilities\",\"shutdown\"]") && !r2.Payload.Contains("eval"), r2.Payload));
+            results.Add(("跨进程 capabilities 仅六项白名单且无eval", r2.Ok && r2.Payload.Contains("\"operations\":[\"ping\",\"capabilities\",\"shutdown\",\"capture_text\",\"apply_text\",\"command\"]") && !r2.Payload.Contains("eval"), r2.Payload));
             results.Add(("跨进程子进程身份仍与启动时 OwnedProcessIdentity 匹配", child.StillOwned(out var diag), diag));
-            var sd = BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Shutdown, "", now, 3);
+            var rCapture = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.CaptureText, "{\"max_events\":4}", now, 3));
+            var captureParsed = BridgeTextProtocol.TryParseCaptureResponse(rCapture.Payload, out var captureResp, out var captureCode);
+            results.Add(("跨进程 capture_text 返回签名的合成文本事件", rCapture.Ok && captureParsed && captureResp!.Events.Length == 1 &&
+                captureResp.Events[0].ObjectId == "label:/root/Title" && captureResp.Events[0].Text == "合成文本 title" && captureResp.Events[0].Kind == "label",
+                rCapture.Code + "/" + captureCode));
+            var applyPayload = BridgeTextProtocol.EncodeApplyRequest(new BridgeTextApplyRequest { ObjectId = "label:/root/Title", Text = "译文", Generation = 1 });
+            var rApply = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.ApplyText, applyPayload, now, 4));
+            results.Add(("跨进程 apply_text 返回 applied=true", rApply.Ok && rApply.Payload.Contains("\"applied\":true") && rApply.Payload.Contains("\"generation\":1"), rApply.Payload));
+            var rApplyBad = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.ApplyText, "{\"object_id\":\"\",\"text\":\"x\"}", now, 5));
+            results.Add(("跨进程 apply_text 空 object_id 被 malformed_payload 拒绝", !rApplyBad.Ok && rApplyBad.Code == BridgeErrorCodes.MalformedPayload, rApplyBad.Code));
+            var cmdPayload = BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "get_status" });
+            var rCmd = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Command, cmdPayload, now, 6));
+            results.Add(("跨进程 command 白名单 get_status 成功", rCmd.Ok && rCmd.Payload.Contains("\"status\":\"ok\""), rCmd.Payload));
+            var badCmdPayload = BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "set_time_scale" });
+            var rCmdBad = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Command, badCmdPayload, now, 7));
+            results.Add(("跨进程 command 非白名单 set_time_scale 被 forbidden 拒绝", !rCmdBad.Ok && rCmdBad.Code == BridgeErrorCodes.Forbidden, rCmdBad.Code));
+            var rCmdMalformed = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Command, "{\"name\":\"Bad Name\"}", now, 8));
+            results.Add(("跨进程 command 非法 name 被 malformed_payload 拒绝", !rCmdMalformed.Ok && rCmdMalformed.Code == BridgeErrorCodes.MalformedPayload, rCmdMalformed.Code));
+            var sd = BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Shutdown, "", now, 9);
             var r3 = await client.SendAsync(sd);
             results.Add(("跨进程 shutdown 响应签名通过", r3.Ok && r3.Payload == "shutdown", r3.Code));
             await client.DisposeAsync(); client = null;

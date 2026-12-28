@@ -35,12 +35,15 @@ public static class BridgeAbi
     public const int MaxReplayEntriesLimit = 1_000_000;
 }
 
-/// <summary>首版仅开放只读/无副作用的三种操作；不包含文本写入、内存读写或任意命令执行。</summary>
+/// <summary>G1 v1 操作：基础三种 + 合成 TextBridge/CommandBridge（需处理器与命令白名单，不含任意 eval/内存读写）。</summary>
 public enum BridgeOperation
 {
     Ping,
     Capabilities,
     Shutdown,
+    CaptureText,
+    ApplyText,
+    Command,
 }
 
 public static class BridgeOperations
@@ -48,18 +51,24 @@ public static class BridgeOperations
     public const string Ping = "ping";
     public const string Capabilities = "capabilities";
     public const string Shutdown = "shutdown";
+    public const string CaptureText = "capture_text";
+    public const string ApplyText = "apply_text";
+    public const string Command = "command";
 
     public const string CapabilitiesJson =
-        "{\"protocol\":\"gtbox.bridge.v1\",\"operations\":[\"ping\",\"capabilities\",\"shutdown\"]}";
+        "{\"protocol\":\"gtbox.bridge.v1\",\"operations\":[\"ping\",\"capabilities\",\"shutdown\",\"capture_text\",\"apply_text\",\"command\"],\"text_protocol\":\"gtbox.bridge.v1.text\",\"command_policy\":\"allowlist\"}";
 
     public static IReadOnlyList<string> AllowedWireNames { get; } =
-        Array.AsReadOnly(new[] { Ping, Capabilities, Shutdown });
+        Array.AsReadOnly(new[] { Ping, Capabilities, Shutdown, CaptureText, ApplyText, Command });
 
     public static string ToWire(BridgeOperation operation) => operation switch
     {
         BridgeOperation.Ping => Ping,
         BridgeOperation.Capabilities => Capabilities,
         BridgeOperation.Shutdown => Shutdown,
+        BridgeOperation.CaptureText => CaptureText,
+        BridgeOperation.ApplyText => ApplyText,
+        BridgeOperation.Command => Command,
         _ => throw new ArgumentOutOfRangeException(nameof(operation), operation, "未知桥操作。"),
     };
 
@@ -75,6 +84,15 @@ public static class BridgeOperations
                 return true;
             case Shutdown:
                 operation = BridgeOperation.Shutdown;
+                return true;
+            case CaptureText:
+                operation = BridgeOperation.CaptureText;
+                return true;
+            case ApplyText:
+                operation = BridgeOperation.ApplyText;
+                return true;
+            case Command:
+                operation = BridgeOperation.Command;
                 return true;
             default:
                 operation = default;
@@ -96,6 +114,8 @@ public static class BridgeErrorCodes
     public const string Quota = "quota";
     public const string Shutdown = "shutdown";
     public const string Internal = "internal";
+    public const string MalformedPayload = "malformed_payload";
+    public const string Forbidden = "forbidden";
 }
 
 /// <summary>
@@ -384,12 +404,20 @@ public sealed class BridgeSessionGate
     private readonly Dictionary<string, long> _usedNonces = new(StringComparer.Ordinal);
     private readonly object _sync = new();
     private bool _shutdownRequested;
+    private readonly Func<BridgeTextCaptureRequest, BridgeOperationResult>? _captureTextHandler;
+    private readonly Func<BridgeTextApplyRequest, BridgeOperationResult>? _applyTextHandler;
+    private readonly Func<BridgeCommandRequest, BridgeOperationResult>? _commandHandler;
+    private readonly HashSet<string> _allowedCommands;
 
     public BridgeSessionGate(
         BridgeSessionToken session,
         Func<long>? utcNowMilliseconds = null,
         TimeSpan? maxAge = null,
-        int maxReplayEntries = BridgeAbi.DefaultMaxReplayEntries)
+        int maxReplayEntries = BridgeAbi.DefaultMaxReplayEntries,
+        Func<BridgeTextCaptureRequest, BridgeOperationResult>? captureTextHandler = null,
+        Func<BridgeTextApplyRequest, BridgeOperationResult>? applyTextHandler = null,
+        Func<BridgeCommandRequest, BridgeOperationResult>? commandHandler = null,
+        IReadOnlyCollection<string>? allowedCommands = null)
     {
         ArgumentNullException.ThrowIfNull(session);
         var window = maxAge ?? TimeSpan.FromSeconds(30);
@@ -403,6 +431,19 @@ public sealed class BridgeSessionGate
         _sessionId = session.SessionId;
         _utcNowMilliseconds = utcNowMilliseconds ?? (() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         _maxReplayEntries = maxReplayEntries;
+        _captureTextHandler = captureTextHandler;
+        _applyTextHandler = applyTextHandler;
+        _commandHandler = commandHandler;
+        _allowedCommands = new HashSet<string>(StringComparer.Ordinal);
+        if (allowedCommands is not null)
+        {
+            foreach (var name in allowedCommands)
+            {
+                if (!BridgeTextProtocol.IsValidCommandName(name))
+                    throw new ArgumentException("允许的桥命令名不合法：" + name, nameof(allowedCommands));
+                _allowedCommands.Add(name);
+            }
+        }
     }
 
     public bool ShutdownRequested
@@ -452,10 +493,43 @@ public sealed class BridgeSessionGate
                 case BridgeOperation.Shutdown:
                     _shutdownRequested = true;
                     return Accept(request, BridgeOperations.Shutdown);
+                case BridgeOperation.CaptureText:
+                    if (_captureTextHandler is null) return Reject(request, BridgeErrorCodes.UnsupportedOperation);
+                    if (!BridgeTextProtocol.TryParseCaptureRequest(request.Payload, out var captureReq, out var captureCode))
+                        return Reject(request, captureCode);
+                    try { return Result(request, _captureTextHandler(captureReq!)); }
+                    catch { return Reject(request, BridgeErrorCodes.Internal); }
+                case BridgeOperation.ApplyText:
+                    if (_applyTextHandler is null) return Reject(request, BridgeErrorCodes.UnsupportedOperation);
+                    if (!BridgeTextProtocol.TryParseApplyRequest(request.Payload, out var applyReq, out var applyCode))
+                        return Reject(request, applyCode);
+                    try { return Result(request, _applyTextHandler(applyReq!)); }
+                    catch { return Reject(request, BridgeErrorCodes.Internal); }
+                case BridgeOperation.Command:
+                    if (_commandHandler is null) return Reject(request, BridgeErrorCodes.UnsupportedOperation);
+                    if (!BridgeTextProtocol.TryParseCommandRequest(request.Payload, out var cmdReq, out var cmdCode))
+                        return Reject(request, cmdCode);
+                    if (!_allowedCommands.Contains(cmdReq!.Name)) return Reject(request, BridgeErrorCodes.Forbidden);
+                    try { return Result(request, _commandHandler(cmdReq)); }
+                    catch { return Reject(request, BridgeErrorCodes.Internal); }
                 default:
                     return Reject(request, BridgeErrorCodes.UnsupportedOperation);
             }
         }
+    }
+
+    private BridgeResponse Result(BridgeRequest request, BridgeOperationResult result)
+    {
+        if (!result.Ok)
+        {
+            var code = string.IsNullOrWhiteSpace(result.Code) ? BridgeErrorCodes.Internal : result.Code;
+            if (code.Length > 64 || code.Any(c => !(char.IsLetterOrDigit(c) || c == '_' || c == '.' || c == '-')))
+                code = BridgeErrorCodes.Internal;
+            return Reject(request, code);
+        }
+        var payload = result.Payload ?? "";
+        if (payload.Length > BridgeAbi.MaxPayloadCharacters) return Reject(request, BridgeErrorCodes.TooLarge);
+        return Accept(request, payload);
     }
 
     private void PruneExpiredNonces(long now)

@@ -71,9 +71,12 @@ public static partial class SelfTest
 
         var capsRequest = BridgeRequestAuth.Sign(tokenA, tokenA.SessionId, Nonce(4), "capabilities", "", now, 8);
         var capsResponse = gate.Process(capsRequest);
-        Check("G1 桥闸门：capabilities 仅声明三种允许操作",
+        Check("G1 桥闸门：capabilities 声明六种允许操作（含合成 Text/Command）",
             capsResponse.Ok && capsResponse.Payload == BridgeOperations.CapabilitiesJson &&
-            BridgeOperations.AllowedWireNames.Count == 3 &&
+            BridgeOperations.AllowedWireNames.Count == 6 &&
+            BridgeOperations.TryParseWire("capture_text", out var capOp) && capOp == BridgeOperation.CaptureText &&
+            BridgeOperations.TryParseWire("apply_text", out var appOp) && appOp == BridgeOperation.ApplyText &&
+            BridgeOperations.TryParseWire("command", out var cmdOp) && cmdOp == BridgeOperation.Command &&
             !BridgeOperations.TryParseWire("eval", out _),
             capsResponse.Payload);
 
@@ -82,6 +85,59 @@ public static partial class SelfTest
         Check("G1 桥闸门：即使签名有效，未知操作也拒绝",
             !unknownResponse.Ok && unknownResponse.Code == BridgeErrorCodes.UnsupportedOperation,
             unknownResponse.Code);
+
+        // ── G1 合成 TextBridge/CommandBridge 协议层 ──
+        var textEvent = new BridgeTextEvent
+        {
+            ObjectId = "label:/root/Title", Text = "中文𠮷😀 title", Kind = "label", Generation = 2, Sequence = 3,
+        };
+        var capturePayload = BridgeTextProtocol.EncodeCaptureResponse(new BridgeTextCaptureResponse { Events = new[] { textEvent }, Truncated = false });
+        var captureRoundTrip = BridgeTextProtocol.TryParseCaptureResponse(capturePayload, out var captureResponse, out var captureParseCode);
+        var applyRoundTripPayload = BridgeTextProtocol.EncodeApplyRequest(new BridgeTextApplyRequest { ObjectId = "label:/root/Title", Text = "译文", Generation = 5 });
+        var applyRoundTrip = BridgeTextProtocol.TryParseApplyRequest(applyRoundTripPayload, out var applyParsed, out var applyParseCode);
+        var commandRoundTripPayload = BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "get_status", Args = "{\"x\":1}" });
+        var commandRoundTrip = BridgeTextProtocol.TryParseCommandRequest(commandRoundTripPayload, out var commandParsed, out var commandParseCode);
+        Check("G1 TextBridge/CommandBridge：capture/apply/command 负载编解码往返保留字段",
+            captureRoundTrip && captureResponse!.Events.Length == 1 && captureResponse.Events[0].ObjectId == "label:/root/Title" &&
+            captureResponse.Events[0].Text == "中文𠮷😀 title" && captureResponse.Events[0].Generation == 2 &&
+            applyRoundTrip && applyParsed!.Text == "译文" && applyParsed.Generation == 5 &&
+            commandRoundTrip && commandParsed!.Name == "get_status" && commandParsed.Args == "{\"x\":1}",
+            $"{captureParseCode}/{applyParseCode}/{commandParseCode}");
+
+        var badCaptureUnknown = !BridgeTextProtocol.TryParseCaptureResponse("{\"events\":[],\"extra\":1}", out _, out var bad1) && bad1 == BridgeErrorCodes.MalformedPayload;
+        var badCaptureDup = !BridgeTextProtocol.TryParseCaptureResponse("{\"events\":[],\"events\":[]}", out _, out var bad2) && bad2 == BridgeErrorCodes.MalformedPayload;
+        var badCaptureId = !BridgeTextProtocol.TryParseCaptureResponse("{\"events\":[{\"object_id\":\"\",\"text\":\"x\"}]}", out _, out var bad3) && bad3 == BridgeErrorCodes.MalformedPayload;
+        var badCaptureText = !BridgeTextProtocol.TryParseCaptureResponse("{\"events\":[{\"object_id\":\"a\",\"text\":\"x\\u0000y\"}]}", out _, out var bad4) && bad4 == BridgeErrorCodes.MalformedPayload;
+        var badApply = !BridgeTextProtocol.TryParseApplyRequest("{\"object_id\":\"a\",\"text\":\"x\",\"generation\":-1}", out _, out var bad5) && bad5 == BridgeErrorCodes.MalformedPayload;
+        var badCommand = !BridgeTextProtocol.TryParseCommandRequest("{\"name\":\"Bad Name\"}", out _, out var bad6) && bad6 == BridgeErrorCodes.MalformedPayload;
+        var longArgs = new string('a', BridgeTextAbi.MaxCommandArgsChars + 1);
+        var badCommandArgs = !BridgeTextProtocol.TryParseCommandRequest("{\"name\":\"get_status\",\"args\":\"" + longArgs + "\"}", out _, out var bad7) && bad7 == BridgeErrorCodes.MalformedPayload;
+        var badApplyTooLarge = !BridgeTextProtocol.TryParseApplyRequest("{\"object_id\":\"a\",\"text\":\"" + new string('b', BridgeTextAbi.MaxTextChars + 1) + "\"}", out _, out var bad8) && bad8 == BridgeErrorCodes.MalformedPayload;
+        Check("G1 TextBridge/CommandBridge：未知字段/重复键/空id/NUL/负generation/非法name/超长文本或args全部拒绝",
+            badCaptureUnknown && badCaptureDup && badCaptureId && badCaptureText && badApply && badCommand && badCommandArgs && badApplyTooLarge,
+            $"{bad1}/{bad2}/{bad3}/{bad4}/{bad5}/{bad6}/{bad7}/{bad8}");
+
+        var syntheticGate = new BridgeSessionGate(tokenA, () => now, TimeSpan.FromSeconds(30), 64,
+            captureTextHandler: _ => BridgeOperationResult.Success(BridgeTextProtocol.EncodeCaptureResponse(new BridgeTextCaptureResponse { Events = new[] { textEvent } })),
+            applyTextHandler: req => BridgeOperationResult.Success("{\"applied\":true,\"generation\":" + req.Generation + "}"),
+            commandHandler: req => BridgeOperationResult.Success("{\"status\":\"ok\",\"name\":\"" + req.Name + "\"}"),
+            allowedCommands: new[] { "get_status" });
+        var syntheticCapture = syntheticGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.CaptureText, "{\"max_events\":4}", 1, now, Nonce(20)));
+        var syntheticApply = syntheticGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.ApplyText, applyRoundTripPayload, 2, now, Nonce(21)));
+        var syntheticApplyBad = syntheticGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.ApplyText, "{\"object_id\":\"\",\"text\":\"x\"}", 3, now, Nonce(22)));
+        var syntheticCommand = syntheticGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.Command, commandRoundTripPayload, 4, now, Nonce(23)));
+        var forbiddenCommandPayload = BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "set_time_scale" });
+        var syntheticForbidden = syntheticGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.Command, forbiddenCommandPayload, 5, now, Nonce(24)));
+        var noHandlerGate = new BridgeSessionGate(tokenA, () => now);
+        var noHandlerCapture = noHandlerGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.CaptureText, "", 1, now, Nonce(25)));
+        Check("G1 TextBridge/CommandBridge：Gate 需处理器、负载严格校验、命令白名单拒绝未授权命令",
+            syntheticCapture.Ok && syntheticCapture.Payload.Contains("label:/root/Title") &&
+            syntheticApply.Ok && syntheticApply.Payload.Contains("\"applied\":true") &&
+            !syntheticApplyBad.Ok && syntheticApplyBad.Code == BridgeErrorCodes.MalformedPayload &&
+            syntheticCommand.Ok && syntheticCommand.Payload.Contains("get_status") &&
+            !syntheticForbidden.Ok && syntheticForbidden.Code == BridgeErrorCodes.Forbidden &&
+            !noHandlerCapture.Ok && noHandlerCapture.Code == BridgeErrorCodes.UnsupportedOperation,
+            $"{syntheticCapture.Code}/{syntheticApply.Code}/{syntheticApplyBad.Code}/{syntheticCommand.Code}/{syntheticForbidden.Code}/{noHandlerCapture.Code}");
 
         var staleRequest = BridgeRequestAuth.Sign(tokenA, tokenA.SessionId, Nonce(6), "ping", "", now - 30_001, 10);
         var futureRequest = BridgeRequestAuth.Sign(tokenA, tokenA.SessionId, Nonce(7), "ping", "", now + 30_001, 11);
