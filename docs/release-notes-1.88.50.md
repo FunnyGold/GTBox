@@ -12,5 +12,8 @@
 
 ## 验证
 - Debug selftest **1755/1755 PASS**（`r220-runtime-font-fallback\selftest-debug\logs\selftest-20261228-193658.log`）；Node 注入回归 **41/41 PASS**（M2 Canvas/M3 等无回归）。
-- H 安装/真实 MZ 运行时宿主注入验证/镜像同步待补记。
+- 从干净 HEAD e60bd9df 重建 publish+setup 成功；H 安装 `1.88.50+e60bd9dffcd700aba3f743b0760c2d5c8640ae7c`；H release selftest **1754/1754 PASS**（`r220-runtime-font-fallback\h-selftest\logs\selftest-20261228-194626.log`）。
+- 真实 MZ 运行时宿主注入（隔离数据/APPDATA；MZ 副本含 3 条译文）：宿主 `GTBox · kingdom` 可见→自动注入；`inject` 指标 `{ok:true, engine:"mz", duration_ms:124, hits:0, misses:2, note:"webview;fontFallback=on"}`；`hostGone=True`、`gameDirUnchanged=True`、`diffCount=0`；无残留。
+- H CLI `embed-metrics` 复核：`运行时注入 1 次：成功 1，失败 0；命中 0，漏译 2`；`note=webview;fontFallback=on`；JSON `Injections=1/InjectOk=1/InjectFailed=0`。
+- 本地镜像/dist 同步 1.88.50；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 - 边界：仅 MV/MZ 引擎补丁路径（WebView2/`RuntimeHostWindow`）；不覆盖 DOM 文本替换、Twine/Electron Canvas、Godot/Ren'Py/Unity/RGSS 字体链；系统字体是否含目标字形由用户环境决定；不打包 Noto 字体；未实测 CJK 缺字截图对比（仅通过真实 MZ 回执 `fontFallback=on` + OCR 主界面无回归确认，待补）；仅单机离线；未测魔女；未改真实游戏/APPDATA；未 push/Release/签名。证据：`docs/evidence/round220-runtime-font-fallback-2026-12-28.md`。

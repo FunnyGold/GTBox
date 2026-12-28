@@ -14,10 +14,17 @@
 ## 2. 验证
 - Debug build exit0；Debug selftest **1755/1755 PASS**（`r220-runtime-font-fallback\selftest-debug\logs\selftest-20261228-193658.log`），新断言 `G7/P0-3 MV/MZ 运行时字体 fallback：主字体链追加 CJK/Emoji 回退并暴露回执字段` PASS。
 - Node 注入 JS 回归（`tools/runtime-injection-p0-tests/run-injection-js-tests.mjs`，现有 41 项）：**41/41 PASS**，无 M2/M3 回归。
-- 真实 MZ 运行时宿主注入（`inject-ui-smoke.ps1`，`r127-mz-cdp\copies\kingdom` 副本，隔离数据/APPDATA）、H 安装/selftest/安装版 CLI 待补记。
+### 2.2 真实 MZ 运行时宿主注入（fontFallback=on）
+- 从干净 HEAD e60bd9df 重建 publish+setup 成功；H 安装 `1.88.50+e60bd9dffcd700aba3f743b0760c2d5c8640ae7c`（GTBox/CLI 一致）；H release selftest **1754/1754 PASS**（`r220-runtime-font-fallback\h-selftest\logs\selftest-20261228-194626.log`，含字体 fallback 断言）。
+- 脚本 `r220-runtime-font-fallback\inject-ui-smoke.ps1`（来自 tools；隔离 `GTBOX_DATA_DIR`/`APPDATA`/`LOCALAPPDATA`；MZ 副本 `r127-mz-cdp\copies\kingdom`，`.gtbproj` 含 3 条译文；非真实游戏原目录）。
+- UI：主窗 PID 30896 → `RunModeButton` → `运行 · kingdom` → `以所选方式运行` → 宿主 `GTBox · kingdom` 可见（hwnd 6884494）→ 自动注入。
+- 结果：`ok=True`、`hostFound=True`、`hostGone=True`、`gameDirUnchanged=True`、`diffCount=0`；`injectMetric={"kind":"inject","ok":true,"game":"f848ca69...","engine":"mz","duration_ms":124,"hits":0,"misses":2,"note":"webview;fontFallback=on"}`。
+- 指标文件仅 1 行 inject；安装版 H CLI `embed-metrics`：`运行时注入 1 次：成功 1，失败 0；命中 0，漏译 2`；recent `note=webview;fontFallback=on`；JSON `Injections=1/InjectOk=1/InjectFailed=0/InjectHits=0/InjectMisses=2`。
+- 测后无 GTBox/Game 残留进程。
 
-## 3. 最终门禁（待补记）
-- H 1.88.50 安装 / release selftest / 真实 MZ inject 冒烟（fontFallback=on）/ 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 干净 HEAD e60bd9df 重建 publish+setup 成功；H 安装 `1.88.50+e60bd9dffcd700aba3f743b0760c2d5c8640ae7c`；H release selftest **1754/1754 PASS**；Debug **1755/1755 PASS**；Node 注入 JS 回归 **41/41 PASS**；真实 MZ 运行时宿主 inject 冒烟通过（fontFallback=on、124ms、hits0/misses2、游戏文件未变）。
+- 本地镜像/dist 同步 1.88.50；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仅 MV/MZ 引擎补丁（WebView2 RuntimeHostWindow）；不覆盖 DOM 文本替换、Twine/Electron Canvas、Godot/Ren'Py/Unity/RGSS 字体链。
