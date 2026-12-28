@@ -196,13 +196,16 @@ public static partial class SelfTest
             var fbOk = fbScript.Contains("const FALLBACK_ALL = true")
                 && fbScript.Contains("var _patched_fonts = {}")
                 && fbScript.Contains("func _append_fallback(f):")
+                && fbScript.Contains("var fb = _ensure_font()")
+                && fbScript.Contains("if f == fb or fb.fallbacks.has(f):")
                 && fbScript.Contains("var arr = f.fallbacks")
-                && fbScript.Contains("arr.append(_ensure_font())")
+                && fbScript.Contains("if arr.has(fb):")
+                && fbScript.Contains("arr.append(fb)")
                 && fbScript.Contains("f.fallbacks = arr")
                 && fbScript.Contains("var tf = node.get_theme_font(\"font\")")
                 && fbScript.Contains("font_fallback_patched=")
                 && fbScript.Contains("or FALLBACK_ALL) and Time.get_ticks_msec()");
-            Check("G7/G2.3 godotscript --fallback-all：现有字体fallback追加/去重/日志/扫描条件脚本正确",
+            Check("G7/G2.3 godotscript --fallback-all：现有字体fallback追加/去重/日志/扫描条件正确，且防_cjk自引用/循环与重复fallback",
                 fbOk, $"fbLen={fbScript.Length}");
             var richMap = new Dictionary<string, string> { ["[b]测试[/b]"] = "[b]译文[/b]" };
             var richScript = GodotScriptBridge.BuildBootScript("X", overlay: false, textMap: richMap, fallbackAll: true);
@@ -212,6 +215,12 @@ public static partial class SelfTest
                 && richScript.Contains("node.add_theme_font_override(fk, _ensure_font())");
             Check("G2.3/G7 godotscript RichTextLabel支持：白名单/RichText字体normal..mono fallback与替换override脚本正确",
                 richOk, $"richLen={richScript.Length}");
+            var inputScript = GodotScriptBridge.BuildBootScript("X", overlay: false, textMap: new Dictionary<string, string> { ["Name"] = "名称" }, fallbackAll: true);
+            var inputOk = inputScript.Contains("or cls == \"RichTextLabel\" or cls == \"LineEdit\" or cls == \"TextEdit\" or cls == \"CodeEdit\"")
+                && inputScript.Contains("var tf = node.get_theme_font(\"font\")")
+                && inputScript.Contains("node.add_theme_font_override(\"font\", _ensure_font())");
+            Check("G2.3/G7 godotscript LineEdit/TextEdit/CodeEdit支持：白名单/现有font追加fallback/text替换font override脚本正确",
+                inputOk, $"inputLen={inputScript.Length}");
         }
         catch (Exception ex) { Check("G7/G2.3 godotscript自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

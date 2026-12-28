@@ -146,12 +146,17 @@ func _add_overlay():
 func _append_fallback(f):
     if f == null:
         return false
+    var fb = _ensure_font()
+    if f == fb or fb.fallbacks.has(f):
+        return false
     var id = f.get_instance_id()
     if _patched_fonts.has(id):
         return false
     _patched_fonts[id] = true
     var arr = f.fallbacks
-    arr.append(_ensure_font())
+    if arr.has(fb):
+        return false
+    arr.append(fb)
     f.fallbacks = arr
     return true
 
@@ -170,7 +175,7 @@ func _apply_text_map():
         if _cheat_layer != null and (node == _cheat_layer or _cheat_layer.is_ancestor_of(node)):
             continue
         var cls = node.get_class()
-        if cls == "Label" or cls == "Button" or cls == "LinkButton" or cls == "CheckBox" or cls == "CheckButton" or cls == "OptionButton" or cls == "RichTextLabel":
+        if cls == "Label" or cls == "Button" or cls == "LinkButton" or cls == "CheckBox" or cls == "CheckButton" or cls == "OptionButton" or cls == "RichTextLabel" or cls == "LineEdit" or cls == "TextEdit" or cls == "CodeEdit":
             if FALLBACK_ALL:
                 if cls == "RichTextLabel":
                     for fk in ["normal_font", "bold_font", "italics_font", "bold_italics_font", "mono_font"]:
