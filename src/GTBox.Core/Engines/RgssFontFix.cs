@@ -7,9 +7,10 @@ using GTBox.Core.Storage;
 namespace GTBox.Core.Engines;
 
 /// <summary>
-/// G7 RGSS（XP/VX/VX Ace）字体修复：不改原脚本/原加密包，生成 Data\Scripts.gtboxfont.*（在 Main 前插入 GTBoxFontFix），
-/// 并让 Game.ini 的 Scripts 指向它；Ruby 脚本在启动时把系统 CJK/Emoji 字体追加到 Font.default_name（保留原默认字体在前）。
-/// 仅支持散装 Data\Scripts.*；遇到 Game.rgss* 加密包或已装 RGSS作弊脚本时拒绝并说明，不写任何文件。
+/// G7 RGSS（XP/VX/VX Ace）字体修复：不改原脚本/原脚本条目，生成 Data\Scripts.gtboxfont.*（在 Main 前插入 GTBoxFontFix），
+/// 并让 Game.ini 的 Scripts 指向它；散装脚本直接写新文件，Game.rgss* 加密包则新增条目（原条目字节不变）。
+/// Ruby 脚本在启动时把系统 CJK/Emoji 字体追加到 Font.default_name（保留原默认字体在前）。
+/// 已安装 RgssCheats 时拒绝并说明（二者都改 Scripts 指向）。
 /// </summary>
 public static class RgssFontFix
 {
@@ -42,6 +43,7 @@ public static class RgssFontFix
 
     private static string DataDir(GameEntry g) => Path.Combine(g.RootDir, "Data");
     private static string IniPath(GameEntry g) => Path.Combine(g.RootDir, "Game.ini");
+    private static string ArchivePath(GameEntry g) => Path.Combine(g.RootDir, ArchiveNameFor(g));
     public static string ScriptsOut(GameEntry g) => Path.Combine(DataDir(g), ScriptsOutNameFor(g));
     private static string MarkerDir(GameEntry g) => Path.Combine(AppPaths.DataDir, "fonts", "rgss", g.Id);
     private static string MarkerPath(GameEntry g) => Path.Combine(MarkerDir(g), "install.json");
@@ -64,6 +66,8 @@ public static class RgssFontFix
         public string GameId { get; set; } = "";
         public string PreviousScripts { get; set; } = "";
         public string ScriptsOut { get; set; } = "";
+        public string ArchivePath { get; set; } = "";
+        public string ArchiveEntry { get; set; } = "";
         public long InstalledAt { get; set; }
     }
 
@@ -81,35 +85,51 @@ public static class RgssFontFix
     {
         try
         {
-            if (!File.Exists(MarkerPath(g)) || !File.Exists(ScriptsOut(g)) || !File.Exists(IniPath(g))) return false;
+            if (!File.Exists(MarkerPath(g)) || !File.Exists(IniPath(g))) return false;
             var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
-            return ini.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase);
+            if (!ini.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase)) return false;
+            var marker = TryReadMarker(g);
+            if (marker is null) return false;
+            if (!string.IsNullOrEmpty(marker.ArchiveEntry))
+            {
+                if (string.IsNullOrEmpty(marker.ArchivePath) || !File.Exists(marker.ArchivePath)) return false;
+                return RgssArchive.Read(marker.ArchivePath).Find(marker.ArchiveEntry) is not null;
+            }
+            return File.Exists(ScriptsOut(g));
         }
         catch { return false; }
     }
 
-    /// <summary>只读状态：Scripts 指向、是否加密包、脚本段数、当前是否已安装字体修复。</summary>
+    /// <summary>只读状态：Scripts 指向、是否加密包、有效脚本段数、当前是否已安装字体修复。</summary>
     public static (bool installed, string scriptsValue, int sections, bool archive, string message) Status(GameEntry g)
     {
         if (!Supports(g)) return (false, "", 0, false, "只支持 RPG Maker XP/VX/VX Ace。");
         if (!File.Exists(IniPath(g))) return (false, "", 0, false, "找不到 Game.ini。");
         var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
         var scripts = ReadScriptsValue(ini) ?? ("Data\\" + ScriptsFileName(g));
-        var archive = File.Exists(Path.Combine(g.RootDir, ArchiveNameFor(g)));
+        var archive = File.Exists(ArchivePath(g));
+        var installed = IsInstalled(g);
         var sections = 0;
-        if (!archive)
+        try
         {
-            try
+            if (archive)
+            {
+                var ar = RgssArchive.Read(ArchivePath(g));
+                var marker = TryReadMarker(g);
+                var entry = !string.IsNullOrEmpty(marker?.ArchiveEntry) ? ar.Find(marker!.ArchiveEntry) : null;
+                entry ??= ar.Entries.FirstOrDefault(e => e.Name.EndsWith(ScriptsFileName(g), StringComparison.OrdinalIgnoreCase));
+                if (entry is not null) sections = RgssScripts.Parse(entry.Data).Count;
+            }
+            else
             {
                 var p = Path.Combine(g.RootDir, scripts.Replace('/', '\\'));
                 if (File.Exists(p)) sections = RgssScripts.Parse(File.ReadAllBytes(p)).Count;
             }
-            catch { }
         }
-        var installed = IsInstalled(g);
+        catch { }
         var msg = archive
-            ? "检测到 " + ArchiveNameFor(g) + " 加密脚本包：rgssfont 仅支持散装 Data/Scripts.*，不会改写加密包。"
-            : installed ? "当前：已安装 RGSS 字体修复" : "当前：未安装 RGSS 字体修复";
+            ? (installed ? "当前：已安装 RGSS 字体修复（加密包内新增条目，原脚本条目未改）" : "检测到 " + ArchiveNameFor(g) + " 加密包：可新增 Scripts.gtboxfont 条目（原条目不变）")
+            : (installed ? "当前：已安装 RGSS 字体修复" : "当前：未安装 RGSS 字体修复");
         return (installed, scripts, sections, archive, msg);
     }
 
@@ -119,9 +139,6 @@ public static class RgssFontFix
         {
             if (!Supports(g)) return (false, "只支持 RPG Maker XP/VX/VX Ace。");
             if (!File.Exists(IniPath(g))) return (false, "找不到 Game.ini。");
-            var archivePath = Path.Combine(g.RootDir, ArchiveNameFor(g));
-            if (File.Exists(archivePath))
-                return (false, "检测到加密脚本包 " + ArchiveNameFor(g) + "：rgssfont 仅支持散装 Data/Scripts.*，未改动任何文件。");
             if (IsInstalled(g)) return (true, "RGSS 字体修复已安装（如需更新请先卸载）。");
             if (RgssCheats.IsInstalled(g))
                 return (false, "检测到 RGSS 作弊脚本已安装：请先卸载 RGSS 作弊脚本再安装字体修复（二者都会改写 Game.ini 的 Scripts 指向）。");
@@ -130,50 +147,109 @@ public static class RgssFontFix
             var current = ReadScriptsValue(iniText);
             if (current is not null && current.EndsWith(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
                 return (false, "Game.ini 已指向 " + ScriptsOutNameFor(g) + " 但缺少安装标记；请先 --uninstall 或恢复备份后再安装。");
-            var originalPath = current is null
-                ? Path.Combine(DataDir(g), ScriptsFileName(g))
-                : Path.Combine(g.RootDir, current.Replace('/', '\\'));
-            if (!File.Exists(originalPath))
-                return (false, "找不到 " + originalPath + "（Data 可能被加密或改名）。");
-
-            var raw = File.ReadAllBytes(originalPath);
-            var sections = RgssScripts.Parse(raw);
-            var maxId = sections.Count == 0 ? 0 : sections.Max(s => s.Id);
-            var appended = RgssScripts.InsertBeforeMain(raw, maxId + 1, ScriptName, BuildRubyScript(), Legacy(g));
-            var check = RgssScripts.Parse(appended);
-            if (check.Count != sections.Count + 1 || !check.Any(s => s.Name == ScriptName))
-                return (false, "生成的脚本文件校验失败，已中止（游戏文件未改动）。");
-
-            Directory.CreateDirectory(MarkerDir(g));
-            var outPath = ScriptsOut(g);
-            var marker = new RgssFontMarker
-            {
-                GameId = g.Id,
-                PreviousScripts = current ?? ("Data\\" + ScriptsFileName(g)),
-                ScriptsOut = outPath,
-                InstalledAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
-            };
-            try
-            {
-                EncodingHelper.WriteBytes(outPath, appended);
-                EncodingHelper.WriteText(MarkerPath(g), JsonSerializer.Serialize(marker, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
-                EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, "Data\\" + ScriptsOutNameFor(g))));
-            }
-            catch
-            {
-                try { if (File.Exists(outPath)) File.Delete(outPath); } catch { }
-                try { if (File.Exists(MarkerPath(g))) File.Delete(MarkerPath(g)); } catch { }
-                throw;
-            }
-            var msg = $"已安装 RGSS 字体修复：{ScriptName}（Font.default_name 追加 CJK/Emoji fallback；需重启游戏）";
-            Log.Info(msg + " → " + outPath);
-            return (true, msg);
+            if (File.Exists(ArchivePath(g)))
+                return InstallArchive(g, iniText, current);
+            return InstallLoose(g, iniText, current);
         }
         catch (Exception ex)
         {
             Log.Error("RGSS 字体修复安装失败：" + ex);
             return (false, "安装失败：" + ex.Message);
         }
+    }
+
+    private static (bool ok, string message) InstallLoose(GameEntry g, string iniText, string? current)
+    {
+        var originalPath = current is null
+            ? Path.Combine(DataDir(g), ScriptsFileName(g))
+            : Path.Combine(g.RootDir, current.Replace('/', '\\'));
+        if (!File.Exists(originalPath))
+            return (false, "找不到 " + originalPath + "（Data 可能被加密或改名）。");
+
+        var raw = File.ReadAllBytes(originalPath);
+        var sections = RgssScripts.Parse(raw);
+        var maxId = sections.Count == 0 ? 0 : sections.Max(s => s.Id);
+        var appended = RgssScripts.InsertBeforeMain(raw, maxId + 1, ScriptName, BuildRubyScript(), Legacy(g));
+        var check = RgssScripts.Parse(appended);
+        if (check.Count != sections.Count + 1 || !check.Any(s => s.Name == ScriptName))
+            return (false, "生成的脚本文件校验失败，已中止（游戏文件未改动）。");
+
+        Directory.CreateDirectory(MarkerDir(g));
+        var outPath = ScriptsOut(g);
+        var marker = new RgssFontMarker
+        {
+            GameId = g.Id,
+            PreviousScripts = current ?? ("Data\\" + ScriptsFileName(g)),
+            ScriptsOut = outPath,
+            InstalledAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+        };
+        try
+        {
+            EncodingHelper.WriteBytes(outPath, appended);
+            EncodingHelper.WriteText(MarkerPath(g), JsonSerializer.Serialize(marker, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+            EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, "Data\\" + ScriptsOutNameFor(g))));
+        }
+        catch
+        {
+            try { if (File.Exists(outPath)) File.Delete(outPath); } catch { }
+            try { if (File.Exists(MarkerPath(g))) File.Delete(MarkerPath(g)); } catch { }
+            throw;
+        }
+        var msg = $"已安装 RGSS 字体修复：{ScriptName}（Font.default_name 追加 CJK/Emoji fallback；需重启游戏）";
+        Log.Info(msg + " → " + outPath);
+        return (true, msg);
+    }
+
+    private static (bool ok, string message) InstallArchive(GameEntry g, string iniText, string? current)
+    {
+        var archivePath = ArchivePath(g);
+        var originalArchive = File.ReadAllBytes(archivePath);
+        var archive = RgssArchive.Read(archivePath);
+        var scriptsEntry = archive.Entries.FirstOrDefault(e =>
+            e.Name.EndsWith(ScriptsFileName(g), StringComparison.OrdinalIgnoreCase));
+        if (scriptsEntry is null) return (false, "加密包里找不到 " + ScriptsFileName(g) + "。");
+        var sections = RgssScripts.Parse(scriptsEntry.Data);
+        var maxId = sections.Count == 0 ? 0 : sections.Max(s => s.Id);
+        var modified = RgssScripts.InsertBeforeMain(scriptsEntry.Data, maxId + 1, ScriptName, BuildRubyScript(), Legacy(g));
+        var checkModified = RgssScripts.Parse(modified);
+        if (checkModified.Count != sections.Count + 1 || !checkModified.Any(s => s.Name == ScriptName))
+            return (false, "生成的脚本条目校验失败，已中止（游戏文件未改动）。");
+
+        var dir = Path.GetDirectoryName(scriptsEntry.Name) ?? "Data";
+        var entryName = Path.Combine(dir, ScriptsOutNameFor(g)).Replace('/', '\\');
+        var originalScripts = (byte[])scriptsEntry.Data.Clone();
+        archive.Entries.RemoveAll(e => e.Name.Equals(entryName, StringComparison.OrdinalIgnoreCase));
+        archive.Entries.Add(new RgssArchiveEntry { Name = entryName, Data = modified, DataKey = RgssArchive.DefaultDataKey });
+        var built = archive.Build();
+        var check = RgssArchive.ReadBytes(built);
+        var recheck = check.Find(scriptsEntry.Name);
+        if (check.Find(entryName) is null || recheck is null || !recheck.Data.AsSpan().SequenceEqual(originalScripts))
+            return (false, "生成的加密包校验失败，已中止（游戏文件未改动）。");
+
+        Directory.CreateDirectory(MarkerDir(g));
+        var marker = new RgssFontMarker
+        {
+            GameId = g.Id,
+            PreviousScripts = current ?? ("Data\\" + ScriptsFileName(g)),
+            ArchivePath = archivePath,
+            ArchiveEntry = entryName,
+            InstalledAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
+        };
+        try
+        {
+            EncodingHelper.WriteText(MarkerPath(g), JsonSerializer.Serialize(marker, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
+            EncodingHelper.WriteBytes(archivePath, built);
+            EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, entryName)));
+        }
+        catch
+        {
+            try { File.WriteAllBytes(archivePath, originalArchive); } catch { }
+            try { if (File.Exists(MarkerPath(g))) File.Delete(MarkerPath(g)); } catch { }
+            throw;
+        }
+        var msg = $"已安装 RGSS 字体修复（加密包 v{archive.Version}）：{entryName}（原脚本条目未改；需重启游戏）";
+        Log.Info(msg + " → " + archivePath);
+        return (true, msg);
     }
 
     public static (bool ok, string message) Uninstall(GameEntry g)
@@ -183,6 +259,21 @@ public static class RgssFontFix
             if (!Supports(g)) return (false, "只支持 RPG Maker XP/VX/VX Ace。");
             var marker = TryReadMarker(g);
             var notes = new List<string>();
+            var failed = false;
+            if (!string.IsNullOrEmpty(marker?.ArchiveEntry) && !string.IsNullOrEmpty(marker!.ArchivePath) && File.Exists(marker.ArchivePath))
+            {
+                try
+                {
+                    var archive = RgssArchive.Read(marker.ArchivePath);
+                    var removed = archive.Entries.RemoveAll(e => e.Name.Equals(marker.ArchiveEntry, StringComparison.OrdinalIgnoreCase));
+                    if (removed > 0)
+                    {
+                        EncodingHelper.WriteBytes(marker.ArchivePath, archive.Build());
+                        notes.Add("已从加密包移除 " + marker.ArchiveEntry);
+                    }
+                }
+                catch (Exception ex) { failed = true; notes.Add("加密包处理失败：" + ex.Message); }
+            }
             if (File.Exists(IniPath(g)))
             {
                 var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
@@ -196,7 +287,12 @@ public static class RgssFontFix
                 }
             }
             if (File.Exists(ScriptsOut(g))) { File.Delete(ScriptsOut(g)); notes.Add("已删除 " + ScriptsOutNameFor(g)); }
-            if (Directory.Exists(MarkerDir(g))) { try { Directory.Delete(MarkerDir(g), true); } catch { } }
+            if (!failed && Directory.Exists(MarkerDir(g))) { try { Directory.Delete(MarkerDir(g), true); } catch { } }
+            if (failed)
+            {
+                notes.Add("有失败项，安装标记保留，可再执行一次 --uninstall 重试");
+                return (false, string.Join("；", notes));
+            }
             if (notes.Count == 0) return (true, "未安装 RGSS 字体修复，没有可还原的文件");
             return (true, string.Join("；", notes));
         }
