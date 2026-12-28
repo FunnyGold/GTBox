@@ -20,3 +20,4 @@
 - 边界：对比为对两份 JSONL 汇总的算术增量；不含时间窗过滤/统计显著性；旧未知 kind 仍按停止事件统计；对比不做单位换算（耗时 ms、字节 bytes、成功率 pp）；仍不含动态覆盖指标；仅单机离线；未测魔女；未改真实游戏/APPDATA；未 push/Release/签名。证据：`docs/evidence/round215-embed-compare-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD f7feea84重建publish+setup成功；H安装`1.88.45+f7feea84e9af1b834e07a2d2e23e4c1ba465a810`；H release selftest **1748/1748 PASS**（含Diff断言；日志r215-embed-compare\\h-selftest\\logs\\selftest-20261228-174031.log）；Debug selftest **1749/1749**；安装版H CLI复核embed-compare文本/JSON通过；本地镜像/dist同步1.88.45；GitHub保持45d74f8f（新提交未push）；未Release/签名。
