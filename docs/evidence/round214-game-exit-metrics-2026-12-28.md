@@ -14,12 +14,29 @@
 - `tools/owned-embed-ui-smoke/owned-ui-smoke.ps1`：支持 `-Mode game-exit` 与 `-AuditDir`；强制结束游戏 PID 后等待宿主关闭与指标行校验。
 - 步骤2（真实 UI 首跑发现后修正）：`NativeEmbedSession.RecordStopMetric` 对 `killGame` 且非 adopted 的停止事件先用 `HasActuallyExited` 核验；若游戏已退出，记录 `stop_exited`（新增 `EmbedMetrics.TryRecordStopExited`）而非 `stop_kill`；`EmbedMetricsSummary` 末尾新增 `StopExited`，CLI 停止行增加“已退出清理”；自测加入 `stop_exited` 记录并断言 Stops=3/StopExited=1/StopKill=1。
 
-## 2. 验证（Debug）
+## 2. 验证
+### 2.1 Debug / H 门禁
 - 构建 CLI/App exit0；Debug selftest **1748/1748 PASS**（`r214-game-exit-metrics\selftest-debug2\logs\selftest-20261228-165742.log`）。
-- 真实 UI `game-exit` 冒烟、H 安装/selftest、镜像同步待补记。
+- 从干净 HEAD ca5f5a5a 重建 publish+setup 成功（1.88.44）；H 安装 `1.88.44+ca5f5a5a89606353366b8f9dde8435c1c15fe5fc`（GTBox/CLI 一致）；H release selftest **1747/1747 PASS**（`r214-game-exit-metrics\h-selftest2\logs\selftest-20261228-170402.log`）。
 
-## 3. 最终门禁（待补记）
-- H 1.88.44 安装 / release selftest / 真实 UI game-exit / 镜像同步 待收尾。
+### 2.2 真实 WPF UI game-exit（修复后复跑）
+- 脚本 `r214-game-exit-metrics\owned-ui-smoke.ps1`（来自 tools，-Mode game-exit，隔离数据根 `gtbox-compat-20261221\embed\owned-default-game-exit`）。
+- 流程：默认 OwnedLaunch 嵌入 GoingFlat → 强杀游戏 PID 18336 → 宿主自动关闭。
+- 结果：`appPid=24836`、`gamePid=18336`、`killed=True`、`gameGone=True`、`hostGone=True`、`stopKillAfterExit=False`、`stopExitedSeen=True`、`gameDirUnchanged=True`、`ownedJobLogCount=1`、`ok=True`。
+- `exit` 指标：`{"kind":"exit","ok":false,"game":"owned-ui","engine":"godot","exit_code":-1,"note":"stage=runtime;exit=-1"}`。
+- 指标文件顺序：`launch` → `exit` → `stop_exited`（cleanup）；**无 `stop_kill`**。
+- 安装版 H CLI `embed-metrics`：`停止 1 次：kill 0，detach 0，adopted 0，已退出清理 1`；`游戏自行退出 1 次：退出码0 0，非零/未知 1（退出码线索，不等同崩溃确认）`；recent 出现 `[EXIT-NONZERO]` 与 `[stop] kind=stop_exited`。
+- 首跑（修复前）曾观察到 exit 后紧跟 `stop_kill`；此即触发 `stop_exited` 细化，修复后复跑通过。
+
+### 2.3 真实 WPF UI close 回归
+- 流程：同样嵌入后由 UIA 点击宿主“关闭”。
+- 结果：`appPid=36764`、`gamePid=25068`、`hostGone=True`、`gameGone=True`、`gameDirUnchanged=True`、`ownedJobLogCount=1`、`ok=True`。
+- 指标：`launch` → `stop_kill`（无 `exit`）；CLI `停止 1 次：kill 1，detach 0，adopted 0`。
+- 测后无 GTBox/GoingFlat/gtbox-cli 残留进程。
+
+## 3. 最终门禁（已收尾）
+- 干净 HEAD ca5f5a5a 重建 publish+setup 成功；H 安装 `1.88.44+ca5f5a5a89606353366b8f9dde8435c1c15fe5fc`；H release selftest **1747/1747 PASS**；Debug **1748/1748 PASS**；真实 UI game-exit 与 close 回归均通过。
+- 本地镜像/dist 同步 1.88.44；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 非零退出码、被强制结束只是异常退出线索，不能区分崩溃/任务管理器/系统关机等，不宣称崩溃确认。
