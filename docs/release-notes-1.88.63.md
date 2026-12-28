@@ -35,7 +35,8 @@
 | x86 | 错误 | 36024 / 0x5A1B0000 / 39440 | `stage=ResponseMacInvalid`（1ms） | ping unauthorized | 0 |
 
 - Debug selftest：**1773/1773 PASS**。
-- H 门禁/镜像：待收尾记录。
+- H 安装 `1.88.63+e95f418ea5b067da76f439f553cd11c51760eb46`（GTBox/CLI 一致）；H release selftest **1772/1772 PASS**（`r239-g1-native-handshake\h-selftest\logs\selftest-20261229-062110.log`）；H 的 `g1\{x64,x86}\gtbox_g1_bootstrap.dll` 哈希与测试/发布包一致。
+- E 镜像 dist 保留 1.88.60–1.88.63 四版；G/E 已同步；未 push（Round96 非节点轮）。
 
 ## 边界
 

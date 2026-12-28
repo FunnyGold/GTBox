@@ -120,7 +120,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File G:\DeepSeek\GTBox\native\g1\
 - 版本 **1.88.63**（六文件 bump）；本地 `publish.ps1` 增加 g1 复制校验；H 安装/门禁/镜像见下方收尾记录。
 
 ### 6.1 收尾记录（H 门禁 / dist / 镜像）
-- 待补记（publish/setup/安装 H/H selftest/E dist 保留 1.88.60–63 四版/同步 E；本轮非推送节点未 push，GitHub main 仍 `dd6ae963`）。
+- 干净 HEAD `e95f418e`（1.88.63，含最终 `ff0725…`/`fb06bc…` 二进制）重建 publish+setup 成功（`publish.log`/`setup.log`）；发布包 `dist\GTBox-1.88.63-win-x64\g1\{x64,x86}\gtbox_g1_bootstrap.dll` 与测试二进制 SHA-256 一致。
+- H 静默安装成功：`1.88.63+e95f418ea5b067da76f439f553cd11c51760eb46`（GTBox/CLI 一致）；`H:\Game\Other\GTBox\g1\{x64,x86}\gtbox_g1_bootstrap.dll` 存在且哈希一致。
+- H release selftest：**1772/1772 PASS**（`r239-g1-native-handshake\h-selftest\logs\selftest-20261229-062110.log`），含新增响应规范断言与原有 G1 管道测试。
+- E 镜像 dist 保留 **1.88.60 / 1.88.61 / 1.88.62 / 1.88.63 四版**（各 Setup/zip/win-x64，5 版滚动保留）；G/E 经 ff 同步；本轮非推送节点，**未 push**（GitHub `main` 仍 `dd6ae963`，下次 Round105）；未 Release/签名。
 
 ## 7. 边界与下一步
 
