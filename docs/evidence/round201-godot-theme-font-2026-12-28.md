@@ -39,8 +39,10 @@
 - runtime.log：`theme_font_applied default_theme=true project_theme=true rt_slots_patched=3` / `overlay_added text_len=24` / `text_map_replaced=4` / `font_fallback_patched=1` / `frames=90 current_scene=Title:...`；`godot.log` ERROR 0、`Cyclic font fallback` 0；OCR `GTBox theme-font 组合：中文吉θ` + `故事模式`/`读取进度`（OCR 对 𠮷/emoji 有误读）。
 - Debug selftest **1729/1729 PASS**（`r201-godot-theme-font\selftest-debug\logs\selftest-20261228-085739.log`）。
 
-## 4. 最终门禁（待补记）
-- H 1.88.32 安装 / release selftest / 安装版 `--theme-font` 复测 / 镜像同步 待收尾。
+## 4. 最终门禁（已收尾）
+- 从干净 HEAD 77a943b9 重建 publish+setup 成功；H 安装 `1.88.32+77a943b9644873f3b045065a654bae8ddbe4cf53`；H release selftest **1728/1728 PASS**（`r201-godot-theme-font\h-selftest\logs\selftest-20261228-090937.log`）；Debug selftest **1729/1729 PASS**。
+- 安装版 H 1.88.32 4.6.3 组合复测（`r201-h-18832\run_h_463.py`，overlay 文本 `GTBox H1.88.32 theme-font 组合：中文𠮷😀`）：CLI exit0、PID24996、override 测试前不存在/CLI 返回已删/最终不存在；runtime.log 含 `theme_font_applied default_theme=true project_theme=true rt_slots_patched=3`、`overlay_added text_len=33`、`text_map_replaced=4`、`font_fallback_patched=1`、`frames=90 current_scene=Title:<Node2D#129050347360>`；`godot.log` 11 行、ERROR 0、仅 1 条既有 UID WARNING；OCR `GTBox H1.88.32 theme-font 组合：中文吉 ` + `故事模式`/`读取进度`；游戏目录哈希一致；按 PID 清理、无残留、无 override。
+- 本地镜像/dist 同步 1.88.32；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 5. 边界与诚实声明
 - `--theme-font` 仅替换默认主题/项目主题的默认字体槽，会全局改变所有未显式指定字体控件的字形/度量/布局，可能影响图标/私有区字形；默认关闭，按游戏/版本灰度，不建议默认全开。

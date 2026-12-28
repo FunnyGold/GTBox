@@ -11,3 +11,4 @@
 - 边界：`--theme-font` 是全局主题默认字体替换，会改变所有使用默认主题字体的控件字形/度量/布局（含可能影响图标/私有区字形），默认关闭、按游戏灰度；不修复显式控件字体（仍需 `--fallback-all`）；`ThemeDB.fallback_font` 单独使用不可靠；非空项目主题的像素级前后对照、RichTextLabel bold/italic 实际视觉未单独对照（仅日志 rt_slots_patched 与窗口/OCR 正常）；仅单机离线；未测魔女；未改真实 H/APPDATA；新提交未 push/未 Release/未签名。证据：`docs/evidence/round201-godot-theme-font-2026-12-28.md`、`docs/evidence/round200-themedb-probe-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 77a943b9重建publish+setup成功；H安装`1.88.32+77a943b9644873f3b045065a654bae8ddbe4cf53`；H release selftest **1728/1728 PASS**（含theme-font断言；日志r201-godot-theme-font\h-selftest\logs\selftest-20261228-090937.log）；Debug selftest **1729/1729**；安装版H 1.88.32 4.6.3组合复测（r201-h-18832）：CLI exit0、PID24996、`theme_font_applied default_theme=true project_theme=true rt_slots_patched=3`、`font_fallback_patched=1`、`text_map_replaced=4`、无 Cyclic/无 ERROR、OCR overlay中文+`故事模式/读取进度`、目录哈希一致、override已删、无残留；本地镜像/dist同步1.88.32；GitHub保持45d74f8f（新提交未push）；未Release/签名。
