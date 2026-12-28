@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using GTBox.Core.Injection;
 using GTBox.Core.Launching;
 using GTBox.Core.Models;
 
@@ -59,9 +60,14 @@ public sealed class NativeEmbedSession : IDisposable
     private long _exStyleBefore;
     private bool _disposed;
     private readonly LaunchState? _launch;
+    private readonly List<OwnedChildProcess> _ownedChildren = new();
+
+    /// <summary>G1 诊断：本会话通过 OwnedChildProcess 托管的启动次数（opt-in 时为 1 或重试后的 2；adopted existing 为 0）。</summary>
+    public int OwnedChildrenCount => _ownedChildren.Count;
 
     private NativeEmbedSession(GameEntry game, Process process, IntPtr hwnd, LaunchState? launch = null,
-        int launcherPid = 0, bool tookOverLauncherChild = false, bool retriedLaunch = false)
+        int launcherPid = 0, bool tookOverLauncherChild = false, bool retriedLaunch = false,
+        IReadOnlyList<OwnedChildProcess>? ownedChildren = null)
     {
         Game = game;
         Process = process;
@@ -70,8 +76,59 @@ public sealed class NativeEmbedSession : IDisposable
         LauncherPid = launcherPid;
         TookOverLauncherChild = tookOverLauncherChild;
         RetriedLaunch = retriedLaunch;
+        if (ownedChildren is { Count: > 0 }) _ownedChildren.AddRange(ownedChildren);
         _styleBefore = GetWindowLongPtr(hwnd, GWL_STYLE).ToInt64();
         _exStyleBefore = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
+    }
+
+    private static bool OwnedLaunchOptIn()
+    {
+        var v = Environment.GetEnvironmentVariable("GTBOX_OWNED_LAUNCH");
+        return string.Equals(v, "1", StringComparison.Ordinal) || string.Equals(v, "true", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static List<OwnedChildProcess> SnapshotOwned(List<OwnedChildProcess> owned)
+    {
+        lock (owned) { return owned.ToList(); }
+    }
+
+    private static void DisposeOwnedChildren(IEnumerable<OwnedChildProcess> owned)
+    {
+        foreach (var o in owned) { try { o.Dispose(); } catch { } }
+    }
+
+    /// <summary>G1 opt-in：挂起创建并绑定 Job/身份；失败返回 null，由调用方回退旧 Process.Start。</summary>
+    private static Process? TryStartOwned(ProcessStartInfo psi, List<OwnedChildProcess> owned)
+    {
+        try
+        {
+            if (OwnedChildProcess.TryStartSuspended(psi, out var child, out var err) && child is not null)
+            {
+                lock (owned) { owned.Add(child); }
+                Log.Info("G1 OwnedJob：CREATE_SUSPENDED 启动并绑定 Job/身份 PID=" + SafePid(child.Process));
+                return child.Process;
+            }
+            Log.Warn("G1 OwnedJob：挂起创建失败，回退 Process.Start：" + err);
+        }
+        catch (Exception ex) { Log.Warn("G1 OwnedJob：挂起创建异常，回退 Process.Start：" + ex.Message); }
+        return null;
+    }
+
+    private void DetachOwnedChildren()
+    {
+        foreach (var owned in _ownedChildren)
+        {
+            var pid = SafePid(owned.Process);
+            try
+            {
+                if (owned.DetachAndRelease(out var error))
+                    Log.Info("G1 OwnedJob：已脱离自有进程（清除 KILL_ON_JOB_CLOSE）PID=" + pid);
+                else
+                    Log.Warn("G1 OwnedJob：脱离自有进程失败 PID=" + pid + "：" + error);
+            }
+            catch (Exception ex) { Log.Warn("G1 OwnedJob：脱离自有进程异常 PID=" + pid + "：" + ex.Message); }
+        }
+        _ownedChildren.Clear();
     }
 
 
@@ -93,6 +150,8 @@ public sealed class NativeEmbedSession : IDisposable
         var launchSize = (launchWidth > 0 ? launchWidth : 1280, launchHeight > 0 ? launchHeight : 720);
         if (!string.IsNullOrWhiteSpace(extraArgs))
             embedArgs = string.IsNullOrWhiteSpace(embedArgs) ? extraArgs : embedArgs + " " + extraArgs;
+        var ownedLaunch = OwnedLaunchOptIn();
+        var launchedOwned = new List<OwnedChildProcess>();
 
         // 已经在跑？直接接管，别再起第二个。
         // 实测：A Small Village 这类单实例 Unity 游戏，第二次启动会立刻 exit=0，
@@ -155,6 +214,11 @@ public sealed class NativeEmbedSession : IDisposable
             // 启动前 PID 快照（含创建时间）已在上方统一采集。
             var startTask = Task.Run(() =>
             {
+                if (ownedLaunch)
+                {
+                    var ownedProc = TryStartOwned(psi, launchedOwned);
+                    if (ownedProc is not null) return ownedProc;
+                }
                 try { return Process.Start(psi); }
                 catch
                 {
@@ -223,9 +287,14 @@ public sealed class NativeEmbedSession : IDisposable
                                 }
                             }
                             catch (Exception ex) { try { Log.Warn("启动任务迟到返回清理异常：" + ex.Message); } catch { } }
-                            finally { Volatile.Write(ref lateSettled, 1); }
+                            finally
+                            {
+                                try { DisposeOwnedChildren(SnapshotOwned(launchedOwned)); } catch { }
+                                Volatile.Write(ref lateSettled, 1);
+                            }
                         }, TaskScheduler.Default);
                         KillNewLaunchedProcess(game, exeName, snapshot, expectedGeneration: launchGeneration);
+                        DisposeOwnedChildren(SnapshotOwned(launchedOwned));
                         // Round33：超时分支同样由周期重扫接力（只 PPID==本 GTBox、快照外/新建；startTask 完成 & lateSettled & !pending / 新 generation / 120s 软 deadline 退出）。
                         var timeoutCleanupSw = Stopwatch.StartNew();
                         _ = Task.Run(async () =>
@@ -276,9 +345,14 @@ public sealed class NativeEmbedSession : IDisposable
                         }
                     }
                     catch (Exception ex) { try { Log.Warn("启动被取消后迟到清理异常：" + ex.Message); } catch { } }
-                    finally { Volatile.Write(ref lateSettled, 1); }
+                    finally
+                    {
+                        try { DisposeOwnedChildren(SnapshotOwned(launchedOwned)); } catch { }
+                        Volatile.Write(ref lateSettled, 1);
+                    }
                 }, TaskScheduler.Default);
                 KillNewLaunchedProcess(game, exeName, snapshot, expectedGeneration: launchGeneration);
+                DisposeOwnedChildren(SnapshotOwned(launchedOwned));
                 // 周期重扫只认 PPID==本 GTBox 的新进程（explorer 快速重启同路径 exe 不误杀）；startTask 完成/新 launch generation/120s 到点即退出。
                 var cancelCleanupSw = Stopwatch.StartNew();
                 _ = Task.Run(async () =>
@@ -459,9 +533,13 @@ public sealed class NativeEmbedSession : IDisposable
                     try { root.Dispose(); } catch { }
                     attemptSnapshot = await Task.Run(() => CaptureLaunchSnapshot(rootDir), ct);
                     Process? retry = null;
-                    try { retry = Process.Start(psi); }
-                    catch (OperationCanceledException) { throw; }
-                    catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
+                    if (ownedLaunch) retry = TryStartOwned(psi, launchedOwned);
+                    if (retry is null)
+                    {
+                        try { retry = Process.Start(psi); }
+                        catch (OperationCanceledException) { throw; }
+                        catch (Exception ex) { Log.Warn("重试启动失败：" + ex.Message); }
+                    }
                     if (retry is not null)
                     {
                         proc = retry;
@@ -515,7 +593,7 @@ public sealed class NativeEmbedSession : IDisposable
                 if (!IsWindow(gameHwnd)) throw new InvalidOperationException("游戏窗口在初始化期间消失");
             }
             return new NativeEmbedSession(game, proc, gameHwnd, state,
-                tookOverLauncherChild ? state.RootPid : 0, tookOverLauncherChild, retriedAfterQuickExit)
+                tookOverLauncherChild ? state.RootPid : 0, tookOverLauncherChild, retriedAfterQuickExit, SnapshotOwned(launchedOwned))
             {
                 LastLaunchSize = launchSize,
                 DesignAspect = launchSize.Item2 > 0 ? (double)launchSize.Item1 / launchSize.Item2 : 0
@@ -526,6 +604,7 @@ public sealed class NativeEmbedSession : IDisposable
             // 失败/超时/取消：清理本会话启动的 root、已接管/已产生的同根子进程（连同各自进程树），不留孤儿；
             // 启动前快照里的既有进程从未进入 state.Owned，不在这里的清理范围内。
             CleanupOwnedForFailure(state, proc);
+            DisposeOwnedChildren(SnapshotOwned(launchedOwned));
             throw;
         }
     }
@@ -1463,6 +1542,12 @@ public sealed class NativeEmbedSession : IDisposable
         HostHwnd = IntPtr.Zero;
     }
 
+    /// <summary>
+    /// G1/G4：用户显式“脱离窗口”后调用。立即清除自有 Job 的 KILL_ON_JOB_CLOSE 并释放 Job/Process 所有权句柄，
+    /// 使游戏作为独立进程继续运行；之后宿主正常关闭或崩溃都不再连带结束该游戏。adopted existing 无自有 Job，调用为空操作。
+    /// </summary>
+    public void ReleaseOwnedForDetach() => DetachOwnedChildren();
+
     public void Stop(bool killGame)
     {
         // P1-A（M-4）：接管来的既存进程不归本会话所有，即使调用方传 killGame=true 也绝不结束它。
@@ -1484,10 +1569,13 @@ public sealed class NativeEmbedSession : IDisposable
                 try { CleanupOwnedRemaining(_launch, confirmedExited ? SafePid(Process) : 0); }
                 catch (Exception ex) { Log.Warn("清理本次启动相关进程失败：" + ex.Message); }
             }
+            DisposeOwnedChildren(SnapshotOwned(_ownedChildren));
+            _ownedChildren.Clear();
         }
         else
         {
             Detach();
+            DetachOwnedChildren();
         }
         try { Process.Dispose(); } catch { }
     }
@@ -1536,6 +1624,8 @@ public sealed class NativeEmbedSession : IDisposable
                 // 目标进程自己先退出了，也把本次启动产生的其余同根进程收干净。
                 try { CleanupOwnedRemaining(_launch, SafePid(Process)); } catch { }
             }
+            DisposeOwnedChildren(SnapshotOwned(_ownedChildren));
+            _ownedChildren.Clear();
         }
         try { Process.Dispose(); } catch { }
     }

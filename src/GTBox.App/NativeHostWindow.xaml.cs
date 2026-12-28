@@ -1705,6 +1705,7 @@ private void SetActionButtons(bool enabled)
     private void OnDetachClick(object sender, RoutedEventArgs e)
     {
         _session?.Detach();
+        _session?.ReleaseOwnedForDetach();
         _userDetached = true;
         ModeText.Text = "已脱离（游戏变成独立窗口）";
         Log("已解除父子关系，游戏在独立窗口继续运行");
