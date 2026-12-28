@@ -209,6 +209,7 @@ public static partial class SelfTest
         TestBridgeTools();
         TestEmbedMetrics();
         TestFontProbe();
+        TestFontLayout();
         TestFontFallbackFinder();
         TestRenpyExtbFallback();
         TestFontProbeJson();
