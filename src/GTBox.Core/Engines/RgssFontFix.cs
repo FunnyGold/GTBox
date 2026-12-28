@@ -86,8 +86,8 @@ public static class RgssFontFix
         try
         {
             if (!File.Exists(MarkerPath(g)) || !File.Exists(IniPath(g))) return false;
-            var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
-            if (!ini.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase)) return false;
+            var current = ReadScriptsValue(File.ReadAllBytes(IniPath(g)));
+            if (current is null || !current.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase)) return false;
             var marker = TryReadMarker(g);
             if (marker is null) return false;
             if (!string.IsNullOrEmpty(marker.ArchiveEntry))
@@ -105,8 +105,7 @@ public static class RgssFontFix
     {
         if (!Supports(g)) return (false, "", 0, false, "只支持 RPG Maker XP/VX/VX Ace。");
         if (!File.Exists(IniPath(g))) return (false, "", 0, false, "找不到 Game.ini。");
-        var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
-        var scripts = ReadScriptsValue(ini) ?? ("Data\\" + ScriptsFileName(g));
+        var scripts = ReadScriptsValue(File.ReadAllBytes(IniPath(g))) ?? ("Data\\" + ScriptsFileName(g));
         var archive = File.Exists(ArchivePath(g));
         var installed = IsInstalled(g);
         var sections = 0;
@@ -143,13 +142,13 @@ public static class RgssFontFix
             if (RgssCheats.IsInstalled(g))
                 return (false, "检测到 RGSS 作弊脚本已安装：请先卸载 RGSS 作弊脚本再安装字体修复（二者都会改写 Game.ini 的 Scripts 指向）。");
 
-            var iniText = Encoding.UTF8.GetString(File.ReadAllBytes(IniPath(g)));
-            var current = ReadScriptsValue(iniText);
+            var iniBytes = File.ReadAllBytes(IniPath(g));
+            var current = ReadScriptsValue(iniBytes);
             if (current is not null && current.EndsWith(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
                 return (false, "Game.ini 已指向 " + ScriptsOutNameFor(g) + " 但缺少安装标记；请先 --uninstall 或恢复备份后再安装。");
             if (File.Exists(ArchivePath(g)))
-                return InstallArchive(g, iniText, current);
-            return InstallLoose(g, iniText, current);
+                return InstallArchive(g, iniBytes, current);
+            return InstallLoose(g, iniBytes, current);
         }
         catch (Exception ex)
         {
@@ -158,7 +157,7 @@ public static class RgssFontFix
         }
     }
 
-    private static (bool ok, string message) InstallLoose(GameEntry g, string iniText, string? current)
+    private static (bool ok, string message) InstallLoose(GameEntry g, byte[] iniBytes, string? current)
     {
         var originalPath = current is null
             ? Path.Combine(DataDir(g), ScriptsFileName(g))
@@ -187,7 +186,7 @@ public static class RgssFontFix
         {
             EncodingHelper.WriteBytes(outPath, appended);
             EncodingHelper.WriteText(MarkerPath(g), JsonSerializer.Serialize(marker, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
-            EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, "Data\\" + ScriptsOutNameFor(g))));
+            EncodingHelper.WriteBytes(IniPath(g), SetScriptsValue(iniBytes, "Data\\" + ScriptsOutNameFor(g)));
         }
         catch
         {
@@ -200,7 +199,7 @@ public static class RgssFontFix
         return (true, msg);
     }
 
-    private static (bool ok, string message) InstallArchive(GameEntry g, string iniText, string? current)
+    private static (bool ok, string message) InstallArchive(GameEntry g, byte[] iniBytes, string? current)
     {
         var archivePath = ArchivePath(g);
         var originalArchive = File.ReadAllBytes(archivePath);
@@ -239,7 +238,7 @@ public static class RgssFontFix
         {
             EncodingHelper.WriteText(MarkerPath(g), JsonSerializer.Serialize(marker, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
             EncodingHelper.WriteBytes(archivePath, built);
-            EncodingHelper.WriteBytes(IniPath(g), Encoding.UTF8.GetBytes(SetScriptsValue(iniText, entryName)));
+            EncodingHelper.WriteBytes(IniPath(g), SetScriptsValue(iniBytes, entryName));
         }
         catch
         {
@@ -276,13 +275,14 @@ public static class RgssFontFix
             }
             if (File.Exists(IniPath(g)))
             {
-                var ini = File.ReadAllText(IniPath(g), Encoding.UTF8);
-                if (ini.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
+                var iniBytes = File.ReadAllBytes(IniPath(g));
+                var currentScripts = ReadScriptsValue(iniBytes);
+                if (currentScripts is not null && currentScripts.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
                 {
                     var target = marker?.PreviousScripts;
                     if (string.IsNullOrWhiteSpace(target) || target.Contains(ScriptsOutNameFor(g), StringComparison.OrdinalIgnoreCase))
                         target = "Data\\" + ScriptsFileName(g);
-                    EncodingHelper.WriteText(IniPath(g), SetScriptsValue(ini, target), Encoding.UTF8);
+                    EncodingHelper.WriteBytes(IniPath(g), SetScriptsValue(iniBytes, target));
                     notes.Add("Game.ini Scripts 已还原为 " + target);
                 }
             }
@@ -303,29 +303,88 @@ public static class RgssFontFix
         }
     }
 
-    private static string? ReadScriptsValue(string ini)
+    private static bool AsciiEquals(byte[] raw, int offset, string ascii)
     {
-        foreach (var line in ini.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
+        if (offset < 0 || offset + ascii.Length > raw.Length) return false;
+        for (var i = 0; i < ascii.Length; i++)
         {
-            var t = line.Trim();
-            if (t.StartsWith("Scripts=", StringComparison.OrdinalIgnoreCase)) return t["Scripts=".Length..].Trim();
+            var b = raw[offset + i];
+            var a = (byte)ascii[i];
+            if (b >= 'A' && b <= 'Z') b = (byte)(b + 32);
+            if (a >= 'A' && a <= 'Z') a = (byte)(a + 32);
+            if (b != a) return false;
+        }
+        return true;
+    }
+
+    private static bool HasUtf8Bom(byte[] raw) =>
+        raw.Length >= 3 && raw[0] == 0xEF && raw[1] == 0xBB && raw[2] == 0xBF;
+
+    /// <summary>按字节查找 Scripts= 行（只认行首空白后的 ASCII Scripts=；不解码/不改其它字节）。</summary>
+    private static string? ReadScriptsValue(byte[] raw)
+    {
+        var start = 0;
+        while (start < raw.Length)
+        {
+            var lineEnd = Array.IndexOf(raw, (byte)'\n', start);
+            if (lineEnd < 0) lineEnd = raw.Length;
+            var contentEnd = lineEnd > start && raw[lineEnd - 1] == (byte)'\r' ? lineEnd - 1 : lineEnd;
+            var scanStart = (start == 0 && HasUtf8Bom(raw)) ? 3 : start;
+            var p = scanStart;
+            while (p < contentEnd && (raw[p] == (byte)' ' || raw[p] == (byte)'\t')) p++;
+            if (p + 8 <= contentEnd && AsciiEquals(raw, p, "Scripts="))
+            {
+                var valueStart = p + 8;
+                while (valueStart < contentEnd && (raw[valueStart] == (byte)' ' || raw[valueStart] == (byte)'\t')) valueStart++;
+                var valueEnd = contentEnd;
+                while (valueEnd > valueStart && (raw[valueEnd - 1] == (byte)' ' || raw[valueEnd - 1] == (byte)'\t')) valueEnd--;
+                return Encoding.UTF8.GetString(raw, valueStart, valueEnd - valueStart);
+            }
+            if (lineEnd == raw.Length) break;
+            start = lineEnd + 1;
         }
         return null;
     }
 
-    private static string SetScriptsValue(string ini, string value)
+    /// <summary>只替换 Scripts= 行的值字节：保留 BOM、编码字节、其它行与换行风格；缺失时在 BOM 后插入一行。</summary>
+    private static byte[] SetScriptsValue(byte[] raw, string value)
     {
-        var eol = ini.Contains("\r\n") ? "\r\n" : "\n";
-        var lines = ini.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n').ToList();
-        for (int i = 0; i < lines.Count; i++)
+        var valueBytes = Encoding.ASCII.GetBytes(value);
+        var hasCrLf = false;
+        for (var i = 0; i + 1 < raw.Length; i++)
+            if (raw[i] == (byte)'\r' && raw[i + 1] == (byte)'\n') { hasCrLf = true; break; }
+        var eol = hasCrLf ? new byte[] { 13, 10 } : new byte[] { 10 };
+        var start = 0;
+        while (start < raw.Length)
         {
-            var trimmed = lines[i].TrimStart();
-            if (!trimmed.StartsWith("Scripts=", StringComparison.OrdinalIgnoreCase)) continue;
-            var indent = lines[i][..(lines[i].Length - trimmed.Length)];
-            lines[i] = indent + "Scripts=" + value;
-            return string.Join(eol, lines);
+            var lineEnd = Array.IndexOf(raw, (byte)'\n', start);
+            if (lineEnd < 0) lineEnd = raw.Length;
+            var contentEnd = lineEnd > start && raw[lineEnd - 1] == (byte)'\r' ? lineEnd - 1 : lineEnd;
+            var scanStart = (start == 0 && HasUtf8Bom(raw)) ? 3 : start;
+            var p = scanStart;
+            while (p < contentEnd && (raw[p] == (byte)' ' || raw[p] == (byte)'\t')) p++;
+            if (p + 8 <= contentEnd && AsciiEquals(raw, p, "Scripts="))
+            {
+                using var ms = new MemoryStream(raw.Length + valueBytes.Length + 16);
+                ms.Write(raw, 0, start);
+                ms.Write(raw, start, p - start); // 保留缩进/BOM
+                ms.Write(Encoding.ASCII.GetBytes("Scripts="));
+                ms.Write(valueBytes);
+                ms.Write(raw, contentEnd, raw.Length - contentEnd);
+                return ms.ToArray();
+            }
+            if (lineEnd == raw.Length) break;
+            start = lineEnd + 1;
         }
-        lines.Insert(0, "Scripts=" + value);
-        return string.Join(eol, lines);
+        var insertAt = HasUtf8Bom(raw) ? 3 : 0;
+        using (var ms = new MemoryStream(raw.Length + valueBytes.Length + 16))
+        {
+            ms.Write(raw, 0, insertAt);
+            ms.Write(Encoding.ASCII.GetBytes("Scripts="));
+            ms.Write(valueBytes);
+            ms.Write(eol);
+            ms.Write(raw, insertAt, raw.Length - insertAt);
+            return ms.ToArray();
+        }
     }
 }

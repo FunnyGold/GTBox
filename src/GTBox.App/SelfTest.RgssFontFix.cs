@@ -21,7 +21,8 @@ public static partial class SelfTest
             File.WriteAllBytes(scriptsPath, scripts);
             File.WriteAllText(Path.Combine(g, "Game.exe"), "x", Encoding.UTF8);
             var iniPath = Path.Combine(g, "Game.ini");
-            File.WriteAllText(iniPath, "[Game]\r\nRTP=RPGVXAce\r\nLibrary=System\\RGSS301.dll\r\nScripts=Data\\Scripts.rvdata2\r\nTitle=RgssFontFixTest\r\n", Encoding.UTF8);
+            File.WriteAllText(iniPath, "[Game]\r\nRTP=RPGVXAce\r\nLibrary=System\\RGSS301.dll\r\nScripts=Data\\Scripts.rvdata2\r\nTitle=RgssFontFixTest\r\n", new UTF8Encoding(false));
+            var iniOrig = File.ReadAllBytes(iniPath);
             var game = new GameEntry
             {
                 Id = "test-rgssfont", ExePath = Path.Combine(g, "Game.exe"), RootDir = g,
@@ -47,7 +48,7 @@ public static partial class SelfTest
             var (ok2, msg2) = RgssFontFix.Uninstall(game);
             Check("G7 RGSS字体修复：卸载还原Game.ini/删除输出/标记并保留原脚本",
                 ok2 && !RgssFontFix.IsInstalled(game) && !File.Exists(outPath) &&
-                File.ReadAllText(iniPath, Encoding.UTF8).Contains("Scripts=Data\\Scripts.rvdata2") &&
+                File.ReadAllBytes(iniPath).AsSpan().SequenceEqual(iniOrig) &&
                 File.ReadAllBytes(scriptsPath).AsSpan().SequenceEqual(scripts), msg2);
 
             var ag = Path.Combine(dir, "RgssArchive");
@@ -55,6 +56,7 @@ public static partial class SelfTest
             File.WriteAllText(Path.Combine(ag, "Game.exe"), "x", Encoding.UTF8);
             var agIni = Path.Combine(ag, "Game.ini");
             File.WriteAllText(agIni, "[Game]\r\nScripts=Data\\Scripts.rvdata2\r\n", Encoding.UTF8);
+            var agIniOrig = File.ReadAllBytes(agIni);
             var pack = new RgssArchive();
             pack.Entries.Add(new RgssArchiveEntry { Name = "Data\\Scripts.rvdata2", Data = scripts });
             pack.Entries.Add(new RgssArchiveEntry { Name = "Data\\Actors.rvdata2", Data = new byte[] { 1, 2, 3 } });
@@ -80,7 +82,7 @@ public static partial class SelfTest
             Check("G7 RGSS字体修复：加密包卸载移除新增条目/还原Game.ini/原条目不变",
                 ok4 && !RgssFontFix.IsInstalled(agame) && afterUn.Find("Data\\Scripts.gtboxfont.rvdata2") is null &&
                 afterUn.Find("Data\\Scripts.rvdata2")!.Data.AsSpan().SequenceEqual(scripts) &&
-                File.ReadAllText(agIni, Encoding.UTF8).Contains("Scripts=Data\\Scripts.rvdata2"), msg4);
+                File.ReadAllBytes(agIni).AsSpan().SequenceEqual(agIniOrig), msg4);
         }
         catch (Exception ex) { Check("G7 RGSS字体修复自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
         finally { try { Directory.Delete(dir, true); } catch { } }
