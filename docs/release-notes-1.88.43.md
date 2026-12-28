@@ -18,3 +18,4 @@
 - 边界：`bytes` 为变更文件写后大小合计（非精确磁盘 IO 字节；不含备份/临时文件）；仅记录 CLI 与 UI 回写路径，不含其它写盘（字体/脚本/覆盖安装）；仍不含动态覆盖/崩溃统计；写回失败的真实触发未单独跑（自测覆盖 `TryRecordWriteback(false)` 与异常分支代码）；指标 JSONL 不轮转；仅单机离线；未测魔女；未改真实游戏/APPDATA（仅合成夹具）；未 push/Release/签名。证据：`docs/evidence/round213-embed-writeback-metrics-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD ea552829重建publish+setup成功；H安装`1.88.43+ea552829cadd66aab9eb86db346daf1d41c62a3f`；H release selftest **1746/1746 PASS**（含writeback断言；日志r213-embed-writeback-metrics\\h-selftest\\logs\\selftest-20261228-163220.log）；Debug selftest **1747/1747**；安装版H CLI复核embed-metrics回写汇总/JSON通过；本地镜像/dist同步1.88.43；GitHub保持45d74f8f（新提交未push）；未Release/签名。

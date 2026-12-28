@@ -24,8 +24,10 @@
   - `embed-metrics` 文本：`回写 1 次：成功 1，失败 0；文件 1 个，文本 2 处，变更文件大小合计 89 字节`；recent `[writeback] ... files=1 values=2 bytes=89`；JSON 字段同值。
 - 真实 embed harness（GoingFlat 4.4.1，默认 OwnedLaunch，隔离 env）embed-kill（PID 23348）：`session_ok owned_count=1`、`embed_ok=True embedded=True`、`kill_pid_gone=True`；与同一指标文件合并后 CLI：`启动 1 次：成功 1` + `停止 1 次：kill 1` + `回写 1 次：成功 1`，最近 3 条 writeback/launch/stop_kill；无残留进程。
 
-## 3. 最终门禁（待补记）
-- H 1.88.43 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD ea552829 重建 publish+setup 成功；H 安装 `1.88.43+ea552829cadd66aab9eb86db346daf1d41c62a3f`（GTBox/CLI 一致）；H release selftest **1746/1746 PASS**（`r213-embed-writeback-metrics\\h-selftest\\logs\\selftest-20261228-163220.log`）；Debug selftest **1747/1747 PASS**。
+- 安装版 H CLI 复核同一指标文件：`启动 1 次：成功 1…停止 1 次：kill 1…回写 1 次：成功 1；文件 1 个，文本 2 处，变更文件大小合计 89 字节`；JSON `Launches=1/Stops=1/Writebacks=1/WritebackFiles=1/WritebackValues=2/WritebackBytes=89`，exit0。
+- 本地镜像/dist 同步 1.88.43；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - `bytes` 是变更文件写后大小合计（近似写盘量，不是精确 IO 计数）；不含备份、临时文件、字体/脚本/覆盖安装等其它写盘。
