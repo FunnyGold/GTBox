@@ -15,8 +15,10 @@
 - 失败路径：payload 不存在 → `success=false stage=MissingHookDll processId=0`、exit1（未启动目标进程）
 - 说明：CLI 仅封装已有 `EarlyInjector`；**尚无命名管道/token/HMAC 握手、capabilities/ping/shutdown/detach**；仍复用 locale 环境变量/回执文件（通用模式不校验回执）。
 
-## GitHub 推送（Round95 节点）
-- 待补记（G/E clean、ff 同步、从 E 镜像 origin main 推送、远端 SHA/范围）。
-
 ## H 门禁/镜像
-- 待补记（1.88.62 publish/setup/H 安装/H selftest；E dist 保留 1.88.60/1.88.61/1.88.62 三版）。
+- 从干净 HEAD 69ccb087 重建 publish+setup 成功；H 安装 `1.88.62+69ccb087f1800705f66b308aebfbcbd71a0f000c`；H release selftest **1771/1771 PASS**（Debug 1772/1772）。
+- 安装版 H CLI 实测 inject-early：x64 PID21620/130ms、x86 PID26844/129ms，success=true stage=ok；payload 缺失 MissingHookDll exit1。
+- E 镜像 dist 保留 1.88.60/1.88.61/1.88.62 三版。
+
+## GitHub 推送（Round95 节点）
+- 本轮执行每 10 轮首次推送：G/E clean、ff 同步、`git ls-remote` 核对后，从 E 镜像 `origin main` 推送一次；范围 `6a68b715..HEAD`（含 Round86–95 全部本地提交，最新版本 1.88.62）。推送后不新增未推送提交；未 Release/签名；远端 main 等于推送的 HEAD（SHA 见推送回读/交接记录）。
