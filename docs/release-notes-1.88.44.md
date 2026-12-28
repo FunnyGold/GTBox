@@ -9,9 +9,10 @@
 - `NativeHostWindow.HandleGameExited`：通过 `HasActuallyExited` 确认后记录指标（含 stage），再走原有启动失败或自动关闭宿主逻辑；退出码读取失败时记 -1 并保持原日志 `exit=?`。
 - `SelfTest.EmbedMetrics`：加入正常/非零退出记录与汇总断言（与停止/回写分开计数）；总数 +1 条 Check。
 - `tools/owned-embed-ui-smoke/owned-ui-smoke.ps1`：新增 `game-exit` 模式与 `-AuditDir` 参数；强制结束游戏进程后等待宿主自动关闭，并校验 `embed-metrics.jsonl` 中 `kind=exit`、`exit_code≠0`、`ok=false`。
+- 退出后清理修正：`NativeEmbedSession.RecordStopMetric` 在 `Stop(true)` 前用 `HasActuallyExited` 确认进程是否已退出；已退出→`stop_exited`（`TryRecordStopExited`），不再误记 `stop_kill`；Summary/CLI 增加 `StopExited`（文本显示“已退出清理”）；UI `game-exit` 额外断言 exit 后无 `stop_kill` 且有 `stop_exited`。
 
 ## 实测（Debug）
-- Debug selftest **1748/1748 PASS**（`r214-game-exit-metrics\selftest-debug\logs\selftest-20261228-164302.log`）。
+- Debug selftest **1748/1748 PASS**（`r214-game-exit-metrics\selftest-debug2\logs\selftest-20261228-165742.log`）。
 - 真实 UI 冒烟与 H 安装版门禁待补记。
 
 ## 边界

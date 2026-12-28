@@ -139,11 +139,20 @@ public sealed class NativeEmbedSession : IDisposable
     {
         if (_stopMetricRecorded) return;
         _stopMetricRecorded = true;
+        var alreadyExited = false;
+        if (killGame && !AdoptedExisting)
+        {
+            try { alreadyExited = HasActuallyExited(Process, out _); } catch { alreadyExited = false; }
+        }
         try
         {
-            EmbedMetrics.TryRecordStop(AdoptedExisting, killGame, Game.Id, Game.EngineId,
-                EmbedMetrics.ElapsedMs(_sessionStartTimestamp), _ownedChildren.Count,
-                AdoptedExisting ? "adopted" : (killGame ? "kill" : "detach"));
+            if (alreadyExited)
+                EmbedMetrics.TryRecordStopExited(Game.Id, Game.EngineId,
+                    EmbedMetrics.ElapsedMs(_sessionStartTimestamp), _ownedChildren.Count, "cleanup");
+            else
+                EmbedMetrics.TryRecordStop(AdoptedExisting, killGame, Game.Id, Game.EngineId,
+                    EmbedMetrics.ElapsedMs(_sessionStartTimestamp), _ownedChildren.Count,
+                    AdoptedExisting ? "adopted" : (killGame ? "kill" : "detach"));
         }
         catch { }
     }

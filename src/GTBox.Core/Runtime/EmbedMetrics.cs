@@ -44,7 +44,8 @@ public sealed record EmbedMetricsSummary(
     long WritebackBytes = 0,
     int Exits = 0,
     int ExitOk = 0,
-    int ExitNonZero = 0)
+    int ExitNonZero = 0,
+    int StopExited = 0)
 {
     public double SuccessRate => Launches > 0 ? (double)Ok / Launches : 0;
 }
@@ -99,6 +100,24 @@ public static class EmbedMetrics
             EngineId = CleanText(engineId, 40),
             DurationMs = Math.Max(0, durationMs),
             AdoptedExisting = adoptedExisting,
+            OwnedChildren = Math.Max(0, ownedChildren),
+            Note = CleanText(note, 200),
+        };
+        return TryAppend(record, path);
+    }
+
+    /// <summary>记录“宿主清理时游戏已自行退出”的停止事件（kind=stop_exited；不误记为用户/宿主 kill）。</summary>
+    public static bool TryRecordStopExited(string? gameId, string? engineId, long durationMs, int ownedChildren,
+        string note = "cleanup", string? path = null)
+    {
+        var record = new EmbedLaunchMetric
+        {
+            Kind = "stop_exited",
+            TimestampUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            Ok = true,
+            GameId = CleanText(gameId, 80),
+            EngineId = CleanText(engineId, 40),
+            DurationMs = Math.Max(0, durationMs),
             OwnedChildren = Math.Max(0, ownedChildren),
             Note = CleanText(note, 200),
         };
@@ -234,12 +253,13 @@ public static class EmbedMetrics
         var last = list.Max(r => r.TimestampUnixMs);
         var writebackOk = writebackList.Count(r => r.Ok);
         var exitOk = exitList.Count(r => r.Ok);
+        var stopExited = list.Count(r => string.Equals(r.Kind, "stop_exited", StringComparison.Ordinal));
         return new EmbedMetricsSummary(launches, ok, failed, adopted, owned, Math.Round(avg, 1), max, last, stops, stopKill, stopDetach, stopAdopted,
             writebackList.Count, writebackOk, writebackList.Count - writebackOk,
             writebackList.Sum(r => (long)Math.Max(0, r.FilesChanged)),
             writebackList.Sum(r => (long)Math.Max(0, r.ValuesChanged)),
             writebackList.Sum(r => Math.Max(0, r.BytesWritten)),
-            exitList.Count, exitOk, exitList.Count - exitOk);
+            exitList.Count, exitOk, exitList.Count - exitOk, stopExited);
     }
 
     public static bool IsLaunch(EmbedLaunchMetric record) =>

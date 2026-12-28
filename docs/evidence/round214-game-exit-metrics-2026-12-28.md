@@ -12,9 +12,10 @@
 - `src/GTBox.App/NativeHostWindow.xaml.cs`：`HandleGameExited` 在确认退出后读取 `ExitCode` 并调用 `TryRecordGameExit`（stage=startup/runtime），随后保留原有启动失败/自动关闭宿主逻辑；读取失败用 -1 并保持 `exit=?` 日志。
 - `src/GTBox.App/SelfTest.EmbedMetrics.cs`：新增正常退出（0/runtime）与非零退出（-1/startup）记录；断言 exits=2/exitOk=1/exitNonZero=1 且 stops=2/writebacks=2 不混计；+1 条 Check。
 - `tools/owned-embed-ui-smoke/owned-ui-smoke.ps1`：支持 `-Mode game-exit` 与 `-AuditDir`；强制结束游戏 PID 后等待宿主关闭与指标行校验。
+- 步骤2（真实 UI 首跑发现后修正）：`NativeEmbedSession.RecordStopMetric` 对 `killGame` 且非 adopted 的停止事件先用 `HasActuallyExited` 核验；若游戏已退出，记录 `stop_exited`（新增 `EmbedMetrics.TryRecordStopExited`）而非 `stop_kill`；`EmbedMetricsSummary` 末尾新增 `StopExited`，CLI 停止行增加“已退出清理”；自测加入 `stop_exited` 记录并断言 Stops=3/StopExited=1/StopKill=1。
 
 ## 2. 验证（Debug）
-- 构建 CLI/App exit0；Debug selftest **1748/1748 PASS**（`r214-game-exit-metrics\selftest-debug\logs\selftest-20261228-164302.log`）。
+- 构建 CLI/App exit0；Debug selftest **1748/1748 PASS**（`r214-game-exit-metrics\selftest-debug2\logs\selftest-20261228-165742.log`）。
 - 真实 UI `game-exit` 冒烟、H 安装/selftest、镜像同步待补记。
 
 ## 3. 最终门禁（待补记）

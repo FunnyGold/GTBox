@@ -113,17 +113,23 @@ try {
         Start-Sleep -Milliseconds 800
         $metricsPath = Join-Path $dataDir 'logs\embed-metrics.jsonl'
         $exitMetric = $null
+        $allRows = @()
         if (Test-Path -LiteralPath $metricsPath) {
-            $rows = @(Get-Content -LiteralPath $metricsPath -Encoding UTF8 | ForEach-Object { try { $_ | ConvertFrom-Json } catch { $null } } | Where-Object { $_ -and $_.kind -eq 'exit' })
+            $allRows = @(Get-Content -LiteralPath $metricsPath -Encoding UTF8 | ForEach-Object { try { $_ | ConvertFrom-Json } catch { $null } } | Where-Object { $_ })
+            $rows = @($allRows | Where-Object { $_.kind -eq 'exit' })
             if ($rows.Count -gt 0) { $exitMetric = $rows[-1] }
         }
+        $stopKillAfterExit = @($allRows | Where-Object { $_.kind -eq 'stop_kill' -and $exitMetric -and $_.ts -ge $exitMetric.ts }).Count -gt 0
+        $stopExitedSeen = @($allRows | Where-Object { $_.kind -eq 'stop_exited' }).Count -gt 0
         $exitMetricText = if ($exitMetric) { $exitMetric | ConvertTo-Json -Compress } else { 'null' }
-        Note "game-exit 后 killed=$killed gameGone=$gameGone hostGone=$hostGone exitMetric=$exitMetricText"
+        Note "game-exit 后 killed=$killed gameGone=$gameGone hostGone=$hostGone stopKillAfterExit=$stopKillAfterExit stopExitedSeen=$stopExitedSeen exitMetric=$exitMetricText"
         $final.hostGone = [bool]$hostGone
         $final.gameGone = [bool]$gameGone
         $final.killedByTest = [bool]$killed
         $final.exitMetric = $exitMetric
-        $final.ok = [bool]($killed -and $gameGone -and $hostGone -and $exitMetric -and ($exitMetric.kind -eq 'exit') -and ($exitMetric.exit_code -ne 0) -and (-not $exitMetric.ok))
+        $final.stopKillAfterExit = [bool]$stopKillAfterExit
+        $final.stopExitedSeen = [bool]$stopExitedSeen
+        $final.ok = [bool]($killed -and $gameGone -and $hostGone -and $exitMetric -and ($exitMetric.kind -eq 'exit') -and ($exitMetric.exit_code -ne 0) -and (-not $exitMetric.ok) -and (-not $stopKillAfterExit) -and $stopExitedSeen)
     }
     $afterFiles = ListGameFiles
     $final.gameDirUnchanged = ([string]::Join("`n", $beforeFiles) -eq [string]::Join("`n", $afterFiles))

@@ -23,13 +23,14 @@ public static partial class SelfTest
             var r7 = EmbedMetrics.TryRecordWriteback(false, "g2", "renpy", 50, 0, 0, 0, "apply-ui: boom\nline", file);
             var r8 = EmbedMetrics.TryRecordGameExit("g1", "godot", 0, "runtime", file);
             var r9 = EmbedMetrics.TryRecordGameExit("g2", "renpy", -1, "startup", file);
+            var r10 = EmbedMetrics.TryRecordStopExited("g3", "renpy", 3100, 0, "cleanup", file);
             File.AppendAllText(file, "{bad json}\n", new UTF8Encoding(false));
             var rows = EmbedMetrics.ReadAll(file);
             var s = EmbedMetrics.Summarize(rows);
-            var ok = r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && rows.Count == 9 &&
+            var ok = r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && rows.Count == 10 &&
                      s.Launches == 3 && s.Ok == 2 && s.Failed == 1 &&
                      s.Adopted == 1 && s.OwnedLaunches == 1 && s.AvgDurationMs > 700 && s.MaxDurationMs == 1234 &&
-                     s.Stops == 2 && s.StopKill == 1 && s.StopDetach == 1 && s.StopAdopted == 0 &&
+                     s.Stops == 3 && s.StopKill == 1 && s.StopDetach == 1 && s.StopAdopted == 0 && s.StopExited == 1 &&
                      s.Writebacks == 2 && s.WritebackOk == 1 && s.WritebackFailed == 1 &&
                      s.WritebackFiles == 2 && s.WritebackValues == 10 && s.WritebackBytes == 4096 &&
                      !rows[1].Note.Contains('\n') && rows[1].Note.Contains("fail line") &&
@@ -37,12 +38,13 @@ public static partial class SelfTest
                      rows[5].FilesChanged == 2 && rows[5].ValuesChanged == 10 && rows[5].BytesWritten == 4096;
             Check("G4.3 指标：启动/停止/回写/退出追加、忽略坏行、汇总成功失败adopted/owned/停kill/detach/回写files/values/bytes/note净化", ok,
                 $"rows={rows.Count} avg={s.AvgDurationMs} max={s.MaxDurationMs} stops={s.Stops} kill={s.StopKill} detach={s.StopDetach} wb={s.Writebacks} wbOk={s.WritebackOk} wbFail={s.WritebackFailed} bytes={s.WritebackBytes} note={rows[6].Note}");
-            var exitMetricOk = s.Exits == 2 && s.ExitOk == 1 && s.ExitNonZero == 1 && s.Stops == 2 && s.Writebacks == 2 &&
+            var exitMetricOk = s.Exits == 2 && s.ExitOk == 1 && s.ExitNonZero == 1 && s.Stops == 3 && s.StopExited == 1 && s.Writebacks == 2 &&
                                EmbedMetrics.IsExit(rows[7]) && rows[7].ExitCode == 0 && rows[7].Ok &&
                                EmbedMetrics.IsExit(rows[8]) && rows[8].ExitCode == -1 && !rows[8].Ok &&
-                               rows[8].Note.Contains("startup") && rows[8].Note.Contains("exit=-1");
-            Check("G4.3 退出指标：游戏自行退出(exit_code=0/-1)与停止/回写分开计数，非零作为异常退出线索",
-                exitMetricOk, $"exits={s.Exits} exitOk={s.ExitOk} nonZero={s.ExitNonZero} stops={s.Stops} wb={s.Writebacks}");
+                               rows[8].Note.Contains("startup") && rows[8].Note.Contains("exit=-1") &&
+                               rows[9].Kind == "stop_exited" && rows[9].Ok;
+            Check("G4.3 退出指标：游戏自行退出(exit_code=0/-1)与停止/回写分开计数；已退出清理记stop_exited不误记kill",
+                exitMetricOk, $"exits={s.Exits} exitOk={s.ExitOk} nonZero={s.ExitNonZero} stops={s.Stops} stopExited={s.StopExited} kill={s.StopKill}");
 
             var missingPath = Path.Combine(dir, "none.jsonl");
             var missing = EmbedMetrics.ReadAll(missingPath);

@@ -50,7 +50,8 @@ public static class EmbedMetricsCommand
         Console.WriteLine($"嵌入启动指标：{path}");
         Console.WriteLine($"  启动 {summary.Launches} 次：成功 {summary.Ok}，失败 {summary.Failed}，成功率 {summary.SuccessRate * 100:0.0}%；adopted {summary.Adopted}；OwnedJob 启动 {summary.OwnedLaunches}；平均 {summary.AvgDurationMs:0.0} ms / 最大 {summary.MaxDurationMs} ms");
         if (summary.Stops > 0)
-            Console.WriteLine($"  停止 {summary.Stops} 次：kill {summary.StopKill}，detach {summary.StopDetach}，adopted {summary.StopAdopted}");
+            Console.WriteLine($"  停止 {summary.Stops} 次：kill {summary.StopKill}，detach {summary.StopDetach}，adopted {summary.StopAdopted}" +
+                              (summary.StopExited > 0 ? $"，已退出清理 {summary.StopExited}" : ""));
         if (summary.Writebacks > 0)
             Console.WriteLine($"  回写 {summary.Writebacks} 次：成功 {summary.WritebackOk}，失败 {summary.WritebackFailed}；文件 {summary.WritebackFiles} 个，文本 {summary.WritebackValues} 处，变更文件大小合计 {summary.WritebackBytes} 字节");
         if (summary.Exits > 0)
