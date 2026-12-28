@@ -37,6 +37,36 @@ public static class RuntimeInjection
     }
     return head.concat(['"Microsoft YaHei"', '"Noto Sans SC"', '"SimSun"', '"Segoe UI Emoji"'], tail.length ? tail : ['sans-serif']).join(', ');
   };
+  // —— G7：DOM / Canvas 运行时字体 fallback ——
+  // 仅对我们实际翻译过的节点/绘制调用追加回退链；禁用/dispose 时还原，绝不全局覆盖游戏样式。
+  const fontFallbackOrig = new WeakMap();
+  const fontFallbackTouched = new Set();
+  const applyFontFallback = (el) => {
+    if (!el || el.nodeType !== 1) return;
+    try {
+      if (!el.style || typeof getComputedStyle !== 'function') return;
+      if (!fontFallbackOrig.has(el)) fontFallbackOrig.set(el, el.style.fontFamily || '');
+      const cs = getComputedStyle(el);
+      const next = withCjkFallback((cs && cs.fontFamily) || el.style.fontFamily || '');
+      if (el.style.fontFamily !== next) el.style.fontFamily = next;
+      try { el.setAttribute('data-gtbox-fontfallback', '1'); } catch (e) { }
+      fontFallbackTouched.add(el);
+      stats.domFontFallbackApplied = (stats.domFontFallbackApplied || 0) + 1;
+      stats.fontFallbackInstalled = true;
+    } catch (e) { }
+  };
+  const restoreFontFallback = () => {
+    try {
+      for (const el of Array.from(fontFallbackTouched)) {
+        try {
+          if (fontFallbackOrig.has(el)) el.style.fontFamily = fontFallbackOrig.get(el) || '';
+          try { el.removeAttribute('data-gtbox-fontfallback'); } catch (e) { }
+        } catch (e) { }
+        fontFallbackTouched.delete(el);
+        fontFallbackOrig.delete(el);
+      }
+    } catch (e) { }
+  };
 
   // —— P0-3：重新注入不是 already no-op ——
   // 先拆除上一次安装（观察器、定时器、引擎原型补丁），再装新词典/新补丁。
@@ -111,7 +141,7 @@ public static class RuntimeInjection
   const stats = window.__gtbox = {
     hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, compositeHits: 0, templateHits: 0, templateMisses: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
     canvasHits: 0, canvasMisses: 0, canvasCalls: 0, canvasFillHits: 0, canvasStrokeHits: 0, canvasMeasureHits: 0, canvasHookInstalled: false,
-    fontFallbackInstalled: false, fontFallbackCalls: 0,
+    fontFallbackInstalled: false, fontFallbackCalls: 0, domFontFallbackApplied: 0, canvasFontFallbackCalls: 0,
     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
 const orig = new WeakMap();
@@ -134,6 +164,7 @@ const translatedOwned = new WeakMap();
     domObserver = null; catchTimer = null; domTimer = null; engineTimer = null;
     try { if (typeHost) typeHost.remove(); } catch (e) { }
     typeHost = null; typeBox = null; typeKey = '';
+    restoreFontFallback();
     // 先把 DOM 文本/属性还原成原文，新脚本才能用新词典重新翻译（否则旧译文不是词典键，会留在页面上）。
     stats.enabled = false;
     try { if (document.body) { walk(document.body); walkAttrs(document.body); } } catch (e) { }
@@ -628,7 +659,20 @@ const translatedOwned = new WeakMap();
           // 只有真正命中才复制参数并替换首参：x/y/maxWidth 及其余参数原样保留。
           const args = Array.prototype.slice.call(arguments);
           args[0] = hit;
-          return raw.apply(this, args);
+          // G7：译文绘制/测量临时追加 CJK/Emoji fallback，调用后恢复原 ctx.font（仅影响本次调用）。
+          let oldFont = null;
+          try {
+            oldFont = this.font;
+            if (oldFont) {
+              this.font = withCjkFallback(oldFont);
+              stats.canvasFontFallbackCalls = (stats.canvasFontFallbackCalls || 0) + 1;
+              stats.fontFallbackInstalled = true;
+            }
+          } catch (e) { oldFont = null; }
+          try { return raw.apply(this, args); }
+          finally {
+            if (oldFont !== null) { try { this.font = oldFont; } catch (e) { } }
+          }
         };
       }
       let installedAny = false;
@@ -704,6 +748,7 @@ const t = n.nodeValue;
         // MutationObserver 再调 applyNode → 无限循环 → 主线程打满（实测宿主注入后所有脚本超时）。
 
         if (hit !== null && n.nodeValue !== hit) n.nodeValue = hit;
+        if (hit !== null) applyFontFallback(n.parentElement);
 
       } else {
 
@@ -738,6 +783,7 @@ if (isEn) { stats.enNodes++; stats.enHits++; }
 orig.set(n, t);
 if (n.nodeValue !== hit) n.nodeValue = hit;
 translatedOwned.set(n, hit);
+applyFontFallback(n.parentElement);
 stats.hits++;
 };
 
@@ -806,6 +852,7 @@ stats.hits++;
             const firstTime = !orig.has(n);
             if (firstTime) orig.set(n, n.nodeValue);
             n.nodeValue = next;
+            applyFontFallback(n.parentElement);
             if (!firstTime) continue;
             stats.hits++;
             try {
@@ -869,6 +916,7 @@ if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enNodes++;
 if (hit !== null) {
 if (el.getAttribute(name) !== hit) el.setAttribute(name, hit);
 owned[name] = hit;
+applyFontFallback(el);
 stats.attrHits++; if (elVis && /[A-Za-z]{2,}/.test(v)) stats.enHits++;
 } else if (attrVisible) {
   recordMiss(v, 'attr-' + name);
@@ -1229,6 +1277,7 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
         else refreshScene();
       }
     } else {
+      restoreFontFallback();
       stopEngineRetry();
       unpatchEngine();
     }
@@ -1259,6 +1308,8 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
     // G7：MV/MZ 运行时字体 fallback 是否已挂到 Game_System.mainFontFace / Window_Base.standardFontFace
     fontFallbackInstalled: stats.fontFallbackInstalled === true,
     fontFallbackCalls: stats.fontFallbackCalls || 0,
+    domFontFallbackApplied: stats.domFontFallbackApplied || 0,
+    canvasFontFallbackCalls: stats.canvasFontFallbackCalls || 0,
     // M2：仅 enginePatch=false 安装的 Canvas2D 原型 hook 状态与计数（canvasHits=fillText/strokeText 实际绘制替换次数；measureText 的译文测量单列 canvasMeasureHits）
     canvasHookInstalled: stats.canvasHookInstalled === true,
     canvasHits: stats.canvasHits || 0,
@@ -1333,6 +1384,8 @@ public sealed class RuntimeInjectionStats
     public bool CanvasHookInstalled { get; init; }
     public bool FontFallbackInstalled { get; init; }
     public int FontFallbackCalls { get; init; }
+    public int DomFontFallbackApplied { get; init; }
+    public int CanvasFontFallbackCalls { get; init; }
     public int CanvasHits { get; init; }
     public int CanvasMisses { get; init; }
     public int CanvasCalls { get; init; }
@@ -1521,6 +1574,8 @@ public static class RuntimeInjectionReceipt
                 EngineHits = Number("engineHits"),
                 FontFallbackInstalled = Flag("fontFallbackInstalled"),
                 FontFallbackCalls = Number("fontFallbackCalls"),
+                DomFontFallbackApplied = Number("domFontFallbackApplied"),
+                CanvasFontFallbackCalls = Number("canvasFontFallbackCalls"),
                 CanvasHookInstalled = Flag("canvasHookInstalled"),
                 CanvasHits = Number("canvasHits"),
                 CanvasMisses = Number("canvasMisses"),

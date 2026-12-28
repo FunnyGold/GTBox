@@ -76,5 +76,14 @@ public static partial class SelfTest
             jsPatch.Contains("fontFallbackInstalled: stats.fontFallbackInstalled === true") &&
             jsPatch.Contains("fontFallbackCalls: stats.fontFallbackCalls || 0") && fbStatsOk,
             "fontFallbackInstalled/standardFontFace/mainFontFace");
+        var domFbStatsOk = RuntimeInjectionReceipt.TryParseStats("{\"installed\":true,\"fontFallbackInstalled\":true,\"domFontFallbackApplied\":3,\"canvasFontFallbackCalls\":2}", out var stDom, out _) &&
+                           stDom.FontFallbackInstalled && stDom.DomFontFallbackApplied == 3 && stDom.CanvasFontFallbackCalls == 2;
+        Check("G7 运行时字体 fallback：DOM 翻译节点/Canvas 译文绘制追加回退并暴露统计/禁用还原",
+            jsNoEngine.Contains("const applyFontFallback") && jsNoEngine.Contains("const restoreFontFallback") &&
+            jsNoEngine.Contains("data-gtbox-fontfallback") && jsNoEngine.Contains("withCjkFallback(oldFont)") &&
+            jsNoEngine.Contains("domFontFallbackApplied: stats.domFontFallbackApplied || 0") &&
+            jsNoEngine.Contains("canvasFontFallbackCalls: stats.canvasFontFallbackCalls || 0") &&
+            jsNoEngine.Contains("restoreFontFallback();") && domFbStatsOk,
+            "DOM/Canvas fallback + stats");
     }
 }
