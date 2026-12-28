@@ -16,6 +16,12 @@ public static class BridgeSelfTestCommand
     internal const string SessionEnv = "GTBOX_BRIDGE_CHILD_SESSION";
     internal const string KeyEnv = "GTBOX_BRIDGE_CHILD_KEY";
     internal const string AuditEnv = "GTBOX_BRIDGE_AUDIT_PATH";
+    internal const string RulesEnv = "GTBOX_BRIDGE_CHILD_RULES";
+
+    private static BridgeCommandRules SyntheticRules() => BridgeCommandRules.Create(new[]
+    {
+        new BridgeCommandRule { Name = "get_status", Enabled = true, MaxArgsChars = 64, Description = "synthetic status" },
+    });
 
     public static int RunChild()
     {
@@ -37,10 +43,21 @@ public static class BridgeSelfTestCommand
         Action<BridgeAuditRecord>? auditSink = string.IsNullOrWhiteSpace(auditPath)
             ? null
             : record => BridgeAuditLog.TryAppend(auditPath, record);
-        var rules = BridgeCommandRules.Create(new[]
+        BridgeCommandRules rules;
+        var rulesPath = Environment.GetEnvironmentVariable(RulesEnv);
+        if (!string.IsNullOrWhiteSpace(rulesPath))
         {
-            new BridgeCommandRule { Name = "get_status", Enabled = true, MaxArgsChars = 64, Description = "synthetic status" },
-        });
+            if (!BridgeCommandRules.TryLoadFile(rulesPath, out var loadedRules, out var rulesError) || loadedRules is null)
+            {
+                Console.Error.WriteLine("bridge-child: 规则文件无效：" + rulesError);
+                return 4;
+            }
+            rules = loadedRules;
+        }
+        else
+        {
+            rules = SyntheticRules();
+        }
         var gate = new BridgeSessionGate(token,
             captureTextHandler: _ => BridgeOperationResult.Success(BridgeTextProtocol.EncodeCaptureResponse(new BridgeTextCaptureResponse
             {
@@ -93,6 +110,19 @@ public static class BridgeSelfTestCommand
             var auditPath = Path.Combine(AppPaths.DataDir, "logs", "bridge-selftest-audit-" + token.SessionId + ".jsonl");
             try { if (File.Exists(auditPath)) File.Delete(auditPath); } catch { }
             psi.Environment[AuditEnv] = auditPath;
+            var rulesPath = Path.Combine(AppPaths.DataDir, "logs", "bridge-selftest-rules-" + token.SessionId + ".json");
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(rulesPath)!);
+                if (File.Exists(rulesPath)) File.Delete(rulesPath);
+                File.WriteAllText(rulesPath, BridgeCommandRules.ToJson(SyntheticRules()), new UTF8Encoding(false));
+            }
+            catch (Exception ex)
+            {
+                results.Add(("写入合成规则文件失败", false, ex.GetType().Name + ": " + ex.Message));
+                return Report(results);
+            }
+            psi.Environment[RulesEnv] = rulesPath;
             CryptographicOperations.ZeroMemory(key);
             var started = OwnedChildProcess.TryStart(psi, out child, out var err);
             results.Add(("合成子进程启动并绑定OwnedJob/身份捕获", started && child is not null && child.Job.IsProcessInJob(child.Process) && child.StillOwned(out _), err));
@@ -128,10 +158,10 @@ public static class BridgeSelfTestCommand
             results.Add(("跨进程 apply_text 空 object_id 被 malformed_payload 拒绝", !rApplyBad.Ok && rApplyBad.Code == BridgeErrorCodes.MalformedPayload, rApplyBad.Code));
             var cmdPayload = BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "get_status" });
             var rCmd = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Command, cmdPayload, now, 6));
-            results.Add(("跨进程 command 白名单 get_status 成功", rCmd.Ok && rCmd.Payload.Contains("\"status\":\"ok\""), rCmd.Payload));
+            results.Add(("跨进程 command 规则文件加载 get_status 成功", rCmd.Ok && rCmd.Payload.Contains("\"status\":\"ok\""), rCmd.Payload));
             var badCmdPayload = BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "set_time_scale" });
             var rCmdBad = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Command, badCmdPayload, now, 7));
-            results.Add(("跨进程 command 非白名单 set_time_scale 被 forbidden 拒绝", !rCmdBad.Ok && rCmdBad.Code == BridgeErrorCodes.Forbidden, rCmdBad.Code));
+            results.Add(("跨进程 command 规则外 set_time_scale 被 forbidden 拒绝", !rCmdBad.Ok && rCmdBad.Code == BridgeErrorCodes.Forbidden, rCmdBad.Code));
             var rCmdMalformed = await client.SendAsync(BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Command, "{\"name\":\"Bad Name\"}", now, 8));
             results.Add(("跨进程 command 非法 name 被 malformed_payload 拒绝", !rCmdMalformed.Ok && rCmdMalformed.Code == BridgeErrorCodes.MalformedPayload, rCmdMalformed.Code));
             var sd = BridgeRequestAuth.Sign(token, token.SessionId, BridgeNonce.Create(), BridgeOperations.Shutdown, "", now, 9);

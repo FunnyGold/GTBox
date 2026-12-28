@@ -206,6 +206,7 @@ public static partial class SelfTest
         TestG1BridgeTransport();
         TestG1OwnedJob();
         TestG1BridgeChild();
+        TestBridgeTools();
         TestEmbedMetrics();
         TestFontProbe();
         TestFontFallbackFinder();

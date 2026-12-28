@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -23,7 +24,8 @@ public sealed record BridgeCommandRulesFile
 public sealed class BridgeCommandRules
 {
     public const int MaxCommands = 64;
-    private const int MaxRulesJsonChars = 64 * 1024;
+    public const int MaxRulesJsonChars = 64 * 1024;
+    public const int MaxRulesBytes = 64 * 1024;
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = false,
@@ -88,6 +90,31 @@ public sealed class BridgeCommandRules
         catch (JsonException) { error = "invalid_json"; return false; }
         catch (ArgumentException ex) { error = ex.Message; return false; }
         catch (NotSupportedException) { error = "invalid"; return false; }
+    }
+
+    /// <summary>从文件加载规则：文件字节上限 64KiB；允许 UTF-8 BOM；非法 UTF-8/缺失/不可读按稳定错误码拒绝。</summary>
+    public static bool TryLoadFile(string? path, out BridgeCommandRules? rules, out string error)
+    {
+        rules = null;
+        error = "";
+        if (string.IsNullOrWhiteSpace(path)) { error = "file_missing"; return false; }
+        byte[] bytes;
+        try
+        {
+            if (!File.Exists(path)) { error = "file_missing"; return false; }
+            bytes = File.ReadAllBytes(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException)
+        {
+            error = "read_failed";
+            return false;
+        }
+        if (bytes.Length > MaxRulesBytes) { error = "too_large"; return false; }
+        var offset = bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF ? 3 : 0;
+        string json;
+        try { json = new UTF8Encoding(false, true).GetString(bytes, offset, bytes.Length - offset); }
+        catch (DecoderFallbackException) { error = "invalid_utf8"; return false; }
+        return TryParse(json, out rules, out error);
     }
 
     public static string ToJson(BridgeCommandRules rules)

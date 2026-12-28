@@ -64,6 +64,8 @@ public static class Cli
                 case "xunity-serve": return XunityServeCommand.Run(list.Skip(1).ToArray());
                 case "bridge-child": return BridgeSelfTestCommand.RunChild();
                 case "bridge-selftest": return BridgeSelfTestCommand.Run(list.Skip(1).ToArray()).GetAwaiter().GetResult();
+                case "bridge-rules": return BridgeRulesCommand.Run(list.Skip(1).ToArray());
+                case "bridge-audit": return BridgeAuditCommand.Run(list.Skip(1).ToArray());
                 case "fontprobe": return FontProbeCommand.Run(list.Skip(1).ToArray());
                 case "inject": return InjectCommand.Run(list.Skip(1).ToArray());
                 case "native-memory": return GTBox.Core.NativeMemory.NativeMemoryCommand.Run(list.Skip(1).ToArray());
@@ -109,14 +111,18 @@ public static class Cli
   GTBox.exe --cli import    --game <路径> --in <文件.json|.csv|.jsonl>
   GTBox.exe --cli external  --in <文件.csv|tsv|json|jsonl|po|txt> [--out 输出] [--dump] [--field text] [--source-col 0] [--target-col 1]
   GTBox.exe --cli overlay   --game <路径> --build            （生成外挂字幕包，不改游戏文件）
-  GTBox.exe --cli overlay   --game <路径> --launch [--seconds 20] [--screenshot x.png]
-  GTBox.exe --cli overlay   --game <路径> --i18n [--click 文本]        （实验性：外挂 i18n 语言包）
+        GTBox.exe --cli overlay   --game <路径> --launch [--seconds 20] [--screenshot x.png]
+        GTBox.exe --cli overlay   --game <路径> --i18n [--click 文本]        （实验性：外挂 i18n 语言包）
+  gtbox-cli bridge-selftest                                  （G1 合成桥跨进程自测；不含真实引擎）
+  gtbox-cli bridge-rules --file <规则.json> [--json]          （校验/列出 CommandBridge 规则文件）
+  gtbox-cli bridge-audit --file <审计.jsonl> [--last N] [--json] （汇总桥审计；不读 payload 内容）
 
-全部 34 个子命令（与 Cli.cs 的 switch 实际支持一致）：
+全部 42 个子命令（与 Cli.cs 的 switch 实际支持一致）：
   主流程：extract audit translate apply restore export import info
-  格式工具：rpa marshal font lz save scripts archive pck
-   作弊与运行时：cheat godotoverlay godotscript renpyoverlay embedcalib overlay xunity xunity-serve inject
-  维护与库：update diag clean procscan backup project assess library serve external
+  格式工具：rpa marshal font lz save scripts archive pck external
+  作弊与运行时：cheat godotoverlay godotscript renpyoverlay embedcalib embed-metrics overlay xunity xunity-serve inject native-memory
+  桥与诊断：bridge-selftest bridge-rules bridge-audit fontprobe
+  维护与库：update diag clean procscan backup project assess library serve
 
 每个子命令不带参数运行也会打印自己的“用法：”提示；external 的列参数是 --source-col / --target-col。
 说明：翻译结果保存在 data\projects\<游戏ID>.project.json，回写前会自动备份到 data\backups\。

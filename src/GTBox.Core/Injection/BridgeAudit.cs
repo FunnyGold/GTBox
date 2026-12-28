@@ -15,6 +15,20 @@ public sealed record BridgeAuditRecord
     [JsonPropertyName("payload_chars")] public int PayloadChars { get; init; }
 }
 
+/// <summary>桥审计汇总（只统计 op/ok/code/seq/payload_chars，不含任何 payload 内容）。</summary>
+public sealed record BridgeAuditSummary(
+    int Records,
+    int Ok,
+    int Failed,
+    int Forbidden,
+    int Malformed,
+    long PayloadChars,
+    int MaxPayloadChars,
+    long FirstTimestampUnixMs,
+    long LastTimestampUnixMs,
+    IReadOnlyDictionary<string, int> ByOperation,
+    IReadOnlyDictionary<string, int> ByCode);
+
 /// <summary>G1 桥审计 JSONL 追加：best-effort，失败返回 false 不抛；不做轮转；由调用方/测试提供路径。</summary>
 public static class BridgeAuditLog
 {
@@ -71,6 +85,41 @@ public static class BridgeAuditLog
         }
         catch { }
         return rows;
+    }
+
+    public static BridgeAuditSummary Summarize(IReadOnlyList<BridgeAuditRecord>? rows)
+    {
+        var byOperation = new SortedDictionary<string, int>(StringComparer.Ordinal);
+        var byCode = new SortedDictionary<string, int>(StringComparer.Ordinal);
+        var ok = 0;
+        var forbidden = 0;
+        var malformed = 0;
+        long payloadChars = 0;
+        var maxPayload = 0;
+        long first = 0;
+        long last = 0;
+        var count = 0;
+        if (rows is not null)
+        {
+            foreach (var r in rows)
+            {
+                if (r is null) continue;
+                count++;
+                if (r.Ok) ok++;
+                if (r.Code == BridgeErrorCodes.Forbidden) forbidden++;
+                if (r.Code == BridgeErrorCodes.MalformedPayload) malformed++;
+                payloadChars += Math.Max(0, r.PayloadChars);
+                if (r.PayloadChars > maxPayload) maxPayload = r.PayloadChars;
+                if (first == 0 || r.TimestampUnixMs < first) first = r.TimestampUnixMs;
+                if (r.TimestampUnixMs > last) last = r.TimestampUnixMs;
+                var op = string.IsNullOrEmpty(r.Operation) ? "?" : r.Operation;
+                var code = string.IsNullOrEmpty(r.Code) ? "?" : r.Code;
+                byOperation[op] = byOperation.TryGetValue(op, out var oc) ? oc + 1 : 1;
+                byCode[code] = byCode.TryGetValue(code, out var cc) ? cc + 1 : 1;
+            }
+        }
+        return new BridgeAuditSummary(count, ok, count - ok, forbidden, malformed, payloadChars, maxPayload,
+            first, last, byOperation, byCode);
     }
 
     private static string SafeToken(string? value)
