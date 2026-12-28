@@ -47,8 +47,10 @@
 - 全图 OCR：`Going Flat` / `圖fallback圖` / `LineEdit` / `LineEdit 加fallback: 中` / `TextEdit 加fallback: 中` / `CodeEdit加fallback:中`；3x 裁剪 OCR：`LineEdit 加fallback: 中`、`CodeEdit 加fallback :中`（TextEdit 裁剪 OCR 为空，但全图可读）。无 fallback 的 `LineEdit` 中文前缀成为缺字/占位形状，追加 fallback 的三个控件均能显示中文。
 - 说明：探针经 `--script` 运行，窗口出现后约 4–5 秒主菜单才被合成控件覆盖；早期截图会抓到游戏主菜单，最终证据为等待 6.5s 后的截图。测试后按精确 PID 清理，无残留。
 
-## 4. 最终门禁（待补记）
-- H 1.88.31 安装 / release selftest / 安装版 4.6.3 组合复测 / 镜像同步 待收尾。
+## 4. 最终门禁（已收尾）
+- 从干净 HEAD 5243afd4 重建 publish+setup 成功；H 安装 `1.88.31+5243afd4be2bcde1652208a39c4ca82ea4f52457`；H release selftest **1727/1727 PASS**（`r200-cycle-fix\h-selftest\logs\selftest-20261228-081238.log`）；Debug selftest **1728/1728 PASS**。
+- 安装版 H 1.88.31 4.6.3 组合复测（`r200-h-18831-e2e\`，同 r200-cycle-fix 命令，overlay 文本 `GTBox H1.88.31 复测：中文𠮷😀`）：CLI exit0、PID 见 `cli.stdout.txt`、override 测试前不存在/CLI 返回已删/最终不存在；runtime.log 12 行含 `font_fallback_patched=1`、`text_map_replaced=4`、`labels_dumped=5`、`eval_result=Node2D`、`frames=90 current_scene=Title:<Node2D#129050347360>`；`godot.log` 11 行、`Cyclic font fallback` 0、ERROR 0（仅 1 条既有 UID WARNING）；OCR `GTBox H1.88.31复测：中文吉` + `故事模式`/`读取进度`；labels 5 条；游戏目录前后哈希一致；按精确 PID 清理、无残留、无 override。
+- 本地镜像/dist 同步 1.88.31；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 5. 边界与诚实声明
 - `LineEdit`/`TextEdit`/`CodeEdit` 仅处理 `text`；不处理 `placeholder_text`、`secret` 掩码显示、IME 组合文本；输入控件处于编辑态时每 300ms 的精确匹配替换可能干扰用户输入；`TextEdit`/`CodeEdit` 的 dump 无长度上限，大文本可能写大 JSON。

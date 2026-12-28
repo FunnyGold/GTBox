@@ -10,3 +10,4 @@
 - 边界：输入控件仅处理 `text`（不含 `placeholder_text`、secret 显示、IME 组合）；编辑态替换可能干扰输入；TextEdit/CodeEdit 大文本 dump 无长度上限；真实游戏输入控件节点未实机验收（合成+静态）；自定义绘制/位图字/i18n/主题级原生 hook 未做；仅单机离线；新提交未 push/未 Release/未签名。证据：docs/evidence/round200-godot-input-and-fallback-cycle-2026-12-28.md。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 5243afd4重建publish+setup成功；H安装`1.88.31+5243afd4be2bcde1652208a39c4ca82ea4f52457`；H release selftest **1727/1727 PASS**（含LineEdit/TextEdit/CodeEdit与fallback保护断言；日志r200-cycle-fix\h-selftest\logs\selftest-20261228-081238.log）；Debug selftest **1728/1728**；安装版H 1.88.31 4.6.3组合复测（r200-h-18831-e2e）：CLI exit0、`font_fallback_patched=1`、`Cyclic font fallback` 0、ERROR 0、OCR `GTBox H1.88.31复测：中文吉`+`故事模式/读取进度`、labels 5条、目录哈希一致、override已删、无残留；合成输入控件探针通过；本地镜像/dist同步1.88.31；GitHub保持45d74f8f（新提交未push）；未Release/签名。
