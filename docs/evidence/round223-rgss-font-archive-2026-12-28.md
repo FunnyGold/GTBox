@@ -14,10 +14,12 @@
 ## 2. 验证
 - Debug build exit0；Debug selftest **1762/1762 PASS**（`r223-rgss-font-archive\selftest-debug\logs\selftest-20261228-212043.log`）。
 - 6 条 RGSS 字体修复断言全部 PASS：松散 4 条 + 加密包安装/卸载 2 条；加密包安装输出 `已安装 RGSS 字体修复（加密包 v3）：Data\Scripts.gtboxfont.rvdata2（原脚本条目未改；需重启游戏）`；卸载输出 `已从加密包移除 Data\Scripts.gtboxfont.rvdata2；Game.ini Scripts 已还原为 Data\Scripts.rvdata2`。
-- H 安装/selftest/安装版 CLI 只读检查/镜像同步待补记。
+- 从干净 HEAD b5f32d86 重建 publish+setup 成功；H 安装 `1.88.53+b5f32d865183e493aacc9d38f7d5e3ec24babe75`（GTBox/CLI 一致）；H release selftest **1761/1761 PASS**（`r223-rgss-font-archive\h-selftest\logs\selftest-20261228-213137.log`，含 6 条 RGSS 字体修复断言与加密包安装/卸载 PASS）。
+- 安装版 H CLI 只读检查真实 `sayoko`：`Scripts=Data\Scripts.rvdata2；脚本段数=182；加密包=False；当前：未安装 RGSS 字体修复`；exit0；前后 `iniSame=True scriptsSame=True dataListingSame=True`（未改真实游戏）。
 
-## 3. 最终门禁（待补记）
-- H 1.88.53 安装 / release selftest / 安装版 CLI 只读检查 / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 干净 HEAD b5f32d86 重建 publish+setup 成功；H 安装 `1.88.53+b5f32d865183e493aacc9d38f7d5e3ec24babe75`；H release selftest **1761/1761 PASS**；Debug **1762/1762 PASS**；合成 v3 加密包安装/卸载通过（原条目字节不变）；真实 sayoko 只读检查哈希不变。
+- 本地镜像/dist 同步 1.88.53；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仅合成 v3 加密包自测；未在真实 `Game.rgss*` 游戏上安装/启动/字体像素验收；`RgssArchive` 对不同版本/加密格式支持范围仍有限。

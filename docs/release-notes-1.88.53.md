@@ -13,5 +13,7 @@
   - `加密包新增Scripts.gtboxfont条目/原条目字节不变/Game.ini指向新条目 — 已安装 RGSS 字体修复（加密包 v3）…`
   - `加密包卸载移除新增条目/还原Game.ini/原条目不变 — 已从加密包移除 Data\Scripts.gtboxfont.rvdata2；Game.ini Scripts 已还原…`
   - 松散脚本 4 条断言仍通过。
-- H 安装/selftest/安装版 CLI 只读检查/镜像同步待补记。
+- 从干净 HEAD b5f32d86 重建 publish+setup 成功；H 安装 `1.88.53+b5f32d865183e493aacc9d38f7d5e3ec24babe75`；H release selftest **1761/1761 PASS**（`r223-rgss-font-archive\h-selftest\logs\selftest-20261228-213137.log`）。
+- 安装版 H CLI 只读检查真实 sayoko：`Scripts=Data\Scripts.rvdata2；脚本段数=182；加密包=False；当前：未安装 RGSS 字体修复`；检查前后 `Game.ini`/`Scripts.rvdata2` SHA-256 与 `Data\Scripts*` 列表一致（未改真实游戏）。
+- 本地镜像/dist 同步 1.88.53；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 - 边界：加密包仅合成 v3 包自测；未在真实 `Game.rgss*` 游戏上安装/启动/字体像素验收；加密包格式/版本覆盖依赖 `RgssArchive` 支持范围；与 `RgssCheats` 互斥；Ruby `Font.default_name` 只设默认字体；不打包字体（依赖系统字体）；仅单机离线；未测魔女；未改真实游戏/APPDATA；未 push/Release/签名。证据：`docs/evidence/round223-rgss-font-archive-2026-12-28.md`。
