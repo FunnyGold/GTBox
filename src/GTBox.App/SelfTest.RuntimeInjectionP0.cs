@@ -68,5 +68,13 @@ public static partial class SelfTest
         Check("P0-3 注入脚本：非引擎宿主模板内联 enginePatch=false",
             jsNoEngine.Contains("const enginePatch = false;") && !jsNoEngine.Contains("const enginePatch = true;"),
             "enginePatch=false");
+        var fbStatsOk = RuntimeInjectionReceipt.TryParseStats("{\"installed\":true,\"fontFallbackInstalled\":true,\"fontFallbackCalls\":5}", out var stFb, out _) &&
+                        stFb.FontFallbackInstalled && stFb.FontFallbackCalls == 5;
+        Check("G7/P0-3 MV/MZ 运行时字体 fallback：主字体链追加 CJK/Emoji 回退并暴露回执字段",
+            jsPatch.Contains("const withCjkFallback") && jsPatch.Contains("Microsoft YaHei") && jsPatch.Contains("Segoe UI Emoji") &&
+            jsPatch.Contains("gp.__gtboxOrigMainFontFace") && jsPatch.Contains("proto.__gtboxOrigStandardFontFace") &&
+            jsPatch.Contains("fontFallbackInstalled: stats.fontFallbackInstalled === true") &&
+            jsPatch.Contains("fontFallbackCalls: stats.fontFallbackCalls || 0") && fbStatsOk,
+            "fontFallbackInstalled/standardFontFace/mainFontFace");
     }
 }

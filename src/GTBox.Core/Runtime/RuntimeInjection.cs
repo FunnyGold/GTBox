@@ -21,6 +21,23 @@ public static class RuntimeInjection
   const rawTemplates = {{(string.IsNullOrWhiteSpace(templatesJson) ? "[]" : templatesJson)}};
   const enginePatch = {{(enginePatch ? "true" : "false")}};
 
+  // —— G7：MV/MZ 运行时字体 fallback ——
+  // 主字体保留在最前；中文/生僻/emoji 缺字时回退到系统字体；原字体不变时结果幂等。
+  const gtboxCjkFallback = '"Microsoft YaHei", "Noto Sans SC", "SimSun", "Segoe UI Emoji", sans-serif';
+  const gtboxGenericFamilies = new Set(['serif','sans-serif','monospace','cursive','fantasy','system-ui','ui-serif','ui-sans-serif','ui-monospace','emoji','math','fangsong']);
+  const withCjkFallback = (font) => {
+    const s = String(font == null ? '' : font).trim();
+    if (!s) return gtboxCjkFallback;
+    if (/Microsoft YaHei|Noto Sans SC|GTBoxFallback/i.test(s)) return s;
+    const head = [], tail = [];
+    for (const rawPart of s.split(',')) {
+      const part = rawPart.trim();
+      if (!part) continue;
+      (gtboxGenericFamilies.has(part.toLowerCase()) ? tail : head).push(part);
+    }
+    return head.concat(['"Microsoft YaHei"', '"Noto Sans SC"', '"SimSun"', '"Segoe UI Emoji"'], tail.length ? tail : ['sans-serif']).join(', ');
+  };
+
   // —— P0-3：重新注入不是 already no-op ——
   // 先拆除上一次安装（观察器、定时器、引擎原型补丁），再装新词典/新补丁。
   // 旧版本没有 __gtboxDispose：只在确实存在补丁标记时做最小还原，避免半状态卡死。
@@ -31,7 +48,14 @@ public static class RuntimeInjection
         const p = WB.prototype;
         if (p.__gtboxOrigDraw) p.drawText = p.__gtboxOrigDraw;
         if (p.__gtboxOrigEx) p.drawTextEx = p.__gtboxOrigEx;
+        if (p.__gtboxOrigStandardFontFace) p.standardFontFace = p.__gtboxOrigStandardFontFace;
         WB.__gtboxPatched = false;
+      }
+      const GS = window.Game_System;
+      if (GS && GS.__gtboxFontPatched) {
+        const gp = GS.prototype;
+        if (gp.__gtboxOrigMainFontFace) gp.mainFontFace = gp.__gtboxOrigMainFontFace;
+        GS.__gtboxFontPatched = false;
       }
       const BM = window.Bitmap;
       if (BM && BM.__gtboxPatched) {
@@ -87,6 +111,7 @@ public static class RuntimeInjection
   const stats = window.__gtbox = {
     hits: 0, sentenceHits: 0, subHits: 0, attrHits: 0, uiHits: 0, decoratedHits: 0, fragmentHits: 0, fragmentWords: 0, compositeHits: 0, templateHits: 0, templateMisses: 0, looked: 0, misses: 0, enNodes: 0, enHits: 0, enabled: true, nodes: 0, enginePatched: false,
     canvasHits: 0, canvasMisses: 0, canvasCalls: 0, canvasFillHits: 0, canvasStrokeHits: 0, canvasMeasureHits: 0, canvasHookInstalled: false,
+    fontFallbackInstalled: false, fontFallbackCalls: 0,
     installed: false, enginePatchRequested: enginePatch, scriptVersion: 'p0-3'
   };
 const orig = new WeakMap();
@@ -1031,7 +1056,9 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
     const WB = window.Window_Base;
     const BM = window.Bitmap;
     const WM = window.Window_Message;
-    return !!(WB && WB.__gtboxPatched) || !!(BM && BM.__gtboxPatched) || !!(WM && WM.__gtboxMsgPatched);
+    const GS = window.Game_System;
+    const fontOk = !enginePatch || !GS || !!(GS.__gtboxFontPatched);
+    return (!!(WB && WB.__gtboxPatched) || !!(BM && BM.__gtboxPatched) || !!(WM && WM.__gtboxMsgPatched)) && fontOk;
   };
   const patchEngine = () => {
     let touched = false;
@@ -1050,7 +1077,32 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
           return proto.__gtboxOrigEx.call(this, stats.enabled ? trEngine(text) : text, x, y);
         };
       }
+      if (typeof proto.standardFontFace === 'function' && !proto.__gtboxOrigStandardFontFace) {
+        proto.__gtboxOrigStandardFontFace = proto.standardFontFace;
+        proto.standardFontFace = function () {
+          const base = proto.__gtboxOrigStandardFontFace.call(this);
+          if (!stats.enabled) return base;
+          stats.fontFallbackCalls = (stats.fontFallbackCalls || 0) + 1;
+          return withCjkFallback(base);
+        };
+        stats.fontFallbackInstalled = true;
+      }
       WB.__gtboxPatched = true;
+      touched = true;
+    }
+    // G7：MV/MZ 主字体若缺中文/生僻/emoji 字形，追加系统 fallback；主字体仍排第一。
+    const GS = window.Game_System;
+    if (GS && GS.prototype && typeof GS.prototype.mainFontFace === 'function' && !GS.__gtboxFontPatched) {
+      const gp = GS.prototype;
+      gp.__gtboxOrigMainFontFace = gp.mainFontFace;
+      gp.mainFontFace = function () {
+        const base = gp.__gtboxOrigMainFontFace.call(this);
+        if (!stats.enabled) return base;
+        stats.fontFallbackCalls = (stats.fontFallbackCalls || 0) + 1;
+        return withCjkFallback(base);
+      };
+      GS.__gtboxFontPatched = true;
+      stats.fontFallbackInstalled = true;
       touched = true;
     }
     // MV/MZ 的**消息窗、选项窗**是自己往 Bitmap 上画字（Window_Message.processNormalCharacter
@@ -1204,6 +1256,9 @@ domObserver.observe(document.body, { childList: true, subtree: true, characterDa
     messageWrapped: !!(window.Window_Message && window.Window_Message.__gtboxMsgPatched),
     messageHits: stats.messageHits || 0,
     engineHits: stats.engineHits || 0,
+    // G7：MV/MZ 运行时字体 fallback 是否已挂到 Game_System.mainFontFace / Window_Base.standardFontFace
+    fontFallbackInstalled: stats.fontFallbackInstalled === true,
+    fontFallbackCalls: stats.fontFallbackCalls || 0,
     // M2：仅 enginePatch=false 安装的 Canvas2D 原型 hook 状态与计数（canvasHits=fillText/strokeText 实际绘制替换次数；measureText 的译文测量单列 canvasMeasureHits）
     canvasHookInstalled: stats.canvasHookInstalled === true,
     canvasHits: stats.canvasHits || 0,
@@ -1276,6 +1331,8 @@ public sealed class RuntimeInjectionStats
     public int MessageHits { get; init; }
     public int EngineHits { get; init; }
     public bool CanvasHookInstalled { get; init; }
+    public bool FontFallbackInstalled { get; init; }
+    public int FontFallbackCalls { get; init; }
     public int CanvasHits { get; init; }
     public int CanvasMisses { get; init; }
     public int CanvasCalls { get; init; }
@@ -1462,6 +1519,8 @@ public static class RuntimeInjectionReceipt
                 Nodes = Number("nodes"),
                 MessageHits = Number("messageHits"),
                 EngineHits = Number("engineHits"),
+                FontFallbackInstalled = Flag("fontFallbackInstalled"),
+                FontFallbackCalls = Number("fontFallbackCalls"),
                 CanvasHookInstalled = Flag("canvasHookInstalled"),
                 CanvasHits = Number("canvasHits"),
                 CanvasMisses = Number("canvasMisses"),

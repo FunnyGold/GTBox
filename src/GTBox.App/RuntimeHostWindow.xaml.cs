@@ -860,8 +860,11 @@ public partial class RuntimeHostWindow : Window
         try
         {
             var st = _stats;
+            var metricNote = note;
+            if (ok && string.Equals(note, "webview", StringComparison.Ordinal))
+                metricNote += ";fontFallback=" + (st?.FontFallbackInstalled == true ? "on" : "off");
             EmbedMetrics.TryRecordInject(ok, _game.Id, _game.EngineId,
-                EmbedMetrics.ElapsedMs(_injectMetricStartedAt), st?.Hits ?? 0, st?.Misses ?? 0, note);
+                EmbedMetrics.ElapsedMs(_injectMetricStartedAt), st?.Hits ?? 0, st?.Misses ?? 0, metricNote);
         }
         catch { }
     }
