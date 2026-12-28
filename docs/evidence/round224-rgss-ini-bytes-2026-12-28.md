@@ -17,7 +17,8 @@
   - `--install` exit0：`已安装 RGSS 字体修复：GTBoxFontFix…`；`iniSha=BC527011A0E8827687921C4BB28E23E8A4F18E558755446F7F02E3266EE8870E`；`scriptsSha` 不变；`outExists=True`；`Game.ini` → `Scripts=Data\Scripts.gtboxfont.rvdata2`；`rgssfont` 状态：`Scripts=Data\Scripts.gtboxfont.rvdata2；脚本段数=183；加密包=False；当前：已安装 RGSS 字体修复`。
   - `--uninstall` exit0：`Game.ini Scripts 已还原为 Data\Scripts.rvdata2；已删除 Scripts.gtboxfont.rvdata2`。
   - 卸载后：`iniSame=True`、`scriptsSame=True`、`outExists=False`、文件数 4086/4086；`Compare-Object` 仅显示 `\Game.ini|237|...mtime` 的 mtime 行不同（内容 SHA 相同）；无新文件/备份。
-- H 安装/selftest/镜像同步待补记。
+- 从干净 HEAD a6b08ebe 重建 publish+setup 成功；H 安装 `1.88.54+a6b08ebeb68feb7c016460cb996531dd1e33d2fe`（GTBox/CLI 一致）；H release selftest **1761/1761 PASS**（`r224-rgss-ini-bytes\h-selftest\logs\selftest-20261228-221327.log`）。
+- 安装版 H CLI 真实 `sayoko` 安装→状态（`Scripts=Data\Scripts.gtboxfont.rvdata2；脚本段数=183；当前：已安装`）→卸载通过；卸载后 `iniSame=True`、`scriptsSame=True`、`filesNow=4086`（与原始 4086 一致）、`outExists=False`；`Game.ini` SHA-256 回到 `952EAADB…`、`Scripts.rvdata2` 仍 `4DD08CC0…`；Data 仅 `Scripts.rvdata2`；无残留。
 
 ## 3. 最终门禁（待补记）
 - H 1.88.54 安装 / release selftest / 安装版 CLI 真实 sayoko 安装卸载 / 镜像同步 待收尾。

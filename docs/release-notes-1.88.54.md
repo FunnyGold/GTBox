@@ -14,5 +14,6 @@
   - `rgssfont --game <sayoko> --install`：exit0；`Scripts=Data\Scripts.gtboxfont.rvdata2`；`Scripts.gtboxfont.rvdata2` 存在；`Scripts.rvdata2` SHA-256 不变；状态 `脚本段数=183；当前：已安装 RGSS 字体修复`。
   - `rgssfont --game <sayoko> --uninstall`：exit0；`Game.ini Scripts 已还原为 Data\Scripts.rvdata2；已删除 Scripts.gtboxfont.rvdata2`。
   - 卸载后：`iniSame=True`（SHA-256 回到 `952EAADB…`）、`scriptsSame=True`、`outExists=False`、文件数 4086 不变；仅 `Game.ini` mtime 变化（内容字节一致）；未改真实 H/APPDATA；无残留进程。
-- H 安装/selftest/镜像同步待补记。
+- 从干净 HEAD a6b08ebe 重建 publish+setup 成功；H 安装 `1.88.54+a6b08ebeb68feb7c016460cb996531dd1e33d2fe`；H release selftest **1761/1761 PASS**（`r224-rgss-ini-bytes\h-selftest\logs\selftest-20261228-221327.log`）；安装版 H CLI 真实 sayoko 安装/卸载通过（183 段；卸载后 iniSame/scriptsSame/文件数 4086 还原）。
+- 本地镜像/dist 同步 1.88.54；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 - 边界：真实 `sayoko` 仅做安装/状态/卸载，**未启动游戏验证 Ruby `Font.default_name` 实际生效/字体像素**；加密包仅合成 v3 自测；与 `RgssCheats` 互斥；不打包字体；仅单机离线；未测魔女；未 push/Release/签名。证据：`docs/evidence/round224-rgss-ini-bytes-2026-12-28.md`。
