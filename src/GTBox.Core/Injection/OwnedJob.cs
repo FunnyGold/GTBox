@@ -67,6 +67,25 @@ public sealed class OwnedJob : IDisposable
             throw new Win32Exception(Marshal.GetLastWin32Error(), "TerminateJobObject 失败。");
     }
 
+    /// <summary>
+    /// G1/G4：切换本 Job 的 KILL_ON_JOB_CLOSE。用于“脱离窗口”语义：先清除该标志，再释放 Job 句柄，
+    /// 游戏进程树不再因句柄关闭被 OS 清理（仍需调用方显式 Terminate/TerminateJob 才结束）。
+    /// </summary>
+    public bool SetKillOnClose(bool enabled)
+    {
+        ObjectDisposedException.ThrowIf(IsDisposed, this);
+        var info = new JobObjectExtendedLimitInformationNative();
+        if (!QueryInformationJobObjectNative(_handle, JobObjectExtendedLimitInformation, ref info,
+                (uint)Marshal.SizeOf<JobObjectExtendedLimitInformationNative>(), out _))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "QueryInformationJobObject 失败。");
+        if (enabled) info.BasicLimitInformation.LimitFlags |= JobObjectLimitKillOnJobClose;
+        else info.BasicLimitInformation.LimitFlags &= ~JobObjectLimitKillOnJobClose;
+        if (!SetInformationJobObject(_handle, JobObjectExtendedLimitInformation, ref info,
+                (uint)Marshal.SizeOf<JobObjectExtendedLimitInformationNative>()))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "SetInformationJobObject(切换 KILL_ON_JOB_CLOSE) 失败。");
+        return true;
+    }
+
     public void Dispose()
     {
         if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
@@ -111,6 +130,11 @@ public sealed class OwnedJob : IDisposable
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool SetInformationJobObject(SafeJobHandle hJob, int infoClass, ref JobObjectExtendedLimitInformationNative info, uint length);
+
+    [DllImport("kernel32.dll", EntryPoint = "QueryInformationJobObject", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool QueryInformationJobObjectNative(SafeJobHandle hJob, int infoClass,
+        ref JobObjectExtendedLimitInformationNative info, uint length, out uint returnLength);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -251,6 +275,29 @@ public sealed class OwnedChildProcess : IDisposable
     }
 
     public void TerminateJob(uint exitCode = 1) => Job.Terminate(exitCode);
+
+    /// <summary>
+    /// G1/G4「脱离窗口」：先清除 KILL_ON_JOB_CLOSE，再关闭 Job/Process 句柄；不等待、不杀自有进程。
+    /// 成功后本对象已释放、进程树独立继续运行；失败时保留所有权以便调用方按 kill 语义清理。
+    /// </summary>
+    public bool DetachAndRelease(out string error)
+    {
+        error = "";
+        if (Interlocked.Exchange(ref _disposed, 1) != 0) { error = "already_disposed"; return false; }
+        try
+        {
+            Job.SetKillOnClose(false);
+        }
+        catch (Exception ex)
+        {
+            Volatile.Write(ref _disposed, 0);
+            error = ex.GetType().Name + ": " + ex.Message;
+            return false;
+        }
+        try { Job.Dispose(); } catch { }
+        try { _process.Dispose(); } catch { }
+        return true;
+    }
 
     public void Dispose()
     {

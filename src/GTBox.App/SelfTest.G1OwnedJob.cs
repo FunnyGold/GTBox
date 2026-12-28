@@ -109,6 +109,45 @@ public static partial class SelfTest
             }, out _, out var badSuspErr) && !string.IsNullOrWhiteSpace(badSuspErr);
             Check("G1 Job：挂起创建拒绝UseShellExecute=true/无效exe并返回原因", shellRejected && badSusp,
                 (shellRejected ? "shell=false" : "shell=true accepted") + ";" + (badSusp ? "bad=false" : "bad=true"));
+
+            // 6) G1/G4 脱离语义基础：清除 KILL_ON_JOB_CLOSE 后关闭 Job 句柄，不得杀死仍应独立运行的子进程。
+            var started3 = OwnedChildProcess.TryStartSuspended(SleepPsi(), out var child3, out var err3);
+            if (started3 && child3 is not null)
+            {
+                var pid3 = child3.Id;
+                var proc3 = Process.GetProcessById(pid3);
+                var cleared = false;
+                var clearErr = "";
+                try { cleared = child3.Job.SetKillOnClose(false); } catch (Exception ex) { clearErr = ex.Message; }
+                child3.Dispose();
+                System.Threading.Thread.Sleep(300);
+                var aliveAfterClose = false;
+                try { var p3 = Process.GetProcessById(pid3); aliveAfterClose = !p3.HasExited; } catch { }
+                try { if (aliveAfterClose) proc3.Kill(true); } catch { }
+                Check("G1 Job：清除KILL_ON_JOB_CLOSE后释放Job句柄不杀自有子进程（脱离语义基础）",
+                    cleared && aliveAfterClose, $"{clearErr} pid={pid3}");
+                try { proc3.WaitForExit(1000); proc3.Dispose(); } catch { }
+            }
+            else Check("G1 Job：脱离语义测试子进程启动", false, err3);
+
+            // 7) DetachAndRelease：清除 KILL_ON_JOB_CLOSE 并释放句柄，不等待/不杀，进程继续独立运行。
+            var started4 = OwnedChildProcess.TryStartSuspended(SleepPsi(), out var child4, out var err4);
+            if (started4 && child4 is not null)
+            {
+                var pid4 = child4.Id;
+                var proc4 = Process.GetProcessById(pid4);
+                var detached = false;
+                var detachErr = "";
+                try { detached = child4.DetachAndRelease(out detachErr); } catch (Exception ex) { detachErr = ex.Message; }
+                System.Threading.Thread.Sleep(300);
+                var aliveAfterDetach = false;
+                try { var p4 = Process.GetProcessById(pid4); aliveAfterDetach = !p4.HasExited; } catch { }
+                try { if (aliveAfterDetach) proc4.Kill(true); } catch { }
+                Check("G1 Job：DetachAndRelease清除KILL_ON_JOB_CLOSE并释放句柄后自有进程继续独立运行",
+                    detached && aliveAfterDetach, $"{detachErr} pid={pid4}");
+                try { proc4.WaitForExit(1000); proc4.Dispose(); } catch { }
+            }
+            else Check("G1 Job：DetachAndRelease测试子进程启动", false, err4);
         }
         catch (Exception ex)
         {
