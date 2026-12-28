@@ -54,6 +54,13 @@ public static partial class SelfTest
               Encoding.UTF8.GetString(s.Code).Contains("Window_GTBoxList") &&
               Encoding.UTF8.GetString(s.Code).Contains(":switches") &&
               Encoding.UTF8.GetString(s.Code).Contains(":maps")), "面板/列表/开关/传送");
+        var cheatSection = outSections.FirstOrDefault(s => s.Name == "GTBoxCheats");
+        var cheatCode = cheatSection.Code is null ? "" : Encoding.UTF8.GetString(cheatSection.Code);
+        Check("RGSS 作弊：VX Ace F8面板布局适配544x416（item_height 24/命令窗320/状态窗96/三行状态）",
+            cheatCode.Contains("super(0, 0, 300, 12 * 24 + 32)") &&
+            cheatCode.Contains("Window_Base.new(0, @cmd.height, 320, 96)") &&
+            cheatCode.Contains("@status.contents.draw_text(0, 48, 300, 24, \"GTBox \" + GTBoxCheats::VERSION)"),
+            "命令窗320 + 状态窗96 = 416");
 
         var (ok2, msg2) = RgssCheats.Uninstall(game);
         Check("RGSS 作弊：卸载还原", ok2 && !File.Exists(outPath) && !RgssCheats.IsInstalled(game) &&

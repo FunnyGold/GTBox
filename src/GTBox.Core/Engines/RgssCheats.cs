@@ -590,7 +590,8 @@ end
 class Window_GTBoxCommand < Window_Selectable
   def initialize
     @items = []
-    super(0, 0, 300, 12 * 28 + 32)
+    # 12 项 * 24 + 上下 32 = 320；状态窗 96 → 总高 416，适配 VX Ace 默认 544x416 窗口。
+    super(0, 0, 300, 12 * 24 + 32)
     build
     refresh
     select(0)
@@ -598,7 +599,7 @@ class Window_GTBoxCommand < Window_Selectable
   end
 
   def item_height
-    28
+    24
   end
 
   def item_max
@@ -704,7 +705,8 @@ class Scene_GTBox < Scene_MenuBase
     @kind = nil
     @cmd = Window_GTBoxCommand.new
     @list = Window_GTBoxList.new
-    @status = Window_Base.new(0, @cmd.height, 320, 80)
+    # 96 高使 3 行状态（金钱/地图/GTBox版本）在 544x416 下完整可见。
+    @status = Window_Base.new(0, @cmd.height, 320, 96)
     refresh_status
   end
 
