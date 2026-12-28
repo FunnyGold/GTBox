@@ -11,6 +11,6 @@
 
 ## 验证
 - Debug selftest **1753/1753 PASS**（`r218-cmd-window-fix\selftest-monitor\logs\selftest-20261228-185214.log`）；监控期间无可见 cmd/ping 窗口或错误弹窗；`G1 Job` 全部断言通过（含新断言 `pid=37812 hwnd=0x0`）。
-- 安装版 H 门禁/镜像同步待补记。
+- 安装版 H 1.88.48 安装 `1.88.48+d361052eeb9ea02fa6928a5b2d2e8db7e1cdde18`；H release selftest **1752/1752 PASS**（`r218-cmd-window-fix\h-selftest-monitor\logs\selftest-20261228-190300.log`），含新断言 `pid=34272 hwnd=0x0`；安装版 selftest 监控无任何可见 cmd/错误窗口、无残留 ping cmd；本地镜像/dist 同步 1.88.48；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 - 影响范围：仅 `OwnedChildProcess.TryStartSuspended` 的启动标志/STARTUPINFO；`Process.Start` 旧路径与游戏启动参数不变；不涉及注入/作弊/翻译逻辑。
 - 若之后仍看到 `cmd.exe ... ping -n 20 127.0.0.1` 弹窗，请确认 GTBox 已升级到 1.88.48+（旧 1.88.47 及更早版本仍会弹）；其它第三方启动项/覆盖工具不在本修复范围。

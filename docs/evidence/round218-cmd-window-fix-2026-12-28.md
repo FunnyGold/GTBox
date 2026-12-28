@@ -15,7 +15,8 @@
 - Debug build CLI/App exit0；Debug selftest **1753/1753 PASS**（`r218-cmd-window-fix\selftest-monitor\logs\selftest-20261228-185214.log`）。
 - G1 Job 断言全部 PASS（含新增：`挂起创建尊重 CreateNoWindow（cmd 子进程无可见主窗口） — pid=37812 hwnd=0x0`）。
 - selftest 监控（`EmbedProbe.NativeProbe.TopWindows` + WMI `cmd.exe` 轮询，15ms 间隔）：未出现任何 cmd/ping 可见窗口、`ConsoleWindowClass` 弹窗或 `0x800700e8/2147942632/出现错误` 窗口；唯一 cmd 进程（PID 33664，oopz overlay，11:33 创建）与本次自测无关，无 ping 子进程残留。
-- H 安装版 / selftest / 镜像同步待补记。
+- 安装版 H 1.88.48 复核：H 安装 `1.88.48+d361052eeb9ea02fa6928a5b2d2e8db7e1cdde18`（GTBox/CLI 一致）；从干净 HEAD d361052e 重建 publish+setup 成功；H release selftest **1752/1752 PASS**（`r218-cmd-window-fix\h-selftest-monitor\logs\selftest-20261228-190300.log`）；监控（TopWindows + WMI cmd ping 轮询）`seen cmd(ping) processes: none`、`seen visible cmd/error windows: none`；新断言 `挂起创建尊重 CreateNoWindow（cmd 子进程无可见主窗口） — pid=34272 hwnd=0x0` PASS；无残留 ping cmd/GTBox 进程。
+- 本地镜像/dist 同步 1.88.48；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 - 注：0x800700e8 是控制台管道关闭（ERROR_NO_DATA）而非数据/游戏错误；本修复消除可见控制台与快速终止的窗口，若错误弹窗仍来自其它第三方工具需另行定位。
 
 ## 边界
