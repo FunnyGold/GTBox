@@ -25,8 +25,9 @@
   - CLI 文本：`启动 2 次：成功 2，失败 0，成功率 100.0%；adopted 0；OwnedJob 启动 2；平均 4550.5 ms / 最大 4748 ms`；`停止 2 次：kill 1，detach 1，adopted 0`；最近记录含 `[ok] kind=launch` 与 `[stop] kind=stop_kill/stop_detach`；exit0；
   - CLI `--json`：Stops=2/StopKill=1/StopDetach=1/StopAdopted=0，Launches=2/Ok=2/OwnedLaunches=2/SuccessRate=1；exit0；无残留进程。
 
-## 3. 最终门禁（待补记）
-- H 1.88.40 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD 145391d7 重建 publish+setup 成功；H 安装 `1.88.40+145391d7d9316bf6518127e196dc5faa8bb2a85d`；H release selftest **1741/1741 PASS**（`r210-embed-stop-metrics\h-selftest\logs\selftest-20261228-152711.log`）；Debug selftest **1742/1742 PASS**。
+- 本地镜像/dist 同步 1.88.40；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仍仅启动/停止结果指标；不含写盘字节数、动态覆盖、崩溃率；不把 `stop` 计入成功率（失败率仅 launch）。

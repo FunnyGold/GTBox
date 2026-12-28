@@ -16,3 +16,4 @@
 - 边界：仍只记录 `NativeEmbedSession` 启动/停止结果；**不含写盘量/动态覆盖/崩溃统计**；真实 UI 冒烟脚本未重跑（停止事件由 harness + UI 关闭/脱离同一代码路径覆盖）；真实失败/超时路径未单独触发；JSONL 不轮转；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round210-embed-stop-metrics-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 145391d7重建publish+setup成功；H安装`1.88.40+145391d7d9316bf6518127e196dc5faa8bb2a85d`；H release selftest **1741/1741 PASS**（含EmbedMetrics stop断言；日志r210-embed-stop-metrics\h-selftest\logs\selftest-20261228-152711.log）；Debug selftest **1742/1742**；本地镜像/dist同步1.88.40；GitHub保持45d74f8f（新提交未push）；未Release/签名。
