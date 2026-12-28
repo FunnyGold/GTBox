@@ -8,6 +8,7 @@ namespace GTBox.Core.Runtime;
 /// <summary>G4.3 单次原生嵌入启动指标（本地 JSONL；不含密钥/完整路径，note 截断并去换行）。</summary>
 public sealed record EmbedLaunchMetric
 {
+    [JsonPropertyName("kind")] public string Kind { get; init; } = "launch";
     [JsonPropertyName("ts")] public long TimestampUnixMs { get; init; }
     [JsonPropertyName("ok")] public bool Ok { get; init; }
     [JsonPropertyName("game")] public string GameId { get; init; } = "";
@@ -26,7 +27,11 @@ public sealed record EmbedMetricsSummary(
     int OwnedLaunches,
     double AvgDurationMs,
     long MaxDurationMs,
-    long LastTimestampUnixMs)
+    long LastTimestampUnixMs,
+    int Stops,
+    int StopKill,
+    int StopDetach,
+    int StopAdopted)
 {
     public double SuccessRate => Launches > 0 ? (double)Ok / Launches : 0;
 }
@@ -54,8 +59,29 @@ public static class EmbedMetrics
     {
         var record = new EmbedLaunchMetric
         {
+            Kind = "launch",
             TimestampUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
             Ok = ok,
+            GameId = CleanText(gameId, 80),
+            EngineId = CleanText(engineId, 40),
+            DurationMs = Math.Max(0, durationMs),
+            AdoptedExisting = adoptedExisting,
+            OwnedChildren = Math.Max(0, ownedChildren),
+            Note = CleanText(note, 200),
+        };
+        return TryAppend(record, path);
+    }
+
+    /// <summary>记录停止事件：adopted 接管（stop_adopted）、kill（stop_kill，含关闭/结束）、detach（stop_detach，用户脱离）。</summary>
+    public static bool TryRecordStop(bool adoptedExisting, bool killGame, string? gameId, string? engineId,
+        long durationMs, int ownedChildren, string note = "", string? path = null)
+    {
+        var kind = adoptedExisting ? "stop_adopted" : killGame ? "stop_kill" : "stop_detach";
+        var record = new EmbedLaunchMetric
+        {
+            Kind = kind,
+            TimestampUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            Ok = true,
             GameId = CleanText(gameId, 80),
             EngineId = CleanText(engineId, 40),
             DurationMs = Math.Max(0, durationMs),
@@ -112,17 +138,25 @@ public static class EmbedMetrics
     public static EmbedMetricsSummary Summarize(IEnumerable<EmbedLaunchMetric> records)
     {
         var list = records.Where(r => r is not null).ToList();
-        if (list.Count == 0) return new EmbedMetricsSummary(0, 0, 0, 0, 0, 0, 0, 0);
-        var launches = list.Count;
-        var ok = list.Count(r => r.Ok);
+        if (list.Count == 0) return new EmbedMetricsSummary(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        var launchList = list.Where(IsLaunch).ToList();
+        var stops = list.Count - launchList.Count;
+        var stopKill = list.Count(r => string.Equals(r.Kind, "stop_kill", StringComparison.Ordinal));
+        var stopDetach = list.Count(r => string.Equals(r.Kind, "stop_detach", StringComparison.Ordinal));
+        var stopAdopted = list.Count(r => string.Equals(r.Kind, "stop_adopted", StringComparison.Ordinal));
+        var launches = launchList.Count;
+        var ok = launchList.Count(r => r.Ok);
         var failed = launches - ok;
-        var adopted = list.Count(r => r.AdoptedExisting);
-        var owned = list.Count(r => r.OwnedChildren > 0);
-        var avg = list.Average(r => (double)Math.Max(0, r.DurationMs));
-        var max = list.Max(r => Math.Max(0, r.DurationMs));
+        var adopted = launchList.Count(r => r.AdoptedExisting);
+        var owned = launchList.Count(r => r.OwnedChildren > 0);
+        var avg = launches > 0 ? launchList.Average(r => (double)Math.Max(0, r.DurationMs)) : 0;
+        var max = launches > 0 ? launchList.Max(r => Math.Max(0, r.DurationMs)) : 0;
         var last = list.Max(r => r.TimestampUnixMs);
-        return new EmbedMetricsSummary(launches, ok, failed, adopted, owned, Math.Round(avg, 1), max, last);
+        return new EmbedMetricsSummary(launches, ok, failed, adopted, owned, Math.Round(avg, 1), max, last, stops, stopKill, stopDetach, stopAdopted);
     }
+
+    public static bool IsLaunch(EmbedLaunchMetric record) =>
+        string.IsNullOrEmpty(record.Kind) || string.Equals(record.Kind, "launch", StringComparison.Ordinal);
 
     private static string CleanText(string? value, int maxChars)
     {

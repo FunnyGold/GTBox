@@ -61,6 +61,8 @@ public sealed class NativeEmbedSession : IDisposable
     private bool _disposed;
     private readonly LaunchState? _launch;
     private readonly List<OwnedChildProcess> _ownedChildren = new();
+    private readonly long _sessionStartTimestamp = Stopwatch.GetTimestamp();
+    private bool _stopMetricRecorded;
 
     /// <summary>G1 诊断：本会话通过 OwnedChildProcess 托管的启动次数（opt-in 时为 1 或重试后的 2；adopted existing 为 0）。</summary>
     public int OwnedChildrenCount => _ownedChildren.Count;
@@ -131,6 +133,19 @@ public sealed class NativeEmbedSession : IDisposable
             catch (Exception ex) { Log.Warn("G1 OwnedJob：脱离自有进程异常 PID=" + pid + "：" + ex.Message); }
         }
         _ownedChildren.Clear();
+    }
+
+    private void RecordStopMetric(bool killGame)
+    {
+        if (_stopMetricRecorded) return;
+        _stopMetricRecorded = true;
+        try
+        {
+            EmbedMetrics.TryRecordStop(AdoptedExisting, killGame, Game.Id, Game.EngineId,
+                EmbedMetrics.ElapsedMs(_sessionStartTimestamp), _ownedChildren.Count,
+                AdoptedExisting ? "adopted" : (killGame ? "kill" : "detach"));
+        }
+        catch { }
     }
 
 
@@ -1557,10 +1572,15 @@ public sealed class NativeEmbedSession : IDisposable
     /// G1/G4：用户显式“脱离窗口”后调用。立即清除自有 Job 的 KILL_ON_JOB_CLOSE 并释放 Job/Process 所有权句柄，
     /// 使游戏作为独立进程继续运行；之后宿主正常关闭或崩溃都不再连带结束该游戏。adopted existing 无自有 Job，调用为空操作。
     /// </summary>
-    public void ReleaseOwnedForDetach() => DetachOwnedChildren();
+    public void ReleaseOwnedForDetach()
+    {
+        RecordStopMetric(false);
+        DetachOwnedChildren();
+    }
 
     public void Stop(bool killGame)
     {
+        RecordStopMetric(killGame);
         // P1-A（M-4）：接管来的既存进程不归本会话所有，即使调用方传 killGame=true 也绝不结束它。
         if (AdoptedExisting)
         {
@@ -1623,6 +1643,7 @@ public sealed class NativeEmbedSession : IDisposable
     {
         if (_disposed) return;
         _disposed = true;
+        RecordStopMetric(!AdoptedExisting);
         try { Detach(); } catch { }
         // P1-A（M-4）：接管来的既存进程不归宿主所有，Dispose 也只断开不结束。
         if (!AdoptedExisting)

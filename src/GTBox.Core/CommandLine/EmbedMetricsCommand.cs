@@ -49,11 +49,14 @@ public static class EmbedMetricsCommand
         }
         Console.WriteLine($"嵌入启动指标：{path}");
         Console.WriteLine($"  启动 {summary.Launches} 次：成功 {summary.Ok}，失败 {summary.Failed}，成功率 {summary.SuccessRate * 100:0.0}%；adopted {summary.Adopted}；OwnedJob 启动 {summary.OwnedLaunches}；平均 {summary.AvgDurationMs:0.0} ms / 最大 {summary.MaxDurationMs} ms");
+        if (summary.Stops > 0)
+            Console.WriteLine($"  停止 {summary.Stops} 次：kill {summary.StopKill}，detach {summary.StopDetach}，adopted {summary.StopAdopted}");
         Console.WriteLine($"  最近 {recent.Count} 条：");
         foreach (var r in recent)
         {
             var ts = DateTimeOffset.FromUnixTimeMilliseconds(r.TimestampUnixMs).ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
-            Console.WriteLine($"  [{(r.Ok ? "ok" : "FAIL")}] {ts} game={r.GameId} engine={r.EngineId} dur={r.DurationMs}ms adopted={r.AdoptedExisting} owned={r.OwnedChildren} note={r.Note}");
+            var status = EmbedMetrics.IsLaunch(r) ? (r.Ok ? "ok" : "FAIL") : "stop";
+            Console.WriteLine($"  [{status}] {ts} kind={r.Kind} game={r.GameId} engine={r.EngineId} dur={r.DurationMs}ms adopted={r.AdoptedExisting} owned={r.OwnedChildren} note={r.Note}");
         }
         return 0;
     }

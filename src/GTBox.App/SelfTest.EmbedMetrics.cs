@@ -17,14 +17,17 @@ public static partial class SelfTest
             var r1 = EmbedMetrics.TryRecordLaunch(true, "g1", "godot", 1234, false, 1, "ok", file);
             var r2 = EmbedMetrics.TryRecordLaunch(false, "g2", "unity", 500, false, 0, "fail\nline", file);
             var r3 = EmbedMetrics.TryRecordLaunch(true, "g3", "renpy", 700, true, 0, "adopted", file);
+            var r4 = EmbedMetrics.TryRecordStop(false, true, "g1", "godot", 2000, 1, "kill", file);
+            var r5 = EmbedMetrics.TryRecordStop(false, false, "g3", "renpy", 3000, 0, "detach", file);
             File.AppendAllText(file, "{bad json}\n", new UTF8Encoding(false));
             var rows = EmbedMetrics.ReadAll(file);
             var s = EmbedMetrics.Summarize(rows);
-            var ok = r1 && r2 && r3 && rows.Count == 3 && s.Launches == 3 && s.Ok == 2 && s.Failed == 1 &&
+            var ok = r1 && r2 && r3 && r4 && r5 && rows.Count == 5 && s.Launches == 3 && s.Ok == 2 && s.Failed == 1 &&
                      s.Adopted == 1 && s.OwnedLaunches == 1 && s.AvgDurationMs > 700 && s.MaxDurationMs == 1234 &&
+                     s.Stops == 2 && s.StopKill == 1 && s.StopDetach == 1 && s.StopAdopted == 0 &&
                      !rows[1].Note.Contains('\n') && rows[1].Note.Contains("fail line");
-            Check("G4.3 嵌入指标：追加/忽略坏行/汇总成功失败adopted/owned/耗时/note净化", ok,
-                $"rows={rows.Count} avg={s.AvgDurationMs} max={s.MaxDurationMs} note={rows[1].Note}");
+            Check("G4.3 嵌入指标：启动/停止追加、忽略坏行、汇总成功失败adopted/owned/停kill/detach/耗时/note净化", ok,
+                $"rows={rows.Count} avg={s.AvgDurationMs} max={s.MaxDurationMs} stops={s.Stops} kill={s.StopKill} detach={s.StopDetach} note={rows[1].Note}");
             var missingPath = Path.Combine(dir, "none.jsonl");
             var missing = EmbedMetrics.ReadAll(missingPath);
             var empty = EmbedMetrics.Summarize(missing);
