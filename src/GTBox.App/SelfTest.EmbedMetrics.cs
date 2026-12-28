@@ -65,6 +65,25 @@ public static partial class SelfTest
             Check("G4.3 写盘量：仅统计存在文件字节/缺失路径与空根返回0",
                 measured == 12 && measuredNull == 0 && measuredMissingRoot == 0,
                 $"bytes={measured} null={measuredNull} missingRoot={measuredMissingRoot}");
+
+            var deltaBefore = EmbedMetrics.Summarize(new[]
+            {
+                new EmbedLaunchMetric { Kind = "launch", Ok = true, DurationMs = 1000 },
+                new EmbedLaunchMetric { Kind = "writeback", Ok = true, FilesChanged = 1, ValuesChanged = 2, BytesWritten = 100 },
+            });
+            var deltaAfter = EmbedMetrics.Summarize(new[]
+            {
+                new EmbedLaunchMetric { Kind = "launch", Ok = false, DurationMs = 3000 },
+                new EmbedLaunchMetric { Kind = "writeback", Ok = false, FilesChanged = 0, ValuesChanged = 0, BytesWritten = 0 },
+                new EmbedLaunchMetric { Kind = "exit", Ok = false, ExitCode = -1 },
+            });
+            var d = EmbedMetrics.Diff(deltaBefore, deltaAfter);
+            var deltaOk = d.Launches == 0 && d.Ok == -1 && d.Failed == 1 && Math.Abs(d.SuccessRatePp - (-100)) < 0.001 &&
+                          d.AvgDurationMs == 2000 && d.MaxDurationMs == 2000 &&
+                          d.Stops == 0 && d.Writebacks == 0 && d.WritebackOk == -1 && d.WritebackFailed == 1 &&
+                          d.WritebackBytes == -100 && d.Exits == 1 && d.ExitOk == 0 && d.ExitNonZero == 1;
+            Check("G4.3 指标对比：Diff 计算启动/成功率/耗时/回写字节/异常退出增量", deltaOk,
+                $"launch={d.Launches} ok={d.Ok} fail={d.Failed} srPp={d.SuccessRatePp} avg={d.AvgDurationMs} wbBytes={d.WritebackBytes} exits={d.Exits} nonZero={d.ExitNonZero}");
         }
         catch (Exception ex) { Check("G4.3 指标自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
         finally { try { Directory.Delete(dir, true); } catch { } }

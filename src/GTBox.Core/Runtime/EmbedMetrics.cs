@@ -50,6 +50,29 @@ public sealed record EmbedMetricsSummary(
     public double SuccessRate => Launches > 0 ? (double)Ok / Launches : 0;
 }
 
+/// <summary>G4.3 两份指标汇总的增量（after - before）；SuccessRatePp 为百分点差，AvgDurationMs 为毫秒差。</summary>
+public sealed record EmbedMetricsDelta(
+    int Launches,
+    int Ok,
+    int Failed,
+    double SuccessRatePp,
+    double AvgDurationMs,
+    long MaxDurationMs,
+    int Stops,
+    int StopKill,
+    int StopDetach,
+    int StopAdopted,
+    int StopExited,
+    int Writebacks,
+    int WritebackOk,
+    int WritebackFailed,
+    long WritebackFiles,
+    long WritebackValues,
+    long WritebackBytes,
+    int Exits,
+    int ExitOk,
+    int ExitNonZero);
+
 /// <summary>
 /// G4.3 嵌入启动指标存储：best-effort JSONL 追加（失败不抛、不影响启动），读取时跳过坏行，汇总成功/失败/耗时/Owned。
 /// 统计 NativeEmbedSession 启动/停止、翻译回写（writeback）与游戏自行退出（exit，退出码线索）；不含动态覆盖/崩溃确认。
@@ -260,6 +283,33 @@ public static class EmbedMetrics
             writebackList.Sum(r => (long)Math.Max(0, r.ValuesChanged)),
             writebackList.Sum(r => Math.Max(0, r.BytesWritten)),
             exitList.Count, exitOk, exitList.Count - exitOk, stopExited);
+    }
+
+    public static EmbedMetricsDelta Diff(EmbedMetricsSummary before, EmbedMetricsSummary after)
+    {
+        ArgumentNullException.ThrowIfNull(before);
+        ArgumentNullException.ThrowIfNull(after);
+        return new EmbedMetricsDelta(
+            after.Launches - before.Launches,
+            after.Ok - before.Ok,
+            after.Failed - before.Failed,
+            Math.Round((after.SuccessRate - before.SuccessRate) * 100, 1),
+            Math.Round(after.AvgDurationMs - before.AvgDurationMs, 1),
+            after.MaxDurationMs - before.MaxDurationMs,
+            after.Stops - before.Stops,
+            after.StopKill - before.StopKill,
+            after.StopDetach - before.StopDetach,
+            after.StopAdopted - before.StopAdopted,
+            after.StopExited - before.StopExited,
+            after.Writebacks - before.Writebacks,
+            after.WritebackOk - before.WritebackOk,
+            after.WritebackFailed - before.WritebackFailed,
+            after.WritebackFiles - before.WritebackFiles,
+            after.WritebackValues - before.WritebackValues,
+            after.WritebackBytes - before.WritebackBytes,
+            after.Exits - before.Exits,
+            after.ExitOk - before.ExitOk,
+            after.ExitNonZero - before.ExitNonZero);
     }
 
     public static bool IsLaunch(EmbedLaunchMetric record) =>

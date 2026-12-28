@@ -54,6 +54,7 @@ public static class Cli
                 case "renpyoverlay": return RenpyOverlayCommand.Run(list.Skip(1).ToArray());
                 case "embedcalib": return EmbedCalibCommand.Run(list.Skip(1).ToArray());
                 case "embed-metrics": return EmbedMetricsCommand.Run(list.Skip(1).ToArray());
+                case "embed-compare": return EmbedCompareCommand.Run(list.Skip(1).ToArray());
                 case "clean": return CleanCommand.Run(list.Skip(1).ToArray());
                 case "procscan": return ProcScanCommand.Run(list.Skip(1).ToArray());
                 case "backup": return BackupCommand.Run(list.Skip(1).ToArray());
@@ -118,11 +119,12 @@ public static class Cli
   gtbox-cli bridge-selftest                                  （G1 合成桥跨进程自测；不含真实引擎）
   gtbox-cli bridge-rules --file <规则.json> [--json]          （校验/列出 CommandBridge 规则文件）
   gtbox-cli bridge-audit --file <审计.jsonl> [--last N] [--json] （汇总桥审计；不读 payload 内容）
+  gtbox-cli embed-compare --before <指标A.jsonl> --after <指标B.jsonl> [--json] （对比嵌入/回写/退出指标）
 
-全部 42 个子命令（与 Cli.cs 的 switch 实际支持一致）：
+全部 43 个子命令（与 Cli.cs 的 switch 实际支持一致）：
   主流程：extract audit translate apply restore export import info
   格式工具：rpa marshal font lz save scripts archive pck external
-  作弊与运行时：cheat godotoverlay godotscript renpyoverlay embedcalib embed-metrics overlay xunity xunity-serve inject native-memory
+  作弊与运行时：cheat godotoverlay godotscript renpyoverlay embedcalib embed-metrics embed-compare overlay xunity xunity-serve inject native-memory
   桥与诊断：bridge-selftest bridge-rules bridge-audit fontprobe
   维护与库：update diag clean procscan backup project assess library serve
 
