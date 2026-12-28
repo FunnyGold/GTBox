@@ -71,6 +71,8 @@ public static class RgssCheats
         {
             if (!Supports(g)) return (false, "只支持 RPG Maker XP/VX/VX Ace。");
             if (!File.Exists(IniPath(g))) return (false, "找不到 Game.ini。");
+            if (RgssFontFix.IsInstalled(g))
+                return (false, "检测到 RGSS 字体修复已安装：请先卸载字体修复再安装 RGSS 作弊脚本（新版作弊脚本已内置 Font.default_name fallback）。");
 
             var iniBytes = File.ReadAllBytes(IniPath(g));
             var iniText = Encoding.UTF8.GetString(iniBytes);
@@ -330,6 +332,8 @@ public static class RgssCheats
             .Replace("__NOCLIP__", o.Noclip ? "true" : "false")
             .Replace("__NOENC__", o.NoEncounter ? "true" : "false")
             .Replace("__SPEED__", Math.Max(1, (int)Math.Round(o.SpeedMultiplier)).ToString());
+        // G7：新版作弊脚本自带 Font.default_name fallback，避免装作弊后中文缺字；独立字体修复可不再安装。
+        built = RgssFontFix.BuildRubyScript() + "\n" + built;
         if (g is not null)
             built += "\n\n" + RgssMapProbe.BuildRubySnippet(g) + "\n";
         return built;

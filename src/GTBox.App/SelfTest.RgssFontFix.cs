@@ -52,6 +52,31 @@ public static partial class SelfTest
                 File.ReadAllBytes(iniPath).AsSpan().SequenceEqual(iniOrig) &&
                 File.ReadAllBytes(scriptsPath).AsSpan().SequenceEqual(scripts), msg2);
 
+            var cheatOptions = new CheatOptions { GodMode = true };
+            var cheatBuilt = RgssCheats.BuildRubyScript(cheatOptions, game);
+            var (cheatOk, cheatMsg) = RgssCheats.Install(game, cheatOptions);
+            var cheatOutPath = RgssCheats.ScriptsOut(game);
+            var cheatSections = File.Exists(cheatOutPath) ? RgssScripts.ReadAll(File.ReadAllBytes(cheatOutPath)) : new();
+            var cheatHasFont = cheatSections.Any(s =>
+            {
+                var code = Encoding.UTF8.GetString(s.Code);
+                return code.Contains("Font.default_name") && code.Contains("_gtbox_fb") && code.Contains("Microsoft YaHei");
+            });
+            var (fbOk, fbMsg) = RgssFontFix.Install(game);
+            var stCheat = RgssFontFix.Status(game);
+            var (cheatUnOk, cheatUnMsg) = RgssCheats.Uninstall(game);
+            Check("G7/G3 RGSS作弊脚本内置Font.default_name fallback；RgssFontFix识别无需单独安装",
+                cheatBuilt.Contains("Font.default_name") && cheatBuilt.Contains("_gtbox_fb") && cheatBuilt.Contains("Microsoft YaHei") && cheatOk && cheatHasFont &&
+                fbOk && fbMsg.Contains("已内置") && !RgssFontFix.IsInstalled(game) && stCheat.message.Contains("已内置") && cheatUnOk &&
+                File.ReadAllText(iniPath, Encoding.UTF8).Contains("Scripts=Data\\Scripts.rvdata2"), $"{cheatMsg} / {fbMsg}");
+
+            var (fontOk3, _) = RgssFontFix.Install(game);
+            var (cheatBlockOk, cheatBlockMsg) = RgssCheats.Install(game, cheatOptions);
+            var (fontUn3, _) = RgssFontFix.Uninstall(game);
+            Check("G7/G3 独立RGSS字体修复已安装时作弊脚本安装被拒绝并提示先卸载",
+                fontOk3 && !cheatBlockOk && cheatBlockMsg.Contains("字体修复已安装") && fontUn3 &&
+                File.ReadAllText(iniPath, Encoding.UTF8).Contains("Scripts=Data\\Scripts.rvdata2"), cheatBlockMsg);
+
             var ag = Path.Combine(dir, "RgssArchive");
             Directory.CreateDirectory(Path.Combine(ag, "Data"));
             File.WriteAllText(Path.Combine(ag, "Game.exe"), "x", Encoding.UTF8);

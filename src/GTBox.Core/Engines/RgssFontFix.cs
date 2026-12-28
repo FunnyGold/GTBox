@@ -118,6 +118,39 @@ public static class RgssFontFix
         catch { return false; }
     }
 
+    /// <summary>当前指向的作弊脚本（松散/加密包）是否已内置 GTBoxFontFix（新版 RgssCheats 自带）。</summary>
+    private static bool CheatScriptHasFontFallback(GameEntry g)
+    {
+        try
+        {
+            var current = ReadScriptsValue(File.ReadAllBytes(IniPath(g)));
+            if (string.IsNullOrWhiteSpace(current)) return false;
+            byte[] raw;
+            if (File.Exists(ArchivePath(g)))
+            {
+                var ar = RgssArchive.Read(ArchivePath(g));
+                var entry = ar.Find(current) ?? ar.Find("Data\\" + Path.GetFileName(current));
+                if (entry is null) return false;
+                raw = entry.Data;
+            }
+            else
+            {
+                var p = Path.Combine(g.RootDir, current.Replace('/', '\\'));
+                if (!File.Exists(p)) return false;
+                raw = File.ReadAllBytes(p);
+            }
+            foreach (var (_, _, code) in RgssScripts.ReadAll(raw))
+            {
+                var text = Encoding.UTF8.GetString(code);
+                if (text.Contains("Font.default_name", StringComparison.Ordinal) &&
+                    text.Contains("_gtbox_fb", StringComparison.Ordinal) &&
+                    text.Contains("Microsoft YaHei", StringComparison.Ordinal)) return true;
+            }
+            return false;
+        }
+        catch { return false; }
+    }
+
     /// <summary>只读状态：Scripts 指向、是否加密包、有效脚本段数、当前是否已安装字体修复。</summary>
     public static (bool installed, string scriptsValue, int sections, bool archive, string message) Status(GameEntry g)
     {
@@ -144,7 +177,10 @@ public static class RgssFontFix
             }
         }
         catch { }
-        var msg = archive
+        var cheatsWithFallback = !installed && RgssCheats.IsInstalled(g) && CheatScriptHasFontFallback(g);
+        var msg = cheatsWithFallback
+            ? "当前：RGSS 作弊脚本已内置 Font.default_name fallback（无需单独安装字体修复）"
+            : archive
             ? (installed ? "当前：已安装 RGSS 字体修复（加密包内新增条目，原脚本条目未改）" : "检测到 " + ArchiveNameFor(g) + " 加密包：可新增 Scripts.gtboxfont 条目（原条目不变）")
             : (installed ? "当前：已安装 RGSS 字体修复" : "当前：未安装 RGSS 字体修复");
         return (installed, scripts, sections, archive, msg);
@@ -158,7 +194,11 @@ public static class RgssFontFix
             if (!File.Exists(IniPath(g))) return (false, "找不到 Game.ini。");
             if (IsInstalled(g)) return (true, "RGSS 字体修复已安装（如需更新请先卸载）。");
             if (RgssCheats.IsInstalled(g))
-                return (false, "检测到 RGSS 作弊脚本已安装：请先卸载 RGSS 作弊脚本再安装字体修复（二者都会改写 Game.ini 的 Scripts 指向）。");
+            {
+                if (CheatScriptHasFontFallback(g))
+                    return (true, "RGSS 作弊脚本已内置 Font.default_name fallback，无需单独安装字体修复。");
+                return (false, "检测到旧版 RGSS 作弊脚本未内置字体 fallback：请先卸载/重装 RGSS 作弊脚本（新版已内置），或卸载后安装独立字体修复。");
+            }
 
             var iniBytes = File.ReadAllBytes(IniPath(g));
             var current = ReadScriptsValue(iniBytes);
