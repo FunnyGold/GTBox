@@ -9,7 +9,7 @@
   - 默认 embed-detach：`pid=8712 owned_count=1 embed_ok=True embedded=True` → `detach_embedded=False owned_before=1 owned_after=0 detach_pid_alive=True`（随后测试显式结束），无残留；
   - `GTBOX_OWNED_LAUNCH=0` embed-kill：`pid=11216 owned_count=0 embed_ok=True embedded=True` → `kill_pid_gone=True`，无残留。
 - Debug selftest **1740/1740 PASS**；H 1.88.38 安装/release selftest 见补记。
-- 边界：真实 GTBox WPF 宿主窗口的“脱离窗口”按钮点击未自动化验收（harness 直接调用 `Embed(host)`、`Detach`/`ReleaseOwnedForDetach` 同一会话路径）；日区 OwnLocale 启动不走此路径；默认启用后若某游戏挂起创建失败会回退旧路径并记日志；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round207-owned-launch-default-2026-12-28.md`。
+- 边界：真实 GTBox WPF UI 冒烟已通过（见 Round208/补记：默认 env 点击 `RunModeButton`→嵌入模式→以所选方式运行→嵌入；关闭宿主游戏退出；覆盖层真实点击“脱离窗口”后关闭宿主游戏仍存活；游戏目录未变；测后无残留）；日区 OwnLocale 启动不走此路径；默认启用后若某游戏挂起创建失败会回退旧路径并记日志；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round207-owned-launch-default-2026-12-28.md`、`docs/evidence/round208-owned-ui-smoke-2026-12-28.md`。
 
 ## 最终门禁/安装补记
 - 从干净HEAD 92bf9e5c重建publish+setup成功；H安装`1.88.38+92bf9e5cf623b35fc28ece239650b69de0091bad`；H release selftest **1739/1739 PASS**（日志r206-owned-default\h-selftest\logs\selftest-20261228-142706.log）；Debug selftest **1740/1740**；真实harness embed-kill/embed-detach/opt-out通过；本地镜像/dist同步1.88.38；GitHub保持45d74f8f（新提交未push）；未Release/签名。
