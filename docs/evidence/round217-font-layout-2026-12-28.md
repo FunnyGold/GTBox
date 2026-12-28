@@ -24,8 +24,10 @@
 - Arial（`C:\Windows\Fonts\arial.ttf`, 24px, `中文测试`）：`Arial / unitsPerEm=2048 / 行高=27.6px`；宽 72px，高 27.6px；`缺字：4 处（4 种）：U+4E2D U+6587 U+6D4B U+8BD5`。
 - 错误路径：缺 `--font` → 用法 exit2；字体缺失 → `找不到字体文件` exit1；`--size 0` → 参数越界 exit2。
 
-## 3. 最终门禁（待补记）
-- H 1.88.47 安装 / release selftest / 安装版 CLI / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD e51b608d 重建 publish+setup 成功；H 安装 `1.88.47+e51b608d3cd76ddbc491cdb238748bc56aea2d3c`（GTBox/CLI 一致）；H release selftest **1751/1751 PASS**（`r217-font-layout\h-selftest\logs\selftest-20261228-183932.log`）；Debug selftest **1752/1752 PASS**。
+- 安装版 H CLI 复核：`fontlayout --font simhei.ttf --text 你好你好你好你好 --size 24 --width 72 --height 60` → `3 行；宽 72px，高 82.13px；溢出 X=False，Y=True；建议缩放=0.731`，行宽 `72/72/48`，exit0；`--json`（`中文😀𠮷`，80×40）→ `Width=72, Height=54.75, OverflowY=true, MissingGlyphCount=2 (128512,134071), SuggestedScale=0.731, MetricsAvailable=true`，exit0。
+- 本地镜像/dist 同步 1.88.47；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 离线度量工具，不渲染、不改游戏；不解析 glyph 轮廓；无 kerning/shaping/双向文本/标点挤压；CJK 逐字、英文按词贪心换行（仅近似）。

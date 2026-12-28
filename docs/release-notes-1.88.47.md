@@ -23,3 +23,4 @@
 - 边界：仅离线度量，不渲染/不改游戏；CJK 逐字、英文按词换行，无 kerning/shaping/双向文本/标点挤压；行高/宽度为 hmtx 估算；缺字仅基于 cmap，不等同 TMP/图集缓存/位图字问题；未接引擎布局 hook；仅单机离线；未测魔女；未改真实游戏/APPDATA；未 push/Release/签名。证据：`docs/evidence/round217-font-layout-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD e51b608d重建publish+setup成功；H安装`1.88.47+e51b608d3cd76ddbc491cdb238748bc56aea2d3c`；H release selftest **1751/1751 PASS**（含字体布局断言；日志r217-font-layout\\h-selftest\\logs\\selftest-20261228-183932.log）；Debug selftest **1752/1752**；安装版H CLI复核fontlayout文本/JSON（SimHei换行/溢出/缺字码点）通过；本地镜像/dist同步1.88.47；GitHub保持45d74f8f（新提交未push）；未Release/签名。
