@@ -19,3 +19,4 @@
 - 边界：仅记录 `NativeEmbedSession.StartAsync` 启动结果（成功/adopted/失败；失败路径由代码+自测覆盖，真实失败启动未单独触发）；**不含写盘量/动态覆盖/崩溃统计**；不记录真实游戏全路径/密钥；文件为本地 JSONL，不做轮转/清理；CLI 只在 Debug/安装版 Core 已包含；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round209-embed-metrics-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 68620391重建publish+setup成功；H安装`1.88.39+68620391048323ef17d47cfab739e51e0c37f76d`；H release selftest **1741/1741 PASS**（含EmbedMetrics断言；日志r209-embed-metrics\h-selftest\logs\selftest-20261228-150847.log）；Debug selftest **1742/1742**；本地镜像/dist同步1.88.39；GitHub保持45d74f8f（新提交未push）；未Release/签名。

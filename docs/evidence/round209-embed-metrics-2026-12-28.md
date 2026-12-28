@@ -28,8 +28,9 @@
   - CLI `--json`：`summary.Ok=1, Failed=0, OwnedLaunches=1, AvgDurationMs=5088, SuccessRate=1`，recent 含该记录，exit0。
 - 清理：无 GoingFlat/GTBox 残留；未触碰真实 H/APPDATA；未改游戏目录/存档。
 
-## 3. 最终门禁（待补记）
-- H 1.88.39 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD 68620391 重建 publish+setup 成功；H 安装 `1.88.39+68620391048323ef17d47cfab739e51e0c37f76d`；H release selftest **1741/1741 PASS**（`r209-embed-metrics\h-selftest\logs\selftest-20261228-150847.log`）；Debug selftest **1742/1742 PASS**。
+- 本地镜像/dist 同步 1.88.39；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仅启动结果指标（成功/adopted/失败/耗时/owned）；**不含写盘字节数、动态覆盖、崩溃率、停止/脱离事件**——G4.3 仍只完成一部分，后续可加 stop/writeback 字段与 UI 展示。
