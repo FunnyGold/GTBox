@@ -28,10 +28,11 @@ public static partial class SelfTest
                 Id = "test-rgssfont", ExePath = Path.Combine(g, "Game.exe"), RootDir = g,
                 EngineId = "vxace", EngineName = "RPG Maker VX Ace", Title = "RgssFontFixTest"
             };
-            var ruby = RgssFontFix.BuildRubyScript();
-            Check("G7 RGSS字体修复：Ruby脚本保留默认字体并追加CJK/Emoji fallback",
+            var ruby = RgssFontFix.BuildRubyScript("C:/tmp/gtbox-rgss.log");
+            Check("G7 RGSS字体修复：Ruby脚本保留默认字体、追加CJK/Emoji fallback并可写诊断日志",
                 ruby.Contains("Font.default_name") && ruby.Contains("Microsoft YaHei") && ruby.Contains("Segoe UI Emoji") &&
-                ruby.Contains("_gtbox_orig + _gtbox_fb") && ruby.Contains("rescue Exception"), $"{ruby.Length} 字符");
+                ruby.Contains("_gtbox_orig + _gtbox_fb") && ruby.Contains("rescue Exception") &&
+                ruby.Contains("File.open(\"C:/tmp/gtbox-rgss.log\", \"a\")") && ruby.Contains("font_default_name="), $"{ruby.Length} 字符");
 
             var (ok, msg) = RgssFontFix.Install(game);
             var outPath = RgssFontFix.ScriptsOut(game);

@@ -47,19 +47,37 @@ public static class RgssFontFix
     public static string ScriptsOut(GameEntry g) => Path.Combine(DataDir(g), ScriptsOutNameFor(g));
     private static string MarkerDir(GameEntry g) => Path.Combine(AppPaths.DataDir, "fonts", "rgss", g.Id);
     private static string MarkerPath(GameEntry g) => Path.Combine(MarkerDir(g), "install.json");
+    public static string DiagnosticLogPath(GameEntry g) => Path.Combine(AppPaths.DataDir, "logs", "rgss-font-fix-" + g.Id + ".log");
 
-    public static string BuildRubyScript() =>
-        "# GTBox RGSS font fallback (G7)\n" +
-        "# 在 Main 之前运行；只追加 Font.default_name fallback，不覆盖原默认字体；异常时保持游戏原行为。\n" +
-        "begin\n" +
-        "  if defined?(Font) && Font.respond_to?(:default_name) && Font.respond_to?(:default_name=)\n" +
-        "    _gtbox_orig = Font.default_name\n" +
-        "    _gtbox_orig = [_gtbox_orig] unless _gtbox_orig.is_a?(Array)\n" +
-        "    _gtbox_fb = [\"Microsoft YaHei\", \"Noto Sans SC\", \"SimHei\", \"SimSun\", \"Segoe UI Emoji\"]\n" +
-        "    Font.default_name = (_gtbox_orig + _gtbox_fb).uniq\n" +
-        "  end\n" +
-        "rescue Exception\n" +
-        "end\n";
+    /// <summary>
+    /// 生成插入 Main 前的 Ruby 脚本；diagnosticLogPath 非空时把实际 Font.default_name 追加到该日志（失败被吞，不影响游戏）。
+    /// </summary>
+    public static string BuildRubyScript(string? diagnosticLogPath = null)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("# GTBox RGSS font fallback (G7)");
+        sb.AppendLine("# 在 Main 之前运行；只追加 Font.default_name fallback，不覆盖原默认字体；异常时保持游戏原行为。");
+        sb.AppendLine("begin");
+        sb.AppendLine("  if defined?(Font) && Font.respond_to?(:default_name) && Font.respond_to?(:default_name=)");
+        sb.AppendLine("    _gtbox_orig = Font.default_name");
+        sb.AppendLine("    _gtbox_orig = [_gtbox_orig] unless _gtbox_orig.is_a?(Array)");
+        sb.AppendLine("    _gtbox_fb = [\"Microsoft YaHei\", \"Noto Sans SC\", \"SimHei\", \"SimSun\", \"Segoe UI Emoji\"]");
+        sb.AppendLine("    Font.default_name = (_gtbox_orig + _gtbox_fb).uniq");
+        if (!string.IsNullOrWhiteSpace(diagnosticLogPath))
+        {
+            var p = diagnosticLogPath!.Replace('\\', '/').Replace("\"", "\\\"");
+            sb.AppendLine("    begin");
+            sb.AppendLine("      _gtbox_cur = Font.default_name");
+            sb.AppendLine("      _gtbox_cur = _gtbox_cur.join(\",\") if _gtbox_cur.respond_to?(:join)");
+            sb.AppendLine("      File.open(\"" + p + "\", \"a\") { |f| f.puts(\"font_default_name=\" + _gtbox_cur.to_s) }");
+            sb.AppendLine("    rescue Exception");
+            sb.AppendLine("    end");
+        }
+        sb.AppendLine("  end");
+        sb.AppendLine("rescue Exception");
+        sb.AppendLine("end");
+        return sb.ToString();
+    }
 
     private sealed class RgssFontMarker
     {
@@ -168,7 +186,7 @@ public static class RgssFontFix
         var raw = File.ReadAllBytes(originalPath);
         var sections = RgssScripts.Parse(raw);
         var maxId = sections.Count == 0 ? 0 : sections.Max(s => s.Id);
-        var appended = RgssScripts.InsertBeforeMain(raw, maxId + 1, ScriptName, BuildRubyScript(), Legacy(g));
+        var appended = RgssScripts.InsertBeforeMain(raw, maxId + 1, ScriptName, BuildRubyScript(DiagnosticLogPath(g)), Legacy(g));
         var check = RgssScripts.Parse(appended);
         if (check.Count != sections.Count + 1 || !check.Any(s => s.Name == ScriptName))
             return (false, "生成的脚本文件校验失败，已中止（游戏文件未改动）。");
@@ -209,7 +227,7 @@ public static class RgssFontFix
         if (scriptsEntry is null) return (false, "加密包里找不到 " + ScriptsFileName(g) + "。");
         var sections = RgssScripts.Parse(scriptsEntry.Data);
         var maxId = sections.Count == 0 ? 0 : sections.Max(s => s.Id);
-        var modified = RgssScripts.InsertBeforeMain(scriptsEntry.Data, maxId + 1, ScriptName, BuildRubyScript(), Legacy(g));
+        var modified = RgssScripts.InsertBeforeMain(scriptsEntry.Data, maxId + 1, ScriptName, BuildRubyScript(DiagnosticLogPath(g)), Legacy(g));
         var checkModified = RgssScripts.Parse(modified);
         if (checkModified.Count != sections.Count + 1 || !checkModified.Any(s => s.Name == ScriptName))
             return (false, "生成的脚本条目校验失败，已中止（游戏文件未改动）。");
