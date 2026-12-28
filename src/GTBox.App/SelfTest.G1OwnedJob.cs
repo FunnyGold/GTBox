@@ -75,6 +75,40 @@ public static partial class SelfTest
                 UseShellExecute = false, CreateNoWindow = true,
             }, out _, out var badErr) && !string.IsNullOrWhiteSpace(badErr);
             Check("G1 Job：无效可执行启动失败返回false+原因不抛", badStartFail, badErr.Length > 120 ? badErr[..120] : badErr);
+
+            // 5) G1：CREATE_SUSPENDED 挂起创建→绑定Job/身份→ResumeThread；消除 Start→Assign 竞态。
+            var suspStarted = OwnedChildProcess.TryStartSuspended(SleepPsi(), out var susp, out var suspErr);
+            System.Threading.Thread.Sleep(250);
+            var suspAlive = false;
+            try { suspAlive = susp is not null && !susp.Process.HasExited; } catch { }
+            var suspInJob = susp is not null && susp.Job.IsProcessInJob(susp.Process);
+            Check("G1 Job：CREATE_SUSPENDED挂起创建→绑定OwnedJob→身份捕获→Resume后进程在Job内运行",
+                suspStarted && susp is not null && suspInJob && susp.StillOwned(out _) && suspAlive, suspErr);
+            if (susp is not null)
+            {
+                var suspPid = susp.Id;
+                susp.TerminateJob(9);
+                var suspExited = susp.Process.WaitForExit(2500);
+                Check("G1 Job：挂起创建的Owned子进程由TerminateJob终止", suspExited, $"pid={suspPid}");
+                var dbl = true;
+                try { susp.Dispose(); susp.Dispose(); } catch { dbl = false; }
+                Check("G1 Job：挂起创建OwnedChildProcess Dispose幂等", dbl, $"pid={suspPid}");
+            }
+            var shellRejected = !OwnedChildProcess.TryStartSuspended(new ProcessStartInfo
+            {
+                FileName = Path.Combine(Environment.SystemDirectory, "cmd.exe"),
+                Arguments = "/d /c exit 0",
+                UseShellExecute = true,
+                CreateNoWindow = true,
+            }, out _, out var shellErr) && !string.IsNullOrWhiteSpace(shellErr);
+            var badSusp = !OwnedChildProcess.TryStartSuspended(new ProcessStartInfo
+            {
+                FileName = Path.Combine(Path.GetTempPath(), "gtbox-no-such-program-" + Guid.NewGuid().ToString("N") + ".exe"),
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            }, out _, out var badSuspErr) && !string.IsNullOrWhiteSpace(badSuspErr);
+            Check("G1 Job：挂起创建拒绝UseShellExecute=true/无效exe并返回原因", shellRejected && badSusp,
+                (shellRejected ? "shell=false" : "shell=true accepted") + ";" + (badSusp ? "bad=false" : "bad=true"));
         }
         catch (Exception ex)
         {

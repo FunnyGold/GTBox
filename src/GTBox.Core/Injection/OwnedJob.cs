@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
+using System.Text;
 using Microsoft.Win32.SafeHandles;
 
 namespace GTBox.Core.Injection;
@@ -127,7 +128,6 @@ public sealed class OwnedJob : IDisposable
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CloseHandle(IntPtr hObject);
 
-    /// <summary>G1：用 SafeHandle 封装 Job 句柄，Dispose/终结器均可安全且仅一次关闭底层句柄（KILL_ON_JOB_CLOSE 由OS触发清理本Job树）。</summary>
     private sealed class SafeJobHandle : SafeHandleZeroOrMinusOneIsInvalid
     {
         public SafeJobHandle(IntPtr existingHandle, bool ownsHandle) : base(ownsHandle) => SetHandle(existingHandle);
@@ -137,7 +137,8 @@ public sealed class OwnedJob : IDisposable
 
 /// <summary>
 /// 合成自有子进程：启动 -> 立刻绑定 OwnedJob -> 只读捕获身份；Fail时只终止自己刚启动的Process。
-/// 尚未挂起创建/入口闸门，存在很小启动到Assign竞态；只用于纯合成测试与后续Job基础验证。
+/// TryStart 仍存在很小启动到 Assign 竞态（兼容旧路径）；TryStartSuspended 用 CREATE_SUSPENDED 先绑定 Job/捕获身份再恢复主线程，消除该竞态。
+/// 仅用于纯合成测试与后续 Job/嵌入启动接线；未做入口闸门前不冒充完整 Early Injector。
 /// </summary>
 [SupportedOSPlatform("windows")]
 public sealed class OwnedChildProcess : IDisposable
@@ -180,6 +181,69 @@ public sealed class OwnedChildProcess : IDisposable
         }
     }
 
+    private const uint CreateSuspended = 0x00000004;
+
+    /// <summary>
+    /// G1：CREATE_SUSPENDED 创建自有子进程 → 绑定 OwnedJob → 捕获 OwnedProcessIdentity → ResumeThread。
+    /// 只接受 UseShellExecute=false（不走 shell 回退）；不传递自定义 Environment（继承当前进程环境）。
+    /// 创建/绑定/身份/恢复任一步失败时只清理本次新建进程与 Job；成功后所有权交给返回的 OwnedChildProcess。
+    /// </summary>
+    public static bool TryStartSuspended(ProcessStartInfo psi, out OwnedChildProcess? child, out string error)
+    {
+        child = null; error = "";
+        if (!OperatingSystem.IsWindows()) { error = "OwnedChildProcess 仅支持 Windows"; return false; }
+        if (psi is null) { error = "ProcessStartInfo 为空"; return false; }
+        if (psi.UseShellExecute) { error = "挂起创建要求 UseShellExecute=false"; return false; }
+        if (string.IsNullOrWhiteSpace(psi.FileName)) { error = "FileName 为空"; return false; }
+
+        Process? p = null; OwnedJob? job = null;
+        IntPtr hProcess = IntPtr.Zero, hThread = IntPtr.Zero;
+        var ok = false;
+        try
+        {
+            var cmd = new StringBuilder();
+            cmd.Append('"').Append(psi.FileName).Append('"');
+            if (!string.IsNullOrWhiteSpace(psi.Arguments)) cmd.Append(' ').Append(psi.Arguments);
+            var si = new STARTUPINFOW { cb = Marshal.SizeOf<STARTUPINFOW>() };
+            var workDir = string.IsNullOrWhiteSpace(psi.WorkingDirectory) ? null : psi.WorkingDirectory;
+            if (!CreateProcessW(psi.FileName, cmd, IntPtr.Zero, IntPtr.Zero, false,
+                    CreateSuspended, IntPtr.Zero, workDir, ref si, out var pi))
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateProcessW(CREATE_SUSPENDED) 失败");
+            hProcess = pi.hProcess;
+            hThread = pi.hThread;
+            p = Process.GetProcessById((int)pi.dwProcessId);
+            job = OwnedJob.Create();
+            job.Assign(p);
+            if (!OwnedProcessIdentity.TryCapture(p, out var id, out var diagnostic))
+                throw new InvalidOperationException("无法捕获自有进程身份：" + diagnostic);
+            if (ResumeThread(hThread) == uint.MaxValue)
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "ResumeThread 失败");
+            child = new OwnedChildProcess(p, job, id!);
+            ok = true;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = ex.GetType().Name + ": " + ex.Message;
+            return false;
+        }
+        finally
+        {
+            if (hThread != IntPtr.Zero) CloseHandle(hThread);
+            if (hProcess != IntPtr.Zero)
+            {
+                if (!ok)
+                {
+                    try { TerminateProcess(hProcess, 1); } catch { }
+                    try { if (p is not null && p.WaitForExit(1000)) p.Dispose(); } catch { }
+                    try { job?.Dispose(); } catch { }
+                    try { p?.Dispose(); } catch { }
+                }
+                CloseHandle(hProcess);
+            }
+        }
+    }
+
     public bool StillOwned(out string diagnostic)
     {
         if (IsDisposed) { diagnostic = "owned_child_disposed"; return false; }
@@ -198,4 +262,42 @@ public sealed class OwnedChildProcess : IDisposable
     }
 
     public bool IsDisposed => Volatile.Read(ref _disposed) != 0;
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct STARTUPINFOW
+    {
+        public int cb;
+        public IntPtr lpReserved, lpDesktop, lpTitle;
+        public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+        public short wShowWindow, cbReserved2;
+        public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PROCESS_INFORMATION
+    {
+        public IntPtr hProcess, hThread;
+        public uint dwProcessId, dwThreadId;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool CreateProcessW(string? lpApplicationName, StringBuilder lpCommandLine,
+        IntPtr lpProcessAttributes, IntPtr lpThreadAttributes, bool bInheritHandles,
+        uint dwCreationFlags, IntPtr lpEnvironment, string? lpCurrentDirectory,
+        ref STARTUPINFOW lpStartupInfo, out PROCESS_INFORMATION lpProcessInformation);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern uint ResumeThread(IntPtr hThread);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool CloseHandle(IntPtr hObject);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool TerminateProcess(IntPtr hProcess, uint uExitCode);
+
+    /// <summary>G1：用 SafeHandle 封装 Job 句柄，Dispose/终结器均可安全且仅一次关闭底层句柄（KILL_ON_JOB_CLOSE 由OS触发清理本Job树）。</summary>
+
 }
