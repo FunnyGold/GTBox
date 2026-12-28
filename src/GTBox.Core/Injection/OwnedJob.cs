@@ -206,6 +206,12 @@ public sealed class OwnedChildProcess : IDisposable
     }
 
     private const uint CreateSuspended = 0x00000004;
+    private const uint CreateNoWindowFlag = 0x08000000;
+    private const int StartfUseShowWindow = 0x00000001;
+    private const short SwHide = 0;
+    private const short SwShowNormal = 1;
+    private const short SwShowMinimized = 2;
+    private const short SwShowMaximized = 3;
 
     /// <summary>
     /// G1：CREATE_SUSPENDED 创建自有子进程 → 绑定 OwnedJob → 捕获 OwnedProcessIdentity → ResumeThread。
@@ -229,9 +235,24 @@ public sealed class OwnedChildProcess : IDisposable
             cmd.Append('"').Append(psi.FileName).Append('"');
             if (!string.IsNullOrWhiteSpace(psi.Arguments)) cmd.Append(' ').Append(psi.Arguments);
             var si = new STARTUPINFOW { cb = Marshal.SizeOf<STARTUPINFOW>() };
+            // G1 修复：TryStartSuspended 以前只传 CREATE_SUSPENDED，忽略了 CreateNoWindow/WindowStyle，
+            // 控制台子进程（如 cmd.exe）会新建可见控制台窗口；这里与 Process.Start 语义对齐。
+            var flags = CreateSuspended;
+            if (psi.CreateNoWindow) flags |= CreateNoWindowFlag;
+            var hidden = psi.CreateNoWindow || psi.WindowStyle == ProcessWindowStyle.Hidden;
+            if (hidden || psi.WindowStyle != ProcessWindowStyle.Normal)
+            {
+                si.dwFlags = StartfUseShowWindow;
+                si.wShowWindow = hidden ? SwHide : psi.WindowStyle switch
+                {
+                    ProcessWindowStyle.Minimized => SwShowMinimized,
+                    ProcessWindowStyle.Maximized => SwShowMaximized,
+                    _ => SwShowNormal,
+                };
+            }
             var workDir = string.IsNullOrWhiteSpace(psi.WorkingDirectory) ? null : psi.WorkingDirectory;
             if (!CreateProcessW(psi.FileName, cmd, IntPtr.Zero, IntPtr.Zero, false,
-                    CreateSuspended, IntPtr.Zero, workDir, ref si, out var pi))
+                    flags, IntPtr.Zero, workDir, ref si, out var pi))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "CreateProcessW(CREATE_SUSPENDED) 失败");
             hProcess = pi.hProcess;
             hThread = pi.hThread;

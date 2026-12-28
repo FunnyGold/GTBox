@@ -94,6 +94,26 @@ public static partial class SelfTest
                 try { susp.Dispose(); susp.Dispose(); } catch { dbl = false; }
                 Check("G1 Job：挂起创建OwnedChildProcess Dispose幂等", dbl, $"pid={suspPid}");
             }
+            // 5b) 修复回归：TryStartSuspended 必须尊重 CreateNoWindow（不能弹出可见 CMD 控制台窗口）。
+            var winStarted = OwnedChildProcess.TryStartSuspended(SleepPsi(), out var winChild, out var winErr);
+            if (winStarted && winChild is not null)
+            {
+                var winPid = winChild.Id;
+                System.Threading.Thread.Sleep(250);
+                var noVisibleWindow = false;
+                var hwndText = "?";
+                try
+                {
+                    winChild.Process.Refresh();
+                    hwndText = "0x" + winChild.Process.MainWindowHandle.ToInt64().ToString("X");
+                    noVisibleWindow = winChild.Process.MainWindowHandle == IntPtr.Zero;
+                }
+                catch { }
+                Check("G1 Job：挂起创建尊重 CreateNoWindow（cmd 子进程无可见主窗口）", noVisibleWindow, $"pid={winPid} hwnd={hwndText}");
+                try { winChild.TerminateJob(10); winChild.Process.WaitForExit(1500); } catch { }
+                try { winChild.Dispose(); } catch { }
+            }
+            else Check("G1 Job：CreateNoWindow 子进程启动", false, winErr);
             var shellRejected = !OwnedChildProcess.TryStartSuspended(new ProcessStartInfo
             {
                 FileName = Path.Combine(Environment.SystemDirectory, "cmd.exe"),
