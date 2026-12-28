@@ -8,3 +8,4 @@
 - 边界：仍为合成底座，`NativeEmbedSession`/`NativeHostWindow` 默认启动路径**未改动**；无入口闸门/DLL 注入/Rust 原生桥/真实引擎 Hook/产品 UI 接线；不杀外部进程；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 9cc50bff重建publish+setup成功；H安装`1.88.33+9cc50bff2f8b4d56e3b9e621e0643fdaa0f8bed3`；H release selftest **1732/1732 PASS**（含TryStartSuspended 4断言；日志r202-g1-suspended-owned\h-selftest\logs\selftest-20261228-115626.log）；Debug selftest **1733/1733**；本地镜像/dist同步1.88.33；GitHub保持45d74f8f（新提交未push）；未Release/签名。

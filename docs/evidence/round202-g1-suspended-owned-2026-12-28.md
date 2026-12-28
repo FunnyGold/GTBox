@@ -16,8 +16,9 @@
 - 测试子进程仅为自有短命 `cmd.exe /d /c ping -n 20 127.0.0.1 > nul`；不依赖网络/游戏/外部进程；不把当前测试进程放入 Job，不按名/PID 清理外部进程。
 - 编译过程中修正两处实现问题（P/Invoke 结构体作用域需在 OwnedChildProcess 内；CloseHandle 需在该类内声明），最终 Debug 构建 0 错。
 
-## 3. 最终门禁（待补记）
-- H 1.88.33 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD 9cc50bff 重建 publish+setup 成功；H 安装 `1.88.33+9cc50bff2f8b4d56e3b9e621e0643fdaa0f8bed3`；H release selftest **1732/1732 PASS**（`r202-g1-suspended-owned\h-selftest\logs\selftest-20261228-115626.log`）；Debug selftest **1733/1733 PASS**。
+- 本地镜像/dist 同步 1.88.33；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与下一步
 - `TryStartSuspended` 仍是 G1 合成底座：没有入口闸门、DLL 注入、Rust 原生桥、真实引擎 Hook 或产品 UI 接线；默认游戏启动/嵌入路径未改动。
