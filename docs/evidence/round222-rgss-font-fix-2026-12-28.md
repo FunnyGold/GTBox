@@ -22,10 +22,13 @@
 - 真实 VX Ace 样本只读检查（`E:\Other\Game\F95Zon\玩一半\sayoko`，Debug CLI）：
   - `Scripts=Data\Scripts.rvdata2；脚本段数=182；加密包=False；当前：未安装 RGSS 字体修复`；exit0。
   - 前后 `Game.ini` SHA-256、`Data\Scripts.rvdata2` SHA-256、`Data\Scripts*` 列表完全一致（`iniSame=True scriptsSame=True dataListingSame=True`）；未安装/未改真实游戏。
-- H 安装/selftest/安装版 CLI 只读检查/镜像同步待补记。
+- H 安装/selftest/安装版 CLI 只读检查：
+  - 从干净 HEAD 06ff2ed2 重建 publish+setup 成功；H 安装 `1.88.52+06ff2ed2be73065ec7633a7231cd103544189820`（GTBox/CLI 一致）；H release selftest **1760/1760 PASS**（`r222-rgss-font-fix\h-selftest\logs\selftest-20261228-205923.log`，含 5 条 RGSS 字体修复断言）。
+  - 安装版 H CLI `rgssfont --game E:\Other\Game\F95Zon\玩一半\sayoko`：`Scripts=Data\Scripts.rvdata2；脚本段数=182；加密包=False；当前：未安装 RGSS 字体修复`；exit0；检查前后 `iniSame=True scriptsSame=True dataListingSame=True`（未改真实游戏）。
 
-## 3. 最终门禁（待补记）
-- H 1.88.52 安装 / release selftest / 安装版 CLI 只读检查 / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 干净 HEAD 06ff2ed2 重建 publish+setup 成功；H 安装 `1.88.52+06ff2ed2be73065ec7633a7231cd103544189820`；H release selftest **1760/1760 PASS**；Debug **1761/1761 PASS**；合成安装/卸载/加密包拒绝断言全部通过；真实 sayoko 只读检查哈希不变。
+- 本地镜像/dist 同步 1.88.52；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仅散装 `Data/Scripts.*`；`Game.rgss*` 加密包拒绝（不拆包/不改包）；与 `RgssCheats` 互斥。
