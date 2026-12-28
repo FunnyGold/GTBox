@@ -20,6 +20,8 @@ public sealed record EmbedLaunchMetric
     [JsonPropertyName("values")] public int ValuesChanged { get; init; }
     [JsonPropertyName("bytes")] public long BytesWritten { get; init; }
     [JsonPropertyName("exit_code")] public int ExitCode { get; init; }
+    [JsonPropertyName("hits")] public int Hits { get; init; }
+    [JsonPropertyName("misses")] public int Misses { get; init; }
     [JsonPropertyName("note")] public string Note { get; init; } = "";
 }
 
@@ -45,7 +47,12 @@ public sealed record EmbedMetricsSummary(
     int Exits = 0,
     int ExitOk = 0,
     int ExitNonZero = 0,
-    int StopExited = 0)
+    int StopExited = 0,
+    int Injections = 0,
+    int InjectOk = 0,
+    int InjectFailed = 0,
+    long InjectHits = 0,
+    long InjectMisses = 0)
 {
     public double SuccessRate => Launches > 0 ? (double)Ok / Launches : 0;
 }
@@ -71,11 +78,16 @@ public sealed record EmbedMetricsDelta(
     long WritebackBytes,
     int Exits,
     int ExitOk,
-    int ExitNonZero);
+    int ExitNonZero,
+    int Injections,
+    int InjectOk,
+    int InjectFailed,
+    long InjectHits,
+    long InjectMisses);
 
 /// <summary>
 /// G4.3 嵌入启动指标存储：best-effort JSONL 追加（失败不抛、不影响启动），读取时跳过坏行，汇总成功/失败/耗时/Owned。
-/// 统计 NativeEmbedSession 启动/停止、翻译回写（writeback）与游戏自行退出（exit，退出码线索）；不含动态覆盖/崩溃确认。
+/// 统计 NativeEmbedSession 启动/停止、翻译回写（writeback）、游戏自行退出（exit，退出码线索）与 WebView2 动态注入（inject）。
 /// </summary>
 public static class EmbedMetrics
 {
@@ -189,6 +201,28 @@ public static class EmbedMetrics
         return TryAppend(record, path);
     }
 
+    /// <summary>
+    /// 记录 WebView2 运行时注入（动态覆盖）结果：ok=是否收到 installed=true 回执；hits/misses 来自回执统计。
+    /// 当前仅覆盖 RuntimeHostWindow（MV/MZ/Twine），不含 Godot/Ren'Py 覆盖包/字体 hook。
+    /// </summary>
+    public static bool TryRecordInject(bool ok, string? gameId, string? engineId, long durationMs,
+        int hits, int misses, string note = "", string? path = null)
+    {
+        var record = new EmbedLaunchMetric
+        {
+            Kind = "inject",
+            TimestampUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            Ok = ok,
+            GameId = CleanText(gameId, 80),
+            EngineId = CleanText(engineId, 40),
+            DurationMs = Math.Max(0, durationMs),
+            Hits = Math.Max(0, hits),
+            Misses = Math.Max(0, misses),
+            Note = CleanText(note, 200),
+        };
+        return TryAppend(record, path);
+    }
+
     /// <summary>按变更相对路径合计游戏目录内已存在文件的大小（写后大小，用于写盘量近似）；缺失/越界/异常跳过。</summary>
     public static long SumChangedFileBytes(string? rootDir, IEnumerable<string>? relativePaths)
     {
@@ -262,6 +296,7 @@ public static class EmbedMetrics
         var launchList = list.Where(IsLaunch).ToList();
         var writebackList = list.Where(IsWriteback).ToList();
         var exitList = list.Where(IsExit).ToList();
+        var injectList = list.Where(IsInject).ToList();
         var stops = list.Count(IsStop);
         var stopKill = list.Count(r => string.Equals(r.Kind, "stop_kill", StringComparison.Ordinal));
         var stopDetach = list.Count(r => string.Equals(r.Kind, "stop_detach", StringComparison.Ordinal));
@@ -276,13 +311,17 @@ public static class EmbedMetrics
         var last = list.Max(r => r.TimestampUnixMs);
         var writebackOk = writebackList.Count(r => r.Ok);
         var exitOk = exitList.Count(r => r.Ok);
+        var injectOk = injectList.Count(r => r.Ok);
         var stopExited = list.Count(r => string.Equals(r.Kind, "stop_exited", StringComparison.Ordinal));
         return new EmbedMetricsSummary(launches, ok, failed, adopted, owned, Math.Round(avg, 1), max, last, stops, stopKill, stopDetach, stopAdopted,
             writebackList.Count, writebackOk, writebackList.Count - writebackOk,
             writebackList.Sum(r => (long)Math.Max(0, r.FilesChanged)),
             writebackList.Sum(r => (long)Math.Max(0, r.ValuesChanged)),
             writebackList.Sum(r => Math.Max(0, r.BytesWritten)),
-            exitList.Count, exitOk, exitList.Count - exitOk, stopExited);
+            exitList.Count, exitOk, exitList.Count - exitOk, stopExited,
+            injectList.Count, injectOk, injectList.Count - injectOk,
+            injectList.Sum(r => (long)Math.Max(0, r.Hits)),
+            injectList.Sum(r => (long)Math.Max(0, r.Misses)));
     }
 
     public static EmbedMetricsDelta Diff(EmbedMetricsSummary before, EmbedMetricsSummary after)
@@ -309,7 +348,12 @@ public static class EmbedMetrics
             after.WritebackBytes - before.WritebackBytes,
             after.Exits - before.Exits,
             after.ExitOk - before.ExitOk,
-            after.ExitNonZero - before.ExitNonZero);
+            after.ExitNonZero - before.ExitNonZero,
+            after.Injections - before.Injections,
+            after.InjectOk - before.InjectOk,
+            after.InjectFailed - before.InjectFailed,
+            after.InjectHits - before.InjectHits,
+            after.InjectMisses - before.InjectMisses);
     }
 
     public static bool IsLaunch(EmbedLaunchMetric record) =>
@@ -321,7 +365,10 @@ public static class EmbedMetrics
     public static bool IsExit(EmbedLaunchMetric record) =>
         string.Equals(record.Kind, "exit", StringComparison.Ordinal);
 
-    public static bool IsStop(EmbedLaunchMetric record) => !IsLaunch(record) && !IsWriteback(record) && !IsExit(record);
+    public static bool IsInject(EmbedLaunchMetric record) =>
+        string.Equals(record.Kind, "inject", StringComparison.Ordinal);
+
+    public static bool IsStop(EmbedLaunchMetric record) => !IsLaunch(record) && !IsWriteback(record) && !IsExit(record) && !IsInject(record);
 
     private static string CleanText(string? value, int maxChars)
     {

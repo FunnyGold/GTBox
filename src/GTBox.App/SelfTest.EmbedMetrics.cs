@@ -24,15 +24,18 @@ public static partial class SelfTest
             var r8 = EmbedMetrics.TryRecordGameExit("g1", "godot", 0, "runtime", file);
             var r9 = EmbedMetrics.TryRecordGameExit("g2", "renpy", -1, "startup", file);
             var r10 = EmbedMetrics.TryRecordStopExited("g3", "renpy", 3100, 0, "cleanup", file);
+            var r11 = EmbedMetrics.TryRecordInject(true, "g1", "mz", 500, 10, 2, "webview", file);
+            var r12 = EmbedMetrics.TryRecordInject(false, "g2", "mv", 600, 0, 0, "timeout", file);
             File.AppendAllText(file, "{bad json}\n", new UTF8Encoding(false));
             var rows = EmbedMetrics.ReadAll(file);
             var s = EmbedMetrics.Summarize(rows);
-            var ok = r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && rows.Count == 10 &&
+            var ok = r1 && r2 && r3 && r4 && r5 && r6 && r7 && r8 && r9 && r10 && r11 && r12 && rows.Count == 12 &&
                      s.Launches == 3 && s.Ok == 2 && s.Failed == 1 &&
                      s.Adopted == 1 && s.OwnedLaunches == 1 && s.AvgDurationMs > 700 && s.MaxDurationMs == 1234 &&
                      s.Stops == 3 && s.StopKill == 1 && s.StopDetach == 1 && s.StopAdopted == 0 && s.StopExited == 1 &&
                      s.Writebacks == 2 && s.WritebackOk == 1 && s.WritebackFailed == 1 &&
                      s.WritebackFiles == 2 && s.WritebackValues == 10 && s.WritebackBytes == 4096 &&
+                     s.Injections == 2 && s.InjectOk == 1 && s.InjectFailed == 1 && s.InjectHits == 10 && s.InjectMisses == 2 &&
                      !rows[1].Note.Contains('\n') && rows[1].Note.Contains("fail line") &&
                      !rows[6].Note.Contains('\n') && rows[6].Note.Contains("apply-ui: boom line") &&
                      rows[5].FilesChanged == 2 && rows[5].ValuesChanged == 10 && rows[5].BytesWritten == 4096;
@@ -45,6 +48,12 @@ public static partial class SelfTest
                                rows[9].Kind == "stop_exited" && rows[9].Ok;
             Check("G4.3 退出指标：游戏自行退出(exit_code=0/-1)与停止/回写分开计数；已退出清理记stop_exited不误记kill",
                 exitMetricOk, $"exits={s.Exits} exitOk={s.ExitOk} nonZero={s.ExitNonZero} stops={s.Stops} stopExited={s.StopExited} kill={s.StopKill}");
+            var injectMetricOk = s.Injections == 2 && s.InjectOk == 1 && s.InjectFailed == 1 && s.InjectHits == 10 && s.InjectMisses == 2 &&
+                                 s.Stops == 3 && s.Writebacks == 2 && s.Exits == 2 &&
+                                 EmbedMetrics.IsInject(rows[10]) && rows[10].Ok && rows[10].Hits == 10 && rows[10].Misses == 2 &&
+                                 EmbedMetrics.IsInject(rows[11]) && !rows[11].Ok && rows[11].Note.Contains("timeout");
+            Check("G4.3 动态注入指标：WebView2 inject 成功/失败与 hits/misses 汇总，不混入停止/回写/退出",
+                injectMetricOk, $"injects={s.Injections} ok={s.InjectOk} fail={s.InjectFailed} hits={s.InjectHits} misses={s.InjectMisses}");
 
             var missingPath = Path.Combine(dir, "none.jsonl");
             var missing = EmbedMetrics.ReadAll(missingPath);
@@ -70,20 +79,23 @@ public static partial class SelfTest
             {
                 new EmbedLaunchMetric { Kind = "launch", Ok = true, DurationMs = 1000 },
                 new EmbedLaunchMetric { Kind = "writeback", Ok = true, FilesChanged = 1, ValuesChanged = 2, BytesWritten = 100 },
+                new EmbedLaunchMetric { Kind = "inject", Ok = true, Hits = 5, Misses = 1 },
             });
             var deltaAfter = EmbedMetrics.Summarize(new[]
             {
                 new EmbedLaunchMetric { Kind = "launch", Ok = false, DurationMs = 3000 },
                 new EmbedLaunchMetric { Kind = "writeback", Ok = false, FilesChanged = 0, ValuesChanged = 0, BytesWritten = 0 },
                 new EmbedLaunchMetric { Kind = "exit", Ok = false, ExitCode = -1 },
+                new EmbedLaunchMetric { Kind = "inject", Ok = false, Hits = 0, Misses = 0 },
             });
             var d = EmbedMetrics.Diff(deltaBefore, deltaAfter);
             var deltaOk = d.Launches == 0 && d.Ok == -1 && d.Failed == 1 && Math.Abs(d.SuccessRatePp - (-100)) < 0.001 &&
                           d.AvgDurationMs == 2000 && d.MaxDurationMs == 2000 &&
                           d.Stops == 0 && d.Writebacks == 0 && d.WritebackOk == -1 && d.WritebackFailed == 1 &&
-                          d.WritebackBytes == -100 && d.Exits == 1 && d.ExitOk == 0 && d.ExitNonZero == 1;
-            Check("G4.3 指标对比：Diff 计算启动/成功率/耗时/回写字节/异常退出增量", deltaOk,
-                $"launch={d.Launches} ok={d.Ok} fail={d.Failed} srPp={d.SuccessRatePp} avg={d.AvgDurationMs} wbBytes={d.WritebackBytes} exits={d.Exits} nonZero={d.ExitNonZero}");
+                          d.WritebackBytes == -100 && d.Exits == 1 && d.ExitOk == 0 && d.ExitNonZero == 1 &&
+                          d.Injections == 0 && d.InjectOk == -1 && d.InjectFailed == 1 && d.InjectHits == -5 && d.InjectMisses == -1;
+            Check("G4.3 指标对比：Diff 计算启动/成功率/耗时/回写字节/异常退出/动态注入增量", deltaOk,
+                $"launch={d.Launches} ok={d.Ok} fail={d.Failed} srPp={d.SuccessRatePp} avg={d.AvgDurationMs} wbBytes={d.WritebackBytes} exits={d.Exits} nonZero={d.ExitNonZero} injectOk={d.InjectOk} hits={d.InjectHits}");
         }
         catch (Exception ex) { Check("G4.3 指标自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
         finally { try { Directory.Delete(dir, true); } catch { } }

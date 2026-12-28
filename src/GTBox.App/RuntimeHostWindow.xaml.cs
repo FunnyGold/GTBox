@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.IO;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using GTBox.Core;
@@ -29,6 +30,8 @@ public partial class RuntimeHostWindow : Window
     private InjectionState _injectState = InjectionState.Pending;
     private bool _injecting;
     private int _injectGeneration;
+    private long _injectMetricStartedAt;
+    private bool _injectMetricRecorded;
     private string _injectError = "";
     private string _cheatError = "";
     private bool _translateOn = true;
@@ -837,6 +840,7 @@ public partial class RuntimeHostWindow : Window
     private void FailInjection(int gen, Microsoft.Web.WebView2.Wpf.WebView2 web, string reason)
     {
         if (!IsCurrentInjection(gen, web)) return;
+        RecordInjectMetric(false, reason);
         _injected = false;
         _injectState = InjectionState.Failed;
         _injectError = reason;
@@ -846,6 +850,20 @@ public partial class RuntimeHostWindow : Window
         try { _mapTimer?.Stop(); } catch { }
         _mapTimer = null;
         Log("注入失败：" + reason);
+    }
+
+    /// <summary>G4.3：记录一次 WebView2 动态注入的结果（仅当前 InjectAsync 代次首次完成时写；不含词典内容/译文）。</summary>
+    private void RecordInjectMetric(bool ok, string note)
+    {
+        if (_injectMetricRecorded) return;
+        _injectMetricRecorded = true;
+        try
+        {
+            var st = _stats;
+            EmbedMetrics.TryRecordInject(ok, _game.Id, _game.EngineId,
+                EmbedMetrics.ElapsedMs(_injectMetricStartedAt), st?.Hits ?? 0, st?.Misses ?? 0, note);
+        }
+        catch { }
     }
 
     // ───────────── H2 实时补译接线（独立脚本；默认关闭零行为） ─────────────
@@ -1043,6 +1061,8 @@ public partial class RuntimeHostWindow : Window
         _injecting = true;
         _injectState = InjectionState.Injecting;
         _injected = false;
+        _injectMetricStartedAt = Stopwatch.GetTimestamp();
+        _injectMetricRecorded = false;
         _injectError = "";
         _cheatError = "";
         _stats = null;
@@ -1073,6 +1093,7 @@ public partial class RuntimeHostWindow : Window
                 }
                 _injectState = InjectionState.Installed;
                 _injected = true;
+                RecordInjectMetric(true, "cheat-only");
                 Log("注入完成：无可用译文，作弊面板已由回执 cheatInstalled=true 确认");
                 StartMapPolling();
                 await RestoreGameSpeedPreferenceAsync();
@@ -1165,6 +1186,7 @@ public partial class RuntimeHostWindow : Window
             _injected = true;
             _injectState = InjectionState.Installed;
             _injectError = "";
+            RecordInjectMetric(true, "webview");
             StatsText.Text = FormatStats(receipt);
             Log("注入完成：回执 installed=true，翻译=" + (receipt.Enabled ? "开" : "关") +
                 (IsEnginePatchHost

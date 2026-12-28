@@ -56,6 +56,8 @@ public static class EmbedMetricsCommand
             Console.WriteLine($"  回写 {summary.Writebacks} 次：成功 {summary.WritebackOk}，失败 {summary.WritebackFailed}；文件 {summary.WritebackFiles} 个，文本 {summary.WritebackValues} 处，变更文件大小合计 {summary.WritebackBytes} 字节");
         if (summary.Exits > 0)
             Console.WriteLine($"  游戏自行退出 {summary.Exits} 次：退出码0 {summary.ExitOk}，非零/未知 {summary.ExitNonZero}（退出码线索，不等同崩溃确认）");
+        if (summary.Injections > 0)
+            Console.WriteLine($"  运行时注入 {summary.Injections} 次：成功 {summary.InjectOk}，失败 {summary.InjectFailed}；命中 {summary.InjectHits}，漏译 {summary.InjectMisses}（WebView2 动态覆盖；不含 Godot/Ren'Py 覆盖）");
         Console.WriteLine($"  最近 {recent.Count} 条：");
         foreach (var r in recent)
         {
@@ -63,10 +65,12 @@ public static class EmbedMetricsCommand
             var status = EmbedMetrics.IsLaunch(r) ? (r.Ok ? "ok" : "FAIL")
                 : EmbedMetrics.IsWriteback(r) ? (r.Ok ? "writeback" : "WRITE-FAIL")
                 : EmbedMetrics.IsExit(r) ? (r.Ok ? "exit" : "EXIT-NONZERO")
+                : EmbedMetrics.IsInject(r) ? (r.Ok ? "inject" : "INJECT-FAIL")
                 : "stop";
             var extra = EmbedMetrics.IsWriteback(r)
                 ? $" files={r.FilesChanged} values={r.ValuesChanged} bytes={r.BytesWritten}"
                 : EmbedMetrics.IsExit(r) ? $" exit_code={r.ExitCode}"
+                : EmbedMetrics.IsInject(r) ? $" hits={r.Hits} misses={r.Misses}"
                 : "";
             Console.WriteLine($"  [{status}] {ts} kind={r.Kind} game={r.GameId} engine={r.EngineId} dur={r.DurationMs}ms adopted={r.AdoptedExisting} owned={r.OwnedChildren}{extra} note={r.Note}");
         }

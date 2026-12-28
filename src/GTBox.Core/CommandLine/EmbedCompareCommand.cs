@@ -63,6 +63,7 @@ public static class EmbedCompareCommand
         Console.WriteLine($"  停止：{before.Stops} → {after.Stops}（kill {before.StopKill}→{after.StopKill} [{S(delta.StopKill)}]，detach {before.StopDetach}→{after.StopDetach} [{S(delta.StopDetach)}]，adopted {before.StopAdopted}→{after.StopAdopted} [{S(delta.StopAdopted)}]，已退出清理 {before.StopExited}→{after.StopExited} [{S(delta.StopExited)}]）");
         Console.WriteLine($"  回写：{before.Writebacks} → {after.Writebacks}（成功 {before.WritebackOk}→{after.WritebackOk} [{S(delta.WritebackOk)}]，失败 {before.WritebackFailed}→{after.WritebackFailed} [{S(delta.WritebackFailed)}]；文件 {S(delta.WritebackFiles)}，文本 {S(delta.WritebackValues)}，字节 {S(delta.WritebackBytes)}）");
         Console.WriteLine($"  游戏自行退出：{before.Exits} → {after.Exits}（退出码0 {before.ExitOk}→{after.ExitOk} [{S(delta.ExitOk)}]，非零/未知 {before.ExitNonZero}→{after.ExitNonZero} [{S(delta.ExitNonZero)}]；非零仅异常线索，不等同崩溃确认）");
+        Console.WriteLine($"  运行时注入：{before.Injections} → {after.Injections}（成功 {before.InjectOk}→{after.InjectOk} [{S(delta.InjectOk)}]，失败 {before.InjectFailed}→{after.InjectFailed} [{S(delta.InjectFailed)}]；命中 {S(delta.InjectHits)}，漏译 {S(delta.InjectMisses)}）");
         return 0;
     }
 
