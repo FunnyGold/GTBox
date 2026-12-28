@@ -35,4 +35,15 @@
   - 全部 RGSS 字体修复断言继续通过。
 
 ## 4. 真实 `sayoko` 真机验证与 H 门禁
-- 待补记（H 安装/selftest/安装版 H CLI：首次安装→第二次安装幂等→删除隔离数据目录下 cheats/<id> 标记→`--check` 残留提示→再次安装被拒→`--remove` 缺标记兜底→`Game.ini`/原脚本/4086 文件/41 存档哈希逐字节一致；以及镜像同步）。
+- 从干净 HEAD 5563faec 重建 publish+setup 成功；H 安装 `1.88.59+5563faec5c7597cdb93a3493a93fef96ea5e91af`（GTBox/CLI 一致）；H release selftest **1767/1767 PASS**（`r232-rgss-cheat-idempotent\\h-selftest\\logs\\selftest-20261229-014548.log`，含 2 条新硬化断言）。
+- 安装版 H CLI 真实 `sayoko` 验收（脚本 `r232-rgss-cheat-idempotent\\idempotent_sayoko.py`；隔离 `sayoko-data`/`sayoko-appdata`/`sayoko-localappdata`）：
+  - 初始：`Game.ini` `952EAADB…`、`Scripts.rvdata2` `4DD08CC0…`、4086 文件、41 个存档哈希、最新存档 mtime `2026-12-21 12:44:38`、`Scripts.gtbox.rvdata2` 不存在。
+  - 首次 `cheat --apply --god`：exit0；`Scripts.gtbox.rvdata2` **256,046B**、SHA-256 `3697953D…`；`scripts --list` 报 **183 段**；`Game.ini` SHA-256 `DDBE7E5D…`。
+  - 第二次 `cheat --apply --god`：exit0，输出 `RGSS 作弊脚本已安装（未重复写入；如需更改选项请先卸载后重装）。`；输出脚本 SHA-256 不变、`Game.ini` 不变、仍 **183 段**（未追加第二个 `GTBoxCheats`）。
+  - 启动验证：Popen PID 40212，窗口 `Sayoko ~ The Summer we Wished Upon the Stars ~`；日志 `font_default_name=VL Gothic,Microsoft YaHei,Noto Sans SC,SimHei,SimSun,Segoe UI Emoji`；`PostMessageW WM_CLOSE` → exit0。
+  - 删除隔离 `sayoko-data\\cheats\\5a40c9f25950cfa0fbe0c312696b343d`（模拟数据目录/标记丢失）：`cheat --check` 输出 `当前：检测到 GTBox 作弊脚本残留/标记缺失（请执行 --remove 恢复）`。
+  - 再次 `cheat --apply --god`：exit1，输出 `Game.ini 已指向 Scripts.gtbox.rvdata2 但安装标记缺失/不匹配；请先卸载后再重新安装。`；输出脚本 SHA-256/`Game.ini` 不变、仍 **183 段**。
+  - `cheat --remove`（无标记）：exit0，输出 `Game.ini 已改回标准脚本`；之后 `iniSame=True scriptsSame=True outExists=False files=4086 fileListSame=True savesSame=True`，`Game.ini` 回到 `952EAADB…` **逐字节一致**（字节级兜底未引入 BOM/换行变化）；`cheat --check` 报 `当前：未安装`。
+  - 再走一轮正常 `--apply` → `--remove`：exit0，`Game.ini 已从备份还原`；最终 `iniSame=True scriptsSame=True outExists=False files=4086 fileListSame=True savesSame=True`。
+  - 全程最新存档 mtime 保持 `2026-12-21 12:44:38`（before/after same），隔离 APPDATA 0 文件。
+- 本地镜像/dist 同步 1.88.59；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。

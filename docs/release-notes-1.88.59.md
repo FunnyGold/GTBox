@@ -16,7 +16,14 @@
   - Debug **1768/1768 PASS**（原 1766 + 2）。
 
 ## 真实 `sayoko` 真机验证与最终门禁
-- 待补记（H 安装/selftest/安装版 H CLI 真实 sayoko 重复安装幂等、缺标记残留提示/拒绝、缺标记卸载逐字节还原、镜像同步）。
+- 从干净 HEAD 5563faec 重建 publish+setup 成功；H 安装 `1.88.59+5563faec5c7597cdb93a3493a93fef96ea5e91af`；H release selftest **1767/1767 PASS**（Debug **1768/1768**）。
+- 安装版 H CLI 真实 `sayoko` 验收：
+  - 首次安装 `Scripts.gtbox.rvdata2` 256,046B / 183 段 / `Game.ini` `DDBE7E5D…`；第二次安装幂等（消息“未重复写入”，脚本哈希、`Game.ini`、183 段均不变）。
+  - 启动窗口正常（PID 40212），字体日志读到 `font_default_name=VL Gothic,Microsoft YaHei,Noto Sans SC,SimHei,SimSun,Segoe UI Emoji`，WM_CLOSE exit0。
+  - 删除隔离标记后：`--check` 提示“残留/标记缺失（请执行 --remove 恢复）”；再次 `--apply` 被拒（exit1，标记缺失/不匹配），脚本/`Game.ini`/183 段不变。
+  - `--remove` 无标记兜底：exit0 `Game.ini 已改回标准脚本`；`Game.ini` 回到原 SHA-256 `952EAADB…` 逐字节一致；原 `Scripts.rvdata2` 不变、输出删除、4086 文件、41 存档哈希一致。
+  - 再走正常安装→卸载：`Game.ini 已从备份还原`，最终状态/文件/存档哈希仍一致；存档 mtime 保持 2026-12-21 12:44:38；隔离 APPDATA 0 文件。
+- 本地镜像/dist 同步 1.88.59；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。
 
 ## 边界
 - “缺标记”恢复仅改 `Scripts=` 回标准脚本并删除 GTBox 输出；若用户原本使用自定义 `Scripts=` 路径，兜底会回到标准 `Data\Scripts.<ext>`（与旧行为一致，不再保留原自定义路径）。
