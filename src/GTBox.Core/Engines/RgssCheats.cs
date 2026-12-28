@@ -333,7 +333,7 @@ public static class RgssCheats
             .Replace("__NOENC__", o.NoEncounter ? "true" : "false")
             .Replace("__SPEED__", Math.Max(1, (int)Math.Round(o.SpeedMultiplier)).ToString());
         // G7：新版作弊脚本自带 Font.default_name fallback，避免装作弊后中文缺字；独立字体修复可不再安装。
-        built = RgssFontFix.BuildRubyScript() + "\n" + built;
+        built = RgssFontFix.BuildRubyScript(g is not null ? RgssFontFix.DiagnosticLogPath(g) : null) + "\n" + built;
         if (g is not null)
             built += "\n\n" + RgssMapProbe.BuildRubySnippet(g) + "\n";
         return built;

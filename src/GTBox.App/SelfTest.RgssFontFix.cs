@@ -69,6 +69,10 @@ public static partial class SelfTest
                 cheatBuilt.Contains("Font.default_name") && cheatBuilt.Contains("_gtbox_fb") && cheatBuilt.Contains("Microsoft YaHei") && cheatOk && cheatHasFont &&
                 fbOk && fbMsg.Contains("已内置") && !RgssFontFix.IsInstalled(game) && stCheat.message.Contains("已内置") && cheatUnOk &&
                 File.ReadAllText(iniPath, Encoding.UTF8).Contains("Scripts=Data\\Scripts.rvdata2"), $"{cheatMsg} / {fbMsg}");
+            var cheatLogPath = RgssFontFix.DiagnosticLogPath(game).Replace('\\', '/');
+            Check("G7/G3 RGSS作弊脚本内置字体fallback附带诊断日志路径",
+                cheatBuilt.Contains("File.open(\"" + cheatLogPath + "\"") && cheatBuilt.Contains("font_default_name=") &&
+                cheatBuilt.Contains("GTBoxCheats"), cheatLogPath);
 
             var (fontOk3, _) = RgssFontFix.Install(game);
             var (cheatBlockOk, cheatBlockMsg) = RgssCheats.Install(game, cheatOptions);
