@@ -15,3 +15,4 @@
 - 边界：**仅合成协议层**，没有引擎 Hook、DLL 注入、真实文本抓取/回填或真实命令执行；仅 `bridge-child` 自测处理器使用这些操作，未接 NativeEmbedSession/产品 UI/Godot 桥；无内核连接方 PID 证明/多并发；不提供 eval/内存读写/任意命令；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round206-g1-text-command-bridge-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD b6656b77重建publish+setup成功；H安装`1.88.37+b6656b77690a3ba580a5342ec7f31ac69c2f181f`；H release selftest **1739/1739 PASS**（含Text/Command桥断言；日志r206-g1-text-command\h-selftest\logs\selftest-20261228-140535.log）；Debug selftest **1740/1740**；Debug CLI bridge-selftest **15/15**；本地镜像/dist同步1.88.37；GitHub保持45d74f8f（新提交未push）；未Release/签名。

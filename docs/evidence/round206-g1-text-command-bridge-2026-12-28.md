@@ -29,8 +29,9 @@
   - shutdown 响应签名、子进程退出0、退出后身份不匹配、Dispose 幂等；
   - 15/15 PASS，进程清理干净。
 
-## 3. 最终门禁（待补记）
-- H 1.88.37 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD b6656b77 重建 publish+setup 成功；H 安装 `1.88.37+b6656b77690a3ba580a5342ec7f31ac69c2f181f`；H release selftest **1739/1739 PASS**（`r206-g1-text-command\h-selftest\logs\selftest-20261228-140535.log`）；Debug selftest **1740/1740 PASS**。
+- 本地镜像/dist 同步 1.88.37；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仅合成协议层：无引擎 Hook、DLL 注入、真实文本抓取/回填或真实命令执行；仅 `bridge-child` 合成处理器使用；未接 NativeEmbedSession/产品 UI/Godot 桥。
