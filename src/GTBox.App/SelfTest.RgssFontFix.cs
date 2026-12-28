@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text;
+using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Saves;
@@ -92,6 +93,7 @@ public static partial class SelfTest
             pack.Entries.Add(new RgssArchiveEntry { Name = "Data\\Actors.rvdata2", Data = new byte[] { 1, 2, 3 } });
             var archivePath = Path.Combine(ag, "Game.rgss3a");
             File.WriteAllBytes(archivePath, pack.Build());
+            var archiveOrig = File.ReadAllBytes(archivePath);
             var agame = new GameEntry
             {
                 Id = "test-rgssfont-archive", ExePath = Path.Combine(ag, "Game.exe"), RootDir = ag,
@@ -107,12 +109,17 @@ public static partial class SelfTest
                 ok3 && RgssFontFix.IsInstalled(agame) && File.ReadAllText(agIni, Encoding.UTF8).Contains("Scripts=Data\\Scripts.gtboxfont.rvdata2") &&
                 outEntry is not null && origEntry is not null && origEntry.Data.AsSpan().SequenceEqual(scripts) &&
                 archOutSections.Count == 3 && archOutSections[1].Name == "GTBoxFontFix" && stA.installed && stA.archive && stA.sections == 3, msg3);
+            var archBackup = Path.Combine(AppPaths.DataDir, "fonts", "rgss", agame.Id, "Game.rgss3a.bak");
+            var backupSaved = File.Exists(archBackup) && File.ReadAllBytes(archBackup).AsSpan().SequenceEqual(archiveOrig);
             var (ok4, msg4) = RgssFontFix.Uninstall(agame);
             var afterUn = RgssArchive.Read(archivePath);
             Check("G7 RGSS字体修复：加密包卸载移除新增条目/还原Game.ini/原条目不变",
                 ok4 && !RgssFontFix.IsInstalled(agame) && afterUn.Find("Data\\Scripts.gtboxfont.rvdata2") is null &&
                 afterUn.Find("Data\\Scripts.rvdata2")!.Data.AsSpan().SequenceEqual(scripts) &&
                 File.ReadAllBytes(agIni).AsSpan().SequenceEqual(agIniOrig), msg4);
+            Check("G7 RGSS字体修复：加密包卸载从备份逐字节还原（容器字节一致）",
+                ok4 && backupSaved && !File.Exists(archBackup) && msg4.Contains("加密包已从备份还原") &&
+                File.ReadAllBytes(archivePath).AsSpan().SequenceEqual(archiveOrig), msg4);
         }
         catch (Exception ex) { Check("G7 RGSS字体修复自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
         finally { try { Directory.Delete(dir, true); } catch { } }

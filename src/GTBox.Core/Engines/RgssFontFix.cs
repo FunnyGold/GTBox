@@ -85,6 +85,7 @@ public static class RgssFontFix
         public string PreviousScripts { get; set; } = "";
         public string ScriptsOut { get; set; } = "";
         public string ArchivePath { get; set; } = "";
+        public string ArchiveBackupPath { get; set; } = "";
         public string ArchiveEntry { get; set; } = "";
         public long InstalledAt { get; set; }
     }
@@ -284,11 +285,20 @@ public static class RgssFontFix
             return (false, "生成的加密包校验失败，已中止（游戏文件未改动）。");
 
         Directory.CreateDirectory(MarkerDir(g));
+        // 保存原加密包；卸载时优先逐字节还原，避免重建容器导致字节不一致（与 RgssCheats 一致）。
+        var archiveBackup = Path.Combine(MarkerDir(g), ArchiveNameFor(g) + ".bak");
+        var backupCreated = false;
+        if (!File.Exists(archiveBackup))
+        {
+            File.Copy(archivePath, archiveBackup, true);
+            backupCreated = true;
+        }
         var marker = new RgssFontMarker
         {
             GameId = g.Id,
             PreviousScripts = current ?? ("Data\\" + ScriptsFileName(g)),
             ArchivePath = archivePath,
+            ArchiveBackupPath = archiveBackup,
             ArchiveEntry = entryName,
             InstalledAt = DateTimeOffset.Now.ToUnixTimeMilliseconds()
         };
@@ -302,6 +312,7 @@ public static class RgssFontFix
         {
             try { File.WriteAllBytes(archivePath, originalArchive); } catch { }
             try { if (File.Exists(MarkerPath(g))) File.Delete(MarkerPath(g)); } catch { }
+            if (backupCreated) { try { File.Delete(archiveBackup); } catch { } }
             throw;
         }
         var msg = $"已安装 RGSS 字体修复（加密包 v{archive.Version}）：{entryName}（原脚本条目未改；需重启游戏）";
@@ -317,7 +328,16 @@ public static class RgssFontFix
             var marker = TryReadMarker(g);
             var notes = new List<string>();
             var failed = false;
-            if (!string.IsNullOrEmpty(marker?.ArchiveEntry) && !string.IsNullOrEmpty(marker!.ArchivePath) && File.Exists(marker.ArchivePath))
+            if (!string.IsNullOrEmpty(marker?.ArchiveBackupPath) && File.Exists(marker!.ArchiveBackupPath) && File.Exists(marker.ArchivePath))
+            {
+                try
+                {
+                    EncodingHelper.WriteBytes(marker.ArchivePath, File.ReadAllBytes(marker.ArchiveBackupPath));
+                    notes.Add("加密包已从备份还原");
+                }
+                catch (Exception ex) { failed = true; notes.Add("加密包还原失败：" + ex.Message); }
+            }
+            else if (!string.IsNullOrEmpty(marker?.ArchiveEntry) && !string.IsNullOrEmpty(marker!.ArchivePath) && File.Exists(marker.ArchivePath))
             {
                 try
                 {
