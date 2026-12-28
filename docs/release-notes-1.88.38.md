@@ -12,3 +12,4 @@
 - 边界：真实 GTBox WPF 宿主窗口的“脱离窗口”按钮点击未自动化验收（harness 直接调用 `Embed(host)`、`Detach`/`ReleaseOwnedForDetach` 同一会话路径）；日区 OwnLocale 启动不走此路径；默认启用后若某游戏挂起创建失败会回退旧路径并记日志；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round207-owned-launch-default-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD 92bf9e5c重建publish+setup成功；H安装`1.88.38+92bf9e5cf623b35fc28ece239650b69de0091bad`；H release selftest **1739/1739 PASS**（日志r206-owned-default\h-selftest\logs\selftest-20261228-142706.log）；Debug selftest **1740/1740**；真实harness embed-kill/embed-detach/opt-out通过；本地镜像/dist同步1.88.38；GitHub保持45d74f8f（新提交未push）；未Release/签名。

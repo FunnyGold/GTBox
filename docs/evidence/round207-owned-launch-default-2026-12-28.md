@@ -18,8 +18,9 @@
 - 对照 Round205 opt-in（`GTBOX_OWNED_LAUNCH=1`）StartAsync/Stop kill/detach/legacy 结果见 `round205-owned-embed-2026-12-28.md`。
 - Debug selftest：**1740/1740 PASS**（`r206-owned-default\selftest-debug\logs\selftest-20261228-141931.log`）。
 
-## 3. 最终门禁（待补记）
-- H 1.88.38 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD 92bf9e5c 重建 publish+setup 成功；H 安装 `1.88.38+92bf9e5cf623b35fc28ece239650b69de0091bad`；H release selftest **1739/1739 PASS**（`r206-owned-default\h-selftest\logs\selftest-20261228-142706.log`）；Debug selftest **1740/1740 PASS**。
+- 本地镜像/dist 同步 1.88.38；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与下一步
 - 真实 WPF `NativeHostWindow` 窗口/“脱离窗口”按钮点击、GTBox 主 UI 选游戏注入运行的完整点击路径尚未自动化（harness 验证 `StartAsync`/`Embed`/`Stop`/`Detach`/`ReleaseOwnedForDetach` 会话层；按钮 handler 代码只调用同一方法）。
