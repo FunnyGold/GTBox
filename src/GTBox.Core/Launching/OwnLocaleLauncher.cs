@@ -47,6 +47,18 @@ public sealed class OwnLocaleLaunchOptions
     /// <summary>是否继承当前进程环境变量。默认 true。</summary>
     public bool InheritEnvironment { get; set; } = true;
 
+    /// <summary>
+    /// 可选：直接指定要注入的 payload DLL（绝对路径）。省略时按 HookDirectory\{x64,x86}\gtbox_locale_hook.dll 选择。
+    /// 用于 G1 通用早期注入（任意 payload），不改变 locale 默认行为。
+    /// </summary>
+    public string? HookDllPath { get; set; }
+
+    /// <summary>
+    /// true 时跳过 locale 回执文件校验：以 LoadLibraryW 返回非零模块基址 + 入口放行作为成功（通用 payload/G1）。
+    /// 默认 false：保持原 OwnLocale locale 回执校验行为。
+    /// </summary>
+    public bool SkipReceipt { get; set; }
+
     /// <summary>追加/覆盖的环境变量（例如游戏所需的区域无关变量）。</summary>
     public IDictionary<string, string>? EnvironmentOverrides { get; set; }
 
@@ -77,6 +89,14 @@ public sealed class OwnLocaleLaunchResult
     public int ProcessId { get; set; }
     public string? TargetArch { get; set; }
     public string? HookDllPath { get; set; }
+    /// <summary>LoadLibraryW 返回的模块基址（通用 payload 模式下作为注入成功观测值）。</summary>
+    public long ModuleBase { get; set; }
+    /// <summary>远程 LoadLibraryW 线程 ID（0 表示未创建）。</summary>
+    public uint InjectionThreadId { get; set; }
+    /// <summary>是否使用了入口闸门（false = 托管降级路径或未建立闸门）。</summary>
+    public bool UsedEntryGate { get; set; }
+    /// <summary>是否跳过 locale 回执校验（通用 payload 模式）。</summary>
+    public bool ReceiptSkipped { get; set; }
     public string? ReceiptPath { get; set; }
     public OwnLocaleReceipt? Receipt { get; set; }
     public string? WorkingDirectory { get; set; }
@@ -150,10 +170,12 @@ public static class OwnLocaleLauncher
                 ? Path.Combine(AppContext.BaseDirectory, "own-locale")
                 : Path.GetFullPath(options.HookDirectory.Trim());
             hookDir = hookDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            var hookDll = Path.Combine(hookDir, wow64 ? "x86" : "x64", "gtbox_locale_hook.dll");
+            var hookDll = !string.IsNullOrWhiteSpace(options.HookDllPath)
+                ? Path.GetFullPath(options.HookDllPath!.Trim())
+                : Path.Combine(hookDir, wow64 ? "x86" : "x64", "gtbox_locale_hook.dll");
             result.HookDllPath = hookDll;
             if (!File.Exists(hookDll))
-                return Fail(result, "MissingHookDll", "找不到与目标位数匹配的 GTBox 区域 Hook DLL：" + hookDll);
+                return Fail(result, "MissingHookDll", "找不到要注入的 DLL：" + hookDll);
 
             // ---- 4. 隔离的回执路径 / 令牌 / 工作目录
             var workDir = Path.GetFullPath(string.IsNullOrWhiteSpace(options.WorkingDirectory)
@@ -214,6 +236,7 @@ public static class OwnLocaleLauncher
                 ulong imageBase = wow64 ? ReadU32(pi.hProcess, peb + 0x08) : ReadU64(pi.hProcess, peb + 0x10);
                 if (imageBase == 0) return Fail(result, "ResolveImageFailed", "目标 PEB 中主模块基址为空。");
                 gate = CreateEntryGate(pi.hProcess, wow64, imageBase);
+                result.UsedEntryGate = gate is not null;
                 var dllBytes = Encoding.Unicode.GetBytes(hookDll + "\0");
                 remotePath = VirtualAllocEx(pi.hProcess, IntPtr.Zero, (nuint)dllBytes.Length, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
                 if (remotePath == IntPtr.Zero)
@@ -266,7 +289,7 @@ public static class OwnLocaleLauncher
                 return Fail(result, "ResolveLoadLibraryFailed", $"等待目标加载器初始化超时：{lastResolveError}");
 
             // ---- 9. 远程 LoadLibraryW 注入 Hook DLL，等它返回
-            var hRemote = CreateRemoteThread(pi.hProcess, IntPtr.Zero, 0, loadLibraryAddr, remotePath, 0, out _);
+            var hRemote = CreateRemoteThread(pi.hProcess, IntPtr.Zero, 0, loadLibraryAddr, remotePath, 0, out var injectionThreadId);
             if (hRemote == IntPtr.Zero)
             {
                 var err = Marshal.GetLastWin32Error();
@@ -274,11 +297,11 @@ public static class OwnLocaleLauncher
             }
             uint wait;
             uint exitCode = 0;
-            try
-            {
-                wait = WaitForSingleObject(hRemote, (uint)Math.Max(1, injBudget.TotalMilliseconds));
-                if (wait == WAIT_OBJECT_0) GetExitCodeThread(hRemote, out exitCode);
-            }
+                try
+                {
+                    wait = WaitForSingleObject(hRemote, (uint)Math.Max(1, injBudget.TotalMilliseconds));
+                    if (wait == WAIT_OBJECT_0) GetExitCodeThread(hRemote, out exitCode);
+                }
             finally
             {
                 CloseHandle(hRemote);
@@ -287,59 +310,68 @@ public static class OwnLocaleLauncher
                 return Fail(result, "InjectTimeout", $"等待远程加载 Hook DLL 超时（{injBudget.TotalSeconds:0.#} 秒）；DLL 未确认加载。");
             if (exitCode == 0)
                 return Fail(result, "InjectFailed", "目标进程 LoadLibraryW 返回 NULL：Hook DLL 未能加载（可能是位数不匹配、DllMain 拒绝加载或目标在加载完成前已退出）。");
+            result.InjectionThreadId = injectionThreadId;
+            result.ModuleBase = exitCode;
 
             // ---- 10. 等待并校验进程内回执（目标主线程此刻仍在闸门自旋，原始入口点尚未执行）
-            var timeout = options.ReceiptTimeout <= TimeSpan.Zero ? TimeSpan.FromSeconds(15) : options.ReceiptTimeout;
-            var sw = Stopwatch.StartNew();
-            string? lastParseError = null;
-            OwnLocaleReceipt? receipt = null;
-            while (sw.Elapsed < timeout)
+            if (!options.SkipReceipt)
             {
-                if (File.Exists(receiptPath))
+                var timeout = options.ReceiptTimeout <= TimeSpan.Zero ? TimeSpan.FromSeconds(15) : options.ReceiptTimeout;
+                var sw = Stopwatch.StartNew();
+                string? lastParseError = null;
+                OwnLocaleReceipt? receipt = null;
+                while (sw.Elapsed < timeout)
                 {
-                    var json = TryReadAll(receiptPath);
-                    if (json.Length > 0)
+                    if (File.Exists(receiptPath))
                     {
-                        if (OwnLocaleReceipt.TryParse(json, out var parsed, out var perr) && parsed is not null)
+                        var json = TryReadAll(receiptPath);
+                        if (json.Length > 0)
                         {
-                            receipt = parsed;
+                            if (OwnLocaleReceipt.TryParse(json, out var parsed, out var perr) && parsed is not null)
+                            {
+                                receipt = parsed;
+                                break;
+                            }
+                            lastParseError = perr;
+                        }
+                    }
+                    if (WaitForSingleObject(pi.hProcess, 0) == WAIT_OBJECT_0)
+                    {
+                        var late = TryReadAll(receiptPath);
+                        if (late.Length > 0 && OwnLocaleReceipt.TryParse(late, out var lateReceipt, out _) && lateReceipt is not null)
+                        {
+                            receipt = lateReceipt;
                             break;
                         }
-                        lastParseError = perr;
+                        GetExitCodeProcess(pi.hProcess, out var ec);
+                        return Fail(result, "TargetExitedBeforeReceipt", $"目标进程在回执落盘前已退出（退出码 0x{ec:X8}），无法确认日区 Hook 生效。");
                     }
+                    Thread.Sleep(20);
                 }
-                if (WaitForSingleObject(pi.hProcess, 0) == WAIT_OBJECT_0)
+                if (receipt is null)
                 {
-                    var late = TryReadAll(receiptPath);
-                    if (late.Length > 0 && OwnLocaleReceipt.TryParse(late, out var lateReceipt, out _) && lateReceipt is not null)
-                    {
-                        receipt = lateReceipt;
-                        break;
-                    }
-                    GetExitCodeProcess(pi.hProcess, out var ec);
-                    return Fail(result, "TargetExitedBeforeReceipt", $"目标进程在回执落盘前已退出（退出码 0x{ec:X8}），无法确认日区 Hook 生效。");
+                    return Fail(result, "ReceiptTimeout",
+                        $"等待进程内回执超时（{timeout.TotalSeconds:0.#} 秒）" + (lastParseError is null ? "，Hook DLL 未写出回执文件。" : "，回执无法解析：" + lastParseError));
                 }
-                Thread.Sleep(20);
-            }
-            if (receipt is null)
-            {
-                return Fail(result, "ReceiptTimeout",
-                    $"等待进程内回执超时（{timeout.TotalSeconds:0.#} 秒）" + (lastParseError is null ? "，Hook DLL 未写出回执文件。" : "，回执无法解析：" + lastParseError));
-            }
-            result.Receipt = receipt;
+                result.Receipt = receipt;
 
-            // ---- 11. 回执必须确属本次启动，且逐项自洽
-            if (!receipt.LooksConsistent)
-                return Fail(result, "ReceiptInvalid", "回执缺少必要字段（schema/hookCount/pid/token），无法确认 Hook 生效。");
-            if (!string.Equals(receipt.Token, token, StringComparison.Ordinal))
-                return Fail(result, "ReceiptTokenMismatch", "回执令牌与本次启动不一致，拒绝把其它启动的结果当作成功。");
-            if (receipt.Pid != pi.dwProcessId)
-                return Fail(result, "ReceiptPidMismatch", $"回执进程号 {receipt.Pid} 与本次启动的进程号 {pi.dwProcessId} 不一致。");
-            var expectedArch = wow64 ? "x86" : "x64";
-            if (!string.Equals(receipt.Arch, expectedArch, StringComparison.OrdinalIgnoreCase))
-                return Fail(result, "ReceiptArchMismatch", $"回执架构 {receipt.Arch} 与目标架构 {expectedArch} 不一致。");
-            if (options.RequireAllHooks && receipt.HookFailures.Count > 0)
-                return Fail(result, "HookPartiallyInstalled", "部分 Hook 安装失败，未把部分生效当作成功：" + string.Join("；", receipt.HookFailures.Take(8)));
+                // ---- 11. 回执必须确属本次启动，且逐项自洽
+                if (!receipt.LooksConsistent)
+                    return Fail(result, "ReceiptInvalid", "回执缺少必要字段（schema/hookCount/pid/token），无法确认 Hook 生效。");
+                if (!string.Equals(receipt.Token, token, StringComparison.Ordinal))
+                    return Fail(result, "ReceiptTokenMismatch", "回执令牌与本次启动不一致，拒绝把其它启动的结果当作成功。");
+                if (receipt.Pid != pi.dwProcessId)
+                    return Fail(result, "ReceiptPidMismatch", $"回执进程号 {receipt.Pid} 与本次启动的进程号 {pi.dwProcessId} 不一致。");
+                var expectedArch = wow64 ? "x86" : "x64";
+                if (!string.Equals(receipt.Arch, expectedArch, StringComparison.OrdinalIgnoreCase))
+                    return Fail(result, "ReceiptArchMismatch", $"回执架构 {receipt.Arch} 与目标架构 {expectedArch} 不一致。");
+                if (options.RequireAllHooks && receipt.HookFailures.Count > 0)
+                    return Fail(result, "HookPartiallyInstalled", "部分 Hook 安装失败，未把部分生效当作成功：" + string.Join("；", receipt.HookFailures.Take(8)));
+            }
+            else
+            {
+                result.ReceiptSkipped = true;
+            }
 
             // ---- 12. 回执通过，放行入口闸门；确认桩已恢复入口点并跳回（或目标已正常退出）
             if (gate is null)
