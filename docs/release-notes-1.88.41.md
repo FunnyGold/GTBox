@@ -13,3 +13,4 @@
 - 边界：仍为**合成协议层**；规则文件/审计仅用于 bridge-selftest/合成夹具，未接真实引擎/宿主/产品 UI；不执行真实命令；审计不含 payload 内容（诊断需另加受控字段）；JSONL 不轮转、无权限/加密保护；仅单机离线；未测魔女；未改真实 H/APPDATA；未 push/Release/签名。证据：`docs/evidence/round211-g1-command-rules-audit-2026-12-28.md`。
 
 ## 最终门禁/安装补记
+- 从干净HEAD ed3dd588重建publish+setup成功；H安装`1.88.41+ed3dd58831a1c3a7f6c80dbbd820bde78ba8e61a`；H release selftest **1743/1743 PASS**（含规则/审计断言；日志r211-g1-rules-audit\\h-selftest\\logs\\selftest-20261228-154645.log）；Debug selftest **1744/1744**；bridge-selftest **16/16**；本地镜像/dist同步1.88.41；GitHub保持45d74f8f（新提交未push）；未Release/签名。

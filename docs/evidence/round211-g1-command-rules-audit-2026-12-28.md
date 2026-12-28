@@ -28,8 +28,9 @@
   - `{"op":"shutdown","ok":true,"code":"ok","seq":9,"payload_chars":0}`
   - 文件不含“合成文本”“译文”“set_time_scale”、sessionId。
 
-## 3. 最终门禁（待补记）
-- H 1.88.41 安装 / release selftest / 镜像同步 待收尾。
+## 3. 最终门禁（已收尾）
+- 从干净 HEAD ed3dd588 重建 publish+setup 成功；H 安装 `1.88.41+ed3dd58831a1c3a7f6c80dbbd820bde78ba8e61a`；H release selftest **1743/1743 PASS**（`r211-g1-rules-audit\\h-selftest\\logs\\selftest-20261228-154645.log`）；Debug selftest **1744/1744 PASS**；`bridge-selftest` **16/16 PASS**。
+- 本地镜像/dist 同步 1.88.41；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仍合成协议：规则/审计只在 bridge-selftest/合成夹具使用；无真实引擎/宿主/产品 UI 接线，不执行真实命令。
