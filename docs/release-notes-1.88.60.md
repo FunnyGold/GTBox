@@ -18,4 +18,9 @@
 ## 边界
 - 真实 `HeNTeRia` 仅验证启动到标题窗口 + 字体日志，未自动化进入地图/F8 面板（其标题是否 Scene_Map 未验证）；未做字体像素/OCR 缺字 A/B。
 - 原包备份保存在 GTBox 数据目录（`fonts\rgss\<gameId>\Game.rgss3a.bak`）；本次测试数据目录在游戏文件夹内临时副本下，已随副本删除。生产环境备份在 GTBox data（与 `RgssCheats` 既有行为一致）。
-- 1.88.60 H 安装/selftest/真实加密包复验/镜像同步待补记。
+- 从干净 HEAD d8350e34 重建 publish+setup 成功；H 安装 `1.88.60+d8350e34b436e08d7764f8e8afc2f1a0b518dd39`；H release selftest **1768/1768 PASS**（Debug **1769/1769**）。
+- 安装版 H CLI 1.88.60 重跑真实 `HeNTeRia` 加密包验收：
+  - RgssCheats：安装→启动（PID 44688，窗口 `HeNTeRia Chronicles (update 6 20$+ ver.)`，fallback 日志，exit0）→卸载从备份还原；`arcSameAsOrig/iniSameAsOrig/filesSame` 均 True、无标记残留、1250 条目。
+  - RgssFontFix：安装 1251 条目（新增 `Data\\Scripts.gtboxfont.rvdata2` 157,185B、`GTBoxFontFix=1`、原脚本 SHA-256 不变）→启动（PID 43332，fallback 日志，exit0）→卸载 **`加密包已从备份还原；Game.ini Scripts 已还原为 Data\\Scripts.rvdata2`**；**`arcSameAsOrig True iniSameAsOrig True filesSame True`**（容器字节与原件一致）。
+  - 临时 `_gtbox_verify_r233` 副本/数据/备份已删除；原 `HeNTeRia` 目录 292 文件与哈希未变。
+- 本地镜像/dist 同步 1.88.60；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。

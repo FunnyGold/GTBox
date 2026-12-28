@@ -38,7 +38,12 @@
 - Debug selftest：**1769/1769 PASS**（`r233-rgss-real-archive\selftest-debug\logs\selftest-20261229-022445.log`）。
 
 ## 4. 1.88.60 H 门禁与真实加密包复验
-- 待补记（H 安装/selftest；重跑 `r233_archive_test.py` 验证 RgssFontFix 卸载后 `Game.rgss3a` 逐字节一致；原目录 292 文件不变；镜像同步）。
+- 从干净 HEAD d8350e34 重建 publish+setup 成功；H 安装 `1.88.60+d8350e34b436e08d7764f8e8afc2f1a0b518dd39`（GTBox/CLI 一致）；H release selftest **1768/1768 PASS**（`r233-rgss-real-archive\\h-selftest\\logs\\selftest-20261229-023325.log`，含新断言“加密包卸载从备份逐字节还原（容器字节一致）”）。
+- 安装版 H CLI 1.88.60 重跑 `r233_archive_test.py`（隔离 `_gtbox_verify_r233` 副本；摘要 `r233-rgss-real-archive\\summary.txt`）：
+  - RgssCheats：启动 PID 44688、窗口 `HeNTeRia Chronicles (update 6 20$+ ver.)`（544×416）、日志 `font_default_name=VL Gothic,Microsoft YaHei,Noto Sans SC,SimHei,SimSun,Segoe UI Emoji`、exit0；卸载 `加密包已从备份还原；Game.ini 已从备份还原`；`CHEAT AFTER REMOVE state arcSameAsOrig True iniSameAsOrig True filesSame True markerDirs []`；`archdump` 1250 条目、原脚本哈希不变、新增条目不存在。
+  - RgssFontFix：安装后 `Game.rgss3a` 27,146,338B；`archdump` 1251 条目、原脚本 SHA-256 `0749A1F3…` 不变、`Data\\Scripts.gtboxfont.rvdata2` 157,185B SHA-256 `92173074…`、`sections=133 GTBoxFontFix=1 GTBoxCheats=0 Main=1`；启动 PID 43332、窗口同上、同一 fallback 日志、exit0；卸载输出 **`加密包已从备份还原；Game.ini Scripts 已还原为 Data\\Scripts.rvdata2`**；`archdump` 1250 条目、`Scripts.gtboxfont.rvdata2=absent`、原脚本哈希不变；**`FONT AFTER UNINSTALL state arcSameAsOrig True iniSameAsOrig True filesSame True`**（1.88.59 时的容器字节不一致已修复）。
+  - `CLEANUP verifyExists False origIniSame True origArcSame True origFilesSame True origFiles 292`：`_gtbox_verify_r233` 副本与测试数据/备份已删除；原 `HeNTeRia` 目录 292 文件、`Game.ini` `AB241AF5…`、`Game.rgss3a` `000BEA0A…` 未变。
+- 本地镜像/dist 同步 1.88.60；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。
 
 ## 5. 边界
 - `HeNTeRia` 启动到标题窗口并写字体日志；未自动化进入地图/F8 面板。
