@@ -138,7 +138,8 @@ public static partial class SelfTest
             TestBusyLeases();
             TestTrialDemo();
             TestPatchPreview(root);
-            TestRgssCheat(root);
+        TestRgssCheat(root);
+        TestRgssFontFix();
             TestExternal(root);
             TestExternalVm(root);
             TestGodotPck(root);
