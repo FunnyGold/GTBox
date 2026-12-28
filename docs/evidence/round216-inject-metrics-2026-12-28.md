@@ -17,11 +17,25 @@
 - `src/GTBox.App/SelfTest.EmbedMetrics.cs`：增加 inject 记录（ok + hits10/misses2；fail + timeout）与独立 Check；Diff 断言加入 inject。
 
 ## 2. 验证
+### 2.1 Debug / H 门禁
 - Debug build CLI/App exit0；Debug selftest **1750/1750 PASS**（`r216-inject-metrics\selftest-debug\logs\selftest-20261228-175557.log`）。
-- 真实 MZ 运行时宿主注入（`r127-mz-cdp\copies\kingdom`，隔离数据/APPDATA）、H 安装/selftest、镜像同步待补记。
+- 从干净 HEAD 93d1907f 重建 publish+setup 成功；H 安装 `1.88.46+93d1907ff303f674b0c5c4eff600e937d604a8ec`（GTBox/CLI 一致）；H release selftest **1749/1749 PASS**（`r216-inject-metrics\h-selftest\logs\selftest-20261228-180634.log`）。
 
-## 3. 最终门禁（待补记）
-- H 1.88.46 安装 / release selftest / 真实 MZ inject 冒烟 / 镜像同步 待收尾。
+### 2.2 真实 MZ 运行时宿主注入（UI 冒烟）
+- 脚本：`r216-inject-metrics\inject-ui-smoke.ps1`（来自 tools；隔离 `GTBOX_DATA_DIR`/`APPDATA`/`LOCALAPPDATA`；MZ 副本 `r127-mz-cdp\copies\kingdom`，`.gtbproj` 含 3 条译文；非真实游戏原目录）。
+- UI：主窗 `RunModeButton` → `运行 · kingdom` 弹窗（`RunModeEmbedButton:嵌入模式 enabled=True`）→ `以所选方式运行` → 宿主 `GTBox · kingdom` 可见（hwnd 6424718）→ 自动注入并落盘指标。
+- 最终复跑结果（`mz-inject.result.json`）：`ok=True`、`hostFound=True`、`hostGone=True`、`gameDirUnchanged=True`、`diffCount=0`、`appPid=20848`、`injectMetric={"kind":"inject","ok":true,"game":"f848ca69225ab8a170a551a7309e07ea","engine":"mz","duration_ms":117,"adopted":false,"owned":0,"files":0,"values":0,"bytes":0,"exit_code":0,"hits":0,"misses":2,"note":"webview"}`。
+- 指标文件（`gtbox-compat-20261221\embed\mz-inject-metrics\data\logs\embed-metrics.jsonl`）仅 1 行 inject，无 launch/stop/writeback/exit 混计。
+- 首跑/二跑曾出现 `gameDirUnchanged=False`：排查为 GTBox 自身在游戏目录 `.gtbox` 下创建/清理 `.write-probe-<pid>-<rand>` 可写性探针（非游戏文件；18:00 后无游戏文件 mtime 变化，仅 `.gtbox` 探针）。脚本的 `ListGameFiles` 已排除 `\.gtbox\.write-probe-` 后复跑通过；另增加 `gameDirDiff` 输出。
+
+### 2.3 H CLI 复核
+- `gtbox-cli embed-metrics --file <mz metrics>`：`运行时注入 1 次：成功 1，失败 0；命中 0，漏译 2（WebView2 动态覆盖；不含 Godot/Ren'Py 覆盖）`；recent `[inject] ... engine=mz dur=117ms hits=0 misses=2 note=webview`；JSON `Injections=1/InjectOk=1/InjectFailed=0/InjectHits=0/InjectMisses=2`。
+- `embed-compare --before r213回写 --after <mz inject>`：`运行时注入：0 → 1（成功 0→1 [+1]，失败 0→0 [+0]；命中 +0，漏译 +2）`；`回写：1 → 0（…字节 -89）`；exit0。
+- 测后无 GTBox/Game 残留进程。
+
+## 3. 最终门禁（已收尾）
+- 干净 HEAD 93d1907f 重建 publish+setup 成功；H 安装 `1.88.46+93d1907ff303f674b0c5c4eff600e937d604a8ec`；H release selftest **1749/1749 PASS**；Debug **1750/1750 PASS**；真实 MZ inject 冒烟通过（hits0/misses2、117ms、游戏文件未变）。
+- 本地镜像/dist 同步 1.88.46；GitHub 保持 45d74f8f（新提交未 push）；未 Release/签名。
 
 ## 4. 边界与后续
 - 仅 WebView2 `RuntimeHostWindow`（MV/MZ/Twine）；不含 Godot 覆盖包、Ren'Py 覆盖层/字体 hook、Unity XUnity、RGSS。

@@ -18,7 +18,8 @@ $gameId = 'f848ca69225ab8a170a551a7309e07ea'
 if (-not (Test-Path -LiteralPath $exePath)) { throw "MZ 副本不存在：$exePath" }
 New-Item -ItemType Directory -Force -Path $AuditDir, $appData, $localAppData | Out-Null
 function ListGameFiles {
-    return @(Get-ChildItem -LiteralPath $gameRoot -Recurse -File -ErrorAction SilentlyContinue | Sort-Object FullName | ForEach-Object {
+    # 排除 GTBox 自身在游戏目录 .gtbox 下写的 .write-probe-* 可写性探针（非游戏文件）
+    return @(Get-ChildItem -LiteralPath $gameRoot -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\\.gtbox\\\.write-probe-' } | Sort-Object FullName | ForEach-Object {
         "$($_.FullName.Substring($gameRoot.Length))|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)"
     })
 }
@@ -66,8 +67,11 @@ try {
     Note "关闭宿主后 hostGone=$hostGone"
     $afterFiles = ListGameFiles
     $final.gameDirUnchanged = ([string]::Join("`n", $beforeFiles) -eq [string]::Join("`n", $afterFiles))
+    $diff = @(Compare-Object -ReferenceObject $beforeFiles -DifferenceObject $afterFiles | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" })
+    $final.gameDirDiff = $diff
     $final.hostGone = [bool]$hostGone
-    Note "gameDirUnchanged=$($final.gameDirUnchanged)"
+    Note "gameDirUnchanged=$($final.gameDirUnchanged) diffCount=$($diff.Count)"
+    if ($diff.Count -gt 0) { foreach ($d in $diff | Select-Object -First 12) { Note ("DIFF " + $d) } }
     $final.ok = [bool]($hostWin -and $hostGone -and $injectMetric -and ($injectMetric.kind -eq 'inject') -and $injectMetric.ok -and $final.gameDirUnchanged)
 } catch {
     $final.error = $_.Exception.Message
