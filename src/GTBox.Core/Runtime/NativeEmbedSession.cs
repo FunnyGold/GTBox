@@ -81,10 +81,12 @@ public sealed class NativeEmbedSession : IDisposable
         _exStyleBefore = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
     }
 
+    /// <summary>G1/G4：默认启用 OwnedChildProcess（挂起创建+Job）；显式 GTBOX_OWNED_LAUNCH=0/false 可退回旧 Process.Start。日区 OwnLocale 路径不在此列。</summary>
     private static bool OwnedLaunchOptIn()
     {
         var v = Environment.GetEnvironmentVariable("GTBOX_OWNED_LAUNCH");
-        return string.Equals(v, "1", StringComparison.Ordinal) || string.Equals(v, "true", StringComparison.OrdinalIgnoreCase);
+        if (string.IsNullOrWhiteSpace(v)) return true;
+        return !(v == "0" || string.Equals(v, "false", StringComparison.OrdinalIgnoreCase));
     }
 
     private static List<OwnedChildProcess> SnapshotOwned(List<OwnedChildProcess> owned)
