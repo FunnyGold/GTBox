@@ -40,4 +40,5 @@
 - 下一步 Round95：将通用注入接到原生 bootstrap（Rust）并接命名管道+token/HMAC 握手（ping/capabilities）；或先加 `inject-early` CLI 与更完整生命周期；Round95 为 GitHub 推送节点（节点序列 95/105/115…），需完成版本/门禁/推送。
 
 ## 5. H 门禁/镜像
-- 待补记（1.88.61 publish/setup/安装 H/H selftest/镜像；E dist 保留 1.88.60 + 1.88.61 两版）。
+- 从干净 HEAD 768a0e63 重建 publish+setup 成功；H 安装 `1.88.61+768a0e6392a471c2bcbe48f5927cb9e3fa863b81`（GTBox/CLI 一致）；H release selftest **1771/1771 PASS**（`r237-g1-generic-injector\\h-selftest\\logs\\selftest-20261229-050434.log`，含 3 条 G1 EarlyInjector 断言）；Debug **1772/1772**。
+- 本地镜像/dist 同步 1.88.61：E dist 保留 `1.88.60` + `1.88.61` 两版（各三项），开始按“最近 5 版”滚动保留；本次非推送节点，未 push GitHub（main 仍 `6a68b715`）。
