@@ -18,7 +18,12 @@
   - 开关列表显示 `[ON]/[OFF]` 行（如 `地图重置用 [OFF]`、`移动限制 [ON]`）；
   - Esc 返回主面板、Esc 关闭回标题、F8 可重开；`PostMessageW WM_CLOSE` → 游戏 exit 0；
   - 发现状态窗第 2/3 行在 544×416 下被裁切（见上）。
-- 1.88.58 修复后真机复验与最终门禁待补记。
+- 1.88.58 修复后真机复验（安装版 H CLI，隔离 `final-data`/`final-appdata`/`final-localappdata`，客户区 544×416）：
+  - F8 面板打开；2x OCR 读到全部 12 项，且状态窗三行完整可见（`金钱：…`、`地图：…`、`GTBox 1.3.0`；数字 OCR 不稳）。
+  - Enter 加金钱后状态栏 4x 英文 OCR 读到 `: 10000`；`无敌：关`、`穿墙：开`、`不遇敌：开`、`移速：2x` 状态切换经 OCR 确认；`09-back-main` 汇总 `无敌：关 穿墙：开 不遇敌：开 移速：2x`。
+  - 开关列表 `地图重置用 [OFF]` → Enter 后 `[ON]`；变量列表 `主角X = 1` → Enter 后 `主角X = 2`；Esc 返回/关闭、F8 重开保持状态；WM_CLOSE exit 0。
+  - 卸载后 `Game.ini`/原 `Scripts.rvdata2` SHA-256 与 4086 文件列表、41 个存档哈希全部一致；`Scripts.gtbox.rvdata2` 删除；隔离标记无残留、APPDATA 0 文件；存档 mtime 保持 2026/12/21 12:44:38。
+- 门禁：从干净 HEAD f59e9f33 重建 publish+setup 成功；H 安装 `1.88.58+f59e9f33963a85f66499f0f1ef3aa701bbec3183`；H release selftest **1765/1765 PASS**（Debug **1766/1766**）；本地镜像/dist 同步 1.88.58；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。
 
 ## 边界与未验证
 - 本次 OCR 证明中文标签与面板在真实 RGSS 运行时可见/可读；未做“无 fallback vs 有 fallback”的像素/缺字 A/B 对比，不能把本次 OCR 单独当作 fallback 修复 ▯ 的因果证明。

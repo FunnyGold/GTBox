@@ -32,4 +32,15 @@
 - 存档：`System\Save*.rvdata2` 最新 mtime 仍为 `2026/12/21 12:44:38`（全程未保存）；隔离 APPDATA 0 文件。
 
 ## 4. 1.88.58 修复后真机复验与门禁
-- 待补记（H 安装/selftest/安装版 CLI 真机 F8 面板/OCR 状态三行/交互/卸载还原/镜像同步）。
+- 从干净 HEAD f59e9f33 重建 publish+setup 成功；H 安装 `1.88.58+f59e9f33963a85f66499f0f1ef3aa701bbec3183`（GTBox/CLI 一致）；H release selftest **1765/1765 PASS**（`r231-rgss-panel-runtime\\h-selftest\\logs\\selftest-20261229-005702.log`，含新布局断言）。
+- 安装版 H CLI 最终真机复验（脚本 `r231-rgss-panel-runtime\\final_panel.py`，隔离 `final-data`/`final-appdata`/`final-localappdata`，证据 `final\\00-title.png` … `14-closed2.png` 及各 2x/4x OCR）：
+  - 安装：`cheat --apply --god` exit0；`Scripts.gtbox.rvdata2` 256,043B；原 `Scripts.rvdata2` 哈希不变。启动 PID 40944，窗口 `Sayoko ~ The Summer we Wished Upon the Stars ~`，客户区 **544×416**。
+  - `01-panel-main`：F8 打开面板；2x OCR 读到全部 12 项 + 状态窗三行：`金钱 +10000`、`全员恢复`、`无敌：开`、`穿墙：关`、`不遇敌：关`、`移速：1x`、`物品 / 武器 / 防具`、`技能`、`开关`、`变量`、`传送（地图）`、`关闭`、`GTBox 1.3.0`（版本号 OCR 近似 1.3.9），以及状态行 `金钱：…`、`地图：…`；状态窗第 2/3 行现完整可见（修复前不可见）。状态数字 OCR 不稳（`地图：96 X 1 Y 9` 为 OCR 误读，未据此断言具体坐标）。
+  - `02-gold`：Enter 后状态栏 4x `en-US` OCR 读为 `: 10000`（金币 0→10000），面板主项/光标未变。
+  - `03-god-off`→`04-noclip-on`→`05-encounter-on`→`06-speed-2x`：OCR 读到 `无敌：关`、`穿墙：开`、`不遇敌：开`、`移速：2x`；`09-back-main` 汇总为 `无敌：关 穿墙：开 不遇敌：开 移速：2x`。
+  - `07-switches-list`：从主面板下方 3 格进入开关列表，OCR 读到 `地图重置用 [OFF] 移动限制 [ON] 暴走音演出 [OFF] …` 等行；`08-switch-toggled`：Enter 后首行变为 `地图重置用 [ON]`，证明开关写入生效。
+  - `09-back-main`：Esc 返回主面板；`10-closed`：Esc 回标题；`11-reopen`：F8 重开，状态保持 `无敌：关/穿墙：开/不遇敌：开/移速：2x`、金钱 10000。
+  - `12-vars-list`：再开面板按 9 次 Down 进入变量列表，OCR 读到 `主角X = 1 主角Y 2 角色一X 3 角色一Y 4 …`；`13-var-incremented`：Enter 后 `主角X = 2`，证明变量加 1 生效。
+  - `14-closed2`：Esc 两次回标题；`PostMessageW WM_CLOSE` → 游戏 **exit 0**。
+  - 卸载：`cheat --remove` exit0，`Game.ini 已从备份还原`；卸载后 `iniSame=True scriptsSame=True gtboxOutExists=False files=4086 fileListSame=True savesSame=True`（41 个 `Save*.rvdata2` 哈希一致）；隔离 `final-data\\cheats` 无 `<gameId>` 子目录，隔离 APPDATA 0 文件；最新存档 mtime 仍 `2026-12-21 12:44:38`。
+- 本地镜像/dist 同步 1.88.58；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。
