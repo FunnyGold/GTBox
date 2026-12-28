@@ -15,6 +15,7 @@ public static class BridgeSelfTestCommand
 {
     internal const string SessionEnv = "GTBOX_BRIDGE_CHILD_SESSION";
     internal const string KeyEnv = "GTBOX_BRIDGE_CHILD_KEY";
+    internal const string AuditEnv = "GTBOX_BRIDGE_AUDIT_PATH";
 
     public static int RunChild()
     {
@@ -32,6 +33,14 @@ public static class BridgeSelfTestCommand
 
     private static async Task<int> RunChildAsync(BridgeSessionToken token)
     {
+        var auditPath = Environment.GetEnvironmentVariable(AuditEnv);
+        Action<BridgeAuditRecord>? auditSink = string.IsNullOrWhiteSpace(auditPath)
+            ? null
+            : record => BridgeAuditLog.TryAppend(auditPath, record);
+        var rules = BridgeCommandRules.Create(new[]
+        {
+            new BridgeCommandRule { Name = "get_status", Enabled = true, MaxArgsChars = 64, Description = "synthetic status" },
+        });
         var gate = new BridgeSessionGate(token,
             captureTextHandler: _ => BridgeOperationResult.Success(BridgeTextProtocol.EncodeCaptureResponse(new BridgeTextCaptureResponse
             {
@@ -48,7 +57,8 @@ public static class BridgeSelfTestCommand
             commandHandler: req => req.Name == "get_status"
                 ? BridgeOperationResult.Success("{\"status\":\"ok\",\"generation\":1}")
                 : BridgeOperationResult.Failure(BridgeErrorCodes.Forbidden),
-            allowedCommands: new[] { "get_status" });
+            commandRules: rules,
+            auditSink: auditSink);
         await using var server = new BridgePipeServer(token, gate);
         server.Start();
         Console.WriteLine(server.PipeName);
@@ -80,6 +90,9 @@ public static class BridgeSelfTestCommand
             };
             psi.Environment[SessionEnv] = token.SessionId;
             psi.Environment[KeyEnv] = Convert.ToHexString(key);
+            var auditPath = Path.Combine(AppPaths.DataDir, "logs", "bridge-selftest-audit-" + token.SessionId + ".jsonl");
+            try { if (File.Exists(auditPath)) File.Delete(auditPath); } catch { }
+            psi.Environment[AuditEnv] = auditPath;
             CryptographicOperations.ZeroMemory(key);
             var started = OwnedChildProcess.TryStart(psi, out child, out var err);
             results.Add(("合成子进程启动并绑定OwnedJob/身份捕获", started && child is not null && child.Job.IsProcessInJob(child.Process) && child.StillOwned(out _), err));
@@ -129,6 +142,18 @@ public static class BridgeSelfTestCommand
             results.Add(("shutdown 后合成子进程自行退出且退出码0", exited && child.Process.ExitCode == 0, $"exited={exited} code={(exited ? child.Process.ExitCode : -1)}"));
             await Task.Delay(150);
             results.Add(("子进程退出后 OwnedProcessIdentity 不再匹配", !child.StillOwned(out var d2), d2));
+            var auditRows = BridgeAuditLog.ReadAll(auditPath);
+            var auditOps = auditRows.Select(r => r.Operation).ToList();
+            var auditCodes = auditRows.Select(r => r.Code).ToList();
+            var auditText = File.Exists(auditPath) ? File.ReadAllText(auditPath, Encoding.UTF8) : "";
+            var auditOk = auditRows.Count == 9 &&
+                          new[] { "ping", "capabilities", "capture_text", "apply_text", "command", "shutdown" }.All(auditOps.Contains) &&
+                          auditCodes.Contains(BridgeErrorCodes.MalformedPayload) && auditCodes.Contains(BridgeErrorCodes.Forbidden) &&
+                          auditRows.Any(r => r.PayloadChars > 0) &&
+                          !auditText.Contains("合成文本") && !auditText.Contains("译文") && !auditText.Contains("set_time_scale") &&
+                          !auditText.Contains(token.SessionId);
+            results.Add(("跨进程审计JSONL：9次操作记录、含forbidden/malformed_payload、无payload文本/密钥", auditOk,
+                $"count={auditRows.Count} ops={string.Join(',', auditOps)}"));
             var childDisposed = true;
             try { child.Dispose(); child = null; } catch { childDisposed = false; }
             results.Add(("OwnedChildProcess Dispose幂等不抛", childDisposed, $"pid={childPid}"));

@@ -408,6 +408,8 @@ public sealed class BridgeSessionGate
     private readonly Func<BridgeTextApplyRequest, BridgeOperationResult>? _applyTextHandler;
     private readonly Func<BridgeCommandRequest, BridgeOperationResult>? _commandHandler;
     private readonly HashSet<string> _allowedCommands;
+    private readonly BridgeCommandRules? _commandRules;
+    private readonly Action<BridgeAuditRecord>? _auditSink;
 
     public BridgeSessionGate(
         BridgeSessionToken session,
@@ -417,7 +419,9 @@ public sealed class BridgeSessionGate
         Func<BridgeTextCaptureRequest, BridgeOperationResult>? captureTextHandler = null,
         Func<BridgeTextApplyRequest, BridgeOperationResult>? applyTextHandler = null,
         Func<BridgeCommandRequest, BridgeOperationResult>? commandHandler = null,
-        IReadOnlyCollection<string>? allowedCommands = null)
+        IReadOnlyCollection<string>? allowedCommands = null,
+        BridgeCommandRules? commandRules = null,
+        Action<BridgeAuditRecord>? auditSink = null)
     {
         ArgumentNullException.ThrowIfNull(session);
         var window = maxAge ?? TimeSpan.FromSeconds(30);
@@ -434,6 +438,8 @@ public sealed class BridgeSessionGate
         _captureTextHandler = captureTextHandler;
         _applyTextHandler = applyTextHandler;
         _commandHandler = commandHandler;
+        _commandRules = commandRules;
+        _auditSink = auditSink;
         _allowedCommands = new HashSet<string>(StringComparer.Ordinal);
         if (allowedCommands is not null)
         {
@@ -453,7 +459,30 @@ public sealed class BridgeSessionGate
 
     public BridgeResponse Process(BridgeRequest? request)
     {
-        lock (_sync)
+        BridgeResponse response;
+        lock (_sync) { response = ProcessCore(request); }
+        var sink = _auditSink;
+        if (sink is not null)
+        {
+            try
+            {
+                sink(new BridgeAuditRecord
+                {
+                    TimestampUnixMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                    Operation = request?.Operation ?? "",
+                    Ok = response.Ok,
+                    Code = response.Code,
+                    Sequence = request?.Sequence ?? 0,
+                    PayloadChars = request?.Payload.Length ?? 0,
+                });
+            }
+            catch { }
+        }
+        return response;
+    }
+
+    private BridgeResponse ProcessCore(BridgeRequest? request)
+    {
         {
             if (request is null) return Reject(null, BridgeErrorCodes.MalformedFrame);
             if (!BridgeRequestAuth.TryVerifyCore(request, _sessionId, _key, out var verifyCode))
@@ -509,7 +538,12 @@ public sealed class BridgeSessionGate
                     if (_commandHandler is null) return Reject(request, BridgeErrorCodes.UnsupportedOperation);
                     if (!BridgeTextProtocol.TryParseCommandRequest(request.Payload, out var cmdReq, out var cmdCode))
                         return Reject(request, cmdCode);
-                    if (!_allowedCommands.Contains(cmdReq!.Name)) return Reject(request, BridgeErrorCodes.Forbidden);
+                    if (_commandRules is not null)
+                    {
+                        if (!_commandRules.TryGetEnabled(cmdReq!.Name, out var rule)) return Reject(request, BridgeErrorCodes.Forbidden);
+                        if (cmdReq.Args.Length > rule.MaxArgsChars) return Reject(request, BridgeErrorCodes.Forbidden);
+                    }
+                    else if (!_allowedCommands.Contains(cmdReq!.Name)) return Reject(request, BridgeErrorCodes.Forbidden);
                     try { return Result(request, _commandHandler(cmdReq)); }
                     catch { return Reject(request, BridgeErrorCodes.Internal); }
                 default:

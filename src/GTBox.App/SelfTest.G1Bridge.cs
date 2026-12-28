@@ -139,6 +139,46 @@ public static partial class SelfTest
             !noHandlerCapture.Ok && noHandlerCapture.Code == BridgeErrorCodes.UnsupportedOperation,
             $"{syntheticCapture.Code}/{syntheticApply.Code}/{syntheticApplyBad.Code}/{syntheticCommand.Code}/{syntheticForbidden.Code}/{noHandlerCapture.Code}");
 
+        // ── G1 CommandBridge 规则文件与审计 ──
+        var rulesJson = "{\"commands\":[{\"name\":\"get_status\",\"enabled\":true,\"max_args_chars\":32,\"description\":\"status\"},{\"name\":\"echo\",\"enabled\":false,\"max_args_chars\":16,\"description\":\"disabled\"}]}";
+        var rulesParsed = BridgeCommandRules.TryParse(rulesJson, out var commandRules, out var rulesParseError);
+        var rulesOk = rulesParsed && commandRules is not null && commandRules.Rules.Count == 2 &&
+                      commandRules.TryGetEnabled("get_status", out var statusRule) && statusRule.MaxArgsChars == 32 &&
+                      !commandRules.TryGetEnabled("echo", out _) && !commandRules.TryGetEnabled("missing", out _);
+        var rulesBadDup = !BridgeCommandRules.TryParse("{\"commands\":[{\"name\":\"get_status\"},{\"name\":\"get_status\"}]}", out _, out _);
+        var rulesBadUnknown = !BridgeCommandRules.TryParse("{\"commands\":[],\"extra\":1}", out _, out _);
+        var rulesBadName = !BridgeCommandRules.TryParse("{\"commands\":[{\"name\":\"Bad Name\"}]}", out _, out _);
+        var rulesBadMax = !BridgeCommandRules.TryParse("{\"commands\":[{\"name\":\"ok_name\",\"max_args_chars\":9999}]}", out _, out _);
+        Check("G1 CommandBridge规则：严格解析/启用过滤/重复/未知字段/非法名/超限拒绝",
+            rulesOk && rulesBadDup && rulesBadUnknown && rulesBadName && rulesBadMax,
+            $"{rulesParseError}; dup={rulesBadDup} unknown={rulesBadUnknown} name={rulesBadName} max={rulesBadMax}");
+
+        var auditRecords = new List<BridgeAuditRecord>();
+        var ruleGate = new BridgeSessionGate(tokenA, () => now, TimeSpan.FromSeconds(30), 64,
+            commandHandler: _ => BridgeOperationResult.Success("{\"ok\":true}"),
+            commandRules: commandRules,
+            auditSink: r => auditRecords.Add(r));
+        var args32 = new string('a', 32);
+        var args33 = new string('a', 33);
+        var ruleOk = ruleGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.Command,
+            BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "get_status", Args = args32 }), 30, now, Nonce(26)));
+        var ruleTooLong = ruleGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.Command,
+            BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "get_status", Args = args33 }), 31, now, Nonce(27)));
+        var ruleDisabled = ruleGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.Command,
+            BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "echo", Args = "" }), 32, now, Nonce(28)));
+        var ruleUnknown = ruleGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.Command,
+            BridgeTextProtocol.EncodeCommandRequest(new BridgeCommandRequest { Name = "unknown_cmd", Args = "" }), 33, now, Nonce(29)));
+        var throwingGate = new BridgeSessionGate(tokenA, () => now, auditSink: _ => throw new InvalidOperationException("audit sink fail"));
+        var auditThrowOk = throwingGate.Process(BridgeRequest.CreateSigned(tokenA, BridgeOperation.Ping, "", 34, now, Nonce(30))).Ok;
+        var auditOk = auditRecords.Count == 4 && auditRecords.All(r => r.Operation == "command") &&
+                      auditRecords.Any(r => r.Ok) && auditRecords.Any(r => r.Code == BridgeErrorCodes.Forbidden) &&
+                      auditRecords.All(r => r.PayloadChars > 0);
+        Check("G1 CommandBridge规则+审计：enabled/args上限、禁用/未知forbidden、审计含操作码、sink异常不影响响应",
+            ruleOk.Ok && !ruleTooLong.Ok && ruleTooLong.Code == BridgeErrorCodes.Forbidden &&
+            !ruleDisabled.Ok && ruleDisabled.Code == BridgeErrorCodes.Forbidden &&
+            !ruleUnknown.Ok && ruleUnknown.Code == BridgeErrorCodes.Forbidden && auditOk && auditThrowOk,
+            $"ok={ruleOk.Code} long={ruleTooLong.Code} disabled={ruleDisabled.Code} unknown={ruleUnknown.Code} audit={auditRecords.Count}/{auditThrowOk}");
+
         var staleRequest = BridgeRequestAuth.Sign(tokenA, tokenA.SessionId, Nonce(6), "ping", "", now - 30_001, 10);
         var futureRequest = BridgeRequestAuth.Sign(tokenA, tokenA.SessionId, Nonce(7), "ping", "", now + 30_001, 11);
         var staleResponse = gate.Process(staleRequest);
