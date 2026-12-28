@@ -34,6 +34,19 @@ public static partial class SelfTest
                          none is null && (!File.Exists(arial) || (arialMissing is not null && arialMissing.MissingGlyphCount > 0));
             Check("G7 布局探针：缺字码点/计数（emoji或Arial缺失）/不存在字体返回null", missOk,
                 $"missing={missing?.MissingGlyphCount} codepoints={string.Join(',', (missing?.MissingCodepoints ?? new List<int>()).Select(c => "U+" + c.ToString("X4")))} arialMissing={arialMissing?.MissingGlyphCount}");
+
+            var simsunb = Path.Combine(winFonts, "simsunb.ttf");
+            var seguiemj = Path.Combine(winFonts, "seguiemj.ttf");
+            if (File.Exists(simsunb) && File.Exists(seguiemj))
+            {
+                var chain = FontLayoutProbe.Analyze(cjk, FontLayoutProbe.DefaultSample, 24, 0, 0, 0, new[] { simsunb, seguiemj });
+                var chainOk = chain is not null && chain.MissingGlyphCount == 0 && chain.FontUsages.Count >= 2 &&
+                              chain.FontUsages.Any(u => u.Family != chain.Family && u.Glyphs > 0) && chain.Width > 0 &&
+                              chain.FallbackPaths.Count == 2;
+                Check("G7 布局探针：fallback 链覆盖常用/ExtB/emoji 后缺字为0并统计各字体用量", chainOk,
+                    $"missing={chain?.MissingGlyphCount} usages={string.Join("/", (chain?.FontUsages ?? new List<FontUsage>()).Select(u => u.Family + "=" + u.Glyphs))} width={chain?.Width}");
+            }
+            else Check("G7 布局探针：fallback链（系统缺少 simsunb/seguiemj，跳过）", true, "skip");
         }
         catch (Exception ex) { Check("G7 布局探针自测不崩", false, ex.GetType().Name + ": " + ex.Message); }
     }

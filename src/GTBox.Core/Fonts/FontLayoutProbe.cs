@@ -2,6 +2,8 @@ using System.Text;
 
 namespace GTBox.Core.Fonts;
 
+public sealed record FontUsage(string Path, string Family, int Glyphs);
+
 /// <summary>G7 离线布局探针结果：基于字体 hmtx 度量估算文本宽度/换行/溢出，不代表引擎实际渲染/字形轮廓/字距调整。</summary>
 public sealed record FontLayoutResult(
     string FontPath,
@@ -21,11 +23,14 @@ public sealed record FontLayoutResult(
     int MissingGlyphCount,
     IReadOnlyList<int> MissingCodepoints,
     double SuggestedScale,
-    bool MetricsAvailable);
+    bool MetricsAvailable,
+    IReadOnlyList<FontUsage> FontUsages,
+    IReadOnlyList<string> FallbackPaths);
 
 /// <summary>
 /// G7 布局探针：按字体 advance width（hmtx）估算中文/英文/emoji 混排宽度，按文本框行宽贪心换行（CJK 逐字、英文按词），
-/// 给出溢出/建议缩放/缺字码点。用于区分“无字形”与“文字过长裁切”；不解析 glyph 轮廓、不做 kerning/复杂 shaping。
+/// 给出溢出/建议缩放/缺字码点；支持 fallback 字体链（每个码点取首个有字形的字体并按其 advance 度量）。
+/// 用于区分“无字形”与“文字过长裁切”；不解析 glyph 轮廓、不做 kerning/复杂 shaping。
 /// </summary>
 public static class FontLayoutProbe
 {
@@ -33,22 +38,90 @@ public static class FontLayoutProbe
 
     private readonly record struct Token(string Text, double Width, bool IsSpace);
 
-    public static FontLayoutResult? Analyze(string fontPath, string? text, int fontSize,
-        int boxWidth = 0, int boxHeight = 0, double lineHeightPx = 0)
+    private sealed class FontChain
     {
-        var font = TrueTypeFont.Load(fontPath);
-        if (font is null) return null;
+        public List<TrueTypeFont> Fonts { get; }
+        public int[] Usage { get; }
+        private readonly int _fontSize;
+
+        public FontChain(List<TrueTypeFont> fonts, int fontSize)
+        {
+            Fonts = fonts;
+            _fontSize = fontSize;
+            Usage = new int[fonts.Count];
+        }
+
+        public double Measure(int cp, ref int missingOccurrences, SortedSet<int> missingSet)
+        {
+            var w = WidthFor(cp, out var missing, out var index);
+            if (missing)
+            {
+                missingOccurrences++;
+                missingSet.Add(cp);
+            }
+            else Usage[index]++;
+            return w;
+        }
+
+        public double WidthForForced(int cp) => WidthFor(cp, out _, out _);
+
+        private double WidthFor(int cp, out bool missing, out int fontIndex)
+        {
+            for (var i = 0; i < Fonts.Count; i++)
+            {
+                if (Fonts[i].TryGetGlyphId(cp, out var gid))
+                {
+                    missing = false;
+                    fontIndex = i;
+                    return Advance(Fonts[i], gid, _fontSize);
+                }
+            }
+            missing = true;
+            fontIndex = 0;
+            var primary = Fonts[0];
+            var adv = primary.GetAdvanceWidth(0);
+            if (!primary.HasHorizontalMetrics || adv <= 0) adv = Math.Max(1, primary.UnitsPerEm / 2);
+            return adv * ((double)_fontSize / Math.Max(1, primary.UnitsPerEm));
+        }
+
+        private static double Advance(TrueTypeFont font, int glyphId, int fontSize)
+        {
+            var adv = font.GetAdvanceWidth(glyphId);
+            if (!font.HasHorizontalMetrics) adv = Math.Max(1, font.UnitsPerEm / 2);
+            return adv * ((double)fontSize / Math.Max(1, font.UnitsPerEm));
+        }
+    }
+
+    public static FontLayoutResult? Analyze(string fontPath, string? text, int fontSize,
+        int boxWidth = 0, int boxHeight = 0, double lineHeightPx = 0, IReadOnlyList<string>? fallbackFonts = null)
+    {
+        var primary = TrueTypeFont.Load(fontPath);
+        if (primary is null) return null;
         fontSize = Math.Clamp(fontSize, 1, 4096);
         boxWidth = Math.Max(0, boxWidth);
         boxHeight = Math.Max(0, boxHeight);
-        var scale = (double)fontSize / Math.Max(1, font.UnitsPerEm);
+        var fonts = new List<TrueTypeFont> { primary };
+        var loadedFallbacks = new List<string>();
+        if (fallbackFonts is not null)
+        {
+            foreach (var p in fallbackFonts)
+            {
+                if (string.IsNullOrWhiteSpace(p)) continue;
+                var fb = TrueTypeFont.Load(p);
+                if (fb is null) continue;
+                fonts.Add(fb);
+                loadedFallbacks.Add(p);
+            }
+        }
+        var chain = new FontChain(fonts, fontSize);
         var input = text ?? "";
-        var (tokens, missingOccurrences, missingSet) = Tokenize(font, input, scale);
-        var (lines, lineWidths) = Layout(tokens, font, scale, boxWidth);
+        var (tokens, missingOccurrences, missingSet) = Tokenize(chain, input);
+        var (lines, lineWidths) = Layout(tokens, chain, boxWidth);
 
         double width = 0;
         foreach (var w in lineWidths) if (w > width) width = w;
-        double naturalLine = (font.Ascender - font.Descender + Math.Max(0, font.LineGap)) * scale;
+        var scale = (double)fontSize / Math.Max(1, primary.UnitsPerEm);
+        double naturalLine = (primary.Ascender - primary.Descender + Math.Max(0, primary.LineGap)) * scale;
         if (naturalLine < fontSize * 0.5 || naturalLine > fontSize * 4.0) naturalLine = fontSize * 1.2;
         var lh = lineHeightPx > 0 ? lineHeightPx : naturalLine;
         var height = lines.Count * lh;
@@ -58,11 +131,19 @@ public static class FontLayoutProbe
         if (boxWidth > 0 && width > 0) fit = Math.Min(fit, boxWidth / width);
         if (boxHeight > 0 && height > 0) fit = Math.Min(fit, boxHeight / height);
         fit = Math.Round(Math.Clamp(fit, 0, 1), 3);
+        var usages = new List<FontUsage>(fonts.Count);
+        for (var i = 0; i < fonts.Count; i++)
+        {
+            var f = fonts[i];
+            usages.Add(new FontUsage(f.Path,
+                string.IsNullOrWhiteSpace(f.FamilyHint) ? Path.GetFileNameWithoutExtension(f.Path) : f.FamilyHint,
+                chain.Usage[i]));
+        }
 
         return new FontLayoutResult(
             fontPath,
-            string.IsNullOrWhiteSpace(font.FamilyHint) ? Path.GetFileNameWithoutExtension(fontPath) : font.FamilyHint,
-            font.UnitsPerEm,
+            string.IsNullOrWhiteSpace(primary.FamilyHint) ? Path.GetFileNameWithoutExtension(fontPath) : primary.FamilyHint,
+            primary.UnitsPerEm,
             fontSize,
             Math.Round(lh, 3),
             boxWidth,
@@ -77,10 +158,12 @@ public static class FontLayoutProbe
             missingOccurrences,
             missingSet.ToList(),
             fit,
-            font.HasHorizontalMetrics);
+            primary.HasHorizontalMetrics,
+            usages,
+            loadedFallbacks);
     }
 
-    private static (List<Token> Tokens, int MissingOccurrences, SortedSet<int> MissingSet) Tokenize(TrueTypeFont font, string text, double scale)
+    private static (List<Token> Tokens, int MissingOccurrences, SortedSet<int> MissingSet) Tokenize(FontChain chain, string text)
     {
         var tokens = new List<Token>();
         var missingOccurrences = 0;
@@ -96,9 +179,8 @@ public static class FontLayoutProbe
         }
         void AddSingle(int cp, string s, bool isSpace)
         {
-            var w = AdvanceWidth(font, cp, scale, ref missingOccurrences, missingSet);
-            if (isSpace) tokens.Add(new Token(s, w, true));
-            else tokens.Add(new Token(s, w, false));
+            var w = chain.Measure(cp, ref missingOccurrences, missingSet);
+            tokens.Add(new Token(s, w, isSpace));
         }
         foreach (var rune in text.EnumerateRunes())
         {
@@ -123,13 +205,13 @@ public static class FontLayoutProbe
                 continue;
             }
             word.Append(rune.ToString());
-            wordWidth += AdvanceWidth(font, cp, scale, ref missingOccurrences, missingSet);
+            wordWidth += chain.Measure(cp, ref missingOccurrences, missingSet);
         }
         FlushWord();
         return (tokens, missingOccurrences, missingSet);
     }
 
-    private static (List<string> Lines, List<double> Widths) Layout(List<Token> tokens, TrueTypeFont font, double scale, int boxWidth)
+    private static (List<string> Lines, List<double> Widths) Layout(List<Token> tokens, FontChain chain, int boxWidth)
     {
         var lines = new List<string>();
         var widths = new List<double>();
@@ -163,7 +245,7 @@ public static class FontLayoutProbe
                 // 单词本身比框宽：逐字符断开，避免整词溢出。
                 foreach (var rune in t.Text.EnumerateRunes())
                 {
-                    var w = GlyphWidth(font, rune.Value, scale);
+                    var w = chain.WidthForForced(rune.Value);
                     if (cur.Length > 0 && curW + w > boxWidth) Flush();
                     cur.Append(rune.ToString());
                     curW += w;
@@ -175,29 +257,6 @@ public static class FontLayoutProbe
         }
         if (cur.Length > 0 || lines.Count == 0) Flush();
         return (lines, widths);
-    }
-
-    private static double GlyphWidth(TrueTypeFont font, int cp, double scale)
-    {
-        var has = font.TryGetGlyphId(cp, out var gid);
-        var adv = has ? font.GetAdvanceWidth(gid) : font.GetAdvanceWidth(0);
-        if (!font.HasHorizontalMetrics) adv = Math.Max(1, font.UnitsPerEm / 2);
-        else if (adv <= 0 && !has) adv = Math.Max(1, font.UnitsPerEm / 2);
-        return adv * scale;
-    }
-
-    private static double AdvanceWidth(TrueTypeFont font, int cp, double scale, ref int missingOccurrences, SortedSet<int> missingSet)
-    {
-        var has = font.TryGetGlyphId(cp, out var gid);
-        if (!has)
-        {
-            missingOccurrences++;
-            missingSet.Add(cp);
-        }
-        var adv = has ? font.GetAdvanceWidth(gid) : font.GetAdvanceWidth(0);
-        if (!font.HasHorizontalMetrics) adv = Math.Max(1, font.UnitsPerEm / 2);
-        else if (adv <= 0 && !has) adv = Math.Max(1, font.UnitsPerEm / 2);
-        return adv * scale;
     }
 
     private static bool IsBreakable(int cp)
