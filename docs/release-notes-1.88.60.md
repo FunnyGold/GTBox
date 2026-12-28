@@ -24,3 +24,10 @@
   - RgssFontFix：安装 1251 条目（新增 `Data\\Scripts.gtboxfont.rvdata2` 157,185B、`GTBoxFontFix=1`、原脚本 SHA-256 不变）→启动（PID 43332，fallback 日志，exit0）→卸载 **`加密包已从备份还原；Game.ini Scripts 已还原为 Data\\Scripts.rvdata2`**；**`arcSameAsOrig True iniSameAsOrig True filesSame True`**（容器字节与原件一致）。
   - 临时 `_gtbox_verify_r233` 副本/数据/备份已删除；原 `HeNTeRia` 目录 292 文件与哈希未变。
 - 本地镜像/dist 同步 1.88.60；GitHub 保持 `6a68b715`（新提交未 push）；未 Release/签名。
+
+
+## Round91 补记（无代码变更）：真实加密包 F8 面板实机验证
+- 在真实 `HeNTeRia Chronicles` 的 `Game.rgss3a`（RGSSAD v3）临时副本上：`RgssCheats --apply --god` 后启动，标题（`Scene_Title` + `V's Animated Title Screen`）无 `Save*.rvdata2` 默认 New Game；`Enter` 进入 New Game，Shady Duck 开场对话期间 F8 因 `$game_message.busy?` 被忽略；推进对话结束后 F8 打开面板（`PANEL_OPENED at batch 4`）。
+- OCR 读到全部 12 项中文面板项；状态窗 `金钱：… / 地图：… / GTBox 1.3.0`；`Enter` 加金钱后状态栏 4x `en-US` OCR 读到 `: 10000`；`无敌：开→关`、`穿墙：关→开`；WM_CLOSE exit0；`cheat --remove` 备份还原；原 `HeNTeRia` 目录 292 文件/哈希未变，`_gtbox_verify_r234` 临时副本已删。
+- 未确认第二次 F8 重开/列表交互；未做字体像素 A/B；仅单机离线自有游戏验证。
+- 证据：`docs/evidence/round234-rgss-archive-panel-2026-12-29.md`。
