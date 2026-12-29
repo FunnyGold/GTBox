@@ -71,7 +71,11 @@ public sealed class CdpClient : IAsyncDisposable
         }
         catch (Exception ex)
         {
-            try { Log.Warn("CDP 接收循环异常：" + ex.GetType().Name + "：" + ex.Message); } catch { }
+            // 正常 Dispose/Stop 会取消 _cts，此时 ReceiveAsync 抛 TaskCanceledException/OperationCanceledException，不属异常断开。
+            if (!_cts.IsCancellationRequested)
+            {
+                try { Log.Warn("CDP 接收循环异常：" + ex.GetType().Name + "：" + ex.Message); } catch { }
+            }
         }
         finally
         {
