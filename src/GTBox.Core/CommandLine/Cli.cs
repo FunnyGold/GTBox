@@ -74,6 +74,7 @@ public static class Cli
                 case "rgssfont": return RgssFontCommand.Run(list.Skip(1).ToArray());
                 case "inject": return InjectCommand.Run(list.Skip(1).ToArray());
                 case "inject-early": return EarlyInjectCommand.Run(list.Skip(1).ToArray());
+                case "inject-g1": return InjectG1Command.Run(list.Skip(1).ToArray());
                 case "native-memory": return GTBox.Core.NativeMemory.NativeMemoryCommand.Run(list.Skip(1).ToArray());
                 default:
                     PrintHelp();
@@ -126,12 +127,13 @@ public static class Cli
   gtbox-cli fontlayout --font <字体> [--text <文本>|--text-file <文件>] [--size N] [--width W] [--height H] [--json] （G7 离线布局/缺字探针）
   gtbox-cli rgssfont --game <游戏目录> [--check|--install|--uninstall] （G7 RGSS Font.default_name 字体修复；仅散装脚本）
   gtbox-cli inject-early --exe <目标.exe> --payload-dll <payload.dll> [--args <参数>] [--working-dir <目录>] [--timeout 1..120] [--json] （G1 自研早期 DLL 注入；仅单机离线自有程序）
+  gtbox-cli inject-g1 --exe <目标.exe> [--args <参数>] [--working-dir <目录>] [--bootstrap-dll <路径>] [--timeout 1..120] [--wait-exit] [--json] （G1 会话编排：注入+HMAC握手+失败回滚）
 
-全部 46 个子命令（与 Cli.cs 的 switch 实际支持一致）：
+全部 47 个子命令（与 Cli.cs 的 switch 实际支持一致）：
   主流程：extract audit translate apply restore export import info
   格式工具：rpa marshal font lz save scripts archive pck external
   作弊与运行时：cheat godotoverlay godotscript renpyoverlay embedcalib embed-metrics embed-compare overlay xunity xunity-serve inject native-memory
-  桥与诊断：bridge-selftest bridge-rules bridge-audit fontprobe fontlayout rgssfont inject-early
+  桥与诊断：bridge-selftest bridge-rules bridge-audit fontprobe fontlayout rgssfont inject-early inject-g1
   维护与库：update diag clean procscan backup project assess library serve
 
 每个子命令不带参数运行也会打印自己的“用法：”提示；external 的列参数是 --source-col / --target-col。

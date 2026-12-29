@@ -25,9 +25,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File native\g1\build.ps1 `
 | `GTBOX_G1_SESSION` | `BridgeSessionToken.SessionId` |
 | `GTBOX_G1_KEY` | 会话密钥 32 字节的 64 位 hex；只经环境变量传入，不落盘、不写日志 |
 | `GTBOX_G1_STATUS` | 可选：握手状态 JSON 输出路径（只含阶段/响应码/能力字节数，不含密钥） |
+| `GTBOX_G1_GRACEFUL` | 可选：`1` 时创建/置位自测目标停止事件（`Local\GTBox.G1.Stop.<session>`）；真实目标忽略 |
 
 握手使用 `ping`(seq 1) → `capabilities`(seq 2) → `shutdown`(seq 3)，每个请求独立随机 nonce（`BCryptGenRandom`）与当前毫秒时间戳。
 响应必须通过会话密钥的 HMAC 校验并回显 `sid`/`nonce`/`seq`；失败时不采信未认证的 `code`。
+
+## 生命周期事件（Round97）
+
+`GTBOX_G1_GRACEFUL=1` 时，bootstrap 在握手前创建手动重置命名事件 `Local\GTBox.G1.Stop.<session>`；`ping`/`capabilities`/`shutdown` 全部成功后：
+1. 先原子写状态 JSON（`stage=ok`、`stopEventSignaled=true`）；
+2. 再 `SetEvent` 置位停止事件；
+3. 保持事件句柄约 1.5s 供目标主线程启动后 `OpenEventW`，随后关闭。
+
+自测目标 `gtbox_g1_target.exe` 在 `GTBOX_G1_GRACEFUL=1` 时打开该事件并等待；已置位则立即退出（`marker: stop=event`），否则按 `GTBOX_G1_TARGET_MS` 回退计时退出（`stop=timeout`/`fallback`）。宿主侧由 `GTBox.Core.Injection.G1Session` 自动编排并等待退出。
 
 ## 边界
 

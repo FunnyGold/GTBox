@@ -58,6 +58,13 @@ extern "system" {
         lpNumberOfBytesWritten: *mut u32,
         lpOverlapped: *mut c_void,
     ) -> i32;
+    fn CreateEventW(
+        lpEventAttributes: *const c_void,
+        bManualReset: i32,
+        bInitialState: i32,
+        lpName: *const u16,
+    ) -> *mut c_void;
+    fn SetEvent(hEvent: *mut c_void) -> i32;
     fn Sleep(dwMilliseconds: u32);
     fn GetLastError() -> u32;
 }
@@ -874,6 +881,7 @@ struct Status {
     shutdown: &'static str,
     capabilities_bytes: usize,
     capabilities_payload: Option<String>,
+    stop_event_signaled: bool,
     elapsed_ms: u64,
 }
 
@@ -890,6 +898,7 @@ impl Status {
             shutdown: "pending",
             capabilities_bytes: 0,
             capabilities_payload: None,
+            stop_event_signaled: false,
             elapsed_ms: 0,
         }
     }
@@ -907,7 +916,7 @@ impl Status {
             .map(json_quote)
             .unwrap_or_else(|| "null".to_string());
         format!(
-            "{{\"v\":1,\"arch\":{},\"pid\":{},\"stage\":{},\"error\":{},\"failedOperation\":{},\"ping\":{},\"capabilities\":{},\"shutdown\":{},\"capabilitiesBytes\":{},\"capabilitiesPayload\":{},\"elapsedMs\":{}}}",
+            "{{\"v\":1,\"arch\":{},\"pid\":{},\"stage\":{},\"error\":{},\"failedOperation\":{},\"ping\":{},\"capabilities\":{},\"shutdown\":{},\"capabilitiesBytes\":{},\"capabilitiesPayload\":{},\"stopEventSignaled\":{},\"elapsedMs\":{}}}",
             json_quote(self.arch),
             self.pid,
             json_quote(&self.stage),
@@ -918,6 +927,7 @@ impl Status {
             json_quote(self.shutdown),
             self.capabilities_bytes,
             capabilities_payload,
+            if self.stop_event_signaled { "true" } else { "false" },
             self.elapsed_ms,
         )
     }
@@ -947,6 +957,7 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
     let session_id = std::env::var("GTBOX_G1_SESSION").unwrap_or_default();
     let key_hex = std::env::var("GTBOX_G1_KEY").unwrap_or_default();
     let status_path = std::env::var("GTBOX_G1_STATUS").unwrap_or_default();
+    let graceful = std::env::var("GTBOX_G1_GRACEFUL").map(|v| v == "1").unwrap_or(false);
 
     let mut status = Status::new(arch, pid);
     let finish = |status: &mut Status, path: &str, started: Instant| {
@@ -970,12 +981,26 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
         }
     };
 
+    // 生命周期闭环（Round97）：仅当宿主显式启用 GTBOX_G1_GRACEFUL=1 时创建自测目标的停止事件。
+    // 由 bootstrap 先创建，避免目标主线程仍被入口闸门挂起时的事件创建竞态；shutdown 成功后置位并
+    // 保持句柄一小段时间，让目标主线程启动后能打开同一事件并立即优雅退出。真实目标忽略此变量/事件。
+    let stop_event = if graceful && !session_id.is_empty() {
+        let name = format!("Local\\GTBox.G1.Stop.{}", session_id);
+        let wide: Vec<u16> = name.encode_utf16().chain(std::iter::once(0)).collect();
+        unsafe { CreateEventW(std::ptr::null(), 1, 0, wide.as_ptr()) }
+    } else {
+        std::ptr::null_mut()
+    };
+
     let handle = match connect_pipe(&pipe) {
         Ok(h) => h,
         Err((stage, error)) => {
             status.stage = stage;
             status.error = Some(error);
             finish(&mut status, &status_path, started);
+            if !stop_event.is_null() {
+                unsafe { CloseHandle(stop_event) };
+            }
             return 0;
         }
     };
@@ -983,6 +1008,7 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
     let outcome = handshake(handle, &key, &session_id);
     unsafe { CloseHandle(handle) };
 
+    let mut signal_stop_event = false;
     match outcome {
         Ok(result) => {
             status.stage = "ok".to_string();
@@ -991,6 +1017,10 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
             status.shutdown = if result.shutdown { "ok" } else { "failed" };
             status.capabilities_bytes = result.capabilities_bytes;
             status.capabilities_payload = Some(result.capabilities_payload);
+            if !stop_event.is_null() {
+                status.stop_event_signaled = true;
+                signal_stop_event = true;
+            }
         }
         Err((stage, error, operation)) => {
             // 只有确定通过认证响应后才可能进入 Rejected/UnexpectedPayload 等阶段；
@@ -1019,7 +1049,19 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
             status.failed_operation = Some(operation);
         }
     }
+    // 关键顺序：先原子写状态文件，再置位停止事件。否则目标可能在状态文件落盘前退出，
+    // 进程终止会连带杀死本 worker，导致宿主看不到成功握手状态。
     finish(&mut status, &status_path, started);
+    if signal_stop_event && !stop_event.is_null() {
+        unsafe { SetEvent(stop_event) };
+    }
+    if !stop_event.is_null() {
+        if signal_stop_event {
+            // 保持事件对象存活，供目标主线程启动后 OpenEventW/WaitForSingleObject 立即观察到已置位。
+            unsafe { Sleep(1500) };
+        }
+        unsafe { CloseHandle(stop_event) };
+    }
     0
 }
 
