@@ -218,52 +218,59 @@ public partial class NativeHostWindow : Window
     }
 
     /// <summary>
-    /// T2 嵌入黑屏唤醒：部分 VX Ace 游戏（如 sayoko）在 GTBox 嵌入后子窗初始全黑，鼠标点击客户区后可正常渲染。
-    /// 仅当宿主已显示、且对游戏子窗连续两次采样到近黑（0≤luma&lt;12）时，先激活宿主窗口，再向安全区域 (0.85,0.15)
-    /// 发送点击（保存/恢复光标位置）并复测；仍近黑则最多补发一次；非黑屏游戏不会触发。
+    /// T2 嵌入首帧等待（VX Ace）：真机对照显示，sayoko 在 GTBox 嵌入后子窗先黑屏，约 14 秒后由游戏自行完成首帧渲染（标题画面）；
+    /// 在首帧前发送鼠标/键盘输入反而会打断渲染并持续黑屏。因此这里只做只读亮度采样等待（最长 20s，轮询 500ms，luma≥20 即完成），
+    /// 等待期间不发送任何输入。仅在等待超时仍近黑（&lt;12）且未禁用时，才作为兜底激活宿主并向安全区域 (0.85,0.15) 点击一次复测。
+    /// 非黑屏游戏（rux/HeNTeRia）会在首个采样点直接返回。
+    /// 诊断开关：GTBOX_EMBED_FIRSTFRAME_WAIT_MS 调最长等待（默认 20000）；GTBOX_EMBED_WAKE=0 禁用超时后的兜底点击。
     /// </summary>
-    private async Task TryWakeBlackEmbeddedGameAsync(NativeEmbedSession session)
+    private async Task WaitEmbeddedFirstFrameAsync(NativeEmbedSession session)
     {
         try
         {
             if (session is null || !session.IsEmbedded || _hostClosed || !IsVisible) return;
             if (!string.Equals(_game.EngineId, "vxace", StringComparison.OrdinalIgnoreCase)) return;
-            // 诊断开关：GTBOX_EMBED_WAKE=0 可禁用自动唤醒（默认启用）；GTBOX_EMBED_WAKE_DELAY_MS 可调初始等待。
-            if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_EMBED_WAKE"), "0", StringComparison.Ordinal)) return;
-            // 真机时序：sayoko 的 RGSS Player 在窗口出现后约 8–10s 才响应唤醒点击（更早的外部/内部点击均无效），
-            // 因此宿主显示后先等 3.8s；两次尝试分别在宿主显示后约 4.9s / 6.9s，落在游戏窗口出现后约 10s / 12s。
-            await Task.Delay(ReadLoadingEnvMs("GTBOX_EMBED_WAKE_DELAY_MS", 3800, 0, 60000));
-            for (var attempt = 1; attempt <= 2; attempt++)
+            var maxWaitMs = ReadLoadingEnvMs("GTBOX_EMBED_FIRSTFRAME_WAIT_MS", 20000, 1000, 60000);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            double luma = -1;
+            await Task.Delay(500);
+            while (true)
             {
                 if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
-                var l1 = await TryRgssLumaAsync(session.GameHwnd);
-                await Task.Delay(600);
-                if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
-                var l2 = await TryRgssLumaAsync(session.GameHwnd);
-                if (l1 < 0 || l2 < 0 || l1 >= 12 || l2 >= 12) return;
-                if (!GTBox.App.Ocr.OcrService.TryGetWindowRect(session.GameHwnd, out var r) || r.Left <= -30000 || r.Top <= -30000) return;
-                var w = r.Right - r.Left; var h = r.Bottom - r.Top;
-                if (w <= 0 || h <= 0) return;
-                // 选右上非菜单安全区域；同时记录实际矩形/坐标/前台窗口，便于真机日志核对。
-                var x = r.Left + (int)(w * 0.85); var y = r.Top + (int)(h * 0.15);
-                var fgBefore = GetForegroundWindow();
-                var hostHwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-                LogRgss(attempt == 1
-                    ? $"嵌入画面持续近黑（luma={l1:F1}/{l2:F1}，gameRect={r.Left},{r.Top},{w}x{h}）：激活宿主并向安全区域({x},{y})发送一次点击以唤醒重绘"
-                    : $"嵌入画面仍近黑（luma={l1:F1}/{l2:F1}）：再次激活宿主并补发一次安全区域点击({x},{y})", warn: true);
-                ActivateForWake(hostHwnd);
-                await Task.Delay(450);
-                await Task.Run(() => ClickScreenPoint(x, y));
-                LogRgss($"嵌入黑屏唤醒第{attempt}次点击已发送（fgBefore=0x{fgBefore.ToInt64():X} fgAfter=0x{GetForegroundWindow().ToInt64():X} host=0x{hostHwnd.ToInt64():X}）");
-                await Task.Delay(1000);
-                if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
-                var l3 = await TryRgssLumaAsync(session.GameHwnd);
-                LogRgss($"嵌入黑屏唤醒第{attempt}次点击后 luma={l3:F1}" + (l3 >= 12 ? "（已恢复渲染）" : "（仍偏暗）"), warn: l3 < 12);
-                if (l3 >= 12) return;
+                luma = await TryRgssLumaAsync(session.GameHwnd);
+                if (luma >= 20)
+                {
+                    LogRgss($"嵌入首帧等待完成：{sw.ElapsedMilliseconds}ms 后 luma={luma:F1}（等待期间未发送输入）");
+                    return;
+                }
+                if (luma < 0 || sw.ElapsedMilliseconds >= maxWaitMs) break;
+                await Task.Delay(500);
             }
-            LogRgss("嵌入黑屏唤醒两次尝试后仍偏暗，停止自动操作", warn: true);
+            if (luma < 0) { LogRgss("嵌入首帧等待：亮度采集不可用，跳过等待"); return; }
+            LogRgss($"嵌入首帧等待 {maxWaitMs}ms 后仍近黑（luma={luma:F1}）", warn: true);
+            if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_EMBED_WAKE"), "0", StringComparison.Ordinal))
+            {
+                LogRgss("已禁用兜底点击（GTBOX_EMBED_WAKE=0），停止自动操作");
+                return;
+            }
+            // 兜底：仅在长时间等待后仍近黑时，激活宿主并向安全区域 (0.85,0.15) 发送一次点击并复测（失败不重试）。
+            if (!GTBox.App.Ocr.OcrService.TryGetWindowRect(session.GameHwnd, out var r) || r.Left <= -30000 || r.Top <= -30000) return;
+            var w = r.Right - r.Left; var h = r.Bottom - r.Top;
+            if (w <= 0 || h <= 0) return;
+            var x = r.Left + (int)(w * 0.85); var y = r.Top + (int)(h * 0.15);
+            var fgBefore = GetForegroundWindow();
+            var hostHwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            LogRgss($"嵌入首帧等待超时兜底：激活宿主并向安全区域({x},{y})发送一次点击（gameRect={r.Left},{r.Top},{w}x{h}）", warn: true);
+            ActivateForWake(hostHwnd);
+            await Task.Delay(450);
+            await Task.Run(() => ClickScreenPoint(x, y));
+            LogRgss($"嵌入首帧等待兜底点击已发送（fgBefore=0x{fgBefore.ToInt64():X} fgAfter=0x{GetForegroundWindow().ToInt64():X} host=0x{hostHwnd.ToInt64():X}）");
+            await Task.Delay(1200);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+            var l3 = await TryRgssLumaAsync(session.GameHwnd);
+            LogRgss($"嵌入首帧等待兜底点击后 luma={l3:F1}" + (l3 >= 20 ? "（已恢复渲染）" : "（仍偏暗，停止自动操作）"), warn: l3 < 20);
         }
-        catch (Exception ex) { LogRgss("嵌入黑屏唤醒失败：" + ex.Message, warn: true); }
+        catch (Exception ex) { LogRgss("嵌入首帧等待失败：" + ex.Message, warn: true); }
     }
 
     /// <summary>唤醒点击前把宿主窗口带到前台（与外部手动点击测试一致：SetForegroundWindow + BringWindowToTop）。</summary>
@@ -1467,9 +1474,6 @@ public partial class NativeHostWindow : Window
                 ResizeSessionToHost();
             }
             if (_deferReveal) _loadingWindow?.Report("等待游戏启动就绪…", StartupLoadingPolicy.ProgressPercent(StartupRevealStage.WaitingReady));
-            // RGSS VX Ace 运行时注入默认关闭（opt-in：仅 GTBOX_RGSS_INJECT=1）；默认保留补丁脚本路径，不自动加载探针 DLL。
-            if (RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game) && RgssRuntimeInjectionOptIn())
-                _ = InitRgssInjectionAsync();
             try
             {
                 var dpiNow = System.Windows.Media.VisualTreeHelper.GetDpi(this);
@@ -1503,9 +1507,13 @@ public partial class NativeHostWindow : Window
             await WaitStartupReadyAndRevealAsync(startedSession);
             if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
         }
-        // T2 嵌入黑屏唤醒（仅 VX Ace 且宿主已可见、连续近黑时发送一次安全区域点击并复测）
-        await TryWakeBlackEmbeddedGameAsync(startedSession);
+        // T2 嵌入首帧等待（VX Ace，只读亮度采样，最长 20s）：等游戏自行完成首帧渲染；等待期间不发送输入；超时仍黑才兜底点击一次。
+        await WaitEmbeddedFirstFrameAsync(startedSession);
         if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
+        // RGSS VX Ace 运行时注入默认关闭（opt-in：仅 GTBOX_RGSS_INJECT=1）；默认保留补丁脚本路径，不自动加载探针 DLL。
+        // 注入启动移到首帧等待之后：避免探针/30s 稳定等待在游戏尚未首帧（黑屏期）时被看门狗 fail-closed 跳过。
+        if (RgssCheats.Supports(_game) && _game.EngineId == "vxace" && !RgssCheats.IsInstalled(_game) && RgssRuntimeInjectionOptIn())
+            _ = InitRgssInjectionAsync();
         // 启动自动对齐：等首次嵌入/Resize 与自动重排结束、宿主可见后，仅对该游戏 mode=match 执行一次；follow 保持默认面板。
         if (!_hostClosed && _session is not null && ReferenceEquals(_session, startedSession) && startedSession.IsEmbedded && IsResolutionMatchMode())
         {
