@@ -304,6 +304,26 @@ public static class Program
             return 0;
         }
 
+        // T3-C 原型自测：--cdpembedhosttest=<gameId>（MZ CDP 注入 + 原 exe 窗口嵌入统一宿主 CdpEmbedHostWindow；
+        // 关闭宿主窗口即结束本次启动的游戏进程）
+        var cdpEmbedArg = args.FirstOrDefault(a => a.StartsWith("--cdpembedhosttest=", StringComparison.OrdinalIgnoreCase));
+        if (cdpEmbedArg != null)
+        {
+            var gameId = cdpEmbedArg["--cdpembedhosttest=".Length..];
+            var libPath = Path.Combine(AppPaths.DataDir, "library.json");
+            var games = File.Exists(libPath)
+                ? System.Text.Json.JsonSerializer.Deserialize<List<GTBox.Core.Models.GameEntry>>(
+                    File.ReadAllText(libPath),
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                : null;
+            var game = games?.FirstOrDefault(g => g.Id == gameId);
+            if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
+            var project = GTBox.Core.Storage.ProjectStore.Load(gameId);
+            var win = new CdpEmbedHostWindow(game, project);
+            app.Run(win);
+            return 0;
+        }
+
         // 原生嵌入自测：--embedhosttest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
         var embedArg = args.FirstOrDefault(a => a.StartsWith("--embedhosttest=", StringComparison.OrdinalIgnoreCase));
         if (embedArg != null)
