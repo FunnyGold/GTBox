@@ -51,6 +51,7 @@ $samples = @{
     'netoria'     = @{ relExe = 'game.exe'; engine = 'srpg'; engineName = 'SRPG Studio'; title = 'Netoria Tactics'; observe = 12.0 }
     'rux'         = @{ relExe = 'Game.exe'; engine = 'vxace'; engineName = 'RPG Maker VX Ace'; title = '鲁克斯利亚遗迹'; observe = 12.0 }
     'hent'        = @{ relExe = 'Game.exe'; engine = 'vxace'; engineName = 'RPG Maker VX Ace'; title = 'HeNTeRia Chronicles'; observe = 12.0 }
+    'sayoko'      = @{ relExe = 'Game.exe'; engine = 'vxace'; engineName = 'RPG Maker VX Ace'; title = 'sayoko'; observe = 12.0 }
 }
 if (-not $samples.ContainsKey($Key)) { throw "未知 Key：$Key" }
 $s = $samples[$Key]

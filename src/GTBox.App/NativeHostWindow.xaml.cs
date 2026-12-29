@@ -233,6 +233,13 @@ public partial class NativeHostWindow : Window
                 if (brightStreak < 2) await Task.Delay(500);
             }
             LogRgss($"注入桥：画面稳定检测 luma={lumaBefore:F1} streak={brightStreak} waitMs={brightSw.ElapsedMilliseconds}", warn: brightStreak < 2);
+            if (brightStreak < 2 && lumaBefore >= 0)
+            {
+                // fail-closed：游戏在嵌入后持续近黑（可能为宿主/游戏自身黑屏，尚未证明与探针有关）→ 不向黑屏目标注入探针。
+                LogRgss($"注入桥：画面未达到稳定亮帧（luma={lumaBefore:F1}，streak={brightStreak}），跳过探针注入（未加载探针/未执行 Ruby/未写游戏文件；请检查宿主嵌入或游戏自身黑屏）", warn: true);
+                return;
+            }
+            if (brightStreak < 2) LogRgss("注入桥：亮度采集不可用，按等待超时继续注入（已记录 WARN；后续看门狗仍生效）", warn: true);
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
             if (client is null) { LogRgss("注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径", warn: true); return; }
             LogRgss($"注入桥：探针已附加（gameHwnd=0x{session.GameHwnd.ToInt64():X}，RGSS300/301 双库探针）");
