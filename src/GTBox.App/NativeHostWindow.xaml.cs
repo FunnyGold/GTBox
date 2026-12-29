@@ -197,6 +197,8 @@ public partial class NativeHostWindow : Window
                 if (hwnd == IntPtr.Zero || !GTBox.App.Ocr.OcrService.TryGetWindowRect(hwnd, out var r)) return -1.0;
                 var w = r.Right - r.Left; var h = r.Bottom - r.Top;
                 if (w <= 0 || h <= 0 || w > 10000 || h > 10000) return -1.0;
+                // 宿主切全屏/最小化/窗口移到屏幕外（如 -32000 占位）时画面采样不可用，不能当作黑屏计入看门狗。
+                if (r.Left <= -30000 || r.Top <= -30000 || r.Right <= 0 || r.Bottom <= 0) return -1.0;
                 using var bmp = new System.Drawing.Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
                 using (var g = System.Drawing.Graphics.FromImage(bmp))
                     g.CopyFromScreen(r.Left, r.Top, 0, 0, new System.Drawing.Size(w, h));
@@ -260,9 +262,9 @@ public partial class NativeHostWindow : Window
                     }
                     lumaWatch = await TryRgssLumaAsync(session.GameHwnd);
                     if (lumaWatch >= 0 && lumaWatch < 15) darkStreak++; else if (lumaWatch >= 15) darkStreak = 0;
-                    if (darkStreak >= 3)
+                    if (darkStreak >= 5)
                     {
-                        LogRgss($"注入桥：注入后画面连续近黑（luma={lumaWatch:F1}，streak={darkStreak}），中止 Ruby 执行并回滚注入客户端（重启游戏可恢复；未写游戏文件）", warn: true);
+                        LogRgss($"注入桥：注入后画面连续近黑（luma={lumaWatch:F1}，streak={darkStreak}，连续5秒），中止 Ruby 执行并回滚注入客户端（重启游戏可恢复；未写游戏文件）", warn: true);
                         return;
                     }
                 }
