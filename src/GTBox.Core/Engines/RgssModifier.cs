@@ -63,7 +63,14 @@ begin
   _sp = (defined?(::GTBoxCheats) && ::GTBoxCheats.respond_to?(:speed) ? (::GTBoxCheats.speed || 1).to_i : 1)
   _map = (defined?($game_map) ? $game_map : nil)
   _mid = (_map ? _map.map_id.to_i : 0)
-  _mname = (_map ? _map.name.to_s : "")
+  _mname = ""
+  begin
+    if _map && defined?($data_mapinfos) && $data_mapinfos && $data_mapinfos[_map.map_id]
+      _mname = $data_mapinfos[_map.map_id].name.to_s
+    end
+  rescue Exception
+    _mname = ""
+  end
   _px = (defined?($game_player) && $game_player ? $game_player.x.to_i : -1)
   _py = (defined?($game_player) && $game_player ? $game_player.y.to_i : -1)
   _mod = (_gd ? 1 : 0) + (_w ? 1 : 0) + (_ne ? 1 : 0) + (_sp > 1 ? 1 : 0)
