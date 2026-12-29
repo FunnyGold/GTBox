@@ -1444,6 +1444,7 @@ private void OnTranslateFilterClick(object sender, RoutedEventArgs e)
             {
                 case GameRunMode.Embed: await _vm.RunInEmbedModeAsync(game); break;
                 case GameRunMode.LaunchAttach: await _vm.LaunchAndAttachAsync(game); break;
+                case GameRunMode.LaunchAttachEmbed: await _vm.LaunchAndAttachEmbedAsync(game); break;
                 case GameRunMode.OpenOnly: await _vm.OpenGameNormallyAsync(game); break;
                 case GameRunMode.AttachExisting: await _vm.AttachExistingGameAsync(game); break;
             }

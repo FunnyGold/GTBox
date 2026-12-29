@@ -197,8 +197,8 @@ public sealed class RunModeDialog : Window
         scroll.Content = stack;
         Grid.SetRow(scroll, 1); grid.Children.Add(scroll);
 
-        string[] ids = { "RunModeEmbedButton", "RunModeLaunchAttachButton", "RunModeLaunchOnlyButton", "RunModeAttachExistingButton" };
-        GameRunMode[] modes = { GameRunMode.Embed, GameRunMode.LaunchAttach, GameRunMode.OpenOnly, GameRunMode.AttachExisting };
+        string[] ids = { "RunModeEmbedButton", "RunModeLaunchAttachButton", "RunModeLaunchAttachEmbedButton", "RunModeLaunchOnlyButton", "RunModeAttachExistingButton" };
+        GameRunMode[] modes = { GameRunMode.Embed, GameRunMode.LaunchAttach, GameRunMode.LaunchAttachEmbed, GameRunMode.OpenOnly, GameRunMode.AttachExisting };
         var radioStyle = CreateRadioStyle();
         foreach (var choice in choices)
         {

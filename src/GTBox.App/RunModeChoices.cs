@@ -4,7 +4,7 @@ using GTBox.Core.Runtime;
 
 namespace GTBox.App;
 
-public enum GameRunMode { Embed, LaunchAttach, OpenOnly, AttachExisting }
+public enum GameRunMode { Embed, LaunchAttach, LaunchAttachEmbed, OpenOnly, AttachExisting }
 
 public sealed record RunModeChoice(GameRunMode Mode, string Title, string Description, bool Enabled, string DisabledReason);
 
@@ -43,10 +43,20 @@ public static class RunModeChoices
         string attachReason = attachExistingEnabled ? ""
             : !plan.Supported ? plan.Reason
             : $"该引擎（{game.EngineName}）不支持显式附加已打开的游戏窗口；请选择嵌入模式或仅打开游戏";
+        // Round121（T3-C 产品化）：MZ 原 exe 实验路径「启动游戏后注入并嵌入」——GTBox 启动原 exe（带调试端口）→ CDP 注入翻译/作弊 →
+        // NativeEmbedSession 嵌入原窗口（CdpEmbedHostWindow）；仅 MZ 开放，MV 旧 NW.js / Electron / 其它引擎诚实禁用。
+        bool embedLaunchEnabled = isMz && plan.Mode == RuntimeHostMode.StaticHttp && exeExists;
+        string embedLaunchReason = embedLaunchEnabled ? ""
+            : !isMz ? "“启动游戏后注入并嵌入”实验路径仅开放 MZ 原 exe（MV 旧 NW.js/Electron 等请用嵌入模式、启动游戏后附加运行或仅打开游戏）"
+            : !plan.Supported ? plan.Reason
+            : !exeExists ? "找不到游戏可执行文件，无法由 GTBox 启动原 exe 后注入并嵌入"
+            : "当前运行规划不支持“启动游戏后注入并嵌入”";
+        string embedLaunchDescription = "实验路径（MZ）：由 GTBox 启动原 exe 并附带本机回环 CDP 端口，注入运行时翻译/作弊面板后把原 exe 窗口嵌入 GTBox 宿主窗口（CDP 注入 + 原窗口嵌入一体化；不写游戏文件）。关闭宿主窗口即结束本次启动的游戏。嵌入失败时游戏仍在独立窗口，可改用“启动游戏后附加运行”或“仅打开游戏”。";
         return new[]
         {
             new RunModeChoice(GameRunMode.Embed, "嵌入模式", "在 GTBox 窗口内运行游戏并做运行时注入；不写回游戏文件。", embedEnabled, embedReason),
             new RunModeChoice(GameRunMode.LaunchAttach, "启动游戏后附加运行", launchAttachDescription, attachLaunchEnabled, launchAttachReason),
+            new RunModeChoice(GameRunMode.LaunchAttachEmbed, "启动游戏后注入并嵌入（MZ 实验）", embedLaunchDescription, embedLaunchEnabled, embedLaunchReason),
             new RunModeChoice(GameRunMode.OpenOnly, "仅打开游戏（无注入）", "普通启动游戏，不带调试/注入参数，不建宿主、不显示工具栏、不改游戏文件。", openOnlyEnabled, openOnlyReason),
             new RunModeChoice(GameRunMode.AttachExisting, "附加到已打开的游戏…", "只接管已经运行的同款游戏（带调试端口的 Electron / 原生窗口），不重启、不结束原游戏；未检测到实例时明确提示，不自动启动。", attachExistingEnabled, attachReason)
         };

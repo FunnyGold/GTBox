@@ -158,6 +158,49 @@ public sealed partial class MainViewModel
     }
 
     /// <summary>
+    /// Round121（T3-C 产品化）：运行方式「启动游戏后注入并嵌入（MZ 实验）」——打开统一宿主原型 CdpEmbedHostWindow：
+    /// 原 exe 带调试端口启动 → CDP 注入译文/作弊面板 → NativeEmbedSession 嵌入原窗口 → 宿主 + 悬浮层。
+    /// 仅 MZ 原 exe（StaticHttp 规划 + exe 存在）启用；其它引擎诚实提示不启动。
+    /// </summary>
+    public async Task LaunchAndAttachEmbedAsync(GameEntry game)
+    {
+        if (game is null || Busy) return;
+        var plan = RuntimeHostPlanner.Plan(game);
+        var isMz = string.Equals(game.EngineId, "mz", StringComparison.OrdinalIgnoreCase);
+        var exeExists = !string.IsNullOrWhiteSpace(game.ExePath) && System.IO.File.Exists(game.ExePath);
+        if (!(isMz && plan.Mode == RuntimeHostMode.StaticHttp && exeExists))
+        {
+            Ui.Info((!isMz
+                ? "“启动游戏后注入并嵌入”实验路径仅开放 MZ 原 exe；请选择嵌入模式、启动游戏后附加运行或仅打开游戏。"
+                : !plan.Supported ? "当前规划不支持：" + plan.Reason
+                : !exeExists ? "找不到游戏可执行文件，无法由 GTBox 启动原 exe 后注入并嵌入。"
+                : "当前运行规划不支持“启动游戏后注入并嵌入”。")
+                + "\n\n本次未启动、未结束、未改动任何游戏进程。");
+            return;
+        }
+        if (!await SelectGameForRunAsync(game)) return;
+        var existing = ElectronHostController.OpenHosts.FirstOrDefault(h => h.Game.Id == game.Id && !h.IsClosed);
+        if (existing is not null)
+        {
+            existing.Activate();
+            StatusText = $"启动游戏后注入并嵌入（MZ 实验）：{game.DisplayTitle}（已有附加宿主打开）";
+            return;
+        }
+        var project = Project;
+        if (project is null)
+        {
+            GameStorage.SetActiveGame(game.Id, game.RootDir);
+            await ProjectSaveQueue.FlushAsync(game.Id);
+            if (!ReferenceEquals(SelectedGame, game)) return;
+            project = await Task.Run(() => ProjectStore.Load(game.Id));
+            if (!ReferenceEquals(SelectedGame, game)) return;
+        }
+        var win = new CdpEmbedHostWindow(game, project) { Owner = Application.Current?.MainWindow };
+        win.Show();
+        StatusText = $"启动游戏后注入并嵌入（MZ 实验；CDP 注入 + 原窗口嵌入）：{game.DisplayTitle}";
+    }
+
+    /// <summary>
     /// Round109 运行方式2「启动游戏后附加运行」：Electron CdPAttach，以及 G2.2 实验路径 MV/MZ 原 exe（NW.js）——
     /// GTBox 启动独立窗口 + 本机回环 CDP 注入 + Topmost [GT] 工具栏；嵌入模式默认不变。
     /// </summary>

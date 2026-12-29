@@ -21,6 +21,7 @@ public static partial class SelfTest
             var eOk = ePlan.Mode == RuntimeHostMode.CdPAttach
                 && !byModeE[GameRunMode.Embed].Enabled && byModeE[GameRunMode.Embed].DisabledReason.Contains("Electron")
                 && byModeE[GameRunMode.LaunchAttach].Enabled
+                && !byModeE[GameRunMode.LaunchAttachEmbed].Enabled && byModeE[GameRunMode.LaunchAttachEmbed].DisabledReason.Contains("仅开放 MZ")
                 && byModeE[GameRunMode.OpenOnly].Enabled
                 && byModeE[GameRunMode.AttachExisting].Enabled
                 && RunModeChoices.FirstEnabled(eChoices) == GameRunMode.LaunchAttach;
@@ -33,6 +34,7 @@ public static partial class SelfTest
             var mvOk = mvPlan.Mode == RuntimeHostMode.StaticHttp
                 && byModeMv[GameRunMode.Embed].Enabled
                 && !byModeMv[GameRunMode.LaunchAttach].Enabled
+                && !byModeMv[GameRunMode.LaunchAttachEmbed].Enabled && byModeMv[GameRunMode.LaunchAttachEmbed].DisabledReason.Contains("仅开放 MZ")
                 && byModeMv[GameRunMode.LaunchAttach].DisabledReason.Contains("MV 原 exe 的 CDP 附加暂未开放")
                 && byModeMv[GameRunMode.LaunchAttach].DisabledReason.Contains("旧版 NW.js 未开放")
                 && byModeMv[GameRunMode.LaunchAttach].DisabledReason.Contains("www/save")
@@ -49,6 +51,7 @@ public static partial class SelfTest
                 && byModeMz[GameRunMode.Embed].Enabled
                 && byModeMz[GameRunMode.LaunchAttach].Enabled
                 && byModeMz[GameRunMode.LaunchAttach].Description.Contains("实验")
+                && byModeMz[GameRunMode.LaunchAttachEmbed].Enabled && byModeMz[GameRunMode.LaunchAttachEmbed].Description.Contains("嵌入")
                 && byModeMz[GameRunMode.OpenOnly].Enabled
                 && !byModeMz[GameRunMode.AttachExisting].Enabled
                 && RunModeChoices.FirstEnabled(mzChoices) == GameRunMode.Embed;
@@ -61,6 +64,7 @@ public static partial class SelfTest
             var mvNoExeOk = mvNoExePlan.Mode == RuntimeHostMode.StaticHttp
                 && byModeNoExe[GameRunMode.Embed].Enabled
                 && !byModeNoExe[GameRunMode.LaunchAttach].Enabled
+                && !byModeNoExe[GameRunMode.LaunchAttachEmbed].Enabled
                 && byModeNoExe[GameRunMode.LaunchAttach].DisabledReason.Contains("找不到游戏可执行文件")
                 && !byModeNoExe[GameRunMode.OpenOnly].Enabled
                 && !byModeNoExe[GameRunMode.AttachExisting].Enabled
@@ -109,7 +113,7 @@ public static partial class SelfTest
             var xChoices = RunModeChoices.Build(xPlan, missing);
             var xOk = !xPlan.Supported && xChoices.All(c => !c.Enabled && !string.IsNullOrWhiteSpace(c.DisabledReason)) && RunModeChoices.FirstEnabled(xChoices) is null;
 
-            Check("运行方式能力解析：Electron→嵌入禁用/启动后附加启用默认；MZ→嵌入启用默认/启动后附加实验启用/附加已打开禁用；MV→先只开放MZ，附加实验禁用有原因；MV缺exe→附加实验禁用有原因；RenPy→嵌入+附加已打开启用；缺exe→全禁用有原因",
+            Check("运行方式能力解析：Electron→嵌入禁用/启动后附加启用默认；MZ→嵌入启用默认/启动后附加实验+注入并嵌入实验(MZ)启用/附加已打开禁用；MV→先只开放MZ，附加实验与注入并嵌入禁用有原因；MV缺exe→附加实验禁用有原因；RenPy→嵌入+附加已打开启用；缺exe→全禁用有原因",
                 eOk && mvOk && mzOk && mvNoExeOk && rOk && xOk,
                 $"electron={eOk} mv={mvOk} mz={mzOk} mvNoExe={mvNoExeOk} renpy={rOk} missing={xOk}");
             Check("G2.2：MZ 启动参数=本机回环调试端口+GTBox数据目录user-data-dir，无 no-sandbox/lang；清除 ELECTRON_RUN_AS_NODE/NW_JS_AS_NODE；Electron 参数不变；页面 target 白名单与调试 ws 端口校验",
