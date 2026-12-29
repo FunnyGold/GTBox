@@ -2,7 +2,7 @@ library GTBoxRgssProbe32;
 
 { RGSS VX Ace 注入桥（隔离原型，随后由 GTBox 原生宿主嵌入加载）。
   导出：
-    GTBoxRgssAuthInit(Key: PAnsiChar; KeyLen: LongInt): LongInt; stdcall;  // 一次性建立 HMAC 会话（32字节随机会话密钥）
+    GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;  // 一次性建立 HMAC 会话（单参数远程线程友好；Key 指向 32 字节随机会话密钥）
     GTBoxRgssRunAuth(ReqPtr: Pointer): LongInt; stdcall;                  // 认证执行：校验 HMAC-SHA256(script) 后 RGSSEval
     GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;  // 旧入口；AuthInit 成功后禁用（-2013）
     GTBoxAgentProcess(ReqPtr): Integer; stdcall;        // 旧 NativeAgentInjector 文件脚本兼容入口
@@ -214,10 +214,10 @@ begin
 end;
 
 { 一次性建立认证会话：32 字节随机会话密钥；建立后不可被再次 Init 覆盖。 }
-function GTBoxRgssAuthInit(Key: PAnsiChar; KeyLen: LongInt): LongInt; stdcall;
+function GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;
 begin
   if AuthReady then begin Result := -2010; Exit; end;
-  if (Key = nil) or (KeyLen <> AUTH_KEY_LEN) then begin Result := -2015; Exit; end;
+  if Key = nil then begin Result := -2015; Exit; end;
   Move(Key^, AuthKey[0], AUTH_KEY_LEN);
   AuthReady := True;
   AuthEvalCount := 0;
