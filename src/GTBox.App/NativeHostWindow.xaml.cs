@@ -219,8 +219,8 @@ public partial class NativeHostWindow : Window
 
     /// <summary>
     /// T2 嵌入黑屏唤醒：部分 VX Ace 游戏（如 sayoko）在 GTBox 嵌入后子窗初始全黑，鼠标点击客户区后可正常渲染。
-    /// 仅当宿主已显示、且对游戏子窗连续两次采样到近黑（0≤luma&lt;12）时，向安全区域 (0.85,0.15) 发送一次点击
-    /// （保存/恢复光标位置）并复测；非黑屏游戏不会触发，不重复点击。
+    /// 仅当宿主已显示、且对游戏子窗连续两次采样到近黑（0≤luma&lt;12）时，先激活宿主窗口，再向安全区域 (0.85,0.15)
+    /// 发送点击（保存/恢复光标位置）并复测；仍近黑则最多补发一次；非黑屏游戏不会触发。
     /// </summary>
     private async Task TryWakeBlackEmbeddedGameAsync(NativeEmbedSession session)
     {
@@ -228,31 +228,60 @@ public partial class NativeHostWindow : Window
         {
             if (session is null || !session.IsEmbedded || _hostClosed || !IsVisible) return;
             if (!string.Equals(_game.EngineId, "vxace", StringComparison.OrdinalIgnoreCase)) return;
-            await Task.Delay(700);
-            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
-            var l1 = await TryRgssLumaAsync(session.GameHwnd);
-            await Task.Delay(600);
-            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
-            var l2 = await TryRgssLumaAsync(session.GameHwnd);
-            if (l1 < 0 || l2 < 0 || l1 >= 12 || l2 >= 12) return;
-            LogRgss($"嵌入画面持续近黑（luma={l1:F1}/{l2:F1}）：向安全区域发送一次点击以唤醒重绘", warn: true);
-            await Task.Run(() => SafeClickGameArea(session.GameHwnd, 0.85, 0.15));
             await Task.Delay(900);
-            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
-            var l3 = await TryRgssLumaAsync(session.GameHwnd);
-            LogRgss($"嵌入黑屏唤醒后 luma={l3:F1}" + (l3 >= 12 ? "（已恢复渲染）" : "（仍偏暗，停止自动操作）"), warn: l3 < 12);
+            for (var attempt = 1; attempt <= 2; attempt++)
+            {
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+                var l1 = await TryRgssLumaAsync(session.GameHwnd);
+                await Task.Delay(600);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+                var l2 = await TryRgssLumaAsync(session.GameHwnd);
+                if (l1 < 0 || l2 < 0 || l1 >= 12 || l2 >= 12) return;
+                if (!GTBox.App.Ocr.OcrService.TryGetWindowRect(session.GameHwnd, out var r) || r.Left <= -30000 || r.Top <= -30000) return;
+                var w = r.Right - r.Left; var h = r.Bottom - r.Top;
+                if (w <= 0 || h <= 0) return;
+                // 选右上非菜单安全区域；同时记录实际矩形/坐标/前台窗口，便于真机日志核对。
+                var x = r.Left + (int)(w * 0.85); var y = r.Top + (int)(h * 0.15);
+                var fgBefore = GetForegroundWindow();
+                var hostHwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+                LogRgss(attempt == 1
+                    ? $"嵌入画面持续近黑（luma={l1:F1}/{l2:F1}，gameRect={r.Left},{r.Top},{w}x{h}）：激活宿主并向安全区域({x},{y})发送一次点击以唤醒重绘"
+                    : $"嵌入画面仍近黑（luma={l1:F1}/{l2:F1}）：再次激活宿主并补发一次安全区域点击({x},{y})", warn: true);
+                ActivateForWake(hostHwnd);
+                await Task.Delay(450);
+                await Task.Run(() => ClickScreenPoint(x, y));
+                LogRgss($"嵌入黑屏唤醒第{attempt}次点击已发送（fgBefore=0x{fgBefore.ToInt64():X} fgAfter=0x{GetForegroundWindow().ToInt64():X} host=0x{hostHwnd.ToInt64():X}）");
+                await Task.Delay(1000);
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+                var l3 = await TryRgssLumaAsync(session.GameHwnd);
+                LogRgss($"嵌入黑屏唤醒第{attempt}次点击后 luma={l3:F1}" + (l3 >= 12 ? "（已恢复渲染）" : "（仍偏暗）"), warn: l3 < 12);
+                if (l3 >= 12) return;
+            }
+            LogRgss("嵌入黑屏唤醒两次尝试后仍偏暗，停止自动操作", warn: true);
         }
         catch (Exception ex) { LogRgss("嵌入黑屏唤醒失败：" + ex.Message, warn: true); }
     }
 
-    private static void SafeClickGameArea(IntPtr hwnd, double nx, double ny)
+    /// <summary>唤醒点击前把宿主窗口带到前台（与外部手动点击测试一致：SetForegroundWindow + BringWindowToTop）。</summary>
+    private static void ActivateForWake(IntPtr hostHwnd)
     {
         try
         {
-            if (hwnd == IntPtr.Zero || !GTBox.App.Ocr.OcrService.TryGetWindowRect(hwnd, out var r)) return;
-            var w = r.Right - r.Left; var h = r.Bottom - r.Top;
-            if (w <= 0 || h <= 0) return;
-            var x = r.Left + (int)(w * nx); var y = r.Top + (int)(h * ny);
+            if (hostHwnd == IntPtr.Zero) return;
+            var fg = GetForegroundWindow();
+            uint fgPid; var fgThread = fg != IntPtr.Zero ? GetWindowThreadProcessId(fg, out fgPid) : 0;
+            var ourThread = GetWindowThreadProcessId(hostHwnd, out _);
+            var attached = fgThread != 0 && fgThread != ourThread && AttachThreadInput(ourThread, fgThread, true);
+            SetForegroundWindow(hostHwnd); BringWindowToTop(hostHwnd);
+            if (attached) AttachThreadInput(ourThread, fgThread, false);
+        }
+        catch { }
+    }
+
+    private static void ClickScreenPoint(int x, int y)
+    {
+        try
+        {
             if (!GetCursorPos(out var old)) return;
             SetCursorPos(x, y); Thread.Sleep(120);
             mouse_event(0x0002, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(80);
