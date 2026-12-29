@@ -42,7 +42,11 @@ public sealed class CdpClient : IAsyncDisposable
                 do
                 {
                     r = await _ws.ReceiveAsync(buf, _cts.Token);
-                    if (r.MessageType == WebSocketMessageType.Close) return;
+                    if (r.MessageType == WebSocketMessageType.Close)
+                    {
+                        try { Log.Warn($"CDP 连接被服务器关闭：status={r.CloseStatus} desc={r.CloseStatusDescription}"); } catch { }
+                        return;
+                    }
                     ms.Write(buf, 0, r.Count);
                 } while (!r.EndOfMessage);
 
@@ -62,7 +66,10 @@ public sealed class CdpClient : IAsyncDisposable
                 // 事件（method 字段）这里不需要，直接丢弃
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            try { Log.Warn("CDP 接收循环异常：" + ex.GetType().Name + "：" + ex.Message); } catch { }
+        }
         finally
         {
             foreach (var kv in _pending) kv.Value.TrySetException(new InvalidOperationException("CDP 连接已断开"));
