@@ -308,10 +308,26 @@ try {
     Save-Json (Join-Path $evDir '00-main-buttons.json') $mainButtons
     Note ("主窗按钮：" + ($mainButtons -join ' | '))
     [void][CompatTriage.WinProbe]::Capture([IntPtr]$main.hwndValue, (Join-Path $evDir '00-main.png'), $true)
-    $clicked = Invoke-UiaButton $main.hwndValue '注入运行' 8
+    $clicked = Invoke-UiaButton $main.hwndValue '注入运行' 4
+    if (-not $clicked) { $clicked = Invoke-UiaButton $main.hwndValue '运行' 8 }
     $rec.clickedInjectRun = $clicked
-    Note "UIA 点击「注入运行」=$clicked"
-    if (-not $clicked) { throw ('未找到/点中「注入运行」；按钮：' + ($mainButtons -join ' | ')) }
+    Note "UIA 点击「注入运行/运行」=$clicked"
+    if (-not $clicked) { throw ('未找到/点中「注入运行/运行」；按钮：' + ($mainButtons -join ' | ')) }
+    # 新版运行方式弹窗（独立窗口“运行 · 游戏名”）：默认选中首个可用模式（VX Ace/rux 为「嵌入模式」），点确认。
+    $modeDlg = $null
+    $swMode = [Diagnostics.Stopwatch]::StartNew()
+    while ($swMode.Elapsed.TotalSeconds -lt 6 -and -not $modeDlg) {
+        $modeDlg = @([CompatTriage.WinProbe]::WindowsOf($script:appPid) | Where-Object { $_.visible -and $_.title -like '运行 · *' } | Select-Object -First 1)
+        if (-not $modeDlg) { Start-Sleep -Milliseconds 150 }
+    }
+    $modeConfirmed = $false
+    if ($modeDlg) {
+        Start-Sleep -Milliseconds 300
+        $modeConfirmed = Invoke-UiaButton $modeDlg.hwndValue '以所选方式运行' 6
+        if ($modeConfirmed) { Note "运行方式弹窗已确认（默认嵌入模式） hwnd=$($modeDlg.hwnd)" }
+    }
+    $rec.clickedInjectRun = $clicked -and $modeConfirmed
+    if (-not $modeConfirmed) { Note '未出现/未确认运行方式弹窗，继续按旧版直接运行路径等待宿主' }
     function Get-ActionPoint($act, $hwAct, $allProc) {
         $fx = if ($null -ne $act.x) { [double]$act.x } else { 0.5 }
         $fy = if ($null -ne $act.y) { [double]$act.y } else { 0.5 }

@@ -127,10 +127,22 @@ internal sealed class RgssInjectionClient : IDisposable
                       ?? throw new InvalidOperationException("内嵌 RGSS 注入探针缺失");
         var bytes = new byte[s.Length];
         s.ReadExactly(bytes);
-        var hash = Convert.ToHexString(SHA256.HashData(bytes))[..12];
+        var hashBytes = SHA256.HashData(bytes);
+        var hash = Convert.ToHexString(hashBytes)[..12];
         var path = Path.Combine(AppPaths.DataDir, "tmp", $"GTBoxRgssProbe32-{hash}.dll");
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        if (!File.Exists(path)) File.WriteAllBytes(path, bytes);
+        // 复用已有临时探针前校验内容哈希；旧版/被篡改/截断文件会被覆盖，避免加载过期探针。
+        var needWrite = true;
+        try
+        {
+            if (File.Exists(path))
+            {
+                var existing = File.ReadAllBytes(path);
+                needWrite = existing.Length != bytes.Length || !SHA256.HashData(existing).AsSpan().SequenceEqual(hashBytes);
+            }
+        }
+        catch { needWrite = true; }
+        if (needWrite) File.WriteAllBytes(path, bytes);
         return path;
     }
 

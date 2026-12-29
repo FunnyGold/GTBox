@@ -181,6 +181,40 @@ public partial class NativeHostWindow : Window
     private static bool RgssRuntimeInjectionOptIn()
         => string.Equals(Environment.GetEnvironmentVariable("GTBOX_RGSS_INJECT"), "1", StringComparison.Ordinal);
 
+    private void LogRgss(string msg, bool warn = false)
+    {
+        try { if (warn) GTBox.Core.Log.Warn("RGSS: " + msg); else GTBox.Core.Log.Info("RGSS: " + msg); } catch { }
+        Log(msg);
+    }
+
+    /// <summary>采样已嵌入游戏窗口的实际屏幕亮度（0..255）；失败返回 -1（不参与看门狗判断）。</summary>
+    private static async Task<double> TryRgssLumaAsync(IntPtr hwnd)
+    {
+        return await Task.Run(() =>
+        {
+            try
+            {
+                if (hwnd == IntPtr.Zero || !GTBox.App.Ocr.OcrService.TryGetWindowRect(hwnd, out var r)) return -1.0;
+                var w = r.Right - r.Left; var h = r.Bottom - r.Top;
+                if (w <= 0 || h <= 0 || w > 10000 || h > 10000) return -1.0;
+                using var bmp = new System.Drawing.Bitmap(w, h, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+                using (var g = System.Drawing.Graphics.FromImage(bmp))
+                    g.CopyFromScreen(r.Left, r.Top, 0, 0, new System.Drawing.Size(w, h));
+                double sum = 0; var n = 0;
+                var sx = Math.Max(1, w / 64); var sy = Math.Max(1, h / 64);
+                for (var y = 0; y < h; y += sy)
+                    for (var x = 0; x < w; x += sx)
+                    {
+                        var c = bmp.GetPixel(x, y);
+                        sum += 0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B;
+                        n++;
+                    }
+                return n > 0 ? sum / n : -1.0;
+            }
+            catch { return -1.0; }
+        });
+    }
+
     private async Task InitRgssInjectionAsync()
     {
         try
@@ -188,17 +222,44 @@ public partial class NativeHostWindow : Window
             await Task.Delay(4000);
             var session = _session;
             if (session is null || _hostClosed || _game.EngineId != "vxace") return;
+            LogRgss($"注入桥开始（{_game.DisplayTitle}，PID {session.Process.Id}）：等待游戏画面稳定后加载探针");
+            // 先等嵌入窗口真正亮起（标题/地图），避免在加载暗帧阶段注入探针（历史 rux 偶发黑屏的疑似时机因素）。
+            var brightSw = Stopwatch.StartNew(); var lumaBefore = -1.0; var brightStreak = 0; var captureFail = 0;
+            while (brightSw.ElapsedMilliseconds < 12000 && brightStreak < 2)
+            {
+                if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || NativeEmbedSession.HasActuallyExited(session.Process, out _)) return;
+                lumaBefore = await TryRgssLumaAsync(session.GameHwnd);
+                if (lumaBefore < 0) { captureFail++; if (captureFail >= 4) break; } else if (lumaBefore >= 20) brightStreak++; else brightStreak = 0;
+                if (brightStreak < 2) await Task.Delay(500);
+            }
+            LogRgss($"注入桥：画面稳定检测 luma={lumaBefore:F1} streak={brightStreak} waitMs={brightSw.ElapsedMilliseconds}", warn: brightStreak < 2);
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
-            if (client is null) { Log("RGSS 注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径"); return; }
-            // 等游戏完成启动/进入标题事件循环后再执行 Ruby；sayoko 启动耗时不稳定，较早执行曾出现黑屏/失败。
-            // 注意：仅在调用方已按 GTBOX_RGSS_INJECT=1 显式 opt-in 时才会走到这里；默认不加载探针 DLL。
+            if (client is null) { LogRgss("注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径", warn: true); return; }
+            LogRgss($"注入桥：探针已附加（gameHwnd=0x{session.GameHwnd.ToInt64():X}，RGSS300/301 双库探针）");
             // client 从创建起由 finally 统一兜底释放：任何提前 return/异常未转交 _rgssInject 都 Dispose；成功转交后由 Closed 统一 Dispose。
             var handedOver = false;
             try
             {
                 if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _) || !ReferenceEquals(_session, session)) return;
-                await Task.Delay(30000);
-                if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || NativeEmbedSession.HasActuallyExited(session.Process, out _)) return;
+                // 等待 30s，同时每秒采样一次画面亮度；注入后连续 3 次近黑（<15）则中止后续 Ruby 并回滚客户端（探针 DLL 已加载无法安全卸载，但不再执行 Eval）。
+                var darkStreak = 0; var lumaWatch = -1.0; var waitSw = Stopwatch.StartNew();
+                while (waitSw.ElapsedMilliseconds < 30000)
+                {
+                    await Task.Delay(1000);
+                    if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || NativeEmbedSession.HasActuallyExited(session.Process, out _))
+                    {
+                        LogRgss("注入桥：等待期间宿主关闭/游戏退出，放弃后续 Ruby 执行");
+                        return;
+                    }
+                    lumaWatch = await TryRgssLumaAsync(session.GameHwnd);
+                    if (lumaWatch >= 0 && lumaWatch < 15) darkStreak++; else if (lumaWatch >= 15) darkStreak = 0;
+                    if (darkStreak >= 3)
+                    {
+                        LogRgss($"注入桥：注入后画面连续近黑（luma={lumaWatch:F1}，streak={darkStreak}），中止 Ruby 执行并回滚注入客户端（重启游戏可恢复；未写游戏文件）", warn: true);
+                        return;
+                    }
+                }
+                LogRgss($"注入桥：30s 稳定等待完成 luma={lumaWatch:F1}，开始执行 Ruby");
                 // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
                 // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
                 // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
@@ -213,16 +274,19 @@ public partial class NativeHostWindow : Window
                     _rgssInjectHooked = true;
                     _rgssInject = client;
                     handedOver = true;
-                    Log("RGSS 注入桥已加载（F8 修改器 + 实时地图，未修改游戏文件）");
+                    LogRgss("注入桥已加载（F8 修改器 + 实时地图，未修改游戏文件）");
                 }
-                else Log("RGSS 注入初始化返回 " + r);
+                else LogRgss("注入桥初始化返回 " + r, warn: true);
             }
             finally
             {
                 if (!handedOver) { try { client.Dispose(); } catch { } }
             }
         }
-        catch (Exception ex) { Log("RGSS 注入不可用：" + ex.Message); }
+        catch (Exception ex)
+        {
+            LogRgss("注入桥不可用：" + ex.Message, warn: true);
+        }
     }
 
     private void Log(string msg)
