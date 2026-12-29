@@ -351,6 +351,8 @@ public partial class NativeHostWindow : Window
                         return;
                     }
                     lumaWatch = await TryRgssLumaAsync(session.GameHwnd);
+                    // 故障注入诊断（Round110）：仅用于真实验证“注入后看门狗”中止/回滚分支；默认不设置，不影响真实亮度判定。
+                    if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_RGSS_WATCHDOG_FORCE_DARK"), "1", StringComparison.Ordinal)) lumaWatch = 0.0;
                     if (lumaWatch >= 0 && lumaWatch < 15) darkStreak++; else if (lumaWatch >= 15) darkStreak = 0;
                     if (darkStreak >= 5)
                     {
