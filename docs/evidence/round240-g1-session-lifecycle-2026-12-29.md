@@ -109,7 +109,14 @@ harness 通过 `G1Session.Launch`（不再手工拼装会话）执行；自测�
 - 版本 **1.88.64**（六文件 bump；`publish.ps1` BOM 保持）；H 门禁/镜像见 §8 收尾。
 
 ## 8. 收尾记录（H 门禁 / dist / 镜像）
-- 待补记（publish/setup/安装 H/H selftest/E dist 保留 1.88.60–64 五版/同步 E；本轮非推送节点未 push，GitHub main 仍 `dd6ae963`）。
+- 干净 HEAD `9c068b4f`（1.88.64，最终 bootstrap x64 `d35e80b4…`/x86 `3df65eb3…`）重建 publish+setup 成功（`publish.log`/`setup.log`）；发布包 `dist\GTBox-1.88.64-win-x64\g1\{x64,x86}\gtbox_g1_bootstrap.dll` 与测试二进制一致。
+- H 静默安装成功：`1.88.64+9c068b4fecbfa89a46c4be6970421bbaff35ad74`（GTBox/CLI 一致）；`H:\Game\Other\GTBox\g1\{x64,x86}\gtbox_g1_bootstrap.dll` 哈希一致。
+- H release selftest：**1775/1775 PASS**（`r240-g1-session-lifecycle\h-selftest\logs\selftest-20261229-112417.log`；3 条 G1Session 断言全过）。
+- 安装版 H CLI + H 随包 bootstrap 实测 `inject-g1 --wait-exit --json`：
+  - x64：PID **25432**，bootstrap=`H:\Game\Other\GTBox\g1\x64\gtbox_g1_bootstrap.dll`，moduleBase 0x63300000，tid 36244，注入 120ms，nativeMs 127，`stopEventSignaled=true`，审计 3 ok，`shutdownRequested=true`，exit 0，`elapsedMs=296`，exit code 0（`h-cli-inject-g1-x64.out.txt`）。
+  - x86：PID **11000**，bootstrap=`H:\...\g1\x86\...`，moduleBase 0x5A1B0000，tid 20768，注入 120ms，nativeMs 125，`stopEventSignaled=true`，审计 3 ok，exit 0，`elapsedMs=295`，exit code 0（`h-cli-inject-g1-x86.out.txt`）。
+  - 超时回滚：以 H 的 locale hook 为不握手 payload，`--timeout 2` → `stage=HandshakeTimeout`，PID **46100**，moduleBase 0x5D500000，tid 17852，`rolledBack=true rollbackDetail=terminated`，`targetExited=true targetExitCode=-1`，`elapsedMs=2224`，exit code 1，无残留（`h-cli-inject-g1-rollback.out.txt`）。
+- E 镜像 dist 保留 **1.88.60 / 61 / 62 / 63 / 64 五版**（Setup/zip/win-x64，5 版滚动保留满额）；G/E 经 ff 同步；本轮非推送节点，**未 push**（GitHub `main` 仍 `dd6ae963`，下次 Round105）；未 Release/签名。
 
 ## 9. 边界与下一步
 

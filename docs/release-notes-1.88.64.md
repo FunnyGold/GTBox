@@ -35,7 +35,9 @@ gtbox-cli inject-g1 --exe <目标.exe> [--args <参数>] [--working-dir <目录>
 - x64/x86 优雅退出断言各 **27/27 PASS**；回滚场景 **15/15 PASS**；`ALL_SCENARIOS_PASS`。
 - Round96 握手 harness 回归（新 bootstrap、未启用 graceful）：正确 key 3 ok / 错误 key unauthorized，x64/x86 四场景全过。
 - Debug selftest：**1773 → 1776/1776 PASS**（新增 3 条 G1Session 断言）。
-- H 门禁/镜像：待收尾记录。
+- H 安装 `1.88.64+9c068b4fecbfa89a46c4be6970421bbaff35ad74`（GTBox/CLI 一致）；H release selftest **1775/1775 PASS**（`r240-g1-session-lifecycle\h-selftest\logs\selftest-20261229-112417.log`）。
+- 安装版 H CLI 实测：`inject-g1 --wait-exit` x64 PID 25432/296ms、x86 PID 11000/295ms（使用 H 随包 bootstrap，exit0）；超时回滚 PID 46100/2224ms（`rolledBack=true`、exit -1、exit code 1、无残留）。
+- E 镜像 dist 保留 1.88.60–1.88.64 五版；G/E 已同步；未 push（Round97 非节点轮）。
 
 ## 边界
 
