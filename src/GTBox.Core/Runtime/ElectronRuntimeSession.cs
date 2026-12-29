@@ -397,6 +397,10 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
     public Task<string?> StatsAsync() => _cdp.EvaluateStringAsync(
         "window.__gtboxStats ? window.__gtboxStats() : ''");
 
+    /// <summary>T3（2026-12-30）：在已附加页面执行任意 JS（Runtime.evaluate，returnByValue），供悬浮层“修改”页快速修改器使用。</summary>
+    public Task<string?> EvaluateStringAsync(string expression, int timeoutMs = 20000)
+        => _cdp.EvaluateStringAsync(expression, timeoutMs);
+
     public async Task ToggleAsync(bool enabled)
         => await _cdp.EvaluateRawAsync($"window.__gtboxSetEnabled && window.__gtboxSetEnabled({(enabled ? "true" : "false")})");
 

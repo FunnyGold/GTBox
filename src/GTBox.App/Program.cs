@@ -268,6 +268,42 @@ public static class Program
             }
         }
 
+        // T3-A 自测：--cdphosttest=<gameId>（走产品 ElectronHostController 的 MV/MZ 原 exe CDP 注入 + 悬浮层“修改”页快速修改器；
+        // 外部用 UIA 真实点击悬浮层按钮；关闭悬浮层或 GTBOX_HOSTTEST_TIMEOUT_SEC 超时后退出）
+        var cdpHostArg = args.FirstOrDefault(a => a.StartsWith("--cdphosttest=", StringComparison.OrdinalIgnoreCase));
+        if (cdpHostArg != null)
+        {
+            var gameId = cdpHostArg["--cdphosttest=".Length..];
+            var libPath = Path.Combine(AppPaths.DataDir, "library.json");
+            var games = File.Exists(libPath)
+                ? System.Text.Json.JsonSerializer.Deserialize<List<GTBox.Core.Models.GameEntry>>(
+                    File.ReadAllText(libPath),
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                : null;
+            var game = games?.FirstOrDefault(g => g.Id == gameId);
+            if (game is null) { Console.WriteLine("找不到游戏：" + gameId); return 3; }
+            var project = GTBox.Core.Storage.ProjectStore.Load(gameId);
+            var timeoutSec = 240;
+            if (int.TryParse(Environment.GetEnvironmentVariable("GTBOX_HOSTTEST_TIMEOUT_SEC"), out var tsec) && tsec > 0) timeoutSec = tsec;
+            var ctl = new ElectronHostController(game, project);
+            app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            ctl.Start();
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+            timer.Tick += (_, _) =>
+            {
+                if (ctl.IsClosed || sw.Elapsed.TotalSeconds > timeoutSec)
+                {
+                    timer.Stop();
+                    Console.WriteLine("cdphosttest exit: closed=" + ctl.IsClosed + " elapsed=" + sw.Elapsed.TotalSeconds.ToString("0.0"));
+                    app.Shutdown();
+                }
+            };
+            timer.Start();
+            app.Run();
+            return 0;
+        }
+
         // 原生嵌入自测：--embedhosttest=<gameId>（GTBOX_HOSTTEST_SHOT 截图后退出）
         var embedArg = args.FirstOrDefault(a => a.StartsWith("--embedhosttest=", StringComparison.OrdinalIgnoreCase));
         if (embedArg != null)

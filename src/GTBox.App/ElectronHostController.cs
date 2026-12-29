@@ -5,6 +5,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Threading;
 using GTBox.Core;
+using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
 
@@ -91,7 +92,8 @@ public sealed class ElectronHostController
                     : "显式附加已运行 Electron · CDP 注入（不嵌入/不启动/不改游戏文件）")
                 : (_isMvMz ? "MV/MZ 原窗口 · CDP 注入（实验）" : "Electron 独立窗口 · CDP 附加（不改游戏文件）"),
             BuildActions, OverlaySummary, OverlayDetails, () => _log,
-            OverlayDiagnostics, OverlayCheatText);
+            OverlayDiagnostics, OverlayCheatText,
+            modifierExecute: ExecuteModifierAsync, modifierState: ReadModifierStateAsync);
         _overlay.Closed += OnOverlayClosed;
         // P1-A（M-2）：游戏自行退出/崩溃时锚点会触发 Closed；以前没人订阅 → 覆盖层和按钮一直留着。
         _anchor.Closed += OnGameExited;
@@ -325,6 +327,59 @@ public sealed class ElectronHostController
         {
             _actionBusy = false;
             RefreshOverlayIfOpen();
+        }
+    }
+
+    /// <summary>
+    /// T3-A（2026-12-30）：MV/MZ 原窗口 CDP 注入路径的悬浮层“修改”页执行入口。
+    /// 按钮（GTBox 自身 UI 真实点击）→ 悬浮层回调 → MvMzModifier.BuildActionScript → CdpClient Runtime.evaluate
+    /// 在游戏页面内直接执行（不写 plugins.js/游戏文件、不重启游戏）；回执解析后落盘日志，状态由 ReadModifierStateAsync 回读。
+    /// </summary>
+    private async Task<(bool ok, string msg)> ExecuteModifierAsync(string action)
+    {
+        if (!_isMvMz) return (false, "当前宿主不是 MV/MZ 引擎，未接入快速修改器");
+        var session = _session;
+        if (session is null) return (false, "MZ CDP 会话尚未就绪");
+        if (_ending || _closed) return (false, "宿主正在关闭");
+        if (_actionBusy) return (false, "宿主正忙，请稍后再试");
+        _actionBusy = true;
+        try
+        {
+            var raw = await session.EvaluateStringAsync(MvMzModifier.BuildActionScript(action));
+            var r = MvMzModifier.ParseActionResult(raw);
+            Log($"修改器：{action} → {(r.ok ? r.message : "失败：" + r.message)}");
+            try { GTBox.Core.Log.Info($"MZ CDP 悬浮层修改器：{_game.DisplayTitle}：{action} → {(r.ok ? "已执行" : "失败")}（{r.message}；悬浮层按钮→ElectronHostController.ExecuteModifierAsync→CDP Runtime.evaluate；未写脚本/游戏文件）"); } catch { }
+            if (_closed) return r;
+            RefreshOverlayIfOpen();
+            return r;
+        }
+        catch (Exception ex)
+        {
+            Log("修改器失败：" + ex.Message);
+            try { GTBox.Core.Log.Warn($"MZ CDP 悬浮层修改器失败：{_game.DisplayTitle}：{action}：{ex.Message}"); } catch { }
+            return (false, ex.Message);
+        }
+        finally
+        {
+            _actionBusy = false;
+            RefreshOverlayIfOpen();
+        }
+    }
+
+    /// <summary>T3-A：读取 MV/MZ 真实状态（CDP Runtime.evaluate 返回 JSON；等级/经验/游戏变速/已修改计数）。</summary>
+    private async Task<RuntimeModifierState?> ReadModifierStateAsync()
+    {
+        if (!_isMvMz) return null;
+        var session = _session;
+        if (session is null) return null;
+        try
+        {
+            var raw = await session.EvaluateStringAsync(MvMzModifier.BuildStateScript());
+            return MvMzModifier.ParseState(raw);
+        }
+        catch (Exception ex)
+        {
+            return new RuntimeModifierState { Ok = false, Error = ex.Message };
         }
     }
 
@@ -745,7 +800,7 @@ public sealed class ElectronHostController
         if (_isMvMz)
         {
             return (_cheatInstalled
-                ? "MV/MZ 原窗口 · CDP 注入（实验）：按 F8 打开/关闭 GTBox 修改器面板（无敌/穿墙/不遇敌/始终冲刺/移速等）。作弊面板由 GTBox 运行时注入，不写 plugins.js/游戏文件；仅限单机离线自有游戏，实际效果随游戏/版本而异。\n\n"
+                ? "MV/MZ 原窗口 · CDP 注入（实验）：上方“快速修改器”按钮经 CDP 在游戏页面内直接执行（等级/经验/游戏变速/战斗失败/金币+满血/预设等，状态由 CDP 回读）；也可按 F8 打开/关闭游戏内 GTBox 修改器面板（无敌/穿墙/不遇敌/始终冲刺/移速等）。作弊面板由 GTBox 运行时注入，不写 plugins.js/游戏文件；仅限单机离线自有游戏，实际效果随游戏/版本而异。\n\n"
                 : "MV/MZ 原窗口 · CDP 注入（实验）：当前未注入作弊面板（可能页面尚未就绪或注入失败，详见日志）；运行时翻译/统计/截图仍可用。\n\n") +
                 "这里的翻译/作弊面板通过 CDP 注入到由 GTBox 启动的原窗口，不改写游戏文件；关闭工具栏只断开 CDP，游戏继续运行。实时地图尚未接入 MZ 原窗口实验路径。";
         }
