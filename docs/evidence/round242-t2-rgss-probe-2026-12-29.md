@@ -81,7 +81,11 @@
 - 版本 **1.88.66**（六文件 bump）；H 安装/selftest/镜像见 §D。
 
 ## D. 收尾记录（H 门禁 / dist / 镜像）
-- 待补记（publish/setup/安装 H/H selftest/E dist 保留 1.88.62–66 五版/同步 E；本轮非推送节点未 push，GitHub main 仍 `dd6ae963`）。
+- 干净 HEAD `0526a33f`（1.88.66）重建 publish+setup 成功（`publish.log`/`setup.log`）；发布包 `dist\GTBox-1.88.66-win-x64` 内含更新后的 `GTBox.exe`（嵌探针 v3）。
+- H 静默安装成功：`1.88.66+0526a33fb14ed10c010b244ba014de023e894368`（GTBox/CLI 一致）；H `g1\{x64,x86}\gtbox_g1_bootstrap.dll` 哈希仍为 `b196d8b4…`/`224f37f8…`。
+- H release selftest：**1776/1776 PASS**（`r242-t2-rgss-probe\h-selftest\logs\selftest-20261229-124157.log`）；新增探针断言通过：`machine=0x14C size=39424 rgss300=True rgss301=True archivePath=False`。
+- H CLI bridge 烟测（`h-cli-bridge-x64.out.txt`）：PID **43248**，`success=true stage=ok`，`commandPayload=echo:h-r99`，command/审计正常，`targetExitCode=0`，`elapsedMs=298`，exit0。
+- E 镜像 dist 保留 **1.88.62 / 63 / 64 / 65 / 66 五版**（按最近 5 版策略移除 `1.88.61` 的 Setup/zip/win-x64）；G/E 经 ff 同步；本轮非推送节点，**未 push**（GitHub `main` 仍 `dd6ae963`，下次 Round105）；未 Release/签名；无残留进程。
 
 ## E. 下一步（Round100）
 1. T2：在 GTBox 嵌入路径（`GTBOX_RGSS_INJECT=1`）用探针 v3 重测 rux/sayoko，定位黑屏是否由嵌入后 4s 注入时机/宿主流程引起；给 `InitRgssInjectionAsync` 增加“画面稳定后再注入/像素看门狗/失败回滚/日志落盘”；评估把 4s/30s 固定等待改为条件等待。

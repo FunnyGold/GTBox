@@ -27,7 +27,8 @@
 
 - 两游戏运行后完整目录清单与基线逐文件一致（sayoko 4086/450,027,368B；rux 1965/518,701,725B；same=true）；隔离 APPDATA/LOCALAPPDATA 0 文件。
 - **黑屏根因未复现**：直启到稳定亮帧后再注入探针 v3，rux 未黑屏（~120 亮度）。历史黑屏在 GTBox 嵌入路径（嵌入后 4s 注入、再 30s Eval）且偶发；更可能来自嵌入/宿主流程或注入时机，而非探针加载本身；下一轮在嵌入路径复现并加看门狗/回滚。
-- H 门禁/镜像：待收尾记录。
+- H 安装 `1.88.66+0526a33fb14ed10c010b244ba014de023e894368`（GTBox/CLI 一致）；H release selftest **1776/1776 PASS**（`r242-t2-rgss-probe\h-selftest\logs\selftest-20261229-124157.log`，新增探针断言通过）；H CLI bridge 烟测 PID 43248/`echo:h-r99`/exit0/298ms。
+- E 镜像 dist 移除 1.88.61、保留 1.88.62–1.88.66 五版；G/E 已同步；未 push（Round99 非节点轮）。
 
 ## 边界
 
