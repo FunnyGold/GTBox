@@ -89,7 +89,14 @@ Round97 已具备 G1Session 生命周期，但缺少 T1 完成判据中的两块
 - 版本 **1.88.65**（六文件 bump；`publish.ps1` BOM 保持）；H 门禁/镜像见 §8。
 
 ## 8. 收尾记录（H 门禁 / dist / 镜像）
-- 待补记（publish/setup/安装 H/H selftest/E dist 保留 1.88.61–65 五版/同步 E；本轮非推送节点未 push，GitHub main 仍 `dd6ae963`）。
+- 干净 HEAD `43350a89`（1.88.65，最终 bootstrap x64 `b196d8b4…`/x86 `224f37f8…`）重建 publish+setup 成功（`publish.log`/`setup.log`）；发布包 `dist\GTBox-1.88.65-win-x64\g1\{x64,x86}\gtbox_g1_bootstrap.dll` 与测试二进制一致。
+- H 静默安装成功：`1.88.65+43350a8901fd14a8aac6be616955b3368a46616d`（GTBox/CLI 一致）；`H:\Game\Other\GTBox\g1\{x64,x86}\gtbox_g1_bootstrap.dll` 哈希一致。
+- H release selftest：**1775/1775 PASS**（`r241-g1-real-bridge\h-selftest\logs\selftest-20261229-115432.log`）。
+- 安装版 H CLI + H 随包 bootstrap 自测 `inject-g1 --bridge --wait-exit --json`：
+  - x64：PID **40780**，bootstrap=`H:\Game\Other\GTBox\g1\x64\gtbox_g1_bootstrap.dll`，moduleBase 0x63300000，tid 44060，注入 2953ms，`commandPayload=echo:h-round98`，审计 4 ok（seq1–4），`stopEventSignaled=true`，exit 0，`elapsedMs=3156`，exit code 0（`h-cli-bridge-x64.out.txt`）。
+  - x86：PID **5652**，bootstrap=`H:\...\g1\x86\...`，moduleBase 0x5A1B0000，tid 27640，注入 2885ms，`commandPayload=echo:h-round98`，审计 4 ok，exit 0，`elapsedMs=3063`，exit code 0（`h-cli-bridge-x86.out.txt`）。
+- 安装版 H CLI 对**真实 sayoko** 再验（`h-cli-real-sayoko.out.txt`、`h-real-run\h-real-sayoko-result.json`）：`inject-g1 --bridge --bridge-args h-sayoko-round98 --json`，使用 H 随包 x86 bootstrap、隔离 APPDATA/LOCALAPPDATA：PID **26480**，moduleBase **0x5A1B0000**，tid **39736**，注入 414ms/会话 623ms；握手 ping/capabilities/command(`echo:h-sayoko-round98`)/shutdown 全 true；审计 4 ok；真实窗口 `Sayoko ~ The Summer we Wished Upon the Stars ~`；`WM_CLOSE` 后 exit **0**、总 1.61s、无残留；运行后完整清单 `sayoko-manifest-after-h.json` 再次与基线逐文件一致（4086 文件/450,027,368 字节，`same=true`，`sayoko-manifest-compare-after-h.json`）；隔离 APPDATA/LOCALAPPDATA 0 文件。
+- E 镜像 dist 保留 **1.88.61 / 62 / 63 / 64 / 65 五版**（按最近 5 版策略移除 `1.88.60` 的 Setup/zip/win-x64）；G/E 经 ff 同步；本轮非推送节点，**未 push**（GitHub `main` 仍 `dd6ae963`，下次 Round105）；未 Release/签名。
 
 ## 9. 边界与下一步
 

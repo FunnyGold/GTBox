@@ -24,7 +24,9 @@
 
 - 真实目标：`G1RealTargetProbe` 27/27 PASS；`sayoko-manifest-compare.json` `same=true`。
 - Debug selftest：**1776/1776 PASS**（无新增断言）。
-- H 门禁/镜像：待收尾记录。
+- H 安装 `1.88.65+43350a8901fd14a8aac6be616955b3368a46616d`（GTBox/CLI 一致）；H release selftest **1775/1775 PASS**（`r241-g1-real-bridge\h-selftest\logs\selftest-20261229-115432.log`）。
+- 安装版 H CLI `--bridge --wait-exit`：x64 PID 40780/3156ms、x86 PID 5652/3063ms，`echo:h-round98`、审计 4 ok、exit0；H CLI 真实 sayoko（H 随包 x86 bootstrap）：PID 26480、`echo:h-sayoko-round98`、4 审计 ok、窗口正常、`WM_CLOSE` exit0、无残留；运行后目录清单再次 `same=true`、隔离 APPDATA 0 文件。
+- E 镜像 dist 保留 1.88.61–1.88.65 五版（移除 1.88.60）；G/E 已同步；未 push（Round98 非节点轮）。
 
 ## 边界
 
