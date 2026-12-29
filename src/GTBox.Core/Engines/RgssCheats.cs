@@ -325,7 +325,9 @@ public static class RgssCheats
     public static string BuildRubyScript(CheatOptions o, GameEntry? g = null)
     {
         var template = g is not null && Legacy(g) ? LegacyRubyTemplate : RubyTemplate;
-        var built = template
+        // Ruby 仅识别脚本首行 magic comment；必须放在最前（字体 fallback 前缀的注释会先输出），
+        // 否则 RGSSEval 按 ASCII-8BIT 解释中文面板文字，与游戏 UTF-8 字符串拼接时报 Encoding::CompatibilityError。
+        var built = "# encoding: UTF-8\n" + template
             .Replace("__GOD__", o.GodMode ? "true" : "false")
             .Replace("__NOCLIP__", o.Noclip ? "true" : "false")
             .Replace("__NOENC__", o.NoEncounter ? "true" : "false")

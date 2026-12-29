@@ -274,6 +274,7 @@ public partial class NativeHostWindow : Window
                 // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
                 var ruby = RgssCheats.BuildRubyScript(new CheatOptions(), _game);
                 var snippet = System.Text.RegularExpressions.Regex.Replace(ruby, @"(?m)^(class|module) ([A-Za-z_][A-Za-z0-9_]*)", "$1 ::$2");
+                if (!snippet.StartsWith("# encoding:", StringComparison.Ordinal)) snippet = "# encoding: UTF-8\n" + snippet;
                 var r = await Task.Run(() => client.Eval(snippet));
                 // Eval 后台可能阻塞数秒；await 期间 Closed 已发生时 _rgssInject 仍为 null，绝不能转交/置 handedOver，直接 return 由 finally Dispose client。
                 if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
