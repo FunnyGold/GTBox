@@ -219,10 +219,10 @@ public partial class NativeHostWindow : Window
 
     /// <summary>
     /// T2 嵌入首帧等待（VX Ace）：真机对照显示，sayoko 在 GTBox 嵌入后子窗先黑屏，约 14 秒后由游戏自行完成首帧渲染（标题画面）；
-    /// 在首帧前发送鼠标/键盘输入反而会打断渲染并持续黑屏。因此这里只做只读亮度采样等待（最长 20s，轮询 500ms，luma≥20 即完成），
-    /// 等待期间不发送任何输入。仅在等待超时仍近黑（&lt;12）且未禁用时，才作为兜底激活宿主并向安全区域 (0.85,0.15) 点击一次复测。
-    /// 非黑屏游戏（rux/HeNTeRia）会在首个采样点直接返回。
-    /// 诊断开关：GTBOX_EMBED_FIRSTFRAME_WAIT_MS 调最长等待（默认 20000）；GTBOX_EMBED_WAKE=0 禁用超时后的兜底点击。
+    /// 首帧前任何输入（鼠标/键盘）或宿主每 500ms 的亮度采样循环都会打断渲染并持续黑屏（Round106 真机对照）。
+    /// 因此这里只做纯等待（默认 15s，不采样、不发送输入），随后单次采样确认；仍近黑则再等 2.5s 复测一次；
+    /// 仍黑且未禁用时才作为兜底激活宿主并向安全区域 (0.85,0.15) 点击一次复测。非黑屏游戏（rux/HeNTeRia）等待后首采样即返回。
+    /// 诊断开关：GTBOX_EMBED_FIRSTFRAME_WAIT_MS 调纯等待时长（默认 15000，最小 1000）；GTBOX_EMBED_WAKE=0 禁用兜底点击。
     /// </summary>
     private async Task WaitEmbeddedFirstFrameAsync(NativeEmbedSession session)
     {
@@ -230,24 +230,26 @@ public partial class NativeHostWindow : Window
         {
             if (session is null || !session.IsEmbedded || _hostClosed || !IsVisible) return;
             if (!string.Equals(_game.EngineId, "vxace", StringComparison.OrdinalIgnoreCase)) return;
-            var maxWaitMs = ReadLoadingEnvMs("GTBOX_EMBED_FIRSTFRAME_WAIT_MS", 20000, 1000, 60000);
+            var waitMs = ReadLoadingEnvMs("GTBOX_EMBED_FIRSTFRAME_WAIT_MS", 15000, 1000, 60000);
             var sw = System.Diagnostics.Stopwatch.StartNew();
-            double luma = -1;
-            await Task.Delay(500);
-            while (true)
+            await Task.Delay(waitMs);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+            var l1 = await TryRgssLumaAsync(session.GameHwnd);
+            if (l1 < 0) { LogRgss("嵌入首帧等待：亮度采集不可用，跳过等待"); return; }
+            if (l1 >= 20)
             {
-                if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
-                luma = await TryRgssLumaAsync(session.GameHwnd);
-                if (luma >= 20)
-                {
-                    LogRgss($"嵌入首帧等待完成：{sw.ElapsedMilliseconds}ms 后 luma={luma:F1}（等待期间未发送输入）");
-                    return;
-                }
-                if (luma < 0 || sw.ElapsedMilliseconds >= maxWaitMs) break;
-                await Task.Delay(500);
+                LogRgss($"嵌入首帧等待完成：{sw.ElapsedMilliseconds}ms 后 luma={l1:F1}（纯等待期未采样/未发送输入，游戏自行渲染）");
+                return;
             }
-            if (luma < 0) { LogRgss("嵌入首帧等待：亮度采集不可用，跳过等待"); return; }
-            LogRgss($"嵌入首帧等待 {maxWaitMs}ms 后仍近黑（luma={luma:F1}）", warn: true);
+            await Task.Delay(2500);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+            var l2 = await TryRgssLumaAsync(session.GameHwnd);
+            if (l2 >= 20)
+            {
+                LogRgss($"嵌入首帧等待完成：{sw.ElapsedMilliseconds}ms 后 luma={l2:F1}（游戏自行渲染）");
+                return;
+            }
+            LogRgss($"嵌入首帧等待 {sw.ElapsedMilliseconds}ms 后仍近黑（luma={l1:F1}/{l2:F1}）", warn: true);
             if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_EMBED_WAKE"), "0", StringComparison.Ordinal))
             {
                 LogRgss("已禁用兜底点击（GTBOX_EMBED_WAKE=0），停止自动操作");
