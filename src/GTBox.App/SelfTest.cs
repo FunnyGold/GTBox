@@ -256,6 +256,7 @@ public static partial class SelfTest
             TestOwnLocaleSupport();
             TestG1EarlyInjector();
             TestG1Session();
+            TestRgssProbeBuild();
             TestProofread();
             TestElectronI18nRule();
             TestGodotI18nSource();

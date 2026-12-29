@@ -76,6 +76,9 @@ begin
   H := GetTopWindow(0);
   while H <> 0 do
   begin
+    // 直启时 RGSS Player 是顶层窗口；嵌入到 GTBox 宿主时是宿主窗口的子窗口，两种都要支持。
+    FindProcChild(H, 0);
+    if FoundHwnd <> 0 then Break;
     EnumChildWindows(H, @FindProcChild, 0);
     if FoundHwnd <> 0 then Break;
     H := GetWindow(H, 2); // GW_HWNDNEXT
@@ -122,11 +125,19 @@ begin
   else Result := -1003;
 end;
 
+function FindRgssModule: HMODULE;
+begin
+  { VX Ace 常见为 RGSS301.dll；部分旧版/汉化版（如鲁克斯利亚遗迹）使用 RGSS300.dll。 }
+  Result := GetModuleHandleA('RGSS301.dll');
+  if Result = 0 then Result := GetModuleHandleA('RGSS300.dll');
+  if Result = 0 then Result := GetModuleHandleA('RGSS302.dll');
+end;
+
 function GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;
 var
   HMod: HMODULE;
 begin
-  HMod := GetModuleHandleA('RGSS301.dll');
+  HMod := FindRgssModule;
   if HMod = 0 then begin Result := -1004; Exit; end;
   @Fn := GetProcAddress(HMod, 'RGSSEval');
   if @Fn = nil then begin Result := -1005; Exit; end;
@@ -137,8 +148,7 @@ function GTBoxAgentProcess(ReqPtr: Pointer): Integer; stdcall;
 var
   HMod: HMODULE;
   Buf: array[0..32767] of AnsiChar;
-  N, ReadN: DWORD;
-  HFile: THandle;
+  N: DWORD;
   R: LongInt;
 begin
   Result := 0;
@@ -148,7 +158,7 @@ begin
       PAgentRequest(ReqPtr)^.Result := AgentPingOk;
       PAgentRequest(ReqPtr)^.Result2 := 0;
     end;
-    HMod := GetModuleHandleA('RGSS301.dll');
+    HMod := FindRgssModule;
     if HMod = 0 then
     begin
       if ReqPtr <> nil then PAgentRequest(ReqPtr)^.Result2 := 100001;
@@ -160,17 +170,8 @@ begin
       if ReqPtr <> nil then PAgentRequest(ReqPtr)^.Result2 := 100003;
       Exit;
     end;
-    N := 0;
-    HFile := CreateFileA('G:\DeepSeek\_archive-20261229\root-files\rgss_eval.txt', GENERIC_READ,
-      FILE_SHARE_READ or FILE_SHARE_WRITE, nil, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
-    if HFile <> INVALID_HANDLE_VALUE then
-    begin
-      ReadN := 0;
-      if ReadFile(HFile, Buf, SizeOf(Buf) - 1, ReadN, nil) then N := ReadN;
-      CloseHandle(HFile);
-    end;
-    if N = 0 then
-      N := GetEnvironmentVariableA('GTBOX_RGSS_EVAL', @Buf, SizeOf(Buf));
+    { 仅从进程环境读取脚本；不再读取任何硬编码磁盘路径。 }
+    N := GetEnvironmentVariableA('GTBOX_RGSS_EVAL', @Buf, SizeOf(Buf));
     if N = 0 then
     begin
       if ReqPtr <> nil then PAgentRequest(ReqPtr)^.Result2 := 100005;
