@@ -24,7 +24,8 @@ public static class RgssModifier
         switch (a)
         {
             case ActionGoldAdd10000:
-                ruby = "$game_party.gold += 10000"; label = "金钱 +10000"; return true;
+                // VX Ace 的 Game_Party#gold 只有读取器；加钱必须走 gain_gold（与 RgssCheats F8 面板一致）。
+                ruby = "$game_party.gain_gold(10000)"; label = "金钱 +10000"; return true;
             case ActionToggleGod:
                 ruby = "::GTBoxCheats.god = !::GTBoxCheats.god?"; label = "无敌开关"; return true;
             case ActionToggleWall:

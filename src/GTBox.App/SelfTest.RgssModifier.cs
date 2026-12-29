@@ -8,7 +8,7 @@ public static partial class SelfTest
     private static void TestRgssModifier()
     {
         Check("RGSS 悬浮层修改器：动作 Ruby 构建（金钱+10000/无敌/穿墙/不遇敌/移速/全部恢复默认）",
-            RgssModifier.TryBuildActionRuby(RgssModifier.ActionGoldAdd10000, out var gold, out _) && gold == "$game_party.gold += 10000"
+            RgssModifier.TryBuildActionRuby(RgssModifier.ActionGoldAdd10000, out var gold, out _) && gold == "$game_party.gain_gold(10000)"
             && RgssModifier.TryBuildActionRuby(RgssModifier.ActionToggleGod, out var god, out _) && god.Contains("::GTBoxCheats.god = !::GTBoxCheats.god?")
             && RgssModifier.TryBuildActionRuby(RgssModifier.ActionToggleWall, out var wall, out _) && wall.Contains("::GTBoxCheats.noclip = !::GTBoxCheats.noclip?")
             && RgssModifier.TryBuildActionRuby(RgssModifier.ActionToggleNoEncounter, out var ne, out _) && ne.Contains("::GTBoxCheats.no_encounter = !::GTBoxCheats.no_encounter?")
