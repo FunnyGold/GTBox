@@ -1,17 +1,17 @@
 ﻿param(
  [string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r54-electron-h18765',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r54-electron-h18765',
  [int]$Port=9444,
  [ValidateSet('UnsafeAddress','PortZero')][string]$Mode='UnsafeAddress'
 )
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 $AlignText='对齐游戏分辨率'; $NoPixels=$true
 function Get-OurList($c){ $list=@(); foreach($p in @(Get-Process -Name $c.procName -ErrorAction SilentlyContinue)){ try{ if($p.Path -and ([IO.Path]::GetFullPath($p.Path)).StartsWith($c.gameRoot.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase)){ $list+=$p } }catch{} }; return $list }
 function Wait-TopWindow([int]$PidValue,[int]$Sec=45){ $sw=[Diagnostics.Stopwatch]::StartNew(); while($sw.Elapsed.TotalSeconds -lt $Sec){ $ws=@([CompatAspect.WinAspect]::AllOfPid($PidValue) | Where-Object { $_.visible -and $_.topLevel -and $_.rect[2] -gt 150 -and $_.rect[3] -gt 100 } | Sort-Object @{Expression={$_.rect[2]*$_.rect[3]};Descending=$true}); if($ws.Count -gt 0){ return $ws[0] }; Start-Sleep -Milliseconds 250 }; return $null }
 function Click-InfoOk([long]$Hwnd){ if(Invoke-UiaButton $Hwnd '知道了' 2){ return $true }; return (Invoke-UiaButton $Hwnd '确定' 2) }
 function Find-Dialog([int]$PidValue,[int]$MainHwnd,[double]$Sec=6){ $sw=[Diagnostics.Stopwatch]::StartNew(); while($sw.Elapsed.TotalSeconds -lt $Sec){ $ws=Get-WinInfoList $PidValue; $d=@($ws | Where-Object { [long]$_.hwndValue -ne $MainHwnd -and $_.title -ne 'GTBox 覆盖层' -and $_.title -ne 'GTBox — 游戏翻译工作台' -and $_.title -notlike 'GTBox · *' } | Select-Object -First 1); if($d.Count -gt 0){ return $d[0] }; Start-Sleep -Milliseconds 200 }; return $null }
-Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
+Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\AI\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
 function Cdp-Eval54($Port,$Expr,$Listen=350){
  try{
   $raw=(Invoke-WebRequest -Uri "http://127.0.0.1:$Port/json/list" -UseBasicParsing -TimeoutSec 3).Content
@@ -42,7 +42,7 @@ $settings=[ordered]@{ Version=1; SourceLang='ja'; TargetLang='zh-CN'; ProviderId
 Save-Json (Join-Path $dataDir 'settings.json') $settings 12; Write-Utf8 (Join-Path $dataDir 'glossary.json') '[]'; Write-Utf8 (Join-Path $dataDir 'tags.json') '[]'
 $entry=[ordered]@{ Id=$gameId; ExePath=$cfg.exe; RootDir=$cfg.gameRoot; EngineId='electron'; EngineName='Electron'; Title=$cfg.title; TitleTranslated=''; CoverPath=''; AddedAt=1797800000000; LastLaunchAt=0; Notes='compat R63 Electron honesty unsafe/port0'; Favorite=$false; Hidden=$false; RunInJapanese=$false; TagIds=@() }
 Save-Json (Join-Path $dataDir 'library.json') @($entry) 12
-$seedSrc='G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'
+$seedSrc='G:\AI\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'
 if(-not (Test-Path -LiteralPath $seedSrc)){ throw "seed project missing: $seedSrc" }
 $seedDst=Join-Path $dataDir ("projects\" + $gameId + '.project.json')
 Copy-Item -LiteralPath $seedSrc -Destination $seedDst -Force

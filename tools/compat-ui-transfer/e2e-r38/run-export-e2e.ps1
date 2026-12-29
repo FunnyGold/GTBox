@@ -7,9 +7,9 @@ R38-A 真实 H1.87.53 统一导出六格式 E2E（独立 data 副本；真实 UI
 #>
 param(
  [string]$HExe='H:\Game\Other\GTBox\GTBox.exe',
- [string]$DataDir='G:\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\data-A-full',
- [string]$OutDir='G:\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\exports\full',
- [string]$Evidence='G:\DeepSeek\GTBox\tools\compat-ui-transfer\e2e-r38\evidence',
+ [string]$DataDir='G:\AI\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\data-A-full',
+ [string]$OutDir='G:\AI\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e\exports\full',
+ [string]$Evidence='G:\AI\DeepSeek\GTBox\tools\compat-ui-transfer\e2e-r38\evidence',
  [string[]]$Formats=@('ExportFormatCsv','ExportFormatJsonl','ExportFormatJson','ExportFormatAssetPack','ExportFormatGamePatch','ExportFormatSplit'),
  [int]$StartupWaitMs=4000
 )

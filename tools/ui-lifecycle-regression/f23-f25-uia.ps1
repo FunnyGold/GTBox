@@ -9,10 +9,10 @@ GTBox 1.87.9 F-23 / F-25 真实 UI 专项（隔离环境；Windows PowerShell 5.
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'G:\DeepSeek\GTBox',
-    [string]$AuditRoot = 'G:\DeepSeek\gtbox-audit-20261220\ui-f23-f25',
+    [string]$RepoRoot = 'G:\AI\DeepSeek\GTBox',
+    [string]$AuditRoot = 'G:\AI\DeepSeek\gtbox-audit-20261220\ui-f23-f25',
     [string]$Stamp = 'f23-f25-1879-r1',
-    [string]$SettingsTemplate = 'G:\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
+    [string]$SettingsTemplate = 'G:\AI\DeepSeek\gtbox-audit-20261218\queue-ui-selftest-iso\settings.json',
     [string]$ExePath = '',
     [int]$SlowPort = 59883,
     [int]$SlowDelayMs = 3500,
@@ -76,7 +76,7 @@ public static class UiF2325Native {
 $script:StartedAt = Get-Date
 $script:RepoRoot = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\')
 $script:AuditRoot = [IO.Path]::GetFullPath($AuditRoot).TrimEnd('\')
-if (-not $script:AuditRoot.StartsWith('G:\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
+if (-not $script:AuditRoot.StartsWith('G:\AI\DeepSeek\gtbox-audit-', [StringComparison]::OrdinalIgnoreCase)) { throw "拒绝在非审计根下操作：$($script:AuditRoot)" }
 $script:OutDir = Join-Path $script:AuditRoot 'out'
 $script:EvidenceDir = Join-Path $script:RepoRoot ('tools\ui-lifecycle-regression\runs\' + $Stamp)
 $script:Exe = if ($ExePath) { [IO.Path]::GetFullPath($ExePath) } else { Join-Path $script:RepoRoot 'src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe' }

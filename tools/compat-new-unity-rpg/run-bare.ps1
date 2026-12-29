@@ -18,7 +18,7 @@ if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $run
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$ocrExe = 'G:\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'G:\AI\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 $samples = @{
     'abyssal'      = @{ relExe = 'nw.exe' }
     'princess'     = @{ relExe = 'Game.exe' }

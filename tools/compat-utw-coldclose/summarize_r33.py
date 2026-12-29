@@ -1,6 +1,6 @@
 ﻿import json, os, shutil
-base=r"G:\DeepSeek\gtbox-audit-20261223\evidence\utw_kuro-h18745-r33warm"
-out=r"G:\DeepSeek\GTBox\tools\compat-utw-coldclose\evidence"
+base=r"G:\AI\DeepSeek\gtbox-audit-20261223\evidence\utw_kuro-h18745-r33warm"
+out=r"G:\AI\DeepSeek\GTBox\tools\compat-utw-coldclose\evidence"
 r=json.load(open(os.path.join(base,"result.json"),encoding="utf-8-sig"))
 c=r.get("close",{}); samples=c.get("samples",[])
 trans=[]; prev=None; utw_count=0

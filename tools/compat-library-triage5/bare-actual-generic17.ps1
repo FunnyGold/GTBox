@@ -17,8 +17,8 @@ $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs') -ReferencedAssemblies @('System.Drawing.dll') }
 [void][CompatTriage.WinProbe]::SetProcessDPIAware()
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
-$scratch = 'G:\DeepSeek\gtbox-audit-20261223\'
-$ocrExe = 'G:\DeepSeek\GTBox\tools\compat-other-engine\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$scratch = 'G:\AI\DeepSeek\gtbox-audit-20261223\'
+$ocrExe = 'G:\AI\DeepSeek\GTBox\tools\compat-other-engine\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 if ($Key -eq 'hentaiusagi') {
     $gameExe = 'E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12\Game.exe'
     $gameRoot = Split-Path -Parent $gameExe

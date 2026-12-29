@@ -1,8 +1,8 @@
 #requires -Version 5.1
 param([string]$Tag='baseline',[string]$Exe='H:\Game\Other\GTBox\GTBox.exe')
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
-$root='G:\DeepSeek\gtbox-audit-20261224\r119-runmode'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+$root='G:\AI\DeepSeek\gtbox-audit-20261224\r119-runmode'
 $work="$root\work"; $ev="$root\evidence"; $data="$work\data"; $homeDir="$work\home"
 $log="$ev\probe-$Tag.txt"
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath $log -Value $l -Encoding UTF8;Write-Host $l}

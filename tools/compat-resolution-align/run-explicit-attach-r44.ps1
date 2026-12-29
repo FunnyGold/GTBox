@@ -15,7 +15,7 @@ param(
  [string]$Round='1',
  [switch]$TestCancel,
  [ValidateSet('mv','twine','electron')][string]$SampleEngine='mv',
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r44-explicit-attach',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r44-explicit-attach',
  [string]$AlignText='对齐游戏分辨率',
  [int]$WaitFreeSec=60,
  [int]$HostAttachTimeoutSec=25,
@@ -23,7 +23,7 @@ param(
  [switch]$KeepWork
 )
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
 $NoPixels=$true
 if(-not(Test-Path -LiteralPath $OutRoot)){ [void](New-Item -ItemType Directory -Path $OutRoot -Force) }
 $script:engineCfg=@{
@@ -164,7 +164,7 @@ if($Mode -eq 'NoGame'){
  finally{ try{Close-OwnH $env}catch{}; Start-Sleep -Milliseconds 400; $summary.cleanup=(Get-FinalOwn $env $cfg); $summary.checks=@($script:checks); Save-Evidence $env $summary; if(-not $KeepWork){ try{ if(Test-Path $env.work){ Remove-Item -LiteralPath ([IO.Path]::GetFullPath($env.work)) -Recurse -Force -ErrorAction SilentlyContinue } }catch{} }; foreach($c in $script:checks){ Write-Host ("[{0}] {1} :: {2}" -f $(if($c.ok){'PASS'}else{'FAIL'}),$c.id,$c.detail) }; Write-Host ("TAG=$tag status=$($summary.status) error=$($summary.error)"); if($summary.status -ne 'completed' -or @($script:checks|Where-Object{-not $_.ok}).Count -gt 0){ exit 1 } else { exit 0 } }
 }
 elseif($Mode -eq 'Unsupported'){
- $tpl='G:\DeepSeek\gtbox-library-test\data-wiring-visual\library.json'; $lib=Get-Content -LiteralPath $tpl -Raw -Encoding UTF8 | ConvertFrom-Json; $picked=@($lib | Where-Object { $_.EngineId -eq $SampleEngine } | Select-Object -First 1)[0]; if(-not $picked){ throw "模板库无 EngineId=$SampleEngine 条目" }
+ $tpl='G:\AI\DeepSeek\gtbox-library-test\data-wiring-visual\library.json'; $lib=Get-Content -LiteralPath $tpl -Raw -Encoding UTF8 | ConvertFrom-Json; $picked=@($lib | Where-Object { $_.EngineId -eq $SampleEngine } | Select-Object -First 1)[0]; if(-not $picked){ throw "模板库无 EngineId=$SampleEngine 条目" }
  $tag="Unsupported-$SampleEngine"; $env=New-Env $tag $SampleEngine; $summary=[ordered]@{ verifier='r44-explicit-attach'; mode='Unsupported'; sampleEngine=$SampleEngine; picked=[ordered]@{id=$picked.Id;title=$picked.Title;engineId=$picked.EngineId;exePath=$picked.ExePath;rootDir=$picked.RootDir}; status='pending'; error=''; startedAt=(Now-Iso); checks=@(); action=$null; dialogTexts=@(); dialogButtons=@(); processCounts=@(); hostSeen=$null; cleanup=$null }
  try{
   if(-not(Wait-FreeAll $WaitFreeSec)){ throw '等待空闲超时' }; New-IsolatedData $env.data $env.home $SampleEngine $picked.Id $picked; Start-H $env

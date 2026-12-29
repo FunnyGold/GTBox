@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 param(
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r52-dynamic-multiengine',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r52-dynamic-multiengine',
  [ValidateSet('RENPY','GODOT','VXACE')][string]$Engine='RENPY',
  [int]$NewClientWidth=1024,
  [int]$NewClientHeight=768,

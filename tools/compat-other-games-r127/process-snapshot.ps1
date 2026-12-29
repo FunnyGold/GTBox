@@ -5,7 +5,7 @@ param(
 
 # Read-only snapshot of processes that run THIS audit copy's exe (never touches other agents' processes).
 $ErrorActionPreference = 'Stop'
-$audit = 'G:\DeepSeek\gtbox-audit-20261224\r127-mz-cdp'
+$audit = 'G:\AI\DeepSeek\gtbox-audit-20261224\r127-mz-cdp'
 $rec = Get-Content -LiteralPath (Join-Path $audit "logs\$Sample-launch.json") -Raw | ConvertFrom-Json
 $ownExe = $rec.exePath
 $rows = @(Get-CimInstance Win32_Process -Filter "Name='Game.exe'" | Where-Object { $_.ExecutablePath -eq $ownExe } | ForEach-Object {

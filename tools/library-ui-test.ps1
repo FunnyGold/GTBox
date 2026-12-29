@@ -4,7 +4,7 @@ GTBox 游戏库功能独立 UIA 自动化验收（隔离数据副本）。
 范围：只启动现有的 Debug GTBox.exe，读写本次 WorkRoot 下的隔离目录和 docs\evidence；
 不 build、不发布、不改生产源码、不写 H 盘真实数据。
 请用 Windows PowerShell 5.1 STA 运行：
-  powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File G:\DeepSeek\GTBox\tools\library-ui-test.ps1
+  powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File G:\AI\DeepSeek\GTBox\tools\library-ui-test.ps1
 
 参数：
   -Scenario All|Core|Scan|Cancel   默认 All
@@ -15,8 +15,8 @@ GTBox 游戏库功能独立 UIA 自动化验收（隔离数据副本）。
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'G:\DeepSeek\GTBox',
-    [string]$WorkRoot = 'G:\DeepSeek\library-ui-test',
+    [string]$RepoRoot = 'G:\AI\DeepSeek\GTBox',
+    [string]$WorkRoot = 'G:\AI\DeepSeek\library-ui-test',
     [string]$SourceData = 'H:\Game\Other\GTBox\data',
     [ValidateSet('All', 'Core', 'Scan', 'Cancel')]
     [string]$Scenario = 'All',
@@ -1206,7 +1206,7 @@ function Write-FinalReport {
         cleanup=@($script:Cleanup); notes=@($script:Notes); findings=@($script:Findings)
     }
     Save-Json -Path (Join-Path $script:EvidenceDir 'result.json') -Object $result
-    Save-Json -Path 'G:\DeepSeek\library-ui-test\result.json' -Object $result
+    Save-Json -Path 'G:\AI\DeepSeek\library-ui-test\result.json' -Object $result
     $lines = New-Object System.Collections.ArrayList
     [void]$lines.Add('# GTBox 游戏库 UI 自动化验收结果')
     [void]$lines.Add('')
@@ -1216,7 +1216,7 @@ function Write-FinalReport {
     [void]$lines.Add(('- Debug 可执行文件：`{0}`' -f $script:Exe))
     [void]$lines.Add(('- 自动化脚本：`{0}`' -f $PSCommandPath))
     [void]$lines.Add(('- 证据目录：`{0}`' -f $script:EvidenceDir))
-    [void]$lines.Add('- 隔离工作区：`G:\DeepSeek\library-ui-test\`（未使用 E:\LinShi\AI，未写入真实 H 数据）')
+    [void]$lines.Add('- 隔离工作区：`G:\AI\DeepSeek\library-ui-test\`（未使用 E:\LinShi\AI，未写入真实 H 数据）')
     [void]$lines.Add('')
     [void]$lines.Add('## 断言结果')
     [void]$lines.Add('')
@@ -1252,7 +1252,7 @@ function Write-FinalReport {
     $md = ($lines -join "`n") + "`n"
     Write-Utf8File -Path (Join-Path $script:EvidenceDir 'result.md') -Text $md
     Write-Utf8File -Path (Join-Path $script:EvidenceDir 'screenshots.txt') -Text ((@($script:Screenshots | ForEach-Object { $_.file }) -join "`n") + "`n")
-    Write-Utf8File -Path 'G:\DeepSeek\GTBox\docs\evidence\library-ui-test-result.md' -Text $md
+    Write-Utf8File -Path 'G:\AI\DeepSeek\GTBox\docs\evidence\library-ui-test-result.md' -Text $md
     $script:Counts = $counts; $script:Verdict = $verdict
 }
 

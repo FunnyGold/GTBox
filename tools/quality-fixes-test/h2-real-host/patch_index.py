@@ -1,5 +1,5 @@
 ﻿import io
-root=r"G:\DeepSeek\gtbox-audit-20261220\h2-real-host"
+root=r"G:\AI\DeepSeek\gtbox-audit-20261220\h2-real-host"
 orig=open(root+r"\tools\index.html.orig","rb").read()
 print("orig bytes",len(orig), orig[:60])
 tag=b'        <script type="text/javascript" src="js/h2_probe.js"></script>\r\n'

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """R38 transfer E2E 文件/状态校验（只读外部审计文件；不接触真实库）。"""
 import os, sys, json, csv, io, zipfile, hashlib, time
-audit = r'G:\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e'
-repo = r'G:\DeepSeek\GTBox\tools\compat-ui-transfer\e2e-r38'
+audit = r'G:\AI\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e'
+repo = r'G:\AI\DeepSeek\GTBox\tools\compat-ui-transfer\e2e-r38'
 def sha(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:

@@ -1,6 +1,6 @@
 ﻿import json, os, shutil
-audit = r"G:\DeepSeek\gtbox-audit-20261223\evidence"
-outdir = r"G:\DeepSeek\GTBox\tools\compat-utw-coldclose\evidence"
+audit = r"G:\AI\DeepSeek\gtbox-audit-20261223\evidence"
+outdir = r"G:\AI\DeepSeek\GTBox\tools\compat-utw-coldclose\evidence"
 for tag, key in (("r31zein", "utw_zein-h18745-r31zein"), ("r31zein2", "utw_zein-h18745-r31zein2")):
     base = os.path.join(audit, key)
     r = json.load(open(os.path.join(base, "result.json"), encoding="utf-8-sig"))

@@ -11,7 +11,7 @@
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File native\g1\build.ps1 `
-  -ToolchainDir G:\DeepSeek\locale-own-toolchain\llvm-mingw-20261215-ucrt-x86_64\bin
+  -ToolchainDir G:\AI\DeepSeek\locale-own-toolchain\llvm-mingw-20261215-ucrt-x86_64\bin
 ```
 
 依赖：Rust（`rustup target` 已有 `x86_64-pc-windows-gnullvm` / `i686-pc-windows-gnullvm`）与 LLVM-MinGW。

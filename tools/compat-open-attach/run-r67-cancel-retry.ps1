@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
-param([string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r67-electron-cancel',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',[int]$Port=9444)
+param([string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r67-electron-cancel',[string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',[int]$Port=9444)
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 $evDir=Join-Path $OutRoot 'evidence\Sunmeadow-r67-cancel-retry'
 $work=Join-Path $OutRoot 'work\Sunmeadow-r67-cancel-retry'
 $dataDir=Join-Path $work 'data'; $homeDir=Join-Path $work 'home'; $ud=Join-Path $work 'userdata-9444'
@@ -16,7 +16,7 @@ function Get-OurList($c){ $list=@(); foreach($p in @(Get-Process -Name $c.procNa
 function Wait-TopWindow([int]$PidValue,[int]$Sec=3){ $sw=[Diagnostics.Stopwatch]::StartNew(); while($sw.Elapsed.TotalSeconds -lt $Sec){ $ws=@([CompatAspect.WinAspect]::AllOfPid($PidValue) | Where-Object { $_.visible -and $_.topLevel -and $_.rect[2] -gt 150 -and $_.rect[3] -gt 100 } | Sort-Object @{Expression={$_.rect[2]*$_.rect[3]};Descending=$true}); if($ws.Count -gt 0){ return $ws[0] }; Start-Sleep -Milliseconds 180 }; return $null }
 function Find-Dialog([int]$PidValue,[int]$MainHwnd,[double]$Sec=8){ $sw=[Diagnostics.Stopwatch]::StartNew(); while($sw.Elapsed.TotalSeconds -lt $Sec){ $ws=Get-WinInfoList $PidValue; $d=@($ws | Where-Object { [long]$_.hwndValue -ne $MainHwnd -and $_.title -ne 'GTBox 覆盖层' -and $_.title -ne 'GTBox — 游戏翻译工作台' -and $_.title -notlike 'GTBox · *' } | Select-Object -First 1); if($d.Count -gt 0){ return $d[0] }; Start-Sleep -Milliseconds 150 }; return $null }
 function NamesFromEls($els){ return @($els | Where-Object { $_.name -and -not $_.offscreen } | ForEach-Object { [string]$_.name }) }
-Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
+Add-Type -TypeDefinition ([IO.File]::ReadAllText('G:\AI\DeepSeek\GTBox\tools\compat-electron-sunmeadow\CdpProbe.cs',[Text.Encoding]::UTF8))
 function Cdp-Eval67($Port,$Expr,$Listen=900){
  try{
   $raw=(Invoke-WebRequest -Uri "http://127.0.0.1:$Port/json/list" -UseBasicParsing -TimeoutSec 3).Content; $targets=$raw | ConvertFrom-Json; $page=@($targets | Where-Object { $_.type -eq 'page' -and $_.webSocketDebuggerUrl } | Select-Object -First 1); if($page.Count -eq 0){ return 'CDP_ERR:no page target' }
@@ -29,7 +29,7 @@ $settings=[ordered]@{ Version=1; SourceLang='ja'; TargetLang='zh-CN'; ProviderId
 [IO.File]::WriteAllText((Join-Path $dataDir 'settings.json'),($settings|ConvertTo-Json -Depth 5),(New-Object System.Text.UTF8Encoding($false))); [IO.File]::WriteAllText((Join-Path $dataDir 'glossary.json'),'[]',(New-Object System.Text.UTF8Encoding($false))); [IO.File]::WriteAllText((Join-Path $dataDir 'tags.json'),'[]',(New-Object System.Text.UTF8Encoding($false)))
 $entry=[ordered]@{ Id=$gameId; ExePath=$cfg.exe; RootDir=$cfg.gameRoot; EngineId='electron'; EngineName='Electron'; Title=$cfg.title; TitleTranslated=''; CoverPath=''; AddedAt=1797800000000; LastLaunchAt=0; Notes='compat R67 electron cancel retry'; Favorite=$false; Hidden=$false; RunInJapanese=$false; TagIds=@() }
 [IO.File]::WriteAllText((Join-Path $dataDir 'library.json'),(ConvertTo-Json -InputObject @($entry) -Depth 8),(New-Object System.Text.UTF8Encoding($false)))
-$seedSrc='G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'; $seedDst=Join-Path $dataDir ("projects\$gameId.project.json"); Copy-Item -LiteralPath $seedSrc -Destination $seedDst -Force
+$seedSrc='G:\AI\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'; $seedDst=Join-Path $dataDir ("projects\$gameId.project.json"); Copy-Item -LiteralPath $seedSrc -Destination $seedDst -Force
 $pv=(Get-Item $HostExe).VersionInfo.ProductVersion; $sha=(Get-FileHash $HostExe -Algorithm SHA256).Hash; $startedAt=(Get-Date).ToString('o')
 $app=$null; $appPid=0; $root1=0; $script:startedRoots=New-Object System.Collections.ArrayList; $main=$null; $pidsBefore=@(); $pidsCancel=@(); $pidsRetry=@(); $pidsDisc=@(); $pidsHExit=@(); $finalGt=@(); $finalEl=@(); $firstCdp=''; $afterCancelCdp=''; $retryCdp=''; $successLog=''; $cancelMs=-1; $dialogGone=$false; $confirm1=''; $confirm2=''
 AddEvt "R67 start H=$pv SHA=$sha out=$OutRoot port=$Port seed=$((Get-Item $seedDst).Length)"

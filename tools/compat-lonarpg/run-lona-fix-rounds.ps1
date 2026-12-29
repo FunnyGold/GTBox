@@ -14,7 +14,7 @@ param(
     [switch]$ExplicitInject0
 )
 $ErrorActionPreference = 'Stop'
-$root = 'G:\DeepSeek\gtbox-compat-20261221\lonarpg'
+$root = 'G:\AI\DeepSeek\gtbox-compat-20261221\lonarpg'
 if (-not $ExePath) { $ExePath = Join-Path $root 'app\fix-debug\GTBox.exe' }
 $base = Join-Path $root 'games\baseline'
 $work = Join-Path $root ("games\" + $GameLeaf)

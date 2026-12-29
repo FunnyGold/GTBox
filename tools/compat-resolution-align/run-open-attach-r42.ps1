@@ -16,7 +16,7 @@ param(
  [ValidateSet('WOLF','UTW')][string]$Engine='WOLF',
  [int]$Rounds=2,
  [int]$StartRound=1,
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r42-open-then-attach',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r42-open-then-attach',
  [string]$AlignText='对齐游戏分辨率',
  [int]$WaitFreeSec=60,
  [int]$AlignSettleMs=1800,
@@ -24,7 +24,7 @@ param(
  [switch]$KeepWork
 )
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
 $NoPixels=$true
 if(-not(Test-Path -LiteralPath $OutRoot)){ [void](New-Item -ItemType Directory -Path $OutRoot -Force) }
 $script:engineCfg=@{

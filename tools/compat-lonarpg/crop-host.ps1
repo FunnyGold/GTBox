@@ -10,11 +10,11 @@ $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs') -ReferencedAssemblies @('System.Drawing.dll') }
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$runnerRoot = 'G:\DeepSeek\gtbox-compat-20261221\lonarpg\'
+$runnerRoot = 'G:\AI\DeepSeek\gtbox-compat-20261221\lonarpg\'
 $evDir = Join-Path $runnerRoot "evidence\host-$Tag"
 $outDir = Join-Path $evDir 'hostcrops'
 [void](New-Item -ItemType Directory -Force -Path $outDir)
-$ocrExe = 'G:\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
+$ocrExe = 'G:\AI\DeepSeek\gtbox-compat-20261221\other\tools\ocr-box\bin\Release\net10.0-windows10.0.19041.0\OcrRead.exe'
 function Invoke-Ocr([string]$Png, [string]$Lang) {
     $out = & $ocrExe $Png $Lang 2>&1 | Out-String
     $text = ''

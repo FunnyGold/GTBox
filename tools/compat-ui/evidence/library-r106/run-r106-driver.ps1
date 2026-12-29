@@ -1,9 +1,9 @@
 ﻿#requires -Version 5.1
 param([Parameter(Mandatory=$true)][string]$World,[Parameter(Mandatory=$true)][string]$Mode,[int]$WaitMs=5000)
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 Add-Type -AssemblyName System.Windows.Forms;Add-Type -AssemblyName System.Drawing
-$base='G:\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe=Join-Path $base 'app\GTBox.exe';$root=Join-Path $base ("worlds\$World");$data=Join-Path $root 'data';$homeDir=Join-Path $root 'home';$ev=Join-Path $base ("evidence\$World-$Mode"); if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
+$base='G:\AI\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe=Join-Path $base 'app\GTBox.exe';$root=Join-Path $base ("worlds\$World");$data=Join-Path $root 'data';$homeDir=Join-Path $root 'home';$ev=Join-Path $base ("evidence\$World-$Mode"); if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
 $script:app=$null;$script:main=$null;$script:out=New-Object System.Collections.ArrayList
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath (Join-Path $ev 'events.log') -Value $l -Encoding UTF8;Write-Host $l}
 function Save($name,$obj){[IO.File]::WriteAllText((Join-Path $ev $name),($(if($obj -is [string]){$obj}else{$obj|ConvertTo-Json -Depth 8})),(New-Object System.Text.UTF8Encoding($false)))}

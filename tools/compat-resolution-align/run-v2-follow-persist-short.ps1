@@ -11,7 +11,7 @@ Requires sibling v2-helpers.ps1 (extracted from fixed R41 helpers). Usage:
 param(
  [string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',
  [ValidateSet('WOLF','UTW')][string]$Mode='WOLF',
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r42-follow-persist',
  [string]$AlignText='对齐游戏分辨率',
  [int]$WaitFreeSec=90,
  [int]$AlignSettleMs=2200,

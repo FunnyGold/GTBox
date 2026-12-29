@@ -13,7 +13,7 @@ Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Windows.Forms
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
-$runnerRoot = 'G:\DeepSeek\gtbox-audit-20261223\'
+$runnerRoot = 'G:\AI\DeepSeek\gtbox-audit-20261223\'
 $winProbePath = Join-Path $repoRoot 'tools\compat-triage\WinProbe.cs'
 if (-not ('CompatTriage.WinProbe' -as [type])) { Add-Type -Path $winProbePath -ReferencedAssemblies @('System.Drawing.dll') }
 if (-not ('CompatAspect.WinAspect' -as [type])) { Add-Type -Path (Join-Path $repoRoot 'tools\compat-aspect\WinAspect.cs') }

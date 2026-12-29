@@ -1,5 +1,5 @@
 param(
-    [string]$Toolchain = 'G:\DeepSeek\locale-own-toolchain\llvm-mingw-20261215-ucrt-x86_64\bin',
+    [string]$Toolchain = 'G:\AI\DeepSeek\locale-own-toolchain\llvm-mingw-20261215-ucrt-x86_64\bin',
     [string]$OutDir = ''
 )
 $ErrorActionPreference = 'Stop'

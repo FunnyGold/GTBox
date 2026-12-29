@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 # Round48: explicit "附加运行中游戏…" on pre-launched real native engines (RenPy/Unity/VXAce[/Godot]); unsupported MZ/Twine info no-launch.
 param(
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r48-attach-multiengine',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r48-attach-multiengine',
  [ValidateSet('','RENPY','UNITY','VXACE','GODOT')][string]$Engine='RENPY',
  [switch]$TestCancel,
  [ValidateSet('MZ','TWINE')][string]$Unsupported='MZ'

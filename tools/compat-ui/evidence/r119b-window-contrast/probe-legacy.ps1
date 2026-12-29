@@ -1,8 +1,8 @@
 ﻿#requires -Version 5.1
-param([string]$Tag='cancel',[string]$ClickAid='LegacyMigrationCancelButton',[string]$Exe='G:\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\build-debug\GTBox.exe')
+param([string]$Tag='cancel',[string]$ClickAid='LegacyMigrationCancelButton',[string]$Exe='G:\AI\DeepSeek\gtbox-audit-20261224\r119b-window-contrast\build-debug\GTBox.exe')
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
-$root='G:\DeepSeek\gtbox-audit-20261224\r119b-window-contrast'; $work="$root\work"; $ev="$root\evidence"; $log="$ev\probe-$Tag.txt"
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+$root='G:\AI\DeepSeek\gtbox-audit-20261224\r119b-window-contrast'; $work="$root\work"; $ev="$root\evidence"; $log="$ev\probe-$Tag.txt"
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath $log -Value $l -Encoding UTF8;Write-Host $l}
 function Snap([string]$name,[int]$x,[int]$y,[int]$w,[int]$h){
   $full=New-Object System.Drawing.Bitmap($w,$h); $g=[System.Drawing.Graphics]::FromImage($full); $g.CopyFromScreen($x,$y,0,0,$full.Size); $g.Dispose(); $full.Save((Join-Path $ev $name),[System.Drawing.Imaging.ImageFormat]::Png); $full.Dispose()

@@ -1,9 +1,9 @@
 ﻿param(
-    [string]$AuditDir = 'G:\DeepSeek\gtbox-audit-20261224\r216-inject-metrics'
+    [string]$AuditDir = 'G:\AI\DeepSeek\gtbox-audit-20261224\r216-inject-metrics'
 )
 $ErrorActionPreference = 'Stop'
-. 'G:\DeepSeek\GTBox\tools\compat-embed\common.ps1'
-$root = 'G:\DeepSeek\gtbox-compat-20261221\embed'
+. 'G:\AI\DeepSeek\GTBox\tools\compat-embed\common.ps1'
+$root = 'G:\AI\DeepSeek\gtbox-compat-20261221\embed'
 $tag = 'mz-inject-metrics'
 $envRoot = Join-Path $root $tag
 $dataDir = Join-Path $envRoot 'data'
@@ -12,7 +12,7 @@ $localAppData = Join-Path $envRoot 'localappdata'
 $resultPath = Join-Path $AuditDir 'mz-inject.result.json'
 $timeline = New-Object System.Collections.ArrayList
 function Note([string]$m) { [void]$timeline.Add("$(Now-Str) $m"); Log $m }
-$gameRoot = 'G:\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom'
+$gameRoot = 'G:\AI\DeepSeek\gtbox-audit-20261224\r127-mz-cdp\copies\kingdom'
 $exePath = Join-Path $gameRoot 'Game.exe'
 $gameId = 'f848ca69225ab8a170a551a7309e07ea'
 if (-not (Test-Path -LiteralPath $exePath)) { throw "MZ 副本不存在：$exePath" }

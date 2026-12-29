@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """R38-B 输入准备：仅操作外部审计目录隔离副本/导出文件；从真实导出小夹具生成修改版输入并写入 plan。"""
 import os, sys, json, csv, io, shutil, zipfile, random, string
-audit = r'G:\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e'
+audit = r'G:\AI\DeepSeek\gtbox-audit-20261223\r38-transfer-e2e'
 data = os.path.join(audit, 'data-B-fixture')
 fixture_exp = os.path.join(audit, 'exports', 'fixture')
 inputs = os.path.join(audit, 'inputs')

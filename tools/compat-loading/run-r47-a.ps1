@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 # Round47 A: WOLF fail during loading -> error state -> real UIA/RealClick close -> same H still alive -> inject retry success -> close host residual0
-param([string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r47-edge-coverage',[int]$ErrorTimeoutMs=15000,[int]$RetryTimeoutMs=35000)
+param([string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r47-edge-coverage',[int]$ErrorTimeoutMs=15000,[int]$RetryTimeoutMs=35000)
 . (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'r47-common.ps1')
 $script:OutRoot=$OutRoot
 $tag='R47A-FailCloseRetry-WOLF'; $env=New-R47Env $tag 'E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12\Game.exe' 'E:\Other\Game\SLG\[Kimochi] 変態兎頭巾 2026-08-12' '' '変態兎頭巾' 'WOLF'

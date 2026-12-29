@@ -1,11 +1,11 @@
 ﻿#requires -Version 5.1
 param(
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r58-electron-attach-race',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r58-electron-attach-race',
  [string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',
  [int]$Port=9555
 )
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
 $evDir=Join-Path $OutRoot 'evidence\Sunmeadow-r63-A-Race'
 $work=Join-Path $OutRoot 'work\Sunmeadow-r63-A-Race'
 $dataDir=Join-Path $work 'data'; $homeDir=Join-Path $work 'home'; $ud1=Join-Path $work 'userdata-ported'
@@ -30,7 +30,7 @@ $settings=[ordered]@{ Version=1; SourceLang='ja'; TargetLang='zh-CN'; ProviderId
 [IO.File]::WriteAllText((Join-Path $dataDir 'glossary.json'),'[]',(New-Object System.Text.UTF8Encoding($false))); [IO.File]::WriteAllText((Join-Path $dataDir 'tags.json'),'[]',(New-Object System.Text.UTF8Encoding($false)))
 $entry=[ordered]@{ Id=$gameId; ExePath=$cfg.exe; RootDir=$cfg.gameRoot; EngineId='electron'; EngineName='Electron'; Title=$cfg.title; TitleTranslated=''; CoverPath=''; AddedAt=1797800000000; LastLaunchAt=0; Notes='compat R58 electron race'; Favorite=$false; Hidden=$false; RunInJapanese=$false; TagIds=@() }
 [IO.File]::WriteAllText((Join-Path $dataDir 'library.json'),(ConvertTo-Json -InputObject @($entry) -Depth 8),(New-Object System.Text.UTF8Encoding($false)))
-$seedSrc='G:\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'; $seedDst=Join-Path $dataDir ("projects\$gameId.project.json"); Copy-Item -LiteralPath $seedSrc -Destination $seedDst -Force
+$seedSrc='G:\AI\DeepSeek\GTBox\tools\compat-electron-sunmeadow\seed-title-translations.project.json'; $seedDst=Join-Path $dataDir ("projects\$gameId.project.json"); Copy-Item -LiteralPath $seedSrc -Destination $seedDst -Force
 $app=$null; $root1=0; $w1=$null; $dlg=$null; $ovFirstMs=-1; $electronExitMs=-1; $confirmClickMs=-1
 AddEvt 'seed copied 3.47MB'
 $startedAt=(Get-Date).ToString('o'); $pv=(Get-Item $HostExe).VersionInfo.ProductVersion; $sha=(Get-FileHash $HostExe -Algorithm SHA256).Hash

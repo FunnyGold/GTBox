@@ -61,8 +61,8 @@ namespace R116Gen
             File.WriteAllText(Path.Combine(outDir, "templates.json"), templatesJson, new UTF8Encoding(false));
 
             static string Sha256(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
-            var srcInjection = @"G:\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeInjection.cs";
-            var srcDict = @"G:\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs";
+            var srcInjection = @"G:\AI\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeInjection.cs";
+            var srcDict = @"G:\AI\DeepSeek\GTBox\src\GTBox.Core\Runtime\RuntimeDictionary.cs";
             var summary = new StringBuilder();
             summary.AppendLine("R116 BuildScript generator summary");
             summary.AppendLine("generatedAtUtc=" + DateTime.UtcNow.ToString("O"));

@@ -15,14 +15,14 @@ param(
  [switch]$FailRetry,
  [string]$EnvOverride='',
  [ValidateSet('','WOLF','UTW')][string]$UnrelatedEngine='',
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r72-utw-cancel-mid',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r72-utw-cancel-mid',
  [int]$WaitFreeSec=70,
  [int]$StartupTimeoutMs=45000,
  [int]$AlignSettleMs=1800,
  [switch]$KeepWork
 )
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r42-follow-persist\v2-helpers.ps1'
 $NoPixels=$true; $AlignText='对齐游戏分辨率'
 if(-not(Test-Path -LiteralPath $OutRoot)){ [void](New-Item -ItemType Directory -Path $OutRoot -Force) }
 $script:engineCfg=@{

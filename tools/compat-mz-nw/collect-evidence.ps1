@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $dst = Join-Path $PSScriptRoot 'evidence'
-$triage = 'G:\DeepSeek\gtbox-compat-20261221\triage'
+$triage = 'G:\AI\DeepSeek\gtbox-compat-20261221\triage'
 $work = Join-Path $triage 'work-mz-nw-finish'
 $map = @(
     @("$triage\mznw-finish\evidence\ntrhunter-f-mznwfinish", 'ntrhunter'),

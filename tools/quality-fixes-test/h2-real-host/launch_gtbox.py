@@ -1,6 +1,6 @@
 ﻿import os, sys, subprocess, time, json
-root=r"G:\DeepSeek\gtbox-audit-20261220\h2-real-host"
-exe=sys.argv[1] if len(sys.argv)>1 else r"G:\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe"
+root=r"G:\AI\DeepSeek\gtbox-audit-20261220\h2-real-host"
+exe=sys.argv[1] if len(sys.argv)>1 else r"G:\AI\DeepSeek\GTBox\src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe"
 env=os.environ.copy()
 env["GTBOX_DATA_DIR"]=os.path.join(root,"data")
 env["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"]="--remote-debugging-port=19222 --remote-allow-origins=*"

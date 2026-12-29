@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
-$base='G:\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe="$base\app\GTBox.exe";$w='legacyfix2';$root="$base\worlds\$w";$data="$root\data";$homeDir="$root\home";$ev="$base\evidence\$w-auto";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+$base='G:\AI\DeepSeek\gtbox-audit-20261224\r106-gtbproj-library';$exe="$base\app\GTBox.exe";$w='legacyfix2';$root="$base\worlds\$w";$data="$root\data";$homeDir="$root\home";$ev="$base\evidence\$w-auto";if(Test-Path $ev){Remove-Item -LiteralPath $ev -Recurse -Force};[void](New-Item -ItemType Directory -Path $ev -Force)
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath "$ev\events.log" -Value $l -Encoding UTF8;Write-Host $l}
 function Status($main){$els=@(Get-UiaElements ([long]$main.hwndValue));$st=@($els|Where-Object{$_.aid -eq 'LibraryTranslationFileStatusText' -or $_.aid -eq 'TranslationFileStatusText'}|ForEach-Object{"$($_.aid)=$($_.name)"});return ($st -join ' || ')}
 $app=$null

@@ -11,7 +11,7 @@ Requires sibling v2-helpers.ps1 (extracted from fixed R41 helpers). Usage:
 param(
  [string]$HostExe='H:\Game\Other\GTBox\GTBox.exe',
  [ValidateSet('WOLF','UTW')][string]$Mode='WOLF',
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r42-follow-persist',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r42-follow-persist',
  [string]$AlignText='对齐游戏分辨率',
  [int]$WaitFreeSec=90,
  [int]$AlignSettleMs=2200,
@@ -88,7 +88,7 @@ function Check-UtwFollow([string]$Tag,$st){ $h=$st.host; $ha=$st.hostArea; $g=$s
 
 # ------------------------------ WOLF repeat2 full short main ------------------------------
 $script:notes=New-Object System.Collections.ArrayList
-$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests'
+$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests'
 $evs=Join-Path $OutRoot 'evidence\WOLF-v2-repeat2'; [void](New-Item -ItemType Directory -Force -Path $evs)
 function SCK([string]$id,[bool]$ok,[string]$detail){ N "CHECK $id=$ok :: $detail"; try{ Add-Content -LiteralPath (Join-Path $evs 'checks.txt') -Value ("[$([int]$ok)] $id :: $detail") -Encoding UTF8 }catch{} }
 function AlCount([string]$data,[string]$ev,[string]$tag){ return [int](Get-LogView $data $ev $tag).alignCount }

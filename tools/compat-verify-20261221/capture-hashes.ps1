@@ -2,8 +2,8 @@
 # 捕获参与验收的关键文件 SHA-256；保存为 JSON（前后各跑一次做对照）。
 param(
     [Parameter(Mandatory = $true)][string]$OutFile,
-    [string]$Base = 'G:\DeepSeek\gtbox-compat-20261221',
-    [string]$Repo = 'G:\DeepSeek\GTBox'
+    [string]$Base = 'G:\AI\DeepSeek\gtbox-compat-20261221',
+    [string]$Repo = 'G:\AI\DeepSeek\GTBox'
 )
 $ErrorActionPreference = 'Stop'
 $mg = Join-Path $Base 'main-gui-godot'

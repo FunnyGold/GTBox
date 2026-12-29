@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 param(
- [string]$OutRoot='G:\DeepSeek\gtbox-audit-20261224\r51-dynamic-edge',
+ [string]$OutRoot='G:\AI\DeepSeek\gtbox-audit-20261224\r51-dynamic-edge',
  [ValidateSet('A1','A2','B')][string]$Case='A1'
 )
 $ErrorActionPreference='Stop'

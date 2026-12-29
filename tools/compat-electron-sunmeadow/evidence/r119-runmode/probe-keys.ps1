@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 $ErrorActionPreference='Stop'
-. 'G:\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
-$root='G:\DeepSeek\gtbox-audit-20261224\r119-runmode'; $work="$root\work"; $ev="$root\evidence"; $exe="$root\build-debug\GTBox.exe"
+. 'G:\AI\DeepSeek\gtbox-audit-20261224\r43-repeat-tests\chona\v2-helpers.ps1'
+$root='G:\AI\DeepSeek\gtbox-audit-20261224\r119-runmode'; $work="$root\work"; $ev="$root\evidence"; $exe="$root\build-debug\GTBox.exe"
 Add-Type -AssemblyName System.Windows.Forms
 function Ev($m){$l=(Get-Date).ToString('HH:mm:ss.fff')+' '+$m;Add-Content -LiteralPath "$ev\probe-keys.txt" -Value $l -Encoding UTF8;Write-Host $l}
 function Snap([string]$name,[int]$x,[int]$y,[int]$w,[int]$h){
