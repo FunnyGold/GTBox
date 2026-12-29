@@ -217,6 +217,51 @@ public partial class NativeHostWindow : Window
         });
     }
 
+    /// <summary>
+    /// T2 嵌入黑屏唤醒：部分 VX Ace 游戏（如 sayoko）在 GTBox 嵌入后子窗初始全黑，鼠标点击客户区后可正常渲染。
+    /// 仅当宿主已显示、且对游戏子窗连续两次采样到近黑（0≤luma&lt;12）时，向安全区域 (0.85,0.15) 发送一次点击
+    /// （保存/恢复光标位置）并复测；非黑屏游戏不会触发，不重复点击。
+    /// </summary>
+    private async Task TryWakeBlackEmbeddedGameAsync(NativeEmbedSession session)
+    {
+        try
+        {
+            if (session is null || !session.IsEmbedded || _hostClosed || !IsVisible) return;
+            if (!string.Equals(_game.EngineId, "vxace", StringComparison.OrdinalIgnoreCase)) return;
+            await Task.Delay(700);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+            var l1 = await TryRgssLumaAsync(session.GameHwnd);
+            await Task.Delay(600);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+            var l2 = await TryRgssLumaAsync(session.GameHwnd);
+            if (l1 < 0 || l2 < 0 || l1 >= 12 || l2 >= 12) return;
+            LogRgss($"嵌入画面持续近黑（luma={l1:F1}/{l2:F1}）：向安全区域发送一次点击以唤醒重绘", warn: true);
+            await Task.Run(() => SafeClickGameArea(session.GameHwnd, 0.85, 0.15));
+            await Task.Delay(900);
+            if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
+            var l3 = await TryRgssLumaAsync(session.GameHwnd);
+            LogRgss($"嵌入黑屏唤醒后 luma={l3:F1}" + (l3 >= 12 ? "（已恢复渲染）" : "（仍偏暗，停止自动操作）"), warn: l3 < 12);
+        }
+        catch (Exception ex) { LogRgss("嵌入黑屏唤醒失败：" + ex.Message, warn: true); }
+    }
+
+    private static void SafeClickGameArea(IntPtr hwnd, double nx, double ny)
+    {
+        try
+        {
+            if (hwnd == IntPtr.Zero || !GTBox.App.Ocr.OcrService.TryGetWindowRect(hwnd, out var r)) return;
+            var w = r.Right - r.Left; var h = r.Bottom - r.Top;
+            if (w <= 0 || h <= 0) return;
+            var x = r.Left + (int)(w * nx); var y = r.Top + (int)(h * ny);
+            if (!GetCursorPos(out var old)) return;
+            SetCursorPos(x, y); Thread.Sleep(120);
+            mouse_event(0x0002, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(80);
+            mouse_event(0x0004, 0, 0, 0, UIntPtr.Zero); Thread.Sleep(80);
+            SetCursorPos(old.X, old.Y);
+        }
+        catch { }
+    }
+
     private async Task InitRgssInjectionAsync()
     {
         try
@@ -1425,6 +1470,9 @@ public partial class NativeHostWindow : Window
             await WaitStartupReadyAndRevealAsync(startedSession);
             if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
         }
+        // T2 嵌入黑屏唤醒（仅 VX Ace 且宿主已可见、连续近黑时发送一次安全区域点击并复测）
+        await TryWakeBlackEmbeddedGameAsync(startedSession);
+        if (_hostClosed || _session is null || !ReferenceEquals(_session, startedSession)) return;
         // 启动自动对齐：等首次嵌入/Resize 与自动重排结束、宿主可见后，仅对该游戏 mode=match 执行一次；follow 保持默认面板。
         if (!_hostClosed && _session is not null && ReferenceEquals(_session, startedSession) && startedSession.IsEmbedded && IsResolutionMatchMode())
         {
@@ -2054,6 +2102,10 @@ private void SetActionButtons(bool enabled)
 
     [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool GetCursorPos(out POINT32 lpPoint);
+    [DllImport("user32.dll")] private static extern bool SetCursorPos(int X, int Y);
+    [DllImport("user32.dll")] private static extern void mouse_event(uint dwFlags, uint dx, uint dy, uint dwData, UIntPtr dwExtraInfo);
+    [StructLayout(LayoutKind.Sequential)] private struct POINT32 { public int X; public int Y; }
     [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] private static extern bool BringWindowToTop(IntPtr hWnd);
     [DllImport("user32.dll")] private static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool fAttach);
