@@ -228,7 +228,9 @@ public partial class NativeHostWindow : Window
         {
             if (session is null || !session.IsEmbedded || _hostClosed || !IsVisible) return;
             if (!string.Equals(_game.EngineId, "vxace", StringComparison.OrdinalIgnoreCase)) return;
-            await Task.Delay(900);
+            // 真机时序：sayoko 的 RGSS Player 在窗口出现后约 8–10s 才响应唤醒点击（更早的外部/内部点击均无效），
+            // 因此宿主显示后先等 3.8s；两次尝试分别在宿主显示后约 4.9s / 6.9s，落在游戏窗口出现后约 10s / 12s。
+            await Task.Delay(3800);
             for (var attempt = 1; attempt <= 2; attempt++)
             {
                 if (_hostClosed || _session is null || !ReferenceEquals(_session, session)) return;
