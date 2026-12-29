@@ -27,7 +27,7 @@ public static class InjectG1Command
                 key = raw;
                 val = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
             }
-            if (key is not ("exe" or "args" or "working-dir" or "bootstrap-dll" or "timeout" or "wait-exit" or "json" or "help"))
+            if (key is not ("exe" or "args" or "working-dir" or "bootstrap-dll" or "timeout" or "wait-exit" or "bridge" or "bridge-args" or "json" or "help"))
             {
                 Console.WriteLine("未知参数：--" + key); Usage(); return 2;
             }
@@ -51,6 +51,8 @@ public static class InjectG1Command
         opts.TryGetValue("working-dir", out var workDir);
         opts.TryGetValue("bootstrap-dll", out var bootstrap);
         var waitExit = opts.TryGetValue("wait-exit", out var waitRaw) && waitRaw.Equals("true", StringComparison.OrdinalIgnoreCase);
+        var bridge = opts.TryGetValue("bridge", out var bridgeRaw) && bridgeRaw.Equals("true", StringComparison.OrdinalIgnoreCase);
+        opts.TryGetValue("bridge-args", out var bridgeArgs);
         var json = opts.TryGetValue("json", out var jsonRaw) && jsonRaw.Equals("true", StringComparison.OrdinalIgnoreCase);
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -66,6 +68,8 @@ public static class InjectG1Command
             WaitForTargetExit = waitExit,
             TerminateOnFailure = true,
             GracefulShutdownEvent = true,
+            EnableBridgeCommand = bridge,
+            BridgeCommandArgs = string.IsNullOrEmpty(bridgeArgs) ? "gtbox-g1" : bridgeArgs,
         });
         sw.Stop();
 
@@ -90,6 +94,9 @@ public static class InjectG1Command
                     stage = result.Handshake.Stage,
                     ping = result.Handshake.PingOk,
                     capabilities = result.Handshake.CapabilitiesOk,
+                    command = result.Handshake.CommandOk,
+                    commandSkipped = result.Handshake.CommandSkipped,
+                    commandPayload = result.Handshake.CommandPayload,
                     shutdown = result.Handshake.ShutdownOk,
                     capabilitiesBytes = result.Handshake.CapabilitiesBytes,
                     capabilitiesPayload = result.Handshake.CapabilitiesPayload,
@@ -129,7 +136,7 @@ public static class InjectG1Command
                 $"success={result.Success} stage={result.Stage} error={result.Error} pid={result.ProcessId} arch={result.TargetArch} " +
                 $"bootstrap={result.BootstrapDllPath} moduleBase=0x{result.ModuleBase:X} injectionThreadId={result.InjectionThreadId} " +
                 $"entryGateUsed={result.EntryGateUsed} handshake={(hs?.Stage ?? "-")} ping={(hs?.PingOk ?? false)} " +
-                $"capabilities={(hs?.CapabilitiesOk ?? false)} shutdown={(hs?.ShutdownOk ?? false)} " +
+                $"capabilities={(hs?.CapabilitiesOk ?? false)} command={(hs?.CommandOk ?? false)} shutdown={(hs?.ShutdownOk ?? false)} " +
                 $"stopEventSignaled={(hs?.StopEventSignaled ?? false)} auditOk={result.Audit.Count(a => a.Ok)} auditFailed={result.Audit.Count(a => !a.Ok)} " +
                 $"shutdownRequested={result.ShutdownRequested} targetExited={result.TargetExited} targetExitCode={result.TargetExitCode?.ToString() ?? "-"} " +
                 $"rolledBack={result.RolledBack} elapsedMs={sw.ElapsedMilliseconds}");
@@ -147,9 +154,10 @@ public static class InjectG1Command
 
     private static void Usage()
     {
-        Console.WriteLine("用法：gtbox-cli inject-g1 --exe <目标.exe> [--args <参数>] [--working-dir <目录>] [--bootstrap-dll <bootstrap.dll>] [--timeout 1..120] [--wait-exit] [--json]");
+        Console.WriteLine("用法：gtbox-cli inject-g1 --exe <目标.exe> [--args <参数>] [--working-dir <目录>] [--bootstrap-dll <bootstrap.dll>] [--timeout 1..120] [--wait-exit] [--bridge] [--bridge-args <参数>] [--json]");
         Console.WriteLine("  G1 会话编排：自动创建 token/命名管道会话→EarlyInjector 注入→等待 HMAC ping/capabilities/shutdown→失败/超时回滚。");
         Console.WriteLine("  --wait-exit：等待目标退出（自测目标由 shutdown 事件优雅退出；真实游戏通常不要加）。");
+        Console.WriteLine("  --bridge：握手时追加真实桥命令 command(g1.echo)（seq3）→返回 echo:<args>，再 shutdown（seq4）；默认关闭保持旧 3 步。");
         Console.WriteLine("  --bootstrap-dll：可选，默认使用程序目录 g1\\{x64,x86}\\gtbox_g1_bootstrap.dll。");
         Console.WriteLine("  仅用于单机离线自有程序；不用于联机/竞技/反作弊/DRM 目标。");
     }

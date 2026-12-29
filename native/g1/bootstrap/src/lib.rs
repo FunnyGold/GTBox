@@ -801,6 +801,8 @@ fn do_request(
 struct Handshake {
     ping: bool,
     capabilities: bool,
+    command: bool,
+    command_payload: String,
     shutdown: bool,
     capabilities_payload: String,
     capabilities_bytes: usize,
@@ -810,10 +812,14 @@ fn handshake(
     handle: *mut c_void,
     key: &[u8],
     session_id: &str,
+    bridge_command: bool,
+    bridge_args: &str,
 ) -> Result<Handshake, (String, String, String)> {
     let mut result = Handshake {
         ping: false,
         capabilities: false,
+        command: false,
+        command_payload: String::new(),
         shutdown: false,
         capabilities_payload: String::new(),
         capabilities_bytes: 0,
@@ -855,8 +861,32 @@ fn handshake(
     result.capabilities_bytes = bytes;
     result.capabilities_payload = caps;
 
-    // 3. shutdown -> 受理
-    let (resp, _) = do_request(handle, key, session_id, 3, "shutdown", "")?;
+    // 3. 可选真实桥行为：command(g1.echo) -> echo:<args>（仅 GTBOX_G1_BRIDGE_CMD=1 时；默认保持旧 3 步）
+    let mut next_seq = 3i64;
+    if bridge_command {
+        let command_payload = format!(
+            "{{\"name\":\"g1.echo\",\"args\":{}}}",
+            json_quote(bridge_args)
+        );
+        let (resp, _) = do_request(handle, key, session_id, 3, "command", &command_payload)?;
+        let expected = format!("echo:{}", bridge_args);
+        if !resp.ok || resp.code != "ok" || resp.payload != expected {
+            return Err((
+                "UnexpectedResponse".to_string(),
+                format!(
+                    "command(g1.echo) rejected/unexpected: ok={} code={}",
+                    resp.ok, resp.code
+                ),
+                "command".to_string(),
+            ));
+        }
+        result.command = true;
+        result.command_payload = resp.payload;
+        next_seq = 4;
+    }
+
+    // 4. shutdown -> 受理
+    let (resp, _) = do_request(handle, key, session_id, next_seq, "shutdown", "")?;
     if !resp.ok || resp.code != "ok" || resp.payload != "shutdown" {
         return Err((
             "UnexpectedResponse".to_string(),
@@ -878,6 +908,8 @@ struct Status {
     failed_operation: Option<String>,
     ping: &'static str,
     capabilities: &'static str,
+    command: &'static str,
+    command_payload: Option<String>,
     shutdown: &'static str,
     capabilities_bytes: usize,
     capabilities_payload: Option<String>,
@@ -895,6 +927,8 @@ impl Status {
             failed_operation: None,
             ping: "pending",
             capabilities: "pending",
+            command: "skipped",
+            command_payload: None,
             shutdown: "pending",
             capabilities_bytes: 0,
             capabilities_payload: None,
@@ -915,8 +949,13 @@ impl Status {
             .as_deref()
             .map(json_quote)
             .unwrap_or_else(|| "null".to_string());
+        let command_payload = self
+            .command_payload
+            .as_deref()
+            .map(json_quote)
+            .unwrap_or_else(|| "null".to_string());
         format!(
-            "{{\"v\":1,\"arch\":{},\"pid\":{},\"stage\":{},\"error\":{},\"failedOperation\":{},\"ping\":{},\"capabilities\":{},\"shutdown\":{},\"capabilitiesBytes\":{},\"capabilitiesPayload\":{},\"stopEventSignaled\":{},\"elapsedMs\":{}}}",
+            "{{\"v\":1,\"arch\":{},\"pid\":{},\"stage\":{},\"error\":{},\"failedOperation\":{},\"ping\":{},\"capabilities\":{},\"command\":{},\"commandPayload\":{},\"shutdown\":{},\"capabilitiesBytes\":{},\"capabilitiesPayload\":{},\"stopEventSignaled\":{},\"elapsedMs\":{}}}",
             json_quote(self.arch),
             self.pid,
             json_quote(&self.stage),
@@ -924,6 +963,8 @@ impl Status {
             failed_operation,
             json_quote(self.ping),
             json_quote(self.capabilities),
+            json_quote(self.command),
+            command_payload,
             json_quote(self.shutdown),
             self.capabilities_bytes,
             capabilities_payload,
@@ -958,6 +999,9 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
     let key_hex = std::env::var("GTBOX_G1_KEY").unwrap_or_default();
     let status_path = std::env::var("GTBOX_G1_STATUS").unwrap_or_default();
     let graceful = std::env::var("GTBOX_G1_GRACEFUL").map(|v| v == "1").unwrap_or(false);
+    let bridge_command = std::env::var("GTBOX_G1_BRIDGE_CMD").map(|v| v == "1").unwrap_or(false);
+    let bridge_args_raw = std::env::var("GTBOX_G1_BRIDGE_ARGS").unwrap_or_else(|_| "gtbox-g1".to_string());
+    let bridge_args: String = bridge_args_raw.chars().take(256).collect();
 
     let mut status = Status::new(arch, pid);
     let finish = |status: &mut Status, path: &str, started: Instant| {
@@ -1005,7 +1049,7 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
         }
     };
 
-    let outcome = handshake(handle, &key, &session_id);
+    let outcome = handshake(handle, &key, &session_id, bridge_command, &bridge_args);
     unsafe { CloseHandle(handle) };
 
     let mut signal_stop_event = false;
@@ -1014,6 +1058,8 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
             status.stage = "ok".to_string();
             status.ping = if result.ping { "ok" } else { "failed" };
             status.capabilities = if result.capabilities { "ok" } else { "failed" };
+            status.command = if result.command { "ok" } else { "skipped" };
+            status.command_payload = if result.command { Some(result.command_payload) } else { None };
             status.shutdown = if result.shutdown { "ok" } else { "failed" };
             status.capabilities_bytes = result.capabilities_bytes;
             status.capabilities_payload = Some(result.capabilities_payload);
@@ -1024,25 +1070,27 @@ unsafe extern "system" fn worker(_arg: *mut c_void) -> u32 {
         }
         Err((stage, error, operation)) => {
             // 只有确定通过认证响应后才可能进入 Rejected/UnexpectedPayload 等阶段；
-            // 此时 ping/capabilities 的已完成部分由操作序号界定。
-            let failed_seq = match operation.as_str() {
-                "ping" => 1,
-                "capabilities" => 2,
-                "shutdown" => 3,
-                _ => 0,
-            };
-            if failed_seq > 1 {
-                status.ping = "ok";
-            }
-            if failed_seq > 2 {
-                status.capabilities = "ok";
-            }
-            if failed_seq == 1 {
-                status.ping = "failed";
-            } else if failed_seq == 2 {
-                status.capabilities = "failed";
-            } else if failed_seq == 3 {
-                status.shutdown = "failed";
+            // 已完成的操作按请求顺序回填，失败操作显式标记。
+            match operation.as_str() {
+                "ping" => status.ping = "failed",
+                "capabilities" => {
+                    status.ping = "ok";
+                    status.capabilities = "failed";
+                }
+                "command" => {
+                    status.ping = "ok";
+                    status.capabilities = "ok";
+                    status.command = "failed";
+                }
+                "shutdown" => {
+                    status.ping = "ok";
+                    status.capabilities = "ok";
+                    if bridge_command {
+                        status.command = "ok";
+                    }
+                    status.shutdown = "failed";
+                }
+                _ => {}
             }
             status.stage = stage;
             status.error = Some(error);

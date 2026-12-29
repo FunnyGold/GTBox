@@ -36,6 +36,15 @@ public sealed class G1SessionOptions
     /// <summary>是否启用自测目标的优雅退出事件（GTBOX_G1_GRACEFUL=1）；真实目标会忽略该环境变量。</summary>
     public bool GracefulShutdownEvent { get; set; } = true;
 
+    /// <summary>
+    /// 是否在握手时执行真实桥命令 `command(g1.echo)`（Round98，GTBOX_G1_BRIDGE_CMD=1）：
+    /// ping→capabilities→command→shutdown；默认 false 保持 Round96/97 的 3 步握手（3 条审计）不变。
+    /// </summary>
+    public bool EnableBridgeCommand { get; set; } = false;
+
+    /// <summary>桥命令 g1.echo 的参数（默认 gtbox-g1）；宿主 gate 返回 echo:&lt;args&gt;。</summary>
+    public string BridgeCommandArgs { get; set; } = "gtbox-g1";
+
     public IDictionary<string, string>? EnvironmentOverrides { get; set; }
     public bool KeepTempFiles { get; set; }
 }
@@ -46,6 +55,9 @@ public sealed class G1HandshakeInfo
     public string Stage { get; init; } = "";
     public bool PingOk { get; init; }
     public bool CapabilitiesOk { get; init; }
+    public bool CommandOk { get; init; }
+    public bool CommandSkipped { get; init; }
+    public string? CommandPayload { get; init; }
     public bool ShutdownOk { get; init; }
     public string? CapabilitiesPayload { get; init; }
     public int CapabilitiesBytes { get; init; }
@@ -135,7 +147,17 @@ public static class G1Session
         var token = BridgeSessionToken.Create();
         var key = token.CopyKey();
         var audit = new List<BridgeAuditRecord>();
-        var gate = new BridgeSessionGate(token, auditSink: r => { lock (audit) audit.Add(r); });
+        var gate = new BridgeSessionGate(
+            token,
+            commandHandler: req => req.Name switch
+            {
+                "g1.echo" => BridgeOperationResult.Success("echo:" + req.Args),
+                "g1.host_info" => BridgeOperationResult.Success(
+                    $"{{\"host_pid\":{Environment.ProcessId},\"host_arch\":\"{(Environment.Is64BitProcess ? "x64" : "x86")}\",\"session_id\":\"{token.SessionId}\"}}"),
+                _ => BridgeOperationResult.Failure(BridgeErrorCodes.Forbidden),
+            },
+            allowedCommands: new[] { "g1.echo", "g1.host_info" },
+            auditSink: r => { lock (audit) audit.Add(r); });
         var server = new BridgePipeServer(token, gate);
         var tempDir = Path.Combine(Path.GetTempPath(), "gtbox-g1", token.SessionId);
         var statusPath = Path.Combine(tempDir, "status.json");
@@ -156,6 +178,9 @@ public static class G1Session
             env["GTBOX_G1_KEY"] = Convert.ToHexString(key).ToLowerInvariant();
             env["GTBOX_G1_STATUS"] = statusPath;
             env["GTBOX_G1_GRACEFUL"] = options.GracefulShutdownEvent ? "1" : "0";
+            env["GTBOX_G1_BRIDGE_CMD"] = options.EnableBridgeCommand ? "1" : "0";
+            if (options.EnableBridgeCommand)
+                env["GTBOX_G1_BRIDGE_ARGS"] = options.BridgeCommandArgs ?? "gtbox-g1";
 
             var inject = EarlyInjector.Launch(new EarlyInjectorOptions
             {
@@ -257,7 +282,8 @@ public static class G1Session
                 };
             }
 
-            var handshakeOk = handshake.Stage == "ok" && handshake.PingOk && handshake.CapabilitiesOk && handshake.ShutdownOk;
+            var handshakeOk = handshake.Stage == "ok" && handshake.PingOk && handshake.CapabilitiesOk &&
+                handshake.ShutdownOk && (!options.EnableBridgeCommand || handshake.CommandOk);
             if (!handshakeOk)
             {
                 var exited = proc is null || HasExited(proc);
@@ -417,6 +443,7 @@ public static class G1Session
             string? GetStr(string name) => root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
             var ping = GetStr("ping") ?? "";
             var capabilities = GetStr("capabilities") ?? "";
+            var command = GetStr("command") ?? "";
             var shutdown = GetStr("shutdown") ?? "";
             var bytes = root.TryGetProperty("capabilitiesBytes", out var b) && b.TryGetInt32(out var bi) ? bi : 0;
             var nativeMs = root.TryGetProperty("elapsedMs", out var em) && em.TryGetInt64(out var emi) ? emi : 0;
@@ -426,6 +453,9 @@ public static class G1Session
                 Stage = stage,
                 PingOk = ping == "ok",
                 CapabilitiesOk = capabilities == "ok",
+                CommandOk = command == "ok",
+                CommandSkipped = command == "skipped" || command.Length == 0,
+                CommandPayload = GetStr("commandPayload"),
                 ShutdownOk = shutdown == "ok",
                 CapabilitiesPayload = GetStr("capabilitiesPayload"),
                 CapabilitiesBytes = bytes,

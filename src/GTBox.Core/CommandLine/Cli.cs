@@ -127,7 +127,7 @@ public static class Cli
   gtbox-cli fontlayout --font <字体> [--text <文本>|--text-file <文件>] [--size N] [--width W] [--height H] [--json] （G7 离线布局/缺字探针）
   gtbox-cli rgssfont --game <游戏目录> [--check|--install|--uninstall] （G7 RGSS Font.default_name 字体修复；仅散装脚本）
   gtbox-cli inject-early --exe <目标.exe> --payload-dll <payload.dll> [--args <参数>] [--working-dir <目录>] [--timeout 1..120] [--json] （G1 自研早期 DLL 注入；仅单机离线自有程序）
-  gtbox-cli inject-g1 --exe <目标.exe> [--args <参数>] [--working-dir <目录>] [--bootstrap-dll <路径>] [--timeout 1..120] [--wait-exit] [--json] （G1 会话编排：注入+HMAC握手+失败回滚）
+  gtbox-cli inject-g1 --exe <目标.exe> [--args <参数>] [--working-dir <目录>] [--bootstrap-dll <路径>] [--timeout 1..120] [--wait-exit] [--bridge] [--bridge-args <参数>] [--json] （G1 会话编排：注入+HMAC握手+真实桥命令+失败回滚）
 
 全部 47 个子命令（与 Cli.cs 的 switch 实际支持一致）：
   主流程：extract audit translate apply restore export import info
