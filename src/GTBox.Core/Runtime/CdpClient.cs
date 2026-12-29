@@ -19,6 +19,9 @@ public sealed class CdpClient : IAsyncDisposable
     private int _nextId;
     private bool _disposed;
 
+    /// <summary>连接是否仍处于 Open（远端关闭/异常后为 false，供上层触发重连）。</summary>
+    public bool IsOpen => !_disposed && _ws.State == WebSocketState.Open;
+
     public static async Task<CdpClient> ConnectAsync(Uri wsUri, CancellationToken ct = default)
     {
         var c = new CdpClient();

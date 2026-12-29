@@ -14,15 +14,21 @@ namespace GTBox.Core.Runtime;
 public sealed class ElectronRuntimeSession : IAsyncDisposable
 {
     private readonly Process _process;
-    private readonly CdpClient _cdp;
+    private CdpClient _cdp;
     private readonly int _port;
     private bool _disposed;
+    private readonly SemaphoreSlim _reconnectLock = new(1, 1);
+    private string _wsUrl;
+    private string _targetId;
+    private int _reconnectCount;
 
     public GameEntry Game { get; }
     public int Port => _port;
     public CdpClient Cdp => _cdp;
     public string? PageUrl { get; private set; }
     public int ProcessId { get; }
+    /// <summary>本轮会话自动重连次数（T3：MV/MZ 原窗口 CDP 远端异常断开后重连）。</summary>
+    public int ReconnectCount => _reconnectCount;
     /// <summary>显式附加的既有进程：StopAsync/DisposeAsync 对它永不 Kill，只断 CDP/释放句柄。</summary>
     public bool AdoptedExisting { get; }
 
@@ -102,7 +108,8 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         }
     }
 
-    private ElectronRuntimeSession(GameEntry game, Process process, int port, CdpClient cdp, string pageUrl, bool adoptedExisting = false)
+    private ElectronRuntimeSession(GameEntry game, Process process, int port, CdpClient cdp, string pageUrl, bool adoptedExisting = false,
+        string wsUrl = "", string targetId = "")
     {
         Game = game;
         _process = process;
@@ -111,6 +118,8 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         PageUrl = pageUrl;
         ProcessId = process.Id;
         AdoptedExisting = adoptedExisting;
+        _wsUrl = wsUrl;
+        _targetId = targetId;
     }
 
     /// <summary>
@@ -179,6 +188,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(90));
         string? wsUrl = null;
         string? pageUrl = null;
+        string? targetId = null;
         CdpClient cdp;
         try
         {
@@ -212,10 +222,12 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
                                 if (!IsMvMzDebuggerWebSocket(ws, port)) continue;
                                 wsUrl = ws;
                                 pageUrl = url;
+                                targetId = t["id"]?.GetValue<string>() ?? "";
                                 break;
                             }
                             wsUrl = ws;
                             pageUrl = url;
+                            targetId = t["id"]?.GetValue<string>() ?? "";
                             if (wsUrl is not null) break;
                         }
                     }
@@ -246,11 +258,11 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
             try { proc.Dispose(); } catch { }
             throw;
         }
-        return new ElectronRuntimeSession(game, proc, port, cdp, pageUrl ?? "");
+        return new ElectronRuntimeSession(game, proc, port, cdp, pageUrl ?? "", false, wsUrl ?? "", targetId ?? "");
     }
 
     public Task InjectAsync(RuntimeDictionary dict)
-        => _cdp.EvaluateRawAsync(RuntimeInjection.BuildScript(dict, enginePatch: IsMvMzEngine(Game)));
+        => EvaluateRawAsync(RuntimeInjection.BuildScript(dict, enginePatch: IsMvMzEngine(Game)));
 
     /// <summary>
     /// MZ 原窗口实验路径的作弊面板注入：必须等页面/游戏类就绪后，按 MvMzInjector 既有做法
@@ -268,7 +280,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
             ct.ThrowIfCancellationRequested();
             try
             {
-                var probe = await _cdp.EvaluateStringAsync(
+                var probe = await EvaluateStringAsync(
                     "(typeof Game_Battler==='function'&&typeof Game_Player==='function'&&typeof SceneManager!=='undefined'&&!!SceneManager._scene)?'1':'0'", 3000);
                 if (probe == "1") { ready = true; break; }
             }
@@ -279,19 +291,19 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         try
         {
             var cheatSrc = GTBox.Core.Engines.MvMzCheats.BuildInlineScript();
-            await _cdp.EvaluateStringAsync("window.__gtboxCheatSrc = ''; ''", 8000);
+            await EvaluateStringAsync("window.__gtboxCheatSrc = ''; ''", 8000);
             const int chunkSize = 3000;
             var sentChars = 0;
             for (int i = 0; i < cheatSrc.Length; i += chunkSize)
             {
                 var piece = cheatSrc.Substring(i, Math.Min(chunkSize, cheatSrc.Length - i));
                 var literal = System.Text.Json.JsonSerializer.Serialize(piece);
-                await _cdp.EvaluateStringAsync("window.__gtboxCheatSrc += " + literal + "; ''", 8000);
+                await EvaluateStringAsync("window.__gtboxCheatSrc += " + literal + "; ''", 8000);
                 sentChars += piece.Length;
             }
-            var applied = await _cdp.EvaluateStringAsync(
+            var applied = await EvaluateStringAsync(
                 "try { eval(window.__gtboxCheatSrc); window.__gtboxCheatSrc = null; 'ok' } catch (e) { window.__gtboxCheatSrc = null; 'ERR: ' + e.message }", 20000);
-            var installed = await _cdp.EvaluateStringAsync("window.__gtboxCheatInstalled === true ? '1' : '0'", 4000);
+            var installed = await EvaluateStringAsync("window.__gtboxCheatInstalled === true ? '1' : '0'", 4000);
             var ok = applied == "ok" && installed == "1";
             return (ok, ok
                 ? $"作弊面板已注入（{sentChars} 字符）；F8 打开/关闭"
@@ -331,6 +343,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(8));
         string? wsUrl = null;
         string? pageUrl = null;
+        string? targetId = null;
         CdpClient? cdp = null;
         try
         {
@@ -359,6 +372,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
                             if (!ElectronAttachDiscovery.IsValidAttachTarget(game.RootDir ?? "", port, url, ws, out _)) continue;
                             wsUrl = ws;
                             pageUrl = url;
+                            targetId = tid;
                             break;
                         }
                     }
@@ -377,7 +391,7 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
             cdp = await CdpClient.ConnectAsync(new Uri(wsUrl), ct);
             await cdp.SendAsync("Runtime.enable");
             try { await cdp.SendAsync("Page.enable"); } catch { }
-            return new ElectronRuntimeSession(game, existingProcess, port, cdp, pageUrl ?? "", adoptedExisting: true);
+            return new ElectronRuntimeSession(game, existingProcess, port, cdp, pageUrl ?? "", adoptedExisting: true, wsUrl ?? "", targetId ?? "");
         }
         catch (OperationCanceledException)
         {
@@ -394,17 +408,126 @@ public sealed class ElectronRuntimeSession : IAsyncDisposable
         }
     }
 
-    public Task<string?> StatsAsync() => _cdp.EvaluateStringAsync(
+    public Task<string?> StatsAsync() => EvaluateStringAsync(
         "window.__gtboxStats ? window.__gtboxStats() : ''");
 
-    /// <summary>T3（2026-12-30）：在已附加页面执行任意 JS（Runtime.evaluate，returnByValue），供悬浮层“修改”页快速修改器使用。</summary>
+    // ───────────── T3（Round114）：MV/MZ 原窗口 CDP 断线检测 + 自动重连 ─────────────
+    // 现象（Round113 真机）：NW.js 0.48.4 的 DevTools 服务在附加约 28–45 秒后会异常关闭 WebSocket（无关闭握手），
+    // 原 CdpClient 随即进入 Aborted，之后所有经 CDP 的操作（悬浮层修改器/状态回读/统计/翻译开关）失败。
+    // 处理：识别传输层失败 → 重新从 http://127.0.0.1:{port}/json/list 发现目标页（沿用启动/显式附加时的安全校验）→
+    // 新建 CdpClient → 重试一次原操作。页内已注入的脚本（作弊面板/翻译 hooks）通常仍在；不写游戏文件、不重启游戏。
+    private static bool IsTransportFailure(Exception ex)
+    {
+        for (var e = ex; e is not null; e = e.InnerException)
+        {
+            if (e is System.Net.WebSockets.WebSocketException || e is ObjectDisposedException || e is IOException) return true;
+            if (e is InvalidOperationException && (e.Message.Contains("WebSocket", StringComparison.Ordinal) || e.Message.Contains("CDP 连接已断开", StringComparison.Ordinal))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>重连本机回环调试端口上的目标页。返回是否已恢复 Open 连接。</summary>
+    private async Task<bool> TryReconnectAsync()
+    {
+        await _reconnectLock.WaitAsync();
+        try
+        {
+            if (_disposed || HasExited) return false;
+            if (_cdp.IsOpen) return true;
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
+            string? wsUrl = null;
+            string? pageUrl = null;
+            string? tidFound = null;
+            var isMvMz = IsMvMzEngine(Game);
+            for (var attempt = 0; attempt < 10 && wsUrl is null; attempt++)
+            {
+                if (_disposed || HasExited) return false;
+                try
+                {
+                    var json = await http.GetStringAsync($"http://127.0.0.1:{_port}/json/list");
+                    if (JsonNode.Parse(json) is JsonArray arr)
+                    {
+                        string? fallbackWs = null, fallbackUrl = null, fallbackTid = null;
+                        foreach (var t in arr)
+                        {
+                            if (t?["type"]?.GetValue<string>() != "page") continue;
+                            var tid = t["id"]?.GetValue<string>() ?? "";
+                            var url = t["url"]?.GetValue<string>() ?? "";
+                            var ws = t["webSocketDebuggerUrl"]?.GetValue<string>() ?? "";
+                            if (string.IsNullOrWhiteSpace(ws)) continue;
+                            if (isMvMz)
+                            {
+                                if (!IsMvMzAttachPageTarget(url, Game.RootDir)) continue;
+                                if (!IsMvMzDebuggerWebSocket(ws, _port)) continue;
+                            }
+                            else if (!ElectronAttachDiscovery.IsValidAttachTarget(Game.RootDir ?? "", _port, url, ws, out _)) continue;
+                            // 优先原 target；Electron 显式附加只接受原 target/原页面，避免改连其它页面。
+                            if (!string.IsNullOrEmpty(_targetId) && string.Equals(tid, _targetId, StringComparison.OrdinalIgnoreCase))
+                            {
+                                wsUrl = ws; pageUrl = url; tidFound = tid; break;
+                            }
+                            if (!isMvMz && !string.IsNullOrEmpty(PageUrl) && string.Equals(url, PageUrl, StringComparison.Ordinal))
+                            {
+                                wsUrl = ws; pageUrl = url; tidFound = tid; break;
+                            }
+                            if (fallbackWs is null) { fallbackWs = ws; fallbackUrl = url; fallbackTid = tid; }
+                        }
+                        if (wsUrl is null && fallbackWs is not null && (isMvMz || string.IsNullOrEmpty(_targetId)))
+                        {
+                            wsUrl = fallbackWs; pageUrl = fallbackUrl; tidFound = fallbackTid;
+                        }
+                    }
+                }
+                catch (HttpRequestException) { }
+                catch (TaskCanceledException) { }
+                catch (System.Text.Json.JsonException) { }
+                if (wsUrl is null) await Task.Delay(400);
+            }
+            if (wsUrl is null) return false;
+            var fresh = await CdpClient.ConnectAsync(new Uri(wsUrl));
+            await fresh.SendAsync("Runtime.enable");
+            try { await fresh.SendAsync("Page.enable"); } catch { }
+            var old = _cdp;
+            _cdp = fresh;
+            _wsUrl = wsUrl;
+            _targetId = tidFound ?? _targetId;
+            if (!string.IsNullOrEmpty(pageUrl)) PageUrl = pageUrl;
+            _reconnectCount++;
+            try { await old.DisposeAsync(); } catch { }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            try { Log.Warn($"CDP 自动重连失败（端口 {_port}）：{ex.Message}"); } catch { }
+            return false;
+        }
+        finally { _reconnectLock.Release(); }
+    }
+
+    private async Task<T> WithReconnectAsync<T>(Func<CdpClient, Task<T>> op)
+    {
+        try { return await op(_cdp); }
+        catch (Exception ex) when (IsTransportFailure(ex))
+        {
+            try { Log.Warn($"CDP 连接已断开（{ex.Message}），尝试重连本机调试端口 {_port}…"); } catch { }
+            if (!await TryReconnectAsync()) throw;
+            try { Log.Info($"CDP 已自动重连（第 {_reconnectCount} 次）：{PageUrl}（端口 {_port}）"); } catch { }
+            return await op(_cdp);
+        }
+    }
+
+    /// <summary>在已附加页面执行 JS 并返回原始结果节点；传输断开时自动重连并重试一次。</summary>
+    public Task<JsonNode?> EvaluateRawAsync(string expression, int timeoutMs = 20000)
+        => WithReconnectAsync(c => c.EvaluateRawAsync(expression, timeoutMs));
+
+    /// <summary>T3（2026-12-30）：在已附加页面执行任意 JS（Runtime.evaluate，returnByValue）；传输断开时自动重连并重试一次。供悬浮层“修改”页快速修改器/状态回读使用。</summary>
     public Task<string?> EvaluateStringAsync(string expression, int timeoutMs = 20000)
-        => _cdp.EvaluateStringAsync(expression, timeoutMs);
+        => WithReconnectAsync(c => c.EvaluateStringAsync(expression, timeoutMs));
 
-    public async Task ToggleAsync(bool enabled)
-        => await _cdp.EvaluateRawAsync($"window.__gtboxSetEnabled && window.__gtboxSetEnabled({(enabled ? "true" : "false")})");
+    public Task ToggleAsync(bool enabled)
+        => EvaluateRawAsync($"window.__gtboxSetEnabled && window.__gtboxSetEnabled({(enabled ? "true" : "false")})");
 
-    public Task ScreenshotAsync(string path) => _cdp.ScreenshotAsync(path);
+    public Task ScreenshotAsync(string path) => WithReconnectAsync(async c => { await c.ScreenshotAsync(path); return true; });
 
     /// <summary>结束游戏进程（killGame=false 时只断开 CDP）。</summary>
     public async Task StopAsync(bool killGame)
