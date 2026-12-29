@@ -29,7 +29,7 @@ public static partial class SelfTest
         var c6 = stateRuby.Contains("$game_player.x");
         var c7 = stateRuby.Contains("modifiedCount");
         var c8 = stateRuby.Contains(@"C:\\tmp\\state.json");
-        var c9 = stateRuby.Contains("inGame");
+        var c9 = stateRuby.Contains("inGame") && stateRuby.Contains("map_id.to_i > 0");
         Check("RGSS 悬浮层修改器：状态查询 Ruby 只读真实游戏变量并写 JSON（gold/god/wall/noEncounter/speed/mapId/playerX/playerY/modifiedCount）",
             c1 && c2 && c3 && c4 && c5 && c6 && c7 && c8 && c9, $"gold={c1} god={c2} wall={c3} ne={c4} map={c5} px={c6} mod={c7} path={c8} inGame={c9}");
 

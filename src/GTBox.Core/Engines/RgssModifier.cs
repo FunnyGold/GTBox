@@ -57,7 +57,6 @@ public static class RgssModifier
         return """
 # encoding: UTF-8
 begin
-  _ingame = (defined?($game_party) && $game_party && defined?($game_map) && $game_map && defined?($game_player) && $game_player ? true : false)
   _g = (($game_party.gold rescue 0) || 0).to_i
   _gd = (defined?(::GTBoxCheats) && ::GTBoxCheats.respond_to?(:god?) ? (::GTBoxCheats.god? ? true : false) : false)
   _w = (defined?(::GTBoxCheats) && ::GTBoxCheats.respond_to?(:noclip?) ? (::GTBoxCheats.noclip? ? true : false) : false)
@@ -65,6 +64,7 @@ begin
   _sp = (defined?(::GTBoxCheats) && ::GTBoxCheats.respond_to?(:speed) ? (::GTBoxCheats.speed || 1).to_i : 1)
   _map = (defined?($game_map) ? $game_map : nil)
   _mid = (_map ? _map.map_id.to_i : 0)
+  _ingame = (_map && _mid > 0 ? true : false)
   _mname = ""
   begin
     if _map && defined?($data_mapinfos) && $data_mapinfos && $data_mapinfos[_map.map_id]
