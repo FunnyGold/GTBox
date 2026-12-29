@@ -15,6 +15,17 @@ public sealed class RuntimeModifierState
     public bool InBattle { get; set; }
     public int ModifiedCount { get; set; }
     public string Error { get; set; } = "";
+    // RGSS/VX Ace 悬浮层修改器（经注入桥 RGSSEval 回读；MV/MZ 路径不设置，保持默认）。
+    public bool IsRgss { get; set; }
+    public int Gold { get; set; }
+    public bool God { get; set; }
+    public bool Wall { get; set; }
+    public bool NoEncounter { get; set; }
+    public int Speed { get; set; } = 1;
+    public int MapId { get; set; }
+    public string MapName { get; set; } = "";
+    public int PlayerX { get; set; } = -1;
+    public int PlayerY { get; set; } = -1;
 }
 
 /// <summary>

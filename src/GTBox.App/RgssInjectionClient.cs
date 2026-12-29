@@ -30,6 +30,8 @@ internal sealed class RgssInjectionClient : IDisposable
     private IntPtr _hProcess;
     private IntPtr _exportAddr;
     private bool _disposed;
+    // 探针只有一个全局脚本缓冲并临时子类化窗口；把远程 Eval 串行化，避免状态轮询/按钮动作/地图hook 并发互踩。
+    private readonly object _evalLock = new();
 
     public bool Loaded => _hProcess != IntPtr.Zero && _exportAddr != IntPtr.Zero;
 
@@ -101,24 +103,27 @@ internal sealed class RgssInjectionClient : IDisposable
     /// <summary>在目标主线程执行 Ruby；返回 RGSSEval 的返回码（0=成功，负数=注入/等待失败）。</summary>
     public int Eval(string ruby)
     {
-        if (_disposed || !Loaded) return -1100;
-        var bytes = Encoding.UTF8.GetBytes(ruby + "\0");
-        var remote = VirtualAllocEx(_hProcess, IntPtr.Zero, (nuint)bytes.Length, MemCommit | MemReserve, PageReadWrite);
-        if (remote == IntPtr.Zero) return -1101;
-        try
+        lock (_evalLock)
         {
-            if (!WriteProcessMemory(_hProcess, remote, bytes, (nuint)bytes.Length, out _)) return -1102;
-            var thread = CreateRemoteThread(_hProcess, IntPtr.Zero, UIntPtr.Zero, _exportAddr, remote, 0, out _);
-            if (thread == IntPtr.Zero) return -1103;
+            if (_disposed || !Loaded) return -1100;
+            var bytes = Encoding.UTF8.GetBytes(ruby + "\0");
+            var remote = VirtualAllocEx(_hProcess, IntPtr.Zero, (nuint)bytes.Length, MemCommit | MemReserve, PageReadWrite);
+            if (remote == IntPtr.Zero) return -1101;
             try
             {
-                var wait = WaitForSingleObject(thread, 8000);
-                if (wait != WaitObject0 || !GetExitCodeThread(thread, out var exitCode)) return -1104;
-                return unchecked((int)exitCode);
+                if (!WriteProcessMemory(_hProcess, remote, bytes, (nuint)bytes.Length, out _)) return -1102;
+                var thread = CreateRemoteThread(_hProcess, IntPtr.Zero, UIntPtr.Zero, _exportAddr, remote, 0, out _);
+                if (thread == IntPtr.Zero) return -1103;
+                try
+                {
+                    var wait = WaitForSingleObject(thread, 8000);
+                    if (wait != WaitObject0 || !GetExitCodeThread(thread, out var exitCode)) return -1104;
+                    return unchecked((int)exitCode);
+                }
+                finally { CloseHandle(thread); }
             }
-            finally { CloseHandle(thread); }
+            finally { VirtualFreeEx(_hProcess, remote, 0, MemRelease); }
         }
-        finally { VirtualFreeEx(_hProcess, remote, 0, MemRelease); }
     }
 
     private static string ExtractProbeDll()

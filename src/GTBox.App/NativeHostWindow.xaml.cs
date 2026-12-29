@@ -43,6 +43,9 @@ public partial class NativeHostWindow : Window
     private int _rgssInjectTick;
     private bool _rgssInjectBusy;
     private bool _rgssInjectHooked;
+    private bool _rgssModifierBusy;
+    private bool _rgssModifierReading;
+    private RuntimeModifierState? _rgssModifierState;
     private string _rgssInjectHookScript = "";
     private readonly System.Windows.Threading.DispatcherTimer FitTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private HostChild? _host;
@@ -417,7 +420,10 @@ public partial class NativeHostWindow : Window
                 BuildOverlayActions, OverlaySummary, OverlayDetails, () => LogText.Text,
                 OverlayDiagnostics, OverlayCheatText,
                 RgssCheats.Supports(_game) ? (Func<RuntimeMapSnapshot?>)(() => _mapSnapshot) : null,
-                TeleportRgssMapAsync);
+                TeleportRgssMapAsync,
+                _game.EngineId == "vxace" && RgssCheats.Supports(_game) ? ExecuteRgssModifierAsync : null,
+                _game.EngineId == "vxace" && RgssCheats.Supports(_game) ? ReadRgssModifierStateAsync : null,
+                rgssModifier: _game.EngineId == "vxace" && RgssCheats.Supports(_game));
             _overlay.Show();
             _overlay.FollowHost();
             var created = _overlay;
@@ -558,6 +564,73 @@ public partial class NativeHostWindow : Window
             return Task.FromResult((true, "已发送到 RGSS 脚本"));
         }
         catch (Exception ex) { return Task.FromResult((false, ex.Message)); }
+    }
+
+    // ── T2 悬浮层 RGSS 修改器（用户需求重定：作弊操作入口必须是 GTBox 悬浮层按钮 → 注入桥 → 真实状态回读） ──
+    private string RgssModifierStatePath()
+        => Path.Combine(AppPaths.DataDir, "tmp", "rgss-modifier-" + _game.Id + ".json");
+
+    /// <summary>悬浮层修改器按钮：仅在注入桥已加载时经 RgssInjectionClient.Eval 执行；未注入明确失败、不回退装脚本。</summary>
+    private async Task<(bool ok, string msg)> ExecuteRgssModifierAsync(string action)
+    {
+        var inject = _rgssInject;
+        if (_game.EngineId != "vxace" || inject is null || !inject.Loaded)
+            return (false, "RGSS 注入桥未就绪：请以 GTBOX_RGSS_INJECT=1 运行并等待注入完成（不会回退为安装作弊脚本）");
+        if (_rgssModifierBusy) return (false, "正在处理上一个修改器操作");
+        if (!RgssModifier.TryBuildActionRuby(action, out var ruby, out var label))
+            return (false, "不支持的 RGSS 修改器动作：" + action);
+        _rgssModifierBusy = true;
+        try
+        {
+            var res = await Task.Run(() => inject.Eval(ruby));
+            if (res != 0)
+            {
+                LogRgss($"悬浮层修改器：{label} 执行失败（RGSSEval={res}）", warn: true);
+                return (false, $"注入桥执行失败（RGSSEval={res}）");
+            }
+            LogRgss($"悬浮层修改器：{label} 已执行（悬浮层按钮→RgssInjectionClient.Eval→RGSSEval=0；未写脚本）");
+            return (true, "已执行：" + label);
+        }
+        catch (Exception ex)
+        {
+            LogRgss($"悬浮层修改器：{label} 异常：{ex.Message}", warn: true);
+            return (false, "注入桥执行异常：" + ex.Message);
+        }
+        finally { _rgssModifierBusy = false; }
+    }
+
+    /// <summary>悬浮层状态回读：经注入桥在游戏主线程执行只读 Ruby，把真实 gold/god/wall/noEncounter/speed/map 写 JSON 后由宿主读取。</summary>
+    private async Task<RuntimeModifierState?> ReadRgssModifierStateAsync()
+    {
+        var inject = _rgssInject;
+        if (_game.EngineId != "vxace" || inject is null || !inject.Loaded)
+            return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = "等待 RGSS 注入桥就绪（GTBOX_RGSS_INJECT=1）" };
+        if (_rgssModifierReading) return _rgssModifierState;
+        _rgssModifierReading = true;
+        try
+        {
+            var path = RgssModifierStatePath();
+            try { Directory.CreateDirectory(Path.GetDirectoryName(path)!); } catch { }
+            try { if (File.Exists(path)) File.Delete(path); } catch { }
+            var res = await Task.Run(() => inject.Eval(RgssModifier.BuildStateRuby(path)));
+            if (res != 0)
+                return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = $"状态读取失败（RGSSEval={res}）" };
+            string? text = null;
+            for (var i = 0; i < 20 && text is null; i++)
+            {
+                try { if (File.Exists(path)) text = File.ReadAllText(path); } catch { }
+                if (text is null) await Task.Delay(50);
+            }
+            if (text is null)
+                return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = "状态文件未生成" };
+            var st = RgssModifier.ParseState(text);
+            return _rgssModifierState = st ?? new RuntimeModifierState { IsRgss = true, Ok = false, Error = "状态 JSON 解析失败" };
+        }
+        catch (Exception ex)
+        {
+            return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = ex.Message };
+        }
+        finally { _rgssModifierReading = false; }
     }
 
     // ── 对齐游戏分辨率（一键 1:1） ──
@@ -2259,7 +2332,7 @@ internal static class RgssAdoptHonesty
         if (adoptOnly && isVxAce && !installed)
             return ("显式附加不启用RGSS运行时注入（需注入运行/装脚本）", "显式附加不启用RGSS运行时注入");
         var rgssWillInject = isVxAce && !installed && optIn && !injected;
-        var cheat = injected ? "运行时注入 ✓（F8）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : installed ? "补丁脚本（F8）" : cheatVisible ? "脚本（需安装）" : "—";
+        var cheat = injected ? "运行时注入 ✓（悬浮层修改器）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : installed ? "补丁脚本（F8）" : cheatVisible ? "脚本（需安装）" : "—";
         var map = injected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : installed ? "✓ RGSS（补丁脚本）" : supportsRgss ? "需安装脚本" : "—";
         return (cheat, map);
     }
@@ -2270,9 +2343,9 @@ internal static class RgssAdoptHonesty
         if (installed) return null;
         if (adoptOnly) return AdoptOverlayCheatText;
         if (injected)
-            return "RGSS VX Ace：已启用运行时注入，游戏内按 F8 呼出修改器/地图传送；实时地图自动显示，无需安装脚本、不改 Game.ini。\n\n下方“安装作弊脚本”仅作兼容备选。";
+            return "RGSS VX Ace：已启用运行时注入——本悬浮层“修改”页可直接点击 金钱 +10000 / 无敌 / 穿墙 / 不遇敌 / 移速 / 全部恢复默认（经注入桥在游戏内生效并回读真实状态，不写脚本、无需游戏内按键）；实时地图自动显示。\n\n游戏内 F8 修改器仅作辅助；下方“安装作弊脚本”仅作兼容备选。";
         if (optIn)
-            return "RGSS VX Ace：已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）；就绪后游戏内按 F8 呼出修改器，实时地图自动显示。\n\n下方“安装作弊脚本”仅作兼容备选。";
-        return "RGSS VX Ace：运行时注入默认关闭（避免部分游戏加载探针后黑屏）。如需 F8 修改器/实时地图，请安装下方“作弊脚本”，或显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏。";
+            return "RGSS VX Ace：已通过 GTBOX_RGSS_INJECT=1 启用运行时注入，正在等待游戏启动稳定（约需30秒）；就绪后悬浮层“修改”页的修改器按钮可用，实时地图自动显示。\n\n游戏内 F8 仅作辅助；下方“安装作弊脚本”仅作兼容备选。";
+        return "RGSS VX Ace：运行时注入默认关闭（避免部分游戏加载探针后黑屏）。如需修改器/实时地图，请显式设置环境变量 GTBOX_RGSS_INJECT=1 后重启游戏（启用后使用 GTBox 悬浮层“修改”页，无需游戏内按 F8）；或安装下方“作弊脚本”（非注入兼容备选）。";
     }
 }
