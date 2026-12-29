@@ -26,19 +26,25 @@ internal sealed class RgssInjectionClient : IDisposable
     private const uint PageReadWrite = 0x04;
     private const uint WaitObject0 = 0;
     private const uint StillActive = 0x102;
+    private const uint AuthMagic = 0x47545541; // 'AUTG' 小端，与探针 AUTH_MAGIC 一致
 
     private IntPtr _hProcess;
-    private IntPtr _exportAddr;
+    private IntPtr _exportAddr;        // 认证执行入口 GTBoxRgssRunAuth
+    private byte[]? _sessionKey;       // 32B 随机会话密钥（仅宿主与探针内存持有）
     private bool _disposed;
     // 探针只有一个全局脚本缓冲并临时子类化窗口；把远程 Eval 串行化，避免状态轮询/按钮动作/地图hook 并发互踩。
     private readonly object _evalLock = new();
 
-    public bool Loaded => _hProcess != IntPtr.Zero && _exportAddr != IntPtr.Zero;
+    public bool Loaded => _hProcess != IntPtr.Zero && _exportAddr != IntPtr.Zero && _sessionKey is { Length: 32 };
+    public bool AuthEnabled => Loaded;
+    public string SessionId { get; } = "";
 
-    private RgssInjectionClient(IntPtr hProcess, IntPtr exportAddr)
+    private RgssInjectionClient(IntPtr hProcess, IntPtr exportAddr, byte[] sessionKey, string sessionId)
     {
         _hProcess = hProcess;
         _exportAddr = exportAddr;
+        _sessionKey = sessionKey;
+        SessionId = sessionId;
     }
 
     public static RgssInjectionClient? TryAttach(Process process)
@@ -68,8 +74,36 @@ internal sealed class RgssInjectionClient : IDisposable
                 {
                     CloseHandle(h); return null;
                 }
-                var exportRva = PeExportRva(dllPath, "GTBoxRgssRun");
-                return new RgssInjectionClient(h, (IntPtr)((long)moduleBase + exportRva));
+                // T2 HMAC 认证会话：32B 随机密钥 -> 远程 GTBoxRgssAuthInit（一次性锁定）-> 后续 Eval 一律走 GTBoxRgssRunAuth。
+                // 若认证初始化失败，拒绝回退到未认证旧入口（关闭句柄并返回 null）。
+                var authInitRva = PeExportRva(dllPath, "GTBoxRgssAuthInit");
+                var authRunRva = PeExportRva(dllPath, "GTBoxRgssRunAuth");
+                var key = RandomNumberGenerator.GetBytes(32);
+                var sid = Convert.ToHexString(RandomNumberGenerator.GetBytes(8)).ToLowerInvariant();
+                IntPtr remoteKey = IntPtr.Zero;
+                try
+                {
+                    remoteKey = VirtualAllocEx(h, IntPtr.Zero, (nuint)key.Length, MemCommit | MemReserve, PageReadWrite);
+                    if (remoteKey == IntPtr.Zero) { CloseHandle(h); return null; }
+                    if (!WriteProcessMemory(h, remoteKey, key, (nuint)key.Length, out _)) { CloseHandle(h); return null; }
+                    var initThread = CreateRemoteThread(h, IntPtr.Zero, UIntPtr.Zero, (IntPtr)((long)moduleBase + authInitRva), remoteKey, 0, out _);
+                    if (initThread == IntPtr.Zero) { CloseHandle(h); return null; }
+                    try
+                    {
+                        uint initCode = 0;
+                        if (WaitForSingleObject(initThread, 8000) != WaitObject0 || !GetExitCodeThread(initThread, out initCode) || initCode != 0)
+                        {
+                            Log.Warn($"RGSS 探针认证会话初始化失败（code=0x{initCode:X}）；拒绝使用未认证旧入口");
+                            CloseHandle(h); return null;
+                        }
+                    }
+                    finally { CloseHandle(initThread); }
+                    return new RgssInjectionClient(h, (IntPtr)((long)moduleBase + authRunRva), key, sid);
+                }
+                finally
+                {
+                    if (remoteKey != IntPtr.Zero) { try { VirtualFreeEx(h, remoteKey, 0, MemRelease); } catch { } }
+                }
             }
             finally { CloseHandle(loadThread); }
         }
@@ -100,19 +134,32 @@ internal sealed class RgssInjectionClient : IDisposable
         return TryAttach(fallback);
     }
 
-    /// <summary>在目标主线程执行 Ruby；返回 RGSSEval 的返回码（0=成功，负数=注入/等待失败）。</summary>
+    /// <summary>认证执行 Ruby：HMAC-SHA256(会话密钥, script UTF-8) → GTBoxRgssRunAuth → RGSSEval；返回 RGSSEval 返回码（0=成功；-2011/-2012 等=认证失败）。</summary>
     public int Eval(string ruby)
     {
         lock (_evalLock)
         {
-            if (_disposed || !Loaded) return -1100;
-            var bytes = Encoding.UTF8.GetBytes(ruby + "\0");
-            var remote = VirtualAllocEx(_hProcess, IntPtr.Zero, (nuint)bytes.Length, MemCommit | MemReserve, PageReadWrite);
+            if (_disposed || !Loaded || _sessionKey is null) return -1100;
+            var scriptBytes = Encoding.UTF8.GetBytes(ruby + "\0");
+            var plain = Encoding.UTF8.GetBytes(ruby);
+            var mac = HMACSHA256.HashData(_sessionKey, plain);
+            var macBytes = Encoding.ASCII.GetBytes(Convert.ToHexString(mac).ToLowerInvariant()); // 64 ASCII
+            const int reqSize = 16; // Magic(4) + ScriptPtr(4) + MacPtr(4) + MacLen(4)
+            var total = scriptBytes.Length + macBytes.Length + reqSize;
+            var remote = VirtualAllocEx(_hProcess, IntPtr.Zero, (nuint)total, MemCommit | MemReserve, PageReadWrite);
             if (remote == IntPtr.Zero) return -1101;
             try
             {
-                if (!WriteProcessMemory(_hProcess, remote, bytes, (nuint)bytes.Length, out _)) return -1102;
-                var thread = CreateRemoteThread(_hProcess, IntPtr.Zero, UIntPtr.Zero, _exportAddr, remote, 0, out _);
+                var block = new byte[total];
+                Buffer.BlockCopy(scriptBytes, 0, block, 0, scriptBytes.Length);
+                Buffer.BlockCopy(macBytes, 0, block, scriptBytes.Length, macBytes.Length);
+                var reqOff = scriptBytes.Length + macBytes.Length;
+                BitConverter.TryWriteBytes(block.AsSpan(reqOff, 4), AuthMagic);
+                BitConverter.TryWriteBytes(block.AsSpan(reqOff + 4, 4), (uint)(long)remote);
+                BitConverter.TryWriteBytes(block.AsSpan(reqOff + 8, 4), (uint)((long)remote + scriptBytes.Length));
+                BitConverter.TryWriteBytes(block.AsSpan(reqOff + 12, 4), 64);
+                if (!WriteProcessMemory(_hProcess, remote, block, (nuint)block.Length, out _)) return -1102;
+                var thread = CreateRemoteThread(_hProcess, IntPtr.Zero, UIntPtr.Zero, _exportAddr, (IntPtr)((long)remote + reqOff), 0, out _);
                 if (thread == IntPtr.Zero) return -1103;
                 try
                 {

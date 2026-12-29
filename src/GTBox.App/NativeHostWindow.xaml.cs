@@ -333,8 +333,8 @@ public partial class NativeHostWindow : Window
             }
             if (brightStreak < 2) LogRgss("注入桥：亮度采集不可用，按等待超时继续注入（已记录 WARN；后续看门狗仍生效）", warn: true);
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
-            if (client is null) { LogRgss("注入桥加载失败（未找到 RGSS301/目标非 WOW64）；仍可使用补丁路径", warn: true); return; }
-            LogRgss($"注入桥：探针已附加（gameHwnd=0x{session.GameHwnd.ToInt64():X}，RGSS300/301 双库探针）");
+            if (client is null) { LogRgss("注入桥加载失败（未找到 RGSS301/目标非 WOW64/探针 HMAC 认证会话初始化失败）；仍可使用补丁路径", warn: true); return; }
+            LogRgss($"注入桥：探针已附加（gameHwnd=0x{session.GameHwnd.ToInt64():X}，RGSS300/301 双库探针，HMAC-SHA256 会话 {client.SessionId}）");
             // client 从创建起由 finally 统一兜底释放：任何提前 return/异常未转交 _rgssInject 都 Dispose；成功转交后由 Closed 统一 Dispose。
             var handedOver = false;
             try

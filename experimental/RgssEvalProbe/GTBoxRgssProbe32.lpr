@@ -2,7 +2,9 @@ library GTBoxRgssProbe32;
 
 { RGSS VX Ace 注入桥（隔离原型，随后由 GTBox 原生宿主嵌入加载）。
   导出：
-    GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;  // GTBox 产品注入器使用，单参数远程线程友好
+    GTBoxRgssAuthInit(Key: PAnsiChar; KeyLen: LongInt): LongInt; stdcall;  // 一次性建立 HMAC 会话（32字节随机会话密钥）
+    GTBoxRgssRunAuth(ReqPtr: Pointer): LongInt; stdcall;                  // 认证执行：校验 HMAC-SHA256(script) 后 RGSSEval
+    GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;  // 旧入口；AuthInit 成功后禁用（-2013）
     GTBoxAgentProcess(ReqPtr): Integer; stdcall;        // 旧 NativeAgentInjector 文件脚本兼容入口
   通过子类化 Game.exe 窗口 + SendMessageTimeout(WM_APP+77) 保证 RGSSEval 在游戏主线程执行。
   不写 Game.ini、不写 Scripts*.rvdata2、不修改游戏文件。 }
@@ -15,6 +17,13 @@ const
   WM_GTBOX_EVAL = $8000 + 77;
   SMTO_BLOCK = 1;
   SMTO_ABORTIFHUNG = 2;
+  AUTH_MAGIC = $47545541; // 'AUTG' 小端（Host 写入 LongWord $47545541）
+  AUTH_KEY_LEN = 32;
+  PROV_RSA_AES = 24;
+  CRYPT_VERIFYCONTEXT = $F0000000;
+  CALG_SHA_256 = $0000800C;
+  HP_HASHVAL = 2;
+  HEXCHARS = '0123456789abcdef';
 
 type
   PAgentRequest = ^TAgentRequest;
@@ -29,6 +38,15 @@ type
     Cookie: LongWord;
   end;
   TRgssEval = function(Script: PAnsiChar): LongInt; cdecl;
+  PAuthRequest = ^TAuthRequest;
+  TAuthRequest = packed record
+    Magic: LongWord;
+    Script: Pointer;
+    Mac: Pointer;
+    MacLen: LongInt;
+  end;
+  TSha256 = array[0..31] of Byte;
+  THmacHex = array[0..63] of AnsiChar;
 
 var
   Fn: TRgssEval;
@@ -38,6 +56,11 @@ var
   TargetPid: LongWord;
   FoundHwnd: HWND;
   OldProc: Pointer;
+  AuthKey: array[0..31] of Byte;
+  AuthReady: Boolean = False;
+  AuthEvalCount: LongWord = 0;
+  HmacInner: array[0..64 + 32767] of Byte;
+  HmacOuter: array[0..95] of Byte;
 
 function GetWindowThreadProcessId(hWnd: HWND; var lpdwProcessId: LongWord): LongWord; stdcall; external 'user32.dll' name 'GetWindowThreadProcessId';
 function IsWindowVisible(hWnd: HWND): BOOL; stdcall; external 'user32.dll' name 'IsWindowVisible';
@@ -49,6 +72,13 @@ function SendMessageTimeoutA(hWnd: HWND; Msg: UINT; wParam: WPARAM; lParam: LPAR
 function GetTopWindow(hWnd: HWND): HWND; stdcall; external 'user32.dll' name 'GetTopWindow';
 function GetWindow(hWnd: HWND; uCmd: UINT): HWND; stdcall; external 'user32.dll' name 'GetWindow';
 function EnumChildWindows(hWndParent: HWND; cb: Pointer; lParam: LPARAM): BOOL; stdcall; external 'user32.dll' name 'EnumChildWindows';
+function lstrlenA(lpString: PAnsiChar): Integer; stdcall; external 'kernel32.dll' name 'lstrlenA';
+function CryptAcquireContextA(var phProv: DWORD; szContainer: PAnsiChar; szProvider: PAnsiChar; dwProvType: DWORD; dwFlags: DWORD): BOOL; stdcall; external 'advapi32.dll' name 'CryptAcquireContextA';
+function CryptCreateHash(hProv: DWORD; Algid: DWORD; hKey: DWORD; dwFlags: DWORD; var phHash: DWORD): BOOL; stdcall; external 'advapi32.dll' name 'CryptCreateHash';
+function CryptHashData(hHash: DWORD; pbData: Pointer; dwDataLen: DWORD; dwFlags: DWORD): BOOL; stdcall; external 'advapi32.dll' name 'CryptHashData';
+function CryptGetHashParam(hHash: DWORD; dwParam: DWORD; pbData: Pointer; var pdwDataLen: DWORD; dwFlags: DWORD): BOOL; stdcall; external 'advapi32.dll' name 'CryptGetHashParam';
+function CryptDestroyHash(hHash: DWORD): BOOL; stdcall; external 'advapi32.dll' name 'CryptDestroyHash';
+function CryptReleaseContext(hProv: DWORD; dwFlags: DWORD): BOOL; stdcall; external 'advapi32.dll' name 'CryptReleaseContext';
 
 function FindProcChild(h: HWND; l: LPARAM): BOOL; stdcall;
 var
@@ -133,10 +163,105 @@ begin
   if Result = 0 then Result := GetModuleHandleA('RGSS302.dll');
 end;
 
+function Sha256Digest(const Data; Len: Integer; out Digest: TSha256): Boolean;
+var
+  HProv, HHash: DWORD;
+  N: DWORD;
+begin
+  Result := False;
+  HProv := 0;
+  HHash := 0;
+  if not CryptAcquireContextA(HProv, nil, nil, PROV_RSA_AES, CRYPT_VERIFYCONTEXT) then Exit;
+  try
+    if not CryptCreateHash(HProv, CALG_SHA_256, 0, 0, HHash) then Exit;
+    try
+      if (Len > 0) and not CryptHashData(HHash, @Data, DWORD(Len), 0) then Exit;
+      N := 32;
+      if not CryptGetHashParam(HHash, HP_HASHVAL, @Digest, N, 0) then Exit;
+      Result := N = 32;
+    finally
+      CryptDestroyHash(HHash);
+    end;
+  finally
+    CryptReleaseContext(HProv, 0);
+  end;
+end;
+
+function ComputeHmacHex(Script: PAnsiChar; Len: Integer; out Hex: THmacHex): Boolean;
+var
+  I: Integer;
+  K: Byte;
+  D: TSha256;
+begin
+  Result := False;
+  if (Len < 0) or (Len > 32767) then Exit;
+  for I := 0 to 63 do
+  begin
+    if I < AUTH_KEY_LEN then K := AuthKey[I] else K := 0;
+    HmacInner[I] := K xor $36;
+    HmacOuter[I] := K xor $5C;
+  end;
+  if Len > 0 then Move(Script^, HmacInner[64], Len);
+  if not Sha256Digest(HmacInner, 64 + Len, D) then Exit;
+  Move(D, HmacOuter[64], 32);
+  if not Sha256Digest(HmacOuter, 96, D) then Exit;
+  for I := 0 to 31 do
+  begin
+    Hex[I * 2] := HEXCHARS[(D[I] shr 4) + 1];
+    Hex[I * 2 + 1] := HEXCHARS[(D[I] and $0F) + 1];
+  end;
+  Result := True;
+end;
+
+{ 一次性建立认证会话：32 字节随机会话密钥；建立后不可被再次 Init 覆盖。 }
+function GTBoxRgssAuthInit(Key: PAnsiChar; KeyLen: LongInt): LongInt; stdcall;
+begin
+  if AuthReady then begin Result := -2010; Exit; end;
+  if (Key = nil) or (KeyLen <> AUTH_KEY_LEN) then begin Result := -2015; Exit; end;
+  Move(Key^, AuthKey[0], AUTH_KEY_LEN);
+  AuthReady := True;
+  AuthEvalCount := 0;
+  Result := 0;
+end;
+
+{ 认证执行：校验 HMAC-SHA256(key, scriptBytes) 后再在游戏主线程 RGSSEval。
+  拒绝码：-2011 未认证；-2012 MAC 不匹配；-2013 旧入口已禁用；-2014 HMAC 内部错误；
+          -2016/-2017 请求非法；-2018 脚本过长。 }
+function GTBoxRgssRunAuth(ReqPtr: Pointer): LongInt; stdcall;
+var
+  Req: PAuthRequest;
+  Script, Mac: PAnsiChar;
+  Hex: THmacHex;
+  N, I, Diff: Integer;
+  HMod: HMODULE;
+begin
+  if not AuthReady then begin Result := -2011; Exit; end;
+  if ReqPtr = nil then begin Result := -2016; Exit; end;
+  Req := PAuthRequest(ReqPtr);
+  if Req^.Magic <> AUTH_MAGIC then begin Result := -2016; Exit; end;
+  if (Req^.Script = nil) or (Req^.Mac = nil) or (Req^.MacLen <> 64) then begin Result := -2017; Exit; end;
+  Script := PAnsiChar(Req^.Script);
+  Mac := PAnsiChar(Req^.Mac);
+  N := lstrlenA(Script);
+  if N > 32767 then begin Result := -2018; Exit; end;
+  if not ComputeHmacHex(Script, N, Hex) then begin Result := -2014; Exit; end;
+  Diff := 0;
+  for I := 0 to 63 do Diff := Diff or (Ord(Hex[I]) xor Ord(Mac[I]));
+  if Diff <> 0 then begin Result := -2012; Exit; end;
+  HMod := FindRgssModule;
+  if HMod = 0 then begin Result := -1004; Exit; end;
+  @Fn := GetProcAddress(HMod, 'RGSSEval');
+  if @Fn = nil then begin Result := -1005; Exit; end;
+  Inc(AuthEvalCount);
+  Result := EvalOnMainThread(Script);
+end;
+
 function GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;
 var
   HMod: HMODULE;
 begin
+  { 认证会话建立后，旧的无认证入口一律拒绝（防止绕过 HMAC）。 }
+  if AuthReady then begin Result := -2013; Exit; end;
   HMod := FindRgssModule;
   if HMod = 0 then begin Result := -1004; Exit; end;
   @Fn := GetProcAddress(HMod, 'RGSSEval');
@@ -153,6 +278,11 @@ var
 begin
   Result := 0;
   try
+    if AuthReady then
+    begin
+      if ReqPtr <> nil then PAgentRequest(ReqPtr)^.Result2 := 100009; // 认证会话已建立：旧文件脚本入口禁用
+      Exit;
+    end;
     if ReqPtr <> nil then
     begin
       PAgentRequest(ReqPtr)^.Result := AgentPingOk;
@@ -190,6 +320,8 @@ begin
 end;
 
 exports
+  GTBoxRgssAuthInit,
+  GTBoxRgssRunAuth,
   GTBoxRgssRun,
   GTBoxAgentProcess;
 

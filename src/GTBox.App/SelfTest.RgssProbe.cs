@@ -29,6 +29,8 @@ public static partial class SelfTest
                      text.Contains("RGSS301.dll", StringComparison.Ordinal) &&
                      text.Contains("RGSS302.dll", StringComparison.Ordinal) &&
                      text.Contains("GTBoxRgssRun", StringComparison.Ordinal) &&
+                     text.Contains("GTBoxRgssAuthInit", StringComparison.Ordinal) &&
+                     text.Contains("GTBoxRgssRunAuth", StringComparison.Ordinal) &&
                      text.Contains("GTBoxAgentProcess", StringComparison.Ordinal) &&
                      !text.Contains("_archive-20261229", StringComparison.Ordinal) &&
                      !text.Contains("rgss_eval.txt", StringComparison.Ordinal);
