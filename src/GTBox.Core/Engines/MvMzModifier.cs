@@ -17,6 +17,7 @@ public sealed class RuntimeModifierState
     public string Error { get; set; } = "";
     // RGSS/VX Ace 悬浮层修改器（经注入桥 RGSSEval 回读；MV/MZ 路径不设置，保持默认）。
     public bool IsRgss { get; set; }
+    public bool InGame { get; set; }
     public int Gold { get; set; }
     public bool God { get; set; }
     public bool Wall { get; set; }

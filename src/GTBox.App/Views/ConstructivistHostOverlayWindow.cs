@@ -1223,7 +1223,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
         try
         {
             var st = await _modifierState();
-            _lastModifierOk = st is { Ok: true };
+            // RGSS：标题画面/未进入游戏（$game_party/$game_map/$game_player 未就绪）时按钮禁用并提示，避免可点但必然失败。
+            _lastModifierOk = st is { Ok: true } && (!_rgssModifier || st.InGame);
             if (_rgssModifier) { try { _modifierButtons.IsEnabled = _lastModifierOk && !_modifierBusy; } catch { } }
             if (st is null || !st.Ok)
             {
@@ -1232,6 +1233,11 @@ public sealed class ConstructivistHostOverlayWindow : Window
             }
             if (st.IsRgss)
             {
+                if (!st.InGame)
+                {
+                    _modifierInfoText.Text = "等待进入游戏（标题画面/尚未开始游戏）… 进入后可修改 金币/无敌/穿墙/不遇敌/移速";
+                    return;
+                }
                 _modifierInfoText.Text = $"金币 {st.Gold:N0} · 无敌 {(st.God ? "开" : "关")} · 穿墙 {(st.Wall ? "开" : "关")} · 不遇敌 {(st.NoEncounter ? "开" : "关")} · 移速 {st.Speed}× · 地图 {st.MapId} {st.MapName} ({st.PlayerX},{st.PlayerY}) · 已修改 {st.ModifiedCount} 项";
                 return;
             }

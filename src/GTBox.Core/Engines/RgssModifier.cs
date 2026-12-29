@@ -57,6 +57,7 @@ public static class RgssModifier
         return """
 # encoding: UTF-8
 begin
+  _ingame = (defined?($game_party) && $game_party && defined?($game_map) && $game_map && defined?($game_player) && $game_player ? true : false)
   _g = (($game_party.gold rescue 0) || 0).to_i
   _gd = (defined?(::GTBoxCheats) && ::GTBoxCheats.respond_to?(:god?) ? (::GTBoxCheats.god? ? true : false) : false)
   _w = (defined?(::GTBoxCheats) && ::GTBoxCheats.respond_to?(:noclip?) ? (::GTBoxCheats.noclip? ? true : false) : false)
@@ -75,7 +76,7 @@ begin
   _px = (defined?($game_player) && $game_player ? $game_player.x.to_i : -1)
   _py = (defined?($game_player) && $game_player ? $game_player.y.to_i : -1)
   _mod = (_gd ? 1 : 0) + (_w ? 1 : 0) + (_ne ? 1 : 0) + (_sp > 1 ? 1 : 0)
-  _json = "{\"ok\":true,\"gold\":#{_g},\"god\":#{_gd},\"wall\":#{_w},\"noEncounter\":#{_ne},\"speed\":#{_sp},\"mapId\":#{_mid},\"mapName\":#{_mname.inspect},\"playerX\":#{_px},\"playerY\":#{_py},\"modifiedCount\":#{_mod}}"
+  _json = "{\"ok\":true,\"inGame\":#{_ingame},\"gold\":#{_g},\"god\":#{_gd},\"wall\":#{_w},\"noEncounter\":#{_ne},\"speed\":#{_sp},\"mapId\":#{_mid},\"mapName\":#{_mname.inspect},\"playerX\":#{_px},\"playerY\":#{_py},\"modifiedCount\":#{_mod}}"
   File.open('__PATH__','wb'){|f| f.write(_json)}
 rescue Exception => e
   begin
@@ -104,6 +105,7 @@ end
                 return st;
             }
             st.Gold = r.TryGetProperty("gold", out var g) && g.TryGetInt32(out var gi) ? gi : 0;
+            st.InGame = r.TryGetProperty("inGame", out var ig) && ig.ValueKind == JsonValueKind.True;
             st.God = r.TryGetProperty("god", out var gd) && gd.ValueKind == JsonValueKind.True;
             st.Wall = r.TryGetProperty("wall", out var w) && w.ValueKind == JsonValueKind.True;
             st.NoEncounter = r.TryGetProperty("noEncounter", out var ne) && ne.ValueKind == JsonValueKind.True;

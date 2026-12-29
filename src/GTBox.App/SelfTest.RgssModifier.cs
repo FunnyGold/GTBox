@@ -29,13 +29,16 @@ public static partial class SelfTest
         var c6 = stateRuby.Contains("$game_player.x");
         var c7 = stateRuby.Contains("modifiedCount");
         var c8 = stateRuby.Contains(@"C:\\tmp\\state.json");
+        var c9 = stateRuby.Contains("inGame");
         Check("RGSS 悬浮层修改器：状态查询 Ruby 只读真实游戏变量并写 JSON（gold/god/wall/noEncounter/speed/mapId/playerX/playerY/modifiedCount）",
-            c1 && c2 && c3 && c4 && c5 && c6 && c7 && c8, $"gold={c1} god={c2} wall={c3} ne={c4} map={c5} px={c6} mod={c7} path={c8}");
+            c1 && c2 && c3 && c4 && c5 && c6 && c7 && c8 && c9, $"gold={c1} god={c2} wall={c3} ne={c4} map={c5} px={c6} mod={c7} path={c8} inGame={c9}");
 
-        var st = RgssModifier.ParseState("{\"ok\":true,\"gold\":10000,\"god\":true,\"wall\":false,\"noEncounter\":false,\"speed\":2,\"mapId\":96,\"mapName\":\"D 标题\",\"playerX\":1,\"playerY\":0,\"modifiedCount\":2}");
+        var st = RgssModifier.ParseState("{\"ok\":true,\"inGame\":true,\"gold\":10000,\"god\":true,\"wall\":false,\"noEncounter\":false,\"speed\":2,\"mapId\":96,\"mapName\":\"D 标题\",\"playerX\":1,\"playerY\":0,\"modifiedCount\":2}");
+        var titleSt = RgssModifier.ParseState("{\"ok\":true,\"inGame\":false,\"gold\":0,\"god\":false,\"wall\":false,\"noEncounter\":false,\"speed\":1,\"mapId\":0,\"mapName\":\"\",\"playerX\":-1,\"playerY\":-1,\"modifiedCount\":0}");
         Check("RGSS 悬浮层修改器：状态 JSON 解析（gold/god/speed/map/player/modifiedCount/IsRgss）",
-            st is not null && st.Ok && st.IsRgss && st.Gold == 10000 && st.God && !st.Wall && !st.NoEncounter && st.Speed == 2
-            && st.MapId == 96 && st.MapName == "D 标题" && st.PlayerX == 1 && st.PlayerY == 0 && st.ModifiedCount == 2, "ok");
+            st is not null && st.Ok && st.IsRgss && st.InGame && st.Gold == 10000 && st.God && !st.Wall && !st.NoEncounter && st.Speed == 2
+            && st.MapId == 96 && st.MapName == "D 标题" && st.PlayerX == 1 && st.PlayerY == 0 && st.ModifiedCount == 2
+            && titleSt is not null && titleSt.Ok && !titleSt.InGame, "ok");
         var bad = RgssModifier.ParseState("{\"ok\":false,\"error\":\"NameError: GTBoxCheats\"}");
         Check("RGSS 悬浮层修改器：失败状态 JSON 保留可读错误；空/坏 JSON 返回 null",
             bad is not null && !bad.Ok && bad.Error.Contains("NameError") && RgssModifier.ParseState("not-json") is null && RgssModifier.ParseState("") is null, "ok");
