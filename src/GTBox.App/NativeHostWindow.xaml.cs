@@ -272,6 +272,8 @@ public partial class NativeHostWindow : Window
                 // 直接把完整的 RGSS VX Ace 作弊/修改器 Ruby（F8 面板、无敌/穿墙/不遇敌/移速/物品技能开关变量/地图传送 + MapProbe）
                 // 经 RGSSEval 注入到游戏内存，不再安装到 Scripts.rvdata2/Game.ini；所有 class/module 显式挂根命名空间，
                 // 避免 RGSSEval 在 Scene_Base 调用栈内执行时被嵌套进 Scene_Base 下。
+                // 纯注入路径不会走安装脚本/传送逻辑，必须在此先创建 live-map 目录，否则 MapProbe 的 File.open 会因目录缺失被 rescue 静默吞掉。
+                try { Directory.CreateDirectory(RgssMapProbe.OutputDir(_game)); } catch { }
                 var ruby = RgssCheats.BuildRubyScript(new CheatOptions(), _game);
                 var snippet = System.Text.RegularExpressions.Regex.Replace(ruby, @"(?m)^(class|module) ([A-Za-z_][A-Za-z0-9_]*)", "$1 ::$2");
                 if (!snippet.StartsWith("# encoding:", StringComparison.Ordinal)) snippet = "# encoding: UTF-8\n" + snippet;

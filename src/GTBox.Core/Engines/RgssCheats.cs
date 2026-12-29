@@ -325,9 +325,7 @@ public static class RgssCheats
     public static string BuildRubyScript(CheatOptions o, GameEntry? g = null)
     {
         var template = g is not null && Legacy(g) ? LegacyRubyTemplate : RubyTemplate;
-        // Ruby 仅识别脚本首行 magic comment；必须放在最前（字体 fallback 前缀的注释会先输出），
-        // 否则 RGSSEval 按 ASCII-8BIT 解释中文面板文字，与游戏 UTF-8 字符串拼接时报 Encoding::CompatibilityError。
-        var built = "# encoding: UTF-8\n" + template
+        var built = template
             .Replace("__GOD__", o.GodMode ? "true" : "false")
             .Replace("__NOCLIP__", o.Noclip ? "true" : "false")
             .Replace("__NOENC__", o.NoEncounter ? "true" : "false")
@@ -336,7 +334,9 @@ public static class RgssCheats
         built = RgssFontFix.BuildRubyScript(g is not null ? RgssFontFix.DiagnosticLogPath(g) : null) + "\n" + built;
         if (g is not null)
             built += "\n\n" + RgssMapProbe.BuildRubySnippet(g) + "\n";
-        return built;
+        // Ruby 仅识别脚本首行 magic comment；必须在所有前缀（字体 fallback 注释/MapProbe）拼完后统一放在最前，
+        // 否则 RGSSEval 按 ASCII-8BIT 解释中文面板文字，与游戏 UTF-8 字符串拼接时报 Encoding::CompatibilityError。
+        return "# encoding: UTF-8\n" + built;
     }
 
     private const string LegacyRubyTemplate = """
