@@ -15,3 +15,6 @@
 
 ## Round170 补充：`--check --game GoingFlat.exe` 只读回归（H 1.88.96，未启动/未碰 APPDATA）
 - `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\完结\Going Flat\GoingFlat.exe"` → **exit0**：`已知精确桶 godot_4_4_1_goingflat_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r305-t5c-list-regress/check-goingflat.out.txt`）。四桶（pone/Justan/Mobhent/GoingFlat）`--check` 只读回归全部通过。
+
+## Round171 补充：实验桥 Python 自检只读回归
+- `python -m unittest test_controller test_project_to_map test_run_project`（experimental/godot_bridge）→ exit0、Ran 25 tests OK（`r305-t5c-list-regress/unittest.out.txt`）；只读/临时目录，不启动游戏、不碰 APPDATA。源码/二进制未改。
