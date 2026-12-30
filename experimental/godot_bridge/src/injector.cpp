@@ -96,6 +96,10 @@ static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::w
     size_t pos = 0; int line_no = 0;
     while (pos <= data.size()) {
         size_t nl = data.find('\n', pos); std::string line = data.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos); ++line_no;
+        if (nl != std::string::npos && !line.empty() && line.back() == '\r') line.pop_back();
+        for (unsigned char ch : line) {
+            if (ch < 0x20 || ch == 0x7f) { std::fwprintf(stderr, L"映射文件第 %d 行包含控制字符\n", line_no); return false; }
+        }
         line = trim_ascii(line);
         if (!line.empty() && line[0] != '#') {
             size_t at = line.find("=>");
@@ -259,6 +263,7 @@ static bool encode_maps_utf8(const std::vector<std::pair<std::wstring, std::wstr
     out.clear();
     if (maps.size() > GTBOX_MAP_MAX) return false;
     for (const auto& kv : maps) {
+        if (kv.first.find(L'\0') != std::wstring::npos || kv.second.find(L'\0') != std::wstring::npos) return false;
         std::string from = narrow_utf8(kv.first.c_str());
         std::string to = narrow_utf8(kv.second.c_str());
         if (from.empty() || to.empty() || from.size() >= GTBOX_MAP_FROM_MAX || to.size() >= GTBOX_MAP_TO_MAX) return false;
