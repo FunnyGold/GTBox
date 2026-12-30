@@ -31,3 +31,9 @@ T4 Unity Mono 一键化（8–14 轮）：一键 BepInEx5 + XUnity + 本地后�
 - g21 后代码变化：`ec9e6dee`（1.87.89 CLI 路由修复）、`d35bac81`（1.87.95 TMP CJK fallback POC2 自动部署 + `--tmp-cjk-font` + `--check` 状态 + 17 自测）；g21 缺口现状：仍非真正一键（不自动提取/翻译/导出/起后端/启动/回填）、安装器无事务/哈希/备份回滚/卸载/体检、IL2CPP 仍拒绝/手动；TMP CJK 已产品化但需 install 部署、字体用户自备。
 - **注入策略决定**：沿用 BepInEx5+Doorstop+XUnity（已验证）；自有注入器加载 BepInEx/自研 bootstrap 列为后续评估项（T4-E/spike），原因见 Round128 证据 §3。
 - 下一步 T4-B：事务化一键安装（备份/哈希/回滚/卸载/健康检查；隔离副本成功/失败/取消用例）。
+
+
+## 7. T4-B 执行记录（Round129，2026-12-30；1.88.82）
+- 实现：`XUnityTransaction`（备份到 `<gameRoot>\_gtbox_backup\xunity-<时间戳>\pre\`+manifest；回滚校验/恢复/哈希校验；FindLatestBackup/RemoveInstalled）；`xunity --install` 默认安装前备份、BepInEx/XUnity 失败与 TMP fallback 失败自动回滚；新增 `--rollback`/`--uninstall`/`--health`；SelfTest 事务断言（Debug 1784/1784、H 1783/1783）。
+- 真机（Bastion 工作副本，`r273-t4b-unity-tx-install`）：有历史安装状态 54 项受保护文件——健康检查 exit0；install --force --from 离线源 exit0 + 备份；uninstall/rollback/失败自动回滚后哈希全部回到基线 same=True；干净状态 0→安装新增53→rollback→0 same=True；失败自动回滚→0 same=True。原 bastion-run 副本/E 原版未动。
+- 余项：下载 zip 哈希校验、异常中断手动滚动指引、TMP 成功部署与 IL2CPP；下一步 T4-C 端到端一键中文化链路（安装→导出→起 xunity-serve→启动→OCR）。
