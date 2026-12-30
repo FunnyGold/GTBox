@@ -26,3 +26,6 @@
 
 ## Round187 补充：`--map` 非法 UTF-8 项目 fail-closed 只读回归（H 1.88.96）
 - `gtbox-cli godotnative --map --project "r291-t5c-godotnative-map\diff\invalid-bytes.project.json" --out "r309-map-regen\invalid-utf8.map"` → **exit2**：`godotnative map 错误：project is not valid UTF-8`（`r309-map-regen/invalid-utf8.out.txt`）；只读未启动/未注入/未碰 APPDATA。
+
+## Round188 补充：`--map` 缺项目文件 fail-closed 只读回归（H 1.88.96）
+- `gtbox-cli godotnative --map --project "r309-map-regen\absent-project.json" --out "r309-map-regen\absent.map"` → **exit2**：`godotnative map 错误：Could not find file '…absent-project.json'.`（`r309-map-regen/absent.out.txt`）；只读未启动/未注入/未碰 APPDATA。
