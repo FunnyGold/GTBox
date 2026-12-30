@@ -68,6 +68,9 @@ public static class GodotNativeCommand
             Console.WriteLine("  godotnative --run --game <隔离副本exe> --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll>");
             Console.WriteLine("                  [--observe-ms 8000] [--game-args \"--windowed --resolution 1024x576\"] [--state-dir <新空目录>] [--map-file <map>]");
             Console.WriteLine("                                                          T5-C 实验 opt-in 会话：校验精确桶→启动注入→等 hooks_installed→观察→stop.control 安全卸载→校验 report");
+            Console.WriteLine("  godotnative --run-project --project <项目JSON> --game <隔离副本exe> --out-dir <新空目录> --injector <…> --dll <…>");
+            Console.WriteLine("                  [--baseline-capture <capture.jsonl>] [--baseline-ms 8000] [--observe-ms 20000] [--game-args \"…\"]");
+            Console.WriteLine("                                                          T5-C 两阶段编排：baseline 观察/复用 capture→C# project→map→live 应用→run-summary.json");
             Console.WriteLine("  说明：默认不注入/不启动游戏/不改 exe/pck/DLL；未知哈希返回 3（fail-closed），已知桶但头部/入口不匹配或读取失败返回 2，匹配返回 0。");
             Console.WriteLine("  --run 为实验 opt-in：不嵌入/不下载二进制，必须显式给出 --injector/--dll；仅用于隔离副本，不改 exe/pck/存档。");
             return 1;
@@ -79,6 +82,42 @@ public static class GodotNativeCommand
             path = exes[0];
         }
         if (!File.Exists(path)) { Console.WriteLine("找不到文件：" + path); return 2; }
+        if (o.ContainsKey("run-project"))
+        {
+            if (!o.TryGetValue("injector", out var rpInj) || !o.TryGetValue("dll", out var rpDll))
+            {
+                Console.WriteLine("--run-project 需要显式 --injector <gtbox_inject64.exe> 与 --dll <gtbox_godot_bridge.dll>（实验二进制不嵌入产品/不自动下载）。");
+                return 1;
+            }
+            if (!o.TryGetValue("project", out var rpProject) || string.IsNullOrWhiteSpace(rpProject) || rpProject == "true"
+                || !o.TryGetValue("out-dir", out var rpOut) || string.IsNullOrWhiteSpace(rpOut) || rpOut == "true")
+            {
+                Console.WriteLine("用法：godotnative --run-project --project <TranslationProject JSON> --game <隔离副本exe> --out-dir <新空目录>");
+                Console.WriteLine("        --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll> [--baseline-capture <capture.jsonl>]");
+                Console.WriteLine("        [--baseline-ms 8000] [--observe-ms 20000] [--ready-timeout-ms 20000] [--stop-timeout-ms 20000] [--game-args \"…\"]");
+                Console.WriteLine("  说明：baseline 无 map 观察（或复用 capture）→ GodotNativeMap 生成 live.map（0 条 fail-closed）→ live --map-file 应用 → run-summary.json；不嵌入/不下载二进制。");
+                return 1;
+            }
+            var rpOpts = new GodotNativeRunProjectOptions
+            {
+                ProjectPath = rpProject, GameExe = path, InjectorPath = rpInj, DllPath = rpDll, OutputDir = rpOut,
+                BaselineCapture = o.TryGetValue("baseline-capture", out var bc) && bc != "true" ? bc : null,
+                GameArgs = o.GetValueOrDefault("game-args", ""),
+                BaselineMs = int.TryParse(o.GetValueOrDefault("baseline-ms"), out var bm) && bm > 0 ? bm : 8000,
+                ObserveMs = int.TryParse(o.GetValueOrDefault("observe-ms"), out var om2) && om2 > 0 ? om2 : 20000,
+                ReadyTimeoutMs = int.TryParse(o.GetValueOrDefault("ready-timeout-ms"), out var rm2) && rm2 > 0 ? rm2 : 20000,
+                StopTimeoutMs = int.TryParse(o.GetValueOrDefault("stop-timeout-ms"), out var sm2) && sm2 > 0 ? sm2 : 20000,
+            };
+            var rpResult = GodotNativeRunProject.Run(rpOpts, s => Console.WriteLine(s));
+            Console.WriteLine($"summary={rpResult.SummaryPath}");
+            if (rpResult.Ok)
+            {
+                Console.WriteLine($"结果：两阶段编排完成（status=ok，map_entries={rpResult.MapEntries}，live_clean=True；详见 summary）");
+                return 0;
+            }
+            Console.WriteLine($"结果：两阶段编排失败（status={rpResult.Status}；未伪造 clean；详见 summary/上方日志）");
+            return rpResult.ExitCode == 0 ? 1 : rpResult.ExitCode;
+        }
         if (o.ContainsKey("run"))
         {
             if (!o.TryGetValue("injector", out var inj) || !o.TryGetValue("dll", out var dll))
