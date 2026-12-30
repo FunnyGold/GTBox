@@ -89,3 +89,8 @@
 
 ## Round212 补充：`--map` 自动创建输出父目录回归（H 1.88.48/1.88.96）
 - `r309-map-regen`：`--out r309-map-regen\newdir\sub\created.map --report r309-map-regen\newdir\sub\created.stats.json`（目录事先不存在）→ exit0；map 与 report 均生成（exists=True report=True）；只读未启动/未注入/未碰 APPDATA。
+
+## Round213 补充：map/report 写入顺序修复决策（文档，不改代码）
+- 依据 Round206 实测（`--report` 不可写时 exit2 但 map 已写入 45B）与 Round209 源码确认（`GodotNativeMap.cs` 312–316：先 `WriteAtomic(outPath)` 后 `WriteAtomic(reportPath)`）。
+- 决策建议（待实施）：`Write` 改为先分别写 `outPath+".tmp"` 与 `reportPath+".tmp"`（报告路径存在时）；两临时文件都成功后再 `File.Move(reportTmp→report)` 再 `File.Move(mapTmp→map)`（map 最后替换，保证 map 存在时 report 已成功；失败时清理两者 .tmp，不替换目标）；报告不可写时 map 也不写入；或明确保留“map 先写”为非事务契约并文档化。倾向前者，作为下一次产品小版本（1.88.97）候选并补自测断言（report 失败不落 map）。
+- 本轮仅决策记录；产品/H 保持 1.88.96；未启动/未注入/未碰 APPDATA；未 push（领先9，下一节点 Round215）。
