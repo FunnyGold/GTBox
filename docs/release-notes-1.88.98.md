@@ -10,7 +10,8 @@
 
 ## 验证（截至源码提交前）
 - Debug 自测：**1798/1798 全部通过**（隔离 `GTBOX_DATA_DIR`，日志 `gtbox-audit-20261224/r324-t5c-map-empty-fix/selftest-debug2.log`；新断言 `invalid=map file unreadable: … [FF] …`、`valid=ok`）。首次用默认数据目录曾出现无关“术语表：按术语表重译只动命中的条目”失败；隔离数据目录重跑后全部通过，两次均无新 map 断言失败（首次为测试夹具 `FF FE` 被 .NET 识别为 UTF-16 BOM，已改为严格字节解码并重测）。
-- H 1.88.98 安装与真机“空/仅注释/缺失 map”三例结果见 `docs/evidence/round324-t5c-empty-map-fix-2026-12-31.md`（发布后实测）。
+- H 1.88.98 安装成功（`1.88.98+9637bb95469ebde68bd5a731435d9faf39fe5665`）；H 自测 **1797/1797** 全通过。H 1.88.98 隔离副本三例：`empty.map`/仅注释 `comments.map`/缺失 map 均 **exit2**、state 目录未建、injector/目标未启动；APPDATA 121 文件整树还原后 `userRestoredSame=true`、原样本未变、procs=none。详见 `docs/evidence/round324-t5c-empty-map-fix-2026-12-31.md`。
+- PowerShell **7.7.1** 下 `publish.ps1`/`build_setup.ps1` 曾因 `Select-Object -First 1` 截断管道使 `$LASTEXITCODE` 为空误判；已改为直接捕获并 Trim（工具提交 `9637bb95`），pwsh 7.7.1 构建/安装包 exit0；E dist 保留 1.88.94–1.88.98。
 
 ## 边界
 - 仅修复 C# `--run` 启动前路径；native 实验二进制未重编；运行中热更新空表“拒绝并保留旧表”仍只有源码核对（未真机）；`--run-project` 的 map_empty 路径未重新真机；坏 map 其余类别、强杀 A/B/C、极小超时/`hooks_skipped` 仍未执行，不视为 T5-C 负向全矩阵完成。
