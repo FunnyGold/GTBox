@@ -48,6 +48,27 @@ public static partial class SelfTest
             trNoCfg.EndsWith(Path.Combine("BepInEx", "Translation", "zh-CN"), StringComparison.OrdinalIgnoreCase),
             $"withCfg={trWithCfg} noCfg={trNoCfg}");
 
+        // Round137（T4-C）：--play 就绪判断（BepInEx core + Doorstop 代理 + XUnity 插件）与配置端口解析。
+        var playRoot = Path.Combine(root, "XUnityPlay");
+        if (Directory.Exists(playRoot)) Directory.Delete(playRoot, true);
+        Directory.CreateDirectory(playRoot);
+        var playBefore = XUnityCommand.HasInstalledXUnity(playRoot);
+        Directory.CreateDirectory(Path.Combine(playRoot, "BepInEx", "core"));
+        Directory.CreateDirectory(Path.Combine(playRoot, "BepInEx", "plugins", "XUnity.AutoTranslator"));
+        File.WriteAllText(Path.Combine(playRoot, "BepInEx", "core", "BepInEx.Preloader.dll"), "stub");
+        File.WriteAllText(Path.Combine(playRoot, "BepInEx", "plugins", "XUnity.AutoTranslator", "XUnity.AutoTranslator.Plugin.BepInEx.dll"), "stub");
+        Directory.CreateDirectory(Path.Combine(playRoot, "BepInEx", "config"));
+        File.WriteAllText(Path.Combine(playRoot, "BepInEx", "config", "AutoTranslatorConfig.ini"),
+            "[General]\r\nLanguage=zh\r\n[Custom]\r\nUrl=http://127.0.0.1:18791/\r\n", new UTF8Encoding(false));
+        var playNoDoorstop = XUnityCommand.HasInstalledXUnity(playRoot);
+        File.WriteAllText(Path.Combine(playRoot, "winhttp.dll"), "stub");
+        var playAfter = XUnityCommand.HasInstalledXUnity(playRoot);
+        var playPort = XUnityBackendServer.ReadConfiguredPort(playRoot);
+        Check("XUnity --play 就绪判断与端口解析：缺 Doorstop 为 false、DLL 齐全为 true、读回本地 Url 端口 18791",
+            !playBefore && !playNoDoorstop && playAfter && playPort == 18791,
+            $"before={playBefore} noDoorstop={playNoDoorstop} after={playAfter} port={playPort}");
+        try { Directory.Delete(playRoot, true); } catch { }
+
         // Round133（T4-D 发现）：复制游戏目录后随目录带过来的 .gtbproj 内 GameId 是旧路径 id；
         // 加载应按当前游戏目录重绑，否则保存写到旧 id 的 legacy 路径并误判“外部版本冲突”。
         var rebindRoot = Path.Combine(root, "XUnityRebind");

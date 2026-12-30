@@ -1,4 +1,7 @@
 using System.IO;
+using System.Diagnostics;
+using GTBox.Core.Models;
+using GTBox.Core.Runtime;
 using GTBox.Core.Storage;
 using GTBox.Core.Translation;
 
@@ -43,6 +46,7 @@ public static class XUnityCommand
             Console.WriteLine("  xunity --import  --game <游戏目录> --import <目录>    导入 XUnity 已有的译文");
             Console.WriteLine("                   --import auto                         从游戏内 BepInEx\\Translation\\<语言> 导入");
             Console.WriteLine("  xunity --sync    --game <游戏目录>                    补漏同步：导入运行时缓存回填项目 → 清理占位并重新导出");
+            Console.WriteLine("  xunity --play    --game <游戏目录> [--port 8731]      一键启动：本地后端 + 启动游戏；游戏退出后自动停后端（需先 --prepare）");
             Console.WriteLine();
             Console.WriteLine("运行时翻译还要起后端：GTBox.exe --cli xunity-serve --game <游戏> [--port 8731]");
             return 1;
@@ -162,8 +166,128 @@ public static class XUnityCommand
             return count > 0 ? 0 : 2;
         }
 
+        // T4-C（Round137）：一键启动中文化——本地后端 + 启动游戏 + 命中/未命中日志；游戏退出后自动停后端（Ctrl+C 只停监控/后端，不杀游戏）。
+        if (o.ContainsKey("play")) return Play(game, project, o);
+
         Console.WriteLine("需要 --export <目录> 或 --import <目录>");
         return 1;
+    }
+
+    /// <summary>XUnity 安装是否就绪（BepInEx core + Doorstop 代理 + XUnity 插件）。</summary>
+    public static bool HasInstalledXUnity(string gameRoot)
+    {
+        try
+        {
+            var bep = Path.Combine(gameRoot, "BepInEx");
+            if (!Directory.Exists(bep)) return false;
+            if (!File.Exists(Path.Combine(gameRoot, "winhttp.dll")) && !File.Exists(Path.Combine(gameRoot, "version.dll"))) return false;
+            if (!File.Exists(Path.Combine(bep, "core", "BepInEx.Preloader.dll"))) return false;
+            var plugins = Path.Combine(bep, "plugins");
+            return Directory.Exists(plugins) && Directory.EnumerateFiles(plugins, "*XUnity*", SearchOption.AllDirectories).Any();
+        }
+        catch { return false; }
+    }
+
+    /// <summary>一键启动：起本地 XUnity 后端（端口默认取游戏 AutoTranslatorConfig.ini 的本地 Url）→ 启动游戏主 exe → 打印命中/未命中 → 游戏退出后自动停后端。</summary>
+    public static int Play(GameEntry game, TranslationProject project, IReadOnlyDictionary<string, string> options)
+    {
+        if (!string.Equals(game.EngineId, "unity", StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine($"✗ --play 只适用于 Unity 游戏（识别为 {game.EngineName}/{game.EngineId}）。");
+            return 1;
+        }
+        if (!HasInstalledXUnity(game.RootDir))
+        {
+            Console.WriteLine("✗ 还没装好 BepInEx/XUnity：先运行 xunity --prepare --game \"" + game.RootDir + "\" … 再 xunity --play。");
+            return 1;
+        }
+        if (!File.Exists(game.ExePath))
+        {
+            Console.WriteLine("✗ 找不到游戏主程序：" + game.ExePath);
+            return 1;
+        }
+        var configuredPort = XUnityBackendServer.ReadConfiguredPort(game.RootDir);
+        var port = configuredPort ?? 8731;
+        if (options.TryGetValue("port", out var portText) && int.TryParse(portText, out var requested) && requested > 0 && requested < 65536)
+            port = requested;
+        if (configuredPort is not null && configuredPort.Value != port)
+            Console.WriteLine($"注意：AutoTranslatorConfig.ini 里本地 Url 端口是 {configuredPort}，本次后端监听 {port}（不一致时 XUnity 可能连不上；如要改端口请同时用 --install/--prepare --port {port} 重写配置）。");
+
+        using var server = new XUnityBackendServer { MissStatus = 200 };
+        server.Load(project);
+        if (!server.Start(port))
+        {
+            Console.WriteLine($"端口 {port} 起不来（可能已被占用）；请换一个：xunity --play --game \"{game.RootDir}\" --port {port + 1}");
+            return 1;
+        }
+        var usable = project.Segments.Count(s => !s.Excluded && s.HasTranslation);
+        Console.WriteLine($"项目：{project.GameTitle}（{project.Segments.Count} 条，可用译文 {usable} 条）");
+        Console.WriteLine($"XUnity 后端已启动：{server.Url}");
+        Console.WriteLine("启动游戏：" + game.ExePath);
+        Process? proc;
+        try
+        {
+            proc = Process.Start(new ProcessStartInfo
+            {
+                FileName = game.ExePath,
+                WorkingDirectory = game.RootDir,
+                UseShellExecute = false,
+            });
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("启动游戏失败：" + ex.Message);
+            return 1;
+        }
+        if (proc is null)
+        {
+            Console.WriteLine("启动游戏失败（Process.Start 返回 null）");
+            return 1;
+        }
+        Console.WriteLine($"游戏 PID={proc.Id}；游戏退出后自动停止后端。Ctrl+C 只停止监控/后端，不杀游戏。");
+        var stopping = false;
+        Console.CancelKeyPress += (_, e) => { e.Cancel = true; stopping = true; };
+        long lastMisses = 0;
+        void Drain()
+        {
+            while (server.TryTakeHit(out var h))
+                Console.WriteLine($"  命中 {Shorten(h.source, 44)}  →  {Shorten(h.translated, 28)}   [{server.Hits}/{server.Misses}]");
+            while (server.TryTakeMiss(out var mk))
+                Console.WriteLine($"  未命中 {Shorten(mk, 44)}");
+            if (server.Misses != lastMisses)
+            {
+                Console.WriteLine($"  未命中累计 {server.Misses}");
+                lastMisses = server.Misses;
+            }
+        }
+        try
+        {
+            while (!stopping && !proc.HasExited)
+            {
+                Thread.Sleep(500);
+                Drain();
+            }
+            Drain();
+            if (stopping)
+            {
+                Console.WriteLine("已停止监控并关闭后端（游戏保持运行）。");
+                return 0;
+            }
+            try { proc.WaitForExit(5000); } catch { }
+            var code = proc.HasExited ? proc.ExitCode : 0;
+            Console.WriteLine($"游戏已退出（exit {code}）；后端已停止。命中 {server.Hits} 次，未命中 {server.Misses} 次。");
+            return code;
+        }
+        finally
+        {
+            server.Dispose();
+        }
+    }
+
+    private static string Shorten(string s, int max)
+    {
+        s = (s ?? "").Replace("\r", " ").Replace("\n", " ");
+        return s.Length <= max ? s : s[..max] + "…";
     }
 
     /// <summary>游戏内 XUnity 译文目录：BepInEx\Translation\&lt;Language&gt;（Language 取 AutoTranslatorConfig.ini，缺省用项目目标语言/zh）。</summary>
