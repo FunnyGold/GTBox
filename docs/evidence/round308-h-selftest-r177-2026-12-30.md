@@ -11,3 +11,6 @@
 
 ## Round180 补充：四桶 SHA 常量只读复核
 - 产品 `GodotNativeBuckets.cs` 与 `tools/compat-godot-native/verify_bucket.py` 四桶 SHA-256 常量对比 → 4/4 一致（all_match=True）；只读未启动/未改文件/未碰 APPDATA。
+
+## Round181 补充：C# `godotnative --map` 确定性只读回归（H 1.88.96）
+- `r309-map-regen`：Mobhent 项目（`new-godot-i18n-verify\data-mobhent\projects\7449…project.json`）+ M10 `mobhent-baseline-ui\capture.jsonl` → `gtbox-cli godotnative --map …` exit0；`mobhent.map` 45B SHA `1a864879c81d3081025a6cfc638cbf5ce55135bfca85251898c0588b9d6075bc`，与历史（Round147/148/149）一致；`mobhent.stats.json` 生成；只读未启动/未注入/未碰 APPDATA。
