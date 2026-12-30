@@ -14,3 +14,6 @@
 
 ## Round181 补充：C# `godotnative --map` 确定性只读回归（H 1.88.96）
 - `r309-map-regen`：Mobhent 项目（`new-godot-i18n-verify\data-mobhent\projects\7449…project.json`）+ M10 `mobhent-baseline-ui\capture.jsonl` → `gtbox-cli godotnative --map …` exit0；`mobhent.map` 45B SHA `1a864879c81d3081025a6cfc638cbf5ce55135bfca85251898c0588b9d6075bc`，与历史（Round147/148/149）一致；`mobhent.stats.json` 生成；只读未启动/未注入/未碰 APPDATA。
+
+## Round182 补充：C# `--map` Justan 确定性只读回归（H 1.88.96）
+- `r309-map-regen`：Justan 项目 + M9 `raw-early-inject-check\capture.jsonl` → `godotnative --map` exit0；`justan.map` 1,441B，SHA `781b1e88b46882471abc920e570c8fd3c945d4d075bd14b2daa8785ade8d4690`（与 Round147/148/150 一致）；只读未启动/未注入/未碰 APPDATA。
