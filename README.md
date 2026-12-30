@@ -2,9 +2,9 @@
 
 **本地优先的 Windows 游戏文本翻译 / 汉化工作台。**
 
-GTBox 由 [FunnyGold](https://github.com/FunnyGold) 开发，以 MIT 许可开源。它把游戏文本提取成可编辑、可备份的翻译工程，翻译后写回游戏；对部分引擎，也可以不改写原始数据，直接在运行时显示中文。你可以使用自己的翻译 API Key 或本地模型，不需要 GTBox 账号。
+GTBox 由 [FunnyGold](https://github.com/FunnyGold) 开发，以 MITNC-1.0（MIT + NO CLAUDE，source-available，非 OSI 开源）许可发布。它把游戏文本提取成可编辑、可备份的翻译工程，翻译后写回游戏；对部分引擎，也可以不改写原始数据，直接在运行时显示中文。你可以使用自己的翻译 API Key 或本地模型，不需要 GTBox 账号。
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-orange.svg)](LICENSE)
 [![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D4.svg)](#快速开始)
 [![GitHub Releases](https://img.shields.io/badge/releases-GitHub-181717?logo=github)](https://github.com/FunnyGold/GTBox/releases/latest)
 
@@ -191,7 +191,7 @@ GTBox **不是“所有游戏一键全译”**。当前已确认的边界包括�
 
 ### GTBox 本身
 
-- GTBox 源代码由 FunnyGold 以 **MIT License** 发布，版权声明见 [LICENSE](LICENSE)。MIT 许可仅覆盖 GTBox 项目代码，不覆盖被翻译游戏的文本、图片、音频、商标或第三方组件。
+- GTBox 源代码由 FunnyGold 以 **MIT + NO CLAUDE License (MITNC-1.0)** 发布，版权声明与完整条款见 [LICENSE](LICENSE)。MITNC-1.0 对非 Excluded Party 保留 MIT 式权利，但排除 Anthropic, PBC 及其关联方/代理（详见 LICENSE 第 2 节）；仅覆盖 GTBox 项目代码，不覆盖被翻译游戏的文本、图片、音频、商标或第三方组件。
 
 ### 随 GTBox 使用或引用的组件
 
@@ -429,6 +429,6 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 
 ## 许可
 
-GTBox 源代码采用 **MIT License**，详见 [LICENSE](LICENSE)。Copyright © 2026 FunnyGold。
+GTBox 源代码采用 **MIT + NO CLAUDE License (MITNC-1.0)**，详见 [LICENSE](LICENSE)。Copyright © 2026 FunnyGold。许可自本仓库本次变更起适用于新提交/新版本；此前已发布的 tag/Release 仍按当时随附的 MIT 许可。
 
 请仅翻译你合法拥有的游戏；请勿传播盗版游戏或未经授权的译文。游戏文本、图片、音频、商标等权利归原作者 / 发行方所有。使用第三方组件、翻译服务与游戏修改功能时，请同时遵守其各自的许可与条款。

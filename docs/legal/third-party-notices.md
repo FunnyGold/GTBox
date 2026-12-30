@@ -6,7 +6,7 @@
 
 ## 1. GTBox 项目自身
 
-GTBox 源代码以 **MIT License** 发布，Copyright (c) 2026 FunnyGold，许可证全文见仓库根目录 [`LICENSE`](../../LICENSE)。
+GTBox 源代码以 **MIT + NO CLAUDE License (MITNC-1.0)** 发布，Copyright (c) 2026 FunnyGold，许可证全文见仓库根目录 [`LICENSE`](../../LICENSE)。
 
 该许可仅覆盖 GTBox 项目自身代码，不覆盖被翻译游戏的文本、图片、音频、商标或其它内容（其权利归原作者/发行方），也不覆盖下述第三方组件、用户自备字体或翻译服务。
 
@@ -81,4 +81,4 @@ XUnity 官方包内 README 提示插件会访问互联网；GTBox 默认配置�
 
 **README / 更新说明建议**：
 
-> GTBox 自身以 MIT 许可开源。Unity 运行时汉化会在用户主动确认安装时，按 Mono/IL2CPP 从上游官方地址下载 BepInEx（Mono 5.4.23.2 为 MIT；IL2CPP 6.0.0-be.793 为 LGPL-2.1-or-later）和 XUnity.AutoTranslator 5.6.1（MIT）到用户游戏目录，或通过 `--from` 复制用户本地已有包；这些第三方组件不随 GTBox 发布包分发，其随附的其它组件适用各自上游许可证。IL2CPP 自动安装默认关闭。
+> GTBox 自身以 MITNC-1.0（MIT + NO CLAUDE，source-available，非 OSI 开源）许可发布。Unity 运行时汉化会在用户主动确认安装时，按 Mono/IL2CPP 从上游官方地址下载 BepInEx（Mono 5.4.23.2 为 MIT；IL2CPP 6.0.0-be.793 为 LGPL-2.1-or-later）和 XUnity.AutoTranslator 5.6.1（MIT）到用户游戏目录，或通过 `--from` 复制用户本地已有包；这些第三方组件不随 GTBox 发布包分发，其随附的其它组件适用各自上游许可证。IL2CPP 自动安装默认关闭。

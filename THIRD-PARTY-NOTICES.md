@@ -6,7 +6,7 @@
 
 ## 1. GTBox 项目自身
 
-GTBox 源代码以 **MIT License** 发布，Copyright (c) 2026 FunnyGold，许可证全文见仓库根目录 [`LICENSE`](../../LICENSE)。
+GTBox 源代码以 **MIT + NO CLAUDE License (MITNC-1.0)** 发布，Copyright (c) 2026 FunnyGold，许可证全文见仓库根目录 [`LICENSE`](../../LICENSE)。
 
 该许可仅覆盖 GTBox 项目自身代码，不覆盖被翻译游戏的文本、图片、音频、商标或其它内容（其权利归原作者/发行方），也不覆盖下述第三方组件、用户自备字体或翻译服务。
 
