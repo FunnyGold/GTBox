@@ -54,6 +54,32 @@ public static class GodotNativeSession
         "unload_worker_clean", "module_unloaded", "alive_after_unload"
     };
 
+    /// <summary>Round229：启动前校验 map 文件；缺失、不可读、空、仅空白或仅注释（0 条映射）返回问题描述。
+    /// native 侧空表会返回成功并继续启动目标，因此必须在创建 state/启动 injector 前 fail-closed。</summary>
+    public static string? StartupMapFileProblem(string path)
+    {
+        if (!File.Exists(path)) return "map file not found";
+        try
+        {
+            var bytes = File.ReadAllBytes(path);
+            if (bytes.Length > 256 * 1024) return "map file too large";
+            var offset = bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF ? 3 : 0;
+            var text = new UTF8Encoding(false, true).GetString(bytes, offset, bytes.Length - offset);
+            var mappings = 0;
+            foreach (var raw in text.Split('\n'))
+            {
+                var line = raw.Trim(' ', '\t', '\r', '\n');
+                if (line.Length == 0 || line[0] == '#') continue;
+                mappings++;
+            }
+            return mappings == 0 ? "map file is empty or has no mappings" : null;
+        }
+        catch (Exception ex)
+        {
+            return "map file unreadable: " + ex.Message;
+        }
+    }
+
     public static GodotNativeRunResult Run(GodotNativeRunOptions o, Action<string>? log = null, Action<int>? onReady = null)
     {
         void L(string s) { try { log?.Invoke(s); } catch { } }
@@ -70,10 +96,14 @@ public static class GodotNativeSession
             L("缺少实验 injector/DLL（需要显式 --injector 与 --dll；本命令不嵌入/不自动下载二进制）。");
             return new GodotNativeRunResult { ExitCode = 2, Error = "injector or dll missing", State = "failed", Bucket = check.BucketId };
         }
-        if (!string.IsNullOrWhiteSpace(o.MapFile) && !File.Exists(o.MapFile))
+        if (!string.IsNullOrWhiteSpace(o.MapFile))
         {
-            L("找不到映射文件：" + o.MapFile);
-            return new GodotNativeRunResult { ExitCode = 2, Error = "map file not found", State = "failed", Bucket = check.BucketId };
+            var mapProblem = StartupMapFileProblem(o.MapFile);
+            if (mapProblem is not null)
+            {
+                L("映射文件不可用：" + mapProblem + "：" + o.MapFile);
+                return new GodotNativeRunResult { ExitCode = 2, Error = mapProblem, State = "failed", Bucket = check.BucketId };
+            }
         }
         string stateDir;
         try

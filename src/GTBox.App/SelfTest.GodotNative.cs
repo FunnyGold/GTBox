@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text;
 using GTBox.Core;
 using GTBox.Core.Engines;
 
@@ -46,6 +47,43 @@ public static partial class SelfTest
         catch (Exception ex)
         {
             Check("Godot 原生桥桶表自测不崩", false, ex.GetType().Name + ": " + ex.Message);
+        }
+    }
+
+    /// <summary>Round229：启动 map 预检（不启动游戏/不注入），拒绝缺失、空、仅空白、仅注释与非法 UTF-8。</summary>
+    private static void TestGodotNativeStartupMapFile()
+    {
+        try
+        {
+            var dir = Path.Combine(AppPaths.DataDir, "selftest-godotnative-mapfile");
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            Directory.CreateDirectory(dir);
+            var missing = Path.Combine(dir, "missing.map");
+            var empty = Path.Combine(dir, "empty.map");
+            File.WriteAllBytes(empty, Array.Empty<byte>());
+            var blank = Path.Combine(dir, "blank.map");
+            File.WriteAllText(blank, " \t\r\n\t \n", new UTF8Encoding(false));
+            var comments = Path.Combine(dir, "comments.map");
+            File.WriteAllText(comments, "# 注释\n  # 另一个注释\n", new UTF8Encoding(false));
+            var invalid = Path.Combine(dir, "invalid-utf8.map");
+            File.WriteAllBytes(invalid, new byte[] { 0xff, 0xfe, 0x0a });
+            var valid = Path.Combine(dir, "valid.map");
+            File.WriteAllText(valid, "# 注释\nA=>乙\n", new UTF8Encoding(false));
+            var missingProblem = GodotNativeSession.StartupMapFileProblem(missing);
+            var emptyProblem = GodotNativeSession.StartupMapFileProblem(empty);
+            var blankProblem = GodotNativeSession.StartupMapFileProblem(blank);
+            var commentsProblem = GodotNativeSession.StartupMapFileProblem(comments);
+            var invalidProblem = GodotNativeSession.StartupMapFileProblem(invalid);
+            var validProblem = GodotNativeSession.StartupMapFileProblem(valid);
+            var ok = missingProblem is not null && emptyProblem is not null && blankProblem is not null
+                && commentsProblem is not null && invalidProblem is not null && validProblem is null;
+            Check("Godot 原生桥启动 map 预检：缺失/空/仅空白/仅注释/非法UTF-8拒绝，注释+有效行通过",
+                ok, $"missing={missingProblem} empty={emptyProblem} blank={blankProblem} comments={commentsProblem} invalid={invalidProblem} valid={validProblem ?? "ok"}");
+            try { Directory.Delete(dir, true); } catch { }
+        }
+        catch (Exception ex)
+        {
+            Check("Godot 原生桥启动 map 预检自测不崩", false, ex.GetType().Name + ": " + ex.Message);
         }
     }
 }
