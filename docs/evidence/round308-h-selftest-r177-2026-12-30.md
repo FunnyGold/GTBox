@@ -29,3 +29,6 @@
 
 ## Round188 补充：`--map` 缺项目文件 fail-closed 只读回归（H 1.88.96）
 - `gtbox-cli godotnative --map --project "r309-map-regen\absent-project.json" --out "r309-map-regen\absent.map"` → **exit2**：`godotnative map 错误：Could not find file '…absent-project.json'.`（`r309-map-regen/absent.out.txt`）；只读未启动/未注入/未碰 APPDATA。
+
+## Round189 补充：`--map` 缺 `--out` 参数校验（H 1.88.96）
+- `gtbox-cli godotnative --map --project "r302…\empty.project.json"`（缺 `--out`）→ **exit1**：`用法：godotnative --map --project <TranslationProject JSON> --out <file.map> [--capture <capture.jsonl>] [--report <stats.json>]`（`r309-map-regen/map-noout.out.txt`）；未启动/未注入/未碰 APPDATA。
