@@ -8,3 +8,6 @@
 
 ## Round179 补充：实验桥二进制/源码哈希只读复核
 - 对照 `r297-t5c-cleanroom-integrity/audit.json`：`experimental/godot_bridge/out` 三二进制（DLL 567d88b6…、injector 6e58ccd4…、host_stub 42d0b684…）与 `src` 四文件（bridge.cpp/injector.cpp/shm_ring.h/host_stub.cpp）size+SHA-256 全部一致（binaries_same=True, src_same=True）；只读未启动/未改文件。
+
+## Round180 补充：四桶 SHA 常量只读复核
+- 产品 `GodotNativeBuckets.cs` 与 `tools/compat-godot-native/verify_bucket.py` 四桶 SHA-256 常量对比 → 4/4 一致（all_match=True）；只读未启动/未改文件/未碰 APPDATA。
