@@ -50,3 +50,6 @@
 
 ## Round197 补充：C# `--map` M13 满 64 槽 Mobhent 合成项目确定性只读回归（H 1.88.96）
 - `r309-map-regen`：`godot-native\evidence\m13\mobhent-full64.project.json`（无 capture）→ `godotnative --map` exit0；`m13-mobhent-full64.map` 2,535B，SHA `051c4c71f6a70b092fc3037b824882b0c03ea90f445d100f86aec05ee201aad5`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
+
+## Round198 补充：C# `--map` M13 满 64 槽 Justan 合成项目确定性只读回归（H 1.88.96）
+- `r309-map-regen`：`godot-native\evidence\m13\justan-full64.project.json`（无 capture）→ `godotnative --map` exit0；`m13-justan-full64.map` 2,938B，SHA `bdcc3fd0a8ac801cc6d8b7e5659478c119b12b3c47b4f047b170309128bc0b5c`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
