@@ -18,6 +18,7 @@ public static class XUnityCommand
         }
 
         // --install 不要求 --game 之外的东西，且要在参数检查之前处理（否则只显示旧帮助）
+        if (o.ContainsKey("prepare")) return XUnityInstallCommand.RunPrepare(args);
         if (o.ContainsKey("rollback")) return XUnityInstallCommand.RunRollback(args);
         if (o.ContainsKey("uninstall")) return XUnityInstallCommand.RunUninstall(args);
         if (o.ContainsKey("health")) return XUnityInstallCommand.RunHealth(args);
@@ -31,6 +32,8 @@ public static class XUnityCommand
         {
             Console.WriteLine("用法：");
             Console.WriteLine("  xunity --install --game <游戏目录> [--port 8731]     一键装 BepInEx + XUnity 并写好配置");
+            Console.WriteLine("  xunity --prepare --game <游戏目录> [--from <BepInEx目录>] [--port 8731] [--tmp-cjk-font auto|none|<路径>]");
+            Console.WriteLine("                                                        一键准备：事务安装/配置（失败回滚）→ 导出项目译文 → 健康检查");
             Console.WriteLine("  xunity --check   --game <游戏目录>                    看环境（装没装、译文该放哪）");
             Console.WriteLine("  xunity --health  --game <游戏目录>                    只读健康检查（Doorstop/BepInEx 版本/XUnity 插件/TMP/备份）");
             Console.WriteLine("  xunity --rollback --game <游戏目录> [--backup latest|<目录>]  回滚最近/指定安装备份（备份在游戏内 _gtbox_backup）");

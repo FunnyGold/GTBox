@@ -227,6 +227,45 @@ public static class XUnityInstallCommand
     }
 
     // ───────── T4-B（Round129）：事务回滚 / 卸载 / 健康检查 ─────────
+    /// <summary>
+    /// T4-C（Round131）：一键准备——事务化安装/配置（失败自动回滚）→ 导出项目译文到 BepInEx\Translation → 健康检查摘要。
+    /// 不启动游戏、不起长驻后端（启动仍由 GTBox 运行该游戏/或手动启动 + xunity-serve 完成）。
+    /// </summary>
+    public static int RunPrepare(string[] args)
+    {
+        var root = ResolveGameRoot(args, out var exit); if (root is null) return exit;
+        try
+        {
+            var exes = GTBox.Core.Engines.EngineDetector.FindCandidateExes(root);
+            if (exes.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + root); return 1; }
+            var det = GTBox.Core.Engines.EngineDetector.Detect(exes[0]);
+            if (!string.Equals(det.EngineId, "unity", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine($"“一键准备”仅支持 Unity 游戏（识别为 {det.EngineName}/{det.EngineId}）；其它引擎请用对应方式。");
+                return 1;
+            }
+        }
+        catch (Exception ex) { Console.WriteLine("识别引擎失败：" + ex.Message); return 1; }
+
+        Console.WriteLine("== ① 安装/配置（事务化，失败自动回滚） ==");
+        var rc = Run(args);
+        if (rc != 0) { Console.WriteLine("准备中止：安装步骤失败（exit " + rc + "），已按备份回滚（如已备份）。"); return rc; }
+
+        Console.WriteLine();
+        Console.WriteLine("== ② 导出译文到游戏 BepInEx\\Translation ==");
+        var expArgs = new[] { "--game", root, "--export", "auto" };
+        var expExit = XUnityCommand.Run(expArgs);
+        if (expExit != 0) Console.WriteLine("提示：导出未完成（exit " + expExit + "）；请先 extract/translate（或导入译文）后重跑 --prepare。");
+
+        Console.WriteLine();
+        Console.WriteLine("== ③ 健康检查 ==");
+        var h = RunHealth(args);
+        Console.WriteLine(h == 0
+            ? "一键准备完成：组件齐全、" + (expExit == 0 ? "译文已导出。" : "暂无译文（请先翻译后重跑）。") + "接下来用 GTBox 运行该游戏（或手动启动 + xunity-serve 后端）。"
+            : "一键准备结束但健康检查未通过（见上）。");
+        return h;
+    }
+
     private static Dictionary<string, string> ParseOptions(string[] args)
     {
         var o = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
