@@ -49,3 +49,9 @@ T4 Unity Mono 一键化（8–14 轮）：一键 BepInEx5 + XUnity + 本地后�
 - 真机（`r275-t4c-unity-prepare`，Bastion 工作副本，H 1.88.83）：单命令 exit0；备份 `_gtbox_backup\xunity-20261230-103714-246`；导出 16 条（782B，sha 17ed5785…）；健康检查 `基础组件齐全`（Mono/winhttp.dll/doorstop target 存在/BepInEx 5.4.23.2/XUnity 3 插件/TMP 未部署/最近备份）；非 Unity（Going Flat/Godot）exit1 且无写入；工作副本删除、原 bastion-run 未动。
 - 门禁：Debug 1784/H 1783/CLI PID42684 echo:h-r131 exit0 314ms；E dist 1.88.79–83；未 push（Round135）。
 - 余项：下载源哈希校验、TMP/IL2CPP、GUI 准备按钮、T4-D 补漏闭环。
+
+
+## 10. T4-E 边界补测记录（Round132，2026-12-30；1.88.83 无产品改动）
+- TMP CJK fallback 成功部署（Bastion 工作副本 + `--prepare --force --from 离线源 --tmp-cjk-font C:\Windows\Fonts\NotoSansCJK-Regular.otf`）：exit0；备份 `_gtbox_backup\xunity-20261230-104725-843`；`TMP中文字体fallback：已部署（字体 NotoSansCJK-Regular.otf；仅Unity/TMP兼容版本生效，失败fail-open不崩）`；插件 `BepInEx/plugins/GtboxTmpCjkPoc2/GtboxTmpCjkPoc2.dll`；导出 16 条；独立 `--health` exit0。未再启动 Bastion 验证 TMP 实际缺字消失（边界）。
+- IL2CPP 诚实拒绝（GALs_Naughty_Room v1.1.0 副本 30 文件/840,021,950B）：`xunity --prepare` 未加 `--il2cpp-auto` → exit3；`构建：IL2CPP`；提示需 BepInEx 6（IL2CPP）自动安装开关关闭，给出 A(--il2cpp-auto)/B(手动装 BepInEx6 IL2CPP + XUnity IL2CPP 后 `--force` 只补配置) 两种做法；before/after 30/30、added/removed 空、无 BepInEx/_gtbox_backup/winhttp 写入；原样本未触碰、工作副本删除。
+- 余项：--il2cpp-auto 闭环未验证（不宣称）；下载 zip 哈希校验；TMP 真机渲染；T4-D 补漏闭环。
