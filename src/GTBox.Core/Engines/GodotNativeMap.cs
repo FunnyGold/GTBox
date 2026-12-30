@@ -312,19 +312,38 @@ public static class GodotNativeMap
     public static GodotNativeMapResult Write(string projectPath, string outPath, string? capturePath = null, string? reportPath = null)
     {
         var result = Generate(projectPath, capturePath);
-        WriteAtomic(outPath, result.MapText);
-        if (!string.IsNullOrEmpty(reportPath)) WriteAtomic(reportPath, result.StatsJson.Replace("\r\n", "\n") + "\n");
+        var mapFull = Path.GetFullPath(outPath);
+        var reportFull = string.IsNullOrEmpty(reportPath) ? null : Path.GetFullPath(reportPath!);
+        var mapTmp = mapFull + ".tmp";
+        var reportTmp = reportFull is null ? null : reportFull + ".tmp";
+        try
+        {
+            WriteTemp(mapFull, mapTmp, result.MapText);
+            if (reportFull is not null && reportTmp is not null)
+                WriteTemp(reportFull, reportTmp, result.StatsJson.Replace("\r\n", "\n") + "\n");
+            // 报告先替换、map 最后替换：map 存在即报告已成功；失败清理 .tmp 且不替换目标文件。
+            if (reportFull is not null && reportTmp is not null) File.Move(reportTmp, reportFull, true);
+            File.Move(mapTmp, mapFull, true);
+        }
+        catch
+        {
+            TryDelete(mapTmp);
+            if (reportTmp is not null) TryDelete(reportTmp);
+            throw;
+        }
         return result;
     }
 
-    private static void WriteAtomic(string path, string content)
+    private static void WriteTemp(string fullPath, string tmpPath, string content)
     {
-        var full = Path.GetFullPath(path);
-        var dir = Path.GetDirectoryName(full);
+        var dir = Path.GetDirectoryName(fullPath);
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-        var tmp = full + ".tmp";
-        File.WriteAllBytes(tmp, new UTF8Encoding(false).GetBytes(content));
-        File.Move(tmp, full, true);
+        File.WriteAllBytes(tmpPath, new UTF8Encoding(false).GetBytes(content));
+    }
+
+    private static void TryDelete(string path)
+    {
+        try { if (File.Exists(path)) File.Delete(path); } catch { }
     }
 
     private static JsonNode? PropNode(JsonElement obj, string name)
