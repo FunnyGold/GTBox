@@ -1,0 +1,4 @@
+# Round177 证据：H 1.88.96 自检门禁重跑（隔离 data；无产品改动；未启动游戏/未碰 APPDATA）
+
+- 2026-12-30 19:28；`GTBox.exe --selftest`（GTBOX_DATA_DIR=`gtbox-audit-20261224\r308-h-selftest-r177`）→ exit0；`logs\selftest-20261230-192800.log`：`结果：通过 1796 / 1796  ✔ 全部通过`；无 [FAIL]。
+- 状态：产品/H 1.88.96（`4a970c4f…`）；H selftest 1796/1796；E dist 1.88.92–1.88.96；远端 main `f5107ffd…`（Round175 推送）；未 push（本轮 docs 提交后领先 3，下一节点 Round185）；无残留/无 in_progress。
