@@ -32,3 +32,6 @@
 
 ## Round189 补充：`--map` 缺 `--out` 参数校验（H 1.88.96）
 - `gtbox-cli godotnative --map --project "r302…\empty.project.json"`（缺 `--out`）→ **exit1**：`用法：godotnative --map --project <TranslationProject JSON> --out <file.map> [--capture <capture.jsonl>] [--report <stats.json>]`（`r309-map-regen/map-noout.out.txt`）；未启动/未注入/未碰 APPDATA。
+
+## Round190 补充：C# `--map` 无 capture（project_order 64 条）确定性只读回归（H 1.88.96）
+- `r309-map-regen`：Mobhent 项目（无 `--capture`）→ `godotnative --map` exit0；`mobhent-nocap.map` 7,912B，SHA `ac6c3cb8008c92681c15513173e7e2b259d257e25f28db4165d2ccdaeb065905`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
