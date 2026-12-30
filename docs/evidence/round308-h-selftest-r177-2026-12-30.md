@@ -77,3 +77,6 @@
 
 ## Round208 补充：`--map` 正常生成与 `.tmp` 清理只读回归（H 1.88.96）
 - `gtbox-cli godotnative --map --project <Mobhent项目> --capture <M10 capture> --out r309-map-regen\atomic.map --report r309-map-regen\atomic.stats.json` → exit0；map 45B SHA 前缀 `1a864879c81d3081`（同历史）、report 存在；目录 `*.tmp` 残留=[]；未启动/未注入/未碰 APPDATA（首次统计命令误用 `Count` 已修正为 Python glob 复核）。
+
+## Round209 补充：`GodotNativeMap.Write` 写入顺序静态复核（H 1.88.96 源码；无执行）
+- `src/GTBox.Core/Engines/GodotNativeMap.cs` 第312–316行：`Write(...)` 先 `WriteAtomic(outPath, result.MapText)`（315），再 `if reportPath WriteAtomic(reportPath, …)`（316）——与 Round206 实测一致：map 先落盘，report 写入失败时 map 保留（非事务、不回滚）。未改动代码；仅记录，待后续决策（如先写 report 或失败清理 map）。
