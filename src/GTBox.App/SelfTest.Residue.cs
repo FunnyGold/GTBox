@@ -102,6 +102,6 @@ public static partial class SelfTest
             detail = "解析成功";
         }
         catch (Exception ex) { detail = ex.Message; }
-        Check("RGSS Marshal：float 按长度解析（不再扫 \0）", ok, detail);
+        Check("RGSS Marshal：float 按长度解析（不再扫 U+0000）", ok, detail);
     }
 }
