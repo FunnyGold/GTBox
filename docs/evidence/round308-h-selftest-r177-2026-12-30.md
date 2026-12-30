@@ -47,3 +47,6 @@
 
 ## Round196 补充：`--run-project` 缺 `--project` 参数校验（H 1.88.96）
 - `gtbox-cli godotnative --run-project --game <H GTBox.exe 占位> --injector … --dll … --out-dir …`（缺 `--project`）→ **exit1** 用法（`r309-map-regen/rp-noproj.out.txt`）；未启动/未注入/未碰 APPDATA。
+
+## Round197 补充：C# `--map` M13 满 64 槽 Mobhent 合成项目确定性只读回归（H 1.88.96）
+- `r309-map-regen`：`godot-native\evidence\m13\mobhent-full64.project.json`（无 capture）→ `godotnative --map` exit0；`m13-mobhent-full64.map` 2,535B，SHA `051c4c71f6a70b092fc3037b824882b0c03ea90f445d100f86aec05ee201aad5`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
