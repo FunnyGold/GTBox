@@ -16,7 +16,9 @@ public static class GodotNativeCommand
         {
             if (!args[i].StartsWith("--")) continue;
             var key = args[i].TrimStart('-');
-            o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
+            // --game-args 的值可能以 "--windowed ..." 开头：无条件消费下一个参数。
+            if (key.Equals("game-args", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length) o[key] = args[++i];
+            else o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
         }
         if (o.ContainsKey("list"))
         {
@@ -34,7 +36,11 @@ public static class GodotNativeCommand
             Console.WriteLine("用法：");
             Console.WriteLine("  godotnative --list                                      列出 4 个已知精确版本桶（只读）");
             Console.WriteLine("  godotnative --check --game <游戏目录或exe>               只读校验 exe 的 SHA-256/映像大小/入口字节是否匹配已知桶");
+            Console.WriteLine("  godotnative --run --game <隔离副本exe> --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll>");
+            Console.WriteLine("                  [--observe-ms 8000] [--game-args \"--windowed --resolution 1024x576\"] [--state-dir <新空目录>] [--map-file <map>]");
+            Console.WriteLine("                                                          T5-C 实验 opt-in 会话：校验精确桶→启动注入→等 hooks_installed→观察→stop.control 安全卸载→校验 report");
             Console.WriteLine("  说明：默认不注入/不启动游戏/不改 exe/pck/DLL；未知哈希返回 3（fail-closed），已知桶但头部/入口不匹配或读取失败返回 2，匹配返回 0。");
+            Console.WriteLine("  --run 为实验 opt-in：不嵌入/不下载二进制，必须显式给出 --injector/--dll；仅用于隔离副本，不改 exe/pck/存档。");
             return 1;
         }
         if (Directory.Exists(path))
@@ -44,6 +50,42 @@ public static class GodotNativeCommand
             path = exes[0];
         }
         if (!File.Exists(path)) { Console.WriteLine("找不到文件：" + path); return 2; }
+        if (o.ContainsKey("run"))
+        {
+            if (!o.TryGetValue("injector", out var inj) || !o.TryGetValue("dll", out var dll))
+            {
+                Console.WriteLine("--run 需要显式 --injector <gtbox_inject64.exe> 与 --dll <gtbox_godot_bridge.dll>（实验二进制不嵌入产品/不自动下载）。");
+                return 1;
+            }
+            var observe = int.TryParse(o.GetValueOrDefault("observe-ms"), out var om) && om > 0 ? om : 8000;
+            var ready = int.TryParse(o.GetValueOrDefault("ready-timeout-ms"), out var rm) && rm > 0 ? rm : 20000;
+            var stop = int.TryParse(o.GetValueOrDefault("stop-timeout-ms"), out var sm) && sm > 0 ? sm : 20000;
+            var opts = new GodotNativeRunOptions
+            {
+                GameExe = path, InjectorPath = inj, DllPath = dll,
+                MapFile = o.TryGetValue("map-file", out var mf) ? mf : null,
+                StateDir = o.TryGetValue("state-dir", out var sd) ? sd : null,
+                GameArgs = o.GetValueOrDefault("game-args", ""), ObserveMs = observe, ReadyTimeoutMs = ready, StopTimeoutMs = stop
+            };
+            var runResult = GodotNativeSession.Run(opts, s => Console.WriteLine(s));
+            if (!string.IsNullOrEmpty(runResult.ReportJson))
+            {
+                Console.WriteLine("report 摘要：");
+                foreach (var k in GodotNativeSession.ReportSummaryKeys)
+                {
+                    var v = GodotNativeSession.ReportField(runResult.ReportJson, k);
+                    if (v is not null) Console.WriteLine($"  {k}={v}");
+                }
+            }
+            Console.WriteLine($"state_dir={runResult.StateDir}");
+            if (runResult.Ok)
+            {
+                Console.WriteLine($"结果：会话完成并安全卸载（bucket={runResult.Bucket}，pid={runResult.Pid}，module_unloaded/alive_after_unload/unload_worker_clean 均为 true）");
+                return 0;
+            }
+            Console.WriteLine("结果：会话失败（未伪造 clean；详见上方错误/状态目录日志）");
+            return runResult.ExitCode == 0 ? 1 : runResult.ExitCode;
+        }
         var r = GodotNativeBuckets.Check(path);
         Console.WriteLine($"file={r.ExePath}");
         if (!string.IsNullOrEmpty(r.Sha256)) Console.WriteLine($"bytes={r.FileSize} sha256={r.Sha256}");
