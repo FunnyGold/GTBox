@@ -158,12 +158,15 @@ public static class XUnityCommand
             Console.WriteLine($"补漏同步：读入 {files.Count} 个文件、{entries} 条缓存条目，匹配 {matched} 条，回填新增 {added} 条（项目共 {project.Segments.Count} 条）。");
             var pending = project.Segments.Count(s => !s.Excluded && !s.HasTranslation);
             var (count, path) = UnityXUnity.Export(project, trDir);
-            Console.WriteLine($"已导出 {count} 条译文 → {path}");
+            if (count > 0) Console.WriteLine($"已导出 {count} 条译文 → {path}");
+            else Console.WriteLine("项目暂无已译条目可导出；导入/保存已完成。");
             if (pending > 0)
                 Console.WriteLine($"还有 {pending} 条待译：在 GTBox 里补译并保存后，再运行 xunity --sync（或 --export auto）；自缓存占位已在导出时清理。");
             else
                 Console.WriteLine("项目已无待译条目，运行时缓存已同步。");
-            return count > 0 ? 0 : 2;
+            // Round139：--sync 的职责是“导入回填 + 保存项目 + 导出当前译文”；导出 0 条不算失败（0 条已译是合法状态），
+            // 只要导入/保存/导出流程完成就返回 0（旧版在导出 0 条时返回 2，会让自动化把成功的 sync 误判失败）。
+            return 0;
         }
 
         // T4-C（Round137）：一键启动中文化——本地后端 + 启动游戏 + 命中/未命中日志；游戏退出后自动停后端（Ctrl+C 只停监控/后端，不杀游戏）。
