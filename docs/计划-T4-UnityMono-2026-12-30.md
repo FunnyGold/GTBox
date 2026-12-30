@@ -24,3 +24,10 @@ T4 Unity Mono 一键化（8–14 轮）：一键 BepInEx5 + XUnity + 本地后�
 
 ## 5. 风险
 - Unity 版本差异（2021.3 Mono vs 2022+/IL2CPP）；BepInEx/XUnity 开源组件不打包/不复制闭源（遵守约束，使用离线合法来源/用户自备）；TMP/字体许可（OFL，用户自备）；反作弊/联机不测；安装写游戏目录的风险需备份/回滚与清晰提示。
+
+
+## 6. T4-A 执行记录（Round128，2026-12-30）
+- 基线已复核（H 1.88.81 CLI 只读 `xunity --check`，bastion-run 审计副本 exit0）：BepInEx 已装（Doorstop=winhttp.dll）、XUnity.AutoTranslator 已装、TMP 中文字体 fallback 未部署（可用 `xunity --install` 部署）、项目 20/226 条已译；`doorstop_config.ini` target=`BepInEx\core\BepInEx.Preloader.dll`；Doorstop 4.3.0、BepInEx 5.4.23.2；`AutoTranslatorConfig.ini` Custom Url=http://127.0.0.1:18791/、Language=zh、FromLanguage=en、OverrideFont/FallbackFont=Microsoft YaHei。
+- g21 后代码变化：`ec9e6dee`（1.87.89 CLI 路由修复）、`d35bac81`（1.87.95 TMP CJK fallback POC2 自动部署 + `--tmp-cjk-font` + `--check` 状态 + 17 自测）；g21 缺口现状：仍非真正一键（不自动提取/翻译/导出/起后端/启动/回填）、安装器无事务/哈希/备份回滚/卸载/体检、IL2CPP 仍拒绝/手动；TMP CJK 已产品化但需 install 部署、字体用户自备。
+- **注入策略决定**：沿用 BepInEx5+Doorstop+XUnity（已验证）；自有注入器加载 BepInEx/自研 bootstrap 列为后续评估项（T4-E/spike），原因见 Round128 证据 §3。
+- 下一步 T4-B：事务化一键安装（备份/哈希/回滚/卸载/健康检查；隔离副本成功/失败/取消用例）。
