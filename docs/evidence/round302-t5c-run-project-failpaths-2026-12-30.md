@@ -17,3 +17,8 @@
 ## Round161 补充：`--run` 参数/路径校验（H 1.88.96；未启动/未碰 APPDATA）
 - 缺 `--injector/--dll`：`godotnative --run --game <H GTBox.exe 占位> --observe-ms 1000` → **exit1**：`--run 需要显式 --injector <gtbox_inject64.exe> 与 --dll <gtbox_godot_bridge.dll>（实验二进制不嵌入产品/不自动下载）。`（run-noinj.out.txt；未启动）。
 - 游戏路径不存在：`--run --game absent-game.exe --injector … --dll …` → **exit2**：`找不到文件：…absent-game.exe`（run-absent.out.txt；未启动）。进程无残留。
+
+## Round162 补充：`--run-project` baseline 失败路径（未知桶 fail-closed；未启动注入/游戏；未碰 APPDATA）
+- 命令：`godotnative --run-project --project <Justan项目> --game "E:\Other\Game\合集\NTRMAN合集\A Small Village_v0.7\A Small Village.exe" --injector … --dll … --out-dir out-unknown --baseline-ms 8000 --observe-ms 1000` → **exit3**：`阶段1/2 baseline 观察（无 map）…`、`桶校验失败：未知版本桶（fail-closed）；不会注入/加载 DLL。`、`结果：baseline 阶段失败（不作 live，不伪造 clean）…`、`结果：两阶段编排失败（status=baseline_failed；未伪造 clean…）`（unknown-baseline.out.txt）。
+- `run-summary.json`：`status=baseline_failed, ok=false, exit_code=3, error=未知版本桶（fail-closed）, baseline_mode=launched, baseline={ok:false, exit_code:3, state:failed, bucket:unknown, pid:null, hooks_installed:false, state_dir:""}, map:null, live:null`；`out-unknown` 仅 `run-summary.json`（无 baseline/live 目录、无 map）。
+- 进程无残留；未触碰 APPDATA。仍未执行：真机 baseline 运行中失败（非桶校验类）、live 失败、坏 map/热更新/强杀/超时。
