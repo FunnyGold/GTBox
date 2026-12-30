@@ -13,3 +13,6 @@
 
 ## Round219 补充：1.88.97 `godotnative --check` Mobhent 只读回归
 - `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\未玩\Mobhent-0.2.4-pc\Mobhent-0.2.4\Mobhent.exe"` → exit0：`已知精确桶 godot_4_7_2_mobhent_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r318/check-mobhent-h97.out.txt`）；只读未启动/未碰 APPDATA。
+
+## Round221 补充：1.88.97 `godotnative --check` pone 只读回归
+- `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\完结\ponedec-pinkie\pone.exe"` → exit0：`已知精确桶 godot_4_6_0_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r318/check-pone-h97.out.txt`）；只读未启动/未碰 APPDATA。
