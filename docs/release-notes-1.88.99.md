@@ -10,7 +10,7 @@
 
 ## 验证（源码提交前）
 - Debug 自测（隔离 `GTBOX_DATA_DIR`）：**1799/1799 全部通过**；日志 `gtbox-audit-20261224/r326-t5c-nul-fix/selftest-debug.log`；新断言 `nul=map file contains control character`、`crlf=ok`、`duplicate=duplicate map key`、`many=map has more than 64 entries` 等全部 PASS。
-- H 1.88.99 安装、H 自测与 11 类坏 map 矩阵复测见 `docs/evidence/round326-t5c-nul-fix-2026-12-31.md`（发布后实测）。
+- H 1.88.99 安装成功（`1.88.99+ffc942eece8b7a7a38f9059801d101472daf9d3f`）；H 自测 **1798/1798** 全部通过；H 1.88.99 隔离副本 15 例（缺失/空/仅注释/非法UTF8/重复key/65行/from128/to256/缺分隔/TAB/NUL/嵌套`=>`/#key/空to/空from）全部 exit2、state 未建、无 injector/目标，每例 APPDATA 还原校验 `userRestoredSame=true`；详见 `docs/evidence/round326-t5c-nul-fix-2026-12-31.md`。E dist 1.88.95–1.88.99。
 
 ## 边界
 - 仅 C# `--run` 启动前校验；native 实验二进制未重编；运行中热更新坏 map/空表未真机；强杀 A/B/C、极小超时/`hooks_skipped`、`--run-project map_empty` 仍未执行；有效 map 真机全流程未在本轮复跑（自测 CRLF/合法行通过）。不视为 T5-C 负向全矩阵完成。
