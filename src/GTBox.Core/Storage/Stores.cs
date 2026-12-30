@@ -562,10 +562,36 @@ public sealed class ProjectStore
         loaded.BaselineRevision = revision;
         loaded.BaselineHash = hash;
         loaded.WriteOwnerId = Guid.NewGuid().ToString("N");
+        // Round133（T4-D）：复制游戏目录后，随目录带过来的 .gtbproj 里 GameId 仍是旧路径的 id；
+        // 若按新目录 id 加载却保留旧 GameId，保存会写到旧 id 的 legacy 路径并误判外部版本冲突。
+        // 仅当工程文件就在当前游戏注册根目录内时按当前 id 重绑；显式外部工程（目录外）保持自己的 GameId。
+        RebindGameIdIfInsideGameRoot(loaded, gameId);
         // 只读加载不得清空该 gameId 的其他 owner 租约：同进程的统计 worker/LaunchLastHost/NativeHostWindow 都会 Load，
         // 清掉正在编辑对象的租约会让其后续保存被误判为“外部修改”。新 owner 尚未写入、不会命中任何旧租约；
         // 旧条目保留（内存增长可接受），只在 Delete/RestoreBackup 这类真实版本切换时清理。
         return loaded;
+    }
+
+    private static void RebindGameIdIfInsideGameRoot(TranslationProject loaded, string gameId)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(gameId) || string.IsNullOrWhiteSpace(loaded.GameId)) return;
+            if (string.Equals(loaded.GameId, gameId, StringComparison.OrdinalIgnoreCase)) return;
+            string root;
+            lock (RegistryGate)
+            {
+                if (!GameRoots.TryGetValue(gameId, out var reg) || string.IsNullOrWhiteSpace(reg.RootDir)) return;
+                root = reg.RootDir;
+            }
+            var projectPath = Path.GetFullPath(PathFor(gameId));
+            var rootFull = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+                           + Path.DirectorySeparatorChar;
+            if (!projectPath.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase)) return;
+            Log.Info($"项目 GameId 与当前游戏目录不一致（{loaded.GameId} → {gameId}），工程在游戏目录内，按当前目录重绑");
+            loaded.GameId = gameId;
+        }
+        catch { }
     }
 
     /// <summary>

@@ -3,6 +3,7 @@ using System.Text;
 using GTBox.Core.CommandLine;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
+using GTBox.Core.Storage;
 using GTBox.Core.Translation;
 
 namespace GTBox.App;
@@ -45,6 +46,39 @@ public static partial class SelfTest
             trWithCfg.EndsWith(Path.Combine("BepInEx", "Translation", "zh"), StringComparison.OrdinalIgnoreCase) &&
             trNoCfg.EndsWith(Path.Combine("BepInEx", "Translation", "zh-CN"), StringComparison.OrdinalIgnoreCase),
             $"withCfg={trWithCfg} noCfg={trNoCfg}");
+
+        // Round133（T4-D 发现）：复制游戏目录后随目录带过来的 .gtbproj 内 GameId 是旧路径 id；
+        // 加载应按当前游戏目录重绑，否则保存写到旧 id 的 legacy 路径并误判“外部版本冲突”。
+        var rebindRoot = Path.Combine(root, "XUnityRebind");
+        if (Directory.Exists(rebindRoot)) Directory.Delete(rebindRoot, true);
+        Directory.CreateDirectory(rebindRoot);
+        var staleId = "stale-" + Guid.NewGuid().ToString("N")[..8];
+        var newId = "new-" + Guid.NewGuid().ToString("N")[..8];
+        var staleProject = new TranslationProject
+        {
+            GameId = staleId, GameTitle = "Rebind", EngineId = "unity", SourceLang = "en", TargetLang = "zh-CN",
+            Segments = { new Segment { Id = "r1", File = "x", Locator = "1", Original = "Hello", Translated = "", Kind = "message" } }
+        };
+        var rbPath = Path.Combine(rebindRoot, "Rebind.zh-CN.gtbproj");
+        var rbSeed = ProjectStore.SaveCopyToPath(staleProject, rbPath, out var rbErr);
+        ProjectStore.RegisterGameRoot(newId, rebindRoot, "Rebind", "zh-CN");
+        TranslationProject? rbLoaded = null; var rbSaved = false; TranslationProject? rbAfter = null;
+        try
+        {
+            rbLoaded = ProjectStore.Load(newId);
+            if (rbLoaded is not null)
+            {
+                rbLoaded.Segments[0].Translated = "你好";
+                rbSaved = ProjectStore.Save(rbLoaded);
+            }
+            rbAfter = ProjectStore.Load(newId);
+        }
+        finally { ProjectStore.UnregisterGameRoot(newId); }
+        Check("项目 GameId 重绑：复制游戏目录后加载按当前目录重绑，保存成功且不误判外部冲突",
+            rbSeed && rbLoaded is not null && rbLoaded.GameId == newId && rbSaved
+            && rbAfter is not null && rbAfter.GameId == newId && rbAfter.Segments[0].Translated == "你好",
+            $"seed={rbSeed} loadedGameId={rbLoaded?.GameId} saved={rbSaved} afterGameId={rbAfter?.GameId} err={rbErr}");
+        try { Directory.Delete(rebindRoot, true); } catch { }
 
         // T4-B（Round129）：安装事务备份（游戏目录内 _gtbox_backup）→ 破坏/新增 → 回滚恢复。
         var txDir = Path.Combine(root, "XUnityTx");
