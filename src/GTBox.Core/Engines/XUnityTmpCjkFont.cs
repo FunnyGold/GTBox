@@ -17,8 +17,21 @@ public enum XUnityTmpCjkFontState
     Invalid,
     /// <summary>IL2CPP 构建不适用（仅 BepInEx 5 / Unity Mono 的 TMP 插件）。</summary>
     UnsupportedIl2Cpp,
+    /// <summary>旧版 Unity 不适用：Managed 中只有旧 TextCoreModule、缺少 UnityEngine.TextCoreFontEngineModule（插件无法加载）。</summary>
+    UnsupportedRuntime,
     /// <summary>缺少 BepInEx 目录或写入失败。</summary>
     Failed,
+}
+
+/// <summary>TMP fallback 插件与目标游戏运行库的兼容性判断（只读）。</summary>
+public enum XUnityTmpRuntimeCompat
+{
+    /// <summary>识别到 Managed 且含 UnityEngine.TextCoreFontEngineModule.dll + Unity.TextMeshPro.dll。</summary>
+    Compatible,
+    /// <summary>识别到 Managed，但缺少新 TextCore 字体引擎模块（如 Unity 2019.1 只有 UnityEngine.TextCoreModule.dll）。</summary>
+    Incompatible,
+    /// <summary>没有找到 *_Data\Managed（未知目录结构/测试夹具）：不做否定判断，沿用旧行为。</summary>
+    Unknown,
 }
 
 /// <summary>一次 TMP 中文字体 fallback 部署的结果与可直接展示的中文说明。</summary>
@@ -83,6 +96,52 @@ public static class XUnityTmpCjkFont
     public static string FontConfigPath(string gameRoot)
         => Path.Combine(PluginDirectory(gameRoot), ConfigFileName);
 
+    /// <summary>
+    /// 只读检查目标游戏是否具备本插件依赖的运行库：
+    /// 插件引用 UnityEngine.TextCoreFontEngineModule（Unity 2020+/2021.3 拆分出的新模块）与 Unity.TextMeshPro。
+    /// 旧版 Unity（实测 A Small Village/Unity 2019.1.0f2）只有 UnityEngine.TextCoreModule.dll（旧合并模块），
+    /// 插件程序集无法加载，BepInEx 只显示 Loading 而无任何 [TmpCjkPoc2] 运行日志。
+    /// 没有 *_Data\Managed 时返回 Unknown（不阻止部署，保持旧行为/兼容测试夹具）。
+    /// </summary>
+    public static XUnityTmpRuntimeCompat CheckTmpRuntime(string gameRoot, out string reason)
+    {
+        reason = "";
+        try
+        {
+            if (string.IsNullOrWhiteSpace(gameRoot) || !Directory.Exists(gameRoot)) return XUnityTmpRuntimeCompat.Unknown;
+            var dataDirs = Directory.EnumerateDirectories(gameRoot, "*_Data", SearchOption.TopDirectoryOnly).ToList();
+            if (dataDirs.Count == 0) return XUnityTmpRuntimeCompat.Unknown;
+            var hasManaged = false;
+            var hasNewTextCore = false;
+            var hasTmp = false;
+            foreach (var data in dataDirs)
+            {
+                var managed = Path.Combine(data, "Managed");
+                if (!Directory.Exists(managed)) continue;
+                hasManaged = true;
+                if (File.Exists(Path.Combine(managed, "UnityEngine.TextCoreFontEngineModule.dll"))) hasNewTextCore = true;
+                if (File.Exists(Path.Combine(managed, "Unity.TextMeshPro.dll"))) hasTmp = true;
+            }
+            if (!hasManaged) return XUnityTmpRuntimeCompat.Unknown;
+            if (!hasNewTextCore)
+            {
+                reason = "未找到 UnityEngine.TextCoreFontEngineModule.dll（旧版 Unity 只有 UnityEngine.TextCoreModule.dll 等旧 TextCore 模块，与本插件依赖的新字体引擎模块不兼容）";
+                return XUnityTmpRuntimeCompat.Incompatible;
+            }
+            if (!hasTmp)
+            {
+                reason = "未找到 Unity.TextMeshPro.dll（游戏未包含 TMP）";
+                return XUnityTmpRuntimeCompat.Incompatible;
+            }
+            return XUnityTmpRuntimeCompat.Compatible;
+        }
+        catch (Exception ex)
+        {
+            reason = ex.Message;
+            return XUnityTmpRuntimeCompat.Unknown;
+        }
+    }
+
     /// <summary>Windows Fonts 目录；系统未提供时返回 null（仅 auto 扫描用）。</summary>
     public static string? SystemFontsDirectory()
     {
@@ -133,6 +192,16 @@ public static class XUnityTmpCjkFont
             {
                 State = XUnityTmpCjkFontState.UnsupportedIl2Cpp,
                 Message = "TMP中文字体fallback：未部署（IL2CPP 构建不支持；仅 BepInEx 5 / Unity Mono 的兼容版本生效）"
+            };
+        }
+
+        var compat = CheckTmpRuntime(gameRoot, out var compatReason);
+        if (compat == XUnityTmpRuntimeCompat.Incompatible)
+        {
+            return new XUnityTmpCjkFontResult
+            {
+                State = XUnityTmpCjkFontState.UnsupportedRuntime,
+                Message = "TMP中文字体fallback：不适用（" + compatReason + "；已跳过部署，不写插件）"
             };
         }
 
@@ -350,6 +419,9 @@ public static class XUnityTmpCjkFont
         const string prefix = "TMP中文字体fallback：";
         if (isIl2Cpp)
             return prefix + "不适用（IL2CPP 构建，本插件仅用于 BepInEx 5 / Unity Mono）";
+
+        if (CheckTmpRuntime(gameRoot, out var compatReason) == XUnityTmpRuntimeCompat.Incompatible)
+            return prefix + "不适用（" + compatReason + "；不部署）";
 
         var dllPath = PluginDllPath(gameRoot);
         var cfgPath = FontConfigPath(gameRoot);

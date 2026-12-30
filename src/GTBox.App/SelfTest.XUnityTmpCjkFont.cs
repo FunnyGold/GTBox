@@ -215,6 +215,30 @@ public static partial class SelfTest
                 rNotFound.Message.Contains("未找到") && !rNotFound.Message.StartsWith("TMP中文字体fallback：已部署") &&
                 !Directory.Exists(XUnityTmpCjkFont.PluginDirectory(gameNotFound)),
                 rNotFound.Message);
+
+            // Round141：运行库兼容性——旧 Unity 2019（仅 UnityEngine.TextCoreModule.dll）不适用，应跳过部署不写插件；
+            // 新 Unity（UnityEngine.TextCoreFontEngineModule.dll）→ Compatible；无 Managed（测试夹具/未知）→ Unknown 沿用旧行为。
+            var oldUnity = Path.Combine(work, "old-unity");
+            Directory.CreateDirectory(Path.Combine(oldUnity, "Old_Data", "Managed"));
+            File.WriteAllText(Path.Combine(oldUnity, "Old_Data", "Managed", "Unity.TextMeshPro.dll"), "stub");
+            File.WriteAllText(Path.Combine(oldUnity, "Old_Data", "Managed", "UnityEngine.TextCoreModule.dll"), "stub");
+            Directory.CreateDirectory(Path.Combine(oldUnity, "BepInEx", "plugins"));
+            var oldCompat = XUnityTmpCjkFont.CheckTmpRuntime(oldUnity, out var oldReason);
+            var rOld = XUnityTmpCjkFont.Deploy(oldUnity, "auto", false, fontsDir);
+            var newUnity = Path.Combine(work, "new-unity");
+            Directory.CreateDirectory(Path.Combine(newUnity, "New_Data", "Managed"));
+            File.WriteAllText(Path.Combine(newUnity, "New_Data", "Managed", "Unity.TextMeshPro.dll"), "stub");
+            File.WriteAllText(Path.Combine(newUnity, "New_Data", "Managed", "UnityEngine.TextCoreFontEngineModule.dll"), "stub");
+            var newCompat = XUnityTmpCjkFont.CheckTmpRuntime(newUnity, out _);
+            var unknownUnity = Path.Combine(work, "unknown-unity");
+            Directory.CreateDirectory(unknownUnity);
+            var unknownCompat = XUnityTmpCjkFont.CheckTmpRuntime(unknownUnity, out _);
+            Check("TMP fallback 运行库兼容性：旧版仅 TextCoreModule → Incompatible/不部署不写插件；含 TextCoreFontEngineModule → Compatible；无 Managed → Unknown",
+                oldCompat == XUnityTmpRuntimeCompat.Incompatible && oldReason.Contains("TextCoreFontEngineModule") &&
+                rOld.State == XUnityTmpCjkFontState.UnsupportedRuntime && !rOld.Deployed && rOld.Message.Contains("不适用") &&
+                !Directory.Exists(XUnityTmpCjkFont.PluginDirectory(oldUnity)) &&
+                newCompat == XUnityTmpRuntimeCompat.Compatible && unknownCompat == XUnityTmpRuntimeCompat.Unknown,
+                $"old={oldCompat}/{rOld.State} new={newCompat} unknown={unknownCompat} msg={rOld.Message}");
         }
         catch (Exception ex)
         {
