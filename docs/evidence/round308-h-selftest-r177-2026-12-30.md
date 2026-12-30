@@ -80,3 +80,6 @@
 
 ## Round209 补充：`GodotNativeMap.Write` 写入顺序静态复核（H 1.88.96 源码；无执行）
 - `src/GTBox.Core/Engines/GodotNativeMap.cs` 第312–316行：`Write(...)` 先 `WriteAtomic(outPath, result.MapText)`（315），再 `if reportPath WriteAtomic(reportPath, …)`（316）——与 Round206 实测一致：map 先落盘，report 写入失败时 map 保留（非事务、不回滚）。未改动代码；仅记录，待后续决策（如先写 report 或失败清理 map）。
+
+## Round210 补充：`--check` 的 `--game` 空目录回归（H 1.88.96）
+- `gtbox-cli godotnative --check --game "r309-map-regen\emptydir"` → **exit2**：`目录里没有找到 exe：…emptydir`（`r309-map-regen/check-emptydir.out.txt`）；只读未启动/未注入/未碰 APPDATA。
