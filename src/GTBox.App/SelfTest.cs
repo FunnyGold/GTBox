@@ -160,6 +160,7 @@ public static partial class SelfTest
             TestRenpyArchiveExtract();
             TestElectronAsar();
             TestGodotPck();
+            TestGodotNativeBuckets();
             TestPortableRestoreKit();
             TestUnityBundle();
             TestRpycScanner();

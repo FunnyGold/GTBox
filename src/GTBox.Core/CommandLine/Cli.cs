@@ -50,7 +50,8 @@ public static class Cli
                 case "external": return ExternalCommand.Run(list.Skip(1).ToArray());
                 case "pck": return PckCommand.Run(list.Skip(1).ToArray());
                 case "godotoverlay": return GodotOverlayCommand.Run(list.Skip(1).ToArray());
-                case "godotscript": return GodotScriptCommand.Run(list.Skip(1).ToArray());
+        case "godotscript": return GodotScriptCommand.Run(list.Skip(1).ToArray());
+        case "godotnative": return GodotNativeCommand.Run(list.Skip(1).ToArray());
                 case "renpyoverlay": return RenpyOverlayCommand.Run(list.Skip(1).ToArray());
                 case "embedcalib": return EmbedCalibCommand.Run(list.Skip(1).ToArray());
                 case "embed-metrics": return EmbedMetricsCommand.Run(list.Skip(1).ToArray());
@@ -132,7 +133,7 @@ public static class Cli
 全部 47 个子命令（与 Cli.cs 的 switch 实际支持一致）：
   主流程：extract audit translate apply restore export import info
   格式工具：rpa marshal font lz save scripts archive pck external
-  作弊与运行时：cheat godotoverlay godotscript renpyoverlay embedcalib embed-metrics embed-compare overlay xunity xunity-serve inject native-memory
+         作弊与运行时：cheat godotoverlay godotscript godotnative renpyoverlay embedcalib embed-metrics embed-compare overlay xunity xunity-serve inject native-memory
   桥与诊断：bridge-selftest bridge-rules bridge-audit fontprobe fontlayout rgssfont inject-early inject-g1
   维护与库：update diag clean procscan backup project assess library serve
 
