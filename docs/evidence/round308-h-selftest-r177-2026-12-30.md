@@ -74,3 +74,6 @@
 
 ## Round207 补充：`--check` 缺失游戏路径 fail-closed 回归（H 1.88.96）
 - `gtbox-cli godotnative --check --game "r309-map-regen\absent-game.exe"` → **exit2**：`找不到文件：…absent-game.exe`（`r309-map-regen/check-absent.out.txt`）；只读未启动/未注入/未碰 APPDATA。
+
+## Round208 补充：`--map` 正常生成与 `.tmp` 清理只读回归（H 1.88.96）
+- `gtbox-cli godotnative --map --project <Mobhent项目> --capture <M10 capture> --out r309-map-regen\atomic.map --report r309-map-regen\atomic.stats.json` → exit0；map 45B SHA 前缀 `1a864879c81d3081`（同历史）、report 存在；目录 `*.tmp` 残留=[]；未启动/未注入/未碰 APPDATA（首次统计命令误用 `Count` 已修正为 Python glob 复核）。
