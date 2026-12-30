@@ -53,3 +53,6 @@
 
 ## Round198 补充：C# `--map` M13 满 64 槽 Justan 合成项目确定性只读回归（H 1.88.96）
 - `r309-map-regen`：`godot-native\evidence\m13\justan-full64.project.json`（无 capture）→ `godotnative --map` exit0；`m13-justan-full64.map` 2,938B，SHA `bdcc3fd0a8ac801cc6d8b7e5659478c119b12b3c47b4f047b170309128bc0b5c`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
+
+## Round199 补充：`--run-project` 缺 `--game` 参数校验（H 1.88.96）
+- `gtbox-cli godotnative --run-project --project … --injector … --dll … --out-dir …`（缺 `--game`）→ **exit1** 用法（`r309-map-regen/rp-nogame.out.txt`）；未启动/未注入/未碰 APPDATA。
