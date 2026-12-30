@@ -65,3 +65,6 @@
 
 ## Round202 补充：`--run-project` 的 `--game` 传目录（H 1.88.96）
 - `gtbox-cli godotnative --run-project --project … --game "H:\Game\Other\GTBox" --injector … --dll … --out-dir … --baseline-capture <m9 capture>` → **exit2**：`目录里没有找到 exe：H:\Game\Other\GTBox`（`r309-map-regen/rp-gamedir.out.txt`）；未启动/无残留/未碰 APPDATA。**观察/边界**：CLI 对目录走 EngineDetector.FindCandidateExes 候选筛选，安装目录未被识别为游戏候选 → 直接 exit2；实际真机运行应显式传隔离副本 exe（Round150–151 即如此），不依赖目录自动挑选。
+
+## Round203 补充：`--map` 输出路径不可写 fail-closed 回归（H 1.88.96）
+- `gtbox-cli godotnative --map --project "r302…\empty.project.json" --out "r309-map-regen\blocker.txt\sub.map"` → **exit2**：`godotnative map 错误：Cannot create '…blocker.txt' because a file or directory with the same name already exists.`（`r309-map-regen/map-unwritable.out.txt`）；未启动/未注入/未碰 APPDATA。
