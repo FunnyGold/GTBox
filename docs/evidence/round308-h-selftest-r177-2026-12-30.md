@@ -59,3 +59,6 @@
 
 ## Round200 补充：`--run-project` 无参数校验（H 1.88.96）
 - `gtbox-cli godotnative --run-project`（无其他参数）→ **exit1** 用法（`r309-map-regen/rp-noargs.out.txt`）；未启动/未注入/未碰 APPDATA。
+
+## Round201 补充：`--run-project` 的 `--game` 指向空目录（H 1.88.96）
+- `gtbox-cli godotnative --run-project --project … --game "r309-map-regen\emptydir" --injector … --dll … --out-dir …` → **exit2**：`目录里没有找到 exe：…emptydir`（`r309-map-regen/rp-emptydir.out.txt`）；未启动/未注入/未碰 APPDATA。
