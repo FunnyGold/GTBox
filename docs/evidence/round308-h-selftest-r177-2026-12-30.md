@@ -83,3 +83,6 @@
 
 ## Round210 补充：`--check` 的 `--game` 空目录回归（H 1.88.96）
 - `gtbox-cli godotnative --check --game "r309-map-regen\emptydir"` → **exit2**：`目录里没有找到 exe：…emptydir`（`r309-map-regen/check-emptydir.out.txt`）；只读未启动/未注入/未碰 APPDATA。
+
+## Round211 补充：`--run-project` 非法 UTF-8 项目 map_failed（H 1.88.96）
+- `gtbox-cli godotnative --run-project --project "r291…\invalid-bytes.project.json" --game H GTBox.exe --injector … --dll … --out-dir r309-map-regen\rp-badutf8 --baseline-capture <m9 capture>` → **exit2**：`project→map 失败：project is not valid UTF-8`、`结果：两阶段编排失败（status=map_failed；未伪造 clean…）`（`r309-map-regen/rp-badutf8.out.txt`）；未进入 live/无残留/未碰 APPDATA。
