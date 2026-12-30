@@ -2,3 +2,6 @@
 
 - 2026-12-30 19:28；`GTBox.exe --selftest`（GTBOX_DATA_DIR=`gtbox-audit-20261224\r308-h-selftest-r177`）→ exit0；`logs\selftest-20261230-192800.log`：`结果：通过 1796 / 1796  ✔ 全部通过`；无 [FAIL]。
 - 状态：产品/H 1.88.96（`4a970c4f…`）；H selftest 1796/1796；E dist 1.88.92–1.88.96；远端 main `f5107ffd…`（Round175 推送）；未 push（本轮 docs 提交后领先 3，下一节点 Round185）；无残留/无 in_progress。
+
+## Round178 补充：三游戏清单只读复核
+- `r308-h-selftest-r177/three-games.json`：sayoko 4086/450,027,368B same=True；rux 1965/518,701,725B same=True；hent 292/274,799,599B same=True；只读哈希不启动游戏/未碰 APPDATA。
