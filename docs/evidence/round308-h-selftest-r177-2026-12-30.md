@@ -71,3 +71,6 @@
 
 ## Round206 补充：`--map` 的 `--report` 不可写路径 fail-closed 回归（H 1.88.96）
 - `gtbox-cli godotnative --map --project <Mobhent项目> --capture <M10 capture> --out r309-map-regen\report-unwritable.map --report "r309-map-regen\blocker.txt\sub.json"` → **exit2**：`godotnative map 错误：Cannot create '…blocker.txt' because a file or directory with the same name already exists.`（`r309-map-regen/report-unwritable.out.txt`）；**注**：map 已先写入（`report-unwritable.map` 存在，45B），报告写入失败非事务性回滚——已如实记录；未启动/未注入/未碰 APPDATA。
+
+## Round207 补充：`--check` 缺失游戏路径 fail-closed 回归（H 1.88.96）
+- `gtbox-cli godotnative --check --game "r309-map-regen\absent-game.exe"` → **exit2**：`找不到文件：…absent-game.exe`（`r309-map-regen/check-absent.out.txt`）；只读未启动/未注入/未碰 APPDATA。
