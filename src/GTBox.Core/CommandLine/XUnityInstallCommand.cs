@@ -1,6 +1,7 @@
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
+using System.Linq;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
@@ -95,6 +96,19 @@ public static class XUnityInstallCommand
 
         var ok = true;
         var installedBepThisRun = false;
+        // T4-B（Round129）：安装前事务备份（只在游戏文件夹内 _gtbox_backup\xunity-<时间戳>），失败自动回滚；可用 --no-backup 跳过。
+        var noBackup = o.ContainsKey("no-backup");
+        var backupDir = "";
+        if (!noBackup)
+        {
+            if (XUnityTransaction.CreateBackup(path, out backupDir, out var bkErr) is null)
+            {
+                Console.WriteLine("安装前备份失败：" + bkErr + "；为安全未做任何写入。可加 --no-backup 显式跳过备份（不推荐）。");
+                return 2;
+            }
+            Console.WriteLine("  备份：已把将变更项（winhttp.dll / version.dll / doorstop_config.ini / .doorstop_version / BepInEx）备份到游戏文件夹内：" + backupDir);
+        }
+        else Console.WriteLine("  --no-backup：跳过安装前备份（失败将无法自动回滚）");
         var pluginsDir = Path.Combine(path, "BepInEx", "plugins");
         var hadXUnityBefore = Directory.Exists(pluginsDir) &&
                              Directory.EnumerateFiles(pluginsDir, "*XUnity*", SearchOption.AllDirectories).Any();
@@ -153,6 +167,11 @@ public static class XUnityInstallCommand
             Console.WriteLine();
             Console.WriteLine("安装没完全成功。可以用 --from 指向本地已有的 BepInEx 目录离线安装：");
             Console.WriteLine("  xunity --install --game \"" + path + "\" --from <含 BepInEx\\ 的目录> --force");
+            if (!string.IsNullOrEmpty(backupDir))
+            {
+                var rb = XUnityTransaction.Rollback(path, backupDir);
+                Console.WriteLine((rb.ok ? "已自动回滚到安装前状态：" : "自动回滚失败：") + rb.msg);
+            }
             return 2;
         }
 
@@ -188,6 +207,11 @@ public static class XUnityInstallCommand
             Console.WriteLine();
             Console.WriteLine("安装未完全成功：BepInEx + XUnity 已处理，但 TMP 中文字体 fallback 未部署（原因见上方）。");
             Console.WriteLine("  修正后可用 --tmp-cjk-font <字体绝对路径|auto|none> 重跑本命令；不需要该功能可加 --tmp-cjk-font none。");
+            if (!string.IsNullOrEmpty(backupDir))
+            {
+                var rb = XUnityTransaction.Rollback(path, backupDir);
+                Console.WriteLine((rb.ok ? "已自动回滚到安装前状态：" : "自动回滚失败：") + rb.msg);
+            }
             return 2;
         }
 
@@ -196,8 +220,108 @@ public static class XUnityInstallCommand
         Console.WriteLine($"  1) 先抽文本并翻译：extract → translate（也可以先只翻一部分做试跑）");
         Console.WriteLine($"  2) 起后端：GTBox.exe --cli xunity-serve --game \"{path}\" --port {port}");
         Console.WriteLine("  3) 从 GTBox 启动游戏（或直接双击），画面就会显示中文");
-        Console.WriteLine("  卸载：删掉 winhttp.dll / doorstop_config.ini / BepInEx 目录 即可");
+        Console.WriteLine("  回滚/卸载：xunity --rollback --game \"" + path + "\"（回滚最近一次备份）；xunity --uninstall --game \"" + path + "\"；健康检查：xunity --health --game \"" + path + "\"");
+        if (!string.IsNullOrEmpty(backupDir))
+            Console.WriteLine("  本次安装备份（游戏文件夹内）：" + backupDir + "（可 --rollback --game <游戏> --backup <目录> 精确回滚）");
         return 0;
+    }
+
+    // ───────── T4-B（Round129）：事务回滚 / 卸载 / 健康检查 ─────────
+    private static Dictionary<string, string> ParseOptions(string[] args)
+    {
+        var o = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < args.Length; i++)
+        {
+            if (!args[i].StartsWith("--")) continue;
+            var key = args[i].TrimStart('-');
+            o[key] = i + 1 < args.Length && !args[i + 1].StartsWith("--") ? args[++i] : "true";
+        }
+        return o;
+    }
+
+    private static string? ResolveGameRoot(string[] args, out int exit)
+    {
+        exit = 0;
+        var o = ParseOptions(args);
+        if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path)) { Console.WriteLine("需要 --game <游戏目录>"); exit = 1; return null; }
+        if (Directory.Exists(path))
+        {
+            var exes = GTBox.Core.Engines.EngineDetector.FindCandidateExes(path);
+            if (exes.Count == 0) { Console.WriteLine("目录里没有找到 exe：" + path); exit = 1; return null; }
+            path = GTBox.Core.Engines.EngineDetector.Detect(exes[0]).RootDir;
+        }
+        if (!Directory.Exists(path)) { Console.WriteLine("找不到游戏目录：" + path); exit = 1; return null; }
+        return path;
+    }
+
+    /// <summary>xunity --rollback --game <目录> [--backup latest|<备份目录>]：恢复安装前状态（只接受该游戏目录 _gtbox_backup 下的备份）。</summary>
+    public static int RunRollback(string[] args)
+    {
+        var root = ResolveGameRoot(args, out var exit); if (root is null) return exit;
+        var o = ParseOptions(args);
+        var b = o.GetValueOrDefault("backup");
+        var bdir = string.IsNullOrWhiteSpace(b) || b.Equals("latest", StringComparison.OrdinalIgnoreCase)
+            ? XUnityTransaction.FindLatestBackup(root) : b;
+        if (bdir is null) { Console.WriteLine("没有找到安装备份（_gtbox_backup/xunity-*）：" + root); return 3; }
+        var (ok, msg) = XUnityTransaction.Rollback(root, bdir);
+        Console.WriteLine(msg);
+        return ok ? 0 : 2;
+    }
+
+    /// <summary>xunity --uninstall --game <目录>：有安装备份则回滚到安装前；无备份则删除安装项（winhttp/version/doorstop_config/.doorstop_version/BepInEx）。</summary>
+    public static int RunUninstall(string[] args)
+    {
+        var root = ResolveGameRoot(args, out var exit); if (root is null) return exit;
+        var latest = XUnityTransaction.FindLatestBackup(root);
+        if (latest is not null)
+        {
+            Console.WriteLine("找到安装备份，执行回滚：" + latest);
+            var (ok, msg) = XUnityTransaction.Rollback(root, latest);
+            Console.WriteLine(msg);
+            return ok ? 0 : 2;
+        }
+        var (ok2, msg2) = XUnityTransaction.RemoveInstalled(root);
+        Console.WriteLine(msg2 + "（未找到备份，按安装项删除）");
+        return ok2 ? 0 : 2;
+    }
+
+    /// <summary>xunity --health --game <目录>：只读健康检查（Mono/IL2CPP、Doorstop 代理与 target、BepInEx.dll 版本、XUnity 插件、TMP fallback、最近安装备份）。</summary>
+    public static int RunHealth(string[] args)
+    {
+        var root = ResolveGameRoot(args, out var exit); if (root is null) return exit;
+        var il2cpp = File.Exists(Path.Combine(root, "GameAssembly.dll"));
+        var mono = Directory.Exists(Path.Combine(root, "MonoBleedingEdge"))
+                   || Directory.EnumerateDirectories(root, "*_Data", SearchOption.TopDirectoryOnly)
+                       .Any(d => Directory.Exists(Path.Combine(d, "Managed")));
+        Console.WriteLine("Unity 健康检查：" + root);
+        Console.WriteLine("  构建：" + (il2cpp ? "IL2CPP" : mono ? "Mono" : "未知") + (il2cpp && mono ? "（同时检测到 Mono 目录）" : ""));
+        var door = new[] { "winhttp.dll", "version.dll" }.Select(n => Path.Combine(root, n)).FirstOrDefault(File.Exists);
+        Console.WriteLine("  ① Doorstop 代理：" + (door is null ? "未找到 winhttp.dll/version.dll" : Path.GetFileName(door) + "（存在）"));
+        var cfg = Path.Combine(root, "doorstop_config.ini");
+        if (File.Exists(cfg))
+        {
+            var lines = File.ReadAllLines(cfg);
+            var target = lines.FirstOrDefault(l => l.TrimStart().StartsWith("target_assembly", StringComparison.OrdinalIgnoreCase))?.Split('=', 2).ElementAtOrDefault(1)?.Trim() ?? "";
+            var enabled = lines.FirstOrDefault(l => l.TrimStart().StartsWith("enabled", StringComparison.OrdinalIgnoreCase))?.Contains("true", StringComparison.OrdinalIgnoreCase) == true;
+            var targetFile = Path.Combine(root, target.Replace('/', Path.DirectorySeparatorChar));
+            Console.WriteLine($"     doorstop_config.ini：enabled={enabled}，target_assembly={target}，目标存在={(string.IsNullOrEmpty(target) ? false : File.Exists(targetFile))}");
+        }
+        else Console.WriteLine("     doorstop_config.ini：不存在");
+        var bepDll = Path.Combine(root, "BepInEx", "core", "BepInEx.dll");
+        var ver = "";
+        try { if (File.Exists(bepDll)) ver = System.Diagnostics.FileVersionInfo.GetVersionInfo(bepDll).FileVersion ?? ""; } catch { }
+        Console.WriteLine("  ② BepInEx.dll：" + (File.Exists(bepDll) ? "存在（版本 " + ver + "）" : "缺失"));
+        var plugins = Path.Combine(root, "BepInEx", "plugins");
+        var xunity = Directory.Exists(plugins)
+            ? Directory.EnumerateFiles(plugins, "XUnity.AutoTranslator.Plugin.*.dll", SearchOption.AllDirectories).ToList()
+            : new List<string>();
+        Console.WriteLine("  ③ XUnity 插件：" + (xunity.Count > 0 ? string.Join(" / ", xunity.Select(Path.GetFileName)) : "未找到"));
+        Console.WriteLine("     " + GTBox.Core.Engines.XUnityTmpCjkFont.DescribeStatus(root, il2cpp));
+        var latest = XUnityTransaction.FindLatestBackup(root);
+        Console.WriteLine("  ④ 安装备份：" + (latest is null ? "无（_gtbox_backup/xunity-* 不存在）" : latest + "（可 xunity --rollback --game <目录> 回滚）"));
+        var healthy = door is not null && File.Exists(bepDll) && xunity.Count > 0;
+        Console.WriteLine("  体检结果：" + (healthy ? "基础组件齐全" : "缺少基础组件（可用 xunity --check / xunity --install 处理）"));
+        return healthy ? 0 : 3;
     }
 
     /// <summary>

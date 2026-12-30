@@ -18,6 +18,9 @@ public static class XUnityCommand
         }
 
         // --install 不要求 --game 之外的东西，且要在参数检查之前处理（否则只显示旧帮助）
+        if (o.ContainsKey("rollback")) return XUnityInstallCommand.RunRollback(args);
+        if (o.ContainsKey("uninstall")) return XUnityInstallCommand.RunUninstall(args);
+        if (o.ContainsKey("health")) return XUnityInstallCommand.RunHealth(args);
         if (o.ContainsKey("install")) return XUnityInstallCommand.Run(args);
 
         // 一次性期望版本令牌：格式非法在任何加载/写盘前 exit 2；裸参数不能被通用解析器当成 true。
@@ -29,6 +32,9 @@ public static class XUnityCommand
             Console.WriteLine("用法：");
             Console.WriteLine("  xunity --install --game <游戏目录> [--port 8731]     一键装 BepInEx + XUnity 并写好配置");
             Console.WriteLine("  xunity --check   --game <游戏目录>                    看环境（装没装、译文该放哪）");
+            Console.WriteLine("  xunity --health  --game <游戏目录>                    只读健康检查（Doorstop/BepInEx 版本/XUnity 插件/TMP/备份）");
+            Console.WriteLine("  xunity --rollback --game <游戏目录> [--backup latest|<目录>]  回滚最近/指定安装备份（备份在游戏内 _gtbox_backup）");
+            Console.WriteLine("  xunity --uninstall --game <游戏目录>                  卸载（有备份则回滚，否则删除安装项）");
             Console.WriteLine("  xunity --export  --game <游戏目录> --export auto      导出译文表到游戏内 BepInEx\\Translation\\<语言>");
             Console.WriteLine("                   --export <目录>                       或导出到指定目录");
             Console.WriteLine("  xunity --import  --game <游戏目录> --import <目录>    导入 XUnity 已有的译文");

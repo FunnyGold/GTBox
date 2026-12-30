@@ -33,6 +33,27 @@ public static partial class SelfTest
         Check("XUnity 导出格式为 原文=译文", text.Contains("Start New Game=开始新游戏"), "含 Start New Game=开始新游戏");
         Check("XUnity 导出不包含未翻译条目", !text.Contains("Not Translated"), "");
 
+        // T4-B（Round129）：安装事务备份（游戏目录内 _gtbox_backup）→ 破坏/新增 → 回滚恢复。
+        var txDir = Path.Combine(root, "XUnityTx");
+        if (Directory.Exists(txDir)) Directory.Delete(txDir, true);
+        Directory.CreateDirectory(txDir);
+        File.WriteAllText(Path.Combine(txDir, "winhttp.dll"), "orig-proxy");
+        Directory.CreateDirectory(Path.Combine(txDir, "BepInEx", "plugins"));
+        File.WriteAllText(Path.Combine(txDir, "BepInEx", "plugins", "old.dll"), "old");
+        var txBackup = XUnityTransaction.CreateBackup(txDir, out var txBackupDir, out var txErr);
+        File.WriteAllText(Path.Combine(txDir, "winhttp.dll"), "changed-proxy");
+        File.Delete(Path.Combine(txDir, "BepInEx", "plugins", "old.dll"));
+        File.WriteAllText(Path.Combine(txDir, "BepInEx", "plugins", "new.dll"), "new");
+        File.WriteAllText(Path.Combine(txDir, "doorstop_config.ini"), "new-config");
+        var txRb = txBackup is not null ? XUnityTransaction.Rollback(txDir, txBackup) : (ok: false, msg: txErr);
+        var txRestored = File.ReadAllText(Path.Combine(txDir, "winhttp.dll")) == "orig-proxy"
+            && File.Exists(Path.Combine(txDir, "BepInEx", "plugins", "old.dll"))
+            && !File.Exists(Path.Combine(txDir, "BepInEx", "plugins", "new.dll"))
+            && !File.Exists(Path.Combine(txDir, "doorstop_config.ini"));
+        Check("XUnity 安装事务：备份到游戏目录内（_gtbox_backup）并回滚恢复原文件/删除新增项", txRb.ok && txRestored,
+            $"backup={(txBackup is not null)} dirUnderGame={txBackupDir.StartsWith(txDir, StringComparison.OrdinalIgnoreCase)} rb={txRb.ok} restored={txRestored}");
+        try { Directory.Delete(txDir, true); } catch { }
+
         // 导入回一个新项目
         var target = new TranslationProject
         {
