@@ -255,6 +255,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 - **最终交接与完成度评估**：[docs/最终交接与完成度评估-2026-12-28.md](docs/最终交接与完成度评估-2026-12-28.md)（60轮结束状态：H1.88.25、门禁、各目标G0–G7完成度、已知缺口与恢复步骤）。
 - **G3.3/G7 真实加密包 F8 面板实机验证（1.88.60/Round91，无代码变更）**：真实 `HeNTeRia Chronicles` 的 `Game.rgss3a`（RGSSAD v3）副本上，`RgssCheats` 安装后从标题 `Enter` 进入 New Game，推进 Shady Duck 开场对话（消息忙碌时 F8 被忽略）后按 F8 成功打开面板；OCR 读到全部 12 个中文项与状态三行（`GTBox 1.3.0`）；`Enter` 加金钱后状态栏 4x 英文 OCR 读到 `: 10000`；`无敌：开→关`、`穿墙：关→开` 经 OCR 确认；WM_CLOSE exit0、卸载从备份还原、原 `HeNTeRia` 目录 292 文件/哈希未变（临时副本已删）。未确认第二次 F8 重开/列表交互；无字体像素 A/B。
 - **Round115 推送节点：已从 E 镜像推送 main 到 GitHub（1.88.72–1.88.78，30 提交）**：远端 main `a6400f84…` → **`0375ae3f…`**（`git push origin main`，exit 0；E `main`/`origin/main`/远端一致；G/E clean；未 Release/未签名）；Round115 推送记录文档等 2 个提交留本地/E，下次 Round125 推送时带上。记录见 `docs/evidence/round259-t3-push-round115-2026-12-30.md`；下次推送节点 Round125。
+- **Round179 实验桥二进制/源码哈希只读复核（1.88.96 无代码改动；未启动/未碰 APPDATA）**：对照 Round154 审计，`out` 三二进制与 `src` 四文件 size+SHA-256 全部一致；未 push（下一节点 Round185，领先5）。
 - **Round178 三游戏清单只读复核（无产品改动；未启动游戏/未碰 APPDATA）**：`r308`：sayoko 4086/450,027,368B、rux 1965/518,701,725B、hent 292/274,799,599B 全部 same=True；未 push（下一节点 Round185，领先4）。
 - **Round177 H 1.88.96 selftest 门禁重跑（无产品改动；隔离 data，未启动游戏/未碰 APPDATA）**：`r308-h-selftest-r177`：`GTBox.exe --selftest` exit0、**1796/1796 全部通过**（`selftest-20261230-192800.log`，无 FAIL）；未 push（下一节点 Round185，领先3）。
 - **Round176 H 1.88.96 CLI bridge 门禁回归（无产品改动）**：`r305`：inject-g1 `echo:h-r176` → exit0、success=true、PID40748、targetExitCode=0、312ms；未 push（下一节点 Round185，领先2）。

@@ -5,3 +5,6 @@
 
 ## Round178 补充：三游戏清单只读复核
 - `r308-h-selftest-r177/three-games.json`：sayoko 4086/450,027,368B same=True；rux 1965/518,701,725B same=True；hent 292/274,799,599B same=True；只读哈希不启动游戏/未碰 APPDATA。
+
+## Round179 补充：实验桥二进制/源码哈希只读复核
+- 对照 `r297-t5c-cleanroom-integrity/audit.json`：`experimental/godot_bridge/out` 三二进制（DLL 567d88b6…、injector 6e58ccd4…、host_stub 42d0b684…）与 `src` 四文件（bridge.cpp/injector.cpp/shm_ring.h/host_stub.cpp）size+SHA-256 全部一致（binaries_same=True, src_same=True）；只读未启动/未改文件。
