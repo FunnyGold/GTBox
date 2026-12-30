@@ -12,3 +12,6 @@
 
 ## Round169 补充：`--check --game Mobhent.exe` 只读回归（H 1.88.96，未启动/未碰 APPDATA）
 - `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\未玩\Mobhent-0.2.4-pc\Mobhent-0.2.4\Mobhent.exe"` → **exit0**：`已知精确桶 godot_4_7_2_mobhent_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r305-t5c-list-regress/check-mobhent.out.txt`）。
+
+## Round170 补充：`--check --game GoingFlat.exe` 只读回归（H 1.88.96，未启动/未碰 APPDATA）
+- `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\完结\Going Flat\GoingFlat.exe"` → **exit0**：`已知精确桶 godot_4_4_1_goingflat_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r305-t5c-list-regress/check-goingflat.out.txt`）。四桶（pone/Justan/Mobhent/GoingFlat）`--check` 只读回归全部通过。
