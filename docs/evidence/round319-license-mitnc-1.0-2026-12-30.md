@@ -7,3 +7,6 @@
 - GitHub `/repos/FunnyGold/GTBox/license` 现返回 `name=Other, key=other, spdx_id=NOASSERTION`（不再显示 MIT；因 MITNC-1.0 非 GitHub 内置标准许可，侧栏显示 Other/View license，文件原文为 MITNC-1.0）；`raw.githubusercontent.com/.../main/LICENSE` 首行 `MIT + NO CLAUDE License (MITNC-1.0)`、版权 `Copyright (c) 2026 FunnyGold`。
 - README 注明：许可自本次变更起适用于新提交/新版本；此前 tag/Release 仍按当时随附的 MIT 许可。未 Release/tag/签名。
 - 状态：G/E HEAD `27050d81` clean；远端 main 同步（领先 0）；H 仍 `1.88.97+0aca8882…`；E dist 1.88.93–1.88.97；无残留/无 in_progress；下一次常规推送节点 **Round225**。
+
+## Round222 补充：产品 UI 许可文案静态核对
+- 搜索 `src/GTBox.App/Views/*.xaml`、`*.cs` 的 MIT/开源/许可字样：仅 `ConstructivistShellWindow.xaml` 第2123起“OPEN SOURCE · 开源组件”卡片列第三方组件（.NET 10 Runtime/WPF MIT、System.Drawing.Common MIT、ZstdSharp.Port MIT、BepInEx Mono MIT；IL2CPP LGPL-2.1-or-later、XUnity.AutoTranslator MIT、WebView2 专有），**无“GTBox 自身 MIT”文案**；无需改产品 UI。未改代码/未启动/未碰 APPDATA。
