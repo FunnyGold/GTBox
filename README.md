@@ -258,6 +258,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 - **Round219 H 1.88.97 `--check` Mobhent 只读回归（无代码改动）**：`r318`：exit0 godot_4_7_2_mobhent_x64 校验通过（suspended 计划）；只读未启动/未碰 APPDATA；未 push（下一节点 Round225，领先6）。
 - **Round218 1.88.97 三游戏清单只读复核（无代码改动）**：`r318`：sayoko 4086/450,027,368B、rux 1965/518,701,725B、hent 292/274,799,599B 全部 same=True；未启动/未碰 APPDATA；未 push（下一节点 Round225，领先5）。
 - **Round217 H 1.88.97 CLI bridge 门禁回归（无代码改动）**：`r318`：inject-g1 `echo:h-r217` → exit0、success=true、PID26764、targetExitCode=0、343ms；未启动游戏/未碰 APPDATA；未 push（下一节点 Round225，领先4）。
+- **Round223 H 1.88.97 CLI bridge 门禁回归（无代码改动）**：`r318`：inject-g1 `echo:h-r223` → exit0、success=true、PID42728、targetExitCode=0、308ms；未启动游戏/未碰 APPDATA；未 push（下一节点 Round225，领先4）。
 - **Round222 产品 UI 许可文案静态核对（只读；无代码改动）**：XAML “OPEN SOURCE · 开源组件”卡片仅第三方组件 MIT/LGPL/专有说明，无 GTBox 自身 MIT 文案；无需改 UI；未 push（下一节点 Round225，领先3）。
 - **Round221 H 1.88.97 `--check` pone 只读回归（无代码改动）**：`r318`：exit0 godot_4_6_0_x64 校验通过（suspended 计划）；只读未启动/未碰 APPDATA；未 push（下一节点 Round225，领先2）。
 - **Round220 用户授权许可变更：MIT → MITNC-1.0（GitHub main `27050d81`）**：依据 `the-shop/mitnc` v1.0 官方原文，版权保留 FunnyGold；更新 LICENSE/README/THIRD-PARTY-NOTICES/docs 声明；GitHub license API 现为 Other/NOASSERTION（非 MIT）；此前 tag/Release 仍按当时 MIT；未 Release/tag/签名；产品/H 仍 1.88.97。证据 `docs/evidence/round319-license-mitnc-1.0-2026-12-30.md`。

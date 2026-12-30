@@ -16,3 +16,6 @@
 
 ## Round221 补充：1.88.97 `godotnative --check` pone 只读回归
 - `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\完结\ponedec-pinkie\pone.exe"` → exit0：`已知精确桶 godot_4_6_0_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r318/check-pone-h97.out.txt`）；只读未启动/未碰 APPDATA。
+
+## Round223 补充：1.88.97 CLI bridge 门禁回归（h-r223）
+- `gtbox-cli inject-g1 --exe native/g1/bin/x64/gtbox_g1_target.exe --bridge --bridge-args h-r223 --wait-exit --json` → exit0、success=true、processId=42728、commandPayload=`echo:h-r223`、targetExitCode=0、elapsedMs=308（`r318/cli-bridge-h223.out.txt`）；仅测试目标/不启动游戏/未碰 APPDATA。
