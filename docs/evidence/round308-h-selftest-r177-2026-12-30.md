@@ -35,3 +35,6 @@
 
 ## Round190 补充：C# `--map` 无 capture（project_order 64 条）确定性只读回归（H 1.88.96）
 - `r309-map-regen`：Mobhent 项目（无 `--capture`）→ `godotnative --map` exit0；`mobhent-nocap.map` 7,912B，SHA `ac6c3cb8008c92681c15513173e7e2b259d257e25f28db4165d2ccdaeb065905`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
+
+## Round191 补充：C# `--map` 无 capture Justan 确定性只读回归（H 1.88.96）
+- `r309-map-regen`：Justan 项目（无 `--capture`）→ `godotnative --map` exit0；`justan-nocap.map` 6,783B，SHA `5f12e61c192a429265f586c7a8720bd3bdfd5c086a2379bfb410d118ea06a205`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
