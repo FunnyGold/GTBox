@@ -28,6 +28,10 @@ public static class Program
 
         if (args.Length > 1 && args[0].Equals("--cli", StringComparison.OrdinalIgnoreCase))
         {
+            // Round140 GUI 真机发现：GTBox.exe --cli 的 stdout 默认是系统 ANSI/OEM 代码页（中文为 GBK），
+            // 而 GUI 的 XUnity 安装/一键准备 runner 按 UTF-8 读取子进程输出，导致日志尾部中文乱码。
+            // 与 gtbox-cli.exe 保持一致：--cli 模式统一 UTF-8 输出（无 BOM）。
+            try { Console.OutputEncoding = new UTF8Encoding(false); } catch { }
             if (!string.IsNullOrEmpty(AppPaths.InitializeWarning))
                 Console.Error.WriteLine("[警告] " + AppPaths.InitializeWarning);
             // OCR 兜底通道要用 WinRT + 截图，实现在 App 项目里，所以在这里先分发
