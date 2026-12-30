@@ -21,3 +21,6 @@
 
 ## Round172 补充：`--check` 未知桶 fail-closed 只读回归（H 1.88.96，未启动/未碰 APPDATA）
 - `gtbox-cli godotnative --check --game "E:\Other\Game\合集\NTRMAN合集\A Small Village_v0.7\A Small Village.exe"` → **exit3**：`结果：未知版本桶（SHA-256 不在已知桶中）→ fail-closed，后续不会注入/加载 DLL（未修改任何文件）`（`r305-t5c-list-regress/check-unknown.out.txt`）。只读未启动/未注入/未改文件。
+
+## Round173 补充：`--run` 未知桶 fail-closed 只读回归（H 1.88.96，未启动注入/未碰 APPDATA）
+- `gtbox-cli godotnative --run --game "E:\Other\Game\合集\NTRMAN合集\A Small Village_v0.7\A Small Village.exe" --injector … --dll … --observe-ms 1000` → **exit3**：`桶校验失败：未知版本桶（fail-closed）；不会注入/加载 DLL。`、`state_dir=`、`结果：会话失败（未伪造 clean；详见上方错误/状态目录日志）`（`r305-t5c-list-regress/run-unknown.out.txt`）；无 state_dir/未启动。
