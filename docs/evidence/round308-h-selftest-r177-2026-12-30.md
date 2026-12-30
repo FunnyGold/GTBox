@@ -56,3 +56,6 @@
 
 ## Round199 补充：`--run-project` 缺 `--game` 参数校验（H 1.88.96）
 - `gtbox-cli godotnative --run-project --project … --injector … --dll … --out-dir …`（缺 `--game`）→ **exit1** 用法（`r309-map-regen/rp-nogame.out.txt`）；未启动/未注入/未碰 APPDATA。
+
+## Round200 补充：`--run-project` 无参数校验（H 1.88.96）
+- `gtbox-cli godotnative --run-project`（无其他参数）→ **exit1** 用法（`r309-map-regen/rp-noargs.out.txt`）；未启动/未注入/未碰 APPDATA。
