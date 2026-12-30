@@ -4,3 +4,6 @@
 - 实现：`Write` 先 `WriteTemp` map.tmp/report.tmp，成功后先 `Move(reportTmp→report)` 再 `Move(mapTmp→map)`；异常清理 `.tmp` 并 rethrow；删除旧 `WriteAtomic`。六文件 1.88.97。
 - 验证（H 1.88.97 CLI，未启动/未碰 APPDATA）：① `--out fresh.map --report blocker.txt\sub.json` → exit2、`map_exists=False`；② 正常 `keep.map` exit0（45B SHA 前缀 `1a864879c81d3081`），随后坏 report 重跑 → exit2、`keep.map` 仍 45B `1a864879…`、`tmp_files=[]`；③ H selftest 1796/1796（`verify/h-selftest/logs/selftest-20261230-223317.log`）。Debug selftest 1797/1797（`selftest-debug/logs/selftest-20261230-222356.log`）。
 - 边界：两次 rename 非跨文件原子事务，但顺序保证 map 存在⇒report 已成功；跨卷/并发仍非事务；其余状态未变（E dist 1.88.93–1.88.97 待同步；未 push）。
+
+## Round217 补充：1.88.97 CLI bridge 门禁回归
+- `gtbox-cli inject-g1 --exe native/g1/bin/x64/gtbox_g1_target.exe --bridge --bridge-args h-r217 --wait-exit --json` → exit0、success=true、processId=26764、commandPayload=`echo:h-r217`、targetExitCode=0、elapsedMs=343（`r318/cli-bridge-h217.out.txt`）；仅测试目标/不启动游戏/未碰 APPDATA。
