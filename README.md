@@ -258,6 +258,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 - **Round219 H 1.88.97 `--check` Mobhent 只读回归（无代码改动）**：`r318`：exit0 godot_4_7_2_mobhent_x64 校验通过（suspended 计划）；只读未启动/未碰 APPDATA；未 push（下一节点 Round225，领先6）。
 - **Round218 1.88.97 三游戏清单只读复核（无代码改动）**：`r318`：sayoko 4086/450,027,368B、rux 1965/518,701,725B、hent 292/274,799,599B 全部 same=True；未启动/未碰 APPDATA；未 push（下一节点 Round225，领先5）。
 - **Round217 H 1.88.97 CLI bridge 门禁回归（无代码改动）**：`r318`：inject-g1 `echo:h-r217` → exit0、success=true、PID26764、targetExitCode=0、343ms；未启动游戏/未碰 APPDATA；未 push（下一节点 Round225，领先4）。
+- **Round226 H 1.88.97 `--check` GoingFlat 只读回归（无代码改动）**：`r318`：exit0 godot_4_4_1_goingflat_x64 校验通过（suspended 计划）；只读未启动/未碰 APPDATA；未 push（下一节点 Round235，领先2）。
 - **Round225 推送节点：已从 E 镜像推送 main 到 GitHub（27050d81..2ec43a21，5 提交）**：推送前 G/E `2ec43a21` clean、ff 同步、远端 main `27050d81…`、H 1.88.97、E dist 1.88.93–1.88.97；`git -C E push origin main` exit0；远端新 main=`2ec43a21120cddb267629186dfdd27192b7aede`。范围 5 提交（Round220 许可变更记录、Round221 --check pone、Round222 UI许可文案静态核对、Round223 CLI bridge h-r223、Round224 预检）；**未 Release/tag/签名**；记录提交留待 Round235；领先1。文档 `docs/evidence/round321-push-round225-2026-12-30.md`。
 - **Round224 Round225 推送前最终核对（只读；1.88.97 无代码改动）**：G/E `5b39d9be` clean；远端 `27050d81…`；待推 4 提交（本轮 docs 后 5）；H 1.88.97；E dist 1.88.93–1.88.97；无残留。证据 `docs/evidence/round320-precheck-round225-2026-12-30.md`。
 - **Round223 H 1.88.97 CLI bridge 门禁回归（无代码改动）**：`r318`：inject-g1 `echo:h-r223` → exit0、success=true、PID42728、targetExitCode=0、308ms；未启动游戏/未碰 APPDATA；未 push（下一节点 Round225，领先4）。
