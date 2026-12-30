@@ -20,3 +20,6 @@
 
 ## Round183 补充：C# `--map` GoingFlat 确定性只读回归（H 1.88.96）
 - `r309-map-regen`：GoingFlat 项目 + M7 `goingflat-controller\capture.jsonl` → `godotnative --map` exit0；`goingflat.map` 510B，SHA `94b0cbcf793761861940d1d3036137cb4ed73764cc22979235ad0ff275d5dc36`（与 Round147/149 一致）；只读未启动/未注入/未碰 APPDATA。
+
+## Round186 补充：`--map` 无效项目 fail-closed 只读回归（H 1.88.96）
+- `gtbox-cli godotnative --map --project "r302-t5c-run-project-failpaths\bad.project.json" --out "r309-map-regen\bad-map.map"` → **exit2**：`godotnative map 错误：not a GTBox TranslationProject: expected object with Segments array`（`r309-map-regen/bad-map.out.txt`）；未启动/未注入/未碰 APPDATA。
