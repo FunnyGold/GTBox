@@ -13,3 +13,7 @@
 - 缺 `--injector/--dll`：`godotnative --run-project --project <empty.project.json> --game <H GTBox.exe 占位> --out-dir <out-noinj>` → **exit1**：`--run-project 需要显式 --injector <gtbox_inject64.exe> 与 --dll <gtbox_godot_bridge.dll>（实验二进制不嵌入产品/不自动下载）。`（noinj.out.txt；未建输出目录/未启动）。
 - `--baseline-capture` 缺失：→ **exit2**：`godotnative run-project 错误：找不到 baseline capture：…`（nocap.out.txt；未启动 injector/游戏）。
 - 进程无残留；未触碰 APPDATA。
+
+## Round161 补充：`--run` 参数/路径校验（H 1.88.96；未启动/未碰 APPDATA）
+- 缺 `--injector/--dll`：`godotnative --run --game <H GTBox.exe 占位> --observe-ms 1000` → **exit1**：`--run 需要显式 --injector <gtbox_inject64.exe> 与 --dll <gtbox_godot_bridge.dll>（实验二进制不嵌入产品/不自动下载）。`（run-noinj.out.txt；未启动）。
+- 游戏路径不存在：`--run --game absent-game.exe --injector … --dll …` → **exit2**：`找不到文件：…absent-game.exe`（run-absent.out.txt；未启动）。进程无残留。
