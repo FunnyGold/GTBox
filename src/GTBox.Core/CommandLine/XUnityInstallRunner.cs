@@ -139,12 +139,13 @@ public static class XUnityInstallRunner
     /// 构建传给 <c>XUnityCommand.Run</c> 的参数（"xunity" 之后的完整列表）。
     /// 关闭 IL2CPP 自动安装时显式传 <c>--no-il2cpp-auto</c>：即使子进程 CLI 自己的设置文件与 GUI 不一致，也以 GUI 当前设置为准。
     /// </summary>
-    public static IReadOnlyList<string> BuildCliArguments(string gameRoot, int port, string? font, string? tmpFont, bool il2cppAuto)
+    public static IReadOnlyList<string> BuildCliArguments(string gameRoot, int port, string? font, string? tmpFont, bool il2cppAuto, string verb = "--install")
     {
         if (string.IsNullOrWhiteSpace(gameRoot)) throw new ArgumentException("游戏目录不能为空。", nameof(gameRoot));
+        var verbText = string.IsNullOrWhiteSpace(verb) ? "--install" : verb.Trim();
         var a = new List<string>
         {
-            "xunity", "--install", "--game", gameRoot, "--port", port.ToString(CultureInfo.InvariantCulture)
+            "xunity", verbText, "--game", gameRoot, "--port", port.ToString(CultureInfo.InvariantCulture)
         };
         if (!string.IsNullOrWhiteSpace(font)) { a.Add("--font"); a.Add(font.Trim()); }
         if (!string.IsNullOrWhiteSpace(tmpFont)) { a.Add("--tmp-font"); a.Add(tmpFont.Trim()); }
@@ -220,9 +221,9 @@ public static class XUnityInstallRunner
 
     /// <summary>构建一次安装计划：优先自身 GTBox.exe --cli ...，其次同目录 gtbox-cli.exe；都不可用时计划为进程内回退。</summary>
     public static XUnityInstallPlan BuildPlan(string gameRoot, int port, string? font, string? tmpFont, bool il2cppAuto,
-        bool isIl2Cpp = false, string? hostExeOverride = null)
+        bool isIl2Cpp = false, string? hostExeOverride = null, string verb = "--install")
     {
-        var cli = BuildCliArguments(gameRoot, port, font, tmpFont, il2cppAuto);
+        var cli = BuildCliArguments(gameRoot, port, font, tmpFont, il2cppAuto, verb);
         var host = ResolveSelfHost(hostExeOverride);
         if (host is null)
         {

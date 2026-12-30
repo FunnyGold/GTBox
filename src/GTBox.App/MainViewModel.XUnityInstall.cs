@@ -43,6 +43,7 @@ public partial class MainViewModel
     private bool _xunityInstallWired;
 
     public AsyncRelayCommand InstallXUnityCommand { get; private set; } = null!;
+    public AsyncRelayCommand PrepareXUnityCommand { get; private set; } = null!;
     public RelayCommand CancelXUnityInstallCommand { get; private set; } = null!;
 
     /// <summary>安装进行中（命令禁用、取消可用、全局 Busy 租约持有）。</summary>
@@ -58,6 +59,7 @@ public partial class MainViewModel
             OnPropertyChanged(nameof(XUnityInstallBlockReason));
             OnPropertyChanged(nameof(XUnityInstallPreviewText));
             InstallXUnityCommand?.RaiseCanExecuteChanged();
+            PrepareXUnityCommand?.RaiseCanExecuteChanged();
             CancelXUnityInstallCommand?.RaiseCanExecuteChanged();
         }
     }
@@ -89,6 +91,9 @@ public partial class MainViewModel
     /// <summary>当前选中游戏是否可安装（不含“正在安装/其它忙碌”）。</summary>
     public bool CanInstallXUnity => !XUnityInstallBusy && !Busy && ResolveXUnityInstallTarget().Ok;
 
+    /// <summary>当前选中游戏是否可一键准备（安装/更新+导出译文+健康检查）。</summary>
+    public bool CanPrepareXUnity => !XUnityInstallBusy && !Busy && ResolveXUnityInstallTarget().Ok;
+
     /// <summary>按钮禁用原因（可安装时为空串），用于 Tooltip / 空态提示。</summary>
     public string XUnityInstallBlockReason
     {
@@ -115,6 +120,8 @@ public partial class MainViewModel
     {
         InstallXUnityCommand = new AsyncRelayCommand(() => InstallXUnityAsync(),
             () => !XUnityInstallBusy && !Busy && ResolveXUnityInstallTarget().Ok);
+        PrepareXUnityCommand = new AsyncRelayCommand(() => PrepareXUnityAsync(),
+            () => !XUnityInstallBusy && !Busy && ResolveXUnityInstallTarget().Ok);
         CancelXUnityInstallCommand = new RelayCommand(CancelXUnityInstall, () => XUnityInstallBusy);
         if (!_xunityInstallWired)
         {
@@ -136,9 +143,11 @@ public partial class MainViewModel
                     XUnityInstallStatus = "尚未安装";
                 }
                 OnPropertyChanged(nameof(CanInstallXUnity));
+                OnPropertyChanged(nameof(CanPrepareXUnity));
                 OnPropertyChanged(nameof(XUnityInstallBlockReason));
                 OnPropertyChanged(nameof(XUnityInstallPreviewText));
                 InstallXUnityCommand?.RaiseCanExecuteChanged();
+                PrepareXUnityCommand?.RaiseCanExecuteChanged();
                 break;
             case nameof(AllowIl2CppAutoInstall):
             case nameof(UnityCjkFontPath):
@@ -199,7 +208,7 @@ public partial class MainViewModel
     }
 
     /// <summary>构建安装计划（只读、不启动进程、不写盘）。当前选中游戏不可安装时返回 null。</summary>
-    public XUnityInstallPlan? BuildXUnityInstallPlan(string? hostExeOverride = null)
+    public XUnityInstallPlan? BuildXUnityInstallPlan(string? hostExeOverride = null, string verb = "--install")
     {
         var target = ResolveXUnityInstallTarget();
         if (!target.Ok) return null;
@@ -208,7 +217,7 @@ public partial class MainViewModel
         var font = string.IsNullOrWhiteSpace(UnityCjkFontPath) ? null : UnityCjkFontPath.Trim();
         var tmpFont = string.IsNullOrWhiteSpace(UnityTmpFontPath) ? null : UnityTmpFontPath.Trim();
         return XUnityInstallRunner.BuildPlan(target.RootDir, port, font, tmpFont, AllowIl2CppAutoInstall,
-            target.IsIl2Cpp, hostExeOverride);
+            target.IsIl2Cpp, hostExeOverride, verb);
     }
 
     /// <summary>
@@ -244,6 +253,40 @@ public partial class MainViewModel
         return string.Join("\n", lines);
     }
 
+    /// <summary>“一键准备”确认框文案（只读）：事务安装/配置 → 导出项目译文 → 健康检查；不启动游戏/后端。</summary>
+    public string BuildXUnityPrepareConfirmText(string? hostExeOverride = null)
+    {
+        var target = ResolveXUnityInstallTarget();
+        var plan = BuildXUnityInstallPlan(hostExeOverride, "--prepare");
+        if (plan is null) return string.IsNullOrWhiteSpace(target.Reason) ? "当前无法一键准备 XUnity。" : target.Reason;
+        var title = SelectedGame?.DisplayTitle ?? Path.GetFileName(target.RootDir);
+        var lines = new List<string>
+        {
+            $"目标游戏：{title}",
+            $"游戏目录：{target.RootDir}",
+            $"构建类型：{(target.IsIl2Cpp ? "IL2CPP" : "Mono（或未检测到 GameAssembly.dll）")}",
+            "",
+            "一键准备将依次执行：",
+            "  ① 事务化安装/更新 BepInEx + XUnity + 配置（安装前备份到游戏文件夹内 _gtbox_backup\\xunity-<时间戳>；失败自动回滚）",
+            "  ② 导出项目已译条目到游戏内 BepInEx\\Translation\\<语言>\\Text\\GTBox.txt",
+            "  ③ 健康检查摘要（Doorstop 目标、BepInEx 版本、XUnity 插件、TMP fallback、最近备份）",
+            "",
+            "不会启动游戏或本地后端；不会删除安装项之外的其它游戏文件。",
+            "从官方源下载的 zip 会校验 SHA-256；IL2CPP 自动安装需在下方允许（默认关闭，关闭时会被拒绝且不写盘）。",
+            "",
+            "将执行命令：",
+            plan.DisplayCommand,
+            "",
+            "确认继续一键准备吗？"
+        };
+        if (target.IsIl2Cpp && !AllowIl2CppAutoInstall)
+        {
+            lines.Insert(3, "");
+            lines.Insert(4, "注意：这是 IL2CPP 构建，且「允许自动安装 IL2CPP 修改器」当前关闭；安装步骤会被拒绝（退出码 3），不会写入游戏文件。");
+        }
+        return string.Join("\n", lines);
+    }
+
     /// <summary>取消正在进行的安装（终止子进程树；游戏目录可能留下部分文件）。</summary>
     private void CancelXUnityInstall()
     {
@@ -266,30 +309,37 @@ public partial class MainViewModel
     /// 不进消息框：结果通过 <see cref="XUnityInstallStatus"/> / <see cref="XUnityInstallLogTail"/> / <see cref="StatusText"/> 与返回值暴露。
     /// 返回 null 表示被防重入挡下或当前不可安装。
     /// </summary>
-    public async Task<XUnityInstallResult?> InstallXUnityAsync(string? hostExeOverride = null)
+    public Task<XUnityInstallResult?> InstallXUnityAsync(string? hostExeOverride = null) => RunXUnityVerbAsync("--install", hostExeOverride);
+
+    /// <summary>一键准备：事务安装/配置 → 导出译文 → 健康检查（CLI xunity --prepare 的 GUI 入口）。</summary>
+    public Task<XUnityInstallResult?> PrepareXUnityAsync(string? hostExeOverride = null) => RunXUnityVerbAsync("--prepare", hostExeOverride);
+
+    private async Task<XUnityInstallResult?> RunXUnityVerbAsync(string verb, string? hostExeOverride)
     {
         if (XUnityInstallBusy) return null;
         var target = ResolveXUnityInstallTarget();
-        var plan = BuildXUnityInstallPlan(hostExeOverride);
+        var plan = BuildXUnityInstallPlan(hostExeOverride, verb);
+        var isPrepare = verb == "--prepare";
+        var opName = isPrepare ? "一键准备" : "安装 XUnity";
         if (plan is null)
         {
-            XUnityInstallStatus = string.IsNullOrWhiteSpace(target.Reason) ? "当前无法安装 XUnity。" : target.Reason;
+            XUnityInstallStatus = string.IsNullOrWhiteSpace(target.Reason) ? "当前无法" + (isPrepare ? "一键准备。" : "安装 XUnity。") : target.Reason;
             return null;
         }
 
-        using var busyLease = AcquireBusy("安装 XUnity");
+        using var busyLease = AcquireBusy(opName);
         var cts = new CancellationTokenSource();
         _xunityInstallCts = cts;
         _xunityInstallTail.Clear();
         XUnityInstallLogTail = "";
         XUnityInstallBusy = true;
-        BusyText = "正在安装 XUnity（BepInEx + XUnity.AutoTranslator）…";
-        XUnityInstallStatus = "正在安装 XUnity…";
+        BusyText = isPrepare ? "正在一键准备 XUnity（安装/配置 → 导出译文 → 健康检查）…" : "正在安装 XUnity（BepInEx + XUnity.AutoTranslator）…";
+        XUnityInstallStatus = "正在" + opName + "…";
 
         var title = SelectedGame?.DisplayTitle ?? Path.GetFileName(target.RootDir);
-        Log.Info($"XUnity 安装开始：{title} → {target.RootDir}（{plan.HostLabel}，{(target.IsIl2Cpp ? "IL2CPP" : "Mono/未定")}）");
-        Log.Info("XUnity 安装命令：" + plan.CommandLinePreview);
-        AppendXUnityInstallLine("[gtbox] 开始安装 XUnity：" + title);
+        Log.Info($"XUnity {opName}开始：{title} → {target.RootDir}（{plan.HostLabel}，{(target.IsIl2Cpp ? "IL2CPP" : "Mono/未定")}）");
+        Log.Info($"XUnity {opName}命令：" + plan.CommandLinePreview);
+        AppendXUnityInstallLine($"[gtbox] 开始{opName}：" + title);
         AppendXUnityInstallLine("[gtbox] " + plan.DisplayCommand);
 
         Action<string> onLine = line => PostXUnityInstallLine(line);
@@ -313,20 +363,20 @@ public partial class MainViewModel
         SyncXUnityInstallTail();
         if (result.Succeeded)
         {
-            Log.Info($"XUnity 安装完成：{result.Summary}（游戏：{title}，退出码 0）");
-            StatusText = "XUnity 安装完成，请重启游戏";
+            Log.Info($"XUnity {opName}完成：{result.Summary}（游戏：{title}，退出码 0）");
+            StatusText = isPrepare ? "XUnity 一键准备完成，可启动游戏" : "XUnity 安装完成，请重启游戏";
         }
         else if (result.Cancelled)
         {
-            Log.Warn($"XUnity 安装已取消（游戏：{title}）。");
-            StatusText = "XUnity 安装已取消";
+            Log.Warn($"XUnity {opName}已取消（游戏：{title}）。");
+            StatusText = "XUnity " + (isPrepare ? "一键准备" : "安装") + "已取消";
         }
         else
         {
-            Log.Warn($"XUnity 安装未成功（游戏：{title}，退出码 {result.ExitCode}）：{result.Summary}" +
+            Log.Warn($"XUnity {opName}未成功（游戏：{title}，退出码 {result.ExitCode}）：{result.Summary}" +
                      (result.StartupError is null ? "" : " · " + result.StartupError));
-            if (result.Tail.Length > 0) Log.Info("XUnity 安装输出尾部：" + result.Tail);
-            StatusText = result.ExitCode >= 0 ? $"XUnity 安装失败（退出码 {result.ExitCode}）" : "XUnity 安装失败";
+            if (result.Tail.Length > 0) Log.Info($"XUnity {opName}输出尾部：" + result.Tail);
+            StatusText = result.ExitCode >= 0 ? $"XUnity {opName}失败（退出码 {result.ExitCode}）" : $"XUnity {opName}失败";
         }
         XUnityInstallStatus = result.StatusText;
         XUnityInstallBusy = false;

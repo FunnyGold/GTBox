@@ -123,6 +123,16 @@ public static partial class SelfTest
             $"knownOk={knownHashesOk} ok={hashOk} bad={hashBad} badFmt={hashBadFmt} missing={hashMissing}");
         try { Directory.Delete(hashDir, true); } catch { }
 
+        // Round140：一键准备 GUI 入口的参数构建——默认 --install；verb=--prepare 时替换为 xunity --prepare 并保留其它参数。
+        var installArgsStr = string.Join(" ", XUnityInstallRunner.BuildCliArguments(@"C:\game", 18791, null, null, false));
+        var prepareArgsStr = string.Join(" ", XUnityInstallRunner.BuildCliArguments(@"C:\game", 18791, "font.ttf", null, false, "--prepare"));
+        Check("XUnity 安装/准备参数：默认 --install；--prepare 时替换为 xunity --prepare 且保留 --game/--port/--font/--no-il2cpp-auto",
+            installArgsStr.StartsWith("xunity --install --game ") && installArgsStr.EndsWith("--no-il2cpp-auto")
+            && prepareArgsStr.StartsWith("xunity --prepare --game ") && prepareArgsStr.Contains("--port 18791")
+            && prepareArgsStr.Contains("--font font.ttf") && prepareArgsStr.EndsWith("--no-il2cpp-auto")
+            && !prepareArgsStr.Contains("--install"),
+            $"install=[{installArgsStr}] prepare=[{prepareArgsStr}]");
+
         // T4-B（Round129）：安装事务备份（游戏目录内 _gtbox_backup）→ 破坏/新增 → 回滚恢复。
         var txDir = Path.Combine(root, "XUnityTx");
         if (Directory.Exists(txDir)) Directory.Delete(txDir, true);
