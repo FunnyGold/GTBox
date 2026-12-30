@@ -10,3 +10,6 @@
 
 ## Round218 补充：1.88.97 三游戏清单只读复核
 - `r318/three-games.json`：sayoko 4086/450,027,368B same=True；rux 1965/518,701,725B same=True；hent 292/274,799,599B same=True；只读哈希不启动游戏/未碰 APPDATA。
+
+## Round219 补充：1.88.97 `godotnative --check` Mobhent 只读回归
+- `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\未玩\Mobhent-0.2.4-pc\Mobhent-0.2.4\Mobhent.exe"` → exit0：`已知精确桶 godot_4_7_2_mobhent_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r318/check-mobhent-h97.out.txt`）；只读未启动/未碰 APPDATA。
