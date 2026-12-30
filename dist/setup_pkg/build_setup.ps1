@@ -24,7 +24,8 @@ if (-not (Test-Path -LiteralPath $buildInfoPath -PathType Leaf)) {
     throw "发布目录缺少 build-info.json（旧构建产物不可用于发布）；请先提交源码，再从干净 HEAD 运行 publish.ps1。"
 }
 $buildInfo = Get-Content -LiteralPath $buildInfoPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$commit = [string](& git -C $root rev-parse --verify 'HEAD^{commit}' 2>$null | Select-Object -First 1)
+$commit = [string](& git -C $root rev-parse --verify 'HEAD^{commit}')
+$commit = $commit.Trim()
 if ($LASTEXITCODE -ne 0 -or $commit -notmatch '^[0-9a-f]{40}$') { throw "无法取得合法 HEAD 提交 SHA：'$commit'" }
 $dirty = @(& git -C $root status --porcelain --untracked-files=normal 2>$null | Where-Object { $_ -and ([string]$_).Trim() })
 if ($dirty.Count -gt 0) {

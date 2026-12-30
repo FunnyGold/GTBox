@@ -15,7 +15,8 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 # 可追溯性顺序：先提交 → 从干净的 HEAD 构建（把该 commit 写进程序集 InformationalVersion/
 # ProductVersion 与 build-info.json）→ 最后才发布。commit 不包含构建产物本身，无哈希自指死结。
-$commit = [string](& git -C $root rev-parse --verify 'HEAD^{commit}' 2>$null | Select-Object -First 1)
+$commit = [string](& git -C $root rev-parse --verify 'HEAD^{commit}')
+$commit = $commit.Trim()
 if ($LASTEXITCODE -ne 0 -or $commit -notmatch '^[0-9a-f]{40}$') {
     throw "无法取得合法 HEAD 提交 SHA：'$commit'"
 }
