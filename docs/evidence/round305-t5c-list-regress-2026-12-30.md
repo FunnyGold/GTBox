@@ -6,3 +6,6 @@
 
 ## Round167 补充：`godotnative --check --game pone.exe` 只读回归（H 1.88.96，未启动/未碰 APPDATA）
 - 命令：`gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\完结\ponedec-pinkie\pone.exe"` → **exit0**：`结果：已知精确桶 godot_4_6_0_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r305-t5c-list-regress/check-pone.out.txt`）。未启动游戏/未注入/未改文件。
+
+## Round168 补充：`--check --game JustanNPC_0.2.exe` 只读回归（H 1.88.96，未启动/未碰 APPDATA）
+- 命令：`gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\未玩\JustanNPC0.2\JustanNPC_0.2.exe"` → **exit0**：`结果：已知精确桶 godot_4_7_0_justan_x64 校验通过（early-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r305-t5c-list-regress/check-justan.out.txt`）。
