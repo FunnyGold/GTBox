@@ -255,6 +255,7 @@ src\GTBox.App\bin\Debug\net10.0-windows10.0.19041.0\GTBox.exe --uidump
 - **最终交接与完成度评估**：[docs/最终交接与完成度评估-2026-12-28.md](docs/最终交接与完成度评估-2026-12-28.md)（60轮结束状态：H1.88.25、门禁、各目标G0–G7完成度、已知缺口与恢复步骤）。
 - **G3.3/G7 真实加密包 F8 面板实机验证（1.88.60/Round91，无代码变更）**：真实 `HeNTeRia Chronicles` 的 `Game.rgss3a`（RGSSAD v3）副本上，`RgssCheats` 安装后从标题 `Enter` 进入 New Game，推进 Shady Duck 开场对话（消息忙碌时 F8 被忽略）后按 F8 成功打开面板；OCR 读到全部 12 个中文项与状态三行（`GTBox 1.3.0`）；`Enter` 加金钱后状态栏 4x 英文 OCR 读到 `: 10000`；`无敌：开→关`、`穿墙：关→开` 经 OCR 确认；WM_CLOSE exit0、卸载从备份还原、原 `HeNTeRia` 目录 292 文件/哈希未变（临时副本已删）。未确认第二次 F8 重开/列表交互；无字体像素 A/B。
 - **Round115 推送节点：已从 E 镜像推送 main 到 GitHub（1.88.72–1.88.78，30 提交）**：远端 main `a6400f84…` → **`0375ae3f…`**（`git push origin main`，exit 0；E `main`/`origin/main`/远端一致；G/E clean；未 Release/未签名）；Round115 推送记录文档等 2 个提交留本地/E，下次 Round125 推送时带上。记录见 `docs/evidence/round259-t3-push-round115-2026-12-30.md`；下次推送节点 Round125。
+- **Round193 C# `--map` 无 capture pone 确定性只读回归（1.88.96 无代码改动）**：`r309`：pone 项目无 capture → exit0、8,008B SHA `1beb47fb…`（与 Round147 一致）；只读；未 push（下一节点 Round195，领先9）。
 - **Round192 C# `--map` 无 capture GoingFlat 确定性只读回归（1.88.96 无代码改动）**：`r309`：GoingFlat 项目无 capture → exit0、5,349B SHA `f7360595…`（与 Round147 一致）；只读；未 push（下一节点 Round195，领先8）。
 - **Round191 C# `--map` 无 capture Justan 确定性只读回归（1.88.96 无代码改动）**：`r309`：Justan 项目无 capture → exit0、6,783B SHA `5f12e61c…`（与 Round147 一致）；只读；未 push（下一节点 Round195，领先7）。
 - **Round190 C# `--map` 无 capture（project_order）确定性只读回归（1.88.96 无代码改动）**：`r309`：Mobhent 项目无 capture → exit0、7,912B SHA `ac6c3cb8…`（与 Round147 一致）；只读；未 push（下一节点 Round195，领先6）。
