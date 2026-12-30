@@ -134,6 +134,15 @@ public partial class MainViewModel
     {
         switch (e.PropertyName)
         {
+            case nameof(Busy):
+                // Round140 GUI 真机发现：选中游戏后项目加载期间 Busy=true 令安装/一键准备按钮禁用；
+                // 加载完成 Busy=false 时必须刷新可用性与禁用原因，否则按钮一直保持禁用。
+                OnPropertyChanged(nameof(CanInstallXUnity));
+                OnPropertyChanged(nameof(CanPrepareXUnity));
+                OnPropertyChanged(nameof(XUnityInstallBlockReason));
+                InstallXUnityCommand?.RaiseCanExecuteChanged();
+                PrepareXUnityCommand?.RaiseCanExecuteChanged();
+                break;
             case nameof(SelectedGame):
             case nameof(Project):
                 if (!XUnityInstallBusy)
