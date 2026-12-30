@@ -44,3 +44,6 @@
 
 ## Round193 补充：C# `--map` 无 capture pone 确定性只读回归（H 1.88.96）
 - `r309-map-regen`：pone 项目（无 `--capture`）→ `godotnative --map` exit0；`pone-nocap.map` 8,008B，SHA `1beb47fb5e9d425673aa92a6a35823117484c9f15a201ff441bdef96a9bf7223`（与 Round147 差分一致）；只读未启动/未注入/未碰 APPDATA。
+
+## Round196 补充：`--run-project` 缺 `--project` 参数校验（H 1.88.96）
+- `gtbox-cli godotnative --run-project --game <H GTBox.exe 占位> --injector … --dll … --out-dir …`（缺 `--project`）→ **exit1** 用法（`r309-map-regen/rp-noproj.out.txt`）；未启动/未注入/未碰 APPDATA。
