@@ -33,6 +33,19 @@ public static partial class SelfTest
         Check("XUnity 导出格式为 原文=译文", text.Contains("Start New Game=开始新游戏"), "含 Start New Game=开始新游戏");
         Check("XUnity 导出不包含未翻译条目", !text.Contains("Not Translated"), "");
 
+        // T4-D（Round133）：游戏内译文目录解析（AutoTranslatorConfig.ini 的 Language 优先，缺省项目目标语言/zh）。
+        var cfgDir = Path.Combine(root, "XUnityCfg");
+        if (Directory.Exists(cfgDir)) Directory.Delete(cfgDir, true);
+        Directory.CreateDirectory(Path.Combine(cfgDir, "BepInEx", "config"));
+        File.WriteAllText(Path.Combine(cfgDir, "BepInEx", "config", "AutoTranslatorConfig.ini"),
+            "[General]\r\nLanguage=zh\r\n", new UTF8Encoding(false));
+        var trWithCfg = XUnityCommand.ResolveGameTranslationDir(cfgDir, "zh-CN");
+        var trNoCfg = XUnityCommand.ResolveGameTranslationDir(Path.Combine(root, "XUnityNoCfg"), "zh-CN");
+        Check("XUnity 译文目录解析：配置 Language 优先、缺省用项目目标语言",
+            trWithCfg.EndsWith(Path.Combine("BepInEx", "Translation", "zh"), StringComparison.OrdinalIgnoreCase) &&
+            trNoCfg.EndsWith(Path.Combine("BepInEx", "Translation", "zh-CN"), StringComparison.OrdinalIgnoreCase),
+            $"withCfg={trWithCfg} noCfg={trNoCfg}");
+
         // T4-B（Round129）：安装事务备份（游戏目录内 _gtbox_backup）→ 破坏/新增 → 回滚恢复。
         var txDir = Path.Combine(root, "XUnityTx");
         if (Directory.Exists(txDir)) Directory.Delete(txDir, true);
