@@ -54,8 +54,9 @@ public static class GodotNativeSession
         "unload_worker_clean", "module_unloaded", "alive_after_unload"
     };
 
-    /// <summary>Round229：启动前校验 map 文件；缺失、不可读、空、仅空白或仅注释（0 条映射）返回问题描述。
-    /// native 侧空表会返回成功并继续启动目标，因此必须在创建 state/启动 injector 前 fail-closed。</summary>
+    /// <summary>Round229/232：启动前完整校验 map 文件；缺失、不可读、空表、非法 UTF-8、控制字符（含 NUL/TAB/孤立 CR）、
+    /// 缺分隔/嵌套 =>、空 from/to、# mapping key、重复 key、超 64 条、from>127B/to>255B 均返回问题描述。
+    /// native 侧空表会启动目标、NUL 会被 c_str() 截断成另一条映射，因此必须在创建 state/启动 injector 前 fail-closed。</summary>
     public static string? StartupMapFileProblem(string path)
     {
         if (!File.Exists(path)) return "map file not found";
@@ -65,11 +66,39 @@ public static class GodotNativeSession
             if (bytes.Length > 256 * 1024) return "map file too large";
             var offset = bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF ? 3 : 0;
             var text = new UTF8Encoding(false, true).GetString(bytes, offset, bytes.Length - offset);
-            var mappings = 0;
-            foreach (var raw in text.Split('\n'))
+            for (var i = 0; i < text.Length; i++)
             {
-                var line = raw.Trim(' ', '\t', '\r', '\n');
-                if (line.Length == 0 || line[0] == '#') continue;
+                var c = text[i];
+                if (c == '\r')
+                {
+                    if (i + 1 < text.Length && text[i + 1] == '\n') continue;
+                    return "map file contains control character";
+                }
+                if (c != '\n' && (c < 0x20 || c == 0x7f)) return "map file contains control character";
+            }
+            var normalized = text.Replace("\r\n", "\n");
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            var mappings = 0;
+            foreach (var raw in normalized.Split('\n'))
+            {
+                var line = raw.Trim(' ');
+                if (line.Length == 0) continue;
+                if (line[0] == '#')
+                {
+                    if (line.Contains("=>", StringComparison.Ordinal)) return "map key starts with #";
+                    continue;
+                }
+                var at = line.IndexOf("=>", StringComparison.Ordinal);
+                if (at < 0) return "map line missing =>";
+                if (line.IndexOf("=>", at + 2, StringComparison.Ordinal) >= 0) return "map line contains nested =>";
+                var from = line.Substring(0, at).Trim(' ');
+                var to = line.Substring(at + 2).Trim(' ');
+                if (from.Length == 0 || to.Length == 0) return "map line has empty from or to";
+                if (from[0] == '#') return "map key starts with #";
+                if (Encoding.UTF8.GetByteCount(from) > 127) return "map from too long";
+                if (Encoding.UTF8.GetByteCount(to) > 255) return "map to too long";
+                if (mappings >= 64) return "map has more than 64 entries";
+                if (!seen.Add(from)) return "duplicate map key";
                 mappings++;
             }
             return mappings == 0 ? "map file is empty or has no mappings" : null;

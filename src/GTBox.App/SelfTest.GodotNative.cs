@@ -62,7 +62,7 @@ public static partial class SelfTest
             var empty = Path.Combine(dir, "empty.map");
             File.WriteAllBytes(empty, Array.Empty<byte>());
             var blank = Path.Combine(dir, "blank.map");
-            File.WriteAllText(blank, " \t\r\n\t \n", new UTF8Encoding(false));
+            File.WriteAllText(blank, " \r\n \n", new UTF8Encoding(false));
             var comments = Path.Combine(dir, "comments.map");
             File.WriteAllText(comments, "# 注释\n  # 另一个注释\n", new UTF8Encoding(false));
             var invalid = Path.Combine(dir, "invalid-utf8.map");
@@ -79,6 +79,29 @@ public static partial class SelfTest
                 && commentsProblem is not null && invalidProblem is not null && validProblem is null;
             Check("Godot 原生桥启动 map 预检：缺失/空/仅空白/仅注释/非法UTF-8拒绝，注释+有效行通过",
                 ok, $"missing={missingProblem} empty={emptyProblem} blank={blankProblem} comments={commentsProblem} invalid={invalidProblem} valid={validProblem ?? "ok"}");
+            string? Bad(string name, string content)
+            {
+                var file = Path.Combine(dir, name);
+                File.WriteAllText(file, content, new UTF8Encoding(false));
+                return GodotNativeSession.StartupMapFileProblem(file);
+            }
+            var duplicate = Bad("duplicate.map", "A=>1\nA=>2\n");
+            var nested = Bad("nested.map", "A=>B=>C\n");
+            var hashKey = Bad("hash-key.map", "#tag=>标签\n");
+            var tooMany = Bad("too-many.map", string.Concat(Enumerable.Range(0, 65).Select(i => $"Key{i:00}=>译{i}\n")));
+            var fromLong = Bad("from-long.map", new string('A', 128) + "=>x\n");
+            var toLong = Bad("to-long.map", "A=>" + new string('B', 256) + "\n");
+            var noSep = Bad("no-sep.map", "A:1\n");
+            var tab = Bad("tab.map", "A\tB=>C\n");
+            var nul = Bad("nul.map", "A\0B=>C\n");
+            var emptyTo = Bad("empty-to.map", "A=>\n");
+            var emptyFrom = Bad("empty-from.map", "=>B\n");
+            var crlf = Bad("crlf.map", "A=>甲\r\nB=>乙\r\n");
+            var semanticsOk = duplicate is not null && nested is not null && hashKey is not null && tooMany is not null
+                && fromLong is not null && toLong is not null && noSep is not null && tab is not null && nul is not null
+                && emptyTo is not null && emptyFrom is not null && crlf is null;
+            Check("Godot 原生桥启动 map 预检：重复key/嵌套=>/#key/超64/超长/缺分隔/TAB/NUL/空from-to拒绝，CRLF合法行通过",
+                semanticsOk, $"duplicate={duplicate} nested={nested} hash={hashKey} many={tooMany} fromLong={fromLong} toLong={toLong} noSep={noSep} tab={tab} nul={nul} emptyTo={emptyTo} emptyFrom={emptyFrom} crlf={crlf ?? "ok"}");
             try { Directory.Delete(dir, true); } catch { }
         }
         catch (Exception ex)
