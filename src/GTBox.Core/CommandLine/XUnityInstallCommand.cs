@@ -2,6 +2,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
 using System.Linq;
+using System.Security.Cryptography;
 using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
@@ -21,19 +22,62 @@ namespace GTBox.Core.CommandLine;
 /// </summary>
 public static class XUnityInstallCommand
 {
-    private const string BepInEx5Url =
+    public const string BepInEx5Url =
         "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip";
-    private const string XUnityBepInExUrl =
+    public const string XUnityBepInExUrl =
         "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.1/XUnity.AutoTranslator-BepInEx-5.6.1.zip";
 
     // IL2CPP 构建：BepInEx 6（BepInEx-Unity.IL2CPP-win-x64）+ XUnity 的 BepInEx-IL2CPP 版
     // 注意：GitHub Release 的 v6.0.0-pre.2 太旧——它带的 Cpp2IL 只认 IL2CPP 元数据 23-29，
     // 而 Unity 6 的元数据是 v31，会报 "Unsupported metadata version found! We support 23-29, got 31"。
     // 所以用官方 nightly 构建站（builds.bepinex.dev）最新的 BE。
-    private const string BepInEx6Il2CppUrl =
+    public const string BepInEx6Il2CppUrl =
         "https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip";
-    private const string XUnityIl2CppUrl =
+    public const string XUnityIl2CppUrl =
         "https://github.com/bbepis/XUnity.AutoTranslator/releases/download/v5.6.1/XUnity.AutoTranslator-BepInEx-IL2CPP-5.6.1.zip";
+
+    // T4-B（Round136）：官方下载包 SHA-256（2026-12-30 实际下载复核；XUnity 两项与 GitHub release asset digest 一致）。
+    // 下载后校验，不匹配则拒绝解压并返回失败，由既有安装事务自动回滚。
+    public const string BepInEx5Sha256 = "f752ce4e838f4c305b9da1404b6745f2cff23b8bfd494f79f0c84d0a01f59b46";
+    public const string XUnityBepInExSha256 = "fbb7d1bbe2c7cc168da6dccbc500fb74786a85a548f52495c8a1592ac46407f5";
+    public const string BepInEx6Il2CppSha256 = "5b63d7d0e92a2448ccd13b738ff95ff1cc1026c6d718555d4df8e6c824953ac4";
+    public const string XUnityIl2CppSha256 = "9d6b26e9d4957459bdb64b6d4852edb39cd5e8d31c28e0a157cefd6510ada811";
+
+    /// <summary>下载 URL 对应的期望 SHA-256；未配置的来源返回 null（调用方应提示未校验）。</summary>
+    public static string? ExpectedSha256For(string url) => url switch
+    {
+        BepInEx5Url => BepInEx5Sha256,
+        XUnityBepInExUrl => XUnityBepInExSha256,
+        BepInEx6Il2CppUrl => BepInEx6Il2CppSha256,
+        XUnityIl2CppUrl => XUnityIl2CppSha256,
+        _ => null,
+    };
+
+    /// <summary>校验文件 SHA-256 是否等于 expectedHex（64 位十六进制，大小写不敏感）。不匹配/格式非法/读取失败返回 false。</summary>
+    public static bool VerifySha256(string filePath, string expectedHex, out string actualHex, out string error)
+    {
+        actualHex = "";
+        error = "";
+        try
+        {
+            if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath)) { error = "文件不存在"; return false; }
+            var expected = (expectedHex ?? "").Trim().ToLowerInvariant();
+            if (expected.Length != 64 || expected.Any(c => !Uri.IsHexDigit(c))) { error = "期望的 SHA-256 格式非法（需 64 位十六进制）"; return false; }
+            using var fs = File.OpenRead(filePath);
+            actualHex = Convert.ToHexString(SHA256.HashData(fs)).ToLowerInvariant();
+            if (!string.Equals(actualHex, expected, StringComparison.Ordinal))
+            {
+                error = $"SHA-256 不匹配（期望 {expected}，实际 {actualHex}）";
+                return false;
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            return false;
+        }
+    }
 
     public static int Run(string[] args)
     {
@@ -51,8 +95,9 @@ public static class XUnityInstallCommand
             Console.WriteLine("  字体：XUnity 只认**系统已装的字体族名**（如 Microsoft YaHei），GTBox 会自动挑一个中文字体");
             Console.WriteLine("  TMP fallback：--tmp-cjk-font auto（默认）在 Windows Fonts 找 Noto/Source Han Regular；none 关闭；也可给用户自备 .ttf/.otf 的绝对路径（只写路径，不复制字体）");
             Console.WriteLine();
-            Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
-            Console.WriteLine("  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录");
+        Console.WriteLine("  装什么：BepInEx（注入框架）+ XUnity.AutoTranslator（运行时替换文本）");
+        Console.WriteLine("  第三方 dll 不在 GTBox 内分发：默认从官方 Release 下载，或 --from 指定本地目录");
+        Console.WriteLine("  从官方源下载的 zip 会校验 SHA-256；不匹配则拒绝解压安装（按已有备份自动回滚）");
         Console.WriteLine("  安装后会自动写好 AutoTranslatorConfig.ini（Endpoint=CustomTranslate，指向 xunity-serve）");
             return 1;
         }
@@ -507,6 +552,17 @@ public static class XUnityInstallCommand
                 resp.Content.CopyToAsync(fs).GetAwaiter().GetResult();
             }
             var size = new FileInfo(zip).Length;
+            var expectedHash = ExpectedSha256For(url);
+            if (expectedHash is not null)
+            {
+                if (!VerifySha256(zip, expectedHash, out var actualHash, out var hashError))
+                {
+                    Console.WriteLine($"  {label}：SHA-256 校验失败：{hashError}；已拒绝解压安装");
+                    return false;
+                }
+                Console.WriteLine($"  {label}：SHA-256 校验通过（{actualHash}；{size / 1024.0:0} KB）");
+            }
+            else Console.WriteLine($"  {label}：该下载源未配置 SHA-256，跳过校验（{size / 1024.0:0} KB）");
             var unpack = Path.Combine(tmpDir, "x");
             ZipFile.ExtractToDirectory(zip, unpack, overwriteFiles: true);
             // zip 顶层若只有一个文件夹，就把里面的内容当根

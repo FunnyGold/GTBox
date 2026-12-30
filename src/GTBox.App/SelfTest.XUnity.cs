@@ -1,4 +1,5 @@
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using GTBox.Core.CommandLine;
 using GTBox.Core.Models;
@@ -79,6 +80,27 @@ public static partial class SelfTest
             && rbAfter is not null && rbAfter.GameId == newId && rbAfter.Segments[0].Translated == "你好",
             $"seed={rbSeed} loadedGameId={rbLoaded?.GameId} saved={rbSaved} afterGameId={rbAfter?.GameId} err={rbErr}");
         try { Directory.Delete(rebindRoot, true); } catch { }
+
+        // T4-B（Round136）：下载包 SHA-256 校验——已知源哈希常量齐全、匹配通过、不匹配/格式非法拒绝。
+        var hashDir = Path.Combine(root, "XUnityHash");
+        if (Directory.Exists(hashDir)) Directory.Delete(hashDir, true);
+        Directory.CreateDirectory(hashDir);
+        var hashFile = Path.Combine(hashDir, "pkg.bin");
+        File.WriteAllBytes(hashFile, Encoding.UTF8.GetBytes("gtbox-download-hash-selftest"));
+        string HashOf(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+        var hashExpected = HashOf(File.ReadAllBytes(hashFile));
+        var hashOk = XUnityInstallCommand.VerifySha256(hashFile, hashExpected.ToUpperInvariant(), out var hashActual, out _);
+        var hashBad = XUnityInstallCommand.VerifySha256(hashFile, new string('0', 64), out _, out var hashBadErr);
+        var hashBadFmt = XUnityInstallCommand.VerifySha256(hashFile, "xyz", out _, out _);
+        var hashMissing = XUnityInstallCommand.VerifySha256(Path.Combine(hashDir, "nope.bin"), hashExpected, out _, out _);
+        var knownHashesOk = new[] { XUnityInstallCommand.BepInEx5Url, XUnityInstallCommand.XUnityBepInExUrl,
+                XUnityInstallCommand.BepInEx6Il2CppUrl, XUnityInstallCommand.XUnityIl2CppUrl }
+            .All(u => XUnityInstallCommand.ExpectedSha256For(u) is { Length: 64 } h && h.All(c => Uri.IsHexDigit(c)));
+        Check("XUnity 下载包 SHA-256：已知源哈希常量齐全/匹配通过/不匹配拒绝/格式非法与缺失文件拒绝",
+            knownHashesOk && hashOk && hashActual == hashExpected && !hashBad && hashBadErr.Contains("不匹配")
+            && !hashBadFmt && hashBadFmt == false && !hashMissing,
+            $"knownOk={knownHashesOk} ok={hashOk} bad={hashBad} badFmt={hashBadFmt} missing={hashMissing}");
+        try { Directory.Delete(hashDir, true); } catch { }
 
         // T4-B（Round129）：安装事务备份（游戏目录内 _gtbox_backup）→ 破坏/新增 → 回滚恢复。
         var txDir = Path.Combine(root, "XUnityTx");
