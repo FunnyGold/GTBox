@@ -9,3 +9,6 @@
 
 ## Round168 补充：`--check --game JustanNPC_0.2.exe` 只读回归（H 1.88.96，未启动/未碰 APPDATA）
 - 命令：`gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\未玩\JustanNPC0.2\JustanNPC_0.2.exe"` → **exit0**：`结果：已知精确桶 godot_4_7_0_justan_x64 校验通过（early-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r305-t5c-list-regress/check-justan.out.txt`）。
+
+## Round169 补充：`--check --game Mobhent.exe` 只读回归（H 1.88.96，未启动/未碰 APPDATA）
+- `gtbox-cli godotnative --check --game "E:\Other\Game\F95Zon\未玩\Mobhent-0.2.4-pc\Mobhent-0.2.4\Mobhent.exe"` → **exit0**：`已知精确桶 godot_4_7_2_mobhent_x64 校验通过（suspended-inject 计划；本轮仅只读校验，未注入/未启动/未修改）`（`r305-t5c-list-regress/check-mobhent.out.txt`）。
