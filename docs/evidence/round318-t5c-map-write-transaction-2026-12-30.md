@@ -7,3 +7,6 @@
 
 ## Round217 补充：1.88.97 CLI bridge 门禁回归
 - `gtbox-cli inject-g1 --exe native/g1/bin/x64/gtbox_g1_target.exe --bridge --bridge-args h-r217 --wait-exit --json` → exit0、success=true、processId=26764、commandPayload=`echo:h-r217`、targetExitCode=0、elapsedMs=343（`r318/cli-bridge-h217.out.txt`）；仅测试目标/不启动游戏/未碰 APPDATA。
+
+## Round218 补充：1.88.97 三游戏清单只读复核
+- `r318/three-games.json`：sayoko 4086/450,027,368B same=True；rux 1965/518,701,725B same=True；hent 292/274,799,599B same=True；只读哈希不启动游戏/未碰 APPDATA。
