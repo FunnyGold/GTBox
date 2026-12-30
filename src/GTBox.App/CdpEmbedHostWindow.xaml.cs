@@ -37,6 +37,7 @@ public partial class CdpEmbedHostWindow : Window
     private bool _hostClosed;
     private bool _closing;
     private bool _sessionStopped;
+    private bool _fallbackMode;
     private int _port;
 
     public CdpEmbedHostWindow(GameEntry game, TranslationProject? project)
@@ -115,6 +116,8 @@ public partial class CdpEmbedHostWindow : Window
             _embed = embed;
             var r = await Dispatcher.InvokeAsync(() =>
             {
+                if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_CDPEMBED_FORCE_FAIL"), "1", StringComparison.Ordinal))
+                    return (false, "诊断强制嵌入失败（GTBOX_CDPEMBED_FORCE_FAIL=1）");
                 var h = new WindowInteropHelper(this).Handle;
                 if (h == IntPtr.Zero) return (false, "宿主窗口句柄尚未就绪");
                 var rr = embed.Embed(h);
@@ -125,7 +128,22 @@ public partial class CdpEmbedHostWindow : Window
                 return rr;
             });
             _embedOk = r.Item1;
-            Log(r.Item1 ? $"已嵌入游戏窗口（gameHwnd=0x{hwnd.ToInt64():X}，{r.Item2}）" : "嵌入失败（游戏仍在独立窗口）：" + r.Item2);
+            if (!r.Item1)
+            {
+                // 失败回退：游戏继续作为独立窗口运行；自动关闭宿主、断开 CDP（不结束本次启动的游戏进程）。
+                _embedFailed = true; _fallbackMode = true;
+                Log("嵌入失败（游戏仍在独立窗口）：" + r.Item2);
+                Log("回退为独立窗口：关闭宿主但不结束游戏；断开 CDP 后游戏继续运行");
+                try { GTBox.Core.Log.Info($"MZ CDP 嵌入宿主回退：{_game.DisplayTitle}：嵌入失败（{r.Item2}），将关闭宿主并断开 CDP，游戏继续运行（不结束进程；可改用仅打开/启动游戏后附加运行）"); } catch { }
+                await Dispatcher.InvokeAsync(() => EnsureOverlay());
+                _ = Task.Run(async () =>
+                {
+                    await Task.Delay(1600);
+                    await Dispatcher.InvokeAsync(() => { _closing = true; try { Close(); } catch { } });
+                });
+                return;
+            }
+            Log($"已嵌入游戏窗口（gameHwnd=0x{hwnd.ToInt64():X}，{r.Item2}）");
             await Dispatcher.InvokeAsync(() => EnsureOverlay());
         }
         catch (Exception ex)
@@ -157,9 +175,23 @@ public partial class CdpEmbedHostWindow : Window
         if (s is not null && !_sessionStopped)
         {
             _sessionStopped = true;
-            try { await s.StopAsync(killGame: true); Log("已结束本次启动的游戏进程（关闭宿主）"); } catch { }
+            try
+            {
+                if (_fallbackMode)
+                {
+                    await s.StopAsync(killGame: false);
+                    Log("回退：已断开 CDP，游戏继续运行（未结束本次启动的游戏进程）");
+                    try { GTBox.Core.Log.Info($"MZ CDP 嵌入宿主已关闭（回退）：{_game.DisplayTitle}（断开 CDP，游戏继续运行，未结束进程）"); } catch { }
+                }
+                else
+                {
+                    await s.StopAsync(killGame: true);
+                    Log("已结束本次启动的游戏进程（关闭宿主）");
+                }
+            }
+            catch { }
         }
-        try { GTBox.Core.Log.Info($"MZ CDP 嵌入宿主已关闭：{_game.DisplayTitle}（结束本次启动的游戏）"); } catch { }
+        try { GTBox.Core.Log.Info($"MZ CDP 嵌入宿主已关闭：{_game.DisplayTitle}（{(_fallbackMode ? "回退：断开 CDP，游戏继续运行" : "结束本次启动的游戏")}）"); } catch { }
     }
 
     private void EnsureOverlay()
