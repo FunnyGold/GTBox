@@ -161,6 +161,7 @@ public static partial class SelfTest
             TestElectronAsar();
             TestGodotPck();
             TestGodotNativeBuckets();
+            TestGodotNativeMap();
             TestPortableRestoreKit();
             TestUnityBundle();
             TestRpycScanner();

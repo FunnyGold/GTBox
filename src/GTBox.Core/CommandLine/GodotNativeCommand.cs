@@ -1,4 +1,6 @@
 using System.IO;
+using System.Text;
+using System.Text.Json;
 using GTBox.Core.Engines;
 
 namespace GTBox.Core.CommandLine;
@@ -31,11 +33,38 @@ public static class GodotNativeCommand
             }
             return 0;
         }
+        if (o.ContainsKey("map"))
+        {
+            if (!o.TryGetValue("project", out var project) || string.IsNullOrWhiteSpace(project) || project == "true"
+                || !o.TryGetValue("out", out var outFile) || string.IsNullOrWhiteSpace(outFile) || outFile == "true")
+            {
+                Console.WriteLine("用法：godotnative --map --project <TranslationProject JSON> --out <file.map> [--capture <capture.jsonl>] [--report <stats.json>]");
+                Console.WriteLine("  说明：离线只读生成；与实验 project_to_map.py 语义对齐（筛选/规范化/64槽/线缆限制/capture 频次排序）；不启动/不注入/不改游戏文件。");
+                return 1;
+            }
+            var capture = o.TryGetValue("capture", out var cp) && cp != "true" ? cp : null;
+            var report = o.TryGetValue("report", out var rp) && rp != "true" ? rp : null;
+            try
+            {
+                var mapResult = GodotNativeMap.Write(project, outFile, capture, report);
+                Console.WriteLine($"OK map_entries={mapResult.MapEntries} eligible_unique_keys={mapResult.EligibleUniqueKeys} omitted_due_to_bridge_cap={mapResult.OmittedDueToBridgeCap} selection_mode={mapResult.SelectionMode}");
+                Console.WriteLine($"map={outFile}" + (report == null ? "" : $" report={report}"));
+                return 0;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException
+                or ArgumentException or DecoderFallbackException or EncoderFallbackException or NotSupportedException)
+            {
+                Console.WriteLine("godotnative map 错误：" + ex.Message);
+                return 2;
+            }
+        }
         if (!o.TryGetValue("game", out var path) || string.IsNullOrWhiteSpace(path) || path == "true")
         {
             Console.WriteLine("用法：");
             Console.WriteLine("  godotnative --list                                      列出 4 个已知精确版本桶（只读）");
             Console.WriteLine("  godotnative --check --game <游戏目录或exe>               只读校验 exe 的 SHA-256/映像大小/入口字节是否匹配已知桶");
+            Console.WriteLine("  godotnative --map --project <项目JSON> --out <file.map> [--capture <capture.jsonl>] [--report <stats.json>]");
+            Console.WriteLine("                                                          T5-C：C# project→map（离线只读；语义对齐实验 project_to_map.py）");
             Console.WriteLine("  godotnative --run --game <隔离副本exe> --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll>");
             Console.WriteLine("                  [--observe-ms 8000] [--game-args \"--windowed --resolution 1024x576\"] [--state-dir <新空目录>] [--map-file <map>]");
             Console.WriteLine("                                                          T5-C 实验 opt-in 会话：校验精确桶→启动注入→等 hooks_installed→观察→stop.control 安全卸载→校验 report");
