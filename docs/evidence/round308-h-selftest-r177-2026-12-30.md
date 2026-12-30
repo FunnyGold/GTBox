@@ -17,3 +17,6 @@
 
 ## Round182 补充：C# `--map` Justan 确定性只读回归（H 1.88.96）
 - `r309-map-regen`：Justan 项目 + M9 `raw-early-inject-check\capture.jsonl` → `godotnative --map` exit0；`justan.map` 1,441B，SHA `781b1e88b46882471abc920e570c8fd3c945d4d075bd14b2daa8785ade8d4690`（与 Round147/148/150 一致）；只读未启动/未注入/未碰 APPDATA。
+
+## Round183 补充：C# `--map` GoingFlat 确定性只读回归（H 1.88.96）
+- `r309-map-regen`：GoingFlat 项目 + M7 `goingflat-controller\capture.jsonl` → `godotnative --map` exit0；`goingflat.map` 510B，SHA `94b0cbcf793761861940d1d3036137cb4ed73764cc22979235ad0ff275d5dc36`（与 Round147/149 一致）；只读未启动/未注入/未碰 APPDATA。
