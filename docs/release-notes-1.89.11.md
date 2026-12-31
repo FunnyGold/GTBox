@@ -15,3 +15,5 @@
 - 发布物：zip 112,977,759B SHA `D47779D7E922F16B9AAA7A08032DCB039AB65E37DC22EAD4B56BE9BA323F0B0C`；setup 100,654,879B SHA `DDE8D26C7BA6D942A0396B9F407203250C7BC95ED2DC0F25297BFCCC60DC73A8`。
 - H CLI 离线验证（r423，不启动游戏）：ON map 25 条、selected `raw_preserved=true` 8 条；OFF map 17 条、selected 全 false；ON/OFF map 与 1.89.10 逐字节一致；`--run-project` 专用错误用法提示已含 `[--preserve-raw-keys]`。
 - 边界：未启动游戏/未注入/未做作弊 UI 验收；未推送/未 Release/未签名。
+
+- 已随 Round325 从 E 镜像推送 GitHub main（`7a2e23d0..027a4a2b`，14提交；远端 main `027a4a2b…`）；1.89.11 首次上 GitHub；未 Release/tag/签名。

@@ -24,3 +24,4 @@
 - ON PID36468：`status=ok`、`live_clean=True`、capture630、applied37（Label37）；目标命中 **2 次**（seq126/249，map_index3，Label::set_text，回填 `【中】世界毁灭者5000 等级：` length38），dropped0、三卸载true。
 - OFF 对照 PID40048：applied35、目标0，dropped0、三卸载true；两者无残留。
 - 边界：受控项目副本仅审计夹具；baseline 复用 capture；未推送/未 Release/未签名。
+- 已随 Round325 从 E 镜像推送 GitHub main（`7a2e23d0..027a4a2b`，14提交；远端 main `027a4a2b…`）；1.89.12 首次上 GitHub；未 Release/tag/签名。

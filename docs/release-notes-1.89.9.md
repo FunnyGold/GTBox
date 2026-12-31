@@ -21,3 +21,5 @@
 
 ## 后续真实验证（Round317，2026-12-31）
 - H1.89.9 `godotnative --map` 对三真实项目（Justan 975段/Mobhent 8849段/GoingFlat 23451段）离线 exit0：`skipped_samples` 输出真实超长/规范化/边空白样例（每类≤3条、预览≤80字符、原始utf8_bytes）；原始 project/capture 只读未改。详见 `docs/evidence/round417-t5d-skip-samples-real-1.89.9-2026-12-31.md`。
+
+- 已随 Round325 从 E 镜像推送 GitHub main（`7a2e23d0..027a4a2b`，14提交；远端 main `027a4a2b…`）；1.89.9 首次上 GitHub；未 Release/tag/签名。

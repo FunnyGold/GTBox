@@ -33,3 +33,4 @@ Break` 控制符、X*128 超长仍拒。
 - 受控项目副本（983段）+ r412 真实 capture；`--run-project --baseline-capture ... --preserve-raw-keys`：`run-summary.status=ok`、`baseline_mode=reused`；live.map 25条/省略号8（`raw_preserved_selected_keys=8`、`preserve_raw_keys=true`），与 r421 fixture-on.map 逐字节一致；live PID38164、capture630、applied40（Label35+RT set_text5，5条均命中 raw `…` 键并回填中文）、dropped0、三卸载true。
 - OFF 对照：live.map 17条/省略号0；PID39116、capture630、applied35（仅Label，RT0）；dropped0、三卸载true。两次 `run-summary` 均 `live_clean=True`。
 - 边界：baseline 复用 r412 capture（未启动 baseline）；受控项目副本仅审计夹具；未推送/未 Release/未签名。
+- 已随 Round325 从 E 镜像推送 GitHub main（`7a2e23d0..027a4a2b`，14提交；远端 main `027a4a2b…`）；1.89.10 首次上 GitHub；未 Release/tag/签名。
