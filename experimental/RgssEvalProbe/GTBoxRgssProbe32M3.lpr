@@ -133,6 +133,7 @@ var
   G1PipePathW: array[0..270] of WideChar;
   G1PipePathLen: Integer = 0;
   G1SeenNonces: array[0..G1_NONCE_CACHE_SIZE - 1] of AnsiString;
+  G1SeenExpiry: array[0..G1_NONCE_CACHE_SIZE - 1] of Int64;
   G1NonceCount: Integer = 0;
   G1NoncePos: Integer = 0;
   G1LastSeq: Int64 = 0;
@@ -1123,11 +1124,32 @@ begin
     if G1SeenNonces[I] = Nonce then begin Result := True; Exit; end;
 end;
 
-procedure G1RememberNonce(const Nonce: AnsiString);
+procedure G1PruneNonces(Now: Int64);
+var
+  I, W: Integer;
+begin
+  W := 0;
+  for I := 0 to G1NonceCount - 1 do
+  begin
+    if G1SeenExpiry[I] >= Now then
+    begin
+      if W <> I then
+      begin
+        G1SeenNonces[W] := G1SeenNonces[I];
+        G1SeenExpiry[W] := G1SeenExpiry[I];
+      end;
+      Inc(W);
+    end;
+  end;
+  G1NonceCount := W;
+end;
+
+procedure G1RememberNonce(const Nonce: AnsiString; Expiry: Int64);
 begin
   if G1NonceCount < G1_NONCE_CACHE_SIZE then
   begin
     G1SeenNonces[G1NonceCount] := Nonce;
+    G1SeenExpiry[G1NonceCount] := Expiry;
     Inc(G1NonceCount);
   end;
 end;
@@ -1269,6 +1291,7 @@ begin
   G1ThreadResult := 0;
   G1HandshakeOk := False;
   for I := 0 to G1_NONCE_CACHE_SIZE - 1 do G1SeenNonces[I] := '';
+  for I := 0 to G1_NONCE_CACHE_SIZE - 1 do G1SeenExpiry[I] := 0;
   G1NonceCount := 0;
   G1NoncePos := 0;
   G1LastSeq := 0;
@@ -1314,6 +1337,7 @@ begin
             if not G1SendSignedResponse(Pipe, WriteEv, Req, False, 'expired', '') then Break;
             Continue;
           end;
+          G1PruneNonces(Now);
           if G1NonceSeen(Req.Nonce) or (Req.Seq <= G1LastSeq) then
           begin
             if not G1SendSignedResponse(Pipe, WriteEv, Req, False, 'replay', '') then Break;
@@ -1324,7 +1348,7 @@ begin
             if not G1SendSignedResponse(Pipe, WriteEv, Req, False, 'quota', '') then Break;
             Continue;
           end;
-          G1RememberNonce(Req.Nonce);
+          G1RememberNonce(Req.Nonce, Req.Ts + 30000);
           G1LastSeq := Req.Seq;
           if Req.Op = 'ping' then
           begin

@@ -122,6 +122,7 @@ public static class FpcStubIntegrationTests
               stdout.Contains("G1_STOP=0", StringComparison.Ordinal) &&
               stdout.Contains("ALL_OK=True", StringComparison.Ordinal),
             "fpc host G1Init/Auth-locked/G1Stop lifecycle");
+        await RunDisableSessionAsync(dllPath, hostExe).ConfigureAwait(false);
         Console.WriteLine($"RESULT passed={_passed} failed={_failed}");
         Console.WriteLine(_failed == 0 ? "ALL_TESTS_PASSED" : "TESTS_FAILED");
         return _failed == 0 ? 0 : 1;
@@ -189,6 +190,16 @@ public static class FpcStubIntegrationTests
         var expired = await SendRawAsync(expiredReq).ConfigureAwait(false);
         Check(expired.Bound && !expired.Resp.Ok && expired.Resp.Code == "expired", "fpc probe rejects expired timestamp");
 
+        // Wrong sid / wrong version (MAC does not cover version; probe must still reject version != 1).
+        var wrongSidReq = BridgeRequestAuth.Sign(token, "wrong-session-id", NewNonce(), BridgeOperations.Ping, "",
+            DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), ++nextSeq);
+        var wrongSid = await SendRawAsync(wrongSidReq).ConfigureAwait(false);
+        Check(wrongSid.Bound && !wrongSid.Resp.Ok && wrongSid.Resp.Code == "unauthorized", "fpc probe rejects wrong sid");
+        var wrongVerBase = BridgeRequest.CreateSigned(token, BridgeOperation.Ping, "", ++nextSeq, null, NewNonce());
+        var wrongVerReq = wrongVerBase with { Version = 2 };
+        var wrongVer = await SendRawAsync(wrongVerReq).ConfigureAwait(false);
+        Check(wrongVer.Bound && !wrongVer.Resp.Ok && wrongVer.Resp.Code == "unauthorized", "fpc probe rejects wrong version");
+
         // Nonce replay: first valid ping accepted, same nonce with next seq rejected replay.
         var replayNonce = NewNonce();
         var validReplayPing = BridgeRequest.CreateSigned(token, BridgeOperation.Ping, "", ++nextSeq, null, replayNonce);
@@ -206,5 +217,82 @@ public static class FpcStubIntegrationTests
         var rollbackReq = BridgeRequest.CreateSigned(token, BridgeOperation.Ping, "", rollbackSeq, null, NewNonce());
         var rollback = await SendRawAsync(rollbackReq).ConfigureAwait(false);
         Check(rollback.Bound && !rollback.Resp.Ok && rollback.Resp.Code == "replay", "fpc probe rejects sequence rollback");
+    }
+
+    private static async Task RunDisableSessionAsync(string dllPath, string hostExe)
+    {
+        var token = BridgeSessionToken.Create();
+        await using var server = new BridgeOutboundPipeServer(token, 6500, 3000);
+        await using var channel = new RgssG1CommandChannel(token, server);
+        var acceptTask = channel.WaitForConnectionAsync();
+        var stopFile = Path.Combine(Path.GetTempPath(), "g1m3-dis-" + Guid.NewGuid().ToString("N") + ".flag");
+        if (File.Exists(stopFile)) File.Delete(stopFile);
+        var keyBytes = token.CopyKey();
+        string keyHex;
+        try { keyHex = Convert.ToHexString(keyBytes).ToLowerInvariant(); }
+        finally { CryptographicOperations.ZeroMemory(keyBytes); }
+        var psi = new ProcessStartInfo
+        {
+            FileName = hostExe, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8,
+        };
+        psi.ArgumentList.Add(dllPath);
+        psi.ArgumentList.Add(server.PipeName);
+        psi.ArgumentList.Add(token.SessionId);
+        psi.ArgumentList.Add(keyHex);
+        psi.ArgumentList.Add(stopFile);
+        psi.ArgumentList.Add("disable");
+        using var proc = new Process { StartInfo = psi };
+        int exit = -1;
+        string stdout = "", stderr = "";
+        bool timedOut = false;
+        try
+        {
+            if (!proc.Start()) { Console.WriteLine("DISABLE_HOST_SPAWN_FAILED"); _failed++; }
+            else
+            {
+                var outTask = proc.StandardOutput.ReadToEndAsync();
+                var errTask = proc.StandardError.ReadToEndAsync();
+                try
+                {
+                    await acceptTask.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await channel.PingAsync().ConfigureAwait(false);
+                    await channel.CapabilitiesAsync().ConfigureAwait(false);
+                    var st = await channel.StateReadAsync().ConfigureAwait(false);
+                    Check(st.Gold == 0 && st.CheatModule && st.MapName == "[STUB] D 标题", "fpc disable-session state before Disable");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"DISABLE_SESSION_EXCEPTION {ex.GetType().Name}: {ex.Message}");
+                    _failed++;
+                }
+                finally { try { File.WriteAllText(stopFile, "stop"); } catch { } }
+                if (!proc.WaitForExit(15000)) { timedOut = true; try { proc.Kill(true); } catch { } }
+                try { stdout = await outTask.ConfigureAwait(false); } catch (Exception ex) { stdout = "read out failed: " + ex.Message; }
+                try { stderr = await errTask.ConfigureAwait(false); } catch (Exception ex) { stderr += "read err failed: " + ex.Message; }
+                try { exit = proc.ExitCode; } catch { exit = -1; }
+            }
+        }
+        finally
+        {
+            try { if (File.Exists(stopFile)) File.Delete(stopFile); } catch { }
+        }
+        Console.WriteLine($"DISABLE_HOST_EXIT={exit} DISABLE_HOST_TIMED_OUT={timedOut}");
+        Console.WriteLine("DISABLE_HOST_STDERR_BEGIN");
+        Console.WriteLine(stderr);
+        Console.WriteLine("DISABLE_HOST_STDERR_END");
+        Console.WriteLine("DISABLE_HOST_STDOUT_BEGIN");
+        Console.WriteLine(stdout);
+        Console.WriteLine("DISABLE_HOST_STDOUT_END");
+        Check(exit == 0 && !timedOut && string.IsNullOrEmpty(stderr), "fpc disable host clean exit and empty stderr");
+        Check(stdout.Contains("G1_INIT=0", StringComparison.Ordinal) &&
+              stdout.Contains("STUB_MODE=1", StringComparison.Ordinal) &&
+              stdout.Contains("STOP_FILE_SEEN=True", StringComparison.Ordinal) &&
+              stdout.Contains("DISABLE_WHILE_ACTIVE=0", StringComparison.Ordinal) &&
+              stdout.Contains("G1_STOP_AFTER_DISABLE=0", StringComparison.Ordinal) &&
+              stdout.Contains("AUTH_AFTER_DISABLE=-2019", StringComparison.Ordinal) &&
+              stdout.Contains("G1_INIT_AFTER_DISABLE=-2019", StringComparison.Ordinal) &&
+              stdout.Contains("ALL_OK=True", StringComparison.Ordinal),
+            "fpc Disable-in-Active stops thread and disables permanently");
     }
 }
