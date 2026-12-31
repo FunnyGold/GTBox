@@ -51,6 +51,8 @@ public static class TestProgram
     {
         if (args.Length >= 3 && args[0] == "fpc-stub")
             return await FpcStubIntegrationTests.RunAsync(args[1], args[2]).ConfigureAwait(false);
+        if (args.Length >= 4 && args[0] == "fpc-real")
+            return await FpcRealIntegrationTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         try
         {
             ModelTests();
