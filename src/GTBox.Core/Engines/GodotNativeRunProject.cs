@@ -20,6 +20,7 @@ public sealed class GodotNativeRunProjectOptions
     public int ReadyTimeoutMs { get; init; } = 20000;
     public int StopTimeoutMs { get; init; } = 20000;
     public bool PreserveRawKeys { get; init; }
+    public bool EscapeLineBreaks { get; init; }
 }
 
 public sealed class GodotNativeRunProjectResult
@@ -92,7 +93,7 @@ public static class GodotNativeRunProject
         GodotNativeMapResult map;
         try
         {
-            map = GodotNativeMap.Write(o.ProjectPath, Path.Combine(outDir, "live.map"), capture, Path.Combine(outDir, "live.map.stats.json"), o.PreserveRawKeys);
+            map = GodotNativeMap.Write(o.ProjectPath, Path.Combine(outDir, "live.map"), capture, Path.Combine(outDir, "live.map.stats.json"), o.PreserveRawKeys, o.EscapeLineBreaks);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or ArgumentException or DecoderFallbackException or EncoderFallbackException or NotSupportedException)
         {
@@ -162,6 +163,8 @@ public static class GodotNativeRunProject
                 ["eligible_unique_keys"] = map.EligibleUniqueKeys,
                 ["omitted_due_to_bridge_cap"] = map.OmittedDueToBridgeCap,
                 ["selection_mode"] = map.SelectionMode,
+                ["preserve_raw_keys"] = o.PreserveRawKeys,
+                ["escape_line_breaks"] = o.EscapeLineBreaks,
             },
             ["baseline"] = baseline is null ? null : new JsonObject
             {

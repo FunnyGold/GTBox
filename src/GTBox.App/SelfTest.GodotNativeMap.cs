@@ -158,6 +158,33 @@ public static partial class SelfTest
             Check("Godot 原生桥 project→map：--preserve-raw-keys 默认OFF/开启保留raw键且冲突控制符超长仍拒", rawOk,
                 $"off_entries={rawOff.MapEntries} on_entries={rawOn.MapEntries} on_lines={rawOnLines.Length} rawPreservedEligible={sRawOn["raw_preserved_eligible_keys"]} rawSelectedFlags={rawSelectedFlagsOk} exactMarker={rawOnLines[0] == "# gtbox-map-exact=1"}");
 
+            // 3d) --escape-line-breaks：多行/CRLF/反斜杠转义 marker=2；默认/仅preserve raw 仍拒换行。
+            WriteMapProject(project, new[]
+            {
+                MapSeg("Line\nBreak", "换\n行"), MapSeg("CRLF\r\nTwo", "一\r\n二"),
+                MapSeg("Back\\Slash", "译\\文"), MapSeg("Normal", "正常"),
+            });
+            var escOff = GodotNativeMap.Generate(project);
+            var escRawOnly = GodotNativeMap.Generate(project, null, true, false);
+            var escOn = GodotNativeMap.Generate(project, null, true, true);
+            var sEscOn = ParseStats(escOn);
+            var escOnLines = escOn.MapText.TrimEnd('\n').Split('\n');
+            var escMarker2 = escOnLines.Length > 0 && escOnLines[0] == "# gtbox-map-exact=2";
+            var escOk = escOff.MapEntries == 2 && escRawOnly.MapEntries == 2
+                && !escOff.MapText.Contains("Line", StringComparison.Ordinal)
+                && escOff.MapText.Contains("Back\\Slash=>译\\文", StringComparison.Ordinal)
+                && escOn.MapEntries == 4 && escOnLines.Length == 5
+                && escMarker2
+                && escOn.MapText.Contains("Line\\nBreak=>换\\n行", StringComparison.Ordinal)
+                && escOn.MapText.Contains("CRLF\\r\\nTwo=>一\\r\\n二", StringComparison.Ordinal)
+                && escOn.MapText.Contains("Back\\\\Slash=>译\\\\文", StringComparison.Ordinal)
+                && escOn.MapText.Contains("Normal=>正常", StringComparison.Ordinal)
+                && StatInt(sEscOn, "multiline_selected_keys") == 2
+                && sEscOn["escape_line_breaks"]!.GetValue<bool>()
+                && sEscOn["exact_whitespace_marker"]!.GetValue<bool>();
+            Check("Godot 原生桥 project→map：--escape-line-breaks 多行/CRLF/反斜杠转义且默认仍拒控制符", escOk,
+                $"off={escOff.MapEntries} rawOnly={escRawOnly.MapEntries} on={escOn.MapEntries} onLines={escOnLines.Length} marker2={escMarker2}");
+
             // 2) 64 槽 + 127/255 字节边界 + 溢出拒绝 + 项目顺序截断。
             var a127 = new string('A', 127);
             var b255 = new string('B', 255);

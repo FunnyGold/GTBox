@@ -78,7 +78,8 @@ public static class GodotNativeSession
             }
             var normalized = text.Replace("\r\n", "\n");
             var lines = normalized.Split('\n');
-            var exactWhitespace = lines.Length > 0 && lines[0] == "# gtbox-map-exact=1";
+            var exactWhitespace = lines.Length > 0 && (lines[0] == "# gtbox-map-exact=1" || lines[0] == "# gtbox-map-exact=2");
+            var escapeWhitespace = lines.Length > 0 && lines[0] == "# gtbox-map-exact=2";
             var seen = new HashSet<string>(StringComparer.Ordinal);
             var mappings = 0;
             foreach (var raw in lines)
@@ -95,6 +96,13 @@ public static class GodotNativeSession
                 if (line.IndexOf("=>", at + 2, StringComparison.Ordinal) >= 0) return "map line contains nested =>";
                 var from = exactWhitespace ? line.Substring(0, at) : line.Substring(0, at).Trim(' ');
                 var to = exactWhitespace ? line.Substring(at + 2) : line.Substring(at + 2).Trim(' ');
+                if (escapeWhitespace)
+                {
+                    if (!TryUnescapeMapField(from, out var decodedFrom) || !TryUnescapeMapField(to, out var decodedTo))
+                        return "map line has invalid escape";
+                    from = decodedFrom;
+                    to = decodedTo;
+                }
                 if (from.Length == 0 || to.Length == 0) return "map line has empty from or to";
                 if (from[0] == '#') return "map key starts with #";
                 if (Encoding.UTF8.GetByteCount(from) > 127) return "map from too long";
@@ -109,6 +117,24 @@ public static class GodotNativeSession
         {
             return "map file unreadable: " + ex.Message;
         }
+    }
+
+    private static bool TryUnescapeMapField(string s, out string value)
+    {
+        var sb = new StringBuilder(s.Length);
+        for (var i = 0; i < s.Length; i++)
+        {
+            var c = s[i];
+            if (c != '\\') { sb.Append(c); continue; }
+            if (++i >= s.Length) { value = ""; return false; }
+            var e = s[i];
+            if (e == '\\') sb.Append('\\');
+            else if (e == 'n') sb.Append('\n');
+            else if (e == 'r') sb.Append('\r');
+            else { value = ""; return false; }
+        }
+        value = sb.ToString();
+        return true;
     }
 
     public static GodotNativeRunResult Run(GodotNativeRunOptions o, Action<string>? log = null, Action<int>? onReady = null)

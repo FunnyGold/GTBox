@@ -120,6 +120,11 @@ public static partial class SelfTest
             Check("Godot 原生桥启动 map 预检：# gtbox-map-exact=1 允许 Start/Start 尾空格共存，无标记仍拒绝重复",
                 exactSpaces is null && unmarkedSpaces is not null,
                 $"exact={exactSpaces ?? "ok"} unmarked={unmarkedSpaces}");
+            var escapedMap = Bad("escaped.map", "# gtbox-map-exact=2\nLine\\nBreak=>换\\n行\nBack\\\\Slash=>译\\\\文\n");
+            var badEscape = Bad("bad-escape.map", "# gtbox-map-exact=2\nLine\\q=>坏\n");
+            Check("Godot 原生桥启动 map 预检：exact=2 解码转义换行/反斜杠并拒绝非法转义",
+                escapedMap is null && badEscape is not null,
+                $"escaped={escapedMap ?? "ok"} badEscape={badEscape}");
             try { Directory.Delete(dir, true); } catch { }
         }
         catch (Exception ex)

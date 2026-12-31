@@ -86,7 +86,23 @@ static std::string trim_ascii(const std::string& s) {
 
 // 本地 UTF-8 映射文件：每行 "原文=>译文"，# 开始为注释，空行忽略；最多 GTBOX_MAP_MAX 条。
 // 可选首行 "# gtbox-map-exact=1"：精确空白模式，后续条目不再 trim key/to 两侧 ASCII 空白
-// （供 --preserve-raw-keys 的尾/首空格 raw 键使用）；无标记文件保持原有宽松解析。
+// （供 --preserve-raw-keys 的尾/首空格 raw 键使用）；"# gtbox-map-exact=2" 在该模式下再解码
+// 字段中的 \\n/\\r/\\\\ 转义（供多行/CRLF 文本；无标记文件保持原有宽松解析）。
+static bool unescape_map_field(const std::string& in, std::string& out) {
+    out.clear(); out.reserve(in.size());
+    for (size_t i = 0; i < in.size(); ++i) {
+        char c = in[i];
+        if (c != '\\') { out.push_back(c); continue; }
+        if (++i >= in.size()) return false;
+        char e = in[i];
+        if (e == '\\') out.push_back('\\');
+        else if (e == 'n') out.push_back('\n');
+        else if (e == 'r') out.push_back('\r');
+        else return false;
+    }
+    return true;
+}
+
 static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::wstring, std::wstring>>& maps) {
     HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (f == INVALID_HANDLE_VALUE) { std::fwprintf(stderr, L"无法读取映射文件 %s: %lu\n", path.c_str(), GetLastError()); return false; }
@@ -98,7 +114,8 @@ static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::w
     size_t first_nl = data.find('\n');
     std::string first_line = data.substr(0, first_nl == std::string::npos ? data.size() : first_nl);
     if (!first_line.empty() && first_line.back() == '\r') first_line.pop_back();
-    const bool exact_mode = (first_line == "# gtbox-map-exact=1");
+    const bool exact_mode = (first_line == "# gtbox-map-exact=1" || first_line == "# gtbox-map-exact=2");
+    const bool escape_mode = (first_line == "# gtbox-map-exact=2");
     size_t pos = 0; int line_no = 0;
     while (pos <= data.size()) {
         size_t nl = data.find('\n', pos); std::string line = data.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos); ++line_no;
@@ -112,6 +129,13 @@ static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::w
             if (at == std::string::npos) { std::fwprintf(stderr, L"映射文件第 %d 行缺少 =>\n", line_no); return false; }
             std::string a = exact_mode ? line.substr(0, at) : trim_ascii(line.substr(0, at));
             std::string b = exact_mode ? line.substr(at + 2) : trim_ascii(line.substr(at + 2));
+            if (escape_mode) {
+                std::string ua, ub;
+                if (!unescape_map_field(a, ua) || !unescape_map_field(b, ub)) {
+                    std::fwprintf(stderr, L"映射文件第 %d 行包含非法转义\n", line_no); return false;
+                }
+                a = ua; b = ub;
+            }
             std::wstring wa, wb;
             if (a.empty() || b.empty() || !utf8_to_wide(a, wa) || !utf8_to_wide(b, wb)) { std::fwprintf(stderr, L"映射文件第 %d 行 UTF-8/内容无效\n", line_no); return false; }
             if (maps.size() >= GTBOX_MAP_MAX) { std::fwprintf(stderr, L"映射总数超过 %u\n", GTBOX_MAP_MAX); return false; }
@@ -277,9 +301,10 @@ static bool encode_maps_utf8(const std::vector<std::pair<std::wstring, std::wstr
         std::string to = narrow_utf8(kv.second.c_str());
         if (from.empty() || to.empty() || from.size() >= GTBOX_MAP_FROM_MAX || to.size() >= GTBOX_MAP_TO_MAX) return false;
         // The wire format has no escaping: reject ambiguity/control bytes and duplicate raw keys (first-wins would be implicit).
+        // CR/LF are allowed only after exact=2 map decoding (no other control bytes pass); they are stored raw in GtMapping.
         if (from.find("=>") != std::string::npos || to.find("=>") != std::string::npos) return false;
-        for (unsigned char c : from) if (c < 0x20 || c == 0x7f) return false;
-        for (unsigned char c : to) if (c < 0x20 || c == 0x7f) return false;
+        for (unsigned char c : from) if ((c < 0x20 && c != '\n' && c != '\r') || c == 0x7f) return false;
+        for (unsigned char c : to) if ((c < 0x20 && c != '\n' && c != '\r') || c == 0x7f) return false;
         for (const auto& prev : out) if (prev.first == from) return false;
         out.emplace_back(from, to);
     }

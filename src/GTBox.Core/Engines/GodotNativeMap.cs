@@ -71,12 +71,14 @@ public static class GodotNativeMap
     }
 
     /// <summary>桥行式 map 的线缆限制检查；返回 null 表示可写入，否则为统计原因键（与 Python 相同顺序）。</summary>
-    public static string? WireProblem(string key, string translated)
+    public static string? WireProblem(string key, string translated, bool allowLineBreaks = false)
     {
         if (Encoding.UTF8.GetByteCount(key) > MaxFromBytes) return "from_too_long";
         if (Encoding.UTF8.GetByteCount(translated) > MaxToBytes) return "to_too_long";
-        foreach (var c in key) if (c < 32 || c == 127) return "control_char_or_newline";
-        foreach (var c in translated) if (c < 32 || c == 127) return "control_char_or_newline";
+        foreach (var c in key)
+            if ((c < 32 && !(allowLineBreaks && (c == '\n' || c == '\r'))) || c == 127) return "control_char_or_newline";
+        foreach (var c in translated)
+            if ((c < 32 && !(allowLineBreaks && (c == '\n' || c == '\r'))) || c == 127) return "control_char_or_newline";
         if (key.Contains("=>", StringComparison.Ordinal) || translated.Contains("=>", StringComparison.Ordinal)) return "contains_arrow_delimiter";
         if (key.StartsWith("#", StringComparison.Ordinal)) return "from_starts_with_hash";
         if (translated.Length > 0 && (translated[0] == ' ' || translated[0] == '\t' || translated[^1] == ' ' || translated[^1] == '\t'))
@@ -88,8 +90,24 @@ public static class GodotNativeMap
     private static bool HasEdgeAsciiWhitespace(string s) =>
         s.Length > 0 && (s[0] == ' ' || s[0] == '\t' || s[^1] == ' ' || s[^1] == '\t');
 
+    private static bool ContainsLineBreak(string s) => s.IndexOf('\n') >= 0 || s.IndexOf('\r') >= 0;
+
+    /// <summary># gtbox-map-exact=2 模式下对 map 字段做反斜杠转义；逆变换见 GodotNativeSession/injector。</summary>
+    private static string EscapeMapField(string s)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (var c in s)
+        {
+            if (c == '\\') sb.Append("\\\\");
+            else if (c == '\n') sb.Append("\\n");
+            else if (c == '\r') sb.Append("\\r");
+            else sb.Append(c);
+        }
+        return sb.ToString();
+    }
+
     /// <summary>生成 map 文本与统计；project 只读、capture 可选（只统计 event=="text_captured" 的非空 raw text）。</summary>
-    public static GodotNativeMapResult Generate(string projectPath, string? capturePath = null, bool preserveRawKeys = false)
+    public static GodotNativeMapResult Generate(string projectPath, string? capturePath = null, bool preserveRawKeys = false, bool escapeLineBreaks = false)
     {
         // 严格 UTF-8：无效字节 fail-closed（replacement 不允许），同时自动剥离 UTF-8 BOM。
         string text;
@@ -193,7 +211,7 @@ public static class GodotNativeMap
             var g = groups[key];
             if (conflictKeys.Contains(key)) { Skip("conflicting_translation_key", g.Count, key); continue; }
             if (g.Count > 1) { duplicateKeys++; duplicateOccurrences += g.Count - 1; }
-            var problem = WireProblem(key, g.Translated);
+                    var problem = WireProblem(key, g.Translated, escapeLineBreaks);
             if (problem is not null) { Skip(problem, g.Count, problem == "to_too_long" ? g.Translated : key); continue; }
             safe.Add(new Candidate { Key = key, Group = g, FirstIndex = g.FirstIndex });
         }
@@ -249,14 +267,19 @@ public static class GodotNativeMap
         }
         var omitted = (capturePath is not null ? observedMatchedDistinct : safe.Count) - selected.Count;
 
-        var exactWhitespace = selected.Any(c => HasEdgeAsciiWhitespace(c.Key));
+        var multilineSelected = selected.Count(c => ContainsLineBreak(c.Key) || ContainsLineBreak(c.Group.Translated));
+        var escapeMap = escapeLineBreaks && multilineSelected > 0;
+        var exactWhitespace = escapeMap || selected.Any(c => HasEdgeAsciiWhitespace(c.Key));
         var sb = new StringBuilder();
-        if (exactWhitespace) sb.Append("# gtbox-map-exact=1\n");
+        if (escapeMap) sb.Append("# gtbox-map-exact=2\n");
+        else if (exactWhitespace) sb.Append("# gtbox-map-exact=1\n");
         var selectedArr = new JsonArray();
         foreach (var c in selected)
         {
             var g = c.Group;
-            sb.Append(c.Key).Append("=>").Append(g.Translated).Append('\n');
+            var keyOut = escapeMap ? EscapeMapField(c.Key) : c.Key;
+            var translatedOut = escapeMap ? EscapeMapField(g.Translated) : g.Translated;
+            sb.Append(keyOut).Append("=>").Append(translatedOut).Append('\n');
             var item = new JsonObject
             {
                 ["key"] = c.Key,
@@ -319,7 +342,9 @@ public static class GodotNativeMap
             ["map_entries"] = selected.Count,
             ["omitted_due_to_bridge_cap"] = omitted,
             ["preserve_raw_keys"] = preserveRawKeys,
+            ["escape_line_breaks"] = escapeLineBreaks,
             ["exact_whitespace_marker"] = exactWhitespace,
+            ["multiline_selected_keys"] = multilineSelected,
             ["raw_preserved_eligible_keys"] = safe.Count(c => c.Group.RawPreserved),
             ["raw_preserved_selected_keys"] = selected.Count(c => c.Group.RawPreserved),
             ["skipped_reason_counts"] = skipObj,
@@ -351,9 +376,9 @@ public static class GodotNativeMap
     }
 
     /// <summary>生成并原子写入 map（UTF-8 no BOM、LF）与可选 stats JSON（UTF-8 no BOM、LF）；返回结果。</summary>
-    public static GodotNativeMapResult Write(string projectPath, string outPath, string? capturePath = null, string? reportPath = null, bool preserveRawKeys = false)
+    public static GodotNativeMapResult Write(string projectPath, string outPath, string? capturePath = null, string? reportPath = null, bool preserveRawKeys = false, bool escapeLineBreaks = false)
     {
-        var result = Generate(projectPath, capturePath, preserveRawKeys);
+        var result = Generate(projectPath, capturePath, preserveRawKeys, escapeLineBreaks);
         var mapFull = Path.GetFullPath(outPath);
         var reportFull = string.IsNullOrEmpty(reportPath) ? null : Path.GetFullPath(reportPath!);
         var mapTmp = mapFull + ".tmp";

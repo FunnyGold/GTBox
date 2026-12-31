@@ -38,16 +38,17 @@ public static class GodotNativeCommand
             if (!o.TryGetValue("project", out var project) || string.IsNullOrWhiteSpace(project) || project == "true"
                 || !o.TryGetValue("out", out var outFile) || string.IsNullOrWhiteSpace(outFile) || outFile == "true")
             {
-                Console.WriteLine("用法：godotnative --map --project <TranslationProject JSON> --out <file.map> [--capture <capture.jsonl>] [--report <stats.json>] [--preserve-raw-keys]");
+                Console.WriteLine("用法：godotnative --map --project <TranslationProject JSON> --out <file.map> [--capture <capture.jsonl>] [--report <stats.json>] [--preserve-raw-keys] [--escape-line-breaks]");
                 Console.WriteLine("  说明：离线只读生成；与实验 project_to_map.py 语义对齐（筛选/规范化/64槽/线缆限制/capture 频次排序）；不启动/不注入/不改游戏文件。");
                 return 1;
             }
             var capture = o.TryGetValue("capture", out var cp) && cp != "true" ? cp : null;
             var report = o.TryGetValue("report", out var rp) && rp != "true" ? rp : null;
             var preserveRaw = o.ContainsKey("preserve-raw-keys");
+            var escapeLineBreaks = o.ContainsKey("escape-line-breaks");
             try
             {
-                var mapResult = GodotNativeMap.Write(project, outFile, capture, report, preserveRaw);
+                var mapResult = GodotNativeMap.Write(project, outFile, capture, report, preserveRaw, escapeLineBreaks);
                 Console.WriteLine($"OK map_entries={mapResult.MapEntries} eligible_unique_keys={mapResult.EligibleUniqueKeys} omitted_due_to_bridge_cap={mapResult.OmittedDueToBridgeCap} selection_mode={mapResult.SelectionMode}");
                 Console.WriteLine($"map={outFile}" + (report == null ? "" : $" report={report}"));
                 return 0;
@@ -66,13 +67,14 @@ public static class GodotNativeCommand
             Console.WriteLine("  godotnative --check --game <游戏目录或exe>               只读校验 exe 的 SHA-256/映像大小/入口字节是否匹配已知桶");
             Console.WriteLine("  godotnative --map --project <项目JSON> --out <file.map> [--capture <capture.jsonl>] [--report <stats.json>]");
             Console.WriteLine("                  [--preserve-raw-keys]（默认OFF；ON按raw original入map，native仍raw-exact，不自动规范化）");
+            Console.WriteLine("                  [--escape-line-breaks]（默认OFF；ON允许CR/LF并写 # gtbox-map-exact=2，需配新injector；多行raw键需同时ON preserve-raw-keys）");
             Console.WriteLine("                                                          T5-C：C# project→map（离线只读；语义对齐实验 project_to_map.py）");
             Console.WriteLine("  godotnative --run --game <隔离副本exe> --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll>");
             Console.WriteLine("                  [--observe-ms 8000] [--game-args \"--windowed --resolution 1024x576\"] [--state-dir <新空目录>] [--map-file <map>]");
             Console.WriteLine("                                                          T5-C 实验 opt-in 会话：校验精确桶→启动注入→等 hooks_installed→观察→stop.control 安全卸载→校验 report");
             Console.WriteLine("  godotnative --run-project --project <项目JSON> --game <隔离副本exe> --out-dir <新空目录> --injector <…> --dll <…>");
             Console.WriteLine("                  [--baseline-capture <capture.jsonl>] [--baseline-ms 8000] [--observe-ms 20000] [--game-args \"…\"]");
-            Console.WriteLine("                  [--preserve-raw-keys]（默认OFF；透传 GodotNativeMap.Generate）");
+            Console.WriteLine("                  [--preserve-raw-keys] [--escape-line-breaks]（默认OFF；透传 GodotNativeMap.Generate）");
             Console.WriteLine("                                                          T5-C 两阶段编排：baseline 观察/复用 capture→C# project→map→live 应用→run-summary.json");
             Console.WriteLine("  说明：默认不注入/不启动游戏/不改 exe/pck/DLL；未知哈希返回 3（fail-closed），已知桶但头部/入口不匹配或读取失败返回 2，匹配返回 0。");
             Console.WriteLine("  --run 为实验 opt-in：不嵌入/不下载二进制，必须显式给出 --injector/--dll；仅用于隔离副本，不改 exe/pck/存档。");
@@ -96,7 +98,7 @@ public static class GodotNativeCommand
                 || !o.TryGetValue("out-dir", out var rpOut) || string.IsNullOrWhiteSpace(rpOut) || rpOut == "true")
             {
                 Console.WriteLine("用法：godotnative --run-project --project <TranslationProject JSON> --game <隔离副本exe> --out-dir <新空目录>");
-            Console.WriteLine("        --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll> [--baseline-capture <capture.jsonl>] [--preserve-raw-keys]");
+            Console.WriteLine("        --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll> [--baseline-capture <capture.jsonl>] [--preserve-raw-keys] [--escape-line-breaks]");
                 Console.WriteLine("        [--baseline-ms 8000] [--observe-ms 20000] [--ready-timeout-ms 20000] [--stop-timeout-ms 20000] [--game-args \"…\"]");
                 Console.WriteLine("  说明：baseline 无 map 观察（或复用 capture）→ GodotNativeMap 生成 live.map（0 条 fail-closed）→ live --map-file 应用 → run-summary.json；不嵌入/不下载二进制。");
                 return 1;
@@ -111,6 +113,7 @@ public static class GodotNativeCommand
                 ReadyTimeoutMs = int.TryParse(o.GetValueOrDefault("ready-timeout-ms"), out var rm2) && rm2 > 0 ? rm2 : 20000,
                 StopTimeoutMs = int.TryParse(o.GetValueOrDefault("stop-timeout-ms"), out var sm2) && sm2 > 0 ? sm2 : 20000,
                 PreserveRawKeys = o.ContainsKey("preserve-raw-keys"),
+                EscapeLineBreaks = o.ContainsKey("escape-line-breaks"),
             };
             var rpResult = GodotNativeRunProject.Run(rpOpts, s => Console.WriteLine(s));
             Console.WriteLine($"summary={rpResult.SummaryPath}");
