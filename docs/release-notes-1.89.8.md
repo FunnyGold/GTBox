@@ -18,4 +18,7 @@
 ## 验证（源码提交前）
 - `verify_bucket.py` 四桶 exit0：pone/GoingFlat 旧钩子不变；Mobhent/Justan 新增 RT47 三入口 `matches_bucket=True`。
 - Debug 构建 0 错误；Debug 自测 **1805/1805**（`(4,4,4,4)` + 4.7.x RT 断言 PASS）。
-- 发布/H、真机动态验证结果待本轮后续填写。
+- 发布：`publish.ps1 -Version 1.89.8` exit0，commit `6a6e3286d2598e486c258b846cd77e9f088d280a`（sourceTreeClean=True）；zip `dist\GTBox-1.89.8-win-x64.zip` **112,932,694B** SHA `127C040DA3E8048EF0E82A4DC7829E5E5E86555FD34A07966706CC9685665C33`；`build_setup.ps1` exit0，`dist\GTBox-1.89.8-Setup.exe` **100,632,050B** SHA `8D54A06534C468131A2E8A5D7A358BDBE736DA5370420BABB19FCA0F1575DED6`。
+- H：静默安装 exit0，`1.89.8+6a6e3286d2598e486c258b846cd77e9f088d280a`；H 自测 **1804/1804**；H GTBox.exe 74,702,543B SHA `2F9B0D7F…C5AE`，gtbox-cli.exe 76,556,194B SHA `8F1258C0…61C7`，build-info sourceTreeClean=true。
+- 动态 `r411`（H1.89.8 CLI + 新 native，隔离副本/APPDATA 重定向，30s）：Justan 4.7.0 early exit0 elapsed37.7s/target PID8356/module_base0x7FFBA9720000/`hooks_installed` 含 rich_add0x1965880、rich_set0x1970470、rich_append0x19664d0、`hooks_skipped=[]`/Label calls100/captured100 applied14/三卸载true；Mobhent 4.7.2 suspended exit0 elapsed40.6s/target PID36248/rich_add0x1969900、rich_set0x1974550、rich_append0x196a550/`hooks_skipped=[]`/Label calls117/captured117 applied1/三卸载true；无残留。
+- **边界**：两桶 30s 基线内 RT47 三方法调用计数均为 0——只证明新入口字节通过安装校验、DLL/钩子安装未崩、原 Label 捕获回填链路正常、安全卸载正常；**未取得 RichTextLabel 捕获/回填（applied）命中证据，4.7.x set_text 新 ABI（stolen16/r8/r9/test）未被运行时触发验证**；需后续实际 RichTextLabel 场景或受控合成样本验证。完整证据见 `docs/evidence/round410-t5d-richtext-hooks-4.7x-1.89.8-2026-12-31.md`。
