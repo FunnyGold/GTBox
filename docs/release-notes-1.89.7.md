@@ -18,3 +18,6 @@
 - 真机 `r407` H1.89.7 rux（WaitSec220，隔离 data/home）：悬浮层“修改”页 8 按钮真实点击全部 ok（gold 0→10000、god/wall、全部恢复默认且 gold 保留、不遇敌、移速 2×/4×、全部恢复默认）；game PID25336、HMAC 会话 `d5b676278d2a8276`、hostTestExit0、elapsed242.5s、8 条 `RGSSEval=0` 日志、关闭 INFO 跳过无 WARN；`bridge-audit.jsonl` 3,306B 10 行同 session：`attach`→8×`action`(evalRc=0,ok,每条含 `stateDigest`)→`disable_skip`；独立从 result JSON 真实状态重算 SHA-256 **8/8 匹配**（`digest-verification.txt` ALL_MATCH True）。
 - 数据保护：r406 selftest data/h-data、r407 runner data/home/evidence 已清理；无残留；真实 `%APPDATA%\Godot` 最新写入仍 2026-12-30 17:55。
 - **边界**：`stateDigest` 仅状态字段 SHA-256 交叉校验摘要，不是 HMAC/签名；状态读回失败/缺失时为空串（未真机注入失败）；按钮动作后多一次状态 Eval 回读；未接入 G1 命名管道。完整证据见 `docs/evidence/round406-t2-rgss-audit-statedigest-1.89.7-2026-12-31.md`。
+
+## 推送状态（Round315）
+- 已随 Round315 从 E 镜像推送 GitHub main（`04ce09e3..7a2e23d0`，13提交；远端 main `7a2e23d0d0052449d187c7d3b2719709fae49ef2`）；1.89.6/1.89.7/1.89.8 首次上 GitHub；未 Release/tag/签名。

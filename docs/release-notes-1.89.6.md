@@ -17,3 +17,6 @@
 - H：静默安装 exit0，`1.89.6+de7bee4061c8c9ece73450e90b5cc16860f00524`；H 自测 **1802/1802**（新断言 PASS）；H GTBox.exe 74,701,160B SHA-256 `1B504C44…CC95`，gtbox-cli.exe 76,555,170B SHA-256 `66643BDC…F9DF`，build-info sourceTreeClean=true。
 - H CLI 只读冒烟 `godotnative --list` exit0，四桶钩子表/探针哈希未变；本轮纯自测/离线 map 生成，**未启动游戏/未注入/未做作弊 UI 验收**；真实 APPDATA 未触碰、无残留。
 - **边界**：未扩大 64 槽容量；未验证真机 capture 超过 64 个匹配键的场景；T5-D 2.1 多行/CRLF/超长与 2.2 RichTextLabel 4.7.x 未触及。完整证据见 `docs/evidence/round405-t5d-64slot-capture-1.89.6-2026-12-31.md`。
+
+## 推送状态（Round315）
+- 已随 Round315 从 E 镜像推送 GitHub main（`04ce09e3..7a2e23d0`，13提交；远端 main `7a2e23d0d0052449d187c7d3b2719709fae49ef2`）；1.89.6/1.89.7/1.89.8 首次上 GitHub；未 Release/tag/签名。

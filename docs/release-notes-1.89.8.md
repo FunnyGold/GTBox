@@ -31,3 +31,6 @@
 
 ## 后续真机补充（Round314，2026-12-31）
 - Justan 4.7.0 两级映射链验证 RT `set_text`/`append_text` 回填：set_text→`GTB_RT_TRIGGER`（map15）、append_text→`【中】好冷！`（map16）；report captured630/applied16、drop0、三卸载true。结合 run4 的 add_text 直接回填，三钩子均有真实 applied 证据。详见 `docs/evidence/round414-t5d-richtext-set-append-applied-2026-12-31.md`。
+
+## 推送状态（Round315）
+- 已随 Round315 从 E 镜像推送 GitHub main（`04ce09e3..7a2e23d0`，13提交；远端 main `7a2e23d0d0052449d187c7d3b2719709fae49ef2`）；1.89.6/1.89.7/1.89.8 首次上 GitHub；未 Release/tag/签名。
