@@ -17,7 +17,9 @@
 - H 静默安装 exit0：H `GTBox.exe`/`gtbox-cli.exe` 均 `1.89.0+c03f0199eaa58449cb28db57c9a04e1ca54af30d`，build-info version 1.89.0/sourceCommit `c03f0199…`/sourceTreeClean true；H 自测 **1798/1798 全部通过**（`selftest-h-1798.log`）。
 - H 1.89.0 真机（Justan 4.7.0 隔离副本，APPDATA 重定向）：`gtbox-cli godotscript --launch --no-overlay --text-map (5条) --fallback-all` → **exit0**，marker 出现、override 自动删除，PID 17440；`gtbox_runtime.log`：`initialize`/`font built fallbacks=2`/`text_map_replaced=7`/`font_fallback_patched=2`/`frames=90 current_scene=TitleScreen`；OCR `开始游戏/读取存档/画廊吉(𠮷)/选项设置/退出游戏`；无残留。H `--check` Mobhent 4.7.2 exit0（4.6.x/4.7.x 支持）。详见 `docs/evidence/round374-t5e-autoload-1.89.0.md`。
 
+- H 1.89.0 追加（Round280，Mobhent 4.7.2 隔离副本，APPDATA 重定向）：`godotscript --launch --overlay-text "GTBox 1.89.0 Mobhent 4.7.2 中文𠮷😀" --fallback-all` → **exit0**、marker 成功、override 自动删除、PID 26076、标题 `Mobhent`；runtime `initialize`/`font built fallbacks=2`/`overlay_added text_len=31`/`font_fallback_patched=12`/`frames=90 current_scene=Phone`；OCR 读到叠加层 `GTBox1.89.0Mobhent4.7.2中文吉@`（空格/𠮷/emoji 为 OCR 变体）与既有 18+ 门槛文本；无残留。已有非 GTBox `override.cfg` 哨兵测试：CLI **exit1** 拒绝覆盖、哨兵 SHA-256 不变、提示“游戏目录已有非 GTBox 的 override.cfg，为避免覆盖未写入”。详见 `docs/evidence/round375-t5e-mobhent-launch-1.89.0-2026-12-31.md`。
+
 ## 边界
-- 属脚本/配置分支（`override.cfg [autoload]` + 外部 GDScript），**不是原生注入/字体 hook**，不计入注入验收；4.7.2 真机仅做 autoload 探针与 CLI `--check`，产品 `--launch` 真机本轮为 Justan 4.7.0；未测试所有 4.7.x 补丁版本（只支持 4.x minor 7，未知补丁不保证）。
+- 属脚本/配置分支（`override.cfg [autoload]` + 外部 GDScript），**不是原生注入/字体 hook**，不计入注入验收；4.7.0/4.7.2 的产品 `--launch` 真机均已通过（Justan 4.7.0 `--text-map --fallback-all`；Mobhent 4.7.2 `--overlay-text --fallback-all`，见 Round280 证据）；未测试所有 4.7.x 补丁版本（只支持 4.x minor 7，未知补丁不保证）。
 - 字体 fallback 仍依赖系统中文字体（msyh/SimHei/Noto CJK 等）+ seguiemj/simsunb，不打包 Windows 商业字体；A2 严格 A/B 仅证明追加 fallback 修复缺字，增补平面/emoji 最终像素未裁剪人工确认。
 - 仅本地构建/安装/验证；未 push、未 Release、未 tag、未签名。
