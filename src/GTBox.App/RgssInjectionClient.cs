@@ -278,25 +278,35 @@ internal sealed class RgssInjectionClient : IDisposable
         {
             if (_disableAddr != IntPtr.Zero)
             {
-                try
+                uint processState = 0;
+                if (GetExitCodeProcess(h, out processState) && processState != StillActive)
                 {
-                    var th = CreateRemoteThread(h, IntPtr.Zero, UIntPtr.Zero, _disableAddr, IntPtr.Zero, 0, out _);
-                    if (th == IntPtr.Zero)
-                    {
-                        Log.Warn("RGSS 探针软禁用线程创建失败；已关闭客户端句柄（探针可能驻留至游戏退出）");
-                    }
-                    else
-                    {
-                        try
-                        {
-                            uint code = 0;
-                            if (WaitForSingleObject(th, 2000) != WaitObject0 || !GetExitCodeThread(th, out code) || code != 0)
-                                Log.Warn($"RGSS 探针软禁用未确认完成（timeout/exit=0x{code:X}）；已关闭客户端句柄（探针可能驻留至游戏退出）");
-                        }
-                        finally { CloseHandle(th); }
-                    }
+                    Log.Info("RGSS 探针软禁用跳过：目标进程已退出（探针随进程消失）");
                 }
-                catch (Exception ex) { Log.Warn("RGSS 探针软禁用异常：" + ex.Message); }
+                else
+                {
+                    try
+                    {
+                        var th = CreateRemoteThread(h, IntPtr.Zero, UIntPtr.Zero, _disableAddr, IntPtr.Zero, 0, out _);
+                        if (th == IntPtr.Zero)
+                        {
+                            Log.Warn("RGSS 探针软禁用线程创建失败；已关闭客户端句柄（探针可能驻留至游戏退出）");
+                        }
+                        else
+                        {
+                            try
+                            {
+                                uint code = 0;
+                                if (WaitForSingleObject(th, 2000) != WaitObject0 || !GetExitCodeThread(th, out code) || code != 0)
+                                    Log.Warn($"RGSS 探针软禁用未确认完成（timeout/exit=0x{code:X}）；已关闭客户端句柄（探针可能驻留至游戏退出）");
+                                else
+                                    Log.Info("RGSS 探针已软禁用（AuthDisabled/密钥清零；DLL 驻留至游戏退出）");
+                            }
+                            finally { CloseHandle(th); }
+                        }
+                    }
+                    catch (Exception ex) { Log.Warn("RGSS 探针软禁用异常：" + ex.Message); }
+                }
             }
             try { CloseHandle(h); } catch { }
             _hProcess = IntPtr.Zero;
@@ -322,6 +332,7 @@ internal sealed class RgssInjectionClient : IDisposable
     [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr CreateRemoteThread(IntPtr h, IntPtr attrs, UIntPtr stack, IntPtr start, IntPtr param, uint flags, out uint tid);
     [DllImport("kernel32.dll", SetLastError = true)] private static extern uint WaitForSingleObject(IntPtr h, uint ms);
     [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetExitCodeThread(IntPtr h, out uint exitCode);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetExitCodeProcess(IntPtr h, out uint exitCode);
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
     [DllImport("psapi.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool EnumProcessModulesEx(IntPtr h, [Out] IntPtr[] mods, uint cb, out uint needed, uint filter);
     [DllImport("psapi.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern uint GetModuleFileNameExW(IntPtr h, IntPtr module, StringBuilder filename, uint size);
