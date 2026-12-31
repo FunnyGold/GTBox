@@ -241,6 +241,28 @@ public static partial class SelfTest
             Check("Godot 原生桥 project→map：capture 频次排序/坏行容忍/覆盖统计", capRankOk,
                 $"mode={r3.SelectionMode} text={r3.MapText.Replace("\n", "|")}");
 
+            // 3a2) capture 观察到的 from_too_long 长键：计数/事件/有界样例（Phase2 D 重评依据）。
+            var longObs = new string('L', 128);
+            var longUnobs = new string('U', 128);
+            WriteMapProject(project, new[] { MapSeg(longObs, "长文"), MapSeg(longUnobs, "未观察长文"), MapSeg("Mid", "中") });
+            var longCap = Path.Combine(root, "baseline-long.jsonl");
+            File.WriteAllText(longCap,
+                "{\"event\":\"text_captured\",\"text\":\"" + longObs + "\"}\n"
+                + "{\"event\":\"text_captured\",\"text\":\"Mid\"}\n"
+                + "{\"event\":\"text_captured\",\"text\":\"" + longObs + "\"}\n", new UTF8Encoding(false));
+            var rLong = GodotNativeMap.Generate(project, longCap);
+            var sLong = ParseStats(rLong);
+            var longSamples = sLong["captured_from_too_long_samples"]!.AsArray();
+            var longCapOk = rLong.MapEntries == 1 && SkipCount(sLong, "from_too_long") == 2
+                && StatInt(sLong, "from_too_long_observed_keys", "capture") == 1
+                && StatInt(sLong, "from_too_long_observed_events", "capture") == 2
+                && longSamples.Count == 1
+                && longSamples[0]!["text"]!.GetValue<string>() == new string('L', 80) + "…"
+                && longSamples[0]!["utf8_bytes"]!.GetValue<int>() == 128
+                && longSamples[0]!["captured_count"]!.GetValue<int>() == 2;
+            Check("Godot 原生桥 project→map：capture观察到的from_too_long长键计数/事件/有界样例", longCapOk,
+                $"entries={rLong.MapEntries} skipLong={SkipCount(sLong, "from_too_long")} obsKeys={StatInt(sLong, "from_too_long_observed_keys", "capture")} obsEvents={StatInt(sLong, "from_too_long_observed_events", "capture")} samples={longSamples.Count}");
+
             // 3b) capture 排序超过 64 槽：频次降序 + 同频首现序稳定；只选已观察键；omitted/覆盖统计与截断顺序。
             var segsBig = new List<JsonObject>();
             for (var i = 0; i < 73; i++) segsBig.Add(MapSeg($"K{i:00}", $"T{i:00}"));

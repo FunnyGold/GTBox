@@ -205,6 +205,7 @@ public static class GodotNativeMap
         foreach (var key in conflictKeys) conflictSegments += groups[key].Count;
 
         var safe = new List<Candidate>();
+        var longKeys = new List<(string Key, int Count)>();
         int duplicateKeys = 0, duplicateOccurrences = 0;
         foreach (var key in groupOrder)
         {
@@ -212,7 +213,12 @@ public static class GodotNativeMap
             if (conflictKeys.Contains(key)) { Skip("conflicting_translation_key", g.Count, key); continue; }
             if (g.Count > 1) { duplicateKeys++; duplicateOccurrences += g.Count - 1; }
                     var problem = WireProblem(key, g.Translated, escapeLineBreaks);
-            if (problem is not null) { Skip(problem, g.Count, problem == "to_too_long" ? g.Translated : key); continue; }
+            if (problem is not null)
+            {
+                if (problem == "from_too_long") longKeys.Add((key, g.Count));
+                Skip(problem, g.Count, problem == "to_too_long" ? g.Translated : key);
+                continue;
+            }
             safe.Add(new Candidate { Key = key, Group = g, FirstIndex = g.FirstIndex });
         }
 
@@ -235,6 +241,19 @@ public static class GodotNativeMap
                 }
                 catch (JsonException) { }
             }
+        }
+
+        var observedLongKeys = longKeys.Where(x => observed.ContainsKey(x.Key)).ToList();
+        var capturedLongSamples = new JsonArray();
+        foreach (var item in observedLongKeys.Take(MaxSkipSamplesPerReason))
+        {
+            var preview = item.Key.Length > MaxSkipSampleChars ? item.Key[..MaxSkipSampleChars] + "…" : item.Key;
+            capturedLongSamples.Add(new JsonObject
+            {
+                ["text"] = preview,
+                ["utf8_bytes"] = Encoding.UTF8.GetByteCount(item.Key),
+                ["captured_count"] = observed[item.Key],
+            });
         }
 
         List<Candidate> selected;
@@ -313,6 +332,8 @@ public static class GodotNativeMap
             ["matched_project_captured_events_before_cap"] = observedMatchedEvents,
             ["selected_keys_observed_events"] = selectedEvents,
             ["selected_unique_event_coverage"] = observedEvents == 0 ? 0.0 : (double)selectedEvents / observedEvents,
+            ["from_too_long_observed_keys"] = observedLongKeys.Count,
+            ["from_too_long_observed_events"] = observedLongKeys.Sum(x => observed[x.Key]),
         };
 
         var stats = new JsonObject
@@ -349,6 +370,7 @@ public static class GodotNativeMap
             ["raw_preserved_selected_keys"] = selected.Count(c => c.Group.RawPreserved),
             ["skipped_reason_counts"] = skipObj,
             ["skipped_samples"] = skipSamplesObj,
+            ["captured_from_too_long_samples"] = capturedLongSamples,
             ["capture"] = captureObj,
             ["selected"] = selectedArr,
             ["wire_limits"] = new JsonObject
