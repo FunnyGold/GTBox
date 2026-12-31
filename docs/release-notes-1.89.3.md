@@ -21,4 +21,4 @@
 
 ## 边界
 - 仅 Dispose 调用顺序/日志优化；探针 DLL/Ruby aliases 仍驻留至游戏退出；不提供热卸载；无 G1 命名管道统一审计；HMAC 无 nonce/重放绑定。
-- 仅本地构建/安装/验证；未 Release/tag/签名；1.89.3 未 push（下一节点 Round295 再按节奏处理）。
+- 仅本地构建/安装/验证；未 Release/tag/签名；1.89.3 已随 Round295 推送至 GitHub main（`5413afb9..c4e1b2f6`；远端 main `c4e1b2f65112b01007563cc30dda92e7771f1d2d`）；未 Release/tag/签名。
