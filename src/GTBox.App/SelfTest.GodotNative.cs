@@ -13,7 +13,7 @@ public static partial class SelfTest
         try
         {
             var expectedIds = new[] { "godot_4_6_0_x64", "godot_4_7_2_mobhent_x64", "godot_4_4_1_goingflat_x64", "godot_4_7_0_justan_x64" };
-            var expectedHooks = new[] { 4, 1, 4, 1 };
+            var expectedHooks = new[] { 4, 4, 4, 4 };
             var buckets = GodotNativeBuckets.All;
             var tableOk = buckets.Count == 4
                 && expectedIds.All(id => buckets.Any(b => b.Id == id))
@@ -22,8 +22,21 @@ public static partial class SelfTest
                 && buckets.All(b => b.Hooks.All(h => h.StolenLength == h.ExpectedHex.Length / 2 && h.Rva > 0))
                 && buckets.Single(b => b.Id == "godot_4_7_0_justan_x64").NeedsEarlyInject
                 && buckets.Where(b => b.Id != "godot_4_7_0_justan_x64").All(b => !b.NeedsEarlyInject);
-            Check("Godot 原生桥桶表：4 精确桶 id/64hex SHA/大小/钩子数(4,1,4,1)/搬迁长度=入口字节长度/仅 Justan early",
+            Check("Godot 原生桥桶表：4 精确桶 id/64hex SHA/大小/钩子数(4,4,4,4)/搬迁长度=入口字节长度/仅 Justan early",
                 tableOk, string.Join(",", buckets.Select(b => b.Id + ":" + b.Hooks.Count)));
+
+            var justan = buckets.Single(b => b.Id == "godot_4_7_0_justan_x64");
+            var mobhent = buckets.Single(b => b.Id == "godot_4_7_2_mobhent_x64");
+            bool Has(GodotNativeBucket b, string name, uint rva, int stolen, string hex)
+                => b.Hooks.Any(h => h.Name == name && h.Rva == rva && h.StolenLength == stolen && h.ExpectedHex == hex);
+            var rt47Ok = Has(justan, "RichTextLabel::add_text", 0x1965880, 19, "4157415641554154555756534881ecd8000000")
+                && Has(justan, "RichTextLabel::append_text", 0x19664D0, 19, "4157415641554154555756534881ecf8020000")
+                && Has(justan, "RichTextLabel::set_text", 0x1970470, 16, "4883ec384989d1488b124989c84885d2")
+                && Has(mobhent, "RichTextLabel::add_text", 0x1969900, 19, "4157415641554154555756534881ecd8000000")
+                && Has(mobhent, "RichTextLabel::append_text", 0x196A550, 19, "4157415641554154555756534881ecf8020000")
+                && Has(mobhent, "RichTextLabel::set_text", 0x1974550, 16, "4883ec384989d1488b124989c84885d2");
+            Check("Godot 原生桥 4.7.x RichTextLabel：Justan/Mobhent add/append/set 入口字节与 stolen(19/19/16)",
+                rt47Ok, $"justan={justan.Hooks.Count} mobhent={mobhent.Hooks.Count}");
 
             var secs = new List<GodotNativeBuckets.PeSection>
             {

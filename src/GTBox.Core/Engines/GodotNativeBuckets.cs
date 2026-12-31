@@ -85,6 +85,9 @@ public static class GodotNativeBuckets
             FileSize = 477538104, ImageSize = 110854144, NeedsEarlyInject = false,
             Hooks = new[]
             {
+                new GodotNativeHook { Name = "RichTextLabel::add_text", Rva = 0x1969900, StolenLength = 19, ExpectedHex = "4157415641554154555756534881ecd8000000" },
+                new GodotNativeHook { Name = "RichTextLabel::append_text", Rva = 0x196A550, StolenLength = 19, ExpectedHex = "4157415641554154555756534881ecf8020000" },
+                new GodotNativeHook { Name = "RichTextLabel::set_text", Rva = 0x1974550, StolenLength = 16, ExpectedHex = "4883ec384989d1488b124989c84885d2" },
                 new GodotNativeHook { Name = "Label::set_text", Rva = 0x18911D0, StolenLength = 14, ExpectedHex = "415741565756534883ec404889cb" },
             }
         },
@@ -108,6 +111,9 @@ public static class GodotNativeBuckets
             FileSize = 109387776, ImageSize = 110964736, NeedsEarlyInject = true,
             Hooks = new[]
             {
+                new GodotNativeHook { Name = "RichTextLabel::add_text", Rva = 0x1965880, StolenLength = 19, ExpectedHex = "4157415641554154555756534881ecd8000000" },
+                new GodotNativeHook { Name = "RichTextLabel::append_text", Rva = 0x19664D0, StolenLength = 19, ExpectedHex = "4157415641554154555756534881ecf8020000" },
+                new GodotNativeHook { Name = "RichTextLabel::set_text", Rva = 0x1970470, StolenLength = 16, ExpectedHex = "4883ec384989d1488b124989c84885d2" },
                 new GodotNativeHook { Name = "Label::set_text", Rva = 0x188D1C0, StolenLength = 14, ExpectedHex = "415741565756534883ec404889cb" },
             }
         },

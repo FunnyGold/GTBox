@@ -25,7 +25,11 @@ BUCKETS = [
         "file_size": 477538104, "image_size": 110854144,
         "hooks": [
             # 绑定锚点: Label::_bind_methods RVA0x188c0a0; lea function ptr at0x188c457; lea "set_text" RVA0x5358042 at0x188c4aa。
-            # 4.7.2 RichTextLabel 采用闭包/helper 绑定，不是直接成员指针，本桶仅验证并安装 Label::set_text。
+            # Round310：RichTextLabel 绑定 LEA 0x141940ba9/0x141940bd3/0x141943f7a → 0x1969900/0x1974550/0x196a550，均 .pdata 函数起点。
+            # 4.7.2 add/append stolen19，set_text 4.7 ABI 变化 stolen16（0x38 栈帧）。
+            ("RichTextLabel::add_text", 0x1969900, 19, "4157415641554154555756534881ecd8000000"),
+            ("RichTextLabel::append_text", 0x196A550, 19, "4157415641554154555756534881ecf8020000"),
+            ("RichTextLabel::set_text", 0x1974550, 16, "4883ec384989d1488b124989c84885d2"),
             ("Label::set_text", 0x18911D0, 14, "415741565756534883ec404889cb"),
         ],
     },
@@ -47,6 +51,11 @@ BUCKETS = [
         "hooks": [
             # JustanNPC独立定位（非4.7.2偏移）：Label::_bind_methods RVA0x18880a0; lea成员指针0x1888457 ->0x188d1c0; "set_text" at0x18884aa。
             # 入口前14B push r15,r14,rdi,rsi,rbx; sub rsp,40; mov rbx,rcx；text成员偏移 this+0x860，现代CowData布局。
+            # Round310：RichTextLabel 绑定 LEA 0x14193cba9/0x14193cbd3/0x14193ff7a → 0x1965880/0x1970470/0x19664d0，均 .pdata 函数起点。
+            # 4.7.0 add/append stolen19，set_text 4.7 ABI 变化 stolen16（0x38 栈帧）。
+            ("RichTextLabel::add_text", 0x1965880, 19, "4157415641554154555756534881ecd8000000"),
+            ("RichTextLabel::append_text", 0x19664D0, 19, "4157415641554154555756534881ecf8020000"),
+            ("RichTextLabel::set_text", 0x1970470, 16, "4883ec384989d1488b124989c84885d2"),
             ("Label::set_text", 0x188D1C0, 14, "415741565756534883ec404889cb"),
         ],
     },
