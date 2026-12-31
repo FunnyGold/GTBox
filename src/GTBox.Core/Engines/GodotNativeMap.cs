@@ -84,6 +84,10 @@ public static class GodotNativeMap
         return null;
     }
 
+    /// <summary>map 行式解析会 trim 边缘空白；raw 保留键若首尾含 ASCII 空白，需要写入精确解析标记。</summary>
+    private static bool HasEdgeAsciiWhitespace(string s) =>
+        s.Length > 0 && (s[0] == ' ' || s[0] == '\t' || s[^1] == ' ' || s[^1] == '\t');
+
     /// <summary>生成 map 文本与统计；project 只读、capture 可选（只统计 event=="text_captured" 的非空 raw text）。</summary>
     public static GodotNativeMapResult Generate(string projectPath, string? capturePath = null, bool preserveRawKeys = false)
     {
@@ -245,7 +249,9 @@ public static class GodotNativeMap
         }
         var omitted = (capturePath is not null ? observedMatchedDistinct : safe.Count) - selected.Count;
 
+        var exactWhitespace = selected.Any(c => HasEdgeAsciiWhitespace(c.Key));
         var sb = new StringBuilder();
+        if (exactWhitespace) sb.Append("# gtbox-map-exact=1\n");
         var selectedArr = new JsonArray();
         foreach (var c in selected)
         {
@@ -313,6 +319,7 @@ public static class GodotNativeMap
             ["map_entries"] = selected.Count,
             ["omitted_due_to_bridge_cap"] = omitted,
             ["preserve_raw_keys"] = preserveRawKeys,
+            ["exact_whitespace_marker"] = exactWhitespace,
             ["raw_preserved_eligible_keys"] = safe.Count(c => c.Group.RawPreserved),
             ["raw_preserved_selected_keys"] = selected.Count(c => c.Group.RawPreserved),
             ["skipped_reason_counts"] = skipObj,

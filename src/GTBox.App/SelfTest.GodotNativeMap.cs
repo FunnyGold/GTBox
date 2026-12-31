@@ -139,7 +139,8 @@ public static partial class SelfTest
                 && sRawOff["selected"]!.AsArray().All(x => !x!["raw_preserved"]!.GetValue<bool>());
             var rawOk = rawOff.MapText == "Start=>开始\nOk=>好\n" && rawOff.MapEntries == 2
                 && SkipCount(sRawOff, "normalization_not_wire_exact") == 6 && rawOff.StatsJson.Contains("\"preserve_raw_keys\": false", StringComparison.Ordinal)
-                && rawOn.MapEntries == 5 && rawOnLines.Length == 5
+                && rawOn.MapEntries == 5 && rawOnLines.Length == 6
+                && rawOnLines[0] == "# gtbox-map-exact=1"
                 && rawOn.MapText.Contains("Skipping…=>跳过…", StringComparison.Ordinal)
                 && rawOn.MapText.Contains("Start =>开始空格", StringComparison.Ordinal)
                 && rawOn.MapText.Contains("FullＡ=>全角", StringComparison.Ordinal)
@@ -151,9 +152,11 @@ public static partial class SelfTest
                 && StatInt(sRawOn, "conflicting_translation_keys") == 1 && SkipCount(sRawOn, "normalization_not_wire_exact") == 0
                 && SkipCount(sRawOn, "control_char_or_newline") == 1 && SkipCount(sRawOn, "from_too_long") == 1
                 && rawSelectedFlagsOk
-                && rawOn.StatsJson.Contains("\"preserve_raw_keys\": true", StringComparison.Ordinal);
+                && rawOn.StatsJson.Contains("\"preserve_raw_keys\": true", StringComparison.Ordinal)
+                && rawOn.StatsJson.Contains("\"exact_whitespace_marker\": true", StringComparison.Ordinal)
+                && rawOff.StatsJson.Contains("\"exact_whitespace_marker\": false", StringComparison.Ordinal);
             Check("Godot 原生桥 project→map：--preserve-raw-keys 默认OFF/开启保留raw键且冲突控制符超长仍拒", rawOk,
-                $"off_entries={rawOff.MapEntries} on_entries={rawOn.MapEntries} on_lines={rawOnLines.Length} rawPreservedEligible={sRawOn["raw_preserved_eligible_keys"]} rawSelectedFlags={rawSelectedFlagsOk}");
+                $"off_entries={rawOff.MapEntries} on_entries={rawOn.MapEntries} on_lines={rawOnLines.Length} rawPreservedEligible={sRawOn["raw_preserved_eligible_keys"]} rawSelectedFlags={rawSelectedFlagsOk} exactMarker={rawOnLines[0] == "# gtbox-map-exact=1"}");
 
             // 2) 64 槽 + 127/255 字节边界 + 溢出拒绝 + 项目顺序截断。
             var a127 = new string('A', 127);

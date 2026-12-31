@@ -85,6 +85,8 @@ static std::string trim_ascii(const std::string& s) {
 }
 
 // 本地 UTF-8 映射文件：每行 "原文=>译文"，# 开始为注释，空行忽略；最多 GTBOX_MAP_MAX 条。
+// 可选首行 "# gtbox-map-exact=1"：精确空白模式，后续条目不再 trim key/to 两侧 ASCII 空白
+// （供 --preserve-raw-keys 的尾/首空格 raw 键使用）；无标记文件保持原有宽松解析。
 static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::wstring, std::wstring>>& maps) {
     HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (f == INVALID_HANDLE_VALUE) { std::fwprintf(stderr, L"无法读取映射文件 %s: %lu\n", path.c_str(), GetLastError()); return false; }
@@ -93,6 +95,10 @@ static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::w
     BOOL ok = ReadFile(f, data.data(), (DWORD)data.size(), &rd, nullptr); CloseHandle(f);
     if (!ok || rd != data.size()) { std::fwprintf(stderr, L"读取映射文件失败\n"); return false; }
     if (data.size() >= 3 && (unsigned char)data[0] == 0xEF && (unsigned char)data[1] == 0xBB && (unsigned char)data[2] == 0xBF) data.erase(0, 3);
+    size_t first_nl = data.find('\n');
+    std::string first_line = data.substr(0, first_nl == std::string::npos ? data.size() : first_nl);
+    if (!first_line.empty() && first_line.back() == '\r') first_line.pop_back();
+    const bool exact_mode = (first_line == "# gtbox-map-exact=1");
     size_t pos = 0; int line_no = 0;
     while (pos <= data.size()) {
         size_t nl = data.find('\n', pos); std::string line = data.substr(pos, nl == std::string::npos ? std::string::npos : nl - pos); ++line_no;
@@ -100,11 +106,12 @@ static bool load_map_file(const std::wstring& path, std::vector<std::pair<std::w
         for (unsigned char ch : line) {
             if (ch < 0x20 || ch == 0x7f) { std::fwprintf(stderr, L"映射文件第 %d 行包含控制字符\n", line_no); return false; }
         }
-        line = trim_ascii(line);
+        if (!exact_mode) line = trim_ascii(line);
         if (!line.empty() && line[0] != '#') {
             size_t at = line.find("=>");
             if (at == std::string::npos) { std::fwprintf(stderr, L"映射文件第 %d 行缺少 =>\n", line_no); return false; }
-            std::string a = trim_ascii(line.substr(0, at)), b = trim_ascii(line.substr(at + 2));
+            std::string a = exact_mode ? line.substr(0, at) : trim_ascii(line.substr(0, at));
+            std::string b = exact_mode ? line.substr(at + 2) : trim_ascii(line.substr(at + 2));
             std::wstring wa, wb;
             if (a.empty() || b.empty() || !utf8_to_wide(a, wa) || !utf8_to_wide(b, wb)) { std::fwprintf(stderr, L"映射文件第 %d 行 UTF-8/内容无效\n", line_no); return false; }
             if (maps.size() >= GTBOX_MAP_MAX) { std::fwprintf(stderr, L"映射总数超过 %u\n", GTBOX_MAP_MAX); return false; }

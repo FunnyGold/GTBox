@@ -77,11 +77,13 @@ public static class GodotNativeSession
                 if (c != '\n' && (c < 0x20 || c == 0x7f)) return "map file contains control character";
             }
             var normalized = text.Replace("\r\n", "\n");
+            var lines = normalized.Split('\n');
+            var exactWhitespace = lines.Length > 0 && lines[0] == "# gtbox-map-exact=1";
             var seen = new HashSet<string>(StringComparer.Ordinal);
             var mappings = 0;
-            foreach (var raw in normalized.Split('\n'))
+            foreach (var raw in lines)
             {
-                var line = raw.Trim(' ');
+                var line = exactWhitespace ? raw : raw.Trim(' ');
                 if (line.Length == 0) continue;
                 if (line[0] == '#')
                 {
@@ -91,8 +93,8 @@ public static class GodotNativeSession
                 var at = line.IndexOf("=>", StringComparison.Ordinal);
                 if (at < 0) return "map line missing =>";
                 if (line.IndexOf("=>", at + 2, StringComparison.Ordinal) >= 0) return "map line contains nested =>";
-                var from = line.Substring(0, at).Trim(' ');
-                var to = line.Substring(at + 2).Trim(' ');
+                var from = exactWhitespace ? line.Substring(0, at) : line.Substring(0, at).Trim(' ');
+                var to = exactWhitespace ? line.Substring(at + 2) : line.Substring(at + 2).Trim(' ');
                 if (from.Length == 0 || to.Length == 0) return "map line has empty from or to";
                 if (from[0] == '#') return "map key starts with #";
                 if (Encoding.UTF8.GetByteCount(from) > 127) return "map from too long";

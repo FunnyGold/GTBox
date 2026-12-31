@@ -115,6 +115,11 @@ public static partial class SelfTest
                 && emptyTo is not null && emptyFrom is not null && crlf is null;
             Check("Godot 原生桥启动 map 预检：重复key/嵌套=>/#key/超64/超长/缺分隔/TAB/NUL/空from-to拒绝，CRLF合法行通过",
                 semanticsOk, $"duplicate={duplicate} nested={nested} hash={hashKey} many={tooMany} fromLong={fromLong} toLong={toLong} noSep={noSep} tab={tab} nul={nul} emptyTo={emptyTo} emptyFrom={emptyFrom} crlf={crlf ?? "ok"}");
+            var exactSpaces = Bad("exact-spaces.map", "# gtbox-map-exact=1\nStart=>开始\nStart =>开始空格\n");
+            var unmarkedSpaces = Bad("unmarked-spaces.map", "Start=>开始\nStart =>开始空格\n");
+            Check("Godot 原生桥启动 map 预检：# gtbox-map-exact=1 允许 Start/Start 尾空格共存，无标记仍拒绝重复",
+                exactSpaces is null && unmarkedSpaces is not null,
+                $"exact={exactSpaces ?? "ok"} unmarked={unmarkedSpaces}");
             try { Directory.Delete(dir, true); } catch { }
         }
         catch (Exception ex)

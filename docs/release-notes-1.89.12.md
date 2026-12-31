@@ -1,0 +1,18 @@
+# GTBox 1.89.12 发布说明（Round323，本地，未推送/未 Release/未签名）
+
+日期：2026-12-31
+性质：**T5-D 2.1 修复 `--preserve-raw-keys` 的尾/首空格 raw 键在 map 传输解析中被 trim 吞掉/误判重复的问题**——C# 生成器在需要时输出 `# gtbox-map-exact=1`，新 injector 与 C# 预检识别标记并保留 key/to 的 ASCII 边缘空格；无标记文件保持原宽松解析。
+
+## 变更（1.89.12）
+- `GodotNativeMap`：
+  - 选中 key 首尾含 ASCII 空格/tab 时，map 首行输出 `# gtbox-map-exact=1`（仅此时输出；无边缘空白键的 map 与 1.89.11 逐字节一致）；stats 新增 `exact_whitespace_marker`。
+  - `Start` 与 `Start ` 可同时选中并分别输出（raw 精确匹配）；既有冲突/线缆规则与 `raw_preserved` 标记保持。
+- `GodotNativeSession.StartupMapFileProblem`：首行标记时对后续行/from/to 不做 trim（`Start`/`Start ` 不再误判 duplicate）；无标记保持原宽松解析与所有拒绝规则。
+- `experimental/godot_bridge/src/injector.cpp`：`load_map_file` 识别首行标记后，对同文件条目不做 key/to 两侧 ASCII 空白 trim；无标记文件仍原有 trim。重建 `out/gtbox_inject64.exe`：422,912B SHA `CF3AB8E8FEA1D9F562A047F6CBFCCB0A0A9E858781AE7233F94C7653104A937F`；DLL 仍 `B7C37CA4…046A`（30,720B）、host_stub 仍 `E8900DB4…535E`（9,216B），未改。
+- 自测：`exact_whitespace_marker=True`/ON map 6 行（首行标记）+ 5 条条目；`StartupMapFileProblem` 精确标记允许 `Start`/`Start ` 共存、无标记仍 `duplicate map key`。
+- 版本六文件升 **1.89.12**；README 发布说明链接更新；experimental README 增加 marker 说明。
+
+## 验证
+- Debug **1808/1808**（两条相关新断言 PASS）。
+- H 1.89.12 / H 自测 **1807/1807**、发布物与真机结果见本轮证据（待发布后补全）。
+- 边界：仅 ASCII 边缘空格；多行/CRLF 与 >127B 仍未支持；旧 injector 不识别标记（会对带标记且含 `Start`/`Start ` 的 map 报重复/裁剪，需配套新 injector）。未推送/未 Release/未签名。
