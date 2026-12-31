@@ -19,6 +19,8 @@
 
 - H 1.89.0 追加（Round280，Mobhent 4.7.2 隔离副本，APPDATA 重定向）：`godotscript --launch --overlay-text "GTBox 1.89.0 Mobhent 4.7.2 中文𠮷😀" --fallback-all` → **exit0**、marker 成功、override 自动删除、PID 26076、标题 `Mobhent`；runtime `initialize`/`font built fallbacks=2`/`overlay_added text_len=31`/`font_fallback_patched=12`/`frames=90 current_scene=Phone`；OCR 读到叠加层 `GTBox1.89.0Mobhent4.7.2中文吉@`（空格/𠮷/emoji 为 OCR 变体）与既有 18+ 门槛文本；无残留。已有非 GTBox `override.cfg` 哨兵测试：CLI **exit1** 拒绝覆盖、哨兵 SHA-256 不变、提示“游戏目录已有非 GTBox 的 override.cfg，为避免覆盖未写入”。详见 `docs/evidence/round375-t5e-mobhent-launch-1.89.0-2026-12-31.md`。
 
+- H 1.89.0 追加（Round282，Mobhent 4.7.2 text-map）：`--dump-labels` 抓到 28 个精确 key（含 `I am 18 or older — continue`、`Exit` 与三段 18+ 声明）；`--launch --no-overlay --text-map(5条) --fallback-all` → **exit0**、PID 28000、override 自动删除；runtime `labels_dumped=28` / `text_map_replaced=5` / `font_fallback_patched=12` / `frames=90 current_scene=Phone`；OCR 读到完整中文声明、“我已年满18周岁—继续”“退出游戏”（`𠮷`/emoji 被 OCR 识别为“吉/巴”变体）。详见 `docs/evidence/round377-t5e-mobhent-textmap-1.89.0-2026-12-31.md`。
+
 ## 边界
 - 属脚本/配置分支（`override.cfg [autoload]` + 外部 GDScript），**不是原生注入/字体 hook**，不计入注入验收；4.7.0/4.7.2 的产品 `--launch` 真机均已通过（Justan 4.7.0 `--text-map --fallback-all`；Mobhent 4.7.2 `--overlay-text --fallback-all`，见 Round280 证据）；未测试所有 4.7.x 补丁版本（只支持 4.x minor 7，未知补丁不保证）。
 - 字体 fallback 仍依赖系统中文字体（msyh/SimHei/Noto CJK 等）+ seguiemj/simsunb，不打包 Windows 商业字体；A2 严格 A/B 仅证明追加 fallback 修复缺字，增补平面/emoji 最终像素未裁剪人工确认。
