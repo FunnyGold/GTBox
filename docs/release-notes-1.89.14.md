@@ -12,5 +12,7 @@
 - 版本六文件升 **1.89.14**；README 发布说明链接更新。
 
 ## 验证
-- Debug **1811/1811**（新断言 PASS）；H 自测、发布/真实项目验证待发布后补全。
+- Debug **1811/1811**、H 自测 **1810/1810**（新断言 PASS）。
+- 发布/H：commit `ff210578…` sourceTreeClean=true；zip 113,023,061B SHA `CCEE0E5E8814F9FCEDDF31E42AF3E74078E02AC3EB6CE0B69C478117B6E50FAC`；setup 100,682,515B SHA `96ECB948A2D2F035328FB5F45E682FE0F3FF8B58C622FF471576A74631175F08`；H `1.89.14+ff210578…`。
+- H CLI 离线：三真实项目 from_too_long 11/476/160，observed_keys/events 均0、samples=[]；受控夹具 observed_keys=1/events=2/sample 128B 出现2次。
 - 边界：仅诊断统计，未实现 >127B wire 扩展（Phase2 D D1 仍按设计暂缓）；未启动/未注入/未做作弊 UI 验收；未推送/未 Release/未签名。
