@@ -155,6 +155,42 @@ public static partial class SelfTest
             Check("Godot 原生桥 project→map：capture 频次排序/坏行容忍/覆盖统计", capRankOk,
                 $"mode={r3.SelectionMode} text={r3.MapText.Replace("\n", "|")}");
 
+            // 3b) capture 排序超过 64 槽：频次降序 + 同频首现序稳定；只选已观察键；omitted/覆盖统计与截断顺序。
+            var segsBig = new List<JsonObject>();
+            for (var i = 0; i < 73; i++) segsBig.Add(MapSeg($"K{i:00}", $"T{i:00}"));
+            WriteMapProject(project, segsBig);
+            var bigCapture = Path.Combine(root, "baseline-big.jsonl");
+            var bigRows = new StringBuilder();
+            for (var i = 0; i < 60; i++) bigRows.Append("{\"event\":\"text_captured\",\"text\":\"K").Append(i.ToString("00")).Append("\"}\n");
+            for (var i = 60; i < 70; i++)
+                for (var n = 0; n < 3; n++) bigRows.Append("{\"event\":\"text_captured\",\"text\":\"K").Append(i.ToString("00")).Append("\"}\n");
+            for (var n = 0; n < 10; n++) bigRows.Append("{\"event\":\"text_captured\",\"text\":\"UNKNOWN\"}\n");
+            File.WriteAllText(bigCapture, bigRows.ToString(), new UTF8Encoding(false));
+            var rBig = GodotNativeMap.Generate(project, bigCapture);
+            var sBig = ParseStats(rBig);
+            var linesBig = rBig.MapText.TrimEnd('\n').Split('\n');
+            var selBig = sBig["selected"]!.AsArray();
+            var bigCapOk = linesBig.Length == 64
+                && linesBig[0] == "K60=>T60" && linesBig[9] == "K69=>T69"
+                && linesBig[10] == "K00=>T00" && linesBig[63] == "K53=>T53"
+                && !rBig.MapText.Contains("K54=>", StringComparison.Ordinal) && !rBig.MapText.Contains("K59=>", StringComparison.Ordinal)
+                && !rBig.MapText.Contains("K70=>", StringComparison.Ordinal) && !rBig.MapText.Contains("UNKNOWN=>", StringComparison.Ordinal)
+                && rBig.SelectionMode == "observed_capture_ranked" && rBig.MapEntries == 64 && rBig.EligibleUniqueKeys == 73 && rBig.OmittedDueToBridgeCap == 6
+                && StatInt(sBig, "omitted_due_to_bridge_cap") == 6 && StatInt(sBig, "map_entries") == 64 && StatInt(sBig, "eligible_unique_keys") == 73
+                && StatInt(sBig, "distinct_nonempty_captured_texts", "capture") == 71
+                && StatInt(sBig, "captured_event_count", "capture") == 100
+                && StatInt(sBig, "matched_project_distinct_keys", "capture") == 70
+                && StatInt(sBig, "matched_project_captured_events_before_cap", "capture") == 90
+                && StatInt(sBig, "selected_keys_observed_events", "capture") == 84
+                && Math.Abs(sBig["capture"]!["selected_unique_event_coverage"]!.GetValue<double>() - 0.84) < 1e-9
+                && selBig.Count == 64
+                && selBig[0]!["key"]!.GetValue<string>() == "K60" && selBig[0]!["observed_captured_count"]!.GetValue<int>() == 3
+                && selBig[9]!["key"]!.GetValue<string>() == "K69" && selBig[9]!["observed_captured_count"]!.GetValue<int>() == 3
+                && selBig[10]!["key"]!.GetValue<string>() == "K00" && selBig[10]!["observed_captured_count"]!.GetValue<int>() == 1
+                && selBig[63]!["key"]!.GetValue<string>() == "K53" && selBig[63]!["observed_captured_count"]!.GetValue<int>() == 1;
+            Check("Godot 原生桥 project→map：capture >64槽频次降序/首现序稳定/只选已观察键/omitted与覆盖统计", bigCapOk,
+                $"entries={rBig.MapEntries} eligible={rBig.EligibleUniqueKeys} omitted={rBig.OmittedDueToBridgeCap} first={linesBig[0]} last={linesBig[^1]} sel={selBig.Count}");
+
             // 4) Excluded/Failed 在分组前排除：残留译文不生成冲突/不入 map。
             WriteMapProject(project, new[]
             {
