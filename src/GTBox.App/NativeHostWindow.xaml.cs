@@ -357,6 +357,7 @@ public partial class NativeHostWindow : Window
                     if (darkStreak >= 5)
                     {
                         LogRgss($"注入桥：注入后画面连续近黑（luma={lumaWatch:F1}，streak={darkStreak}，连续5秒），中止 Ruby 执行并回滚注入客户端（重启游戏可恢复；未写游戏文件）", warn: true);
+                        RgssAudit.Write("watchdog_abort", client.SessionId, "auto:watchdog", result: "aborted", probeVersion: RgssInjectionClient.ProbeVersion, pid: session.Process.Id);
                         return;
                     }
                 }
@@ -588,14 +589,17 @@ public partial class NativeHostWindow : Window
             if (res != 0)
             {
                 LogRgss($"悬浮层修改器：{label} 执行失败（RGSSEval={res}）", warn: true);
+                RgssAudit.Write("action", inject.SessionId, "overlay:modifier:button", action, res, "failed", RgssInjectionClient.ProbeVersion);
                 return (false, $"注入桥执行失败（RGSSEval={res}）");
             }
             LogRgss($"悬浮层修改器：{label} 已执行（悬浮层按钮→RgssInjectionClient.Eval→RGSSEval=0；未写脚本）");
+            RgssAudit.Write("action", inject.SessionId, "overlay:modifier:button", action, 0, "ok", RgssInjectionClient.ProbeVersion);
             return (true, "已执行：" + label);
         }
         catch (Exception ex)
         {
             LogRgss($"悬浮层修改器：{label} 异常：{ex.Message}", warn: true);
+            RgssAudit.Write("action", inject.SessionId, "overlay:modifier:button", action, null, "exception", RgssInjectionClient.ProbeVersion, note: ex.Message);
             return (false, "注入桥执行异常：" + ex.Message);
         }
         finally { _rgssModifierBusy = false; }

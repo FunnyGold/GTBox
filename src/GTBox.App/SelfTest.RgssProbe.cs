@@ -1,5 +1,6 @@
 using System.IO;
 using System.Reflection;
+using GTBox.Core;
 
 namespace GTBox.App;
 
@@ -42,5 +43,37 @@ public static partial class SelfTest
         {
             Check("RGSS探针自测不崩", false, ex.GetType().Name + ": " + ex.Message);
         }
+    }
+
+    /// <summary>T2 Stage 1：bridge-audit.jsonl 字段与无敏感字段断言（纯序列化，不写文件/不依赖真实进程）。</summary>
+    private static void TestRgssAudit()
+    {
+        var ok = false;
+        var detail = "";
+        try
+        {
+            var line = RgssAudit.BuildLine("action", "0123456789abcdef", "overlay:modifier:button",
+                action: "gold_add_10000", evalRc: 0, result: "ok", probeVersion: "0550fe354f4b", pid: 1234,
+                stateDigest: "deadbeef", note: "n");
+            using var doc = System.Text.Json.JsonDocument.Parse(line);
+            var r = doc.RootElement;
+            ok = r.GetProperty("schema").GetInt32() == 1
+                 && r.GetProperty("family").GetString() == "rgss"
+                 && r.GetProperty("transport").GetString() == "remote-thread-hmac-sha256"
+                 && r.GetProperty("sessionId").GetString() == "0123456789abcdef"
+                 && r.GetProperty("kind").GetString() == "action"
+                 && r.GetProperty("initiator").GetString() == "overlay:modifier:button"
+                 && r.GetProperty("action").GetString() == "gold_add_10000"
+                 && r.GetProperty("evalRc").GetInt32() == 0
+                 && r.GetProperty("result").GetString() == "ok"
+                 && r.GetProperty("probeVersion").GetString() == "0550fe354f4b"
+                 && !line.Contains("sessionKey", StringComparison.Ordinal)
+                 && !line.Contains("\"token\"", StringComparison.Ordinal)
+                 && !line.Contains("\"script\"", StringComparison.Ordinal)
+                 && !line.Contains("\"ruby\"", StringComparison.Ordinal);
+            detail = $"len={line.Length} schema=1 session=0123456789abcdef noSecrets={ok}";
+        }
+        catch (Exception ex) { detail = ex.GetType().Name + ": " + ex.Message; }
+        Check("T2 RGSS审计：bridge-audit JSONL字段schema/family/transport/session/kind/initiator/action/evalRc/result且无密钥/token/脚本正文", ok, detail);
     }
 }

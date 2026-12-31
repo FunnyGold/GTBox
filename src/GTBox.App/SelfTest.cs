@@ -260,6 +260,7 @@ public static partial class SelfTest
             TestG1EarlyInjector();
             TestG1Session();
             TestRgssProbeBuild();
+            TestRgssAudit();
             TestProofread();
             TestElectronI18nRule();
             TestGodotI18nSource();

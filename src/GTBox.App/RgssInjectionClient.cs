@@ -33,6 +33,19 @@ internal sealed class RgssInjectionClient : IDisposable
     private IntPtr _disableAddr;       // 软禁用入口 GTBoxRgssDisable（不远程 FreeLibrary）
     private byte[]? _sessionKey;       // 32B 随机会话密钥（仅宿主与探针内存持有）
     private bool _disposed;
+    private static readonly Lazy<string> ProbeVersionLazy = new(() =>
+    {
+        try
+        {
+            using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("GTBoxRgssProbe32.dll");
+            if (s is null) return "";
+            var bytes = new byte[s.Length];
+            s.ReadExactly(bytes);
+            return Convert.ToHexString(SHA256.HashData(bytes))[..12].ToLowerInvariant();
+        }
+        catch { return ""; }
+    });
+    public static string ProbeVersion => ProbeVersionLazy.Value;
     // 探针只有一个全局脚本缓冲并临时子类化窗口；把远程 Eval 串行化，避免状态轮询/按钮动作/地图hook 并发互踩。
     private readonly object _evalLock = new();
 
@@ -101,6 +114,7 @@ internal sealed class RgssInjectionClient : IDisposable
                         }
                     }
                     finally { CloseHandle(initThread); }
+                    RgssAudit.Write("attach", sid, "auto:attach", result: "ok", probeVersion: ProbeVersion, pid: process.Id);
                     return new RgssInjectionClient(h, (IntPtr)((long)moduleBase + authRunRva), (IntPtr)((long)moduleBase + disableRva), key, sid);
                 }
                 finally
@@ -286,9 +300,15 @@ internal sealed class RgssInjectionClient : IDisposable
                     {
                         uint state = 0;
                         if (GetExitCodeProcess(h, out state) && state != StillActive)
+                        {
                             Log.Info("RGSS 探针软禁用跳过：目标进程已退出（探针随进程消失）");
+                            RgssAudit.Write("disable_skip", SessionId, "auto:dispose", result: "target_exited", probeVersion: ProbeVersion);
+                        }
                         else
+                        {
                             Log.Warn("RGSS 探针软禁用线程创建失败；已关闭客户端句柄（探针可能驻留至游戏退出）");
+                            RgssAudit.Write("disable_fail", SessionId, "auto:dispose", result: "thread_create_failed", probeVersion: ProbeVersion);
+                        }
                     }
                     else
                     {
@@ -300,17 +320,30 @@ internal sealed class RgssInjectionClient : IDisposable
                             {
                                 uint state = 0;
                                 if (GetExitCodeProcess(h, out state) && state != StillActive)
+                                {
                                     Log.Info("RGSS 探针软禁用跳过：目标进程已退出（探针随进程消失）");
+                                    RgssAudit.Write("disable_skip", SessionId, "auto:dispose", result: "target_exited", probeVersion: ProbeVersion);
+                                }
                                 else
+                                {
                                     Log.Warn($"RGSS 探针软禁用未确认完成（timeout/exit=0x{code:X}）；已关闭客户端句柄（探针可能驻留至游戏退出）");
+                                    RgssAudit.Write("disable_fail", SessionId, "auto:dispose", result: "timeout_or_exit", probeVersion: ProbeVersion, note: $"exit=0x{code:X}");
+                                }
                             }
                             else
+                            {
                                 Log.Info("RGSS 探针已软禁用（AuthDisabled/密钥清零；DLL 驻留至游戏退出）");
+                                RgssAudit.Write("disable", SessionId, "auto:dispose", result: "ok", probeVersion: ProbeVersion);
+                            }
                         }
                         finally { CloseHandle(th); }
                     }
                 }
-                catch (Exception ex) { Log.Warn("RGSS 探针软禁用异常：" + ex.Message); }
+                catch (Exception ex)
+                {
+                    Log.Warn("RGSS 探针软禁用异常：" + ex.Message);
+                    RgssAudit.Write("disable_fail", SessionId, "auto:dispose", result: "exception", probeVersion: ProbeVersion, note: ex.Message);
+                }
             }
             try { CloseHandle(h); } catch { }
             _hProcess = IntPtr.Zero;
