@@ -13,4 +13,7 @@
 
 ## 验证（源码提交前）
 - Debug 构建 0 错误；Debug 自测 **1803/1803**（新断言 PASS：entries=64 eligible=73 omitted=6 first=K60=>T60 last=K53=>T53 sel=64）。
-- 发布/H 结果待本轮后续填写。
+- 发布：`publish.ps1 -Version 1.89.6` exit0，commit `de7bee4061c8c9ece73450e90b5cc16860f00524`（sourceTreeClean=True）；zip `dist\GTBox-1.89.6-win-x64.zip` **112,915,877B** SHA-256 `788608A3EE3B7C05BDD84B0659C7E290292AE80B4CC8EB10EEBD52ED0CCB5413`；`build_setup.ps1` exit0，`dist\GTBox-1.89.6-Setup.exe` **100,629,193B** SHA-256 `3061EA13FC9AB29453B7A711177CC8DF3984ECAB5019E268E18E3648DC23C370`。
+- H：静默安装 exit0，`1.89.6+de7bee4061c8c9ece73450e90b5cc16860f00524`；H 自测 **1802/1802**（新断言 PASS）；H GTBox.exe 74,701,160B SHA-256 `1B504C44…CC95`，gtbox-cli.exe 76,555,170B SHA-256 `66643BDC…F9DF`，build-info sourceTreeClean=true。
+- H CLI 只读冒烟 `godotnative --list` exit0，四桶钩子表/探针哈希未变；本轮纯自测/离线 map 生成，**未启动游戏/未注入/未做作弊 UI 验收**；真实 APPDATA 未触碰、无残留。
+- **边界**：未扩大 64 槽容量；未验证真机 capture 超过 64 个匹配键的场景；T5-D 2.1 多行/CRLF/超长与 2.2 RichTextLabel 4.7.x 未触及。完整证据见 `docs/evidence/round405-t5d-64slot-capture-1.89.6-2026-12-31.md`。
