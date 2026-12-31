@@ -25,3 +25,6 @@
 
 ## 后续真机补充（Round312，2026-12-31）
 - Justan 4.7.0 通过真实 UI 点击 Start + 序章推进触发 RichTextLabel 三钩子：`set_text`153/`append_text`69/`add_text`54（RT合计276、非空149/唯一44）；追加 map `(So cold!)=>【中】好冷！` 后 `text_applied RichTextLabel::add_text` 1条（map_index14、length18、【中】好冷！），report captured630/applied15、drop0、三卸载true。Mobhent 4.7.2 仍未触发（基线RT0）。详见 `docs/evidence/round412-t5d-richtext-live-justan-2026-12-31.md`。
+
+## 后续真机补充（Round313，2026-12-31）
+- Mobhent 4.7.2 经 7 轮真实 UI 尝试（年龄门/锁屏/教程Skip/手机CHAT/Notes）RT47 调用仍为 0；静态扫描其 exe 中 RichTextLabel 94 处全为引擎内建（Justan exe 同为 94 处引擎内建，但 Justan PCK 另有 15 处游戏引用）。判定 Mobhent 样本不使用 RichTextLabel，RT 钩子安全休眠；详见 `docs/evidence/round413-t5d-richtext-live-mobhent-2026-12-31.md`。
