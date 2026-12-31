@@ -28,3 +28,8 @@ Break` 控制符、X*128 超长仍拒。
 - 用 r412 run5 真实 Justan capture（含 `…` RT 原文）驱动 `godotnative --map`：原项目不含 RT 文本，ON selected=0；受控项目副本（原项目+8条真实短 `…` 文本）OFF=17条/省略号0，ON=25条/省略号8、raw_preserved_selected=8。
 - Justan 4.7.0 隔离副本 `--run --map-file fixture-on.map`（PID34340）：capture630、applied40（Label35+RT set_text5），5条 RT applied 全为 raw `…` 键（`【中】当然。我坐下…`、`【中】求你了…别逼我…`、`【中】省略号`、`【中】这是你的地址…`、`【中】…好吧。她说得有道理。`）；OCR step24 见中文。OFF 对照（PID40384）applied35、RT0，OCR 仍英文。两者 dropped0、三卸载true、无残留。
 - 边界：受控项目副本仅审计目录测试夹具；`--run-project --preserve-raw-keys` live 全流程未验证；未推送/未 Release/未签名。
+
+## `--run-project --preserve-raw-keys` 端到端真机（Round321，r422；无代码改动）
+- 受控项目副本（983段）+ r412 真实 capture；`--run-project --baseline-capture ... --preserve-raw-keys`：`run-summary.status=ok`、`baseline_mode=reused`；live.map 25条/省略号8（`raw_preserved_selected_keys=8`、`preserve_raw_keys=true`），与 r421 fixture-on.map 逐字节一致；live PID38164、capture630、applied40（Label35+RT set_text5，5条均命中 raw `…` 键并回填中文）、dropped0、三卸载true。
+- OFF 对照：live.map 17条/省略号0；PID39116、capture630、applied35（仅Label，RT0）；dropped0、三卸载true。两次 `run-summary` 均 `live_clean=True`。
+- 边界：baseline 复用 r412 capture（未启动 baseline）；受控项目副本仅审计夹具；未推送/未 Release/未签名。
