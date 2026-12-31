@@ -5,6 +5,7 @@ library GTBoxRgssProbe32;
     GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;  // 一次性建立 HMAC 会话（单参数远程线程友好；Key 指向 32 字节随机会话密钥）
     GTBoxRgssRunAuth(ReqPtr: Pointer): LongInt; stdcall;                  // 认证执行：校验 HMAC-SHA256(script) 后 RGSSEval
     GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;  // 旧入口；AuthInit 成功后禁用（-2013）
+    GTBoxRgssDisable(): LongInt; stdcall;               // 软禁用：清零会话密钥、拒绝后续 Init/RunAuth/Run（-2019/-2013）
     GTBoxAgentProcess(ReqPtr): Integer; stdcall;        // 旧 NativeAgentInjector 文件脚本兼容入口
   通过子类化 Game.exe 窗口 + SendMessageTimeout(WM_APP+77) 保证 RGSSEval 在游戏主线程执行。
   不写 Game.ini、不写 Scripts*.rvdata2、不修改游戏文件。 }
@@ -58,6 +59,7 @@ var
   OldProc: Pointer;
   AuthKey: array[0..31] of Byte;
   AuthReady: Boolean = False;
+  AuthDisabled: Boolean = False;
   AuthEvalCount: LongWord = 0;
   HmacInner: array[0..64 + 32767] of Byte;
   HmacOuter: array[0..95] of Byte;
@@ -216,6 +218,7 @@ end;
 { 一次性建立认证会话：32 字节随机会话密钥；建立后不可被再次 Init 覆盖。 }
 function GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;
 begin
+  if AuthDisabled then begin Result := -2019; Exit; end;
   if AuthReady then begin Result := -2010; Exit; end;
   if Key = nil then begin Result := -2015; Exit; end;
   Move(Key^, AuthKey[0], AUTH_KEY_LEN);
@@ -235,6 +238,7 @@ var
   N, I, Diff: Integer;
   HMod: HMODULE;
 begin
+  if AuthDisabled then begin Result := -2019; Exit; end;
   if not AuthReady then begin Result := -2011; Exit; end;
   if ReqPtr = nil then begin Result := -2016; Exit; end;
   Req := PAuthRequest(ReqPtr);
@@ -261,12 +265,24 @@ var
   HMod: HMODULE;
 begin
   { 认证会话建立后，旧的无认证入口一律拒绝（防止绕过 HMAC）。 }
-  if AuthReady then begin Result := -2013; Exit; end;
+  if AuthDisabled or AuthReady then begin Result := -2013; Exit; end;
   HMod := FindRgssModule;
   if HMod = 0 then begin Result := -1004; Exit; end;
   @Fn := GetProcAddress(HMod, 'RGSSEval');
   if @Fn = nil then begin Result := -1005; Exit; end;
   Result := EvalOnMainThread(Script);
+end;
+
+{ 软禁用：不卸载 DLL；清零会话密钥/中间缓冲并使后续入口一律拒绝。幂等。 }
+function GTBoxRgssDisable(): LongInt; stdcall;
+begin
+  AuthDisabled := True;
+  AuthReady := False;
+  FillChar(AuthKey, SizeOf(AuthKey), 0);
+  FillChar(HmacInner, SizeOf(HmacInner), 0);
+  FillChar(HmacOuter, SizeOf(HmacOuter), 0);
+  AuthEvalCount := 0;
+  Result := 0;
 end;
 
 function GTBoxAgentProcess(ReqPtr: Pointer): Integer; stdcall;
@@ -278,7 +294,7 @@ var
 begin
   Result := 0;
   try
-    if AuthReady then
+    if AuthDisabled or AuthReady then
     begin
       if ReqPtr <> nil then PAgentRequest(ReqPtr)^.Result2 := 100009; // 认证会话已建立：旧文件脚本入口禁用
       Exit;
@@ -322,6 +338,7 @@ end;
 exports
   GTBoxRgssAuthInit,
   GTBoxRgssRunAuth,
+  GTBoxRgssDisable,
   GTBoxRgssRun,
   GTBoxAgentProcess;
 

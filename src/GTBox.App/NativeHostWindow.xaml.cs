@@ -340,7 +340,7 @@ public partial class NativeHostWindow : Window
             try
             {
                 if (_hostClosed || NativeEmbedSession.HasActuallyExited(session.Process, out _) || !ReferenceEquals(_session, session)) return;
-                // 等待 30s，同时每秒采样一次画面亮度；注入后连续 3 次近黑（<15）则中止后续 Ruby 并回滚客户端（探针 DLL 已加载无法安全卸载，但不再执行 Eval）。
+                // 等待 30s，同时每秒采样一次画面亮度；注入后连续 5 次近黑（<15）则中止后续 Ruby 并回滚客户端（Dispose 软禁用探针/清钥/关句柄；不远程 FreeLibrary，DLL 驻留至游戏退出）。
                 var darkStreak = 0; var lumaWatch = -1.0; var waitSw = Stopwatch.StartNew();
                 while (waitSw.ElapsedMilliseconds < 30000)
                 {

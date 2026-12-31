@@ -30,6 +30,7 @@ internal sealed class RgssInjectionClient : IDisposable
 
     private IntPtr _hProcess;
     private IntPtr _exportAddr;        // 认证执行入口 GTBoxRgssRunAuth
+    private IntPtr _disableAddr;       // 软禁用入口 GTBoxRgssDisable（不远程 FreeLibrary）
     private byte[]? _sessionKey;       // 32B 随机会话密钥（仅宿主与探针内存持有）
     private bool _disposed;
     // 探针只有一个全局脚本缓冲并临时子类化窗口；把远程 Eval 串行化，避免状态轮询/按钮动作/地图hook 并发互踩。
@@ -39,10 +40,11 @@ internal sealed class RgssInjectionClient : IDisposable
     public bool AuthEnabled => Loaded;
     public string SessionId { get; } = "";
 
-    private RgssInjectionClient(IntPtr hProcess, IntPtr exportAddr, byte[] sessionKey, string sessionId)
+    private RgssInjectionClient(IntPtr hProcess, IntPtr exportAddr, IntPtr disableAddr, byte[] sessionKey, string sessionId)
     {
         _hProcess = hProcess;
         _exportAddr = exportAddr;
+        _disableAddr = disableAddr;
         _sessionKey = sessionKey;
         SessionId = sessionId;
     }
@@ -78,6 +80,7 @@ internal sealed class RgssInjectionClient : IDisposable
                 // 若认证初始化失败，拒绝回退到未认证旧入口（关闭句柄并返回 null）。
                 var authInitRva = PeExportRva(dllPath, "GTBoxRgssAuthInit");
                 var authRunRva = PeExportRva(dllPath, "GTBoxRgssRunAuth");
+                var disableRva = PeExportRva(dllPath, "GTBoxRgssDisable");
                 var key = RandomNumberGenerator.GetBytes(32);
                 var sid = Convert.ToHexString(RandomNumberGenerator.GetBytes(8)).ToLowerInvariant();
                 IntPtr remoteKey = IntPtr.Zero;
@@ -98,7 +101,7 @@ internal sealed class RgssInjectionClient : IDisposable
                         }
                     }
                     finally { CloseHandle(initThread); }
-                    return new RgssInjectionClient(h, (IntPtr)((long)moduleBase + authRunRva), key, sid);
+                    return new RgssInjectionClient(h, (IntPtr)((long)moduleBase + authRunRva), (IntPtr)((long)moduleBase + disableRva), key, sid);
                 }
                 finally
                 {
@@ -262,12 +265,49 @@ internal sealed class RgssInjectionClient : IDisposable
         throw new InvalidDataException($"导出 {exportName} 未找到: {filePath}");
     }
 
+    /// <summary>
+    /// 关闭注入桥（软卸载边界）：先 best-effort 调用探针 GTBoxRgssDisable（清零探针会话密钥并使后续 Init/RunAuth/Run 一律拒绝），
+    /// 再清零托管会话密钥、关闭句柄。探针 DLL / Ruby aliases 仍驻留到游戏进程退出；不调用远程 FreeLibrary（风险高）。
+    /// </summary>
     public void Dispose()
     {
         if (_disposed) return;
         _disposed = true;
-        if (_hProcess != IntPtr.Zero) { CloseHandle(_hProcess); _hProcess = IntPtr.Zero; }
+        var h = _hProcess;
+        if (h != IntPtr.Zero)
+        {
+            if (_disableAddr != IntPtr.Zero)
+            {
+                try
+                {
+                    var th = CreateRemoteThread(h, IntPtr.Zero, UIntPtr.Zero, _disableAddr, IntPtr.Zero, 0, out _);
+                    if (th == IntPtr.Zero)
+                    {
+                        Log.Warn("RGSS 探针软禁用线程创建失败；已关闭客户端句柄（探针可能驻留至游戏退出）");
+                    }
+                    else
+                    {
+                        try
+                        {
+                            uint code = 0;
+                            if (WaitForSingleObject(th, 2000) != WaitObject0 || !GetExitCodeThread(th, out code) || code != 0)
+                                Log.Warn($"RGSS 探针软禁用未确认完成（timeout/exit=0x{code:X}）；已关闭客户端句柄（探针可能驻留至游戏退出）");
+                        }
+                        finally { CloseHandle(th); }
+                    }
+                }
+                catch (Exception ex) { Log.Warn("RGSS 探针软禁用异常：" + ex.Message); }
+            }
+            try { CloseHandle(h); } catch { }
+            _hProcess = IntPtr.Zero;
+        }
         _exportAddr = IntPtr.Zero;
+        _disableAddr = IntPtr.Zero;
+        if (_sessionKey is not null)
+        {
+            CryptographicOperations.ZeroMemory(_sessionKey);
+            _sessionKey = null;
+        }
     }
 
     [StructLayout(LayoutKind.Sequential)]

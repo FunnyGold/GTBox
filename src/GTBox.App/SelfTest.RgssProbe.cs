@@ -31,10 +31,11 @@ public static partial class SelfTest
                      text.Contains("GTBoxRgssRun", StringComparison.Ordinal) &&
                      text.Contains("GTBoxRgssAuthInit", StringComparison.Ordinal) &&
                      text.Contains("GTBoxRgssRunAuth", StringComparison.Ordinal) &&
+                     text.Contains("GTBoxRgssDisable", StringComparison.Ordinal) &&
                      text.Contains("GTBoxAgentProcess", StringComparison.Ordinal) &&
                      !text.Contains("_archive-20261229", StringComparison.Ordinal) &&
                      !text.Contains("rgss_eval.txt", StringComparison.Ordinal);
-            Check("RGSS探针：内嵌 GTBoxRgssProbe32.dll 存在且含RGSS300/RGSS301双库/双导出/无硬编码路径", ok,
+            Check("RGSS探针：内嵌 GTBoxRgssProbe32.dll 存在且含RGSS300/RGSS301双库/双导出+Disable/无硬编码路径", ok,
                 $"machine=0x{machine:X} size={bytes.Length} rgss300={text.Contains("RGSS300.dll")} rgss301={text.Contains("RGSS301.dll")} archivePath={text.Contains("_archive-20261229")}");
         }
         catch (Exception ex)
