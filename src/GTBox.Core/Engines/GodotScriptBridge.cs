@@ -25,8 +25,8 @@ public static class GodotScriptBridge
     /// <summary>Godot 4.4.x：已实测支持外部 --script（4.4.1）。</summary>
     public static bool IsScriptSupported(int major, int minor) => major == 4 && minor == 4;
 
-    /// <summary>Godot 4.6.x：已实测支持外部 override.cfg [autoload] 指向绝对路径脚本（4.6.3；--script 在该版本被忽略）。</summary>
-    public static bool IsAutoloadSupported(int major, int minor) => major == 4 && minor == 6;
+    /// <summary>Godot 4.6.x/4.7.x：已实测支持外部 override.cfg [autoload] 指向绝对路径脚本（4.6.3；4.7.0/4.7.2 autoload 探针验证）。</summary>
+    public static bool IsAutoloadSupported(int major, int minor) => major == 4 && (minor == 6 || minor == 7);
 
     public static bool IsSupportedVersion(int major, int minor) => IsScriptSupported(major, minor) || IsAutoloadSupported(major, minor);
 
@@ -38,7 +38,7 @@ public static class GodotScriptBridge
         return force ? "script" : null;
     }
 
-    /// <summary>除已实测 4.4.x/4.6.x 外默认拒绝；--force 才允许尝试未验证版本。</summary>
+    /// <summary>除已实测 4.4.x/4.6.x/4.7.x 外默认拒绝；--force 才允许尝试未验证版本。</summary>
     public static bool ShouldRefuseVersion(int major, int minor, bool force) => !force && !IsSupportedVersion(major, minor);
 
     /// <summary>规则热键：F8 保留为面板开关；允许 F1..F7/F9..F12（大小写不敏感）。</summary>
@@ -543,7 +543,7 @@ func _process(_delta):
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             var marker = autoloadMode ? MarkerPath(game).Replace('\\', '/') : null;
             File.WriteAllText(path, BuildBootScript(overlayText, overlay, mainSceneOverride, textMap, labelDumpPath, evalCode, evalTarget, cheatPanel, cheatRules, autoloadMode, marker, fallbackAll, themeFont), new UTF8Encoding(false));
-            return (true, (autoloadMode ? "已生成 Godot 4.6.x autoload 脚本（Node；不写游戏目录/PCK/EXE）：" : "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：") + path);
+            return (true, (autoloadMode ? "已生成 Godot 4.6.x/4.7.x autoload 脚本（Node；不写游戏目录/PCK/EXE）：" : "已生成外部启动脚本（不写游戏目录、不改 PCK/EXE）：") + path);
         }
         catch (Exception ex) { return (false, "生成外部脚本失败：" + ex.Message); }
     }
@@ -599,7 +599,7 @@ func _process(_delta):
         return inner.Length > 0 && !inner.Contains('"') && !inner.Contains('\r') && !inner.Contains('\n');
     }
 
-    /// <summary>Godot 4.6.x：临时写游戏目录 override.cfg [autoload] 指向绝对脚本；等脚本写 marker 后立即删除 override.cfg；原目录若已有 override.cfg 则拒绝覆盖。</summary>
+    /// <summary>Godot 4.6.x/4.7.x：临时写游戏目录 override.cfg [autoload] 指向绝对脚本；等脚本写 marker 后立即删除 override.cfg；原目录若已有 override.cfg 则拒绝覆盖。</summary>
     public static (bool ok, string message) LaunchAutoload(GameEntry game)
     {
         var scriptPath = ScriptPath(game);
@@ -652,7 +652,7 @@ func _process(_delta):
             wrote = false;
             if (!booted)
                 return (false, $"已启动游戏（PID={pi.dwProcessId}），但 60 秒内未见脚本启动 marker；临时 override.cfg 已删除（脚本可能未加载，游戏可能仍在运行，请检查日志/目录）。");
-            return (true, $"已用外部 override.cfg [autoload] 启动 Godot 4.6.x 游戏（不改 PCK/EXE）：{game.ExePath}，PID={pi.dwProcessId}；脚本绝对路径已生效（marker 已出现），临时 override.cfg 已删除" +
+            return (true, $"已用外部 override.cfg [autoload] 启动 Godot 4.6.x/4.7.x 游戏（不改 PCK/EXE）：{game.ExePath}，PID={pi.dwProcessId}；脚本绝对路径已生效（marker 已出现），临时 override.cfg 已删除" +
                   (staleOwn ? "（检测到并替换了遗留的 GTBox override.cfg）" : "") + $"；日志在游戏 user:// 目录的 {LogFileName}");
         }
         catch (Exception ex) { return (false, "启动失败：" + ex.Message); }
@@ -662,7 +662,7 @@ func _process(_delta):
         }
     }
 
-    /// <summary>把 SceneTree 版模板转换为 Godot 4.6.x autoload Node 版：extends Node；_ready 取 get_tree().root；current_scene 每帧取 get_tree().current_scene；不手动加载主场景（游戏自行加载）。</summary>
+    /// <summary>把 SceneTree 版模板转换为 Godot 4.6.x/4.7.x autoload Node 版：extends Node；_ready 取 get_tree().root；current_scene 每帧取 get_tree().current_scene；不手动加载主场景（游戏自行加载）。</summary>
     private static string ToAutoloadScript(string script)
     {
         script = script.Replace("extends SceneTree\n", "extends Node\nvar _root: Window\nvar current_scene: Node = null\n");

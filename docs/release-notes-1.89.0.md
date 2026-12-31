@@ -1,0 +1,21 @@
+# GTBox 1.89.0 发布说明（Round279，本地，未推送/未 Release/未签名）
+
+日期：2026-12-31
+性质：G7/中文缺字（**非注入脚本/配置分支**，不计入注入验收）：把已在 Justan 4.7.0 与 Mobhent 4.7.2 真机探针验证的 Godot 4.7.x 外部 `override.cfg [autoload]` 机制正式接入 `godotscript`；4.6.x/4.7.x 均走 autoload，4.4.x 继续 `--script`，其它版本默认拒绝（`--force` 仍仅按 `--script` 尝试）。
+
+## 变更（1.89.0）
+- `src/GTBox.Core/Engines/GodotScriptBridge.cs`：`IsAutoloadSupported` 由仅 4.6.x 扩为 `major==4 && (minor==6 || minor==7)`；同步生成/启动/注释文案（4.6.x/4.7.x）。
+- `src/GTBox.Core/CommandLine/GodotScriptCommand.cs`：`--check` 支持状态、拒绝/帮助/启动提示更新为 4.6.x/4.7.x；`--launch` 对 4.7.x 使用既有临时 `override.cfg [autoload]` → 等 marker → 删除 override 流程；非 GTBox override 仍拒绝覆盖。
+- `src/GTBox.App/SelfTest.GodotScriptBridge.cs`：版本门断言新增 4.7 支持/autoload 模式与 4.8 拒绝（仍保留 3.5/4.5/未知拒绝、`--force`→script）。
+- 版本六文件 1.89.0：三个 csproj（Version/FileVersion）、`publish.ps1`、`dist/setup_pkg/GTBox.iss`、README release notes 链接。
+
+## 验证（源码提交前 Debug）
+- Debug 构建 App/Cli 0 错误；Debug 自测（隔离 `GTBOX_DATA_DIR`）：**1799/1799 全部通过**；版本门断言 PASS：`4.4 script / 4.6-4.7 autoload / others refuse unless force`，autoload/override 安全断言 PASS；日志 `gtbox-audit-20261224/r374-t5e-autoload-1.89.0/data-debug/logs/selftest-20261231-083700.log`。
+- Debug CLI `godotscript --check`：Justan 4.7.0 与 Mobhent 4.7.2 均 exit0，显示“已实测支持（4.6.x/4.7.x：外部 override.cfg [autoload]…）”，启动方式 4.6.x/4.7.x。
+- Debug CLI 真机（Justan 4.7.0 隔离副本；APPDATA/LOCALAPPDATA 重定向；未注入/未改 PCK/EXE）：`--launch --no-overlay --text-map (5条) --fallback-all` → **exit0**，marker 出现、临时 `override.cfg` 自动删除；PID 14604；`gtbox_runtime.log`：`initialize`、`font built fallbacks=2`、`text_map_replaced=7`、`font_fallback_patched=2`、`frames=90 current_scene=TitleScreen`；截图 OCR：`开始游戏 / 读取存档 / 画廊吉(𠮷) / 选项设置 / 退出游戏`；无残留进程。
+- H 1.89.0 安装、自测与安装版真机结果记录在 `docs/evidence/round374-t5e-autoload-1.89.0.md`。
+
+## 边界
+- 属脚本/配置分支（`override.cfg [autoload]` + 外部 GDScript），**不是原生注入/字体 hook**，不计入注入验收；4.7.2 真机仅做 autoload 探针与 CLI `--check`，产品 `--launch` 真机本轮为 Justan 4.7.0；未测试所有 4.7.x 补丁版本（只支持 4.x minor 7，未知补丁不保证）。
+- 字体 fallback 仍依赖系统中文字体（msyh/SimHei/Noto CJK 等）+ seguiemj/simsunb，不打包 Windows 商业字体；A2 严格 A/B 仅证明追加 fallback 修复缺字，增补平面/emoji 最终像素未裁剪人工确认。
+- 仅本地构建/安装/验证；未 push、未 Release、未 tag、未签名。

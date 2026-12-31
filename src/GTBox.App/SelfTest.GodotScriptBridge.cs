@@ -38,24 +38,29 @@ public static partial class SelfTest
                 && mapped.Contains("(TEXT_MAP.size() > 0 or LABEL_DUMP_PATH != \"\" or FALLBACK_ALL) and Time.get_ticks_msec()");
             Check("G7/G2.3 godotscript文本映射：TEXT_MAP字典生成/转义/周期扫描/替换节点fallback字体注入脚本正确",
                 mapOk, $"mapLen={mapped.Length} hasReplacer={mapped.Contains("_apply_text_map()")}");
-            Check("G7/G2.3 godotscript版本门：4.4.x→script、4.6.x→autoload支持；3.5/4.5/未知默认拒绝；--force按script尝试",
+            Check("G7/G2.3 godotscript版本门：4.4.x→script、4.6.x/4.7.x→autoload支持；3.5/4.5/未知默认拒绝；--force按script尝试",
                 GodotScriptBridge.IsSupportedVersion(4, 4)
                 && GodotScriptBridge.IsSupportedVersion(4, 6)
+                && GodotScriptBridge.IsSupportedVersion(4, 7)
+                && !GodotScriptBridge.IsSupportedVersion(4, 8)
                 && !GodotScriptBridge.IsSupportedVersion(3, 5)
                 && !GodotScriptBridge.IsSupportedVersion(4, 5)
                 && !GodotScriptBridge.IsSupportedVersion(0, 0)
                 && !GodotScriptBridge.ShouldRefuseVersion(4, 4, false)
                 && !GodotScriptBridge.ShouldRefuseVersion(4, 6, false)
+                && !GodotScriptBridge.ShouldRefuseVersion(4, 7, false)
                 && GodotScriptBridge.ShouldRefuseVersion(4, 5, false)
                 && !GodotScriptBridge.ShouldRefuseVersion(4, 6, true)
                 && GodotScriptBridge.ShouldRefuseVersion(0, 0, false)
                 && !GodotScriptBridge.ShouldRefuseVersion(0, 0, true)
                 && GodotScriptBridge.GetLaunchMode(4, 4, false) == "script"
                 && GodotScriptBridge.GetLaunchMode(4, 6, false) == "autoload"
+                && GodotScriptBridge.GetLaunchMode(4, 7, false) == "autoload"
+                && GodotScriptBridge.GetLaunchMode(4, 8, false) is null
                 && GodotScriptBridge.GetLaunchMode(4, 5, false) is null
                 && GodotScriptBridge.GetLaunchMode(4, 5, true) == "script"
                 && GodotScriptBridge.GetLaunchMode(0, 0, true) == "script",
-                "4.4 script / 4.6 autoload / others refuse unless force");
+                "4.4 script / 4.6-4.7 autoload / others refuse unless force");
             var dumped = GodotScriptBridge.BuildBootScript("X", overlay: false, mainSceneOverride: null, textMap: null, labelDumpPath: "H:\\外\\labels.json");
             var dumpOk = dumped.Contains("const LABEL_DUMP_PATH = \"H:/外/labels.json\"")
                 && dumped.Contains("_seen_texts")
@@ -179,7 +184,7 @@ public static partial class SelfTest
                 && !autoloadScript.Split('\n').Contains("    return false")
                 && autoloadScript.Contains("if t == \"scene\" or t == \"\":")
                 && autoloadScript.Contains("        return get_tree()");
-            Check("G2.3 godotscript Godot4.6 autoload模式：Node脚本/_ready/_root/current_scene/marker/无change_scene/目标get_tree转换正确",
+            Check("G2.3 godotscript Godot4.6/4.7 autoload模式：Node脚本/_ready/_root/current_scene/marker/无change_scene/目标get_tree转换正确",
                 autoOk, $"autoLen={autoloadScript.Length} starts=" + autoloadScript.Split('\n')[0]);
             var ownCfg = GodotScriptBridge.BuildOverrideCfg("H:/a b/gtbox_boot.gd");
             var ownOk = GodotScriptBridge.IsOwnOverrideCfg(ownCfg)
@@ -192,7 +197,7 @@ public static partial class SelfTest
                 && !GodotScriptBridge.IsOwnOverrideCfg(ownCfg + "\nother=1\n")
                 && !GodotScriptBridge.IsOwnOverrideCfg("")
                 && !GodotScriptBridge.IsOwnOverrideCfg(null);
-            Check("G2.3 godotscript 4.6 override安全：仅识别遗留GTBox override（含空格路径/CRLF），拒绝其它autoload/application/空内容",
+            Check("G2.3 godotscript 4.6/4.7 override安全：仅识别遗留GTBox override（含空格路径/CRLF），拒绝其它autoload/application/空内容",
                 ownOk, $"ownLen={ownCfg.Length}");
             var fbScript = GodotScriptBridge.BuildBootScript("X", overlay: false, fallbackAll: true);
             var fbOk = fbScript.Contains("const FALLBACK_ALL = true")
