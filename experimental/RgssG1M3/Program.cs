@@ -47,8 +47,10 @@ public static class TestProgram
         await body(channel, fake).ConfigureAwait(false);
     }
 
-    public static async Task<int> Main()
+    public static async Task<int> Main(string[] args)
     {
+        if (args.Length >= 3 && args[0] == "fpc-stub")
+            return await FpcStubIntegrationTests.RunAsync(args[1], args[2]).ConfigureAwait(false);
         try
         {
             ModelTests();
