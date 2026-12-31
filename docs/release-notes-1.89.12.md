@@ -14,5 +14,6 @@
 
 ## 验证
 - Debug **1808/1808**（两条相关新断言 PASS）。
-- H 1.89.12 / H 自测 **1807/1807**、发布物与真机结果见本轮证据（待发布后补全）。
+- H 1.89.12 安装 exit0；H 自测 **1807/1807**（两条新断言 PASS）；H 真机 PID42856：exact map 3条（`Start`/`Start `/`Ok` 独立）加载成功，capture100、applied1（Start→开始）dropped0、三卸载 true；Debug CLI 同 map 真机 PID41296 同样通过。
+- 发布物：zip 112,983,177B SHA `B26AD78948FBD322A8EAB5D0C3164BF541695EFB60596E8D17E2F61657C92D53`；setup 100,661,289B SHA `DF63876ABCDC7D585EAA7FA08454A0DF125922DAA6F1A80A85EC89433D93B448`；H `1.89.12+beb9e4829478600dfbebe48653f8e3c870c400a5`；新 injector 422,912B SHA `CF3AB8E8…937F`（DLL/host_stub 未变）。
 - 边界：仅 ASCII 边缘空格；多行/CRLF 与 >127B 仍未支持；旧 injector 不识别标记（会对带标记且含 `Start`/`Start ` 的 map 报重复/裁剪，需配套新 injector）。未推送/未 Release/未签名。
