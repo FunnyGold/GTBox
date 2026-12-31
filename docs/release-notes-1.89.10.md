@@ -22,3 +22,9 @@ Break` 控制符、X*128 超长仍拒。
 - Justan/Mobhent/GoingFlat + 历史 capture：OFF map 与1.89.9 r417 **逐字节一致**（14/1/7条）；ON eligible 636→668（raw_preserved_eligible 32）、6890→7010（120）、20103→20119（16），`normalization_not_wire_exact` 清零；capture 仅覆盖初始画面，`raw_preserved_selected_keys=0`，故 ON map 未变。
 - 无 capture（project_order）：Justan ON raw_preserved_selected=1，命中真实 raw 键 `You can change the order of the event sections here. `（53B，尾部空格）原样入 map；Mobhent/GoingFlat 前64条未含 raw 键，selected=0。
 - 边界：ON 仍非 native 规范化（`…`不自动配`...`），多行/CRLF、>127B 超长未覆盖；未启动游戏/未注入/未做作弊 UI 验收；未推送/未 Release/未签名。
+
+
+## 真机 raw-exact 验证（Round320，r421；H 1.89.10，不改代码）
+- 用 r412 run5 真实 Justan capture（含 `…` RT 原文）驱动 `godotnative --map`：原项目不含 RT 文本，ON selected=0；受控项目副本（原项目+8条真实短 `…` 文本）OFF=17条/省略号0，ON=25条/省略号8、raw_preserved_selected=8。
+- Justan 4.7.0 隔离副本 `--run --map-file fixture-on.map`（PID34340）：capture630、applied40（Label35+RT set_text5），5条 RT applied 全为 raw `…` 键（`【中】当然。我坐下…`、`【中】求你了…别逼我…`、`【中】省略号`、`【中】这是你的地址…`、`【中】…好吧。她说得有道理。`）；OCR step24 见中文。OFF 对照（PID40384）applied35、RT0，OCR 仍英文。两者 dropped0、三卸载true、无残留。
+- 边界：受控项目副本仅审计目录测试夹具；`--run-project --preserve-raw-keys` live 全流程未验证；未推送/未 Release/未签名。
