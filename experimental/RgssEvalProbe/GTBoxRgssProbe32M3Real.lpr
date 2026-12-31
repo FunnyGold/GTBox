@@ -1321,11 +1321,11 @@ begin
     SL.Add('  _px = (defined?($game_player) && $game_player ? $game_player.x.to_i : -1)');
     SL.Add('  _py = (defined?($game_player) && $game_player ? $game_player.y.to_i : -1)');
     SL.Add('  _mod = (_gd ? 1 : 0) + (_w ? 1 : 0) + (_ne ? 1 : 0) + (_sp > 1 ? 1 : 0)');
-    SL.Add('  _json = "{"schema":"gtbox.rgss.state.v1","ok":true,"inGame":#{_ingame},"gold":#{_g},"god":#{_gd},"wall":#{_w},"noEncounter":#{_ne},"speed":#{_sp},"mapId":#{_mid},"mapName":#{_mname.inspect},"playerX":#{_px},"playerY":#{_py},"modified":#{_mod},"modifiedCount":#{_mod},"cheatModule":#{_cm}}"');
+    SL.Add('  _json = %Q<{"schema":"gtbox.rgss.state.v1","ok":true,"inGame":#{_ingame},"gold":#{_g},"god":#{_gd},"wall":#{_w},"noEncounter":#{_ne},"speed":#{_sp},"mapId":#{_mid},"mapName":#{_mname.inspect},"playerX":#{_px},"playerY":#{_py},"modified":#{_mod},"modifiedCount":#{_mod},"cheatModule":#{_cm}}>');
     SL.Add('  File.open(''__PATH__'',''wb''){|f| f.write(_json)}');
     SL.Add('rescue Exception => e');
     SL.Add('  begin');
-    SL.Add('    _err = "{"schema":"gtbox.rgss.state.v1","ok":false,"error":#{(e.class.to_s + '': '' + e.message.to_s).inspect}}"');
+    SL.Add('    _err = %Q<{"schema":"gtbox.rgss.state.v1","ok":false,"error":#{(e.class.to_s + '': '' + e.message.to_s).inspect}}>');
     SL.Add('    File.open(''__PATH__'',''wb''){|f| f.write(_err)}');
     SL.Add('  rescue Exception');
     SL.Add('  end');
@@ -1445,13 +1445,16 @@ end;
 procedure G1ResetState;
 begin
   FillChar(G1Key, SizeOf(G1Key), 0);
-  G1SidHex := '';
+  // 实验发现：在真实 rux（跨远程线程创建/使用 G1）里释放这些全局 AnsiString 会触发 FPC RTL 访问冲突。
+  // G1Stop/Disable 由宿主远程线程调用时只放弃指针（不 Decr_Ref），避免跨线程释放；每会话仅少量有界泄漏。
+  // 生产化前应改为固定字符缓冲或由 FPC 主线程统一释放（见 Round341 证据/设计）。
+  FillChar(G1SidHex, SizeOf(G1SidHex), 0);
   G1PipePathLen := 0;
   FillChar(G1PipePathW, SizeOf(G1PipePathW), 0);
   G1HandshakeOk := False;
   G1ThreadResult := 0;
   G1Active := False;
-  G1StatePath := '';
+  FillChar(G1StatePath, SizeOf(G1StatePath), 0);
 end;
 
 procedure G1JoinAndRelease;
@@ -1733,7 +1736,7 @@ begin
   Tmp.Flags := 0;
   G1StatePath := Path;
   Result := GTBoxRgssG1Init(@Tmp);
-  if Result <> 0 then G1StatePath := '';
+  if Result <> 0 then FillChar(G1StatePath, SizeOf(G1StatePath), 0); // 不跨线程释放
 end;
 
 function GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;
@@ -1815,7 +1818,7 @@ begin
   FillChar(HmacInner, SizeOf(HmacInner), 0);
   FillChar(HmacOuter, SizeOf(HmacOuter), 0);
   FillChar(G1Key, SizeOf(G1Key), 0);
-  G1SidHex := '';
+  FillChar(G1SidHex, SizeOf(G1SidHex), 0); // 同上：不跨线程释放全局 AnsiString
   G1Active := False;
   AuthEvalCount := 0;
   Result := 0;
@@ -1888,5 +1891,6 @@ exports
   GTBoxRgssG1InitV2;
 
 begin
+  IsMultiThread := True;
   InitializeCriticalSection(G1EvalCs);
 end.

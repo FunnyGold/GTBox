@@ -53,6 +53,8 @@ public static class TestProgram
             return await FpcStubIntegrationTests.RunAsync(args[1], args[2]).ConfigureAwait(false);
         if (args.Length >= 4 && args[0] == "fpc-real")
             return await FpcRealIntegrationTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
+        if (args.Length >= 4 && args[0] == "real-game")
+            return await RealGameHarness.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         try
         {
             ModelTests();

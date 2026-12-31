@@ -1,0 +1,716 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using GTBox.Core.Engines;
+using GTBox.Core.Injection;
+
+namespace GTBox.Experimental.RgssG1M3;
+
+/// <summary>
+/// M3.4 真实游戏隔离注入宿主（实验，不进入产品）：
+/// 启动隔离 rux 副本（隔离 APPDATA/TEMP/USERPROFILE，不写真实 APPDATA、不修改游戏文件），
+/// 注入 GTBoxRgssProbe32M3Real.dll，远程调用 G1InitV2 并用 Host-Outbound 命名管道通道验证真实 RGSSEval/状态文件。
+/// GTBoxCheats 模块通过第二个实验探针副本的旧认证入口注入产品 RgssCheats.BuildRubyScript（仅内存，不落盘）。
+/// 本测试不是 GTBox UI 作弊验收：操作入口是实验宿主，不是 GTBox 悬浮层按钮。
+/// </summary>
+public static class RealGameHarness
+{
+    private static int _passed;
+    private static int _failed;
+
+    private static void Check(bool condition, string name)
+    {
+        if (condition) { _passed++; Console.WriteLine("PASS " + name); }
+        else { _failed++; Console.WriteLine("FAIL " + name); }
+    }
+
+    public static async Task<int> RunAsync(string realDll, string gameRoot, string outDir)
+    {
+        _passed = 0;
+        _failed = 0;
+        Directory.CreateDirectory(outDir);
+        var gameExe = Path.Combine(gameRoot, "Game.exe");
+        var reportPath = Path.Combine(outDir, "real-run-report.json");
+        var home = Path.Combine(outDir, "isolated-home");
+        var appData = Path.Combine(home, "AppData", "Roaming");
+        var localAppData = Path.Combine(home, "AppData", "Local");
+        var tempDir = Path.Combine(home, "Temp");
+        foreach (var d in new[] { appData, localAppData, tempDir }) Directory.CreateDirectory(d);
+        var report = new Dictionary<string, object?>
+        {
+            ["mode"] = "M3.4 experimental real-game harness",
+            ["operatorEntry"] = "experimental RealGameHarness (NOT GTBox UI; not cheat-UI acceptance)",
+            ["gameRoot"] = gameRoot,
+            ["gameExe"] = gameExe,
+            ["isolatedHome"] = home,
+            ["realDll"] = realDll,
+            ["realDllSha256"] = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(realDll))).ToLowerInvariant(),
+            ["godotDataLatestBefore"] = LatestWriteUtc(GodotDataDir()),
+            ["events"] = new List<string>(),
+            ["states"] = new Dictionary<string, object?>(),
+            ["commands"] = new List<object?>(),
+        };
+        var events = (List<string>)report["events"]!;
+        var states = (Dictionary<string, object?>)report["states"]!;
+        var commands = (List<object?>)report["commands"]!;
+        var swTotal = Stopwatch.StartNew();
+        Process? proc = null;
+        var injector = new RealGameInjector();
+        byte[]? bootstrapTokenKey = null;
+        var gameClosedCleanly = false;
+        var gameExitCode = -1;
+        var closeMethod = "none";
+        try
+        {
+            Check(File.Exists(gameExe), "isolated rux Game.exe exists");
+            Check(File.Exists(realDll), "M3.4 real probe DLL exists");
+            if (!File.Exists(gameExe) || !File.Exists(realDll)) return Finish(report, reportPath, swTotal);
+            var gotCheats = RgssCheats.BuildRubyScript(new CheatOptions(), null);
+            var bootstrapRuby = Regex.Replace(gotCheats, @"(?m)^(class|module) ([A-Za-z_][A-Za-z0-9_]*)", "$1 ::$2");
+            // g=null 时 BuildRubyScript 不追加 MapProbe，但 Scene_Map#update 仍会调 GTBoxCheats::MapProbe.tick；
+            // 追加空实现避免每帧 NameError 弹错；本测试不验证实时地图，也不写 live-map 文件。
+            bootstrapRuby += "\nmodule ::GTBoxCheats\n  module MapProbe\n    def self.tick; end\n  end\nend\n";
+            if (!bootstrapRuby.StartsWith("# encoding:", StringComparison.Ordinal)) bootstrapRuby = "# encoding: UTF-8\n" + bootstrapRuby;
+            var bootstrapBytes = Encoding.UTF8.GetBytes(bootstrapRuby);
+            report["bootstrapRubyBytes"] = bootstrapBytes.Length;
+            report["bootstrapRubySha256"] = Convert.ToHexString(SHA256.HashData(bootstrapBytes)).ToLowerInvariant();
+            Check(bootstrapBytes.Length is > 0 and <= 32767 && Array.IndexOf(bootstrapBytes, (byte)0) < 0, "bootstrap RgssCheats Ruby within probe 32767-byte limit");
+
+            // 1) 启动隔离 rux 副本；APPDATA/LOCALAPPDATA/TEMP/USERPROFILE 全部重定向到审计隔离目录。
+            var token = BridgeSessionToken.Create();
+            bootstrapTokenKey = RandomNumberGenerator.GetBytes(32);
+            var psi = new ProcessStartInfo
+            {
+                FileName = gameExe, WorkingDirectory = gameRoot, UseShellExecute = false,
+                RedirectStandardOutput = true, RedirectStandardError = true,
+            };
+            psi.Environment["APPDATA"] = appData;
+            psi.Environment["LOCALAPPDATA"] = localAppData;
+            psi.Environment["TEMP"] = tempDir;
+            psi.Environment["TMP"] = tempDir;
+            psi.Environment["USERPROFILE"] = home;
+            psi.Environment["GTBOX_RGSS_INJECT"] = "0";
+            proc = new Process { StartInfo = psi };
+            if (!proc.Start()) { Check(false, "start isolated rux process"); return Finish(report, reportPath, swTotal); }
+            var outTask = proc.StandardOutput.ReadToEndAsync();
+            var errTask = proc.StandardError.ReadToEndAsync();
+            report["pid"] = proc.Id;
+            try { report["creationTimeUtc"] = proc.StartTime.ToUniversalTime().ToString("O"); } catch { }
+            events.Add($"started pid={proc.Id}");
+            var hwnd = IntPtr.Zero;
+            var winSw = Stopwatch.StartNew();
+            while (winSw.ElapsedMilliseconds < 90000 && !proc.HasExited)
+            {
+                hwnd = RealGameInjector.FindVisibleGameWindow(proc.Id);
+                if (hwnd != IntPtr.Zero) break;
+                await Task.Delay(250).ConfigureAwait(false);
+            }
+            report["gameHwnd"] = "0x" + hwnd.ToString("X");
+            report["windowWaitMs"] = winSw.ElapsedMilliseconds;
+            Check(hwnd != IntPtr.Zero && !proc.HasExited, "rux visible game window");
+            if (hwnd == IntPtr.Zero) return Finish(report, reportPath, swTotal);
+
+            // 2) 注入主 Real 探针并启动 G1 会话（Host-Outbound 管道先监听）。
+            await using var server = new BridgeOutboundPipeServer(token, 6500, 3000);
+            await using var channel = new RgssG1CommandChannel(token, server);
+            report["sessionId"] = token.SessionId;
+            var acceptTask = channel.WaitForConnectionAsync();
+            var primaryBase = injector.InjectDll(proc.Id, realDll);
+            Check(primaryBase != 0, "remote LoadLibraryW M3.4 real probe");
+            var moduleSeen = injector.HasModule(Path.GetFileName(realDll));
+            Check(moduleSeen, "probe module observed in game process module list");
+            report["probeModuleBase"] = "0x" + primaryBase.ToString("X");
+            var sidBytes = Convert.FromHexString(token.SessionId);
+            var pipeName = server.PipeName;
+            report["pipeName"] = pipeName;
+            var statePath = Path.Combine(tempDir, "g1-state.json");
+            report["statePath"] = statePath;
+            var cfgKey = token.CopyKey();
+            byte[] cfg;
+            try { cfg = BuildConfigV2(pipeName, sidBytes, cfgKey, statePath); }
+            finally { CryptographicOperations.ZeroMemory(cfgKey); }
+            // G1InitV2 阻塞等宿主管道连接；远程线程调用与服务器 accept 并行。
+            var initTask = Task.Run(() => injector.CallExport(primaryBase, realDll, "GTBoxRgssG1InitV2", cfg, 15000));
+            var initThreadTask = Task.Run(async () =>
+            {
+                // server 已经开始 Listen；acceptTask 先完成，探针 G1Init 才能返回 0。
+                return await initTask.ConfigureAwait(false);
+            });
+            try
+            {
+                await acceptTask.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                report["acceptError"] = ex.GetType().Name + ": " + ex.Message;
+            }
+            var initRc = await initThreadTask.ConfigureAwait(false);
+            report["g1InitRc"] = initRc;
+            Check(initRc == 0, "G1InitV2 returned 0 over real named pipe");
+            if (initRc != 0) return Finish(report, reportPath, swTotal);
+            var ping = await channel.PingAsync().ConfigureAwait(false);
+            var caps = await channel.CapabilitiesAsync().ConfigureAwait(false);
+            report["ping"] = ping.Payload;
+            report["capabilities"] = string.Join(",", caps.Commands);
+            Check(ping.Ok && ping.Payload == "pong", "G1 ping over real named pipe");
+            Check(channel.Ready && caps.Audit == "host", "G1 capabilities accepted");
+
+            // 3) 标题画面真实状态（state_read 经真实 RGSSEval + 状态文件回读）。
+            RgssG1State? titleState = null;
+            var stateSw = Stopwatch.StartNew();
+            Exception? lastStateError = null;
+            while (stateSw.ElapsedMilliseconds < 90000)
+            {
+                try
+                {
+                    titleState = await channel.StateReadAsync().ConfigureAwait(false);
+                    if (titleState is not null && !titleState.InGame) break;
+                }
+                catch (Exception ex) { lastStateError = ex; }
+                await Task.Delay(700).ConfigureAwait(false);
+            }
+            if (titleState is not null) states["title_before_start"] = StateObject(titleState);
+            report["stateWaitMs"] = stateSw.ElapsedMilliseconds;
+            if (lastStateError is not null) report["lastStateError"] = lastStateError.GetType().Name + ": " + lastStateError.Message;
+            Check(titleState is not null && !titleState.InGame && titleState.MapId == 0, "real title state_read inGame=false mapId=0 via RGSSEval/state file");
+            if (titleState is null) return Finish(report, reportPath, swTotal);
+            Check(!titleState.CheatModule, "title state cheatModule=false before runtime module injection");
+
+            // 4) 进入新游戏（历史 rux 使用 UP+ENTER）；轮询 state_read 直到 inGame=true。
+            await Task.Delay(3000).ConfigureAwait(false);
+            RealGameInjector.FocusAndKey(hwnd, 0x26); // VK_UP
+            await Task.Delay(150).ConfigureAwait(false);
+            RealGameInjector.FocusAndKey(hwnd, 0x0D); // VK_RETURN
+            events.Add("sent UP+ENTER to enter game");
+            RgssG1State? mapState = null;
+            var mapSw = Stopwatch.StartNew();
+            while (mapSw.ElapsedMilliseconds < 60000)
+            {
+                try
+                {
+                    mapState = await channel.StateReadAsync().ConfigureAwait(false);
+                    if (mapState is not null && mapState.InGame) break;
+                }
+                catch (Exception ex) { lastStateError = ex; }
+                if (mapSw.ElapsedMilliseconds > 15000 && mapState is { InGame: false })
+                {
+                    // 若游戏在标题/名字输入停留，补一次 ENTER；不改变游戏文件。
+                    RealGameInjector.FocusAndKey(hwnd, 0x0D);
+                    await Task.Delay(500).ConfigureAwait(false);
+                }
+                await Task.Delay(700).ConfigureAwait(false);
+            }
+            report["mapWaitMs"] = mapSw.ElapsedMilliseconds;
+            if (mapState is not null) states["map_initial"] = StateObject(mapState);
+            if (lastStateError is not null) report["lastStateError"] = lastStateError.GetType().Name + ": " + lastStateError.Message;
+            Check(mapState is not null && mapState.InGame && mapState.MapId > 0, "real game reached map (inGame=true, mapId>0)");
+            Check(mapState is not null && !string.IsNullOrEmpty(mapState.MapName) && mapState.PlayerX >= 0 && mapState.PlayerY >= 0,
+                "real map name and player position read back");
+            Check(mapState is not null && !mapState.CheatModule, "map initial cheatModule=false before runtime module injection");
+            if (mapState is null) return Finish(report, reportPath, swTotal);
+            var initialGold = mapState.Gold;
+
+            // 5) 通过第二个实验探针副本旧认证入口注入产品 RgssCheats Ruby（纯内存；不写 Scripts/Game.ini）。
+            var bootstrapDll = Path.Combine(outDir, "GTBoxRgssProbe32M3RealBootstrap.dll");
+            File.Copy(realDll, bootstrapDll, overwrite: true);
+            var bootstrapBase = injector.InjectDll(proc.Id, bootstrapDll);
+            Check(bootstrapBase != 0, "remote LoadLibraryW bootstrap probe copy");
+            var bootstrapRc = injector.BootstrapRuby(proc.Id, bootstrapBase, bootstrapDll, bootstrapRuby, bootstrapTokenKey);
+            report["bootstrapAuthRunRc"] = bootstrapRc;
+            Check(bootstrapRc == 0, "runtime RgssCheats Ruby injected via separate probe copy (no game files written)");
+            await Task.Delay(1000).ConfigureAwait(false);
+
+            var s0 = await channel.StateReadAsync().ConfigureAwait(false);
+            states["map_after_bootstrap"] = StateObject(s0);
+            Check(s0.CheatModule && s0.Gold == initialGold && s0.Modified == 0, "cheatModule=true after runtime injection; gold/modified unchanged");
+            await VerifyCommandAsync(channel, commands, states, RgssG1Commands.GoldAdd10000, "", s =>
+                s.Gold == initialGold + 10000 && s.Modified == 0, "gold_add_10000 real +10000");
+            var afterGoldGold = (int)((Dictionary<string, object?>)states["after_gold_add_10000"]!)["gold"]!;
+            await VerifyCommandAsync(channel, commands, states, RgssG1Commands.ToggleGod, "", s =>
+                s.God && s.Wall == false && s.NoEncounter == false && s.Speed == 1 && s.Modified == 1 && s.Gold == afterGoldGold,
+                "toggle_god real state god=true modified=1");
+            await VerifyCommandAsync(channel, commands, states, RgssG1Commands.ToggleWall, "", s =>
+                s.God && s.Wall && s.NoEncounter == false && s.Speed == 1 && s.Modified == 2 && s.Gold == afterGoldGold,
+                "toggle_wall real state wall=true modified=2");
+            await VerifyCommandAsync(channel, commands, states, RgssG1Commands.SpeedSet, "2", s =>
+                s.God && s.Wall && s.Speed == 2 && s.Modified == 3 && s.Gold == afterGoldGold,
+                "speed_set 2 real state speed=2 modified=3");
+            await VerifyCommandAsync(channel, commands, states, RgssG1Commands.ToggleNoEncounter, "", s =>
+                s.God && s.Wall && s.NoEncounter && s.Speed == 2 && s.Modified == 4 && s.Gold == afterGoldGold,
+                "toggle_no_encounter real state noEncounter=true modified=4");
+            await VerifyCommandAsync(channel, commands, states, RgssG1Commands.SpeedSet, "4", s =>
+                s.God && s.Wall && s.NoEncounter && s.Speed == 4 && s.Modified == 4 && s.Gold == afterGoldGold,
+                "speed_set 4 real state speed=4 modified=4");
+            await VerifyCommandAsync(channel, commands, states, RgssG1Commands.RestoreAll, "", s =>
+                !s.God && !s.Wall && !s.NoEncounter && s.Speed == 1 && s.Modified == 0 && s.Gold == afterGoldGold,
+                "restore_all real resets flags/speed and keeps gold");
+            report["sequence"] = channel.Sequence;
+            Check(channel.Sequence >= 17, "real G1 sequence advanced through all signed requests");
+
+            // 6) 停止/软禁用主探针、清理 bootstrap 副本、关闭游戏（不远程 FreeLibrary）。
+            if (int.TryParse(Environment.GetEnvironmentVariable("G1_HOLD_BEFORE_CLOSE_MS"), out var holdMs) && holdMs > 0)
+            {
+                Console.WriteLine($"HOLD_BEFORE_CLOSE_MS={holdMs}");
+                await Task.Delay(holdMs).ConfigureAwait(false);
+            }
+            var stopRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
+            report["g1StopRc"] = stopRc;
+            Console.WriteLine($"G1_STOP_RC={stopRc} GAME_EXITED={proc.HasExited}");
+            await Task.Delay(400).ConfigureAwait(false);
+            report["gameExitedAfterStop"] = proc.HasExited;
+            if (proc.HasExited) { try { report["exitCodeAfterStop"] = proc.ExitCode; } catch { } }
+            else
+            {
+                var disableRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                report["disableRc"] = disableRc;
+                Console.WriteLine($"G1_DISABLE_RC={disableRc} GAME_EXITED={proc.HasExited}");
+                await Task.Delay(400).ConfigureAwait(false);
+                if (!proc.HasExited)
+                {
+                    var bootstrapDisableRc = injector.CallExport(bootstrapBase, bootstrapDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                    report["bootstrapDisableRc"] = bootstrapDisableRc;
+                    Console.WriteLine($"BOOTSTRAP_DISABLE_RC={bootstrapDisableRc} GAME_EXITED={proc.HasExited}");
+                }
+            }
+            Check(stopRc == 0 && report.ContainsKey("disableRc") && report["disableRc"] is 0 &&
+                  report.ContainsKey("bootstrapDisableRc") && report["bootstrapDisableRc"] is 0,
+                "G1Stop/Disable (primary + bootstrap) return 0");
+        }
+        catch (Exception ex)
+        {
+            report["exception"] = ex.GetType().FullName + ": " + ex.Message + "\n" + ex.StackTrace;
+            Console.WriteLine("REAL_GAME_EXCEPTION " + ex.GetType().Name + ": " + ex.Message);
+            _failed++;
+        }
+        finally
+        {
+            if (proc is not null)
+            {
+                try
+                {
+                    // 直启 rux(RGSS300)：WM_CLOSE 会销毁窗口但进程不退出；再向进程线程发送 WM_QUIT，
+                    // 主消息循环退出后进程以 0 正常结束。仅当仍不退出时才强杀。
+                    if (!proc.HasExited)
+                    {
+                        var hw = RealGameInjector.FindVisibleGameWindow(proc.Id);
+                        if (hw == IntPtr.Zero) { try { proc.Refresh(); hw = proc.MainWindowHandle; } catch { } }
+                        if (hw != IntPtr.Zero)
+                        {
+                            RealGameInjector.RequestClose(hw);
+                            closeMethod = "wm_close";
+                            proc.WaitForExit(2000);
+                        }
+                    }
+                    if (!proc.HasExited)
+                    {
+                        var posted = RealGameInjector.PostQuitToProcessThreads(proc);
+                        closeMethod += "+wm_quit(" + posted + ")";
+                        proc.WaitForExit(6000);
+                    }
+                    string finalMethod;
+                    if (!proc.HasExited)
+                    {
+                        closeMethod += "+kill";
+                        try { proc.Kill(true); } catch { }
+                        proc.WaitForExit(5000);
+                        finalMethod = closeMethod;
+                    }
+                    else finalMethod = closeMethod;
+                    gameExitCode = proc.HasExited ? proc.ExitCode : -1;
+                    gameClosedCleanly = proc.HasExited && gameExitCode == 0 && !finalMethod.EndsWith("+kill", StringComparison.Ordinal);
+                    report["closeMethod"] = finalMethod;
+                }
+                catch (Exception ex) { report["closeError"] = ex.GetType().Name + ": " + ex.Message; }
+                report["gameClosedCleanly"] = gameClosedCleanly;
+                report["gameExitCode"] = gameExitCode;
+                report["processExited"] = proc.HasExited;
+                Console.WriteLine($"GAME_PID={proc.Id} GAME_EXIT={gameExitCode} CLEAN={gameClosedCleanly} METHOD={closeMethod} EXITED={proc.HasExited}");
+            }
+            injector.Dispose();
+            try { if (bootstrapTokenKey is not null) CryptographicOperations.ZeroMemory(bootstrapTokenKey); } catch { }
+        }
+        Check(gameClosedCleanly, "rux closed cleanly (WM_CLOSE, then WM_QUIT if window-only close; no force-kill)");
+        report["godotDataLatestAfter"] = LatestWriteUtc(GodotDataDir());
+        report["elapsedMs"] = swTotal.ElapsedMilliseconds;
+        return Finish(report, reportPath, swTotal);
+    }
+
+    private static async Task VerifyCommandAsync(RgssG1CommandChannel channel, List<object?> commands,
+        Dictionary<string, object?> states, string name, string args, Func<RgssG1State, bool> predicate, string checkName)
+    {
+        var response = await channel.CommandAsync(name, args).ConfigureAwait(false);
+        var state = await channel.StateReadAsync().ConfigureAwait(false);
+        commands.Add(new Dictionary<string, object?>
+        {
+            ["name"] = name, ["args"] = args, ["ok"] = response.Ok, ["code"] = response.Code,
+            ["sequence"] = response.Sequence, ["state"] = StateObject(state),
+        });
+        states["after_" + name] = StateObject(state);
+        Check(response.Ok && response.Code == "ok" && predicate(state), checkName);
+    }
+
+    private static Dictionary<string, object?> StateObject(RgssG1State s) => new()
+    {
+        ["ok"] = s.Ok, ["inGame"] = s.InGame, ["gold"] = s.Gold, ["god"] = s.God, ["wall"] = s.Wall,
+        ["noEncounter"] = s.NoEncounter, ["speed"] = s.Speed, ["mapId"] = s.MapId, ["mapName"] = s.MapName,
+        ["playerX"] = s.PlayerX, ["playerY"] = s.PlayerY, ["modified"] = s.Modified,
+        ["modifiedCount"] = s.ModifiedCount, ["cheatModule"] = s.CheatModule,
+        ["stateDigest"] = RgssG1StateDigest.Compute(s),
+    };
+
+    private static int Finish(Dictionary<string, object?> report, string reportPath, Stopwatch sw)
+    {
+        report["elapsedMs"] = sw.ElapsedMilliseconds;
+        report["passed"] = _passed;
+        report["failed"] = _failed;
+        report["allPassed"] = _failed == 0;
+        try
+        {
+            var json = JsonSerializer.Serialize(report, new JsonSerializerOptions
+            {
+                WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            });
+            File.WriteAllText(reportPath, json, new UTF8Encoding(false));
+        }
+        catch (Exception ex) { Console.WriteLine("REPORT_WRITE_FAILED " + ex.Message); }
+        Console.WriteLine($"RESULT passed={_passed} failed={_failed}");
+        Console.WriteLine(_failed == 0 ? "ALL_TESTS_PASSED" : "TESTS_FAILED");
+        return _failed == 0 ? 0 : 1;
+    }
+
+    private static string GodotDataDir() => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Godot");
+
+    private static string LatestWriteUtc(string dir)
+    {
+        try
+        {
+            if (!Directory.Exists(dir)) return "missing";
+            var latest = DateTime.MinValue;
+            var stack = new Stack<string>();
+            stack.Push(dir);
+            while (stack.Count > 0)
+            {
+                var d = stack.Pop();
+                try { foreach (var f in Directory.EnumerateFiles(d)) { try { var t = new FileInfo(f).LastWriteTimeUtc; if (t > latest) latest = t; } catch { } } } catch { }
+                try { foreach (var sub in Directory.EnumerateDirectories(d)) stack.Push(sub); } catch { }
+            }
+            return latest == DateTime.MinValue ? "empty" : latest.ToString("yyyy-MM-dd HH:mm:ss") + "Z";
+        }
+        catch (Exception ex) { return "error:" + ex.GetType().Name; }
+    }
+
+    private static byte[] BuildConfigV2(string pipeName, byte[] sid, byte[] key, string statePath)
+    {
+        var cfg = new byte[1092];
+        void U32(int off, uint v) => BitConverter.TryWriteBytes(cfg.AsSpan(off, 4), v);
+        U32(0, 0x31475447); // G1_CFG_MAGIC 'GTG1'
+        U32(4, 2);
+        for (var i = 0; i < pipeName.Length; i++) BitConverter.TryWriteBytes(cfg.AsSpan(8 + i * 2, 2), (ushort)pipeName[i]);
+        U32(8 + 512, (uint)pipeName.Length);
+        Buffer.BlockCopy(sid, 0, cfg, 524, 16);
+        Buffer.BlockCopy(key, 0, cfg, 540, 32);
+        for (var i = 0; i < statePath.Length; i++) BitConverter.TryWriteBytes(cfg.AsSpan(572 + i * 2, 2), (ushort)statePath[i]);
+        U32(572 + 512, (uint)statePath.Length);
+        U32(1088, 0);
+        return cfg;
+    }
+}
+
+/// <summary>实验远程注入器：只用于审计隔离游戏进程；不引用或修改产品 RgssInjectionClient。</summary>
+internal sealed class RealGameInjector : IDisposable
+{
+    private const uint ProcessCreateThread = 0x0002;
+    private const uint ProcessQueryInformation = 0x0400;
+    private const uint ProcessVmOperation = 0x0008;
+    private const uint ProcessVmRead = 0x0010;
+    private const uint ProcessVmWrite = 0x0020;
+    private const uint MemCommit = 0x1000;
+    private const uint MemReserve = 0x2000;
+    private const uint MemRelease = 0x8000;
+    private const uint PageReadWrite = 0x04;
+    private const uint WaitObject0 = 0;
+    private const uint AuthMagic = 0x47545541;
+
+    private IntPtr _h;
+    private int _pid;
+
+    public long InjectDll(int pid, string dllPath)
+    {
+        if (_h == IntPtr.Zero)
+        {
+            _h = OpenProcess(ProcessCreateThread | ProcessQueryInformation | ProcessVmOperation | ProcessVmRead | ProcessVmWrite, false, pid);
+            if (_h == IntPtr.Zero) throw new InvalidOperationException("OpenProcess failed err=" + Marshal.GetLastWin32Error());
+            _pid = pid;
+            if (!IsWow64Process(_h, out var wow) || !wow) throw new InvalidOperationException("target is not WOW64/x86");
+        }
+        var kernel32 = GetModules(_h).FirstOrDefault(x => x.Name.Equals("kernel32.dll", StringComparison.OrdinalIgnoreCase) && x.Base > 0 && x.Base <= 0xFFFFFFFFL);
+        if (kernel32.Name is null) throw new InvalidOperationException("kernel32 module not found in target");
+        var sysWowKernel = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "SysWOW64", "kernel32.dll");
+        var loadRva = PeExportRva(sysWowKernel, "LoadLibraryW");
+        var pathBytes = Encoding.Unicode.GetBytes(dllPath + "\0");
+        var remote = AllocWrite(pathBytes);
+        try
+        {
+            var thread = CreateRemoteThread(_h, IntPtr.Zero, UIntPtr.Zero, (IntPtr)(kernel32.Base + (long)loadRva), remote, 0, out _);
+            if (thread == IntPtr.Zero) throw new InvalidOperationException("CreateRemoteThread(LoadLibraryW) failed err=" + Marshal.GetLastWin32Error());
+            try
+            {
+                uint moduleBase = 0;
+                if (WaitForSingleObject(thread, 12000) != WaitObject0 || !GetExitCodeThread(thread, out moduleBase) || moduleBase == 0)
+                    throw new InvalidOperationException($"remote LoadLibraryW did not return module base (exit={moduleBase})");
+                return moduleBase;
+            }
+            finally { CloseHandle(thread); }
+        }
+        finally { Free(remote); }
+    }
+
+    public bool HasModule(string moduleName)
+    {
+        try { return GetModules(_h).Any(m => m.Name.Equals(moduleName, StringComparison.OrdinalIgnoreCase)); }
+        catch { return false; }
+    }
+
+    public int CallExport(long moduleBase, string dllPath, string exportName, byte[]? argBytes, uint waitMs)
+    {
+        IntPtr argPtr = IntPtr.Zero;
+        if (argBytes is not null) argPtr = AllocWrite(argBytes);
+        try { return CallExport(moduleBase, dllPath, exportName, argPtr, waitMs); }
+        finally { if (argPtr != IntPtr.Zero) Free(argPtr); }
+    }
+
+    public int CallExport(long moduleBase, string dllPath, string exportName, IntPtr argPtr, uint waitMs)
+    {
+        var rva = PeExportRva(dllPath, exportName);
+        var thread = CreateRemoteThread(_h, IntPtr.Zero, UIntPtr.Zero, (IntPtr)(moduleBase + rva), argPtr, 0, out _);
+        if (thread == IntPtr.Zero) throw new InvalidOperationException($"CreateRemoteThread({exportName}) failed err=" + Marshal.GetLastWin32Error());
+        try
+        {
+            if (WaitForSingleObject(thread, waitMs) != WaitObject0)
+            {
+                throw new TimeoutException($"{exportName} remote call timeout after {waitMs}ms");
+            }
+            if (!GetExitCodeThread(thread, out var exitCode))
+                throw new InvalidOperationException($"{exportName} GetExitCodeThread failed");
+            return unchecked((int)exitCode);
+        }
+        finally { CloseHandle(thread); }
+    }
+
+    /// <summary>旧认证入口（仅实验 bootstrap 副本使用）：AuthInit(key) → AuthRun({Magic,ScriptPtr,MacPtr,MacLen=64})。</summary>
+    public int BootstrapRuby(int pid, long moduleBase, string dllPath, string ruby, byte[] key)
+    {
+        var authInitRva = PeExportRva(dllPath, "GTBoxRgssAuthInit");
+        var authRunRva = PeExportRva(dllPath, "GTBoxRgssRunAuth");
+        var script = Encoding.UTF8.GetBytes(ruby + "\0");
+        var macHex = Convert.ToHexString(HMACSHA256.HashData(key, Encoding.UTF8.GetBytes(ruby))).ToLowerInvariant();
+        var mac = Encoding.ASCII.GetBytes(macHex);
+        if (mac.Length != 64) throw new InvalidOperationException("bootstrap MAC length");
+        var total = script.Length + mac.Length + 16;
+        var remote = AllocWrite(new byte[total]);
+        try
+        {
+            var block = new byte[total];
+            Buffer.BlockCopy(script, 0, block, 0, script.Length);
+            Buffer.BlockCopy(mac, 0, block, script.Length, mac.Length);
+            var reqOff = script.Length + mac.Length;
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff, 4), AuthMagic);
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff + 4, 4), (uint)(remote.ToInt64() & 0xFFFFFFFF));
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff + 8, 4), (uint)((remote.ToInt64() + script.Length) & 0xFFFFFFFF));
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff + 12, 4), 64);
+            if (!WriteProcessMemory(_h, remote, block, (nuint)block.Length, out _))
+                throw new InvalidOperationException("WriteProcessMemory(bootstrap request) failed");
+            var keyRemote = AllocWrite(key);
+            try
+            {
+                var t1 = CreateRemoteThread(_h, IntPtr.Zero, UIntPtr.Zero, (IntPtr)(moduleBase + authInitRva), keyRemote, 0, out _);
+                if (t1 == IntPtr.Zero) throw new InvalidOperationException("CreateRemoteThread(AuthInit) failed");
+                try
+                {
+                    uint initCode = 0;
+                    if (WaitForSingleObject(t1, 8000) != WaitObject0 || !GetExitCodeThread(t1, out initCode) || initCode != 0)
+                        throw new InvalidOperationException($"bootstrap AuthInit failed code={initCode}");
+                }
+                finally { CloseHandle(t1); }
+            }
+            finally { Free(keyRemote); }
+            var t2 = CreateRemoteThread(_h, IntPtr.Zero, UIntPtr.Zero, (IntPtr)(moduleBase + authRunRva), (IntPtr)(remote.ToInt64() + reqOff), 0, out _);
+            if (t2 == IntPtr.Zero) throw new InvalidOperationException("CreateRemoteThread(AuthRun) failed");
+            try
+            {
+                if (WaitForSingleObject(t2, 12000) != WaitObject0 || !GetExitCodeThread(t2, out var runCode))
+                    throw new TimeoutException("bootstrap AuthRun timeout after 12000ms");
+                return unchecked((int)runCode);
+            }
+            finally { CloseHandle(t2); }
+        }
+        finally { Free(remote); }
+    }
+
+    private IntPtr AllocWrite(byte[] bytes)
+    {
+        var remote = VirtualAllocEx(_h, IntPtr.Zero, (nuint)bytes.Length, MemCommit | MemReserve, PageReadWrite);
+        if (remote == IntPtr.Zero) throw new InvalidOperationException("VirtualAllocEx failed err=" + Marshal.GetLastWin32Error());
+        if (!WriteProcessMemory(_h, remote, bytes, (nuint)bytes.Length, out _))
+        {
+            var err = Marshal.GetLastWin32Error();
+            Free(remote);
+            throw new InvalidOperationException("WriteProcessMemory failed err=" + err);
+        }
+        return remote;
+    }
+
+    private void Free(IntPtr remote) { if (remote != IntPtr.Zero) { try { VirtualFreeEx(_h, remote, 0, MemRelease); } catch { } } }
+
+    public static int PostQuitToProcessThreads(Process proc)
+    {
+        var posted = 0;
+        try
+        {
+            foreach (ProcessThread t in proc.Threads)
+            {
+                try
+                {
+                    if (PostThreadMessage((uint)t.Id, 0x0012, IntPtr.Zero, IntPtr.Zero)) posted++;
+                }
+                catch { }
+            }
+        }
+        catch { }
+        return posted;
+    }
+
+    public void Dispose()
+    {
+        if (_h != IntPtr.Zero) { try { CloseHandle(_h); } catch { } _h = IntPtr.Zero; }
+    }
+
+    private readonly record struct ModuleEntry(string Name, long Base);
+
+    private static List<ModuleEntry> GetModules(IntPtr h)
+    {
+        var list = new List<ModuleEntry>();
+        var mods = new IntPtr[2048];
+        if (!EnumProcessModulesEx(h, mods, (uint)(mods.Length * IntPtr.Size), out var needed, 0x03)) return list;
+        var count = Math.Min((int)(needed / (uint)IntPtr.Size), mods.Length);
+        for (var i = 0; i < count; i++)
+        {
+            var sb = new StringBuilder(1024);
+            if (GetModuleFileNameExW(h, mods[i], sb, (uint)sb.Capacity) == 0) continue;
+            if (GetModuleInformation(h, mods[i], out var info, (uint)Marshal.SizeOf<ModuleInfo>()))
+                list.Add(new ModuleEntry(Path.GetFileName(sb.ToString()), info.lpBaseOfDll.ToInt64()));
+        }
+        return list;
+    }
+
+    public static uint PeExportRva(string filePath, string exportName)
+    {
+        var b = File.ReadAllBytes(filePath);
+        var eLfanew = BitConverter.ToInt32(b, 0x3C);
+        if (BitConverter.ToUInt32(b, eLfanew) != 0x00004550) throw new InvalidDataException("not a PE file: " + filePath);
+        var coff = eLfanew + 4;
+        int numSections = BitConverter.ToUInt16(b, coff + 2);
+        int sizeOptional = BitConverter.ToUInt16(b, coff + 16);
+        int optional = coff + 20;
+        int magic = BitConverter.ToUInt16(b, optional);
+        int dataDir = optional + (magic == 0x20B ? 112 : 96);
+        uint exportRva = BitConverter.ToUInt32(b, dataDir);
+        if (exportRva == 0) throw new InvalidDataException("no export table: " + filePath);
+        int secTable = optional + sizeOptional;
+        long RvaToOffset(uint rva)
+        {
+            for (var i = 0; i < numSections; i++)
+            {
+                var s = secTable + i * 40;
+                uint va = BitConverter.ToUInt32(b, s + 12);
+                uint vs = BitConverter.ToUInt32(b, s + 8);
+                uint rawSize = BitConverter.ToUInt32(b, s + 16);
+                uint rawPtr = BitConverter.ToUInt32(b, s + 20);
+                if (rva >= va && rva < va + Math.Max(vs, rawSize)) return rawPtr + (rva - va);
+            }
+            throw new InvalidDataException($"RVA 0x{rva:X} not in any section");
+        }
+        var expOff = (int)RvaToOffset(exportRva);
+        var numNames = BitConverter.ToUInt32(b, expOff + 24);
+        var addrFunctions = BitConverter.ToUInt32(b, expOff + 28);
+        var addrNames = BitConverter.ToUInt32(b, expOff + 32);
+        var addrOrds = BitConverter.ToUInt32(b, expOff + 36);
+        for (var i = 0; i < numNames; i++)
+        {
+            var nameRva = BitConverter.ToUInt32(b, (int)RvaToOffset(addrNames) + i * 4);
+            var noff = (int)RvaToOffset(nameRva);
+            var end = noff;
+            while (end < b.Length && b[end] != 0) end++;
+            var name = Encoding.ASCII.GetString(b, noff, end - noff);
+            if (name != exportName) continue;
+            var ord = BitConverter.ToUInt16(b, (int)RvaToOffset(addrOrds) + i * 2);
+            return BitConverter.ToUInt32(b, (int)RvaToOffset(addrFunctions) + ord * 4);
+        }
+        throw new InvalidDataException($"export {exportName} not found: {filePath}");
+    }
+
+    public static IntPtr FindVisibleGameWindow(int pid)
+    {
+        IntPtr found = IntPtr.Zero;
+        EnumWindows((h, _) =>
+        {
+            if (!IsWindowVisible(h)) return true;
+            GetWindowThreadProcessId(h, out var p);
+            if (p != pid) return true;
+            if (!GetWindowRect(h, out var r)) return true;
+            if (r.Right - r.Left < 100 || r.Bottom - r.Top < 100) return true;
+            found = h;
+            return false;
+        }, IntPtr.Zero);
+        return found;
+    }
+
+    public static void FocusAndKey(IntPtr hwnd, byte vk)
+    {
+        ShowWindow(hwnd, 9);
+        SetForegroundWindow(hwnd);
+        BringWindowToTop(hwnd);
+        Thread.Sleep(250);
+        var scan = (byte)MapVirtualKey(vk, 0);
+        keybd_event(vk, scan, 0, UIntPtr.Zero);
+        Thread.Sleep(120);
+        keybd_event(vk, scan, 2, UIntPtr.Zero);
+        Thread.Sleep(150);
+    }
+
+    public static void RequestClose(IntPtr hwnd) => PostMessage(hwnd, 0x0010, IntPtr.Zero, IntPtr.Zero);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ModuleInfo { public IntPtr lpBaseOfDll; public uint SizeOfImage; public IntPtr EntryPoint; }
+
+    private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr OpenProcess(uint access, [MarshalAs(UnmanagedType.Bool)] bool inherit, int pid);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool CloseHandle(IntPtr h);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool IsWow64Process(IntPtr h, [MarshalAs(UnmanagedType.Bool)] out bool wow64);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr VirtualAllocEx(IntPtr h, IntPtr addr, nuint size, uint type, uint protect);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool VirtualFreeEx(IntPtr h, IntPtr addr, nuint size, uint freeType);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool WriteProcessMemory(IntPtr h, IntPtr addr, byte[] buffer, nuint size, out nuint written);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr CreateRemoteThread(IntPtr h, IntPtr attrs, UIntPtr stack, IntPtr start, IntPtr param, uint flags, out uint tid);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern uint WaitForSingleObject(IntPtr h, uint ms);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetExitCodeThread(IntPtr hThread, out uint exitCode);
+    [DllImport("psapi.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool EnumProcessModulesEx(IntPtr h, [Out] IntPtr[] modules, uint cb, out uint needed, uint filterFlag);
+    [DllImport("psapi.dll", SetLastError = true, CharSet = CharSet.Unicode)] private static extern uint GetModuleFileNameExW(IntPtr h, IntPtr module, StringBuilder filename, uint size);
+    [DllImport("psapi.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetModuleInformation(IntPtr h, IntPtr module, out ModuleInfo info, uint cb);
+    [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsProc callback, IntPtr lParam);
+    [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out int pid);
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hWnd, out Rect rect);
+    [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool BringWindowToTop(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extraInfo);
+    [DllImport("user32.dll")] private static extern uint MapVirtualKey(uint code, uint mapType);
+    [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+    [DllImport("user32.dll", SetLastError = true)] private static extern bool PostThreadMessage(uint threadId, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
+}
