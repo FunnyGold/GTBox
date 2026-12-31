@@ -37,8 +37,13 @@ const
   G1_ERR_STOP_TIMEOUT = -2106;
   G1_ERR_AUTH_ACTIVE = -2020;
   G1_WAIT_OBJECT_0 = 0;
+  G1_WAIT_TIMEOUT = 258;
   G1_GENERIC_READ_WRITE = $C0000000;
   G1_OPEN_EXISTING = 3;
+  G1_FILE_FLAG_OVERLAPPED = $40000000;
+  G1_IO_TIMEOUT_MS = 3000;
+  G1_INIT_WAIT_MS = 7000;
+  G1_STOP_WAIT_MS = 1500;
 
 type
   PAgentRequest = ^TAgentRequest;
@@ -138,6 +143,10 @@ function WinCreateThread(lpThreadAttributes: Pointer; dwStackSize: DWORD; lpStar
 function WinWaitForSingleObject(hHandle: THandle; dwMilliseconds: DWORD): DWORD; stdcall; external 'kernel32.dll' name 'WaitForSingleObject';
 function WinCreateEventA(lpEventAttributes: Pointer; bManualReset, bInitialState: BOOL; lpName: PAnsiChar): THandle; stdcall; external 'kernel32.dll' name 'CreateEventA';
 function WinSetEvent(hEvent: THandle): BOOL; stdcall; external 'kernel32.dll' name 'SetEvent';
+function WinResetEvent(hEvent: THandle): BOOL; stdcall; external 'kernel32.dll' name 'ResetEvent';
+function WinWaitForMultipleObjects(nCount: DWORD; lpHandles: Pointer; bWaitAll: BOOL; dwMilliseconds: DWORD): DWORD; stdcall; external 'kernel32.dll' name 'WaitForMultipleObjects';
+function WinCancelIoEx(hFile: THandle; lpOverlapped: Pointer): BOOL; stdcall; external 'kernel32.dll' name 'CancelIoEx';
+function WinGetOverlappedResult(hFile: THandle; lpOverlapped: Pointer; var lpNumberOfBytesTransferred: DWORD; bWait: BOOL): BOOL; stdcall; external 'kernel32.dll' name 'GetOverlappedResult';
 
 function FindProcChild(h: HWND; l: LPARAM): BOOL; stdcall;
 var
@@ -457,45 +466,101 @@ begin
   end;
 end;
 
-function G1ReadExact(Pipe: THandle; Buf: Pointer; Len: LongWord): Boolean;
+{ Overlapped I/O：每次读/写由调用线程创建独立事件，等待时同时监听 G1StopEvent；
+  超时或停止时 CancelIoEx 取消该 OVERLAPPED 并回收，避免 G1Stop 无法解除阻塞读写。 }
+function G1ReadExact(Pipe: THandle; Buf: Pointer; Len: LongWord; IoEvent: THandle): Boolean;
 var
-  Got, N: DWORD;
+  Got, N, Err, WaitRes: DWORD;
+  Ov: TOverlapped;
+  Handles: array[0..1] of THandle;
 begin
   Result := True;
   Got := 0;
   while Got < Len do
   begin
+    if WinWaitForSingleObject(G1StopEvent, 0) = G1_WAIT_OBJECT_0 then begin Result := False; Exit; end;
+    FillChar(Ov, SizeOf(Ov), 0);
+    Ov.hEvent := IoEvent;
+    WinResetEvent(IoEvent);
     N := 0;
-    if not WinReadFile(Pipe, Pointer(PByte(Buf) + Got), Len - Got, N, nil) then begin Result := False; Exit; end;
-    if N = 0 then begin Result := False; Exit; end;
-    Inc(Got, N);
+    if WinReadFile(Pipe, Pointer(PByte(Buf) + Got), Len - Got, N, @Ov) then
+    begin
+      if N = 0 then begin Result := False; Exit; end;
+      Inc(Got, N);
+    end
+    else
+    begin
+      Err := WinGetLastError;
+      if Err <> 997 then begin Result := False; Exit; end; // ERROR_IO_PENDING
+      Handles[0] := IoEvent;
+      Handles[1] := G1StopEvent;
+      WaitRes := WinWaitForMultipleObjects(2, @Handles[0], False, G1_IO_TIMEOUT_MS);
+      if WaitRes <> G1_WAIT_OBJECT_0 then
+      begin
+        WinCancelIoEx(Pipe, @Ov);
+        WinGetOverlappedResult(Pipe, @Ov, N, True);
+        Result := False;
+        Exit;
+      end;
+      N := 0;
+      if not WinGetOverlappedResult(Pipe, @Ov, N, False) then begin Result := False; Exit; end;
+      if N = 0 then begin Result := False; Exit; end;
+      Inc(Got, N);
+    end;
   end;
 end;
 
-function G1WriteExact(Pipe: THandle; const B: TBytes): Boolean;
+function G1WriteExact(Pipe: THandle; const B: TBytes; IoEvent: THandle): Boolean;
 var
   Sent: Integer;
-  N: DWORD;
+  N, Err, WaitRes: DWORD;
+  Ov: TOverlapped;
+  Handles: array[0..1] of THandle;
 begin
   Result := True;
   Sent := 0;
   while Sent < Length(B) do
   begin
+    if WinWaitForSingleObject(G1StopEvent, 0) = G1_WAIT_OBJECT_0 then begin Result := False; Exit; end;
+    FillChar(Ov, SizeOf(Ov), 0);
+    Ov.hEvent := IoEvent;
+    WinResetEvent(IoEvent);
     N := 0;
-    if not WinWriteFile(Pipe, @B[Sent], DWORD(Length(B) - Sent), N, nil) then begin Result := False; Exit; end;
-    if N = 0 then begin Result := False; Exit; end;
-    Inc(Sent, Integer(N));
+    if WinWriteFile(Pipe, @B[Sent], DWORD(Length(B) - Sent), N, @Ov) then
+    begin
+      if N = 0 then begin Result := False; Exit; end;
+      Inc(Sent, Integer(N));
+    end
+    else
+    begin
+      Err := WinGetLastError;
+      if Err <> 997 then begin Result := False; Exit; end; // ERROR_IO_PENDING
+      Handles[0] := IoEvent;
+      Handles[1] := G1StopEvent;
+      WaitRes := WinWaitForMultipleObjects(2, @Handles[0], False, G1_IO_TIMEOUT_MS);
+      if WaitRes <> G1_WAIT_OBJECT_0 then
+      begin
+        WinCancelIoEx(Pipe, @Ov);
+        WinGetOverlappedResult(Pipe, @Ov, N, True);
+        Result := False;
+        Exit;
+      end;
+      N := 0;
+      if not WinGetOverlappedResult(Pipe, @Ov, N, False) then begin Result := False; Exit; end;
+      if N = 0 then begin Result := False; Exit; end;
+      Inc(Sent, Integer(N));
+    end;
   end;
 end;
 
-function G1ReadFrame(Pipe: THandle; out Payload: AnsiString): Boolean;
+function G1ReadFrame(Pipe: THandle; ReadEv: THandle; out Payload: AnsiString): Boolean;
 var
   Header: array[0..15] of Byte;
   Len: LongWord;
 begin
   Result := False;
   Payload := '';
-  if not G1ReadExact(Pipe, @Header[0], 16) then Exit;
+  if not G1ReadExact(Pipe, @Header[0], 16, ReadEv) then Exit;
   if (Header[0] <> $47) or (Header[1] <> $54) or (Header[2] <> $42) or (Header[3] <> $31) then Exit;
   if (Header[4] <> 1) or (Header[5] <> 2) then Exit;
   if (Header[6] <> 0) or (Header[7] <> 0) then Exit;
@@ -505,7 +570,7 @@ begin
   SetLength(Payload, Len);
   if Len > 0 then
   begin
-    if not G1ReadExact(Pipe, @Payload[1], Len) then Exit;
+    if not G1ReadExact(Pipe, @Payload[1], Len, ReadEv) then Exit;
   end;
   Result := True;
 end;
@@ -762,7 +827,7 @@ begin
             ',"seq":' + IntToStr(Seq) + ',"op":"' + Op + '","payload":"","mac":"' + Mac + '"}';
 end;
 
-function G1Exchange(Pipe: THandle; const Op, Nonce: AnsiString; Seq: Int64; out R: TResp): Boolean;
+function G1Exchange(Pipe: THandle; ReadEv, WriteEv: THandle; const Op, Nonce: AnsiString; Seq: Int64; out R: TResp): Boolean;
 var
   Ts: Int64;
   GotHex, ReqJson, RespJson: AnsiString;
@@ -777,8 +842,8 @@ begin
   if not G1HmacSha256Hex(G1Key[0], 32, Canon[0], Length(Canon), GotHex) then Exit;
   ReqJson := G1BuildRequestJson(G1SidHex, Nonce, Op, GotHex, Ts, Seq);
   Frame := G1BuildFrame(1, ReqJson);
-  if not G1WriteExact(Pipe, Frame) then Exit;
-  if not G1ReadFrame(Pipe, RespJson) then Exit;
+  if not G1WriteExact(Pipe, Frame, WriteEv) then Exit;
+  if not G1ReadFrame(Pipe, ReadEv, RespJson) then Exit;
   if not G1ParseResponseJson(RespJson, R) then Exit;
   if not G1VerifyResponse(G1SidHex, Nonce, Seq, R) then Exit;
   Result := True;
@@ -799,7 +864,7 @@ procedure G1JoinAndRelease;
 begin
   if G1Thread <> 0 then
   begin
-    WinWaitForSingleObject(G1Thread, 3000);
+    WinWaitForSingleObject(G1Thread, G1_STOP_WAIT_MS);
     WinCloseHandle(G1Thread);
     G1Thread := 0;
   end;
@@ -811,6 +876,7 @@ end;
 function G1ThreadProc(lpParameter: Pointer): DWORD; stdcall;
 var
   Pipe: THandle;
+  ReadEv, WriteEv: THandle;
   R: TResp;
   N1, N2, N3: AnsiString;
   I: Integer;
@@ -818,45 +884,61 @@ var
 begin
   Result := 0;
   Pipe := THandle(-1);
+  ReadEv := 0;
+  WriteEv := 0;
   Ok := False;
   G1ThreadResult := 0;
   G1HandshakeOk := False;
-  for I := 1 to 200 do
-  begin
-    if WinWaitForSingleObject(G1StopEvent, 0) = G1_WAIT_OBJECT_0 then Break;
-    Pipe := WinCreateFileW(@G1PipePathW[0], G1_GENERIC_READ_WRITE, 0, nil, G1_OPEN_EXISTING, 0, 0);
-    if Pipe <> THandle(-1) then Break;
-    WinSleep(25);
-  end;
-  if Pipe = THandle(-1) then
-    G1ThreadResult := G1_ERR_CONNECT
-  else
-  begin
-    N1 := G1RandomNonceHex;
-    N2 := G1RandomNonceHex;
-    N3 := G1RandomNonceHex;
-    if (N1 = '') or (N2 = '') or (N3 = '') then
-      G1ThreadResult := G1_ERR_PROTOCOL
-    else if not G1Exchange(Pipe, 'ping', N1, 1, R) then
-      G1ThreadResult := G1_ERR_PROTOCOL
-    else if not (R.Ok and (R.Code = 'ok') and (R.Payload = 'pong')) then
-      G1ThreadResult := G1_ERR_PROTOCOL
-    else if not G1Exchange(Pipe, 'capabilities', N2, 2, R) then
-      G1ThreadResult := G1_ERR_PROTOCOL
-    else if not (R.Ok and (R.Code = 'ok') and (Pos('"protocol":"gtbox.bridge.v1"', R.Payload) > 0) and (Pos('"operations":[', R.Payload) > 0)) then
-      G1ThreadResult := G1_ERR_PROTOCOL
-    else if not G1Exchange(Pipe, 'shutdown', N3, 3, R) then
-      G1ThreadResult := G1_ERR_PROTOCOL
-    else if not (R.Ok and (R.Code = 'ok') and (R.Payload = 'shutdown')) then
-      G1ThreadResult := G1_ERR_PROTOCOL
+  try
+    for I := 1 to 200 do
+    begin
+      if WinWaitForSingleObject(G1StopEvent, 0) = G1_WAIT_OBJECT_0 then Break;
+      Pipe := WinCreateFileW(@G1PipePathW[0], G1_GENERIC_READ_WRITE, 0, nil, G1_OPEN_EXISTING, G1_FILE_FLAG_OVERLAPPED, 0);
+      if Pipe <> THandle(-1) then Break;
+      WinSleep(25);
+    end;
+    if Pipe = THandle(-1) then
+      G1ThreadResult := G1_ERR_CONNECT
     else
-      Ok := True;
+    begin
+      ReadEv := WinCreateEventA(nil, True, False, nil);
+      WriteEv := WinCreateEventA(nil, True, False, nil);
+      if (ReadEv = 0) or (WriteEv = 0) then
+        G1ThreadResult := G1_ERR_THREAD
+      else
+      begin
+        N1 := G1RandomNonceHex;
+        N2 := G1RandomNonceHex;
+        N3 := G1RandomNonceHex;
+        if (N1 = '') or (N2 = '') or (N3 = '') then
+          G1ThreadResult := G1_ERR_PROTOCOL
+        else if not G1Exchange(Pipe, ReadEv, WriteEv, 'ping', N1, 1, R) then
+          G1ThreadResult := G1_ERR_PROTOCOL
+        else if not (R.Ok and (R.Code = 'ok') and (R.Payload = 'pong')) then
+          G1ThreadResult := G1_ERR_PROTOCOL
+        else if not G1Exchange(Pipe, ReadEv, WriteEv, 'capabilities', N2, 2, R) then
+          G1ThreadResult := G1_ERR_PROTOCOL
+        else if not (R.Ok and (R.Code = 'ok') and (Pos('"protocol":"gtbox.bridge.v1"', R.Payload) > 0) and (Pos('"operations":[', R.Payload) > 0)) then
+          G1ThreadResult := G1_ERR_PROTOCOL
+        else if not G1Exchange(Pipe, ReadEv, WriteEv, 'shutdown', N3, 3, R) then
+          G1ThreadResult := G1_ERR_PROTOCOL
+        else if not (R.Ok and (R.Code = 'ok') and (R.Payload = 'shutdown')) then
+          G1ThreadResult := G1_ERR_PROTOCOL
+        else
+          Ok := True;
+      end;
+    end;
+  except
+    Ok := False;
+    if G1ThreadResult = 0 then G1ThreadResult := G1_ERR_PROTOCOL;
   end;
   if not Ok then
   begin
     if G1ThreadResult = 0 then G1ThreadResult := G1_ERR_PROTOCOL;
     if G1HandshakeEvent <> 0 then WinSetEvent(G1HandshakeEvent);
     if Pipe <> THandle(-1) then WinCloseHandle(Pipe);
+    if ReadEv <> 0 then WinCloseHandle(ReadEv);
+    if WriteEv <> 0 then WinCloseHandle(WriteEv);
     Exit;
   end;
   G1ThreadResult := 0;
@@ -865,6 +947,8 @@ begin
   { 握手完成但不退出线程：等待 G1Stop/Disable 有界停止，保证 M2 可验证无残留线程。 }
   while WinWaitForSingleObject(G1StopEvent, 500) <> G1_WAIT_OBJECT_0 do ;
   if Pipe <> THandle(-1) then WinCloseHandle(Pipe);
+  if ReadEv <> 0 then WinCloseHandle(ReadEv);
+  if WriteEv <> 0 then WinCloseHandle(WriteEv);
 end;
 
 function GTBoxRgssG1Init(CfgPtr: Pointer): LongInt; stdcall;
@@ -918,11 +1002,11 @@ begin
     Exit;
   end;
 
-  WaitRes := WinWaitForSingleObject(G1HandshakeEvent, 15000);
+  WaitRes := WinWaitForSingleObject(G1HandshakeEvent, G1_INIT_WAIT_MS);
   if WaitRes <> G1_WAIT_OBJECT_0 then
   begin
     if G1StopEvent <> 0 then WinSetEvent(G1StopEvent);
-    if WinWaitForSingleObject(G1Thread, 3000) = G1_WAIT_OBJECT_0 then
+    if WinWaitForSingleObject(G1Thread, G1_STOP_WAIT_MS) = G1_WAIT_OBJECT_0 then
     begin
       G1JoinAndRelease;
       Result := G1_ERR_CONNECT;
@@ -934,7 +1018,7 @@ begin
   if not G1HandshakeOk then
   begin
     RC := G1ThreadResult;
-    if WinWaitForSingleObject(G1Thread, 3000) = G1_WAIT_OBJECT_0 then
+    if WinWaitForSingleObject(G1Thread, G1_STOP_WAIT_MS) = G1_WAIT_OBJECT_0 then
     begin
       G1JoinAndRelease;
       if RC >= 0 then RC := G1_ERR_PROTOCOL;
@@ -960,7 +1044,7 @@ begin
   if G1StopEvent <> 0 then WinSetEvent(G1StopEvent);
   if G1Thread <> 0 then
   begin
-    WaitRes := WinWaitForSingleObject(G1Thread, 3000);
+    WaitRes := WinWaitForSingleObject(G1Thread, G1_STOP_WAIT_MS);
     if WaitRes <> G1_WAIT_OBJECT_0 then
     begin
       Result := G1_ERR_STOP_TIMEOUT;
