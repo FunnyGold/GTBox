@@ -255,6 +255,7 @@ public static class GodotNativeMap
             {
                 ["key"] = c.Key,
                 ["translated"] = g.Translated,
+                ["raw_preserved"] = g.RawPreserved,
                 ["first_segment_index"] = g.FirstIndex,
                 ["occurrences_in_project"] = g.Count,
                 ["file"] = g.File?.DeepClone() ?? JsonValue.Create(""),

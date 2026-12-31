@@ -96,7 +96,7 @@ public static class GodotNativeCommand
                 || !o.TryGetValue("out-dir", out var rpOut) || string.IsNullOrWhiteSpace(rpOut) || rpOut == "true")
             {
                 Console.WriteLine("用法：godotnative --run-project --project <TranslationProject JSON> --game <隔离副本exe> --out-dir <新空目录>");
-                Console.WriteLine("        --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll> [--baseline-capture <capture.jsonl>]");
+            Console.WriteLine("        --injector <gtbox_inject64.exe> --dll <gtbox_godot_bridge.dll> [--baseline-capture <capture.jsonl>] [--preserve-raw-keys]");
                 Console.WriteLine("        [--baseline-ms 8000] [--observe-ms 20000] [--ready-timeout-ms 20000] [--stop-timeout-ms 20000] [--game-args \"…\"]");
                 Console.WriteLine("  说明：baseline 无 map 观察（或复用 capture）→ GodotNativeMap 生成 live.map（0 条 fail-closed）→ live --map-file 应用 → run-summary.json；不嵌入/不下载二进制。");
                 return 1;

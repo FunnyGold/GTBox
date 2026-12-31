@@ -127,6 +127,16 @@ public static partial class SelfTest
             var sRawOff = ParseStats(rawOff);
             var sRawOn = ParseStats(rawOn);
             var rawOnLines = rawOn.MapText.TrimEnd('\n').Split('\n');
+            var selRawOn = sRawOn["selected"]!.AsArray();
+            var rawPreservedSelKeys = selRawOn
+                .Where(x => x!["raw_preserved"]!.GetValue<bool>())
+                .Select(x => x!["key"]!.GetValue<string>())
+                .OrderBy(x => x, StringComparer.Ordinal)
+                .ToArray();
+            var rawSelectedFlagsOk = selRawOn.Count == 5
+                && selRawOn.All(x => x!["raw_preserved"] is not null)
+                && rawPreservedSelKeys.SequenceEqual(new[] { "FullＡ", "Skipping…", "Start " })
+                && sRawOff["selected"]!.AsArray().All(x => !x!["raw_preserved"]!.GetValue<bool>());
             var rawOk = rawOff.MapText == "Start=>开始\nOk=>好\n" && rawOff.MapEntries == 2
                 && SkipCount(sRawOff, "normalization_not_wire_exact") == 6 && rawOff.StatsJson.Contains("\"preserve_raw_keys\": false", StringComparison.Ordinal)
                 && rawOn.MapEntries == 5 && rawOnLines.Length == 5
@@ -140,9 +150,10 @@ public static partial class SelfTest
                 && StatInt(sRawOn, "raw_preserved_eligible_keys") == 3 && StatInt(sRawOn, "raw_preserved_selected_keys") == 3
                 && StatInt(sRawOn, "conflicting_translation_keys") == 1 && SkipCount(sRawOn, "normalization_not_wire_exact") == 0
                 && SkipCount(sRawOn, "control_char_or_newline") == 1 && SkipCount(sRawOn, "from_too_long") == 1
+                && rawSelectedFlagsOk
                 && rawOn.StatsJson.Contains("\"preserve_raw_keys\": true", StringComparison.Ordinal);
             Check("Godot 原生桥 project→map：--preserve-raw-keys 默认OFF/开启保留raw键且冲突控制符超长仍拒", rawOk,
-                $"off_entries={rawOff.MapEntries} on_entries={rawOn.MapEntries} on_lines={rawOnLines.Length} rawPreservedEligible={sRawOn["raw_preserved_eligible_keys"]}");
+                $"off_entries={rawOff.MapEntries} on_entries={rawOn.MapEntries} on_lines={rawOnLines.Length} rawPreservedEligible={sRawOn["raw_preserved_eligible_keys"]} rawSelectedFlags={rawSelectedFlagsOk}");
 
             // 2) 64 槽 + 127/255 字节边界 + 溢出拒绝 + 项目顺序截断。
             var a127 = new string('A', 127);
