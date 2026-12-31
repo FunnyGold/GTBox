@@ -27,6 +27,8 @@ public static class GodotNativeMap
     public const int MaxEntries = 64;
     public const int MaxFromBytes = 127;
     public const int MaxToBytes = 255;
+    public const int MaxSkipSamplesPerReason = 3;
+    public const int MaxSkipSampleChars = 80;
 
     private sealed class Group
     {
@@ -94,7 +96,22 @@ public static class GodotNativeMap
             throw new InvalidDataException("not a GTBox TranslationProject: expected object with Segments array");
 
         var skip = new SortedDictionary<string, int>(StringComparer.Ordinal);
-        void Skip(string reason, int n = 1) => skip[reason] = skip.GetValueOrDefault(reason) + n;
+        var skipSamples = new SortedDictionary<string, List<(string Text, int Utf8Bytes)>>(StringComparer.Ordinal);
+        void Skip(string reason, int n = 1, string? sample = null)
+        {
+            skip[reason] = skip.GetValueOrDefault(reason) + n;
+            if (string.IsNullOrEmpty(sample)) return;
+            if (!skipSamples.TryGetValue(reason, out var list))
+            {
+                list = new List<(string Text, int Utf8Bytes)>();
+                skipSamples[reason] = list;
+            }
+            if (list.Count >= MaxSkipSamplesPerReason) return;
+            var preview = sample.Length > MaxSkipSampleChars ? sample[..MaxSkipSampleChars] + "…" : sample;
+            var bytes = Encoding.UTF8.GetByteCount(sample);
+            foreach (var existing in list) if (existing.Text == preview && existing.Utf8Bytes == bytes) return;
+            list.Add((preview, bytes));
+        }
 
         int markedExcluded = 0, markedFailed = 0, semanticValid = 0, changedByNormalization = 0, origWithSquareBrackets = 0;
         var groups = new Dictionary<string, Group>(StringComparer.Ordinal);
@@ -120,8 +137,8 @@ public static class GodotNativeMap
             var original = oEl.GetString() ?? "";
             var translated = tEl.GetString() ?? "";
             if (PyStrip(original).Length == 0) { Skip("empty_original"); continue; }
-            if (PyStrip(translated).Length == 0) { Skip("empty_translation"); continue; }
-            if (PyStrip(original) == PyStrip(translated)) { Skip("same_as_original"); continue; }
+            if (PyStrip(translated).Length == 0) { Skip("empty_translation", 1, original); continue; }
+            if (PyStrip(original) == PyStrip(translated)) { Skip("same_as_original", 1, original); continue; }
             semanticValid++;
             if (original.Contains('[') && original.Contains(']')) origWithSquareBrackets++;
             var key = NormalizeKey(original);
@@ -130,7 +147,7 @@ public static class GodotNativeMap
             if (!string.Equals(key, original, StringComparison.Ordinal))
             {
                 changedByNormalization++;
-                Skip("normalization_not_wire_exact");
+                Skip("normalization_not_wire_exact", 1, original);
                 continue;
             }
             if (!groups.TryGetValue(key, out var g))
@@ -164,10 +181,10 @@ public static class GodotNativeMap
         foreach (var key in groupOrder)
         {
             var g = groups[key];
-            if (conflictKeys.Contains(key)) { Skip("conflicting_translation_key", g.Count); continue; }
+            if (conflictKeys.Contains(key)) { Skip("conflicting_translation_key", g.Count, key); continue; }
             if (g.Count > 1) { duplicateKeys++; duplicateOccurrences += g.Count - 1; }
             var problem = WireProblem(key, g.Translated);
-            if (problem is not null) { Skip(problem, g.Count); continue; }
+            if (problem is not null) { Skip(problem, g.Count, problem == "to_too_long" ? g.Translated : key); continue; }
             safe.Add(new Candidate { Key = key, Group = g, FirstIndex = g.FirstIndex });
         }
 
@@ -243,6 +260,13 @@ public static class GodotNativeMap
 
         var skipObj = new JsonObject();
         foreach (var kv in skip) skipObj[kv.Key] = kv.Value;
+        var skipSamplesObj = new JsonObject();
+        foreach (var kv in skipSamples)
+        {
+            var arr = new JsonArray();
+            foreach (var item in kv.Value) arr.Add(new JsonObject { ["text"] = item.Text, ["utf8_bytes"] = item.Utf8Bytes });
+            skipSamplesObj[kv.Key] = arr;
+        }
 
         var captureObj = new JsonObject
         {
@@ -282,6 +306,7 @@ public static class GodotNativeMap
             ["map_entries"] = selected.Count,
             ["omitted_due_to_bridge_cap"] = omitted,
             ["skipped_reason_counts"] = skipObj,
+            ["skipped_samples"] = skipSamplesObj,
             ["capture"] = captureObj,
             ["selected"] = selectedArr,
             ["wire_limits"] = new JsonObject

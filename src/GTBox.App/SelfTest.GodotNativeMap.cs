@@ -99,6 +99,22 @@ public static partial class SelfTest
             Check("Godot 原生桥 project→map：过滤/冲突/规范化/线缆限制与实验夹具一致", filtersOk,
                 $"entries={r1.MapEntries} eligible={r1.EligibleUniqueKeys} len={r1.MapText.Length}");
 
+            var ss1 = s1["skipped_samples"]!.AsObject();
+            var normArr = ss1["normalization_not_wire_exact"]?.AsArray();
+            var fromLongArr = ss1["from_too_long"]?.AsArray();
+            var toLongArr = ss1["to_too_long"]?.AsArray();
+            var normSampleFound = false;
+            if (normArr is not null) foreach (var n in normArr) if (n is not null && n["text"]!.GetValue<string>().Contains("FullＡ", StringComparison.Ordinal)) normSampleFound = true;
+            var samplesSubsetOk = true;
+            foreach (var kv in ss1) if (SkipCount(s1, kv.Key) <= 0) samplesSubsetOk = false;
+            var samplesOk = samplesSubsetOk && normArr is { Count: >= 1 and <= GodotNativeMap.MaxSkipSamplesPerReason }
+                && normSampleFound && fromLongArr is { Count: 1 } && toLongArr is { Count: 1 }
+                && fromLongArr[0]!["text"]!.GetValue<string>().EndsWith("…", StringComparison.Ordinal)
+                && fromLongArr[0]!["utf8_bytes"]!.GetValue<int>() == 128
+                && toLongArr[0]!["utf8_bytes"]!.GetValue<int>() == 258;
+            Check("Godot 原生桥 project→map：skipped_samples 每类最多3条/预览截断且含原始UTF-8字节", samplesOk,
+                $"normSamples={normArr?.Count ?? 0} from128={fromLongArr?.Count ?? 0} to258={toLongArr?.Count ?? 0} subset={samplesSubsetOk}");
+
             // 2) 64 槽 + 127/255 字节边界 + 溢出拒绝 + 项目顺序截断。
             var a127 = new string('A', 127);
             var b255 = new string('B', 255);
