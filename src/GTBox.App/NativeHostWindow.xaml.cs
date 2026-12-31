@@ -593,7 +593,9 @@ public partial class NativeHostWindow : Window
                 return (false, $"注入桥执行失败（RGSSEval={res}）");
             }
             LogRgss($"悬浮层修改器：{label} 已执行（悬浮层按钮→RgssInjectionClient.Eval→RGSSEval=0；未写脚本）");
-            RgssAudit.Write("action", inject.SessionId, "overlay:modifier:button", action, 0, "ok", RgssInjectionClient.ProbeVersion);
+            var st = await ReadRgssModifierStateAsync();
+            RgssAudit.Write("action", inject.SessionId, "overlay:modifier:button", action, 0, "ok", RgssInjectionClient.ProbeVersion,
+                stateDigest: RgssAudit.StateDigest(st));
             return (true, "已执行：" + label);
         }
         catch (Exception ex)

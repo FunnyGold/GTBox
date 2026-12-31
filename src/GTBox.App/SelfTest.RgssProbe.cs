@@ -1,6 +1,7 @@
 using System.IO;
 using System.Reflection;
 using GTBox.Core;
+using GTBox.Core.Engines;
 
 namespace GTBox.App;
 
@@ -67,6 +68,7 @@ public static partial class SelfTest
                  && r.GetProperty("evalRc").GetInt32() == 0
                  && r.GetProperty("result").GetString() == "ok"
                  && r.GetProperty("probeVersion").GetString() == "0550fe354f4b"
+                 && r.GetProperty("stateDigest").GetString() == "deadbeef"
                  && !line.Contains("sessionKey", StringComparison.Ordinal)
                  && !line.Contains("\"token\"", StringComparison.Ordinal)
                  && !line.Contains("\"script\"", StringComparison.Ordinal)
@@ -75,6 +77,41 @@ public static partial class SelfTest
         }
         catch (Exception ex) { detail = ex.GetType().Name + ": " + ex.Message; }
         Check("T2 RGSS审计：bridge-audit JSONL字段schema/family/transport/session/kind/initiator/action/evalRc/result且无密钥/token/脚本正文", ok, detail);
+    }
+
+    /// <summary>T2 stateDigest：相同真实状态稳定、任一字段变化即改变、Ok=false 为空。</summary>
+    private static void TestRgssStateDigest()
+    {
+        var ok = false;
+        var detail = "";
+        try
+        {
+            var s1 = new RuntimeModifierState
+            {
+                Ok = true, InGame = true, Gold = 10000, God = true, Wall = false, NoEncounter = false,
+                Speed = 2, MapId = 3, MapName = "冒険者ギルド", PlayerX = 20, PlayerY = 9, ModifiedCount = 2,
+            };
+            var s1b = new RuntimeModifierState
+            {
+                Ok = true, InGame = true, Gold = 10000, God = true, Wall = false, NoEncounter = false,
+                Speed = 2, MapId = 3, MapName = "冒険者ギルド", PlayerX = 20, PlayerY = 9, ModifiedCount = 2,
+            };
+            var s2 = new RuntimeModifierState
+            {
+                Ok = true, InGame = true, Gold = 10001, God = true, Wall = false, NoEncounter = false,
+                Speed = 2, MapId = 3, MapName = "冒険者ギルド", PlayerX = 20, PlayerY = 9, ModifiedCount = 2,
+            };
+            var s3 = new RuntimeModifierState { Ok = false };
+            var d1 = RgssAudit.StateDigest(s1);
+            var d1b = RgssAudit.StateDigest(s1b);
+            var d2 = RgssAudit.StateDigest(s2);
+            var d3 = RgssAudit.StateDigest(s3);
+            var d4 = RgssAudit.StateDigest(null);
+            ok = d1.Length == 64 && d1 == d1b && d1 != d2 && d3.Length == 0 && d4.Length == 0;
+            detail = $"len={d1.Length} stable={d1 == d1b} changed={d1 != d2} emptyWhenNotOk={d3.Length == 0 && d4.Length == 0}";
+        }
+        catch (Exception ex) { detail = ex.GetType().Name + ": " + ex.Message; }
+        Check("T2 RGSS审计：stateDigest 同状态稳定/状态变化改变/Ok=false为空", ok, detail);
     }
 
     /// <summary>T2 Stage 1：4MB 轮转与写失败吞掉（用隔离临时目录，不触碰真实 logs/bridge-audit.jsonl）。</summary>

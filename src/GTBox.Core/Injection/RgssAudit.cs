@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Globalization;
+using GTBox.Core.Engines;
 
 namespace GTBox.Core;
 
@@ -88,5 +90,26 @@ public static class RgssAudit
     {
         if (string.IsNullOrEmpty(text)) return "";
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text))).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// 悬浮层按钮动作后的真实状态摘要（仅哈希，不落盘游戏/存档原文）：
+    /// 固定字段顺序的规范化串再做 SHA-256；Ok=false/缺失时返回空串。字段含义见 RuntimeModifierState。
+    /// </summary>
+    public static string StateDigest(RuntimeModifierState? st)
+    {
+        if (st is null || !st.Ok) return "";
+        var canonical = "inGame=" + (st.InGame ? "1" : "0")
+            + ";gold=" + st.Gold.ToString(CultureInfo.InvariantCulture)
+            + ";god=" + (st.God ? "1" : "0")
+            + ";wall=" + (st.Wall ? "1" : "0")
+            + ";noEncounter=" + (st.NoEncounter ? "1" : "0")
+            + ";speed=" + st.Speed.ToString(CultureInfo.InvariantCulture)
+            + ";mapId=" + st.MapId.ToString(CultureInfo.InvariantCulture)
+            + ";mapName=" + st.MapName
+            + ";playerX=" + st.PlayerX.ToString(CultureInfo.InvariantCulture)
+            + ";playerY=" + st.PlayerY.ToString(CultureInfo.InvariantCulture)
+            + ";modified=" + st.ModifiedCount.ToString(CultureInfo.InvariantCulture);
+        return Digest(canonical);
     }
 }
