@@ -13,7 +13,9 @@
 - Debug 构建 App/Cli 0 错误；Debug 自测（隔离 `GTBOX_DATA_DIR`）：**1799/1799 全部通过**；版本门断言 PASS：`4.4 script / 4.6-4.7 autoload / others refuse unless force`，autoload/override 安全断言 PASS；日志 `gtbox-audit-20261224/r374-t5e-autoload-1.89.0/data-debug/logs/selftest-20261231-083700.log`。
 - Debug CLI `godotscript --check`：Justan 4.7.0 与 Mobhent 4.7.2 均 exit0，显示“已实测支持（4.6.x/4.7.x：外部 override.cfg [autoload]…）”，启动方式 4.6.x/4.7.x。
 - Debug CLI 真机（Justan 4.7.0 隔离副本；APPDATA/LOCALAPPDATA 重定向；未注入/未改 PCK/EXE）：`--launch --no-overlay --text-map (5条) --fallback-all` → **exit0**，marker 出现、临时 `override.cfg` 自动删除；PID 14604；`gtbox_runtime.log`：`initialize`、`font built fallbacks=2`、`text_map_replaced=7`、`font_fallback_patched=2`、`frames=90 current_scene=TitleScreen`；截图 OCR：`开始游戏 / 读取存档 / 画廊吉(𠮷) / 选项设置 / 退出游戏`；无残留进程。
-- H 1.89.0 安装、自测与安装版真机结果记录在 `docs/evidence/round374-t5e-autoload-1.89.0.md`。
+- 发布构建：源码提交 `c03f0199eaa58449cb28db57c9a04e1ca54af30d`；`publish.ps1 -Version 1.89.0` exit0，`dist\GTBox-1.89.0-win-x64.zip` 112,845,132B SHA-256 `28F147FBDC0E05CFFC61C7E9316C1D7CFEE3C0997260C809489F90DE09BFF1EE`；`build_setup.ps1` exit0，`dist\GTBox-1.89.0-Setup.exe` 100,600,628B SHA-256 `7F4AC2CA34FEB839232277146BCAD110F1D19D8CB9D73A9EBE2A10F3EC58D5B6`。
+- H 静默安装 exit0：H `GTBox.exe`/`gtbox-cli.exe` 均 `1.89.0+c03f0199eaa58449cb28db57c9a04e1ca54af30d`，build-info version 1.89.0/sourceCommit `c03f0199…`/sourceTreeClean true；H 自测 **1798/1798 全部通过**（`selftest-h-1798.log`）。
+- H 1.89.0 真机（Justan 4.7.0 隔离副本，APPDATA 重定向）：`gtbox-cli godotscript --launch --no-overlay --text-map (5条) --fallback-all` → **exit0**，marker 出现、override 自动删除，PID 17440；`gtbox_runtime.log`：`initialize`/`font built fallbacks=2`/`text_map_replaced=7`/`font_fallback_patched=2`/`frames=90 current_scene=TitleScreen`；OCR `开始游戏/读取存档/画廊吉(𠮷)/选项设置/退出游戏`；无残留。H `--check` Mobhent 4.7.2 exit0（4.6.x/4.7.x 支持）。详见 `docs/evidence/round374-t5e-autoload-1.89.0.md`。
 
 ## 边界
 - 属脚本/配置分支（`override.cfg [autoload]` + 外部 GDScript），**不是原生注入/字体 hook**，不计入注入验收；4.7.2 真机仅做 autoload 探针与 CLI `--check`，产品 `--launch` 真机本轮为 Justan 4.7.0；未测试所有 4.7.x 补丁版本（只支持 4.x minor 7，未知补丁不保证）。
