@@ -15,4 +15,10 @@ Break` 控制符、X*128 超长仍拒。
 
 ## 验证（源码提交前）
 - Debug 构建 0 错误；Debug 自测 **1807/1807**（新断言 PASS：off_entries=2 on_entries=5 on_lines=5 rawPreservedEligible=3）。
-- 发布/H、真实项目 `--preserve-raw-keys` 对比验证待本轮后续填写。
+- H 1.89.10 静默安装 exit0；H 自测 **1806/1806**（新断言 PASS）。
+- 发布物：zip 112,962,506B SHA `AA7D1337EB392DF36EDA8BEFEC487A0E2428927CFD5B04BB89A227A23FB5536A`；setup 100,654,501B SHA `95E00190749527B0F7DC209182A23AD54EC74427906BA838E873C27427D21DCD`；H `1.89.10+188741d5f56bbd18d91f0acb5fc9c6f699b10c9a`。
+
+## 真实项目离线对比（r420，H1.89.10 `godotnative --map`，纯离线）
+- Justan/Mobhent/GoingFlat + 历史 capture：OFF map 与1.89.9 r417 **逐字节一致**（14/1/7条）；ON eligible 636→668（raw_preserved_eligible 32）、6890→7010（120）、20103→20119（16），`normalization_not_wire_exact` 清零；capture 仅覆盖初始画面，`raw_preserved_selected_keys=0`，故 ON map 未变。
+- 无 capture（project_order）：Justan ON raw_preserved_selected=1，命中真实 raw 键 `You can change the order of the event sections here. `（53B，尾部空格）原样入 map；Mobhent/GoingFlat 前64条未含 raw 键，selected=0。
+- 边界：ON 仍非 native 规范化（`…`不自动配`...`），多行/CRLF、>127B 超长未覆盖；未启动游戏/未注入/未做作弊 UI 验收；未推送/未 Release/未签名。
