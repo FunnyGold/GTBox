@@ -17,3 +17,5 @@
 - H CLI 离线：三真实项目 from_too_long 11/476/160，observed_keys/events 均0、samples=[]；受控夹具 observed_keys=1/events=2/sample 128B 出现2次。
 - 边界：仅诊断统计，未实现 >127B wire 扩展（Phase2 D D1 仍按设计暂缓）；未启动/未注入/未做作弊 UI 验收。
 - GitHub Release：`v1.89.14`（tag `v1.89.14`，目标提交 `ff21057889877b36eaf832db5615668f9bb4fb8c`；安装包/绿色版/gtbox-update.json 三资产）。
+
+- GitHub 发布完成（2027-01-01）：Release `v1.89.14` 已公开，tag `v1.89.14` 指向构建提交 `ff210578…`；三资产已上传并 digest 回查一致（Setup `96ecb948…5f08`、zip `ccee0e5e…0fac`、gtbox-update.json `de57513e…af8c`）；gtbox-update.json 已复制到 G/E dist。
