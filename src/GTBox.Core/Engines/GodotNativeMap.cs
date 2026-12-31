@@ -34,6 +34,7 @@ public static class GodotNativeMap
     {
         public int FirstIndex;
         public int Count;
+        public bool RawPreserved;
         public string Translated = "";
         public readonly HashSet<string> Translations = new(StringComparer.Ordinal);
         public JsonNode? File;
@@ -84,7 +85,7 @@ public static class GodotNativeMap
     }
 
     /// <summary>生成 map 文本与统计；project 只读、capture 可选（只统计 event=="text_captured" 的非空 raw text）。</summary>
-    public static GodotNativeMapResult Generate(string projectPath, string? capturePath = null)
+    public static GodotNativeMapResult Generate(string projectPath, string? capturePath = null, bool preserveRawKeys = false)
     {
         // 严格 UTF-8：无效字节 fail-closed（replacement 不允许），同时自动剥离 UTF-8 BOM。
         string text;
@@ -147,8 +148,12 @@ public static class GodotNativeMap
             if (!string.Equals(key, original, StringComparison.Ordinal))
             {
                 changedByNormalization++;
-                Skip("normalization_not_wire_exact", 1, original);
-                continue;
+                if (!preserveRawKeys)
+                {
+                    Skip("normalization_not_wire_exact", 1, original);
+                    continue;
+                }
+                key = original; // opt-in：raw 原样入 map（native 仍 raw-exact，不做隐式规范化）
             }
             if (!groups.TryGetValue(key, out var g))
             {
@@ -156,6 +161,7 @@ public static class GodotNativeMap
                 {
                     FirstIndex = current,
                     Count = 1,
+                    RawPreserved = !string.Equals(original, NormalizeKey(original), StringComparison.Ordinal),
                     Translated = translated,
                     File = PropNode(seg, "File"),
                     Locator = PropNode(seg, "Locator"),
@@ -305,6 +311,9 @@ public static class GodotNativeMap
             ["eligible_unique_keys"] = safe.Count,
             ["map_entries"] = selected.Count,
             ["omitted_due_to_bridge_cap"] = omitted,
+            ["preserve_raw_keys"] = preserveRawKeys,
+            ["raw_preserved_eligible_keys"] = safe.Count(c => c.Group.RawPreserved),
+            ["raw_preserved_selected_keys"] = selected.Count(c => c.Group.RawPreserved),
             ["skipped_reason_counts"] = skipObj,
             ["skipped_samples"] = skipSamplesObj,
             ["capture"] = captureObj,
@@ -334,9 +343,9 @@ public static class GodotNativeMap
     }
 
     /// <summary>生成并原子写入 map（UTF-8 no BOM、LF）与可选 stats JSON（UTF-8 no BOM、LF）；返回结果。</summary>
-    public static GodotNativeMapResult Write(string projectPath, string outPath, string? capturePath = null, string? reportPath = null)
+    public static GodotNativeMapResult Write(string projectPath, string outPath, string? capturePath = null, string? reportPath = null, bool preserveRawKeys = false)
     {
-        var result = Generate(projectPath, capturePath);
+        var result = Generate(projectPath, capturePath, preserveRawKeys);
         var mapFull = Path.GetFullPath(outPath);
         var reportFull = string.IsNullOrEmpty(reportPath) ? null : Path.GetFullPath(reportPath!);
         var mapTmp = mapFull + ".tmp";

@@ -115,6 +115,35 @@ public static partial class SelfTest
             Check("Godot 原生桥 project→map：skipped_samples 每类最多3条/预览截断且含原始UTF-8字节", samplesOk,
                 $"normSamples={normArr?.Count ?? 0} from128={fromLongArr?.Count ?? 0} to258={toLongArr?.Count ?? 0} subset={samplesSubsetOk}");
 
+            // 3c) --preserve-raw-keys：默认 OFF 与 1.89.9 行为一致；ON 时 raw 省略号/尾部空格/全角入 map，冲突/控制符/超长仍拒。
+            WriteMapProject(project, new[]
+            {
+                MapSeg("Skipping…", "跳过…"), MapSeg("Start", "开始"), MapSeg("Start ", "开始空格"),
+                MapSeg("FullＡ", "全角"), MapSeg("Dup…", "冲突一"), MapSeg("Dup…", "冲突二"),
+                MapSeg("Line\nBreak", "换行"), MapSeg(new string('X', 128), "太长原文"), MapSeg("Ok", "好"),
+            });
+            var rawOff = GodotNativeMap.Generate(project);
+            var rawOn = GodotNativeMap.Generate(project, null, true);
+            var sRawOff = ParseStats(rawOff);
+            var sRawOn = ParseStats(rawOn);
+            var rawOnLines = rawOn.MapText.TrimEnd('\n').Split('\n');
+            var rawOk = rawOff.MapText == "Start=>开始\nOk=>好\n" && rawOff.MapEntries == 2
+                && SkipCount(sRawOff, "normalization_not_wire_exact") == 6 && rawOff.StatsJson.Contains("\"preserve_raw_keys\": false", StringComparison.Ordinal)
+                && rawOn.MapEntries == 5 && rawOnLines.Length == 5
+                && rawOn.MapText.Contains("Skipping…=>跳过…", StringComparison.Ordinal)
+                && rawOn.MapText.Contains("Start =>开始空格", StringComparison.Ordinal)
+                && rawOn.MapText.Contains("FullＡ=>全角", StringComparison.Ordinal)
+                && rawOn.MapText.Contains("Start=>开始", StringComparison.Ordinal)
+                && rawOn.MapText.Contains("Ok=>好", StringComparison.Ordinal)
+                && !rawOn.MapText.Contains("Dup…=>", StringComparison.Ordinal) && !rawOn.MapText.Contains("Line\nBreak=>", StringComparison.Ordinal)
+                && !rawOn.MapText.Contains("TooLong", StringComparison.Ordinal) && !rawOn.MapText.Contains(new string('X', 128), StringComparison.Ordinal)
+                && StatInt(sRawOn, "raw_preserved_eligible_keys") == 3 && StatInt(sRawOn, "raw_preserved_selected_keys") == 3
+                && StatInt(sRawOn, "conflicting_translation_keys") == 1 && SkipCount(sRawOn, "normalization_not_wire_exact") == 0
+                && SkipCount(sRawOn, "control_char_or_newline") == 1 && SkipCount(sRawOn, "from_too_long") == 1
+                && rawOn.StatsJson.Contains("\"preserve_raw_keys\": true", StringComparison.Ordinal);
+            Check("Godot 原生桥 project→map：--preserve-raw-keys 默认OFF/开启保留raw键且冲突控制符超长仍拒", rawOk,
+                $"off_entries={rawOff.MapEntries} on_entries={rawOn.MapEntries} on_lines={rawOnLines.Length} rawPreservedEligible={sRawOn["raw_preserved_eligible_keys"]}");
+
             // 2) 64 槽 + 127/255 字节边界 + 溢出拒绝 + 项目顺序截断。
             var a127 = new string('A', 127);
             var b255 = new string('B', 255);

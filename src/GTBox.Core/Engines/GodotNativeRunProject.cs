@@ -19,6 +19,7 @@ public sealed class GodotNativeRunProjectOptions
     public int ObserveMs { get; init; } = 20000;
     public int ReadyTimeoutMs { get; init; } = 20000;
     public int StopTimeoutMs { get; init; } = 20000;
+    public bool PreserveRawKeys { get; init; }
 }
 
 public sealed class GodotNativeRunProjectResult
@@ -91,7 +92,7 @@ public static class GodotNativeRunProject
         GodotNativeMapResult map;
         try
         {
-            map = GodotNativeMap.Write(o.ProjectPath, Path.Combine(outDir, "live.map"), capture, Path.Combine(outDir, "live.map.stats.json"));
+            map = GodotNativeMap.Write(o.ProjectPath, Path.Combine(outDir, "live.map"), capture, Path.Combine(outDir, "live.map.stats.json"), o.PreserveRawKeys);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or ArgumentException or DecoderFallbackException or EncoderFallbackException or NotSupportedException)
         {
