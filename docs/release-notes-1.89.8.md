@@ -22,3 +22,6 @@
 - H：静默安装 exit0，`1.89.8+6a6e3286d2598e486c258b846cd77e9f088d280a`；H 自测 **1804/1804**；H GTBox.exe 74,702,543B SHA `2F9B0D7F…C5AE`，gtbox-cli.exe 76,556,194B SHA `8F1258C0…61C7`，build-info sourceTreeClean=true。
 - 动态 `r411`（H1.89.8 CLI + 新 native，隔离副本/APPDATA 重定向，30s）：Justan 4.7.0 early exit0 elapsed37.7s/target PID8356/module_base0x7FFBA9720000/`hooks_installed` 含 rich_add0x1965880、rich_set0x1970470、rich_append0x19664d0、`hooks_skipped=[]`/Label calls100/captured100 applied14/三卸载true；Mobhent 4.7.2 suspended exit0 elapsed40.6s/target PID36248/rich_add0x1969900、rich_set0x1974550、rich_append0x196a550/`hooks_skipped=[]`/Label calls117/captured117 applied1/三卸载true；无残留。
 - **边界**：两桶 30s 基线内 RT47 三方法调用计数均为 0——只证明新入口字节通过安装校验、DLL/钩子安装未崩、原 Label 捕获回填链路正常、安全卸载正常；**未取得 RichTextLabel 捕获/回填（applied）命中证据，4.7.x set_text 新 ABI（stolen16/r8/r9/test）未被运行时触发验证**；需后续实际 RichTextLabel 场景或受控合成样本验证。完整证据见 `docs/evidence/round410-t5d-richtext-hooks-4.7x-1.89.8-2026-12-31.md`。
+
+## 后续真机补充（Round312，2026-12-31）
+- Justan 4.7.0 通过真实 UI 点击 Start + 序章推进触发 RichTextLabel 三钩子：`set_text`153/`append_text`69/`add_text`54（RT合计276、非空149/唯一44）；追加 map `(So cold!)=>【中】好冷！` 后 `text_applied RichTextLabel::add_text` 1条（map_index14、length18、【中】好冷！），report captured630/applied15、drop0、三卸载true。Mobhent 4.7.2 仍未触发（基线RT0）。详见 `docs/evidence/round412-t5d-richtext-live-justan-2026-12-31.md`。
