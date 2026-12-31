@@ -76,4 +76,54 @@ public static partial class SelfTest
         catch (Exception ex) { detail = ex.GetType().Name + ": " + ex.Message; }
         Check("T2 RGSS审计：bridge-audit JSONL字段schema/family/transport/session/kind/initiator/action/evalRc/result且无密钥/token/脚本正文", ok, detail);
     }
+
+    /// <summary>T2 Stage 1：4MB 轮转与写失败吞掉（用隔离临时目录，不触碰真实 logs/bridge-audit.jsonl）。</summary>
+    private static void TestRgssAuditRobustness()
+    {
+        var rotateOk = false;
+        var rotateDetail = "";
+        var failOk = false;
+        var failDetail = "";
+        var root = "";
+        try
+        {
+            root = Path.Combine(AppPaths.DataDir, "tmp", "rgss-audit-selftest-" + Guid.NewGuid().ToString("N"));
+            var logs = Path.Combine(root, "logs");
+            Directory.CreateDirectory(logs);
+            var file = Path.Combine(logs, RgssAudit.FileName);
+            File.WriteAllBytes(file, new byte[RgssAudit.RotateBytes]); // 预置 4MB 旧审计，触发轮转
+            RgssAudit.WriteTo(logs, "action", "selftest", "selftest:rotate", action: "rotate_probe", evalRc: 0, result: "ok");
+            var rotated = File.Exists(file + ".1") && new FileInfo(file + ".1").Length == RgssAudit.RotateBytes;
+            var lines = File.Exists(file) ? File.ReadAllLines(file) : Array.Empty<string>();
+            var parsed = false;
+            if (lines.Length == 1)
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(lines[0]);
+                parsed = doc.RootElement.GetProperty("action").GetString() == "rotate_probe"
+                         && doc.RootElement.GetProperty("sessionId").GetString() == "selftest";
+            }
+            rotateOk = rotated && lines.Length == 1 && parsed;
+            rotateDetail = $"rotated={rotated} rotatedBytes={(File.Exists(file + ".1") ? new FileInfo(file + ".1").Length : -1)} newLines={lines.Length} action=rotate_probe";
+
+            // 写失败注入：把 logs 目录路径设为一个已存在的文件，Directory.CreateDirectory 抛 IOException，必须被吞掉。
+            var blocker = Path.Combine(root, "blocker");
+            File.WriteAllText(blocker, "x");
+            var threw = false;
+            try { RgssAudit.WriteTo(Path.Combine(blocker, "logs"), "attach", "selftest", "selftest:fail", result: "ok"); }
+            catch { threw = true; }
+            failOk = !threw && File.Exists(blocker);
+            failDetail = $"threw={threw} blockerPreserved={File.Exists(blocker)}";
+        }
+        catch (Exception ex)
+        {
+            rotateDetail = ex.GetType().Name + ": " + ex.Message;
+            failDetail = ex.GetType().Name + ": " + ex.Message;
+        }
+        finally
+        {
+            try { if (root.Length > 0 && Directory.Exists(root)) Directory.Delete(root, true); } catch { }
+        }
+        Check("T2 RGSS审计：4MB轮转生成.1且新文件仅一行新事件", rotateOk, rotateDetail);
+        Check("T2 RGSS审计：日志目录不可建时写失败不抛出、不影响主流程", failOk, failDetail);
+    }
 }

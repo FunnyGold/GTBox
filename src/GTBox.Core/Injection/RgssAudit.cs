@@ -47,25 +47,35 @@ public static class RgssAudit
     public static void Write(string kind, string sessionId, string initiator, string? action = null,
         int? evalRc = null, string result = "ok", string? probeVersion = null, int? pid = null,
         string? stateDigest = null, string? note = null)
+        => WriteTo(AppPaths.LogsDir, kind, sessionId, initiator, action, evalRc, result, probeVersion, pid, stateDigest, note);
+
+    /// <summary>
+    /// 写入指定日志目录（自测用隔离目录；生产路径由 <see cref="Write"/> 固定为 AppPaths.LogsDir）。
+    /// 轮转阈值 4MB（旧文件改名 .1）；任何 I/O/序列化异常均吞掉，保证不影响注入/按钮/关闭主流程。
+    /// </summary>
+    public static void WriteTo(string logsDir, string kind, string sessionId, string initiator, string? action = null,
+        int? evalRc = null, string result = "ok", string? probeVersion = null, int? pid = null,
+        string? stateDigest = null, string? note = null)
     {
         try
         {
             var line = BuildLine(kind, sessionId, initiator, action, evalRc, result, probeVersion, pid, stateDigest, note);
             lock (Gate)
             {
-                Directory.CreateDirectory(AppPaths.LogsDir);
+                Directory.CreateDirectory(logsDir);
+                var filePath = Path.Combine(logsDir, FileName);
                 try
                 {
-                    var fi = new FileInfo(FilePath);
+                    var fi = new FileInfo(filePath);
                     if (fi.Exists && fi.Length >= RotateBytes)
                     {
-                        var old = FilePath + ".1";
+                        var old = filePath + ".1";
                         if (File.Exists(old)) File.Delete(old);
-                        File.Move(FilePath, old);
+                        File.Move(filePath, old);
                     }
                 }
                 catch { }
-                File.AppendAllText(FilePath, line + "\n", new UTF8Encoding(false));
+                File.AppendAllText(filePath, line + "\n", new UTF8Encoding(false));
             }
         }
         catch

@@ -261,6 +261,7 @@ public static partial class SelfTest
             TestG1Session();
             TestRgssProbeBuild();
             TestRgssAudit();
+            TestRgssAuditRobustness();
             TestProofread();
             TestElectronI18nRule();
             TestGodotI18nSource();
