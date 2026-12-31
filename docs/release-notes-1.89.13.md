@@ -14,5 +14,8 @@
 - 版本六文件升 **1.89.13**；README 链接、experimental README 更新。
 
 ## 验证
-- Debug **1810/1810**（多行转义/预检两条 PASS）；H 自测与发布/真机结果待发布后补全。
+- Debug **1810/1810**、H 自测 **1809/1809**（多行转义/预检两条 PASS）。
+- 发布物：zip 112,997,309B SHA `E9BCE28E71D37ABAD4504928A2776296EF7BDF2E3E80DE1FD4339D9B1C4C9565`；setup 100,672,626B SHA `8B22B8820B55D38B494D531E714DFA5EB1DFB7DE9B9900A143FE5CF3FA4F7049`；H `1.89.13+17b4a2a4…`；injector 423,424B SHA `4D7D79A9…AE0D`。
+- 真机（GoingFlat 4.4.1 隔离副本，r427）：受控项目副本（原 `GOING\r\nFLAT` 段补译文 `【中】平放\n测试`）+ r294 capture；H1.89.13 ON map8（marker2、multiline1、raw_selected1）vs OFF map7；H ON PID39956 capture32/applied8（目标 seq22/map_index0/length22 回填 `【中】平放\n测试`）、OFF PID39376 applied7/目标0；Debug ON PID41764 同目标命中；均 dropped0、三卸载 true、exit0、无残留。
+- 边界：未做作弊 UI 验收；仅 CR/LF 转义，其他控制符仍拒；>127B 未支持；需配套新 injector；未推送/未 Release/未签名。
 - 边界：仅 CR/LF 转义；其他控制符仍拒；>127B 未支持；多行 raw 键需同时 `--preserve-raw-keys`；需配套新 injector（旧 injector 不识别 exact=2 转义）。未推送/未 Release/未签名。
