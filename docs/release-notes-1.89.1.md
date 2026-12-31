@@ -22,4 +22,4 @@
 ## 边界
 - 软禁用只保证探针不再接受新 Eval（`GTBoxRgssDisable` 后 Init/RunAuth -2019、旧 Run -2013、AgentProcess 100009），**不卸载 DLL/Ruby aliases/hooks**；已进入 RGSSEval 的调用不受追溯；探针/宿主内存仍受同用户调试权限影响；无热卸载、无 G1 命名管道统一审计。
 - 未做远程 FreeLibrary；看门狗仍仅注入后 30s 窗口；真实探针导致黑屏未复现；需 H 新版本 sayoko/rux 悬浮层真机回归确认（见证据文档）。
-- 仅本地构建/安装/验证；未 push、未 Release、未 tag、未签名。
+- 本地构建/安装/验证；1.89.0/1.89.1 已随 Round285 推送至 GitHub main（`5413afb999ea98efbb84782438ae9724307b65fa`）；未 Release、未 tag、未签名。

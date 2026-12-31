@@ -24,4 +24,4 @@
 ## 边界
 - 属脚本/配置分支（`override.cfg [autoload]` + 外部 GDScript），**不是原生注入/字体 hook**，不计入注入验收；4.7.0/4.7.2 的产品 `--launch` 真机均已通过（Justan 4.7.0 `--text-map --fallback-all`；Mobhent 4.7.2 `--overlay-text --fallback-all`，见 Round280 证据）；未测试所有 4.7.x 补丁版本（只支持 4.x minor 7，未知补丁不保证）。
 - 字体 fallback 仍依赖系统中文字体（msyh/SimHei/Noto CJK 等）+ seguiemj/simsunb，不打包 Windows 商业字体；A2 严格 A/B 仅证明追加 fallback 修复缺字，增补平面/emoji 最终像素未裁剪人工确认。
-- 仅本地构建/安装/验证；未 push、未 Release、未 tag、未签名。
+- 本地构建/安装/验证；1.89.0/1.89.1 已随 Round285 推送至 GitHub main（`5413afb999ea98efbb84782438ae9724307b65fa`）；未 Release、未 tag、未签名。
