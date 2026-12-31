@@ -18,3 +18,6 @@
 - H：静默安装 exit0，`1.89.9+c8bba427cfeac63f032a58b3689bc48486bc9c6b`；H 自测 **1805/1805**（新断言 PASS：normSamples=3 from128=1 to258=1 subset=True）；H GTBox.exe 74,703,460B SHA-256 `EE31C3A2245092A3371FCB91D0D7B8779BD1E2ABEBE1A5044345673F29364A38`，gtbox-cli.exe 76,557,218B SHA-256 `F38A67FC0FE0C905690384BA65788C26BF58097D6F4A54C2F257BCA0E0908D3D`，build-info sourceTreeClean=true。
 - 纯离线 project→map 自测；**未启动游戏/未注入/未做作弊 UI 验收**；真实 APPDATA 未触碰、无残留。
 - **边界**：仅 stats 诊断字段；每类最多 3 条/预览 ≤80 字符非全量；未对真实大项目跑 CLI map 生成；多行/CRLF/超长仍被跳过（未实现受控规范化匹配）。完整证据见 `docs/evidence/round416-t5d-skip-samples-1.89.9-2026-12-31.md`。
+
+## 后续真实验证（Round317，2026-12-31）
+- H1.89.9 `godotnative --map` 对三真实项目（Justan 975段/Mobhent 8849段/GoingFlat 23451段）离线 exit0：`skipped_samples` 输出真实超长/规范化/边空白样例（每类≤3条、预览≤80字符、原始utf8_bytes）；原始 project/capture 只读未改。详见 `docs/evidence/round417-t5d-skip-samples-real-1.89.9-2026-12-31.md`。
