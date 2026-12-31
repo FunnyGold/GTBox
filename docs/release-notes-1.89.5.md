@@ -19,3 +19,6 @@
 - H：静默安装 exit0，`1.89.5+8b5586bb…`；H 自测 **1801/1801**（含 `TestRgssAuditRobustness` 两条新断言 PASS）；H GTBox.exe 74,700,377B SHA-256 `E811EAB0…043B`，build-info sourceTreeClean=true。
 - 真机 `r401` H1.89.5 sayoko WaitSec70 正常关闭冒烟（非作弊 UI）：runner_exit0；PID27988；日志 INFO 探针附加 HMAC 会话 `f0829996a645608f` → 等待期宿主关闭/游戏退出 → `RGSS 探针软禁用跳过` 无 WARN；`bridge-audit.jsonl` 480B 2 行：`attach`(auto:attach,pid27988,probeVersion0550fe354f4b)→`disable_skip`(auto:dispose,target_exited)；无 action（WaitSec70 未进入 Ruby 执行）；APPDATA 未触碰/无残留。
 - **边界**：4MB 轮转通过预置 4MB 文件 + `WriteTo` 隔离目录等价触达（非长期真实写满）；写失败仅覆盖 logs 路径为已存在文件的 I/O 失败，未覆盖磁盘满/权限拒绝全部 OS 错误；本轮无作弊 UI 按钮 action 验收（1.89.4 r397 已做）。完整证据见 `docs/evidence/round400-t2-rgss-audit-robustness-1.89.5-2026-12-31.md`。
+
+## 推送状态（Round305）
+- 已随 Round305 从 E 镜像推送 GitHub main（`c4e1b2f6..04ce09e3`，12 提交；远端 main `04ce09e373076196eb1ef1eb4b272618de6ba10f`）；1.89.4/1.89.5 首次上 GitHub；未 Release/tag/签名。

@@ -25,3 +25,6 @@
 - 真机 `r398` FORCE_DARK sayoko（WaitSec70）：PID28492，`watchdogAbort=true`（64.13s），进程存活；中止后外部 AuthInit=-2019、RunAuth=-2019、Run=-2013；`bridge-audit.jsonl` 同 sessionId `686f63a6ee6345a5`：`attach`→`watchdog_abort`(aborted,pid28492)→`disable`(ok)；日志 WARN 近黑后 INFO 已软禁用；无残留。
 - 数据保护：真实 `%APPDATA%\Godot` 最新写入仍 2026-12-30 17:55；本次隔离 data/home/evidence 已清理；探针未改（SHA `0550FE35…A909`）。
 - **边界**：Stage 1 只做宿主侧统一审计，RGSS 数据面仍是远程线程 HMAC-SHA256，未接入 G1 命名管道/GTB1；写失败注入、4MB 轮转、`disable_fail` 分支未逐一真机实测。完整证据见 `docs/evidence/round396-t2-rgss-audit-1.89.4-2026-12-31.md`。
+
+## 推送状态（Round305）
+- 已随 Round305 从 E 镜像推送 GitHub main（`c4e1b2f6..04ce09e3`，12 提交；远端 main `04ce09e373076196eb1ef1eb4b272618de6ba10f`）；1.89.4/1.89.5 首次上 GitHub；未 Release/tag/签名。
