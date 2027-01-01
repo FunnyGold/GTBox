@@ -52,6 +52,9 @@ const
   G1_Q_NOT_STARTED_MS = 1000;
   G1_Q_EVAL_MS = 5000;
   G1_TEST_SLOW_TRIGGER_ENV = 'GTBOX_G1_TEST_SLOW_TOGGLE_GOD_TRIGGER';
+  G1_CP_UTF8 = 65001;
+  G1_GENERIC_READ = $80000000;
+  G1_FILE_SHARE_ALL = $7;
   G1_STUB_CAPS_JSON =
     '{"protocol":"gtbox.bridge.v1","profile":"rgss.vxace","profile_version":1,' +
     '"operations":["ping","capabilities","command"],' +
@@ -166,8 +169,10 @@ var
   G1StubWall: Boolean = False;
   G1StubNoEncounter: Boolean = False;
   G1StubSpeed: Integer = 1;
-  G1StatePath: array[0..255] of AnsiChar;
-  G1StatePathLen: Integer = 0;
+  G1StatePathW: array[0..255] of WideChar;
+  G1StatePathWLen: Integer = 0;
+  G1StatePathUtf8: array[0..1023] of AnsiChar;
+  G1StatePathUtf8Len: Integer = 0;
   G1EvalCs: CRITICAL_SECTION;
   G1LifecycleCs: CRITICAL_SECTION;
   G1QueueCs: CRITICAL_SECTION;
@@ -222,6 +227,9 @@ function WinGetOverlappedResult(hFile: THandle; lpOverlapped: Pointer; var lpNum
 function WinPostMessageA(hWnd: HWND; Msg: UINT; wParam: WPARAM; lParam: LPARAM): BOOL; stdcall; external 'user32.dll' name 'PostMessageA';
 function WinGetTickCount64: QWord; stdcall; external 'kernel32.dll' name 'GetTickCount64';
 function WinTryEnterCriticalSection(var cs: CRITICAL_SECTION): BOOL; stdcall; external 'kernel32.dll' name 'TryEnterCriticalSection';
+function WideCharToMultiByte(CodePage: UINT; dwFlags: DWORD; lpWideCharStr: PWideChar; cchWideChar: Integer; lpMultiByteStr: PAnsiChar; cbMultiByte: Integer; lpDefaultChar: PAnsiChar; lpUsedDefaultChar: Pointer): Integer; stdcall; external 'kernel32.dll' name 'WideCharToMultiByte';
+function GetFileAttributesW(lpFileName: PWideChar): DWORD; stdcall; external 'kernel32.dll' name 'GetFileAttributesW';
+function DeleteFileW(lpFileName: PWideChar): BOOL; stdcall; external 'kernel32.dll' name 'DeleteFileW';
 
 function FindProcChild(h: HWND; l: LPARAM): BOOL; stdcall;
 var
@@ -1779,25 +1787,28 @@ begin
   end;
 end;
 
-function G1ReadStateFile(const Path: AnsiString): AnsiString;
+function G1StateFileExistsW(const Path: PWideChar): Boolean;
+begin
+  Result := (GetFileAttributesW(Path) <> $FFFFFFFF);
+end;
+
+function G1ReadStateFileW(const Path: PWideChar): AnsiString;
 var
-  FS: TFileStream;
-  N: Integer;
+  H: THandle;
+  N: DWORD;
+  Buf: array[0..4095] of AnsiChar;
 begin
   Result := '';
-  if not FileExists(Path) then Exit;
+  H := WinCreateFileW(Path, G1_GENERIC_READ, G1_FILE_SHARE_ALL, nil, G1_OPEN_EXISTING, 0, 0);
+  if H = THandle(-1) then Exit;
   try
-    FS := TFileStream.Create(Path, fmOpenRead or fmShareDenyNone);
-    try
-      N := FS.Size;
-      if (N <= 0) or (N > 4096) then Exit;
-      SetLength(Result, N);
-      FS.ReadBuffer(Result[1], N);
-    finally
-      FS.Free;
-    end;
-  except
-    Result := '';
+    N := 0;
+    if not WinReadFile(H, @Buf[0], SizeOf(Buf), N, nil) then Exit;
+    if (N = 0) or (N > SizeOf(Buf)) then Exit;
+    SetLength(Result, N);
+    Move(Buf[0], Result[1], N);
+  finally
+    WinCloseHandle(H);
   end;
 end;
 
@@ -1814,14 +1825,14 @@ begin
   if Name = 'state_read' then
   begin
     if Args <> '' then Exit;
-    if G1StatePathLen = 0 then begin Code := 'unavailable'; Exit; end;
+    if G1StatePathWLen = 0 then begin Code := 'unavailable'; Exit; end;
     HMod := FindRgssModule;
     if HMod = 0 then begin Code := 'unavailable'; Exit; end;
     @Fn := GetProcAddress(HMod, 'RGSSEval');
     if @Fn = nil then begin Code := 'internal'; Exit; end;
-    SetLength(StatePath, G1StatePathLen);
-    Move(G1StatePath[0], StatePath[1], G1StatePathLen);
-    if FileExists(StatePath) and (not DeleteFile(StatePath)) then begin Code := 'unavailable'; Exit; end;
+    SetLength(StatePath, G1StatePathUtf8Len);
+    Move(G1StatePathUtf8[0], StatePath[1], G1StatePathUtf8Len);
+    if G1StateFileExistsW(@G1StatePathW[0]) and (DeleteFileW(@G1StatePathW[0]) = False) then begin Code := 'unavailable'; Exit; end;
     Ruby := G1BuildStateRuby(StatePath);
     case G1QueueEval(Ruby, Rc) of
       qoDone:
@@ -1836,7 +1847,7 @@ begin
     end;
     for I := 1 to 20 do
     begin
-      StateJson := G1ReadStateFile(StatePath);
+      StateJson := G1ReadStateFileW(@G1StatePathW[0]);
       if StateJson <> '' then
       begin
         Code := 'ok'; Payload := StateJson; Result := True; Exit;
@@ -1875,8 +1886,10 @@ begin
   G1HandshakeOk := False;
   G1ThreadResult := 0;
   G1Active := False;
-  FillChar(G1StatePath, SizeOf(G1StatePath), 0);
-  G1StatePathLen := 0;
+  FillChar(G1StatePathW, SizeOf(G1StatePathW), 0);
+  G1StatePathWLen := 0;
+  FillChar(G1StatePathUtf8, SizeOf(G1StatePathUtf8), 0);
+  G1StatePathUtf8Len := 0;
   G1QueueReset;
   G1TestSlowTriggerLen := -1;
   FillChar(G1TestSlowTrigger, SizeOf(G1TestSlowTrigger), 0);
@@ -2146,7 +2159,7 @@ var
   Cfg: PG1ConfigV2;
   Tmp: TG1Config;
   I: Integer;
-  Path: AnsiString;
+  Utf8Len: Integer;
 begin
   Result := G1_ERR_CFG;
   // 任何全局写入前先做模式/活动检查：InitV2 失败不得破坏仍在运行的首会话状态路径。
@@ -2161,12 +2174,8 @@ begin
   for I := 0 to Integer(Cfg^.PipeNameLen) - 1 do
     if (Ord(Cfg^.PipeName[I]) < $21) or (Ord(Cfg^.PipeName[I]) > $7E) then Exit;
   if (Cfg^.StatePathLen < 1) or (Cfg^.StatePathLen > 255) then Exit;
-  SetLength(Path, Cfg^.StatePathLen);
   for I := 0 to Integer(Cfg^.StatePathLen) - 1 do
-  begin
-    if (Ord(Cfg^.StatePath[I]) < $20) or (Ord(Cfg^.StatePath[I]) > $7E) then begin Path := ''; Exit; end;
-    Path[I + 1] := AnsiChar(Ord(Cfg^.StatePath[I]));
-  end;
+    if Ord(Cfg^.StatePath[I]) < $20 then Exit;
   FillChar(Tmp, SizeOf(Tmp), 0);
   Tmp.Magic := G1_CFG_MAGIC;
   Tmp.Version := G1_CFG_VERSION;
@@ -2175,13 +2184,23 @@ begin
   Move(Cfg^.Sid[0], Tmp.Sid[0], 16);
   Move(Cfg^.Key[0], Tmp.Key[0], 32);
   Tmp.Flags := 0;
-  G1StatePathLen := Cfg^.StatePathLen;
-  for I := 0 to G1StatePathLen - 1 do G1StatePath[I] := AnsiChar(Ord(Cfg^.StatePath[I]));
-  G1StatePath[G1StatePathLen] := #0;
+  FillChar(G1StatePathW, SizeOf(G1StatePathW), 0);
+  FillChar(G1StatePathUtf8, SizeOf(G1StatePathUtf8), 0);
+  G1StatePathWLen := 0;
+  G1StatePathUtf8Len := 0;
+  for I := 0 to Integer(Cfg^.StatePathLen) - 1 do G1StatePathW[I] := Cfg^.StatePath[I];
+  G1StatePathW[Integer(Cfg^.StatePathLen)] := #0;
+  G1StatePathWLen := Integer(Cfg^.StatePathLen);
+  Utf8Len := WideCharToMultiByte(G1_CP_UTF8, 0, @Cfg^.StatePath[0], Integer(Cfg^.StatePathLen), @G1StatePathUtf8[0], SizeOf(G1StatePathUtf8) - 1, nil, nil);
+  if Utf8Len <= 0 then begin G1StatePathWLen := 0; Exit; end;
+  G1StatePathUtf8Len := Utf8Len;
+  G1StatePathUtf8[Utf8Len] := #0;
   Result := GTBoxRgssG1InitImpl(@Tmp);
   if Result <> 0 then begin
-    FillChar(G1StatePath, SizeOf(G1StatePath), 0);
-    G1StatePathLen := 0;
+    FillChar(G1StatePathW, SizeOf(G1StatePathW), 0);
+    G1StatePathWLen := 0;
+    FillChar(G1StatePathUtf8, SizeOf(G1StatePathUtf8), 0);
+    G1StatePathUtf8Len := 0;
   end;
 end;
 
@@ -2268,8 +2287,10 @@ begin
   FillChar(G1Key, SizeOf(G1Key), 0);
   FillChar(G1SidHex, SizeOf(G1SidHex), 0);
   G1SidLen := 0;
-  FillChar(G1StatePath, SizeOf(G1StatePath), 0);
-  G1StatePathLen := 0;
+  FillChar(G1StatePathW, SizeOf(G1StatePathW), 0);
+  G1StatePathWLen := 0;
+  FillChar(G1StatePathUtf8, SizeOf(G1StatePathUtf8), 0);
+  G1StatePathUtf8Len := 0;
   G1Active := False;
   AuthEvalCount := 0;
   Result := 0;

@@ -128,7 +128,8 @@ public static class RealGameHarness
             var sidBytes = Convert.FromHexString(token.SessionId);
             var pipeName = server.PipeName;
             report["pipeName"] = pipeName;
-            var statePath = Path.Combine(tempDir, "g1-state.json");
+            // Round357：状态文件路径含 Unicode（中文）段，验证探针 UTF-16 配置/宽 API 与 Ruby UTF-8 脚本。
+            var statePath = Path.Combine(tempDir, "g1-状态-1.json");
             report["statePath"] = statePath;
             var cfgKey = token.CopyKey();
             byte[] cfg;
@@ -225,8 +226,10 @@ public static class RealGameHarness
             Check(bootstrapRc == 0, "runtime RgssCheats Ruby injected via separate probe copy (no game files written)");
             await Task.Delay(1000).ConfigureAwait(false);
 
+            Check(statePath.Contains("状态", StringComparison.Ordinal), "state path contains non-ASCII Unicode segment");
             var s0 = await channel.StateReadAsync().ConfigureAwait(false);
             states["map_after_bootstrap"] = StateObject(s0);
+            Check(File.Exists(statePath), "unicode state file exists on host path after state_read");
             Check(s0.CheatModule && s0.Gold == initialGold && s0.Modified == 0, "cheatModule=true after runtime injection; gold/modified unchanged");
             await VerifyCommandAsync(channel, commands, states, RgssG1Commands.GoldAdd10000, "", s =>
                 s.Gold == initialGold + 10000 && s.Modified == 0, "gold_add_10000 real +10000");
@@ -423,7 +426,7 @@ public static class RealGameHarness
             report["sessionId2"] = token2.SessionId;
             report["pipeName2"] = server2.PipeName;
             var acceptTask2 = channel2.WaitForConnectionAsync();
-            var statePath2 = Path.Combine(tempDir, "g1-state-2.json");
+            var statePath2 = Path.Combine(tempDir, "g1-状态-2.json");
             report["statePath2"] = statePath2;
             var sid2 = Convert.FromHexString(token2.SessionId);
             var key2 = token2.CopyKey();
