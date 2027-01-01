@@ -558,8 +558,20 @@ public static class RealGameHarness
                     }
                 });
                 await Task.Delay(300).ConfigureAwait(false);
+                Task<int>? bootDisableTask = null;
+                var swBootDisable = Stopwatch.StartNew();
                 var swRunDisable = Stopwatch.StartNew();
-                runningDisableRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                var runningDisableTask = Task.Run(() => injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000));
+                if (!runningDisableFast)
+                {
+                    swBootDisable.Restart();
+                    bootDisableTask = Task.Run(async () =>
+                    {
+                        await Task.Delay(200).ConfigureAwait(false);
+                        return injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "::GTBoxCheats.god?", bootstrapTokenKey);
+                    });
+                }
+                runningDisableRc = await runningDisableTask.ConfigureAwait(false);
                 swRunDisable.Stop();
                 runningDisableMs = swRunDisable.ElapsedMilliseconds;
                 Console.WriteLine($"G1_DISABLE_RUNNING_RC={runningDisableRc} MS={runningDisableMs} GAME_EXITED={proc.HasExited}");
@@ -581,6 +593,19 @@ public static class RealGameHarness
                 var inFlightMaxMs = runningDisableFast ? 5000 : 8000;
                 Check(runningCmdSw.ElapsedMilliseconds >= inFlightMinMs && runningCmdSw.ElapsedMilliseconds <= inFlightMaxMs,
                     $"in-flight command during running Disable ended after Ruby window (actual {runningCmdSw.ElapsedMilliseconds}ms, expected {inFlightMinMs}-{inFlightMaxMs})");
+                if (bootDisableTask is not null)
+                {
+                    var bootDisableRc = -999;
+                    try { bootDisableRc = await bootDisableTask.WaitAsync(TimeSpan.FromSeconds(8)).ConfigureAwait(false); }
+                    catch (Exception ex) { Console.WriteLine($"bootstrap Disable-transition AuthRun ended with {ex.GetType().Name}"); }
+                    swBootDisable.Stop();
+                    report["bootstrapDisableTransitionRc"] = bootDisableRc;
+                    report["bootstrapDisableTransitionMs"] = swBootDisable.ElapsedMilliseconds;
+                    Check(bootDisableRc == -1003,
+                        $"bootstrap AuthRun concurrent during running Disable times out (-1003) (actual {bootDisableRc})");
+                    Check(swBootDisable.ElapsedMilliseconds is >= 4200 and <= 6500,
+                        $"bootstrap Disable-transition AuthRun waits ~5000ms (actual {swBootDisable.ElapsedMilliseconds}ms)");
+                }
                 await Task.Delay(500).ConfigureAwait(false);
                 var swSecondDisable = Stopwatch.StartNew();
                 runningDisableSecondRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
@@ -590,6 +615,12 @@ public static class RealGameHarness
                 Console.WriteLine($"G1_DISABLE_SECOND_RC={runningDisableSecondRc} MS={swSecondDisable.ElapsedMilliseconds} GAME_EXITED={proc.HasExited}");
                 Check(runningDisableSecondRc == 0 && !proc.HasExited,
                     "second Disable after slow Ruby completion returns 0");
+                if (!runningDisableFast)
+                {
+                    var bootAfterDisable = injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "::GTBoxCheats.god?", bootstrapTokenKey);
+                    report["bootstrapAfterDisableTransitionRc"] = bootAfterDisable;
+                    Check(bootAfterDisable == 0, "bootstrap AuthRun works after running Disable transition");
+                }
                 if (proc.HasExited) return Finish(report, reportPath, swTotal);
             }
             else
