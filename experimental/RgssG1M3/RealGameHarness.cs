@@ -281,13 +281,21 @@ public static class RealGameHarness
             if (gameThread != IntPtr.Zero)
             {
                 var suspendOk = RealGameInjector.SuspendThreadHandle(gameThread);
+                Task<int>? bootPendTask = null;
+                var swBootPend = Stopwatch.StartNew();
                 try
                 {
                     Check(suspendOk, "rux window thread suspended");
                     if (suspendOk)
                     {
                         var swPaused = Stopwatch.StartNew();
-                        var pausedResp = await channel.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+                        var pausedCmdTask = Task.Run(() => channel.CommandAsync(RgssG1Commands.ToggleGod));
+                        await Task.Delay(300).ConfigureAwait(false);
+                        // G1 命令 pending（窗口线程暂停）期间并发调用旧 bootstrap AuthRun（+77）；
+                        // 恢复线程后旧 AuthRun 应成功（0），同时 G1 晚到 +78 仍因代号不符不执行。
+                        swBootPend.Restart();
+                        bootPendTask = Task.Run(() => injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "::GTBoxCheats.god?", bootstrapTokenKey));
+                        var pausedResp = await pausedCmdTask.ConfigureAwait(false);
                         swPaused.Stop();
                         Check(!pausedResp.Ok && pausedResp.Code == RgssG1ResponseCodes.TimeoutNotStarted,
                             "suspended real rux main thread returns timeout_not_started");
@@ -304,6 +312,19 @@ public static class RealGameHarness
                 }
                 if (suspendOk)
                 {
+                    var bootPendRc = -999;
+                    if (bootPendTask is not null)
+                    {
+                        try { bootPendRc = await bootPendTask.WaitAsync(TimeSpan.FromSeconds(8)).ConfigureAwait(false); }
+                        catch (Exception ex) { Console.WriteLine($"bootstrap pending AuthRun ended with {ex.GetType().Name}"); }
+                        swBootPend.Stop();
+                    }
+                    report["bootstrapPendingRc"] = bootPendRc;
+                    report["bootstrapPendingMs"] = swBootPend.ElapsedMilliseconds;
+                    Check(bootPendRc == 0,
+                        $"bootstrap AuthRun concurrent during G1 pending succeeds after resume (actual {bootPendRc})");
+                    Check(swBootPend.ElapsedMilliseconds is >= 300 and <= 3500,
+                        $"bootstrap pending AuthRun waits for resume (actual {swBootPend.ElapsedMilliseconds}ms)");
                     await Task.Delay(400).ConfigureAwait(false);
                     var stAfterPaused = await channel.StateReadAsync().ConfigureAwait(false);
                     states["after_real_paused_timeout"] = StateObject(stAfterPaused);
