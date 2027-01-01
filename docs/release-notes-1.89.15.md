@@ -1,17 +1,35 @@
-# GTBox 1.89.15 发布说明（2027-01-02，草稿/待打包安装）
+# GTBox 1.89.15 发布说明（2027-01-02）
 
-## 修复
+日期：2027-01-02
+性质：T2 修复 + 审计补齐——悬浮层“地图”页传送增加真实状态核对，并把每次注入传送写入 `bridge-audit.jsonl`（action + 真实 stateDigest）。
 
-- **悬浮层“地图”页传送不再假成功**：`TeleportRgssMapAsync` 在注入桥 `Eval` 返回 0 后，轮询 `ReadRgssModifierStateAsync()`（最多 10×250ms）核对真实 `PlayerX/PlayerY`；仅当 `Ok=true` 且玩家到达目标坐标时显示原“已通过 RGSS 注入传送”；否则提示“RGSS 注入已执行，但未观察到玩家到达 (x,y)（当前 X…, Y…；可能在对话/事件中），请结束对话后再试”。
-- 适用边界：sayoko 自由地图传送成功路径保持不变；rux 开场对话/事件占用、HeNTeRia Skip Intro 事件地图等无法迁移的场景不再误报成功。
-- 仅宿主逻辑改动；未改 RGSS 探针/HMAC/协议/脚本安装分支；新增 3 项传送校验 selftest。
+## 变更（1.89.15）
+- **传送不再假成功**：`TeleportRgssMapAsync` 在注入桥 `Eval` 返回 0 后轮询 `ReadRgssModifierStateAsync()`（最多 10×250ms）核对真实 `PlayerX/PlayerY`；仅当 `Ok=true` 且玩家到达目标坐标时才显示原“已通过 RGSS 注入传送”。未到达时显示“RGSS 注入已执行，但未观察到玩家到达 (x,y)（当前 X…, Y…；可能在对话/事件中），请结束对话后再试”；状态不可读时提示“状态暂不可读”；Eval 非 0 仍失败。
+- **地图页传送纳入统一审计**：注入路径每次传送写一条 `bridge-audit.jsonl`：`kind=action`、`initiator=overlay:map:teleport`、`action=map_teleport`、`evalRc`、`result`（ok/failed/exception）、`stateDigest`（用 `ReadRgssModifierStateAsync` 读回的真实状态按与“修改”页按钮相同的规范化串计算 SHA-256）、`note`（`target=(x,y)`；失败时附 `observed=(px,py)` 或 `unavailable`）。同时写主机日志“RGSS: 悬浮层地图传送：…”。
+- **线程安全修复**：传送在 `Task.Run` 线程池线程内执行，新增 `LogRgssSafe` 仅写 Core 日志、不触碰 UI 绑定对象（避免跨线程异常）；`RgssAudit.Write` 本身为 lock + 文件写入。
+- 仅宿主逻辑改动（`NativeHostWindow.xaml.cs`、`RgssAudit.cs`）；未改 RGSS 探针/HMAC/协议/脚本安装分支；selftest 用例数不变（3 项传送校验为上一轮加入）。
 
-## 验证（发布前）
+## 验证
+- 构建：Debug 0 错误；版本文件为 1.89.15。
+- 隔离 selftest：Debug **1814/1814 PASS**（最终源码 `da224948`）；H **1813/1813 PASS**（最终构建 `da224948`；3 项传送校验 PASS）。
+- Debug 真实 GTBox UI（r511/r513，1.89.15 首次修复构建）：sayoko X/Y=8/7 → 原成功 Toast + live-map (1,0)→(8,7)；rux X/Y=10/5 → 3.0s 捕获新失败提示、旧成功 Toast 消失、玩家仍 (20,9)。
+- H 1.89.15 真实 GTBox UI：
+  - **r527 sayoko（最终构建 `da224948`）**：X/Y=8/7 → Toast“已通过 RGSS 注入传送”；live-map (1,0)→(8,7)；审计 `overlay:map:teleport`/`map_teleport`/ok/evalRc=0/stateDigest `84e31747605c25cb09ce24fa712980c847a2b970120ca01bd7a8573402bec813`/note target=(8,7)，与探针真实状态文件独立重算一致；`hostTestExit=0`、170.1s、无残留。
+  - **r528 rux（最终构建 `da224948`）**：X/Y=10/5 → 3.0s 捕获“RGSS 注入已执行，但未观察到玩家到达 (10,5)（当前 X 20, Y 9；可能在对话/事件中），请结束对话后再试”；玩家仍 (20,9)；审计 result=failed、evalRc=0、stateDigest `f62e2510a021d1e7e83aadd3d3b6ad5f5afb2c7c2c0d2a43ab7b7d9080a7ae27`、note target=(10,5); observed=(20,9)，独立重算一致；`hostTestExit=0`、260.26s、无残留。
+  - 首次审计实现 r526（H 中间构建 `fd0cffac`）：玩家到达 (8,7)，但 `LogRgss` 在 Task.Run 线程触碰 UI 绑定对象导致 Toast“传送失败：调用线程无法访问此对象…”且无 action 审计行；已修复，r526 保留为 fail 对照。
+  - 前序构建矩阵（`1146ff12`/`bb8daab5`，除本轮审计外产品源码相同）：rux 3.0s 新失败提示 r518；sayoko 成功保持 r519；HeNTeRia 旧成功 Toast 消失、玩家仍 (10,13) r520；sayoko“修改”页 8 按钮 8/8 ok、stateDigest 独立重算 ALL_MATCH True r522（r521 点击未被命中 fail 对照）。
+- 所有运行 `hostTestExit=0`、无残留；真实 `%APPDATA%\Godot` 未写（最新 2026-12-30 17:55）。
 
-- Debug 构建 0 错误；隔离 selftest **1814/1814 PASS**（r510）。
-- Debug 构建真实 GTBox UI：sayoko X/Y=8/7 → 原成功 Toast + live-map (1,0)→(8,7)（r511）；rux X/Y=10/5 → 3.0s 捕获新失败提示、玩家仍 (20,9)（r513）。
+## 发布/H
+- 构建提交 `da2249483115a31d5f2f46df3e6752087b2e3f73`（sourceTreeClean=true；`publish.ps1` exit0 175,769ms、`build_setup.ps1` exit0 48,292ms）。
+- Setup `GTBox-1.89.15-Setup.exe` **100,803,977B**，SHA-256 `ef2726cf66b31e4d2a8220fe5c885d0d036e42828a21fb6f521763c9209e8d3c`。
+- zip `GTBox-1.89.15-win-x64.zip` **111,802,039B**，SHA-256 `d243dba8e29a54e7e075445fb0d5b23893010053ff0f721521e33d7cdfd905ac`。
+- H `1.89.15+da2249483115a31d5f2f46df3e6752087b2e3f73`（app 74,708,771B / CLI 76,562,345B）；E dist 保留 1.89.11–1.89.15。
+- 同 HEAD `publish_release.ps1 -Version 1.89.15 -CommitSha da224948… -DryRun` exit0：内嵌版本/来源可追溯性校验通过，候选清单 1999B sha256 `2bca0c8c6aa21c9280052ba44f466028f1a3245ff3c1921f1503a3a5582bc94c`（审计 r525；未读令牌/未联网/未上传）。
 
-## 状态与边界
-
-- 本版本打包/安装 H 尚未完成（H 仍 1.89.14）；完成安装后需在 H 1.89.15 上复核 sayoko 成功保持、rux/HeNTeRia 失败提示与 8 按钮回归。
-- 未创建 GitHub Release/tag、未签名；相关发布上传需单独授权。
+## 边界与状态
+- 地图页传送成功仍仅 sayoko（r519/r527）；rux/HeNTeRia 尚未到达真正自由地图验证成功路径（HeNTeRia 新失败文案未在 1/4s 快照捕获，同构建 rux 3.0s 已捕获；旧成功 Toast 消失、坐标未变）。
+- 传送 stateDigest 为 SHA-256 状态摘要（同“修改”页按钮，非 HMAC 签名）；审计 `transport=remote-thread-hmac-sha256`，RGSS 数据面仍未接 G1 命名管道。
+- 实机仅覆盖审计 ok/failed 分支；exception 与 Eval 非 0 分支未真机触发；`RgssInjectionClient` 仍为软禁用（探针 DLL 驻留至游戏退出）。
+- 最终构建 `da224948` 未重跑 8 按钮与 HeNTeRia（8 按钮/探针/协议未改，r522/r520 为前序 1.89.15 构建证据）。
+- **GitHub Release `v1.89.15`（tag `v1.89.15`，目标提交 `da224948…`；安装包/绿色版/gtbox-update.json 三资产）尚未执行**：真实上传需用户单独授权；当前未创建 Release/tag、未签名，`dist/gtbox-update.json` 仍为 1.89.14 官方清单。正式发布时 HEAD 已因定稿说明/文档提交前移，按 1.89.14 先例需从构建提交 `da224948…` 的干净 worktree 以最新定稿 notes 覆盖（`publish_release.ps1 -AllowDirty` 或 `tools/release_github.py --allow-dirty`，需授权）并回查三资产 digest；授权轮应把本“边界与状态”中的未发布句更新为发布完成记录。
