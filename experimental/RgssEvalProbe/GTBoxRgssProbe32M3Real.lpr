@@ -135,6 +135,7 @@ var
   HmacInner: array[0..64 + 32767] of Byte;
   HmacOuter: array[0..95] of Byte;
   G1Active: Boolean = False;
+  G1ModeUsed: Boolean = False;
   G1Thread: THandle = 0;
   G1StopEvent: THandle = 0;
   G1HandshakeEvent: THandle = 0;
@@ -159,6 +160,7 @@ var
   G1StatePath: array[0..255] of AnsiChar;
   G1StatePathLen: Integer = 0;
   G1EvalCs: CRITICAL_SECTION;
+  G1LifecycleCs: CRITICAL_SECTION;
 
 function GetWindowThreadProcessId(hWnd: HWND; var lpdwProcessId: LongWord): LongWord; stdcall; external 'user32.dll' name 'GetWindowThreadProcessId';
 function IsWindowVisible(hWnd: HWND): BOOL; stdcall; external 'user32.dll' name 'IsWindowVisible';
@@ -1451,7 +1453,7 @@ begin
     if @Fn = nil then begin Code := 'internal'; Exit; end;
     SetLength(StatePath, G1StatePathLen);
     Move(G1StatePath[0], StatePath[1], G1StatePathLen);
-    try DeleteFile(StatePath); except end;
+    if FileExists(StatePath) and (not DeleteFile(StatePath)) then begin Code := 'unavailable'; Exit; end;
     Ruby := G1BuildStateRuby(StatePath);
     Rc := EvalOnMainThread(PAnsiChar(Ruby));
     if Rc <> 0 then begin Code := 'internal'; Exit; end;
@@ -1625,7 +1627,7 @@ begin
   if WriteEv <> 0 then WinCloseHandle(WriteEv);
 end;
 
-function GTBoxRgssG1Init(CfgPtr: Pointer): LongInt; stdcall;
+function GTBoxRgssG1InitImpl(CfgPtr: Pointer): LongInt; stdcall;
 var
   Cfg: PG1Config;
   I: Integer;
@@ -1647,6 +1649,7 @@ begin
     if (Ord(Cfg^.PipeName[I]) < $21) or (Ord(Cfg^.PipeName[I]) > $7E) then begin Result := G1_ERR_CFG; Exit; end;
   end;
 
+  G1ModeUsed := True;
   G1Active := True;
   G1HandshakeOk := False;
   G1ThreadResult := 0;
@@ -1710,7 +1713,7 @@ begin
   Result := 0;
 end;
 
-function GTBoxRgssG1Stop(): LongInt; stdcall;
+function GTBoxRgssG1StopImpl(): LongInt; stdcall;
 var
   WaitRes: DWORD;
 begin
@@ -1748,7 +1751,7 @@ begin
   Result := 0;
 end;
 
-function GTBoxRgssG1InitV2(CfgPtr: Pointer): LongInt; stdcall;
+function GTBoxRgssG1InitV2Impl(CfgPtr: Pointer): LongInt; stdcall;
 var
   Cfg: PG1ConfigV2;
   Tmp: TG1Config;
@@ -1785,17 +1788,18 @@ begin
   G1StatePathLen := Cfg^.StatePathLen;
   for I := 0 to G1StatePathLen - 1 do G1StatePath[I] := AnsiChar(Ord(Cfg^.StatePath[I]));
   G1StatePath[G1StatePathLen] := #0;
-  Result := GTBoxRgssG1Init(@Tmp);
+  Result := GTBoxRgssG1InitImpl(@Tmp);
   if Result <> 0 then begin
     FillChar(G1StatePath, SizeOf(G1StatePath), 0);
     G1StatePathLen := 0;
   end;
 end;
 
-function GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;
+function GTBoxRgssAuthInitImpl(Key: PAnsiChar): LongInt; stdcall;
 begin
   if AuthDisabled then begin Result := -2019; Exit; end;
   if G1Active then begin Result := G1_ERR_AUTH_ACTIVE; Exit; end;
+  if G1ModeUsed then begin Result := -2019; Exit; end; // G1 使用后禁止切回 Auth 模式
   if AuthReady then begin Result := -2010; Exit; end;
   if Key = nil then begin Result := -2015; Exit; end;
   Move(Key^, AuthKey[0], AUTH_KEY_LEN);
@@ -1807,7 +1811,7 @@ end;
 { 认证执行：校验 HMAC-SHA256(key, scriptBytes) 后再在游戏主线程 RGSSEval。
   拒绝码：-2011 未认证；-2012 MAC 不匹配；-2013 旧入口已禁用；-2014 HMAC 内部错误；
           -2016/-2017 请求非法；-2018 脚本过长。 }
-function GTBoxRgssRunAuth(ReqPtr: Pointer): LongInt; stdcall;
+function GTBoxRgssRunAuthImpl(ReqPtr: Pointer): LongInt; stdcall;
 var
   Req: PAuthRequest;
   Script, Mac: PAnsiChar;
@@ -1817,6 +1821,7 @@ var
 begin
   if AuthDisabled then begin Result := -2019; Exit; end;
   if G1Active then begin Result := -2013; Exit; end;
+  if G1ModeUsed then begin Result := -2013; Exit; end;
   if not AuthReady then begin Result := -2011; Exit; end;
   if ReqPtr = nil then begin Result := -2016; Exit; end;
   Req := PAuthRequest(ReqPtr);
@@ -1838,12 +1843,12 @@ begin
   Result := EvalOnMainThread(Script);
 end;
 
-function GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;
+function GTBoxRgssRunImpl(Script: PAnsiChar): LongInt; stdcall;
 var
   HMod: HMODULE;
 begin
   { 认证会话建立后（含 G1Active），旧的无认证入口一律拒绝（防止绕过统一认证）。 }
-  if AuthDisabled or AuthReady or G1Active then begin Result := -2013; Exit; end;
+  if AuthDisabled or AuthReady or G1Active or G1ModeUsed then begin Result := -2013; Exit; end;
   HMod := FindRgssModule;
   if HMod = 0 then begin Result := -1004; Exit; end;
   @Fn := GetProcAddress(HMod, 'RGSSEval');
@@ -1852,13 +1857,13 @@ begin
 end;
 
 { 软禁用：不卸载 DLL；必须先确认 G1 线程已停止，失败时保持状态并返回错误（不清零正在使用的 key/缓冲）。 }
-function GTBoxRgssDisable(): LongInt; stdcall;
+function GTBoxRgssDisableImpl(): LongInt; stdcall;
 var
   StopRc: LongInt;
 begin
   if G1Active then
   begin
-    StopRc := GTBoxRgssG1Stop();
+    StopRc := GTBoxRgssG1StopImpl();
     if StopRc <> 0 then
     begin
       Result := StopRc;
@@ -1885,7 +1890,7 @@ begin
   Result := 0; // M3.4 实模式变体：调用真实 RGSSEval/状态文件（仍为实验 DLL，不替换产品资产）
 end;
 
-function GTBoxAgentProcess(ReqPtr: Pointer): Integer; stdcall;
+function GTBoxAgentProcessImpl(ReqPtr: Pointer): Integer; stdcall;
 var
   HMod: HMODULE;
   Buf: array[0..32767] of AnsiChar;
@@ -1894,9 +1899,9 @@ var
 begin
   Result := 0;
   try
-    if AuthDisabled or AuthReady or G1Active then
+    if AuthDisabled or AuthReady or G1Active or G1ModeUsed then
     begin
-      if ReqPtr <> nil then PAgentRequest(ReqPtr)^.Result2 := 100009; // 认证会话已建立：旧文件脚本入口禁用
+      if ReqPtr <> nil then PAgentRequest(ReqPtr)^.Result2 := 100009; // 认证/G1 会话已建立：旧文件脚本入口禁用
       Exit;
     end;
     if ReqPtr <> nil then
@@ -1935,6 +1940,56 @@ begin
   end;
 end;
 
+{ 生命周期/认证入口统一互斥：同一时刻只允许一个 Init/Stop/Disable/AuthRun/Run/Agent 调用；
+  递归临界区便于 InitV2→Init、Disable→Stop 在同一远程线程内调用。G1 线程/Eval 回调不取此锁。 }
+function GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxRgssAuthInitImpl(Key); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
+function GTBoxRgssRunAuth(ReqPtr: Pointer): LongInt; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxRgssRunAuthImpl(ReqPtr); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
+function GTBoxRgssG1Init(CfgPtr: Pointer): LongInt; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxRgssG1InitImpl(CfgPtr); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
+function GTBoxRgssG1Stop(): LongInt; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxRgssG1StopImpl(); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
+function GTBoxRgssG1InitV2(CfgPtr: Pointer): LongInt; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxRgssG1InitV2Impl(CfgPtr); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
+function GTBoxRgssRun(Script: PAnsiChar): LongInt; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxRgssRunImpl(Script); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
+function GTBoxRgssDisable(): LongInt; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxRgssDisableImpl(); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
+function GTBoxAgentProcess(ReqPtr: Pointer): Integer; stdcall;
+begin
+  EnterCriticalSection(G1LifecycleCs);
+  try Result := GTBoxAgentProcessImpl(ReqPtr); finally LeaveCriticalSection(G1LifecycleCs); end;
+end;
+
 exports
   GTBoxRgssAuthInit,
   GTBoxRgssRunAuth,
@@ -1949,4 +2004,5 @@ exports
 begin
   IsMultiThread := True;
   InitializeCriticalSection(G1EvalCs);
+  InitializeCriticalSection(G1LifecycleCs);
 end.

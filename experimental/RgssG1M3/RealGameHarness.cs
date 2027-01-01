@@ -270,6 +270,14 @@ public static class RealGameHarness
             Check(stopRc == 0 && !proc.HasExited, "first G1 session stopped without killing game");
             if (proc.HasExited) return Finish(report, reportPath, swTotal);
 
+            // 6a) G1 使用后禁止回退到旧无认证入口/重新 AuthInit（只允许继续 G1 会话）。
+            var legacyRunRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssRun", Encoding.ASCII.GetBytes("1\0"), 3000);
+            report["legacyRunAfterStopRc"] = legacyRunRc;
+            Check(legacyRunRc == -2013, "legacy unauthenticated Run blocked after G1 session");
+            var authAfterStopRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssAuthInit", new byte[32], 3000);
+            report["authInitAfterStopRc"] = authAfterStopRc;
+            Check(authAfterStopRc == -2019, "AuthInit blocked after G1 session stop");
+
             // 6b) 第二会话：新 token/server/channel + 新状态文件，同一 rux 进程/同一探针模块。
             var token2 = BridgeSessionToken.Create();
             await using var server2 = new BridgeOutboundPipeServer(token2, 6500, 3000);
