@@ -130,8 +130,10 @@ public static class RealGameHarness
             var sidBytes = Convert.FromHexString(token.SessionId);
             var pipeName = server.PipeName;
             report["pipeName"] = pipeName;
-            // Round357：状态文件路径含 Unicode（中文）段，验证探针 UTF-16 配置/宽 API 与 Ruby UTF-8 脚本。
-            var statePath = Path.Combine(tempDir, "g1-状态-1.json");
+            // Round357：状态文件路径含 Unicode（中文）段；Round362 升级为含代理对 emoji 与较长文件名，验证宽 API/UTF-8 长路径。
+            var stateFileName1 = "g1-状态-😀-" + new string('长', 30) + "-" + new string('x', 50) + "-1.json";
+            var stateFileName2 = "g1-状态-😀-" + new string('长', 30) + "-" + new string('x', 50) + "-2.json";
+            var statePath = Path.Combine(tempDir, stateFileName1);
             report["statePath"] = statePath;
             var cfgKey = token.CopyKey();
             byte[] cfg;
@@ -229,6 +231,8 @@ public static class RealGameHarness
             await Task.Delay(1000).ConfigureAwait(false);
 
             Check(statePath.Contains("状态", StringComparison.Ordinal), "state path contains non-ASCII Unicode segment");
+            Check(statePath.Contains("😀", StringComparison.Ordinal), "state path contains supplementary-plane emoji");
+            Check(statePath.Length is >= 180 and <= 250, $"state path exercises long component (length {statePath.Length})");
             var s0 = await channel.StateReadAsync().ConfigureAwait(false);
             states["map_after_bootstrap"] = StateObject(s0);
             Check(File.Exists(statePath), "unicode state file exists on host path after state_read");
@@ -444,7 +448,7 @@ public static class RealGameHarness
             report["sessionId2"] = token2.SessionId;
             report["pipeName2"] = server2.PipeName;
             var acceptTask2 = channel2.WaitForConnectionAsync();
-            var statePath2 = Path.Combine(tempDir, "g1-状态-2.json");
+            var statePath2 = Path.Combine(tempDir, stateFileName2);
             report["statePath2"] = statePath2;
             var sid2 = Convert.FromHexString(token2.SessionId);
             var key2 = token2.CopyKey();
