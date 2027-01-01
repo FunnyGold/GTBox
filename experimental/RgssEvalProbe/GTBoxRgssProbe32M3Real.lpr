@@ -52,6 +52,7 @@ const
   G1_Q_NOT_STARTED_MS = 1000;
   G1_Q_EVAL_MS = 5000;
   G1_TEST_SLOW_TRIGGER_ENV = 'GTBOX_G1_TEST_SLOW_TOGGLE_GOD_TRIGGER';
+  G1_TEST_FAST_TRIGGER_ENV = 'GTBOX_G1_TEST_FAST_TOGGLE_GOD_TRIGGER';
   G1_CP_UTF8 = 65001;
   G1_GENERIC_READ = $80000000;
   G1_FILE_SHARE_ALL = $7;
@@ -190,6 +191,8 @@ var
   G1QSubclassInstalled: Boolean = False;
   G1TestSlowTrigger: array[0..259] of AnsiChar;
   G1TestSlowTriggerLen: Integer = -1;
+  G1TestFastTrigger: array[0..259] of AnsiChar;
+  G1TestFastTriggerLen: Integer = -1;
 
 function GetWindowThreadProcessId(hWnd: HWND; var lpdwProcessId: LongWord): LongWord; stdcall; external 'user32.dll' name 'GetWindowThreadProcessId';
 function IsWindowVisible(hWnd: HWND): BOOL; stdcall; external 'user32.dll' name 'IsWindowVisible';
@@ -1746,6 +1749,27 @@ begin
   end;
 end;
 
+{ 测试专用（快速变体）：GTBOX_G1_TEST_FAST_TOGGLE_GOD_TRIGGER 指向触发文件；仅当文件存在时，
+  下一次 toggle_god 使用固定脚本 sleep 3; ...，随后删除触发文件，一次性消费。
+  用于运行中 Disable 时 Ruby 在 5s unknown 之前完成的 qDone 排空路径。 }
+function G1TestFastTriggerArmed: Boolean;
+begin
+  Result := False;
+  if G1TestFastTriggerLen < 0 then
+  begin
+    G1TestFastTriggerLen := GetEnvironmentVariableA(G1_TEST_FAST_TRIGGER_ENV, @G1TestFastTrigger[0], SizeOf(G1TestFastTrigger));
+    if G1TestFastTriggerLen < 0 then G1TestFastTriggerLen := 0;
+    if G1TestFastTriggerLen >= SizeOf(G1TestFastTrigger) then G1TestFastTriggerLen := 0;
+    G1TestFastTrigger[G1TestFastTriggerLen] := #0;
+  end;
+  if G1TestFastTriggerLen = 0 then Exit;
+  if FileExists(PAnsiChar(@G1TestFastTrigger[0])) then
+  begin
+    DeleteFile(PAnsiChar(@G1TestFastTrigger[0]));
+    Result := True;
+  end;
+end;
+
 function G1BuildFixedRuby(const Name, Args: AnsiString; out Ruby: AnsiString): Boolean;
 begin
   Result := True;
@@ -1758,7 +1782,8 @@ begin
   begin
     if Args <> '' then begin Result := False; Exit; end;
     Ruby := '::GTBoxCheats.god = !::GTBoxCheats.god?';
-    if G1TestSlowTriggerArmed then Ruby := 'sleep 6; ' + Ruby;
+    if G1TestSlowTriggerArmed then Ruby := 'sleep 6; ' + Ruby
+    else if G1TestFastTriggerArmed then Ruby := 'sleep 3; ' + Ruby;
   end
   else if Name = 'toggle_wall' then
   begin
@@ -1893,6 +1918,8 @@ begin
   G1QueueReset;
   G1TestSlowTriggerLen := -1;
   FillChar(G1TestSlowTrigger, SizeOf(G1TestSlowTrigger), 0);
+  G1TestFastTriggerLen := -1;
+  FillChar(G1TestFastTrigger, SizeOf(G1TestFastTrigger), 0);
 end;
 
 procedure G1JoinAndRelease;

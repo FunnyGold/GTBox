@@ -39,6 +39,7 @@ public static class RealGameHarness
         var localAppData = Path.Combine(home, "AppData", "Local");
         var tempDir = Path.Combine(home, "Temp");
         var slowTriggerPath = Path.Combine(tempDir, "g1-slow-toggle.trigger");
+        var fastTriggerPath = Path.Combine(tempDir, "g1-fast-toggle.trigger");
         foreach (var d in new[] { appData, localAppData, tempDir }) Directory.CreateDirectory(d);
         var report = new Dictionary<string, object?>
         {
@@ -95,6 +96,7 @@ public static class RealGameHarness
             psi.Environment["USERPROFILE"] = home;
             psi.Environment["GTBOX_RGSS_INJECT"] = "0";
             psi.Environment["GTBOX_G1_TEST_SLOW_TOGGLE_GOD_TRIGGER"] = slowTriggerPath;
+            psi.Environment["GTBOX_G1_TEST_FAST_TOGGLE_GOD_TRIGGER"] = fastTriggerPath;
             proc = new Process { StartInfo = psi };
             if (!proc.Start()) { Check(false, "start isolated rux process"); return Finish(report, reportPath, swTotal); }
             var outTask = proc.StandardOutput.ReadToEndAsync();
@@ -462,8 +464,10 @@ public static class RealGameHarness
             Check(channel2.Sequence >= 7, "second G1 sequence advanced through signed requests");
 
             // 7) 第二会话收尾软禁用：默认 pending 状态；disposeMode=running-disable 时改为慢 Eval 运行中 Disable。
-            var runningDisableMode = string.Equals(disposeMode, "running-disable", StringComparison.Ordinal);
+            var runningDisableFast = string.Equals(disposeMode, "running-disable-fast", StringComparison.Ordinal);
+            var runningDisableMode = string.Equals(disposeMode, "running-disable", StringComparison.Ordinal) || runningDisableFast;
             report["disposeMode"] = disposeMode;
+            report["runningDisableRubySleepSeconds"] = runningDisableFast ? 3 : 6;
             var disablePendingRc = 0;
             var disablePendingMs = 0L;
             var runningDisableRc = 0L;
@@ -474,7 +478,8 @@ public static class RealGameHarness
                 // 7R) 慢 Eval 运行中真实 Disable：触发文件使 toggle_god 在游戏内 sleep 6；
                 //     约300ms 后远程 Disable，期望等待 G1Stop 1.5s 后返回 -2106（不杀进程），
                 //     在途命令最后为 unknown/EOF 不误报 ok；等 Ruby 完成后再次 Disable 返回 0。
-                File.WriteAllText(slowTriggerPath, "slow-toggle-running-disable");
+                var runningTriggerPath = runningDisableFast ? fastTriggerPath : slowTriggerPath;
+                File.WriteAllText(runningTriggerPath, runningDisableFast ? "fast-toggle-running-disable" : "slow-toggle-running-disable");
                 var runningFalseOk = false;
                 var runningInFlightOutcome = "";
                 var runningCmdSw = Stopwatch.StartNew();
@@ -506,7 +511,7 @@ public static class RealGameHarness
                     "Disable while slow Eval running returns -2106 and keeps process alive");
                 Check(runningDisableMs is >= 1200 and <= 3000,
                     $"running Disable -2106 waits ~1500ms (actual {runningDisableMs}ms)");
-                Check(!File.Exists(slowTriggerPath), "running Disable slow trigger consumed exactly once");
+                Check(!File.Exists(runningTriggerPath), "running Disable slow trigger consumed exactly once");
                 try { await runningCmdTask.WaitAsync(TimeSpan.FromSeconds(9)).ConfigureAwait(false); } catch { }
                 runningCmdSw.Stop();
                 report["runningDisableInFlightOutcome"] = runningInFlightOutcome;
@@ -514,8 +519,10 @@ public static class RealGameHarness
                 Check(!runningFalseOk, "in-flight command during running Disable was not reported ok");
                 Check(runningInFlightOutcome == "unknown" || runningInFlightOutcome == "EndOfStreamException",
                     $"in-flight command during running Disable ended not ok (actual {runningInFlightOutcome})");
-                Check(runningCmdSw.ElapsedMilliseconds is >= 4500 and <= 8000,
-                    $"in-flight command during running Disable ended after Ruby window (actual {runningCmdSw.ElapsedMilliseconds}ms)");
+                var inFlightMinMs = runningDisableFast ? 2000 : 4500;
+                var inFlightMaxMs = runningDisableFast ? 5000 : 8000;
+                Check(runningCmdSw.ElapsedMilliseconds >= inFlightMinMs && runningCmdSw.ElapsedMilliseconds <= inFlightMaxMs,
+                    $"in-flight command during running Disable ended after Ruby window (actual {runningCmdSw.ElapsedMilliseconds}ms, expected {inFlightMinMs}-{inFlightMaxMs})");
                 await Task.Delay(500).ConfigureAwait(false);
                 var swSecondDisable = Stopwatch.StartNew();
                 runningDisableSecondRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
