@@ -190,6 +190,12 @@ public partial class NativeHostWindow : Window
         Log(msg);
     }
 
+    /// <summary>线程安全的主机文件日志（可在 Task.Run/线程池线程调用；不触碰 UI 绑定对象）。</summary>
+    private static void LogRgssSafe(string msg, bool warn = false)
+    {
+        try { if (warn) GTBox.Core.Log.Warn("RGSS: " + msg); else GTBox.Core.Log.Info("RGSS: " + msg); } catch { }
+    }
+
     /// <summary>采样已嵌入游戏窗口的实际屏幕亮度（0..255）；失败返回 -1（不参与看门狗判断）。</summary>
     private static async Task<double> TryRgssLumaAsync(IntPtr hwnd)
     {
@@ -557,7 +563,7 @@ public partial class NativeHostWindow : Window
                     var res = inject.Eval($"$game_player.reserve_transfer($game_map.map_id, {x}, {y}, $game_player.direction)");
                     if (res != 0)
                     {
-                        LogRgss($"悬浮层地图传送：执行失败（RGSSEval={res}）", warn: true);
+                        LogRgssSafe($"悬浮层地图传送：执行失败（RGSSEval={res}）", warn: true);
                         RgssAudit.Write("action", inject.SessionId, "overlay:map:teleport", "map_teleport", res, "failed",
                             RgssInjectionClient.ProbeVersion, note: $"target=({x},{y})");
                         return (false, "RGSS 注入传送失败：" + res);
@@ -570,7 +576,7 @@ public partial class NativeHostWindow : Window
                         st = await ReadRgssModifierStateAsync();
                         if (IsTeleportReached(st, x, y))
                         {
-                            LogRgss($"悬浮层地图传送：已到达 ({x},{y})（悬浮层按钮→RgssInjectionClient.Eval→RGSSEval=0；未写脚本）");
+                            LogRgssSafe($"悬浮层地图传送：已到达 ({x},{y})（悬浮层按钮→RgssInjectionClient.Eval→RGSSEval=0；未写脚本）");
                             RgssAudit.Write("action", inject.SessionId, "overlay:map:teleport", "map_teleport", 0, "ok",
                                 RgssInjectionClient.ProbeVersion, stateDigest: RgssAudit.StateDigest(st), note: $"target=({x},{y})");
                             return (true, "已通过 RGSS 注入传送");
@@ -579,14 +585,14 @@ public partial class NativeHostWindow : Window
                     }
                     var where = st is { Ok: true } ? $"当前 X {st.PlayerX}, Y {st.PlayerY}" : "状态暂不可读";
                     var observed = st is { Ok: true } ? $"({st.PlayerX},{st.PlayerY})" : "unavailable";
-                    LogRgss($"悬浮层地图传送：未观察到玩家到达 ({x},{y})（{where}）", warn: true);
+                    LogRgssSafe($"悬浮层地图传送：未观察到玩家到达 ({x},{y})（{where}）", warn: true);
                     RgssAudit.Write("action", inject.SessionId, "overlay:map:teleport", "map_teleport", 0, "failed",
                         RgssInjectionClient.ProbeVersion, stateDigest: RgssAudit.StateDigest(st), note: $"target=({x},{y}); observed={observed}");
                     return (false, $"RGSS 注入已执行，但未观察到玩家到达 ({x},{y})（{where}；可能在对话/事件中），请结束对话后再试");
                 }
                 catch (Exception ex)
                 {
-                    LogRgss($"悬浮层地图传送：异常：{ex.Message}", warn: true);
+                    LogRgssSafe($"悬浮层地图传送：异常：{ex.Message}", warn: true);
                     RgssAudit.Write("action", inject.SessionId, "overlay:map:teleport", "map_teleport", null, "exception",
                         RgssInjectionClient.ProbeVersion, note: $"target=({x},{y}); {ex.Message}");
                     return (false, ex.Message);
