@@ -233,6 +233,22 @@ public static class RealGameHarness
             states["map_after_bootstrap"] = StateObject(s0);
             Check(File.Exists(statePath), "unicode state file exists on host path after state_read");
             Check(s0.CheatModule && s0.Gold == initialGold && s0.Modified == 0, "cheatModule=true after runtime injection; gold/modified unchanged");
+            // 5a) 跨模块 bootstrap 旧探针（AuthReady、WM_APP+77）与 G1 队列子类（WM_APP+78）共存：
+            //     G1 state_read 已安装 +78 子类；调用旧模块 AuthRun 执行无害脚本，随后再次 G1 state_read；重复一次。
+            var bootRunRc1 = injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "::GTBoxCheats.god?", bootstrapTokenKey);
+            report["bootstrapRunAuthRc1"] = bootRunRc1;
+            Check(bootRunRc1 == 0, "bootstrap old AuthRun (WM_APP+77) succeeds while G1 queue subclass active");
+            var stAfterBoot1 = await channel.StateReadAsync().ConfigureAwait(false);
+            states["after_bootstrap_coexist1"] = StateObject(stAfterBoot1);
+            Check(stAfterBoot1.CheatModule && stAfterBoot1.Gold == initialGold && stAfterBoot1.Modified == 0,
+                "G1 state_read works after bootstrap WM_APP+77 call");
+            var bootRunRc2 = injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "1 + 1", bootstrapTokenKey);
+            report["bootstrapRunAuthRc2"] = bootRunRc2;
+            Check(bootRunRc2 == 0, "bootstrap old AuthRun (WM_APP+77) still succeeds after G1 queue re-subclass");
+            var stAfterBoot2 = await channel.StateReadAsync().ConfigureAwait(false);
+            states["after_bootstrap_coexist2"] = StateObject(stAfterBoot2);
+            Check(stAfterBoot2.CheatModule && stAfterBoot2.Gold == initialGold && stAfterBoot2.Modified == 0,
+                "G1 state_read works after second bootstrap WM_APP+77 call");
             await VerifyCommandAsync(channel, commands, states, RgssG1Commands.GoldAdd10000, "", s =>
                 s.Gold == initialGold + 10000 && s.Modified == 0, "gold_add_10000 real +10000");
             var afterGoldGold = (int)((Dictionary<string, object?>)states["after_gold_add_10000"]!)["gold"]!;
@@ -878,6 +894,41 @@ internal sealed class RealGameInjector : IDisposable
                 finally { CloseHandle(t1); }
             }
             finally { Free(keyRemote); }
+            var t2 = CreateRemoteThread(_h, IntPtr.Zero, UIntPtr.Zero, (IntPtr)(moduleBase + authRunRva), (IntPtr)(remote.ToInt64() + reqOff), 0, out _);
+            if (t2 == IntPtr.Zero) throw new InvalidOperationException("CreateRemoteThread(AuthRun) failed");
+            try
+            {
+                if (WaitForSingleObject(t2, 12000) != WaitObject0 || !GetExitCodeThread(t2, out var runCode))
+                    throw new TimeoutException("bootstrap AuthRun timeout after 12000ms");
+                return unchecked((int)runCode);
+            }
+            finally { CloseHandle(t2); }
+        }
+        finally { Free(remote); }
+    }
+
+    /// <summary>已 AuthInit 的 bootstrap 探针再次 RunAuth（不重复 AuthInit；用于与主 G1 探针共存验证）。</summary>
+    public int BootstrapRunAuth(int pid, long moduleBase, string dllPath, string ruby, byte[] key)
+    {
+        var authRunRva = PeExportRva(dllPath, "GTBoxRgssRunAuth");
+        var script = Encoding.UTF8.GetBytes(ruby + "\0");
+        var macHex = Convert.ToHexString(HMACSHA256.HashData(key, Encoding.UTF8.GetBytes(ruby))).ToLowerInvariant();
+        var mac = Encoding.ASCII.GetBytes(macHex);
+        if (mac.Length != 64) throw new InvalidOperationException("bootstrap MAC length");
+        var total = script.Length + mac.Length + 16;
+        var remote = AllocWrite(new byte[total]);
+        try
+        {
+            var block = new byte[total];
+            Buffer.BlockCopy(script, 0, block, 0, script.Length);
+            Buffer.BlockCopy(mac, 0, block, script.Length, mac.Length);
+            var reqOff = script.Length + mac.Length;
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff, 4), AuthMagic);
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff + 4, 4), (uint)(remote.ToInt64() & 0xFFFFFFFF));
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff + 8, 4), (uint)((remote.ToInt64() + script.Length) & 0xFFFFFFFF));
+            BitConverter.TryWriteBytes(block.AsSpan(reqOff + 12, 4), 64);
+            if (!WriteProcessMemory(_h, remote, block, (nuint)block.Length, out _))
+                throw new InvalidOperationException("WriteProcessMemory(bootstrap run request) failed");
             var t2 = CreateRemoteThread(_h, IntPtr.Zero, UIntPtr.Zero, (IntPtr)(moduleBase + authRunRva), (IntPtr)(remote.ToInt64() + reqOff), 0, out _);
             if (t2 == IntPtr.Zero) throw new InvalidOperationException("CreateRemoteThread(AuthRun) failed");
             try
