@@ -260,6 +260,7 @@ public static partial class SelfTest
             TestG1EarlyInjector();
             TestG1Session();
             TestRgssG1CoreModels();
+            TestRgssG1OutboundPipe();
             TestRgssProbeBuild();
             TestRgssAudit();
             TestRgssStateDigest();
