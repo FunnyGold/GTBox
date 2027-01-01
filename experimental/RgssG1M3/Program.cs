@@ -55,6 +55,8 @@ public static class TestProgram
             return await FpcRealIntegrationTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         if (args.Length >= 4 && args[0] == "real-game")
             return await RealGameHarness.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
+        if (args.Length >= 4 && args[0] == "fpc-queue")
+            return await FpcQueueIntegrationTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         try
         {
             ModelTests();
@@ -314,6 +316,77 @@ public static class TestProgram
             var st = await channel.StateReadAsync();
             Check(!channel.Unknown && !st.God && st.Gold == 0, "state_read clears Unknown and shows mutation not applied");
             Check(fake.CommandRequests == 2, "state_read after unknown queried once, no hidden retry");
+        });
+
+        // A1：变更命令收到签名 busy -> 原样返回、Unknown=false、通道 Ready、无自动重试；随后显式重试成功。
+        var busySink = new ListAuditSink();
+        await SessionRunAsync(new FakeProbeOptions { ReturnBusyOnce = true }, 6500, async (channel, fake) =>
+        {
+            await channel.PingAsync();
+            await channel.CapabilitiesAsync();
+            var busy = await channel.CommandAsync(RgssG1Commands.ToggleGod);
+            Check(!busy.Ok && busy.Code == RgssG1ResponseCodes.Busy, "A1 busy response surfaced unchanged");
+            Check(!channel.Unknown && !channel.Faulted && channel.Ready, "A1 busy keeps Unknown=false, not Faulted, channel Ready");
+            Check(fake.CommandRequests == 1, "A1 busy no automatic retry (1 command reached probe)");
+            var retry = await channel.CommandAsync(RgssG1Commands.ToggleGod);
+            Check(retry.Ok && retry.Code == BridgeErrorCodes.Ok, "A1 explicit retry after busy succeeds");
+            var st = await channel.StateReadAsync();
+            Check(st.God && st.Modified == 1 && fake.CommandRequests == 3, "A1 explicit retry applied exactly once and no hidden retry");
+            Check(busySink.Snapshot().Any(e => e.Kind == "g1_action" && e.Action == RgssG1Commands.ToggleGod &&
+                                               e.Code == RgssG1ResponseCodes.Busy && e.Result == "not_started" && !e.Ok),
+                "A1 busy audit result not_started");
+        }, sink: busySink);
+
+        // A2：变更命令收到签名 timeout_not_started -> 确定未执行、Unknown=false、Ready、无自动重试；随后显式重试成功。
+        await SessionRunAsync(new FakeProbeOptions { ReturnTimeoutNotStartedOnce = true }, 6500, async (channel, fake) =>
+        {
+            await channel.PingAsync();
+            await channel.CapabilitiesAsync();
+            var notStarted = await channel.CommandAsync(RgssG1Commands.GoldAdd10000);
+            Check(!notStarted.Ok && notStarted.Code == RgssG1ResponseCodes.TimeoutNotStarted, "A2 timeout_not_started response surfaced unchanged");
+            Check(!channel.Unknown && !channel.Faulted && channel.Ready, "A2 timeout_not_started keeps Unknown=false, not Faulted, channel Ready");
+            Check(fake.CommandRequests == 1, "A2 timeout_not_started no automatic retry (1 command reached probe)");
+            var retry = await channel.CommandAsync(RgssG1Commands.GoldAdd10000);
+            Check(retry.Ok && retry.Code == BridgeErrorCodes.Ok, "A2 explicit retry after timeout_not_started succeeds");
+            var st = await channel.StateReadAsync();
+            Check(st.Gold == 10000 && st.Modified == 0 && fake.CommandRequests == 3,
+                "A2 explicit retry applied exactly once (gold 10000, no hidden retry)");
+        });
+
+        // A3：变更命令先应用再返回 unknown -> Unknown=true、后续变更被拒、成功 state_read 见到变更并清除 Unknown。
+        await SessionRunAsync(new FakeProbeOptions { ReturnUnknownAfterApplyOnce = true }, 6500, async (channel, fake) =>
+        {
+            await channel.PingAsync();
+            await channel.CapabilitiesAsync();
+            var r = await channel.CommandAsync(RgssG1Commands.ToggleGod);
+            Check(!r.Ok && r.Code == RgssG1ResponseCodes.Unknown, "A3 unknown-after-apply response surfaced");
+            Check(channel.Unknown && !channel.Faulted && channel.Ready, "A3 unknown-after-apply sets Unknown without Faulted");
+            Check(fake.CommandRequests == 1, "A3 unknown-after-apply no automatic retry (1 command reached probe)");
+            await ExpectThrowsAsync<InvalidOperationException>(() => channel.CommandAsync(RgssG1Commands.ToggleGod), "A3 mutation blocked while Unknown");
+            var st = await channel.StateReadAsync();
+            Check(!channel.Unknown && st.God && st.Modified == 1,
+                "A3 state_read shows applied mutation and clears Unknown");
+            Check(fake.CommandRequests == 2, "A3 rejected mutation never reached probe (1 apply + 1 state_read exact)");
+        });
+
+        // A5：state_read 收到 busy -> 抛可区分可重试异常、不 Faulted、Unknown 保持原值；成功重试后清除 Unknown。
+        await SessionRunAsync(new FakeProbeOptions { ReturnUnknownAfterApplyOnce = true, StateReadBusyOnce = true }, 6500, async (channel, fake) =>
+        {
+            await channel.PingAsync();
+            await channel.CapabilitiesAsync();
+            var r = await channel.CommandAsync(RgssG1Commands.ToggleGod);
+            Check(!r.Ok && r.Code == RgssG1ResponseCodes.Unknown && channel.Unknown, "A5 setup unknown-after-apply sets Unknown");
+            RgssG1NotStartedException? busyException = null;
+            try { await channel.StateReadAsync(); }
+            catch (RgssG1NotStartedException ex) { busyException = ex; }
+            Check(busyException is not null && busyException.ResponseCode == RgssG1ResponseCodes.Busy &&
+                  busyException.IsNotStarted && !busyException.IsUnknown,
+                "A5 state_read busy throws distinctive retryable busy exception");
+            Check(!channel.Faulted && channel.Ready && channel.Unknown && fake.CommandRequests == 2,
+                "A5 state_read busy keeps channel Ready/Unknown (no Faulted, no auto retry)");
+            var st = await channel.StateReadAsync();
+            Check(!channel.Unknown && st.God && st.Modified == 1 && fake.CommandRequests == 3,
+                "A5 explicit state_read retry succeeds, sees applied change and clears Unknown");
         });
 
         // Host audit sink + StateDigest mapping; verify no secrets/state raw/mapName in audit events.

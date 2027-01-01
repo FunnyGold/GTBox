@@ -46,6 +46,9 @@ const
   G1_IO_TIMEOUT_MS = 3000;
   G1_INIT_WAIT_MS = 7000;
   G1_STOP_WAIT_MS = 1500;
+  WM_GTBOX_EVAL_QUEUE = $8000 + 78;
+  G1_Q_NOT_STARTED_MS = 1000;
+  G1_Q_EVAL_MS = 5000;
   G1_STUB_CAPS_JSON =
     '{"protocol":"gtbox.bridge.v1","profile":"rgss.vxace","profile_version":1,' +
     '"operations":["ping","capabilities","command"],' +
@@ -120,6 +123,9 @@ type
     Flags: LongWord;
   end;
 
+  TG1QueueState = (qIdle, qPending, qRunning, qDone);
+  TG1QueueOutcome = (qoDone, qoBusy, qoTimeoutNotStarted, qoUnknown, qoError);
+
 var
   Fn: TRgssEval;
   ScriptBuf: array[0..32767] of AnsiChar;
@@ -161,6 +167,19 @@ var
   G1StatePathLen: Integer = 0;
   G1EvalCs: CRITICAL_SECTION;
   G1LifecycleCs: CRITICAL_SECTION;
+  G1QueueCs: CRITICAL_SECTION;
+  G1QState: TG1QueueState = qIdle;
+  G1QGen: LongWord = 0;
+  G1QPostTick: QWord = 0;
+  G1QStartTick: QWord = 0;
+  G1QScript: array[0..32767] of AnsiChar;
+  G1QRunBuf: array[0..32767] of AnsiChar;
+  G1QLen: Integer = 0;
+  G1QResult: LongInt = 0;
+  G1QEvent: THandle = 0;
+  G1QHwnd: HWND = 0;
+  G1QOldProc: Pointer = nil;
+  G1QSubclassInstalled: Boolean = False;
 
 function GetWindowThreadProcessId(hWnd: HWND; var lpdwProcessId: LongWord): LongWord; stdcall; external 'user32.dll' name 'GetWindowThreadProcessId';
 function IsWindowVisible(hWnd: HWND): BOOL; stdcall; external 'user32.dll' name 'IsWindowVisible';
@@ -195,6 +214,8 @@ function WinResetEvent(hEvent: THandle): BOOL; stdcall; external 'kernel32.dll' 
 function WinWaitForMultipleObjects(nCount: DWORD; lpHandles: Pointer; bWaitAll: BOOL; dwMilliseconds: DWORD): DWORD; stdcall; external 'kernel32.dll' name 'WaitForMultipleObjects';
 function WinCancelIoEx(hFile: THandle; lpOverlapped: Pointer): BOOL; stdcall; external 'kernel32.dll' name 'CancelIoEx';
 function WinGetOverlappedResult(hFile: THandle; lpOverlapped: Pointer; var lpNumberOfBytesTransferred: DWORD; bWait: BOOL): BOOL; stdcall; external 'kernel32.dll' name 'GetOverlappedResult';
+function WinPostMessageA(hWnd: HWND; Msg: UINT; wParam: WPARAM; lParam: LPARAM): BOOL; stdcall; external 'user32.dll' name 'PostMessageA';
+function WinGetTickCount64: QWord; stdcall; external 'kernel32.dll' name 'GetTickCount64';
 
 function FindProcChild(h: HWND; l: LPARAM): BOOL; stdcall;
 var
@@ -230,6 +251,325 @@ begin
     H := GetWindow(H, 2); // GW_HWNDNEXT
   end;
   Result := FoundHwnd;
+end;
+
+function G1QueueSubclassProc(hWnd: HWND; Msg: UINT; wParam: WPARAM; lParam: LPARAM): LRESULT; stdcall; forward;
+
+procedure G1QNextGen;
+begin
+  Inc(G1QGen);
+  if G1QGen = 0 then Inc(G1QGen);
+end;
+
+procedure G1QueueReset;
+var
+  Hw: HWND;
+begin
+  EnterCriticalSection(G1QueueCs);
+  try
+    if G1QSubclassInstalled and (G1QHwnd <> 0) then
+    begin
+      Hw := G1QHwnd;
+      if GetWindowLongA(Hw, -4) = LongInt(@G1QueueSubclassProc) then
+        SetWindowLongA(Hw, -4, LongInt(G1QOldProc));
+    end;
+    G1QSubclassInstalled := False;
+    G1QHwnd := 0;
+    G1QOldProc := nil;
+    G1QState := qIdle;
+    G1QLen := 0;
+    G1QResult := 0;
+    G1QPostTick := 0;
+    G1QStartTick := 0;
+    G1QNextGen;
+  finally
+    LeaveCriticalSection(G1QueueCs);
+  end;
+end;
+
+procedure G1QueueDrainBeforeExit;
+var
+  Done: Boolean;
+begin
+  repeat
+    Done := True;
+    EnterCriticalSection(G1QueueCs);
+    try
+      if G1QState = qRunning then
+        Done := False
+      else if (G1QState = qPending) or (G1QState = qDone) then
+      begin
+        G1QState := qIdle;
+        G1QLen := 0;
+        G1QResult := 0;
+        G1QNextGen;
+      end;
+    finally
+      LeaveCriticalSection(G1QueueCs);
+    end;
+    if not Done then WinWaitForSingleObject(G1QEvent, 1000);
+  until Done;
+end;
+
+{ G1 主线程单槽队列：只负责把固定 Ruby 投递给 UI 线程并等待结果。
+  返回 qoDone 时 Rc 为 RGSSEval 返回码（可能非 0，表示已执行但失败）；
+  qoBusy/qoTimeoutNotStarted 表示确定未执行；qoUnknown 表示可能已执行/仍在执行，槽位保留。 }
+function G1QueueEval(const Script: AnsiString; out Rc: LongInt): TG1QueueOutcome;
+var
+  L: Integer;
+  Hw: HWND;
+  CurProc: Pointer;
+  Gen: LongWord;
+  Handles: array[0..1] of THandle;
+  WaitRes: DWORD;
+  NowTick: QWord;
+  Remaining: DWORD;
+  Flag, Running: Boolean;
+begin
+  Result := qoError;
+  Rc := -1;
+  L := Length(Script);
+  if (L <= 0) or (L > 32767) or (@Fn = nil) or (G1QEvent = 0) then Exit;
+  TargetPid := GetCurrentProcessId();
+
+  Gen := 0;
+  EnterCriticalSection(G1QueueCs);
+  try
+    if G1QState = qDone then
+    begin
+      G1QState := qIdle;
+      G1QLen := 0;
+      G1QResult := 0;
+    end;
+    if G1QState <> qIdle then begin Result := qoBusy; Exit; end;
+
+    Hw := G1QHwnd;
+    if (Hw = 0) or (GetWindowLongA(Hw, -4) <> LongInt(@G1QueueSubclassProc)) then
+    begin
+      Hw := FindGameWindow();
+      if Hw = 0 then begin Result := qoError; Exit; end;
+      CurProc := Pointer(GetWindowLongA(Hw, -4));
+      if CurProc = nil then begin Result := qoError; Exit; end;
+      G1QHwnd := Hw;
+      G1QOldProc := CurProc;
+      SetWindowLongA(Hw, -4, LongInt(@G1QueueSubclassProc));
+      G1QSubclassInstalled := True;
+    end;
+
+    Move(Script[1], G1QScript[0], L);
+    G1QScript[L] := #0;
+    G1QLen := L;
+    G1QResult := -1;
+    WinResetEvent(G1QEvent);
+    G1QNextGen;
+    Gen := G1QGen;
+    G1QState := qPending;
+    G1QPostTick := WinGetTickCount64();
+    if not WinPostMessageA(Hw, WM_GTBOX_EVAL_QUEUE, WPARAM(Gen), 0) then
+    begin
+      G1QState := qIdle;
+      G1QLen := 0;
+      G1QResult := 0;
+      G1QNextGen;
+      Result := qoBusy;
+      Exit;
+    end;
+  finally
+    LeaveCriticalSection(G1QueueCs);
+  end;
+
+  Handles[0] := G1QEvent;
+  Handles[1] := G1StopEvent;
+
+  // 阶段 A：等待 UI 取走（≤1000ms，未取走则不执行）。
+  repeat
+    Flag := False;
+    Running := False;
+    Remaining := 0;
+    EnterCriticalSection(G1QueueCs);
+    try
+      if G1QState = qDone then
+      begin
+        Rc := G1QResult;
+        G1QState := qIdle;
+        G1QLen := 0;
+        Result := qoDone;
+        Flag := True;
+      end
+      else if G1QState = qRunning then
+      begin
+        Running := True;
+        Flag := True;
+      end
+      else if G1QState = qPending then
+      begin
+        NowTick := WinGetTickCount64();
+        if (NowTick - G1QPostTick) >= G1_Q_NOT_STARTED_MS then
+        begin
+          G1QState := qIdle;
+          G1QLen := 0;
+          G1QNextGen;
+          Result := qoTimeoutNotStarted;
+          Flag := True;
+        end
+        else
+          Remaining := DWORD(G1_Q_NOT_STARTED_MS - (NowTick - G1QPostTick));
+      end
+      else
+      begin
+        Result := qoBusy;
+        Flag := True;
+      end;
+    finally
+      LeaveCriticalSection(G1QueueCs);
+    end;
+    if Flag then Break;
+
+    WaitRes := WinWaitForMultipleObjects(2, @Handles[0], False, Remaining);
+    if WaitRes = G1_WAIT_OBJECT_0 + 1 then
+    begin
+      EnterCriticalSection(G1QueueCs);
+      try
+        if G1QState = qPending then
+        begin
+          G1QState := qIdle;
+          G1QLen := 0;
+          G1QNextGen;
+          Result := qoBusy;
+          Flag := True;
+        end
+        else if G1QState = qRunning then
+        begin
+          Running := True;
+          Flag := True;
+        end
+        else if G1QState = qDone then
+        begin
+          Rc := G1QResult;
+          G1QState := qIdle;
+          G1QLen := 0;
+          Result := qoDone;
+          Flag := True;
+        end;
+      finally
+        LeaveCriticalSection(G1QueueCs);
+      end;
+      if Flag then Break;
+    end;
+  until False;
+
+  if not Running then Exit;
+
+  // 阶段 B：UI 已取走并开始执行；等待完成或 ≤5000ms 后未知。
+  while True do
+  begin
+    Flag := False;
+    Remaining := 0;
+    EnterCriticalSection(G1QueueCs);
+    try
+      if G1QState = qDone then
+      begin
+        Rc := G1QResult;
+        G1QState := qIdle;
+        G1QLen := 0;
+        Result := qoDone;
+        Flag := True;
+      end
+      else if G1QState <> qRunning then
+      begin
+        Result := qoBusy;
+        Flag := True;
+      end
+      else
+      begin
+        NowTick := WinGetTickCount64();
+        if (G1QStartTick = 0) or ((NowTick - G1QStartTick) >= G1_Q_EVAL_MS) then
+        begin
+          Result := qoUnknown;
+          Flag := True;
+        end
+        else
+          Remaining := DWORD(G1_Q_EVAL_MS - (NowTick - G1QStartTick));
+      end;
+    finally
+      LeaveCriticalSection(G1QueueCs);
+    end;
+    if Flag then Exit;
+    WinWaitForSingleObject(G1QEvent, Remaining);
+  end;
+end;
+
+function G1QueueSubclassProc(hWnd: HWND; Msg: UINT; wParam: WPARAM; lParam: LPARAM): LRESULT; stdcall;
+var
+  OldProcLocal: Pointer;
+  Len: Integer;
+  Gen: LongWord;
+  FnSnap: TRgssEval;
+  NowTick: QWord;
+  Rc: LongInt;
+begin
+  Result := 0;
+  if Msg <> WM_GTBOX_EVAL_QUEUE then
+  begin
+    OldProcLocal := nil;
+    EnterCriticalSection(G1QueueCs);
+    try
+      OldProcLocal := G1QOldProc;
+    finally
+      LeaveCriticalSection(G1QueueCs);
+    end;
+    if OldProcLocal <> nil then
+      Result := CallWindowProcA(OldProcLocal, hWnd, Msg, wParam, lParam);
+    Exit;
+  end;
+
+  if lParam <> 0 then Exit;
+  Gen := LongWord(wParam);
+  Len := 0;
+  FnSnap := nil;
+  EnterCriticalSection(G1QueueCs);
+  try
+    if (G1QState <> qPending) or (Gen = 0) or (Gen <> G1QGen) then Exit;
+    NowTick := WinGetTickCount64();
+    if (NowTick - G1QPostTick) >= G1_Q_NOT_STARTED_MS then
+    begin
+      // 过期请求：不执行，清除槽位并递增代号，晚到的旧消息会因代号不符被丢弃。
+      G1QState := qIdle;
+      G1QLen := 0;
+      G1QNextGen;
+      Exit;
+    end;
+    G1QState := qRunning;
+    G1QStartTick := NowTick;
+    Len := G1QLen;
+    if Len > 0 then Move(G1QScript[0], G1QRunBuf[0], Len);
+    G1QRunBuf[Len] := #0;
+    FnSnap := Fn;
+  finally
+    LeaveCriticalSection(G1QueueCs);
+  end;
+
+  if not Assigned(FnSnap) then Rc := -97
+  else
+  begin
+    try
+      Rc := FnSnap(@G1QRunBuf[0]);
+    except
+      Rc := -97;
+    end;
+  end;
+
+  EnterCriticalSection(G1QueueCs);
+  try
+    if G1QState = qRunning then
+    begin
+      G1QResult := Rc;
+      G1QState := qDone;
+      WinSetEvent(G1QEvent);
+    end;
+  finally
+    LeaveCriticalSection(G1QueueCs);
+  end;
 end;
 
 function SubclassProc(hWnd: HWND; Msg: UINT; wParam: WPARAM; lParam: LPARAM): LRESULT; stdcall;
@@ -1455,8 +1795,17 @@ begin
     Move(G1StatePath[0], StatePath[1], G1StatePathLen);
     if FileExists(StatePath) and (not DeleteFile(StatePath)) then begin Code := 'unavailable'; Exit; end;
     Ruby := G1BuildStateRuby(StatePath);
-    Rc := EvalOnMainThread(PAnsiChar(Ruby));
-    if Rc <> 0 then begin Code := 'internal'; Exit; end;
+    case G1QueueEval(Ruby, Rc) of
+      qoDone:
+        begin
+          if Rc <> 0 then begin Code := 'internal'; Exit; end;
+        end;
+      qoBusy: begin Code := 'busy'; Exit; end;
+      qoTimeoutNotStarted: begin Code := 'timeout_not_started'; Exit; end;
+      qoUnknown: begin Code := 'unknown'; Exit; end;
+    else
+      begin Code := 'internal'; Exit; end;
+    end;
     for I := 1 to 20 do
     begin
       StateJson := G1ReadStateFile(StatePath);
@@ -1474,9 +1823,18 @@ begin
   if HMod = 0 then begin Code := 'unavailable'; Exit; end;
   @Fn := GetProcAddress(HMod, 'RGSSEval');
   if @Fn = nil then begin Code := 'internal'; Exit; end;
-  Rc := EvalOnMainThread(PAnsiChar(Ruby));
-  if Rc = 0 then begin Code := 'ok'; Payload := 'ok'; Result := True; end
-  else begin Code := 'internal'; Payload := ''; end;
+  case G1QueueEval(Ruby, Rc) of
+    qoDone:
+      begin
+        if Rc = 0 then begin Code := 'ok'; Payload := 'ok'; Result := True; end
+        else begin Code := 'internal'; Payload := ''; end;
+      end;
+    qoBusy: begin Code := 'busy'; Exit; end;
+    qoTimeoutNotStarted: begin Code := 'timeout_not_started'; Exit; end;
+    qoUnknown: begin Code := 'unknown'; Exit; end;
+  else
+    begin Code := 'internal'; Exit; end;
+  end;
 end;
 
 procedure G1ResetState;
@@ -1491,6 +1849,7 @@ begin
   G1Active := False;
   FillChar(G1StatePath, SizeOf(G1StatePath), 0);
   G1StatePathLen := 0;
+  G1QueueReset;
 end;
 
 procedure G1JoinAndRelease;
@@ -1622,6 +1981,7 @@ begin
     if G1ThreadResult = 0 then G1ThreadResult := G1_ERR_PROTOCOL;
     if G1HandshakeEvent <> 0 then WinSetEvent(G1HandshakeEvent);
   end;
+  G1QueueDrainBeforeExit;
   if Pipe <> THandle(-1) then WinCloseHandle(Pipe);
   if ReadEv <> 0 then WinCloseHandle(ReadEv);
   if WriteEv <> 0 then WinCloseHandle(WriteEv);
@@ -2005,4 +2365,6 @@ begin
   IsMultiThread := True;
   InitializeCriticalSection(G1EvalCs);
   InitializeCriticalSection(G1LifecycleCs);
+  InitializeCriticalSection(G1QueueCs);
+  G1QEvent := WinCreateEventA(nil, True, False, nil);
 end.

@@ -8,6 +8,8 @@ namespace GTBox.Experimental.RgssG1M3;
 /// M3.2 Host-Outbound 命令通道封装：维护会话 seq/nonce、构造签名请求、发送、验证响应 MAC 与
 /// nonce/seq/sid/version 绑定；一次只允许一个 in-flight；超时/认证/管道/取消失败后 Faulted=true，
 /// 不自动重试；变更命令结果为 unknown 时 Unknown=true，须先 state_read 成功核对才可继续变更。
+/// M3.5：busy/timeout_not_started 是确定未执行的签名响应，原样返回且不置 Unknown/不自动重试；
+/// state_read 收到 busy/timeout_not_started/unknown 时抛可显式重试的 RgssG1NotStartedException（不置 Faulted，Unknown 保持）。
 /// 可选宿主审计 sink 记录 g1_* 事件（不写入 key/HMAC/nonce/payload/状态原文/地图名）。
 /// </summary>
 public sealed class RgssG1CommandChannel
@@ -77,10 +79,16 @@ public sealed class RgssG1CommandChannel
         if (!RgssG1Commands.TryBuildPayload(name, args, out var payload, out var code))
             throw new ArgumentException($"命令/参数不在 M3 白名单内：{name}({args}) code={code}");
         var response = await SendAsync(BridgeOperation.Command, payload, ct).ConfigureAwait(false);
-        if (!response.Ok && response.Code == "unknown" && !isStateRead)
+        // 仅 unknown 表示结果不确定；busy/timeout_not_started 是确定未执行，不置 Unknown，也不自动重试。
+        if (!response.Ok && RgssG1ResponseCodes.IsUnknown(response.Code) && !isStateRead)
             Unknown = true;
         if (!isStateRead)
-            Audit("g1_action", name, response.Sequence, response.Ok, response.Code, response.Ok ? "ok" : "rejected");
+        {
+            var result = response.Ok
+                ? "ok"
+                : RgssG1ResponseCodes.IsNotStarted(response.Code) ? "not_started" : "rejected";
+            Audit("g1_action", name, response.Sequence, response.Ok, response.Code, result);
+        }
         return response;
     }
 
@@ -89,6 +97,15 @@ public sealed class RgssG1CommandChannel
         var response = await CommandAsync(RgssG1Commands.StateRead, "", ct).ConfigureAwait(false);
         if (!response.Ok || response.Code != BridgeErrorCodes.Ok)
         {
+            // busy/timeout_not_started/unknown：可显式重试的签名响应，不调用 Fail()，不置 Faulted，也不自动重试；
+            // Unknown 保持原值（只有成功 state_read 才清除）。
+            if (!response.Ok && (RgssG1ResponseCodes.IsNotStarted(response.Code) || RgssG1ResponseCodes.IsUnknown(response.Code)))
+            {
+                var result = RgssG1ResponseCodes.IsUnknown(response.Code) ? "unknown" : "not_started";
+                Audit("g1_state", RgssG1Commands.StateRead, response.Sequence, false, response.Code, result);
+                throw new RgssG1NotStartedException(response.Code,
+                    $"state_read 未完成，可显式重试：ok={response.Ok} code={response.Code}");
+            }
             Audit("g1_state", RgssG1Commands.StateRead, response.Sequence, false, response.Code, "rejected");
             throw new InvalidDataException($"state_read 被拒绝：ok={response.Ok} code={response.Code}");
         }

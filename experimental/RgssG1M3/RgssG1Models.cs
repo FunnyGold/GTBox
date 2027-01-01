@@ -8,6 +8,52 @@ using GTBox.Core.Injection;
 
 namespace GTBox.Experimental.RgssG1M3;
 
+/// <summary>
+/// M3.5 实验宿主响应码：主线程队列对“确定未执行/结果未知”的签名响应分类。
+/// 仅实验项目使用，不修改产品 Core 的 BridgeErrorCodes。
+/// </summary>
+public static class RgssG1ResponseCodes
+{
+    /// <summary>槽位忙或投递失败：确定未执行，可显式重试（不置 Unknown）。</summary>
+    public const string Busy = "busy";
+    /// <summary>投递后 1000ms 内 UI 未取走：确定未执行，可显式重试（不置 Unknown）。</summary>
+    public const string TimeoutNotStarted = "timeout_not_started";
+    /// <summary>UI 已取走但 5000ms 内未完成：可能已执行/将执行，置 Unknown，禁止变更，须先成功 state_read。</summary>
+    public const string Unknown = "unknown";
+
+    /// <summary>是否为“确定未执行、可显式重试”的响应码。</summary>
+    public static bool IsNotStarted(string? code) =>
+        string.Equals(code, Busy, StringComparison.Ordinal) ||
+        string.Equals(code, TimeoutNotStarted, StringComparison.Ordinal);
+
+    /// <summary>是否为“结果未知、须先成功 state_read 核对”的响应码。</summary>
+    public static bool IsUnknown(string? code) =>
+        string.Equals(code, Unknown, StringComparison.Ordinal);
+}
+
+/// <summary>
+/// M3.5 可显式重试的协议响应异常：state_read 收到非 ok 且 code 为 busy/timeout_not_started/unknown 时抛出。
+/// busy/timeout_not_started 表示确定未执行；unknown 表示结果未确认（state_read 本身只读，可显式重试；
+/// 变更命令在 Unknown 清除前仍被门禁拒绝）。该异常不置 Faulted，也不触发自动重试；
+/// 具体响应码见 ResponseCode，调用方据此决定是否显式重试。
+/// </summary>
+public sealed class RgssG1NotStartedException : Exception
+{
+    public RgssG1NotStartedException(string responseCode, string message) : base(message)
+    {
+        ResponseCode = responseCode;
+    }
+
+    /// <summary>原始签名响应 code：busy / timeout_not_started / unknown。</summary>
+    public string ResponseCode { get; }
+
+    /// <summary>true 表示确定未执行（busy/timeout_not_started）；false 表示结果未知（unknown）。</summary>
+    public bool IsNotStarted => RgssG1ResponseCodes.IsNotStarted(ResponseCode);
+
+    /// <summary>true 表示结果未知（unknown），需成功 state_read 核对后才能继续变更。</summary>
+    public bool IsUnknown => RgssG1ResponseCodes.IsUnknown(ResponseCode);
+}
+
 /// <summary>M3.1 纯模型：RGSS G1 固定命令白名单（不接受调用方 Ruby/路径/任意参数）。</summary>
 public enum RgssG1CommandKind
 {

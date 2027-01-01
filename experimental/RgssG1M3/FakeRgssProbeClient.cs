@@ -19,12 +19,23 @@ public sealed class FakeProbeOptions
 {
     public FakeProbeFault Fault { get; set; } = FakeProbeFault.None;
     public int DelayMs { get; set; }
+
+    // M3.5 主线程队列响应注入（均为一次性，可叠加；与 Fault 独立）：
+    /// <summary>变更命令返回 busy，且不应用命令。</summary>
+    public bool ReturnBusyOnce { get; set; }
+    /// <summary>变更命令返回 timeout_not_started，且不应用命令。</summary>
+    public bool ReturnTimeoutNotStartedOnce { get; set; }
+    /// <summary>变更命令先应用，再返回 unknown（模拟已执行但结果未知）。</summary>
+    public bool ReturnUnknownAfterApplyOnce { get; set; }
+    /// <summary>state_read 返回 busy，不读取/不改变状态。</summary>
+    public bool StateReadBusyOnce { get; set; }
 }
 
 /// <summary>
 /// M3.2 测试用 C# 假探针：作为命名管道客户端连接宿主 BridgeOutboundPipeServer，按 M3 设计校验请求
 /// （HMAC/时间窗/nonce 重放/seq 单调/操作与命令白名单），在内存模拟固定命令效果并签名响应。
 /// 支持对 command 响应注入篡改/延迟，用于宿主导出负向测试；不加载 RGSS、不调用 RGSSEval、不启动游戏。
+/// M3.5 另支持注入签名 busy/timeout_not_started/unknown-after-apply/state_read-busy 一次性响应，用于队列分类测试。
 /// </summary>
 public sealed class FakeRgssProbeClient : IAsyncDisposable
 {
@@ -41,6 +52,10 @@ public sealed class FakeRgssProbeClient : IAsyncDisposable
     private int _totalResponses;
     private int _disposed;
     private bool _unknownInjected;
+    private bool _busyInjected;
+    private bool _timeoutNotStartedInjected;
+    private bool _unknownAfterApplyInjected;
+    private bool _stateReadBusyInjected;
 
     private int _gold;
     private bool _god, _wall, _noEncounter;
@@ -144,11 +159,30 @@ public sealed class FakeRgssProbeClient : IAsyncDisposable
             return (Signed(Build(false, cmdCode, "")), false);
 
         Interlocked.Increment(ref _commandRequests);
-        if (_options.Fault == FakeProbeFault.ReturnUnknownOnce && !_unknownInjected &&
-            command.Kind != RgssG1CommandKind.StateRead)
+        if (command.Kind != RgssG1CommandKind.StateRead)
         {
-            _unknownInjected = true;
-            return (Signed(Build(false, "unknown", "")), false);
+            // 以下注入均不应用命令，只返回签名响应（保留既有 ReturnUnknownOnce 语义）。
+            if (_options.Fault == FakeProbeFault.ReturnUnknownOnce && !_unknownInjected)
+            {
+                _unknownInjected = true;
+                return (Signed(Build(false, RgssG1ResponseCodes.Unknown, "")), false);
+            }
+            if (_options.ReturnBusyOnce && !_busyInjected)
+            {
+                _busyInjected = true;
+                return (Signed(Build(false, RgssG1ResponseCodes.Busy, "")), false);
+            }
+            if (_options.ReturnTimeoutNotStartedOnce && !_timeoutNotStartedInjected)
+            {
+                _timeoutNotStartedInjected = true;
+                return (Signed(Build(false, RgssG1ResponseCodes.TimeoutNotStarted, "")), false);
+            }
+        }
+        else if (_options.StateReadBusyOnce && !_stateReadBusyInjected)
+        {
+            // state_read 返回 busy：不读取状态、不改变模拟状态。
+            _stateReadBusyInjected = true;
+            return (Signed(Build(false, RgssG1ResponseCodes.Busy, "")), false);
         }
         string resultPayload;
         switch (command.Kind)
@@ -182,6 +216,13 @@ public sealed class FakeRgssProbeClient : IAsyncDisposable
                 break;
             default:
                 return (Signed(Build(false, BridgeErrorCodes.Forbidden, "")), false);
+        }
+        if (_options.ReturnUnknownAfterApplyOnce && !_unknownAfterApplyInjected &&
+            command.Kind != RgssG1CommandKind.StateRead)
+        {
+            // 命令已应用，再返回 unknown：调用方必须通过 state_read 才能确认副作用。
+            _unknownAfterApplyInjected = true;
+            return (Signed(Build(false, RgssG1ResponseCodes.Unknown, "")), true);
         }
         var signed = Signed(Build(true, BridgeErrorCodes.Ok, resultPayload));
         switch (_options.Fault)
