@@ -38,6 +38,7 @@ public static class RealGameHarness
         var appData = Path.Combine(home, "AppData", "Roaming");
         var localAppData = Path.Combine(home, "AppData", "Local");
         var tempDir = Path.Combine(home, "Temp");
+        var slowTriggerPath = Path.Combine(tempDir, "g1-slow-toggle.trigger");
         foreach (var d in new[] { appData, localAppData, tempDir }) Directory.CreateDirectory(d);
         var report = new Dictionary<string, object?>
         {
@@ -93,6 +94,7 @@ public static class RealGameHarness
             psi.Environment["TMP"] = tempDir;
             psi.Environment["USERPROFILE"] = home;
             psi.Environment["GTBOX_RGSS_INJECT"] = "0";
+            psi.Environment["GTBOX_G1_TEST_SLOW_TOGGLE_GOD_TRIGGER"] = slowTriggerPath;
             proc = new Process { StartInfo = psi };
             if (!proc.Start()) { Check(false, "start isolated rux process"); return Finish(report, reportPath, swTotal); }
             var outTask = proc.StandardOutput.ReadToEndAsync();
@@ -294,6 +296,47 @@ public static class RealGameHarness
                         "real rux restores after timeout retry");
                 }
             }
+            // 5c) 真实 rux running Eval >5s：测试钩子让下一次 toggle_god 在游戏进程内 sleep 6s 后执行；
+            //     期望约 5s 返回 unknown、Unknown=true；立即 state_read 得 busy；等待完成后 state_read 见到 god=true 并清除 Unknown。
+            File.WriteAllText(slowTriggerPath, "slow-toggle-god");
+            var swSlow = Stopwatch.StartNew();
+            var slowResp = await channel.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+            swSlow.Stop();
+            report["slowToggleUnknownCode"] = slowResp.Code;
+            report["slowToggleUnknownMs"] = swSlow.ElapsedMilliseconds;
+            Check(!slowResp.Ok && slowResp.Code == RgssG1ResponseCodes.Unknown,
+                "real slow RGSSEval returns unknown");
+            Check(swSlow.ElapsedMilliseconds is >= 4500 and <= 6200,
+                $"real unknown latency ~5000ms (actual {swSlow.ElapsedMilliseconds}ms)");
+            Check(channel.Unknown && channel.Ready && !channel.Faulted,
+                "real unknown sets Unknown gate, channel ready");
+            Check(!File.Exists(slowTriggerPath), "real slow toggle trigger consumed exactly once");
+            var mutationBlocked = false;
+            try { await channel.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false); }
+            catch (InvalidOperationException) { mutationBlocked = true; }
+            Check(mutationBlocked, "real mutation blocked while Unknown pending reconciliation");
+            var swBusy = Stopwatch.StartNew();
+            RgssG1NotStartedException? busyEx = null;
+            try { await channel.StateReadAsync().ConfigureAwait(false); }
+            catch (RgssG1NotStartedException ex) { busyEx = ex; }
+            swBusy.Stop();
+            report["slowStateBusyCode"] = busyEx?.ResponseCode ?? "";
+            report["slowStateBusyMs"] = swBusy.ElapsedMilliseconds;
+            Check(busyEx is not null && busyEx.ResponseCode == RgssG1ResponseCodes.Busy,
+                "real state_read while slow Eval still running returns busy");
+            Check(swBusy.ElapsedMilliseconds <= 500, $"real busy response prompt (actual {swBusy.ElapsedMilliseconds}ms)");
+            Check(channel.Unknown && channel.Ready && !channel.Faulted,
+                "real state_read busy keeps Unknown and does not fault channel");
+            await Task.Delay(1800).ConfigureAwait(false);
+            var stAfterSlow = await channel.StateReadAsync().ConfigureAwait(false);
+            states["after_real_slow_unknown"] = StateObject(stAfterSlow);
+            Check(!channel.Unknown && stAfterSlow.God && stAfterSlow.Modified == 1 && stAfterSlow.Gold == afterGoldGold,
+                "real slow toggle completed after unknown and state_read reconciled Unknown");
+            await channel.CommandAsync(RgssG1Commands.RestoreAll).ConfigureAwait(false);
+            var stAfterSlowRestore = await channel.StateReadAsync().ConfigureAwait(false);
+            states["after_real_slow_restore"] = StateObject(stAfterSlowRestore);
+            Check(!stAfterSlowRestore.God && stAfterSlowRestore.Modified == 0 && stAfterSlowRestore.Gold == afterGoldGold,
+                "real restore_all after unknown reconciliation resets state");
             report["sequence"] = channel.Sequence;
             Check(channel.Sequence >= 17, "real G1 sequence advanced through all signed requests");
 
@@ -400,10 +443,12 @@ public static class RealGameHarness
             Check(channel2.Ready && caps2.Audit == "host", "second G1 capabilities accepted");
             var restartState = await channel2.StateReadAsync().ConfigureAwait(false);
             states["after_restart"] = StateObject(restartState);
-            Check(restartState.InGame && restartState.MapId == mapState.MapId && restartState.Gold == afterGoldGold &&
+            // 慢 Eval 测试让真实游戏多运行约 1s，开场事件可能自然换图（实测 21 開始用真っ暗 -> 3 冒険者ギルド）；
+            // 第二会话只断言仍在游戏内、金币/作弊模块/复位标志保持一致，不固定要求地图 ID 不变。
+            Check(restartState.InGame && restartState.MapId > 0 && restartState.Gold == afterGoldGold &&
                   restartState.Modified == 0 && restartState.CheatModule && !restartState.God && !restartState.Wall &&
                   !restartState.NoEncounter && restartState.Speed == 1,
-                "second session state_read preserves map/gold/cheatModule and reset flags");
+                $"second session state_read preserves in-game/gold/cheatModule and reset flags (mapId={restartState.MapId})");
             await VerifyCommandAsync(channel2, commands, states, RgssG1Commands.ToggleGod, "", s =>
                 s.God && s.Modified == 1 && s.Gold == afterGoldGold,
                 "second session toggle_god real state god=true modified=1", "restart_after_");

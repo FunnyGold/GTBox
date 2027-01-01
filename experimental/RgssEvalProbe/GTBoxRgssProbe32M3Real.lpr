@@ -51,6 +51,7 @@ const
   WM_GTBOX_EVAL_QUEUE = $8000 + 78;
   G1_Q_NOT_STARTED_MS = 1000;
   G1_Q_EVAL_MS = 5000;
+  G1_TEST_SLOW_TRIGGER_ENV = 'GTBOX_G1_TEST_SLOW_TOGGLE_GOD_TRIGGER';
   G1_STUB_CAPS_JSON =
     '{"protocol":"gtbox.bridge.v1","profile":"rgss.vxace","profile_version":1,' +
     '"operations":["ping","capabilities","command"],' +
@@ -182,6 +183,8 @@ var
   G1QHwnd: HWND = 0;
   G1QOldProc: Pointer = nil;
   G1QSubclassInstalled: Boolean = False;
+  G1TestSlowTrigger: array[0..259] of AnsiChar;
+  G1TestSlowTriggerLen: Integer = -1;
 
 function GetWindowThreadProcessId(hWnd: HWND; var lpdwProcessId: LongWord): LongWord; stdcall; external 'user32.dll' name 'GetWindowThreadProcessId';
 function IsWindowVisible(hWnd: HWND): BOOL; stdcall; external 'user32.dll' name 'IsWindowVisible';
@@ -1714,6 +1717,27 @@ begin
   end;
 end;
 
+{ 测试专用：GTBOX_G1_TEST_SLOW_TOGGLE_GOD_TRIGGER 指向一个触发文件；仅当该文件存在时，
+  下一次 toggle_god 使用固定慢脚本 sleep 6; ...，随后删除触发文件，一次性消费。
+  默认未设置/文件不存在时行为与原脚本完全一致；不接受调用方任意 Ruby/路径。 }
+function G1TestSlowTriggerArmed: Boolean;
+begin
+  Result := False;
+  if G1TestSlowTriggerLen < 0 then
+  begin
+    G1TestSlowTriggerLen := GetEnvironmentVariableA(G1_TEST_SLOW_TRIGGER_ENV, @G1TestSlowTrigger[0], SizeOf(G1TestSlowTrigger));
+    if G1TestSlowTriggerLen < 0 then G1TestSlowTriggerLen := 0;
+    if G1TestSlowTriggerLen >= SizeOf(G1TestSlowTrigger) then G1TestSlowTriggerLen := 0;
+    G1TestSlowTrigger[G1TestSlowTriggerLen] := #0;
+  end;
+  if G1TestSlowTriggerLen = 0 then Exit;
+  if FileExists(PAnsiChar(@G1TestSlowTrigger[0])) then
+  begin
+    DeleteFile(PAnsiChar(@G1TestSlowTrigger[0]));
+    Result := True;
+  end;
+end;
+
 function G1BuildFixedRuby(const Name, Args: AnsiString; out Ruby: AnsiString): Boolean;
 begin
   Result := True;
@@ -1726,6 +1750,7 @@ begin
   begin
     if Args <> '' then begin Result := False; Exit; end;
     Ruby := '::GTBoxCheats.god = !::GTBoxCheats.god?';
+    if G1TestSlowTriggerArmed then Ruby := 'sleep 6; ' + Ruby;
   end
   else if Name = 'toggle_wall' then
   begin
@@ -1853,6 +1878,8 @@ begin
   FillChar(G1StatePath, SizeOf(G1StatePath), 0);
   G1StatePathLen := 0;
   G1QueueReset;
+  G1TestSlowTriggerLen := -1;
+  FillChar(G1TestSlowTrigger, SizeOf(G1TestSlowTrigger), 0);
 end;
 
 procedure G1JoinAndRelease;
