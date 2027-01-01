@@ -64,7 +64,7 @@
 - `StatePath` 仍仅 ASCII（0x20..0x7E）；未实现 Unicode 路径、G1Stop 失败注入、1024 nonce 满额/TTL 边界压力、看门狗/冷热多轮。
 - 未验证真实无敌/穿墙/不遇敌/移速效果、F8 面板、实时地图/字体 fallback；**不是 GTBox UI 作弊验收**。
 - 产品 `RgssInjectionClient`/`RgssAudit`/`GTBox.Core` 未改；未推送/未 Release/未签名（非节点，下一 Round345）。
-- 本轮另启动只读子代理研究 `WM_APP+78` 单槽队列/`busy|unknown` 的最小设计；设计审查结果将在下一轮纳入计划（本轮未改队列）。
+- 本轮派出的只读子代理已返回 **M3.5 主线程队列设计审查**：建议独立短持有 `G1QueueCs` + `WM_APP+78` 单槽队列（代号/状态/截止时间三重校验）、1000ms pending 超时→`timeout_not_started`、5000ms running 超时→`unknown`、G1Stop 只取消 pending 不取消 running；先补假 RGSS 延迟/消息泵暂停与 C# `busy`/`timeout_not_started`/已应用后 unknown 测试，再上真实 rux。完整审查见 [设计审查-T2-Stage2-M3.5-主线程队列-2027-01-01.md](设计审查-T2-Stage2-M3.5-主线程队列-2027-01-01.md)；本轮未改队列代码。
 
 ## 5. 下一步
 
