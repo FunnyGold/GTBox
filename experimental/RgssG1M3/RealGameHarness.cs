@@ -27,7 +27,7 @@ public static class RealGameHarness
         else { _failed++; Console.WriteLine("FAIL " + name); }
     }
 
-    public static async Task<int> RunAsync(string realDll, string gameRoot, string outDir)
+    public static async Task<int> RunAsync(string realDll, string gameRoot, string outDir, string disposeMode = "default")
     {
         _passed = 0;
         _failed = 0;
@@ -458,66 +458,135 @@ public static class RealGameHarness
             report["sequence2"] = channel2.Sequence;
             Check(channel2.Sequence >= 7, "second G1 sequence advanced through signed requests");
 
-            // 7) 第二会话在 pending 状态用真实 Disable 软禁用：暂停窗口线程→后台发 toggle_god→远程 Disable→恢复线程；
-            //    期望 Disable 快速返回 0、在途命令仅 EOF 不误报 ok、之后 AuthInit/G1InitV2 永久禁用 -2019。
-            if (int.TryParse(Environment.GetEnvironmentVariable("G1_HOLD_BEFORE_CLOSE_MS"), out var holdMs) && holdMs > 0)
-            {
-                Console.WriteLine($"HOLD_BEFORE_CLOSE_MS={holdMs}");
-                await Task.Delay(holdMs).ConfigureAwait(false);
-            }
-            var disablePendingRc = -1;
+            // 7) 第二会话收尾软禁用：默认 pending 状态；disposeMode=running-disable 时改为慢 Eval 运行中 Disable。
+            var runningDisableMode = string.Equals(disposeMode, "running-disable", StringComparison.Ordinal);
+            report["disposeMode"] = disposeMode;
+            var disablePendingRc = 0;
             var disablePendingMs = 0L;
-            var disableCommandFalseOk = false;
-            var disableThread = RealGameInjector.OpenVisibleWindowThread(proc.Id);
-            if (disableThread != IntPtr.Zero)
+            var runningDisableRc = 0L;
+            var runningDisableMs = 0L;
+            var runningDisableSecondRc = 0L;
+            if (runningDisableMode)
             {
-                var disableSuspended = RealGameInjector.SuspendThreadHandle(disableThread);
-                try
+                // 7R) 慢 Eval 运行中真实 Disable：触发文件使 toggle_god 在游戏内 sleep 6；
+                //     约300ms 后远程 Disable，期望等待 G1Stop 1.5s 后返回 -2106（不杀进程），
+                //     在途命令最后为 unknown/EOF 不误报 ok；等 Ruby 完成后再次 Disable 返回 0。
+                File.WriteAllText(slowTriggerPath, "slow-toggle-running-disable");
+                var runningFalseOk = false;
+                var runningInFlightOutcome = "";
+                var runningCmdSw = Stopwatch.StartNew();
+                var runningCmdTask = Task.Run(async () =>
                 {
-                    Check(disableSuspended, "rux window thread suspended for pending Disable");
-                    if (disableSuspended)
+                    try
                     {
-                        var pendingDisableTask = Task.Run(async () =>
-                        {
-                            try
-                            {
-                                var r = await channel2.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
-                                if (r.Ok && r.Code == "ok") disableCommandFalseOk = true;
-                                return r;
-                            }
-                            catch (Exception ex)
-                            {
-                                Console.WriteLine($"pending Disable command ended with {ex.GetType().Name}");
-                                return null;
-                            }
-                        });
-                        await Task.Delay(200).ConfigureAwait(false);
-                        var swDisable = Stopwatch.StartNew();
-                        disablePendingRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
-                        swDisable.Stop();
-                        disablePendingMs = swDisable.ElapsedMilliseconds;
-                        Console.WriteLine($"G1_DISABLE_PENDING_RC={disablePendingRc} MS={disablePendingMs} GAME_EXITED={proc.HasExited}");
-                        try { await pendingDisableTask.WaitAsync(TimeSpan.FromSeconds(6)).ConfigureAwait(false); } catch { }
-                        Check(!disableCommandFalseOk, "in-flight command during pending Disable was not reported ok");
+                        var r = await channel2.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+                        if (r.Ok && r.Code == "ok") runningFalseOk = true;
+                        runningInFlightOutcome = r.Code;
+                        return r;
                     }
-                }
-                finally
-                {
-                    RealGameInjector.ResumeThreadHandle(disableThread);
-                    RealGameInjector.CloseThreadHandle(disableThread);
-                }
+                    catch (Exception ex)
+                    {
+                        runningInFlightOutcome = ex.GetType().Name;
+                        Console.WriteLine($"running Disable command ended with {ex.GetType().Name}");
+                        return null;
+                    }
+                });
                 await Task.Delay(300).ConfigureAwait(false);
+                var swRunDisable = Stopwatch.StartNew();
+                runningDisableRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                swRunDisable.Stop();
+                runningDisableMs = swRunDisable.ElapsedMilliseconds;
+                Console.WriteLine($"G1_DISABLE_RUNNING_RC={runningDisableRc} MS={runningDisableMs} GAME_EXITED={proc.HasExited}");
+                report["runningDisableRc"] = runningDisableRc;
+                report["runningDisableMs"] = runningDisableMs;
+                Check(runningDisableRc == -2106 && !proc.HasExited,
+                    "Disable while slow Eval running returns -2106 and keeps process alive");
+                Check(runningDisableMs is >= 1200 and <= 3000,
+                    $"running Disable -2106 waits ~1500ms (actual {runningDisableMs}ms)");
+                Check(!File.Exists(slowTriggerPath), "running Disable slow trigger consumed exactly once");
+                try { await runningCmdTask.WaitAsync(TimeSpan.FromSeconds(9)).ConfigureAwait(false); } catch { }
+                runningCmdSw.Stop();
+                report["runningDisableInFlightOutcome"] = runningInFlightOutcome;
+                report["runningDisableInFlightMs"] = runningCmdSw.ElapsedMilliseconds;
+                Check(!runningFalseOk, "in-flight command during running Disable was not reported ok");
+                Check(runningInFlightOutcome == "unknown" || runningInFlightOutcome == "EndOfStreamException",
+                    $"in-flight command during running Disable ended not ok (actual {runningInFlightOutcome})");
+                Check(runningCmdSw.ElapsedMilliseconds is >= 4500 and <= 8000,
+                    $"in-flight command during running Disable ended after Ruby window (actual {runningCmdSw.ElapsedMilliseconds}ms)");
+                await Task.Delay(500).ConfigureAwait(false);
+                var swSecondDisable = Stopwatch.StartNew();
+                runningDisableSecondRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                swSecondDisable.Stop();
+                report["runningDisableSecondRc"] = runningDisableSecondRc;
+                report["runningDisableSecondMs"] = swSecondDisable.ElapsedMilliseconds;
+                Console.WriteLine($"G1_DISABLE_SECOND_RC={runningDisableSecondRc} MS={swSecondDisable.ElapsedMilliseconds} GAME_EXITED={proc.HasExited}");
+                Check(runningDisableSecondRc == 0 && !proc.HasExited,
+                    "second Disable after slow Ruby completion returns 0");
+                if (proc.HasExited) return Finish(report, reportPath, swTotal);
             }
             else
             {
-                Check(false, "open rux window thread for pending Disable");
-                disablePendingRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                // 7) 第二会话在 pending 状态用真实 Disable 软禁用：暂停窗口线程→后台发 toggle_god→远程 Disable→恢复线程；
+                //    期望 Disable 快速返回 0、在途命令仅 EOF 不误报 ok、之后 AuthInit/G1InitV2 永久禁用 -2019。
+                if (int.TryParse(Environment.GetEnvironmentVariable("G1_HOLD_BEFORE_CLOSE_MS"), out var holdMs) && holdMs > 0)
+                {
+                    Console.WriteLine($"HOLD_BEFORE_CLOSE_MS={holdMs}");
+                    await Task.Delay(holdMs).ConfigureAwait(false);
+                }
+                disablePendingRc = -1;
+                disablePendingMs = 0L;
+                var disableCommandFalseOk = false;
+                var disableThread = RealGameInjector.OpenVisibleWindowThread(proc.Id);
+                if (disableThread != IntPtr.Zero)
+                {
+                    var disableSuspended = RealGameInjector.SuspendThreadHandle(disableThread);
+                    try
+                    {
+                        Check(disableSuspended, "rux window thread suspended for pending Disable");
+                        if (disableSuspended)
+                        {
+                            var pendingDisableTask = Task.Run(async () =>
+                            {
+                                try
+                                {
+                                    var r = await channel2.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+                                    if (r.Ok && r.Code == "ok") disableCommandFalseOk = true;
+                                    return r;
+                                }
+                                catch (Exception ex)
+                                {
+                                    Console.WriteLine($"pending Disable command ended with {ex.GetType().Name}");
+                                    return null;
+                                }
+                            });
+                            await Task.Delay(200).ConfigureAwait(false);
+                            var swDisable = Stopwatch.StartNew();
+                            disablePendingRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                            swDisable.Stop();
+                            disablePendingMs = swDisable.ElapsedMilliseconds;
+                            Console.WriteLine($"G1_DISABLE_PENDING_RC={disablePendingRc} MS={disablePendingMs} GAME_EXITED={proc.HasExited}");
+                            try { await pendingDisableTask.WaitAsync(TimeSpan.FromSeconds(6)).ConfigureAwait(false); } catch { }
+                            Check(!disableCommandFalseOk, "in-flight command during pending Disable was not reported ok");
+                        }
+                    }
+                    finally
+                    {
+                        RealGameInjector.ResumeThreadHandle(disableThread);
+                        RealGameInjector.CloseThreadHandle(disableThread);
+                    }
+                    await Task.Delay(300).ConfigureAwait(false);
+                }
+                else
+                {
+                    Check(false, "open rux window thread for pending Disable");
+                    disablePendingRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                }
+                report["disablePendingRc"] = disablePendingRc;
+                report["disablePendingMs"] = disablePendingMs;
+                Check(disablePendingRc == 0 && !proc.HasExited, "second G1 session disabled while pending without killing game");
+                Check(disablePendingMs is >= 0 and <= 1200, $"pending Disable returns promptly (actual {disablePendingMs}ms)");
+                if (proc.HasExited) return Finish(report, reportPath, swTotal);
             }
-            report["disablePendingRc"] = disablePendingRc;
-            report["disablePendingMs"] = disablePendingMs;
-            Check(disablePendingRc == 0 && !proc.HasExited, "second G1 session disabled while pending without killing game");
-            Check(disablePendingMs is >= 0 and <= 1200, $"pending Disable returns promptly (actual {disablePendingMs}ms)");
-            if (proc.HasExited) return Finish(report, reportPath, swTotal);
 
             // 7a) Disable 之后旧 AuthInit 与 G1InitV2 都应永久禁用 -2019（不得重新建立会话/写状态路径）。
             var authAfterDisableRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssAuthInit", new byte[32], 3000);
@@ -532,8 +601,12 @@ public static class RealGameHarness
             report["bootstrapDisableRc"] = bootstrapDisableRc;
             Console.WriteLine($"BOOTSTRAP_DISABLE_RC={bootstrapDisableRc} GAME_EXITED={proc.HasExited}");
             await Task.Delay(300).ConfigureAwait(false);
-            Check(stopRc == 0 && disablePendingRc == 0 && bootstrapDisableRc == 0,
-                "G1Stop(first pending)/Disable(second pending + bootstrap) return 0");
+            if (runningDisableMode)
+                Check(stopRc == 0 && runningDisableRc == -2106 && runningDisableSecondRc == 0 && bootstrapDisableRc == 0,
+                    "G1Stop(first pending)/Disable(running -2106 -> second 0 + bootstrap) return 0/-2106/0");
+            else
+                Check(stopRc == 0 && disablePendingRc == 0 && bootstrapDisableRc == 0,
+                    "G1Stop(first pending)/Disable(second pending + bootstrap) return 0");
         }
         catch (Exception ex)
         {

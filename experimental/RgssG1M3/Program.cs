@@ -54,7 +54,7 @@ public static class TestProgram
         if (args.Length >= 4 && args[0] == "fpc-real")
             return await FpcRealIntegrationTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         if (args.Length >= 4 && args[0] == "real-game")
-            return await RealGameHarness.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
+            return await RealGameHarness.RunAsync(args[1], args[2], args[3], args.Length >= 5 ? args[4] : "default").ConfigureAwait(false);
         if (args.Length >= 4 && args[0] == "fpc-queue")
             return await FpcQueueIntegrationTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         if (args.Length >= 4 && args[0] == "fpc-queue-stop")
