@@ -247,6 +247,53 @@ public static class RealGameHarness
             await VerifyCommandAsync(channel, commands, states, RgssG1Commands.RestoreAll, "", s =>
                 !s.God && !s.Wall && !s.NoEncounter && s.Speed == 1 && s.Modified == 0 && s.Gold == afterGoldGold,
                 "restore_all real resets flags/speed and keeps gold");
+
+            // 5b) 真实 rux 主线程暂停：队列 pending 1000ms 超时→timeout_not_started；晚到 +78 不执行；恢复后显式重试生效。
+            IntPtr gameThread = RealGameInjector.OpenVisibleWindowThread(proc.Id);
+            Check(gameThread != IntPtr.Zero, "open rux window thread for suspend test");
+            if (gameThread != IntPtr.Zero)
+            {
+                var suspendOk = RealGameInjector.SuspendThreadHandle(gameThread);
+                try
+                {
+                    Check(suspendOk, "rux window thread suspended");
+                    if (suspendOk)
+                    {
+                        var swPaused = Stopwatch.StartNew();
+                        var pausedResp = await channel.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+                        swPaused.Stop();
+                        Check(!pausedResp.Ok && pausedResp.Code == RgssG1ResponseCodes.TimeoutNotStarted,
+                            "suspended real rux main thread returns timeout_not_started");
+                        Check(swPaused.ElapsedMilliseconds is >= 850 and <= 1700,
+                            $"real timeout_not_started latency ~1000ms (actual {swPaused.ElapsedMilliseconds}ms)");
+                        Check(!channel.Unknown && channel.Ready && !channel.Faulted,
+                            "real timeout_not_started keeps Unknown=false and channel ready");
+                    }
+                }
+                finally
+                {
+                    RealGameInjector.ResumeThreadHandle(gameThread);
+                    RealGameInjector.CloseThreadHandle(gameThread);
+                }
+                if (suspendOk)
+                {
+                    await Task.Delay(400).ConfigureAwait(false);
+                    var stAfterPaused = await channel.StateReadAsync().ConfigureAwait(false);
+                    states["after_real_paused_timeout"] = StateObject(stAfterPaused);
+                    Check(!stAfterPaused.God && stAfterPaused.Modified == 0 && stAfterPaused.Gold == afterGoldGold,
+                        "late WM_APP+78 after real timeout_not_started was not executed");
+                    var retryResp = await channel.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+                    var stRetry = await channel.StateReadAsync().ConfigureAwait(false);
+                    states["after_real_paused_retry"] = StateObject(stRetry);
+                    Check(retryResp.Ok && retryResp.Code == "ok" && stRetry.God && stRetry.Modified == 1 && stRetry.Gold == afterGoldGold,
+                        "explicit retry after real timeout_not_started executes exactly once");
+                    await channel.CommandAsync(RgssG1Commands.RestoreAll).ConfigureAwait(false);
+                    var stRestored = await channel.StateReadAsync().ConfigureAwait(false);
+                    states["after_real_paused_restore"] = StateObject(stRestored);
+                    Check(!stRestored.God && stRestored.Modified == 0 && stRestored.Gold == afterGoldGold,
+                        "real rux restores after timeout retry");
+                }
+            }
             report["sequence"] = channel.Sequence;
             Check(channel.Sequence >= 17, "real G1 sequence advanced through all signed requests");
 
@@ -635,6 +682,19 @@ internal sealed class RealGameInjector : IDisposable
 
     private void Free(IntPtr remote) { if (remote != IntPtr.Zero) { try { VirtualFreeEx(_h, remote, 0, MemRelease); } catch { } } }
 
+    public static IntPtr OpenVisibleWindowThread(int pid)
+    {
+        var hw = FindVisibleGameWindow(pid);
+        if (hw == IntPtr.Zero) return IntPtr.Zero;
+        var tid = GetWindowThreadProcessId(hw, out _);
+        if (tid == 0) return IntPtr.Zero;
+        return OpenThread(0x0002, false, tid);
+    }
+
+    public static bool SuspendThreadHandle(IntPtr hThread) => hThread != IntPtr.Zero && SuspendThread(hThread) != uint.MaxValue;
+    public static uint ResumeThreadHandle(IntPtr hThread) => hThread == IntPtr.Zero ? 0 : ResumeThread(hThread);
+    public static void CloseThreadHandle(IntPtr hThread) { if (hThread != IntPtr.Zero) { try { CloseHandle(hThread); } catch { } } }
+
     public static int PostQuitToGameWindowThread(int pid)
     {
         var hw = FindVisibleGameWindow(pid);
@@ -772,6 +832,9 @@ internal sealed class RealGameInjector : IDisposable
     [DllImport("user32.dll")] private static extern uint MapVirtualKey(uint code, uint mapType);
     [DllImport("user32.dll")] private static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
     [DllImport("user32.dll", SetLastError = true)] private static extern bool PostThreadMessage(uint threadId, uint msg, IntPtr wParam, IntPtr lParam);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr OpenThread(uint desiredAccess, [MarshalAs(UnmanagedType.Bool)] bool inheritHandle, uint threadId);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern uint SuspendThread(IntPtr hThread);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern uint ResumeThread(IntPtr hThread);
 
     [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
 }
