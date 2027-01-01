@@ -364,7 +364,8 @@ public static class RealGameHarness
                     // 仅当仍未退出时才回退 WM_CLOSE，最后才强杀。
                     if (!proc.HasExited)
                     {
-                        var posted = RealGameInjector.PostQuitToProcessThreads(proc);
+                        // 只向游戏窗口所属线程发送 WM_QUIT；向所有线程广播可能让工作线程以随机退出码结束进程。
+                        var posted = RealGameInjector.PostQuitToGameWindowThread(proc.Id);
                         closeMethod = "wm_quit(" + posted + ")";
                         proc.WaitForExit(6000);
                     }
@@ -634,22 +635,13 @@ internal sealed class RealGameInjector : IDisposable
 
     private void Free(IntPtr remote) { if (remote != IntPtr.Zero) { try { VirtualFreeEx(_h, remote, 0, MemRelease); } catch { } } }
 
-    public static int PostQuitToProcessThreads(Process proc)
+    public static int PostQuitToGameWindowThread(int pid)
     {
-        var posted = 0;
-        try
-        {
-            foreach (ProcessThread t in proc.Threads)
-            {
-                try
-                {
-                    if (PostThreadMessage((uint)t.Id, 0x0012, IntPtr.Zero, IntPtr.Zero)) posted++;
-                }
-                catch { }
-            }
-        }
-        catch { }
-        return posted;
+        var hw = FindVisibleGameWindow(pid);
+        if (hw == IntPtr.Zero) return 0;
+        var tid = GetWindowThreadProcessId(hw, out _);
+        if (tid == 0) return 0;
+        return PostThreadMessage(tid, 0x0012, IntPtr.Zero, IntPtr.Zero) ? 1 : 0;
     }
 
     public void Dispose()
