@@ -325,10 +325,23 @@ public static class RealGameHarness
             //     期望约 5s 返回 unknown、Unknown=true；立即 state_read 得 busy；等待完成后 state_read 见到 god=true 并清除 Unknown。
             File.WriteAllText(slowTriggerPath, "slow-toggle-god");
             var swSlow = Stopwatch.StartNew();
-            var slowResp = await channel.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+            var slowCmdTask = Task.Run(() => channel.CommandAsync(RgssG1Commands.ToggleGod));
+            await Task.Delay(300).ConfigureAwait(false);
+            // 并发交错：G1 慢 Eval（WM_APP+78）执行期间，旧 bootstrap 探针 AuthRun（WM_APP+77）SendMessageTimeout 5s 超时。
+            var swBootConc = Stopwatch.StartNew();
+            var bootConcTask = Task.Run(() => injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "::GTBoxCheats.god?", bootstrapTokenKey));
+            var slowResp = await slowCmdTask.ConfigureAwait(false);
             swSlow.Stop();
+            var bootConcRc = await bootConcTask.ConfigureAwait(false);
+            swBootConc.Stop();
             report["slowToggleUnknownCode"] = slowResp.Code;
             report["slowToggleUnknownMs"] = swSlow.ElapsedMilliseconds;
+            report["bootstrapConcurrentRc"] = bootConcRc;
+            report["bootstrapConcurrentMs"] = swBootConc.ElapsedMilliseconds;
+            Check(bootConcRc == -1003,
+                $"bootstrap AuthRun concurrent during slow G1 Eval times out (-1003) (actual {bootConcRc})");
+            Check(swBootConc.ElapsedMilliseconds is >= 4500 and <= 6500,
+                $"bootstrap concurrent SendMessageTimeout ~5000ms (actual {swBootConc.ElapsedMilliseconds}ms)");
             Check(!slowResp.Ok && slowResp.Code == RgssG1ResponseCodes.Unknown,
                 "real slow RGSSEval returns unknown");
             Check(swSlow.ElapsedMilliseconds is >= 4500 and <= 6200,
@@ -362,6 +375,10 @@ public static class RealGameHarness
             states["after_real_slow_restore"] = StateObject(stAfterSlowRestore);
             Check(!stAfterSlowRestore.God && stAfterSlowRestore.Modified == 0 && stAfterSlowRestore.Gold == afterGoldGold,
                 "real restore_all after unknown reconciliation resets state");
+            var bootAfterConcRc = injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "::GTBoxCheats.god?", bootstrapTokenKey);
+            report["bootstrapAfterConcurrentRc"] = bootAfterConcRc;
+            Check(bootAfterConcRc == 0,
+                "bootstrap AuthRun works again after G1 slow Eval/concurrent timeout window restored subclass");
             report["sequence"] = channel.Sequence;
             Check(channel.Sequence >= 17, "real G1 sequence advanced through all signed requests");
 
