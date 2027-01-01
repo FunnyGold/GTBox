@@ -63,6 +63,8 @@ public static class TestProgram
             return await FpcInitWaitTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         if (args.Length >= 4 && args[0] == "fpc-nonce")
             return await FpcNonceLimitTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
+        if (args.Length >= 4 && args[0] == "fpc-lifecycle")
+            return await FpcLifecycleStressTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         try
         {
             ModelTests();
