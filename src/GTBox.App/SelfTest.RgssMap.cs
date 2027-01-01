@@ -36,4 +36,17 @@ public static partial class SelfTest
         Check("P1-2 RGSS 地图：输出路径中的反斜杠/单引号被转义成 Ruby 单引号字符串",
             snip.Contains("OUT = '") && !snip.Contains("OUT = ''"), "ok");
     }
+
+    private static void TestRgssTeleportReached()
+    {
+        var ok = new RuntimeModifierState { IsRgss = true, Ok = true, MapId = 3, PlayerX = 8, PlayerY = 7 };
+        Check("T2 地图页传送：真实状态 Ok 且 PlayerX/Y 匹配才算到达",
+            NativeHostWindow.IsTeleportReached(ok, 8, 7), "ok");
+        Check("T2 地图页传送：PlayerX/Y 任一不匹配不算到达",
+            !NativeHostWindow.IsTeleportReached(ok, 8, 6) && !NativeHostWindow.IsTeleportReached(ok, 9, 7), "ok");
+        Check("T2 地图页传送：Ok=false/null/负坐标不算到达",
+            !NativeHostWindow.IsTeleportReached(new RuntimeModifierState { IsRgss = true, Ok = false, PlayerX = 8, PlayerY = 7 }, 8, 7)
+            && !NativeHostWindow.IsTeleportReached(null, 8, 7)
+            && !NativeHostWindow.IsTeleportReached(new RuntimeModifierState { IsRgss = true, Ok = true, PlayerX = -1, PlayerY = -1 }, -1, -1), "ok");
+    }
 }

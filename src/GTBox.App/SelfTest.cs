@@ -281,6 +281,7 @@ public static partial class SelfTest
             TestMvMzMapAnalysis();
             TestMapEventClassifier();
             TestRgssMapProbe();
+            TestRgssTeleportReached();
             TestMvMzModifier();
             TestRgssModifier();
             TestEngineBoundaryPreflight();

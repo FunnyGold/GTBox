@@ -550,12 +550,23 @@ public partial class NativeHostWindow : Window
         var inject = _rgssInject;
         if (inject is not null)
         {
-            return Task.Run(() =>
+            return Task.Run(async () =>
             {
                 try
                 {
                     var res = inject.Eval($"$game_player.reserve_transfer($game_map.map_id, {x}, {y}, $game_player.direction)");
-                    return res == 0 ? (true, "已通过 RGSS 注入传送") : (false, "RGSS 注入传送失败：" + res);
+                    if (res != 0) return (false, "RGSS 注入传送失败：" + res);
+                    // Eval 返回 0 只表示 Ruby 执行成功；reserve_transfer 是否真正迁移玩家取决于游戏场景状态。
+                    // 轮询真实状态，仅在玩家坐标到达目标时才报“通过”，避免在对话/事件占用等情况下误报成功。
+                    RuntimeModifierState? st = null;
+                    for (var i = 0; i < 10; i++)
+                    {
+                        st = await ReadRgssModifierStateAsync();
+                        if (IsTeleportReached(st, x, y)) return (true, "已通过 RGSS 注入传送");
+                        await Task.Delay(250);
+                    }
+                    var where = st is { Ok: true } ? $"当前 X {st.PlayerX}, Y {st.PlayerY}" : "状态暂不可读";
+                    return (false, $"RGSS 注入已执行，但未观察到玩家到达 ({x},{y})（{where}；可能在对话/事件中），请结束对话后再试");
                 }
                 catch (Exception ex) { return (false, ex.Message); }
             });
@@ -568,6 +579,11 @@ public partial class NativeHostWindow : Window
         }
         catch (Exception ex) { return Task.FromResult((false, ex.Message)); }
     }
+
+    /// <summary>传送核对：只有真实状态 Ok 且玩家坐标等于目标坐标才算到达（不能仅凭 Eval 返回 0）。</summary>
+    internal static bool IsTeleportReached(RuntimeModifierState? st, int x, int y)
+        => x >= 0 && y >= 0 && st is { Ok: true } && st.PlayerX >= 0 && st.PlayerY >= 0
+           && st.PlayerX == x && st.PlayerY == y;
 
     // ── T2 悬浮层 RGSS 修改器（用户需求重定：作弊操作入口必须是 GTBox 悬浮层按钮 → 注入桥 → 真实状态回读） ──
     private string RgssModifierStatePath()
