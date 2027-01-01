@@ -79,6 +79,19 @@ public static class FpcQueueIntegrationTests
                 Check(st0.MapId == 96 && st0.MapName == "[FAKE] D 标题" && !st0.God && st0.Modified == 0 && st0.CheatModule,
                     "queue initial state via fake RGSS/state file");
 
+                // 0) 状态文件删除失败：持有不共享删除的句柄，state_read 必须失败关闭为 unavailable 且通道仍可用。
+                bool unavailable = false;
+                using (var hold = new FileStream(statePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+                {
+                    try { await channel.StateReadAsync().ConfigureAwait(false); }
+                    catch (InvalidDataException ex) { unavailable = ex.Message.Contains("unavailable", StringComparison.Ordinal); }
+                }
+                Check(unavailable, "state_read fails closed when state file cannot be deleted");
+                Check(channel.Ready && !channel.Faulted, "state_read unavailable keeps channel ready");
+                var stAfterUnlock = await channel.StateReadAsync().ConfigureAwait(false);
+                Check(stAfterUnlock.Ok && !stAfterUnlock.God && stAfterUnlock.MapId == 96,
+                    "state_read recovers after state file unlock");
+
                 // 1) UI 泵暂停 1800ms：toggle_god 在队列等待 1000ms 后返回 timeout_not_started，晚到 WM_APP+78 不执行。
                 File.WriteAllText(pauseFile, "pause");
                 Check(await WaitFileAsync(pauseFile + ".active", true, 5000).ConfigureAwait(false), "host message pump paused (active marker)");

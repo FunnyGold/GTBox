@@ -37,6 +37,8 @@ const
   G1_ERR_PROTOCOL = -2105;
   G1_ERR_STOP_TIMEOUT = -2106;
   G1_ERR_AUTH_ACTIVE = -2020;
+  G1_ERR_LIFECYCLE_BUSY = -2107;
+  G1_LIFECYCLE_WAIT_MS = 1000;
   G1_WAIT_OBJECT_0 = 0;
   G1_WAIT_TIMEOUT = 258;
   G1_WAIT_INFINITE = $FFFFFFFF;
@@ -216,6 +218,7 @@ function WinCancelIoEx(hFile: THandle; lpOverlapped: Pointer): BOOL; stdcall; ex
 function WinGetOverlappedResult(hFile: THandle; lpOverlapped: Pointer; var lpNumberOfBytesTransferred: DWORD; bWait: BOOL): BOOL; stdcall; external 'kernel32.dll' name 'GetOverlappedResult';
 function WinPostMessageA(hWnd: HWND; Msg: UINT; wParam: WPARAM; lParam: LPARAM): BOOL; stdcall; external 'user32.dll' name 'PostMessageA';
 function WinGetTickCount64: QWord; stdcall; external 'kernel32.dll' name 'GetTickCount64';
+function WinTryEnterCriticalSection(var cs: CRITICAL_SECTION): BOOL; stdcall; external 'kernel32.dll' name 'TryEnterCriticalSection';
 
 function FindProcChild(h: HWND; l: LPARAM): BOOL; stdcall;
 var
@@ -2300,6 +2303,21 @@ begin
   end;
 end;
 
+{ 等待生命周期锁最多 TimeoutMs；G1Init/G1InitV2 用它避免在旧入口长 Eval 占用锁时无限阻塞。 }
+function G1EnterLifecycleTimeout(TimeoutMs: DWORD): Boolean;
+var
+  StartTick: QWord;
+begin
+  if WinTryEnterCriticalSection(G1LifecycleCs) then begin Result := True; Exit; end;
+  StartTick := WinGetTickCount64();
+  while (WinGetTickCount64() - StartTick) < TimeoutMs do
+  begin
+    WinSleep(10);
+    if WinTryEnterCriticalSection(G1LifecycleCs) then begin Result := True; Exit; end;
+  end;
+  Result := False;
+end;
+
 { 生命周期/认证入口统一互斥：同一时刻只允许一个 Init/Stop/Disable/AuthRun/Run/Agent 调用；
   递归临界区便于 InitV2→Init、Disable→Stop 在同一远程线程内调用。G1 线程/Eval 回调不取此锁。 }
 function GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;
@@ -2316,7 +2334,7 @@ end;
 
 function GTBoxRgssG1Init(CfgPtr: Pointer): LongInt; stdcall;
 begin
-  EnterCriticalSection(G1LifecycleCs);
+  if not G1EnterLifecycleTimeout(G1_LIFECYCLE_WAIT_MS) then begin Result := G1_ERR_LIFECYCLE_BUSY; Exit; end;
   try Result := GTBoxRgssG1InitImpl(CfgPtr); finally LeaveCriticalSection(G1LifecycleCs); end;
 end;
 
@@ -2328,7 +2346,7 @@ end;
 
 function GTBoxRgssG1InitV2(CfgPtr: Pointer): LongInt; stdcall;
 begin
-  EnterCriticalSection(G1LifecycleCs);
+  if not G1EnterLifecycleTimeout(G1_LIFECYCLE_WAIT_MS) then begin Result := G1_ERR_LIFECYCLE_BUSY; Exit; end;
   try Result := GTBoxRgssG1InitV2Impl(CfgPtr); finally LeaveCriticalSection(G1LifecycleCs); end;
 end;
 
