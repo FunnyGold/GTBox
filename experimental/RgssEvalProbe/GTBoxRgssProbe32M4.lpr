@@ -1759,21 +1759,25 @@ end;
 
 { 固定作弊初始化脚本（VX Ace；内嵌自 RgssCheats.RubyTemplate 的 GTBoxCheats 模块+god/noclip/no_encounter/speed 钩子，
   默认全关；已存在 GTBoxCheats 时只复位标志）。由 G1InitV2 握手成功后探针内部执行，不接受调用方 Ruby。 }
+{ 固定作弊初始化脚本（VX Ace；内嵌自 RgssCheats.RubyTemplate 的 GTBoxCheats 模块+god/noclip/no_encounter/speed 钩子，
+  默认全关；已存在 GTBoxCheats 时只复位标志）。由 G1InitV2 握手成功后探针内部执行，不接受调用方 Ruby。
+  Round413：内嵌脚本仅 ASCII（去掉中文注释），避免 FPC 源字符串转码导致 Ruby encoding 错误。 }
+{ 固定作弊初始化脚本（VX Ace；内嵌自 RgssCheats.RubyTemplate 的 GTBoxCheats 模块+god/noclip/no_encounter/speed 钩子，
+  默认全关；已存在 GTBoxCheats 时只复位标志）。由 G1InitV2 握手成功后探针内部执行，不接受调用方 Ruby。
+  Round413：内嵌脚本仅 ASCII，且 class/module 显式根命名空间（::）以适配 RGSSEval 的当前 Scene 词法作用域。 }
 function G1CheatScript: AnsiString;
 begin
   Result := '';
   Result := Result + '# encoding: UTF-8' + #10;
-  Result := Result + 'if defined?(GTBoxCheats) && GTBoxCheats.const_defined?(:VERSION)' + #10;
-  Result := Result + '  GTBoxCheats.god = false' + #10;
-  Result := Result + '  GTBoxCheats.noclip = false' + #10;
-  Result := Result + '  GTBoxCheats.no_encounter = false' + #10;
-  Result := Result + '  GTBoxCheats.speed = 1' + #10;
+  Result := Result + 'if defined?(GTBoxCheats) && ::GTBoxCheats.const_defined?(:VERSION)' + #10;
+  Result := Result + '  ::GTBoxCheats.god = false' + #10;
+  Result := Result + '  ::GTBoxCheats.noclip = false' + #10;
+  Result := Result + '  ::GTBoxCheats.no_encounter = false' + #10;
+  Result := Result + '  ::GTBoxCheats.speed = 1' + #10;
   Result := Result + 'else' + #10;
   Result := Result + '#==============================================================================' + #10;
-  Result := Result + '# GTBox 作弊脚本（RGSS3 / VX Ace）  F8 呼出面板' + #10;
-  Result := Result + '# 由 GTBox 安装：只追加脚本，不注入进程、不改内存。卸载会还原 Game.ini。' + #10;
   Result := Result + '#==============================================================================' + #10;
-  Result := Result + 'module GTBoxCheats' + #10;
+  Result := Result + 'module ::GTBoxCheats' + #10;
   Result := Result + '  VERSION = "1.3.0"' + #10;
   Result := Result + '  @god = false' + #10;
   Result := Result + '  @noclip = false' + #10;
@@ -1789,19 +1793,18 @@ begin
   Result := Result + '  def self.no_encounter?; @no_encounter; end' + #10;
   Result := Result + 'end' + #10;
   Result := Result + '' + #10;
-  Result := Result + '# ── 被动项（alias 原方法，不覆盖游戏逻辑）─────────────────────────────' + #10;
-  Result := Result + 'class Game_Battler' + #10;
+  Result := Result + 'class ::Game_Battler' + #10;
   Result := Result + '  alias gtbox_execute_damage execute_damage' + #10;
   Result := Result + '  def execute_damage(user)' + #10;
-  Result := Result + '    return if GTBoxCheats.god? && self.is_a?(Game_Actor)' + #10;
+  Result := Result + '    return if ::GTBoxCheats.god? && self.is_a?(::Game_Actor)' + #10;
   Result := Result + '    gtbox_execute_damage(user)' + #10;
   Result := Result + '  end' + #10;
   Result := Result + 'end' + #10;
   Result := Result + '' + #10;
-  Result := Result + 'class Game_Player' + #10;
+  Result := Result + 'class ::Game_Player' + #10;
   Result := Result + '  alias gtbox_passable? passable?' + #10;
   Result := Result + '  def passable?(x, y, d)' + #10;
-  Result := Result + '    if GTBoxCheats.noclip? && !$game_map.interpreter.running?' + #10;
+  Result := Result + '    if ::GTBoxCheats.noclip? && !$game_map.interpreter.running?' + #10;
   Result := Result + '      return true' + #10;
   Result := Result + '    end' + #10;
   Result := Result + '    gtbox_passable?(x, y, d)' + #10;
@@ -1809,16 +1812,16 @@ begin
   Result := Result + '' + #10;
   Result := Result + '  alias gtbox_update_encounter update_encounter' + #10;
   Result := Result + '  def update_encounter' + #10;
-  Result := Result + '    return if GTBoxCheats.no_encounter?' + #10;
+  Result := Result + '    return if ::GTBoxCheats.no_encounter?' + #10;
   Result := Result + '    gtbox_update_encounter' + #10;
   Result := Result + '  end' + #10;
   Result := Result + 'end' + #10;
   Result := Result + '' + #10;
-  Result := Result + 'class Game_CharacterBase' + #10;
+  Result := Result + 'class ::Game_CharacterBase' + #10;
   Result := Result + '  alias gtbox_real_move_speed real_move_speed' + #10;
   Result := Result + '  def real_move_speed' + #10;
   Result := Result + '    s = gtbox_real_move_speed' + #10;
-  Result := Result + '    m = GTBoxCheats.speed.to_i' + #10;
+  Result := Result + '    m = ::GTBoxCheats.speed.to_i' + #10;
   Result := Result + '    m > 1 ? s * m : s' + #10;
   Result := Result + '  end' + #10;
   Result := Result + 'end' + #10;
@@ -2110,6 +2113,8 @@ var
   Cfg: PG1Config;
   I: Integer;
   Prefix: AnsiString;
+  CheatScript: AnsiString;
+  HMod: HMODULE;
   Tid: DWORD;
   WaitRes: DWORD;
   RC: LongInt;
@@ -2190,7 +2195,23 @@ begin
   end;
   // M4-1：G1 会话建立后由探针内部执行固定 GTBoxCheats 初始化（不接受调用方 Ruby）。
   // -2110=确定未执行（可回退）/-2111=未观察到完成（未知，禁回退）/-2112=已执行但 Ruby 失败（禁回退）。
-  RC := EvalOnMainThread(PAnsiChar(G1CheatScript));
+  // Round413：必须先初始化全局 @Fn（RGSSEval 指针）——否则 SubclassProc 调 nil → 访问异常(-97)。
+  HMod := FindRgssModule;
+  if (HMod = 0) or (GetProcAddress(HMod, 'RGSSEval') = nil) then
+  begin
+    if G1StopEvent <> 0 then WinSetEvent(G1StopEvent);
+    if WinWaitForSingleObject(G1Thread, G1_STOP_WAIT_MS) = G1_WAIT_OBJECT_0 then
+    begin
+      G1JoinAndRelease;
+      Result := G1_ERR_CHEAT;
+    end
+    else
+      Result := G1_ERR_STOP_TIMEOUT;
+    Exit;
+  end;
+  @Fn := GetProcAddress(HMod, 'RGSSEval');
+  CheatScript := G1CheatScript; // 本地变量保证脚本缓冲生命周期覆盖调用
+  RC := EvalOnMainThread(PAnsiChar(CheatScript));
   if RC <> 0 then
   begin
     if G1StopEvent <> 0 then WinSetEvent(G1StopEvent);
