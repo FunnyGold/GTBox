@@ -85,6 +85,7 @@ type
     MacLen: LongInt;
   end;
   TSha256 = array[0..31] of Byte;
+  PG1Overlapped = ^TOverlapped;
   THmacHex = array[0..63] of AnsiChar;
   TBytes = array of Byte;
   TResp = record
@@ -898,12 +899,40 @@ begin
   end;
 end;
 
-{ Overlapped I/O：每次读/写由调用线程创建独立事件，等待时同时监听 G1StopEvent；
-  超时或停止时 CancelIoEx 取消该 OVERLAPPED 并回收，避免 G1Stop 无法解除阻塞读写。 }
+{ Overlapped I/O：每次读/写堆分配独立 OVERLAPPED 与事件，等待时同时监听 G1StopEvent。
+  正常完成/取消在 500ms 内完成则关闭事件并释放；若取消后 500ms 仍未完成，内核可能
+  仍会写 OVERLAPPED，故不释放（有意泄漏一次小对象）并立即返回 False，避免 G1 线程
+  无限等待或返回悬空栈。G1 线程随后按 G1Stop 有界退出并失败关闭。 }
+function G1AllocOv(out Ov: PG1Overlapped; out Ev: THandle): Boolean;
+begin
+  Result := False;
+  Ov := nil;
+  Ev := 0;
+  GetMem(Ov, SizeOf(TOverlapped));
+  if Ov = nil then Exit;
+  FillChar(Ov^, SizeOf(TOverlapped), 0);
+  Ev := WinCreateEventA(nil, True, False, nil);
+  if Ev = 0 then
+  begin
+    FreeMem(Ov);
+    Ov := nil;
+    Exit;
+  end;
+  Ov^.hEvent := Ev;
+  Result := True;
+end;
+
+procedure G1FreeOv(var Ov: PG1Overlapped; var Ev: THandle);
+begin
+  if Ev <> 0 then begin WinCloseHandle(Ev); Ev := 0; end;
+  if Ov <> nil then begin FreeMem(Ov); Ov := nil; end;
+end;
+
 function G1ReadExact(Pipe: THandle; Buf: Pointer; Len: LongWord; IoEvent: THandle; WaitMs: DWORD): Boolean;
 var
   Got, N, Err, WaitRes: DWORD;
-  Ov: TOverlapped;
+  Ov: PG1Overlapped;
+  Ev: THandle;
   Handles: array[0..1] of THandle;
 begin
   Result := True;
@@ -911,36 +940,36 @@ begin
   while Got < Len do
   begin
     if WinWaitForSingleObject(G1StopEvent, 0) = G1_WAIT_OBJECT_0 then begin Result := False; Exit; end;
-    FillChar(Ov, SizeOf(Ov), 0);
-    Ov.hEvent := IoEvent;
-    WinResetEvent(IoEvent);
+    if not G1AllocOv(Ov, Ev) then begin Result := False; Exit; end;
     N := 0;
-    if WinReadFile(Pipe, Pointer(PByte(Buf) + Got), Len - Got, N, @Ov) then
+    if WinReadFile(Pipe, Pointer(PByte(Buf) + Got), Len - Got, N, Ov) then
     begin
+      G1FreeOv(Ov, Ev);
       if N = 0 then begin Result := False; Exit; end;
       Inc(Got, N);
     end
     else
     begin
       Err := WinGetLastError;
-      if Err <> 997 then begin Result := False; Exit; end; // ERROR_IO_PENDING
-      Handles[0] := IoEvent;
+      if Err <> 997 then begin G1FreeOv(Ov, Ev); Result := False; Exit; end; // ERROR_IO_PENDING
+      Handles[0] := Ev;
       Handles[1] := G1StopEvent;
       WaitRes := WinWaitForMultipleObjects(2, @Handles[0], False, WaitMs);
       if WaitRes <> G1_WAIT_OBJECT_0 then
       begin
-        WinCancelIoEx(Pipe, @Ov);
-        // 有界等待取消完成；若驱动仍未完成则保持 OVERLAPPED/线程存活（不返回悬空栈），
-        // 由 G1Stop 的有界 join 返回 -2106，保持 G1Active 失败关闭。
-        if WinWaitForSingleObject(IoEvent, 500) <> G1_WAIT_OBJECT_0 then
-          WinWaitForSingleObject(IoEvent, G1_WAIT_INFINITE);
-        WinGetOverlappedResult(Pipe, @Ov, N, False);
+        WinCancelIoEx(Pipe, Ov);
+        if WinWaitForSingleObject(Ev, 500) = G1_WAIT_OBJECT_0 then
+        begin
+          WinGetOverlappedResult(Pipe, Ov, N, False);
+          G1FreeOv(Ov, Ev);
+        end;
         Result := False;
         Exit;
       end;
       N := 0;
-      if not WinGetOverlappedResult(Pipe, @Ov, N, False) then begin Result := False; Exit; end;
-      if N = 0 then begin Result := False; Exit; end;
+      if not WinGetOverlappedResult(Pipe, Ov, N, False) then begin G1FreeOv(Ov, Ev); Result := False; Exit; end;
+      if N = 0 then begin G1FreeOv(Ov, Ev); Result := False; Exit; end;
+      G1FreeOv(Ov, Ev);
       Inc(Got, N);
     end;
   end;
@@ -950,7 +979,8 @@ function G1WriteExact(Pipe: THandle; const B: TBytes; IoEvent: THandle): Boolean
 var
   Sent: Integer;
   N, Err, WaitRes: DWORD;
-  Ov: TOverlapped;
+  Ov: PG1Overlapped;
+  Ev: THandle;
   Handles: array[0..1] of THandle;
 begin
   Result := True;
@@ -958,34 +988,36 @@ begin
   while Sent < Length(B) do
   begin
     if WinWaitForSingleObject(G1StopEvent, 0) = G1_WAIT_OBJECT_0 then begin Result := False; Exit; end;
-    FillChar(Ov, SizeOf(Ov), 0);
-    Ov.hEvent := IoEvent;
-    WinResetEvent(IoEvent);
+    if not G1AllocOv(Ov, Ev) then begin Result := False; Exit; end;
     N := 0;
-    if WinWriteFile(Pipe, @B[Sent], DWORD(Length(B) - Sent), N, @Ov) then
+    if WinWriteFile(Pipe, @B[Sent], DWORD(Length(B) - Sent), N, Ov) then
     begin
+      G1FreeOv(Ov, Ev);
       if N = 0 then begin Result := False; Exit; end;
       Inc(Sent, Integer(N));
     end
     else
     begin
       Err := WinGetLastError;
-      if Err <> 997 then begin Result := False; Exit; end; // ERROR_IO_PENDING
-      Handles[0] := IoEvent;
+      if Err <> 997 then begin G1FreeOv(Ov, Ev); Result := False; Exit; end; // ERROR_IO_PENDING
+      Handles[0] := Ev;
       Handles[1] := G1StopEvent;
       WaitRes := WinWaitForMultipleObjects(2, @Handles[0], False, G1_IO_TIMEOUT_MS);
       if WaitRes <> G1_WAIT_OBJECT_0 then
       begin
-        WinCancelIoEx(Pipe, @Ov);
-        if WinWaitForSingleObject(IoEvent, 500) <> G1_WAIT_OBJECT_0 then
-          WinWaitForSingleObject(IoEvent, G1_WAIT_INFINITE);
-        WinGetOverlappedResult(Pipe, @Ov, N, False);
+        WinCancelIoEx(Pipe, Ov);
+        if WinWaitForSingleObject(Ev, 500) = G1_WAIT_OBJECT_0 then
+        begin
+          WinGetOverlappedResult(Pipe, Ov, N, False);
+          G1FreeOv(Ov, Ev);
+        end;
         Result := False;
         Exit;
       end;
       N := 0;
-      if not WinGetOverlappedResult(Pipe, @Ov, N, False) then begin Result := False; Exit; end;
-      if N = 0 then begin Result := False; Exit; end;
+      if not WinGetOverlappedResult(Pipe, Ov, N, False) then begin G1FreeOv(Ov, Ev); Result := False; Exit; end;
+      if N = 0 then begin G1FreeOv(Ov, Ev); Result := False; Exit; end;
+      G1FreeOv(Ov, Ev);
       Inc(Sent, Integer(N));
     end;
   end;
