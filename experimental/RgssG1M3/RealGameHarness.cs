@@ -309,12 +309,60 @@ public static class RealGameHarness
                 "active session state path intact after rejected second G1InitV2");
             report["sequence"] = channel.Sequence;
 
-            // 6) 第一会话停止；保持游戏进程/模块，验证 G1Stop 后同进程重新 G1InitV2（固定缓冲清理后应可重启）。
-            var stopRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
+            // 6) 第一会话在 pending 状态用真实 G1Stop 停止：暂停窗口线程→发 toggle_god→远程 G1Stop→恢复线程；
+            //    期望 G1Stop 快速返回 0、在途命令仅 EOF 不误报 ok、进程存活。
+            var stopRc = -1;
+            var stopPendingMs = 0L;
+            var stopCommandFalseOk = false;
+            var stopThread = RealGameInjector.OpenVisibleWindowThread(proc.Id);
+            if (stopThread != IntPtr.Zero)
+            {
+                var stopSuspended = RealGameInjector.SuspendThreadHandle(stopThread);
+                try
+                {
+                    Check(stopSuspended, "rux window thread suspended for pending G1Stop");
+                    if (stopSuspended)
+                    {
+                        var pendingStopTask = Task.Run(async () =>
+                        {
+                            try
+                            {
+                                var r = await channel.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+                                if (r.Ok && r.Code == "ok") stopCommandFalseOk = true;
+                                return r;
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine($"pending G1Stop command ended with {ex.GetType().Name}");
+                                return null;
+                            }
+                        });
+                        await Task.Delay(200).ConfigureAwait(false);
+                        var swStop = Stopwatch.StartNew();
+                        stopRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
+                        swStop.Stop();
+                        stopPendingMs = swStop.ElapsedMilliseconds;
+                        Console.WriteLine($"G1_STOP_PENDING_RC={stopRc} MS={stopPendingMs} GAME_EXITED={proc.HasExited}");
+                        try { await pendingStopTask.WaitAsync(TimeSpan.FromSeconds(6)).ConfigureAwait(false); } catch { }
+                        Check(!stopCommandFalseOk, "in-flight command during pending G1Stop was not reported ok");
+                    }
+                }
+                finally
+                {
+                    RealGameInjector.ResumeThreadHandle(stopThread);
+                    RealGameInjector.CloseThreadHandle(stopThread);
+                }
+                await Task.Delay(300).ConfigureAwait(false);
+            }
+            else
+            {
+                Check(false, "open rux window thread for pending G1Stop");
+                stopRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
+            }
             report["g1StopRc"] = stopRc;
-            Console.WriteLine($"G1_STOP_RC={stopRc} GAME_EXITED={proc.HasExited}");
-            await Task.Delay(300).ConfigureAwait(false);
-            Check(stopRc == 0 && !proc.HasExited, "first G1 session stopped without killing game");
+            report["g1StopPendingMs"] = stopPendingMs;
+            Check(stopRc == 0 && !proc.HasExited, "first G1 session stopped while pending without killing game");
+            Check(stopPendingMs is >= 0 and <= 1200, $"pending G1Stop returns promptly (actual {stopPendingMs}ms)");
             if (proc.HasExited) return Finish(report, reportPath, swTotal);
 
             // 6a) G1 使用后禁止回退到旧无认证入口/重新 AuthInit（只允许继续 G1 会话）。
