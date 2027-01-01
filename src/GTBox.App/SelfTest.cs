@@ -259,6 +259,7 @@ public static partial class SelfTest
             TestOwnLocaleSupport();
             TestG1EarlyInjector();
             TestG1Session();
+            TestRgssG1CoreModels();
             TestRgssProbeBuild();
             TestRgssAudit();
             TestRgssStateDigest();

@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using GTBox.Core.Injection;
 
-namespace GTBox.Experimental.RgssG1M3;
+namespace GTBox.Core.Injection;
 
 /// <summary>
 /// M3.2 Host-Outbound 命令通道封装：维护会话 seq/nonce、构造签名请求、发送、验证响应 MAC 与

@@ -3,7 +3,7 @@ using System.IO.Pipes;
 using System.Security.Cryptography;
 using GTBox.Core.Injection;
 
-namespace GTBox.Experimental.RgssG1M3;
+namespace GTBox.Core.Injection;
 
 /// <summary>
 /// M3.2 Host-Outbound（HO）宿主请求发送服务端：宿主创建 CurrentUserOnly 单实例命名管道并等待探针连接，

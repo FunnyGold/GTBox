@@ -6,7 +6,7 @@ using GTBox.Core;
 using GTBox.Core.Engines;
 using GTBox.Core.Injection;
 
-namespace GTBox.Experimental.RgssG1M3;
+namespace GTBox.Core.Injection;
 
 /// <summary>
 /// M3.5 实验宿主响应码：主线程队列对“确定未执行/结果未知”的签名响应分类。

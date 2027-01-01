@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace GTBox.Experimental.RgssG1M3;
+namespace GTBox.Core.Injection;
 
 /// <summary>M3.2 实验宿主审计：与 RgssAudit 字段口径对齐的最小 g1-named-pipe 记录（不写 key/HMAC/nonce/payload/状态原文/地图名）。</summary>
 public static class RgssG1Audit
