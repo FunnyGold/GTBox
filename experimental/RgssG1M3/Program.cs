@@ -59,6 +59,8 @@ public static class TestProgram
             return await FpcQueueIntegrationTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         if (args.Length >= 4 && args[0] == "fpc-queue-stop")
             return await FpcQueueStopTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
+        if (args.Length >= 4 && args[0] == "fpc-initwait")
+            return await FpcInitWaitTests.RunAsync(args[1], args[2], args[3]).ConfigureAwait(false);
         try
         {
             ModelTests();
