@@ -635,6 +635,8 @@ public static class RealGameHarness
                 disablePendingRc = -1;
                 disablePendingMs = 0L;
                 var disableCommandFalseOk = false;
+                Task<int>? bootPendingDisableTask = null;
+                var swBootPendingDisable = Stopwatch.StartNew();
                 var disableThread = RealGameInjector.OpenVisibleWindowThread(proc.Id);
                 if (disableThread != IntPtr.Zero)
                 {
@@ -666,6 +668,9 @@ public static class RealGameHarness
                             Console.WriteLine($"G1_DISABLE_PENDING_RC={disablePendingRc} MS={disablePendingMs} GAME_EXITED={proc.HasExited}");
                             try { await pendingDisableTask.WaitAsync(TimeSpan.FromSeconds(6)).ConfigureAwait(false); } catch { }
                             Check(!disableCommandFalseOk, "in-flight command during pending Disable was not reported ok");
+                            // G1 Disable 已关闭 G1 会话/恢复窗口过程，窗口线程仍暂停：此时并发旧 bootstrap AuthRun，恢复后应成功 0。
+                            swBootPendingDisable.Restart();
+                            bootPendingDisableTask = Task.Run(() => injector.BootstrapRunAuth(proc.Id, bootstrapBase, bootstrapDll, "::GTBoxCheats.god?", bootstrapTokenKey));
                         }
                     }
                     finally
@@ -680,6 +685,19 @@ public static class RealGameHarness
                     Check(false, "open rux window thread for pending Disable");
                     disablePendingRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
                 }
+                var bootPendingDisableRc = -999;
+                if (bootPendingDisableTask is not null)
+                {
+                    try { bootPendingDisableRc = await bootPendingDisableTask.WaitAsync(TimeSpan.FromSeconds(8)).ConfigureAwait(false); }
+                    catch (Exception ex) { Console.WriteLine($"bootstrap pending Disable AuthRun ended with {ex.GetType().Name}"); }
+                    swBootPendingDisable.Stop();
+                }
+                report["bootstrapPendingDisableRc"] = bootPendingDisableRc;
+                report["bootstrapPendingDisableMs"] = swBootPendingDisable.ElapsedMilliseconds;
+                Check(bootPendingDisableRc == 0,
+                    $"bootstrap AuthRun concurrent during pending Disable succeeds after resume (actual {bootPendingDisableRc})");
+                Check(swBootPendingDisable.ElapsedMilliseconds is >= 0 and <= 3000,
+                    $"bootstrap pending Disable AuthRun completes promptly after resume (actual {swBootPendingDisable.ElapsedMilliseconds}ms)");
                 report["disablePendingRc"] = disablePendingRc;
                 report["disablePendingMs"] = disablePendingMs;
                 Check(disablePendingRc == 0 && !proc.HasExited, "second G1 session disabled while pending without killing game");
