@@ -5,7 +5,7 @@
 
 ## 1. Release DryRun 刷新（r539，当前定稿 notes 对应）
 - 做法：`git worktree add --detach <审计 r539>/wt-da224948 da224948…`；复制 G dist `GTBox-1.89.15-Setup.exe`（100,803,977B）/`GTBox-1.89.15-win-x64.zip`（111,802,039B）；用**当前** `docs/release-notes-1.89.15.md` 覆盖 worktree 内说明（仅此文件 dirty，`M docs/release-notes-1.89.15.md`）；运行 `publish_release.ps1 -Version 1.89.15 -CommitSha da224948… -AllowDirty -DryRun -ManifestOut r539/gtbox-update.candidate-1.89.15.json`。
-- 结果：**exit0（8,983ms）**；内嵌版本/来源可追溯性校验通过（均指向 da224948…）；Setup sha `ef2726cf…9e8d3c`、zip sha `d243dba8…d905ac`；候选清单 8819B、sha256 `870fdec6c7d24de950d4b09100dfda397a65b7e2bbb2c0fde75a26145b5be239`；sourceCommit `da224948…`；notes 长度 5152 字符、sha256 `fd083990a77a355da97066cc5352397ec3113c029ac165266a3015de510af72f`，含 r527/r533/r534/r536/r537/r538 等最终矩阵内容（候选内 notes sha 与当前定稿 notes 一致）。
+- 结果：**exit0（8,983ms）**；内嵌版本/来源可追溯性校验通过（均指向 da224948…）；Setup sha `ef2726cf…9e8d3c`、zip sha `d243dba8…d905ac`；候选清单 8819B、sha256 `870fdec6c7d24de950d4b09100dfda397a65b7e2bbb2c0fde75a26145b5be239`；sourceCommit `da224948…`；notes 长度 5152 字符、规范化文本 sha256 `fd083990a77a355da97066cc5352397ec3113c029ac165266a3015de510af72f`，含 r527/r533/r534/r536/r537/r538 等最终矩阵内容（候选内 notes 文本与当前 release-notes-1.89.15.md 规范化后逐字符一致；文件原始字节 sha256 为 `e4887dcc…`，差异仅来自换行/BOM 规范化）。
 - 未读取 GitHub 令牌、未访问网络、未上传或公开 Release；dist/gtbox-update.json 仍为 1.89.14 官方清单；worktree 已 `git worktree remove --force` + prune（列表仅主仓与历史 gtbox-ntragent-wt）；G clean。
 - 旧候选：r524（bb8daab5，1999B）、r525（2bca0c8c…）、r531（6608B a6b56fe0…）均已被取代；若后续再修改 release-notes，需再刷新 DryRun。
 
