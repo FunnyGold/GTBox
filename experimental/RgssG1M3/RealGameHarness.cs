@@ -413,34 +413,82 @@ public static class RealGameHarness
             report["sequence2"] = channel2.Sequence;
             Check(channel2.Sequence >= 7, "second G1 sequence advanced through signed requests");
 
-            // 7) 停止第二会话/软禁用主探针与 bootstrap、关闭游戏（不远程 FreeLibrary）。
+            // 7) 第二会话在 pending 状态用真实 Disable 软禁用：暂停窗口线程→后台发 toggle_god→远程 Disable→恢复线程；
+            //    期望 Disable 快速返回 0、在途命令仅 EOF 不误报 ok、之后 AuthInit/G1InitV2 永久禁用 -2019。
             if (int.TryParse(Environment.GetEnvironmentVariable("G1_HOLD_BEFORE_CLOSE_MS"), out var holdMs) && holdMs > 0)
             {
                 Console.WriteLine($"HOLD_BEFORE_CLOSE_MS={holdMs}");
                 await Task.Delay(holdMs).ConfigureAwait(false);
             }
-            var stopRc2 = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
-            report["g1Stop2Rc"] = stopRc2;
-            Console.WriteLine($"G1_STOP2_RC={stopRc2} GAME_EXITED={proc.HasExited}");
-            await Task.Delay(400).ConfigureAwait(false);
-            report["gameExitedAfterStop"] = proc.HasExited;
-            if (proc.HasExited) { try { report["exitCodeAfterStop"] = proc.ExitCode; } catch { } }
+            var disablePendingRc = -1;
+            var disablePendingMs = 0L;
+            var disableCommandFalseOk = false;
+            var disableThread = RealGameInjector.OpenVisibleWindowThread(proc.Id);
+            if (disableThread != IntPtr.Zero)
+            {
+                var disableSuspended = RealGameInjector.SuspendThreadHandle(disableThread);
+                try
+                {
+                    Check(disableSuspended, "rux window thread suspended for pending Disable");
+                    if (disableSuspended)
+                    {
+                        var pendingDisableTask = Task.Run(async () =>
+                        {
+                            try
+                            {
+                                var r = await channel2.CommandAsync(RgssG1Commands.ToggleGod).ConfigureAwait(false);
+                                if (r.Ok && r.Code == "ok") disableCommandFalseOk = true;
+                                return r;
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine($"pending Disable command ended with {ex.GetType().Name}");
+                                return null;
+                            }
+                        });
+                        await Task.Delay(200).ConfigureAwait(false);
+                        var swDisable = Stopwatch.StartNew();
+                        disablePendingRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+                        swDisable.Stop();
+                        disablePendingMs = swDisable.ElapsedMilliseconds;
+                        Console.WriteLine($"G1_DISABLE_PENDING_RC={disablePendingRc} MS={disablePendingMs} GAME_EXITED={proc.HasExited}");
+                        try { await pendingDisableTask.WaitAsync(TimeSpan.FromSeconds(6)).ConfigureAwait(false); } catch { }
+                        Check(!disableCommandFalseOk, "in-flight command during pending Disable was not reported ok");
+                    }
+                }
+                finally
+                {
+                    RealGameInjector.ResumeThreadHandle(disableThread);
+                    RealGameInjector.CloseThreadHandle(disableThread);
+                }
+                await Task.Delay(300).ConfigureAwait(false);
+            }
             else
             {
-                var disableRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
-                report["disableRc"] = disableRc;
-                Console.WriteLine($"G1_DISABLE_RC={disableRc} GAME_EXITED={proc.HasExited}");
-                await Task.Delay(400).ConfigureAwait(false);
-                if (!proc.HasExited)
-                {
-                    var bootstrapDisableRc = injector.CallExport(bootstrapBase, bootstrapDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
-                    report["bootstrapDisableRc"] = bootstrapDisableRc;
-                    Console.WriteLine($"BOOTSTRAP_DISABLE_RC={bootstrapDisableRc} GAME_EXITED={proc.HasExited}");
-                }
+                Check(false, "open rux window thread for pending Disable");
+                disablePendingRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
             }
-            Check(stopRc == 0 && stopRc2 == 0 && report.ContainsKey("disableRc") && report["disableRc"] is 0 &&
-                  report.ContainsKey("bootstrapDisableRc") && report["bootstrapDisableRc"] is 0,
-                "G1Stop(first/second)/Disable (primary + bootstrap) return 0");
+            report["disablePendingRc"] = disablePendingRc;
+            report["disablePendingMs"] = disablePendingMs;
+            Check(disablePendingRc == 0 && !proc.HasExited, "second G1 session disabled while pending without killing game");
+            Check(disablePendingMs is >= 0 and <= 1200, $"pending Disable returns promptly (actual {disablePendingMs}ms)");
+            if (proc.HasExited) return Finish(report, reportPath, swTotal);
+
+            // 7a) Disable 之后旧 AuthInit 与 G1InitV2 都应永久禁用 -2019（不得重新建立会话/写状态路径）。
+            var authAfterDisableRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssAuthInit", new byte[32], 3000);
+            report["authInitAfterDisableRc"] = authAfterDisableRc;
+            Check(authAfterDisableRc == -2019, "AuthInit blocked after G1 Disable (-2019)");
+            var g1InitAfterDisableRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1InitV2", cfg2, 6000);
+            report["g1InitAfterDisableRc"] = g1InitAfterDisableRc;
+            Check(g1InitAfterDisableRc == -2019, "G1InitV2 blocked after G1 Disable (-2019)");
+
+            // 7b) 软禁用 bootstrap（主探针已禁用，二次 G1Stop 不再调用），关闭游戏（不远程 FreeLibrary）。
+            var bootstrapDisableRc = injector.CallExport(bootstrapBase, bootstrapDll, "GTBoxRgssDisable", IntPtr.Zero, 6000);
+            report["bootstrapDisableRc"] = bootstrapDisableRc;
+            Console.WriteLine($"BOOTSTRAP_DISABLE_RC={bootstrapDisableRc} GAME_EXITED={proc.HasExited}");
+            await Task.Delay(300).ConfigureAwait(false);
+            Check(stopRc == 0 && disablePendingRc == 0 && bootstrapDisableRc == 0,
+                "G1Stop(first pending)/Disable(second pending + bootstrap) return 0");
         }
         catch (Exception ex)
         {
