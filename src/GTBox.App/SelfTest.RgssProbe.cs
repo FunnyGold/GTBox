@@ -1,5 +1,6 @@
 using System.IO;
 using System.Reflection;
+using System.Security.Cryptography;
 using GTBox.Core;
 using GTBox.Core.Engines;
 
@@ -8,9 +9,67 @@ namespace GTBox.App;
 public static partial class SelfTest
 {
     /// <summary>
-    /// T2 RGSS 注入探针构建自测：锁定内嵌 32 位探针为 RGSS300/RGSS301 双库版本与两个导出，
-    /// 且不再包含硬编码磁盘脚本路径（仅环境变量 GTBOX_RGSS_EVAL）。
+    /// T2 RGSS 注入探针产品资产自测（M4-1 产品化，1.89.18）：锁定内嵌 32 位探针为 RGSS300/RGSS301/RGSS302 双库版本、
+    /// 9 个 PE 导出（旧 5 导出 + G1 4 导出）、无硬编码磁盘脚本路径、无 GTBOX_G1_TEST 测试钩子，
+    /// 且内嵌 G1InitV2 握手后自动执行的固定 GTBoxCheats 初始化脚本（纯 ASCII、根命名空间、幂等保护）。
+    /// 注意：本 selftest 是 x64 进程，不能加载 32 位 DLL 执行其导出；导出可调用性由实验 FPC 测试/受控冒烟覆盖。
     /// </summary>
+    private const string ExpectedRgssProbeSha256 = "2caca19369a71da035be910dd66aa3a494fef7f4ef149449d78ce339cf1022a8";
+    private static readonly string[] ExpectedRgssProbeExports =
+    {
+        "GTBoxAgentProcess", "GTBoxRgssAuthInit", "GTBoxRgssDisable", "GTBoxRgssG1Init", "GTBoxRgssG1InitV2",
+        "GTBoxRgssG1IsStub", "GTBoxRgssG1Stop", "GTBoxRgssRun", "GTBoxRgssRunAuth",
+    };
+
+    /// <summary>从 PE32 导出表读出全部导出名（仅用于内嵌探针静态断言；解析失败返回空表）。</summary>
+    private static List<string> ReadRgssProbeExports(byte[] b)
+    {
+        var list = new List<string>();
+        try
+        {
+            if (b.Length < 0x100) return list;
+            var pe = BitConverter.ToInt32(b, 0x3C);
+            if (pe <= 0 || pe + 0x100 > b.Length || BitConverter.ToUInt16(b, pe) != 0x4550) return list;
+            var nsec = BitConverter.ToUInt16(b, pe + 6);
+            var opt = pe + 24;
+            if (BitConverter.ToUInt16(b, opt) != 0x10B) return list; // 仅 PE32
+            var secTable = opt + BitConverter.ToUInt16(b, pe + 20);
+            int R2O(int rva)
+            {
+                for (var i = 0; i < nsec; i++)
+                {
+                    var o = secTable + i * 40;
+                    if (o + 40 > b.Length) return -1;
+                    var vsize = BitConverter.ToInt32(b, o + 8);
+                    var va = BitConverter.ToInt32(b, o + 12);
+                    var rsize = BitConverter.ToInt32(b, o + 16);
+                    var rptr = BitConverter.ToInt32(b, o + 20);
+                    if (rva >= va && rva < va + Math.Max(vsize, rsize)) return rptr + (rva - va);
+                }
+                return -1;
+            }
+            var expRva = BitConverter.ToInt32(b, opt + 96);
+            if (expRva == 0) return list;
+            var eo = R2O(expRva);
+            if (eo < 0 || eo + 40 > b.Length) return list;
+            var nnames = BitConverter.ToInt32(b, eo + 24);
+            var namesRva = BitConverter.ToInt32(b, eo + 32);
+            var namesOff = R2O(namesRva);
+            if (namesOff < 0 || nnames < 0 || nnames > 512 || namesOff + nnames * 4 > b.Length) return list;
+            for (var i = 0; i < nnames; i++)
+            {
+                var nr = BitConverter.ToInt32(b, namesOff + i * 4);
+                var no = R2O(nr);
+                if (no < 0 || no >= b.Length) continue;
+                var e = no;
+                while (e < b.Length && b[e] != 0 && e - no < 256) e++;
+                if (e > no) list.Add(System.Text.Encoding.ASCII.GetString(b, no, e - no));
+            }
+        }
+        catch { }
+        return list;
+    }
+
     private static void TestRgssProbeBuild()
     {
         try
@@ -18,7 +77,8 @@ public static partial class SelfTest
             using var s = typeof(SelfTest).Assembly.GetManifestResourceStream("GTBoxRgssProbe32.dll");
             if (s is null)
             {
-                Check("RGSS探针：内嵌 GTBoxRgssProbe32.dll 存在且含RGSS300/RGSS301双库/双导出/无硬编码路径", false, "内嵌资源缺失");
+                Check("RGSS探针：内嵌 GTBoxRgssProbe32.dll 存在（32位/双库/9导出/无硬编码路径）", false, "内嵌资源缺失");
+                Check("RGSS探针 M4产品资产：去GTBOX_G1_TEST钩子+固定GTBoxCheats初始化+哈希锁定", false, "内嵌资源缺失");
                 return;
             }
             var bytes = new byte[s.Length];
@@ -26,19 +86,32 @@ public static partial class SelfTest
             var text = System.Text.Encoding.ASCII.GetString(bytes);
             var peOff = bytes.Length >= 0x40 ? BitConverter.ToInt32(bytes, 0x3C) : 0;
             var machine = peOff > 0 && peOff + 6 <= bytes.Length ? BitConverter.ToUInt16(bytes, peOff + 4) : (ushort)0;
-            var ok = machine == 0x14C && bytes.Length >= 30000 &&
-                     text.Contains("RGSS300.dll", StringComparison.Ordinal) &&
-                     text.Contains("RGSS301.dll", StringComparison.Ordinal) &&
-                     text.Contains("RGSS302.dll", StringComparison.Ordinal) &&
-                     text.Contains("GTBoxRgssRun", StringComparison.Ordinal) &&
-                     text.Contains("GTBoxRgssAuthInit", StringComparison.Ordinal) &&
-                     text.Contains("GTBoxRgssRunAuth", StringComparison.Ordinal) &&
-                     text.Contains("GTBoxRgssDisable", StringComparison.Ordinal) &&
-                     text.Contains("GTBoxAgentProcess", StringComparison.Ordinal) &&
-                     !text.Contains("_archive-20261229", StringComparison.Ordinal) &&
-                     !text.Contains("rgss_eval.txt", StringComparison.Ordinal);
-            Check("RGSS探针：内嵌 GTBoxRgssProbe32.dll 存在且含RGSS300/RGSS301双库/双导出+Disable/无硬编码路径", ok,
-                $"machine=0x{machine:X} size={bytes.Length} rgss300={text.Contains("RGSS300.dll")} rgss301={text.Contains("RGSS301.dll")} archivePath={text.Contains("_archive-20261229")}");
+            var sha = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+            var exports = ReadRgssProbeExports(bytes);
+            var exportsOk = exports.Count == ExpectedRgssProbeExports.Length && ExpectedRgssProbeExports.All(e => exports.Contains(e));
+            var legacyOk = machine == 0x14C && bytes.Length >= 30000 &&
+                           text.Contains("RGSS300.dll", StringComparison.Ordinal) &&
+                           text.Contains("RGSS301.dll", StringComparison.Ordinal) &&
+                           text.Contains("RGSS302.dll", StringComparison.Ordinal) &&
+                           text.Contains("GTBoxRgssRun", StringComparison.Ordinal) &&
+                           text.Contains("GTBoxRgssAuthInit", StringComparison.Ordinal) &&
+                           text.Contains("GTBoxRgssRunAuth", StringComparison.Ordinal) &&
+                           text.Contains("GTBoxRgssDisable", StringComparison.Ordinal) &&
+                           text.Contains("GTBoxAgentProcess", StringComparison.Ordinal) &&
+                           exportsOk &&
+                           !text.Contains("_archive-20261229", StringComparison.Ordinal) &&
+                           !text.Contains("rgss_eval.txt", StringComparison.Ordinal);
+            Check("RGSS探针：内嵌32位/双库(RGSS300/301/302)/9导出(旧5+G1四导出)/无硬编码路径", legacyOk,
+                $"machine=0x{machine:X} size={bytes.Length} exports={exports.Count} [{string.Join(",", exports)}] rgss300={text.Contains("RGSS300.dll")} rgss301={text.Contains("RGSS301.dll")} archivePath={text.Contains("_archive-20261229")}");
+            var m4Ok = bytes.Length == 239616 && sha == ExpectedRgssProbeSha256 &&
+                       text.Contains("GTBoxRgssG1InitV2", StringComparison.Ordinal) &&
+                       text.Contains("GTBoxRgssG1IsStub", StringComparison.Ordinal) &&
+                       !text.Contains("GTBOX_G1_TEST", StringComparison.Ordinal) &&
+                       text.Contains("module ::GTBoxCheats", StringComparison.Ordinal) &&
+                       text.Contains("defined?(::GTBoxCheats)", StringComparison.Ordinal) &&
+                       text.Contains("alias gtbox_real_move_speed real_move_speed", StringComparison.Ordinal);
+            Check("RGSS探针 M4产品资产：去GTBOX_G1_TEST钩子+内嵌固定GTBoxCheats初始化(ASCII/根命名空间/幂等)+DLL哈希锁定", m4Ok,
+                $"size={bytes.Length} sha256={sha[..16]}… g1Exports={text.Contains("GTBoxRgssG1InitV2")} hooksRemoved={!text.Contains("GTBOX_G1_TEST")} fixedScript={text.Contains("module ::GTBoxCheats")}");
         }
         catch (Exception ex)
         {
