@@ -1,0 +1,21 @@
+# Round397 证据：1.89.15 从 clean HEAD bb8daab5 重建、publish_release DryRun 通过、重装 H 与 H selftest 1813/1813
+
+- 日期：2027-01-02；轮次：Round397（goal round 396 自动轮）
+- 起点：G/E HEAD `bb8daab5279ad53aec50d1abea08dba8177f62c5` clean（1.89.15 版本+修复+发布说明已提交）。
+- **重建**（审计 r524-round397-rebuild-1.89.15）：
+  - `publish.ps1`（clean HEAD bb8daab5）exit0（193,605ms）→ `dist\GTBox-1.89.15-win-x64`（GTBox.exe 74,708,171B、gtbox-cli.exe 76,562,345B，ProductVersion `1.89.15+bb8daab5279ad53aec50d1abea08dba8177f62c5`）+ `GTBox-1.89.15-win-x64.zip` **111,798,427B** sha256 `afdae355cfaeb66f1fcd1d24941b12441408f5c33f5a5819fda3996a74bca070`。
+  - `dist/setup_pkg/build_setup.ps1` exit0（50,201ms；核对 clean commit=bb8daab5，version=1.89.15）→ `GTBox-1.89.15-Setup.exe` **100,806,078B** sha256 `ddec14464ab1cc2e9fd14d460d49d458b4137462338b9c384192bd45987af1ce`。
+- **publish_release.ps1 -DryRun（同 HEAD bb8daab5）**：exit0（9,175ms，未读取 GitHub 令牌、未访问网络、未上传/公开 Release）：
+  - 内嵌版本校验通过（Setup ProductVersion=1.89.15；zip/GTBox.exe、gtbox-cli.exe FileVersion=1.89.15.0、ProductVersion=1.89.15+bb8daab5…）；
+  - 来源可追溯性通过（zip 内两 exe ProductVersion 与 build-info.json 均指向 bb8daab5…）；
+  - 官方单一序列化器生成候选清单 `r524/gtbox-update.candidate-1.89.15.json`（1999B，sha256 `361281942afba595ea7cf63459bd3ef1d947fe865d7ee6dfefef92a02e1fe145`，sourceCommit=bb8daab5…，Setup sha `ddec1446…`，zip sha `afdae355…`）；DryRun 计划：确保 Release v1.89.15 为 draft=true→上传 3 资产→回查名称/size/digest→全部成功后 PATCH draft=false、prerelease=false。
+  - 旧 r523 候选（sourceCommit 1146ff12…、旧哈希）已被 r524 取代，仅作历史。
+- **H 重装**：`GTBox-1.89.15-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /DIR=H:\Game\Other\GTBox` exit0（30,230ms）→ **H app 74,708,171B / CLI 76,562,345B，均 `1.89.15+bb8daab5279ad53aec50d1abea08dba8177f62c5`**。
+- **H 隔离 selftest**：`GTBOX_DATA_DIR=r524\h-selftest-data`，`GTBox.exe --selftest` exitcode=0；**1813 / 1813 全部通过**（3 项 T2 地图页传送校验 PASS；日志 `r524/h-selftest-1.89.15-bb8daab5.log`）。
+- E dist：已用新 Setup/zip（100,806,078B / 111,798,427B，新哈希）覆盖 1.89.15 旧产物（1.89.11–1.89.15 保留 5 版）。
+- **未完成/边界**：
+  - 未执行真实 Release 上传/tag/签名；未读取令牌；`dist/gtbox-update.json` 与 E dist 官方清单仍为 1.89.14（不指向不存在的 Release 资产）。
+  - `docs/release-notes-1.89.15.md` 仍为早期草稿表述（写“待打包安装/H 仍 1.89.14”），**正式 Release 前必须更新为最终发布说明**（含 H 1.89.15 验证矩阵 r516/r518/r519/r520/r522 与最终哈希）。
+  - 更新发布说明会产生新的提交，使 HEAD 前移；正式 Release 必须从**同一干净 HEAD** 重新 publish.ps1 + build_setup.ps1 + publish_release.ps1（或使用该 HEAD 的干净 worktree），经 DryRun 通过并由用户明确授权后才真实上传；本轮 DryRun 仅证明 HEAD=bb8daab5 的构建与清单链路可用。
+  - bb8daab5 二进制与 1146ff12 的 1.89.15 产品源码一致（其后仅发布/文档提交）；H UI 验证矩阵（r516/r518/r519/r520/r522）在 1146ff12 的 1.89.15 上完成，bb8daab5 上重跑了 H selftest，未重复全部 UI 运行。
+- 下一步：Round398+ 更新 release-notes-1.89.15.md 为最终版→从新 clean HEAD 重建+DryRun→经授权后真实 Release 上传并把官方 `gtbox-update.json` 同步 G/E dist；下一推送节点 Round405。
