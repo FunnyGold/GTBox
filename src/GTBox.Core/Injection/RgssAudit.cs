@@ -7,7 +7,7 @@ using GTBox.Core.Engines;
 namespace GTBox.Core;
 
 /// <summary>
-/// T2 Stage 1 宿主侧统一审计（bridge-audit.jsonl）：记录 RGSS 会话 attach / 悬浮层按钮 action / 软禁用 / 看门狗中止。
+/// T2 Stage 1 宿主侧统一审计（bridge-audit.jsonl）：记录 RGSS 会话 attach / 悬浮层按钮与地图页传送 action / 软禁用 / 看门狗中止。
 /// 仅审计宿主动作与结果码，不记录会话密钥、HMAC、脚本正文或游戏原文；写失败不影响注入/按钮路径。
 /// 数据面仍为远程线程 HMAC 会话（transport=remote-thread-hmac-sha256），不代表已接入 G1 命名管道。
 /// </summary>
