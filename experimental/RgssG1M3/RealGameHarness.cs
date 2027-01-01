@@ -250,15 +250,75 @@ public static class RealGameHarness
             report["sequence"] = channel.Sequence;
             Check(channel.Sequence >= 17, "real G1 sequence advanced through all signed requests");
 
-            // 6) 停止/软禁用主探针、清理 bootstrap 副本、关闭游戏（不远程 FreeLibrary）。
+            // 6a) 负例：首会话仍活动时再次 G1InitV2 必返回 -2101，且不得破坏首会话状态路径。
+            var busyInitRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1InitV2", cfg, 6000);
+            report["g1InitWhileActiveRc"] = busyInitRc;
+            Check(busyInitRc == -2101, "G1InitV2 while active rejected with -2101");
+            var stateAfterBusyInit = await channel.StateReadAsync().ConfigureAwait(false);
+            states["after_rejected_second_init"] = StateObject(stateAfterBusyInit);
+            Check(stateAfterBusyInit.Gold == afterGoldGold && stateAfterBusyInit.Modified == 0 &&
+                  !stateAfterBusyInit.God && !stateAfterBusyInit.Wall && !stateAfterBusyInit.NoEncounter &&
+                  stateAfterBusyInit.Speed == 1,
+                "active session state path intact after rejected second G1InitV2");
+            report["sequence"] = channel.Sequence;
+
+            // 6) 第一会话停止；保持游戏进程/模块，验证 G1Stop 后同进程重新 G1InitV2（固定缓冲清理后应可重启）。
+            var stopRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
+            report["g1StopRc"] = stopRc;
+            Console.WriteLine($"G1_STOP_RC={stopRc} GAME_EXITED={proc.HasExited}");
+            await Task.Delay(300).ConfigureAwait(false);
+            Check(stopRc == 0 && !proc.HasExited, "first G1 session stopped without killing game");
+            if (proc.HasExited) return Finish(report, reportPath, swTotal);
+
+            // 6b) 第二会话：新 token/server/channel + 新状态文件，同一 rux 进程/同一探针模块。
+            var token2 = BridgeSessionToken.Create();
+            await using var server2 = new BridgeOutboundPipeServer(token2, 6500, 3000);
+            await using var channel2 = new RgssG1CommandChannel(token2, server2);
+            report["sessionId2"] = token2.SessionId;
+            report["pipeName2"] = server2.PipeName;
+            var acceptTask2 = channel2.WaitForConnectionAsync();
+            var statePath2 = Path.Combine(tempDir, "g1-state-2.json");
+            report["statePath2"] = statePath2;
+            var sid2 = Convert.FromHexString(token2.SessionId);
+            var key2 = token2.CopyKey();
+            byte[] cfg2;
+            try { cfg2 = BuildConfigV2(server2.PipeName, sid2, key2, statePath2); }
+            finally { CryptographicOperations.ZeroMemory(key2); }
+            var init2Task = Task.Run(() => injector.CallExport(primaryBase, realDll, "GTBoxRgssG1InitV2", cfg2, 15000));
+            try { await acceptTask2.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false); }
+            catch (Exception ex) { report["accept2Error"] = ex.GetType().Name + ": " + ex.Message; }
+            var init2Rc = await init2Task.ConfigureAwait(false);
+            report["g1Init2Rc"] = init2Rc;
+            Check(init2Rc == 0, "same-process second G1InitV2 returned 0 after G1Stop");
+            if (init2Rc != 0) return Finish(report, reportPath, swTotal);
+            var ping2 = await channel2.PingAsync().ConfigureAwait(false);
+            var caps2 = await channel2.CapabilitiesAsync().ConfigureAwait(false);
+            Check(ping2.Ok && ping2.Payload == "pong", "second G1 ping over new named pipe");
+            Check(channel2.Ready && caps2.Audit == "host", "second G1 capabilities accepted");
+            var restartState = await channel2.StateReadAsync().ConfigureAwait(false);
+            states["after_restart"] = StateObject(restartState);
+            Check(restartState.InGame && restartState.MapId == mapState.MapId && restartState.Gold == afterGoldGold &&
+                  restartState.Modified == 0 && restartState.CheatModule && !restartState.God && !restartState.Wall &&
+                  !restartState.NoEncounter && restartState.Speed == 1,
+                "second session state_read preserves map/gold/cheatModule and reset flags");
+            await VerifyCommandAsync(channel2, commands, states, RgssG1Commands.ToggleGod, "", s =>
+                s.God && s.Modified == 1 && s.Gold == afterGoldGold,
+                "second session toggle_god real state god=true modified=1", "restart_after_");
+            await VerifyCommandAsync(channel2, commands, states, RgssG1Commands.RestoreAll, "", s =>
+                !s.God && !s.Wall && !s.NoEncounter && s.Speed == 1 && s.Modified == 0 && s.Gold == afterGoldGold,
+                "second session restore_all resets flags/speed and keeps gold", "restart_after_");
+            report["sequence2"] = channel2.Sequence;
+            Check(channel2.Sequence >= 7, "second G1 sequence advanced through signed requests");
+
+            // 7) 停止第二会话/软禁用主探针与 bootstrap、关闭游戏（不远程 FreeLibrary）。
             if (int.TryParse(Environment.GetEnvironmentVariable("G1_HOLD_BEFORE_CLOSE_MS"), out var holdMs) && holdMs > 0)
             {
                 Console.WriteLine($"HOLD_BEFORE_CLOSE_MS={holdMs}");
                 await Task.Delay(holdMs).ConfigureAwait(false);
             }
-            var stopRc = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
-            report["g1StopRc"] = stopRc;
-            Console.WriteLine($"G1_STOP_RC={stopRc} GAME_EXITED={proc.HasExited}");
+            var stopRc2 = injector.CallExport(primaryBase, realDll, "GTBoxRgssG1Stop", IntPtr.Zero, 6000);
+            report["g1Stop2Rc"] = stopRc2;
+            Console.WriteLine($"G1_STOP2_RC={stopRc2} GAME_EXITED={proc.HasExited}");
             await Task.Delay(400).ConfigureAwait(false);
             report["gameExitedAfterStop"] = proc.HasExited;
             if (proc.HasExited) { try { report["exitCodeAfterStop"] = proc.ExitCode; } catch { } }
@@ -275,9 +335,9 @@ public static class RealGameHarness
                     Console.WriteLine($"BOOTSTRAP_DISABLE_RC={bootstrapDisableRc} GAME_EXITED={proc.HasExited}");
                 }
             }
-            Check(stopRc == 0 && report.ContainsKey("disableRc") && report["disableRc"] is 0 &&
+            Check(stopRc == 0 && stopRc2 == 0 && report.ContainsKey("disableRc") && report["disableRc"] is 0 &&
                   report.ContainsKey("bootstrapDisableRc") && report["bootstrapDisableRc"] is 0,
-                "G1Stop/Disable (primary + bootstrap) return 0");
+                "G1Stop(first/second)/Disable (primary + bootstrap) return 0");
         }
         catch (Exception ex)
         {
@@ -291,8 +351,15 @@ public static class RealGameHarness
             {
                 try
                 {
-                    // 直启 rux(RGSS300)：WM_CLOSE 会销毁窗口但进程不退出；再向进程线程发送 WM_QUIT，
-                    // 主消息循环退出后进程以 0 正常结束。仅当仍不退出时才强杀。
+                    // 直启 rux(RGSS300) 注入后的 WM_CLOSE 行为不稳定：有时销毁窗口后进程悬挂，有时自行以非零码退出。
+                    // 因此先向游戏线程发送 WM_QUIT（主消息循环退出，进程正常以 0 结束），不销毁窗口、不强杀；
+                    // 仅当仍未退出时才回退 WM_CLOSE，最后才强杀。
+                    if (!proc.HasExited)
+                    {
+                        var posted = RealGameInjector.PostQuitToProcessThreads(proc);
+                        closeMethod = "wm_quit(" + posted + ")";
+                        proc.WaitForExit(6000);
+                    }
                     if (!proc.HasExited)
                     {
                         var hw = RealGameInjector.FindVisibleGameWindow(proc.Id);
@@ -300,15 +367,9 @@ public static class RealGameHarness
                         if (hw != IntPtr.Zero)
                         {
                             RealGameInjector.RequestClose(hw);
-                            closeMethod = "wm_close";
-                            proc.WaitForExit(2000);
+                            closeMethod += "+wm_close";
+                            proc.WaitForExit(4000);
                         }
-                    }
-                    if (!proc.HasExited)
-                    {
-                        var posted = RealGameInjector.PostQuitToProcessThreads(proc);
-                        closeMethod += "+wm_quit(" + posted + ")";
-                        proc.WaitForExit(6000);
                     }
                     string finalMethod;
                     if (!proc.HasExited)
@@ -332,14 +393,14 @@ public static class RealGameHarness
             injector.Dispose();
             try { if (bootstrapTokenKey is not null) CryptographicOperations.ZeroMemory(bootstrapTokenKey); } catch { }
         }
-        Check(gameClosedCleanly, "rux closed cleanly (WM_CLOSE, then WM_QUIT if window-only close; no force-kill)");
+        Check(gameClosedCleanly, "rux closed cleanly (WM_QUIT first, no force-kill, exit code 0)");
         report["godotDataLatestAfter"] = LatestWriteUtc(GodotDataDir());
         report["elapsedMs"] = swTotal.ElapsedMilliseconds;
         return Finish(report, reportPath, swTotal);
     }
 
     private static async Task VerifyCommandAsync(RgssG1CommandChannel channel, List<object?> commands,
-        Dictionary<string, object?> states, string name, string args, Func<RgssG1State, bool> predicate, string checkName)
+        Dictionary<string, object?> states, string name, string args, Func<RgssG1State, bool> predicate, string checkName, string statePrefix = "after_")
     {
         var response = await channel.CommandAsync(name, args).ConfigureAwait(false);
         var state = await channel.StateReadAsync().ConfigureAwait(false);
@@ -348,7 +409,7 @@ public static class RealGameHarness
             ["name"] = name, ["args"] = args, ["ok"] = response.Ok, ["code"] = response.Code,
             ["sequence"] = response.Sequence, ["state"] = StateObject(state),
         });
-        states["after_" + name] = StateObject(state);
+        states[statePrefix + name] = StateObject(state);
         Check(response.Ok && response.Code == "ok" && predicate(state), checkName);
     }
 

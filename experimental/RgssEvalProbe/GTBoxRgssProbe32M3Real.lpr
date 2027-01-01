@@ -141,10 +141,12 @@ var
   G1ThreadResult: LongInt = 0;
   G1HandshakeOk: Boolean = False;
   G1Key: array[0..31] of Byte;
-  G1SidHex: AnsiString;
+  G1SidHex: array[0..31] of AnsiChar;
+  G1SidLen: Integer = 0;
   G1PipePathW: array[0..270] of WideChar;
   G1PipePathLen: Integer = 0;
-  G1SeenNonces: array[0..G1_NONCE_CACHE_SIZE - 1] of AnsiString;
+  G1SeenNonces: array[0..G1_NONCE_CACHE_SIZE - 1] of array[0..64] of AnsiChar;
+  G1SeenNonceLens: array[0..G1_NONCE_CACHE_SIZE - 1] of Integer;
   G1SeenExpiry: array[0..G1_NONCE_CACHE_SIZE - 1] of Int64;
   G1NonceCount: Integer = 0;
   G1NoncePos: Integer = 0;
@@ -154,7 +156,8 @@ var
   G1StubWall: Boolean = False;
   G1StubNoEncounter: Boolean = False;
   G1StubSpeed: Integer = 1;
-  G1StatePath: AnsiString;
+  G1StatePath: array[0..255] of AnsiChar;
+  G1StatePathLen: Integer = 0;
   G1EvalCs: CRITICAL_SECTION;
 
 function GetWindowThreadProcessId(hWnd: HWND; var lpdwProcessId: LongWord): LongWord; stdcall; external 'user32.dll' name 'GetWindowThreadProcessId';
@@ -382,6 +385,23 @@ begin
     Result[I * 2 + 1] := HEXCHARS[(V shr 4) + 1];
     Result[I * 2 + 2] := HEXCHARS[(V and $0F) + 1];
   end;
+end;
+
+{ 固定缓冲的 SID/状态路径：避免全局 AnsiString 在远程线程之间分配/释放。 }
+function G1SidStr: AnsiString;
+begin
+  SetLength(Result, G1SidLen);
+  if G1SidLen > 0 then Move(G1SidHex[0], Result[1], G1SidLen);
+end;
+
+function G1SidEquals(const Sid: AnsiString): Boolean;
+var
+  I: Integer;
+begin
+  Result := Length(Sid) = G1SidLen;
+  if Result then
+    for I := 1 to G1SidLen do
+      if Sid[I] <> G1SidHex[I - 1] then begin Result := False; Exit; end;
 end;
 
 procedure G1AppendBytes(var B: TBytes; const Data; Len: Integer);
@@ -892,22 +912,23 @@ end;
 function G1Exchange(Pipe: THandle; ReadEv, WriteEv: THandle; const Op, Nonce: AnsiString; Seq: Int64; out R: TResp): Boolean;
 var
   Ts: Int64;
-  GotHex, ReqJson, RespJson: AnsiString;
+  GotHex, ReqJson, RespJson, Sid: AnsiString;
   Canon, Frame: TBytes;
 begin
   Result := False;
   G1InitResp(R);
   if Length(Nonce) = 0 then Exit;
-  if G1SidHex = '' then Exit;
+  if G1SidLen = 0 then Exit;
+  Sid := G1SidStr;
   Ts := G1NowUnixMs();
-  Canon := G1CanonicalRequest(G1SidHex, Nonce, Op, '', Ts, Seq);
+  Canon := G1CanonicalRequest(Sid, Nonce, Op, '', Ts, Seq);
   if not G1HmacSha256Hex(G1Key[0], 32, Canon[0], Length(Canon), GotHex) then Exit;
-  ReqJson := G1BuildRequestJson(G1SidHex, Nonce, Op, GotHex, Ts, Seq);
+  ReqJson := G1BuildRequestJson(Sid, Nonce, Op, GotHex, Ts, Seq);
   Frame := G1BuildFrame(1, ReqJson);
   if not G1WriteExact(Pipe, Frame, WriteEv) then Exit;
   if not G1ReadFrame(Pipe, ReadEv, RespJson) then Exit;
   if not G1ParseResponseJson(RespJson, R) then Exit;
-  if not G1VerifyResponse(G1SidHex, Nonce, Seq, R) then Exit;
+  if not G1VerifyResponse(Sid, Nonce, Seq, R) then Exit;
   Result := True;
 end;
 
@@ -1085,12 +1106,13 @@ end;
 function G1SendSignedResponse(Pipe: THandle; WriteEv: THandle; const Req: TReq; Ok: Boolean; const Code, Payload: AnsiString): Boolean;
 var
   Canon: TBytes;
-  MacHex, RespJson: AnsiString;
+  MacHex, RespJson, Sid: AnsiString;
 begin
   Result := False;
-  Canon := G1CanonicalResponse(G1SidHex, Req.Nonce, Code, Payload, 1, Req.Seq, Ok);
+  Sid := G1SidStr;
+  Canon := G1CanonicalResponse(Sid, Req.Nonce, Code, Payload, 1, Req.Seq, Ok);
   if not G1HmacSha256Hex(G1Key[0], 32, Canon[0], Length(Canon), MacHex) then Exit;
-  RespJson := G1BuildResponseJson(G1SidHex, Req.Nonce, Code, Payload, MacHex, 1, Req.Seq, Ok);
+  RespJson := G1BuildResponseJson(Sid, Req.Nonce, Code, Payload, MacHex, 1, Req.Seq, Ok);
   if Length(RespJson) > G1_MAX_PAYLOAD then Exit;
   Result := G1WriteExact(Pipe, G1BuildFrame(2, RespJson), WriteEv);
 end;
@@ -1126,12 +1148,13 @@ end;
 function G1RequestMacValid(const Req: TReq): Boolean;
 var
   Canon: TBytes;
-  GotHex, Given: AnsiString;
+  GotHex, Given, Sid: AnsiString;
   I, Diff: Integer;
 begin
   Result := False;
   if Length(Req.Mac) <> 64 then Exit;
-  Canon := G1CanonicalRequest(G1SidHex, Req.Nonce, Req.Op, Req.Payload, Req.Ts, Req.Seq);
+  Sid := G1SidStr;
+  Canon := G1CanonicalRequest(Sid, Req.Nonce, Req.Op, Req.Payload, Req.Ts, Req.Seq);
   if not G1HmacSha256Hex(G1Key[0], 32, Canon[0], Length(Canon), GotHex) then Exit;
   Given := LowerCase(Req.Mac);
   Diff := 0;
@@ -1141,11 +1164,18 @@ end;
 
 function G1NonceSeen(const Nonce: AnsiString): Boolean;
 var
-  I: Integer;
+  I, J: Integer;
+  Same: Boolean;
 begin
   Result := False;
   for I := 0 to G1NonceCount - 1 do
-    if G1SeenNonces[I] = Nonce then begin Result := True; Exit; end;
+  begin
+    if G1SeenNonceLens[I] <> Length(Nonce) then Continue;
+    Same := True;
+    for J := 1 to Length(Nonce) do
+      if G1SeenNonces[I][J - 1] <> Nonce[J] then begin Same := False; Break; end;
+    if Same then begin Result := True; Exit; end;
+  end;
 end;
 
 procedure G1PruneNonces(Now: Int64);
@@ -1159,7 +1189,8 @@ begin
     begin
       if W <> I then
       begin
-        G1SeenNonces[W] := G1SeenNonces[I];
+        Move(G1SeenNonces[I][0], G1SeenNonces[W][0], SizeOf(G1SeenNonces[I]));
+        G1SeenNonceLens[W] := G1SeenNonceLens[I];
         G1SeenExpiry[W] := G1SeenExpiry[I];
       end;
       Inc(W);
@@ -1170,9 +1201,11 @@ end;
 
 procedure G1RememberNonce(const Nonce: AnsiString; Expiry: Int64);
 begin
-  if G1NonceCount < G1_NONCE_CACHE_SIZE then
+  if (Length(Nonce) <= 64) and (G1NonceCount < G1_NONCE_CACHE_SIZE) then
   begin
-    G1SeenNonces[G1NonceCount] := Nonce;
+    G1SeenNonceLens[G1NonceCount] := Length(Nonce);
+    FillChar(G1SeenNonces[G1NonceCount][0], SizeOf(G1SeenNonces[G1NonceCount]), 0);
+    if Length(Nonce) > 0 then Move(Nonce[1], G1SeenNonces[G1NonceCount][0], Length(Nonce));
     G1SeenExpiry[G1NonceCount] := Expiry;
     Inc(G1NonceCount);
   end;
@@ -1400,7 +1433,7 @@ end;
 
 function G1ExecuteRealCommand(const Name, Args: AnsiString; out Code, Payload: AnsiString): Boolean;
 var
-  Ruby, StateJson: AnsiString;
+  Ruby, StateJson, StatePath: AnsiString;
   Rc: LongInt;
   I: Integer;
   HMod: HMODULE;
@@ -1411,18 +1444,20 @@ begin
   if Name = 'state_read' then
   begin
     if Args <> '' then Exit;
-    if Length(G1StatePath) = 0 then begin Code := 'unavailable'; Exit; end;
+    if G1StatePathLen = 0 then begin Code := 'unavailable'; Exit; end;
     HMod := FindRgssModule;
     if HMod = 0 then begin Code := 'unavailable'; Exit; end;
     @Fn := GetProcAddress(HMod, 'RGSSEval');
     if @Fn = nil then begin Code := 'internal'; Exit; end;
-    try DeleteFile(G1StatePath); except end;
-    Ruby := G1BuildStateRuby(G1StatePath);
+    SetLength(StatePath, G1StatePathLen);
+    Move(G1StatePath[0], StatePath[1], G1StatePathLen);
+    try DeleteFile(StatePath); except end;
+    Ruby := G1BuildStateRuby(StatePath);
     Rc := EvalOnMainThread(PAnsiChar(Ruby));
     if Rc <> 0 then begin Code := 'internal'; Exit; end;
     for I := 1 to 20 do
     begin
-      StateJson := G1ReadStateFile(G1StatePath);
+      StateJson := G1ReadStateFile(StatePath);
       if StateJson <> '' then
       begin
         Code := 'ok'; Payload := StateJson; Result := True; Exit;
@@ -1445,16 +1480,15 @@ end;
 procedure G1ResetState;
 begin
   FillChar(G1Key, SizeOf(G1Key), 0);
-  // 实验发现：在真实 rux（跨远程线程创建/使用 G1）里释放这些全局 AnsiString 会触发 FPC RTL 访问冲突。
-  // G1Stop/Disable 由宿主远程线程调用时只放弃指针（不 Decr_Ref），避免跨线程释放；每会话仅少量有界泄漏。
-  // 生产化前应改为固定字符缓冲或由 FPC 主线程统一释放（见 Round341 证据/设计）。
   FillChar(G1SidHex, SizeOf(G1SidHex), 0);
+  G1SidLen := 0;
   G1PipePathLen := 0;
   FillChar(G1PipePathW, SizeOf(G1PipePathW), 0);
   G1HandshakeOk := False;
   G1ThreadResult := 0;
   G1Active := False;
   FillChar(G1StatePath, SizeOf(G1StatePath), 0);
+  G1StatePathLen := 0;
 end;
 
 procedure G1JoinAndRelease;
@@ -1484,8 +1518,12 @@ begin
   WriteEv := 0;
   G1ThreadResult := 0;
   G1HandshakeOk := False;
-  for I := 0 to G1_NONCE_CACHE_SIZE - 1 do G1SeenNonces[I] := '';
-  for I := 0 to G1_NONCE_CACHE_SIZE - 1 do G1SeenExpiry[I] := 0;
+  FillChar(G1SeenNonces, SizeOf(G1SeenNonces), 0);
+  for I := 0 to G1_NONCE_CACHE_SIZE - 1 do
+  begin
+    G1SeenNonceLens[I] := 0;
+    G1SeenExpiry[I] := 0;
+  end;
   G1NonceCount := 0;
   G1NoncePos := 0;
   G1LastSeq := 0;
@@ -1520,7 +1558,7 @@ begin
           if not G1ReadRequestFrame(Pipe, ReadEv, Raw) then Break;
           if not G1ParseRequestJson(Raw, Req) then Break;
           if (Length(Req.Nonce) > 64) or (Length(Req.Sid) > 64) or (Length(Req.Op) > 32) or (Length(Req.Mac) > 64) then Break;
-          if (Req.Version <> 1) or (Req.Sid <> G1SidHex) or (not G1RequestMacValid(Req)) then
+          if (Req.Version <> 1) or (not G1SidEquals(Req.Sid)) or (not G1RequestMacValid(Req)) then
           begin
             if not G1SendSignedResponse(Pipe, WriteEv, Req, False, 'unauthorized', '') then Break;
             Continue;
@@ -1613,7 +1651,12 @@ begin
   G1HandshakeOk := False;
   G1ThreadResult := 0;
   Move(Cfg^.Key[0], G1Key[0], 32);
-  G1SidHex := G1HexFromBuf(Cfg^.Sid[0], 16);
+  G1SidLen := 32;
+  for I := 0 to 15 do
+  begin
+    G1SidHex[I * 2] := HEXCHARS[(Cfg^.Sid[I] shr 4) + 1];
+    G1SidHex[I * 2 + 1] := HEXCHARS[(Cfg^.Sid[I] and $0F) + 1];
+  end;
   Prefix := '\\.\pipe\';
   for I := 1 to Length(Prefix) do G1PipePathW[I - 1] := WideChar(Ord(Prefix[I]));
   for I := 0 to Integer(Cfg^.PipeNameLen) - 1 do G1PipePathW[Length(Prefix) + I] := Cfg^.PipeName[I];
@@ -1713,6 +1756,11 @@ var
   Path: AnsiString;
 begin
   Result := G1_ERR_CFG;
+  // 任何全局写入前先做模式/活动检查：InitV2 失败不得破坏仍在运行的首会话状态路径。
+  if AuthDisabled then begin Result := -2019; Exit; end;
+  if G1Active then begin Result := G1_ERR_ACTIVE; Exit; end;
+  if AuthReady then begin Result := G1_ERR_MODE; Exit; end;
+  if G1Thread <> 0 then begin Result := G1_ERR_STOP_TIMEOUT; Exit; end;
   if CfgPtr = nil then Exit;
   Cfg := PG1ConfigV2(CfgPtr);
   if (Cfg^.Magic <> G1_CFG_MAGIC) or (Cfg^.Version <> 2) or (Cfg^.Flags <> 0) then Exit;
@@ -1734,9 +1782,14 @@ begin
   Move(Cfg^.Sid[0], Tmp.Sid[0], 16);
   Move(Cfg^.Key[0], Tmp.Key[0], 32);
   Tmp.Flags := 0;
-  G1StatePath := Path;
+  G1StatePathLen := Cfg^.StatePathLen;
+  for I := 0 to G1StatePathLen - 1 do G1StatePath[I] := AnsiChar(Ord(Cfg^.StatePath[I]));
+  G1StatePath[G1StatePathLen] := #0;
   Result := GTBoxRgssG1Init(@Tmp);
-  if Result <> 0 then FillChar(G1StatePath, SizeOf(G1StatePath), 0); // 不跨线程释放
+  if Result <> 0 then begin
+    FillChar(G1StatePath, SizeOf(G1StatePath), 0);
+    G1StatePathLen := 0;
+  end;
 end;
 
 function GTBoxRgssAuthInit(Key: PAnsiChar): LongInt; stdcall;
@@ -1818,7 +1871,10 @@ begin
   FillChar(HmacInner, SizeOf(HmacInner), 0);
   FillChar(HmacOuter, SizeOf(HmacOuter), 0);
   FillChar(G1Key, SizeOf(G1Key), 0);
-  FillChar(G1SidHex, SizeOf(G1SidHex), 0); // 同上：不跨线程释放全局 AnsiString
+  FillChar(G1SidHex, SizeOf(G1SidHex), 0);
+  G1SidLen := 0;
+  FillChar(G1StatePath, SizeOf(G1StatePath), 0);
+  G1StatePathLen := 0;
   G1Active := False;
   AuthEvalCount := 0;
   Result := 0;
