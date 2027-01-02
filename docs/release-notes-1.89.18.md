@@ -11,8 +11,14 @@
 - **未接线/未启用**：`RgssInjectionClient` 仍 Stage1 远程线程 HMAC（`transport=remote-thread-hmac-sha256`）；`GTBOX_RGSS_G1` 开关、G1 会话/命名管道/8 按钮/state_read/回退状态机、`RgssAudit` transport/g1_fallback 尚未实现（M4-2/M4-3）；G1 导出仅随 DLL 提供，默认路径不调用。
 - 版本文件升 **1.89.18**（3 csproj + GTBox.iss + publish.ps1 默认版本）。
 
-## 验证（构建后填写）
-- PENDING
+## 验证
+- 产品 Debug 构建 exit0（0 错误）；Debug 隔离 selftest **1913/1913 PASS**（新增 2 条探针断言：真实 PE32 导出表解析 `exports=9 [GTBoxAgentProcess,GTBoxRgssAuthInit,GTBoxRgssDisable,GTBoxRgssG1Init,GTBoxRgssG1InitV2,GTBoxRgssG1IsStub,GTBoxRgssG1Stop,GTBoxRgssRun,GTBoxRgssRunAuth]`、`size=239616 sha256=2caca19369a71da0… hooksRemoved=True fixedScript=True`；Debug 基线 1912 + 1=1913？——实为 1912 基线含 1 条旧探针断言，现拆为 2 条，故 1913）。
+- 发布构建/安装：从 clean HEAD `2f02127ac55827eacc3d83a29231d272bea8e161` 运行 `publish.ps1` **exit0**（189,667ms；sourceTreeClean=true）、`build_setup.ps1` **exit0**（57,047ms）；静默安装到 H **exit0**（34,145ms）→ H app **74,827,967B** / CLI **76,610,985B** = `1.89.18+2f02127ac55827eacc3d83a29231d272bea8e161`。
+- **产物**：Setup **100,968,364B** sha256 `dca1f8257862bd2f946362a1b51ce3b65be03593393492440f9dcffc77e7cacf`；zip **112,026,411B** sha256 `05b98e77037d6cc3ef24fa9ac8602c0dca15f17c7607d01675a071b8b8060fcf`；G app **74,827,967B** / CLI **76,610,985B**。E dist 同步后保留 **1.89.14–1.89.18** 五版（移除最旧 1.89.13）。
+- **H 隔离 selftest 1912/1912 PASS**（两条探针断言同上；H 1.89.17 基线 1911 + 1）。
+- **H 1.89.18 真机默认 OFF 路径 UI 冒烟（r554，sayoko）**：操作入口=GTBox 覆盖层“修改”页 8 按钮（真实点击）→ 宿主 `RgssInjectionClient.Eval`（Stage1 远程线程 HMAC，`transport=remote-thread-hmac-sha256`）→ 真实状态读回；**8/8 按钮 ok**、8 条 action 全 `ok`/`evalRc=0`、`verify_digests.py` **ALL_MATCH True**、8 步状态序列与 r550（1.89.17）**完全一致**（`sequence_equal_to_r550=True`、`actions_equal=True`）；`legacyRun rc=-2013`（HMAC 会话生效后旧入口禁用）；探针模块 `GTBoxRgssProbe32-2CACA19369A7.dll`、审计 `probeVersion=2caca19369a7`（证明新资产已加载）；game PID 73996、注入桥加载 89.6s、elapsed 171.4s、`hostTestExit=0`、`wmClose=true`、无残留；隔离数据/证据已清（sayoko 夹具未改）。
+- 未做：本轮未跑 `publish_release.ps1 -DryRun`、未读令牌/未联网/未上传；将来授权正式 Release 时须从最终 HEAD 重建或 worktree 叠加最新说明并重跑 DryRun。
+- 边界：本次 sayoko 8 按钮是**默认 OFF（Stage1 legacy）回归**，不是 G1 UI 验收；G1 32/32 为实验入口（Round413 r552 run6，不计入 UI 验收）；G1 开关/接线仍待 M4-2/M4-3。
 
 ## 边界与状态
 - **未 Release/tag/签名**；`dist/gtbox-update.json` 仍为 1.89.14 官方清单（不指向 1.89.18 资产）。真实 Release 上传需用户明确授权。
