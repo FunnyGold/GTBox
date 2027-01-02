@@ -95,6 +95,7 @@ internal sealed class RgssG1Client : IDisposable
     private const uint MemRelease = 0x8000;
     private const uint PageReadWrite = 0x04;
     private const uint WaitObject0 = 0;
+    private const uint StillActive = 0x102;
 
     internal const int ConfigSize = 1092;
     internal const uint ConfigMagic = 0x31475447; // 'GTG1'
@@ -349,8 +350,8 @@ internal sealed class RgssG1Client : IDisposable
     }
 
     /// <summary>
-    /// D15：G1Stop（有界 6s，失败记录 g1_stop_fail）→ GTBoxRgssDisable（AuthDisabled/清钥/清 G1 状态）→ 清托管 key/句柄。
-    /// 不远程 FreeLibrary（探针 DLL 驻留至游戏退出）。
+    /// D15：G1Stop（有界 6s，失败记录 g1_stop_fail）→ GTBoxRgssDisable（2s）→ 释放通道/服务端/句柄；不远程 FreeLibrary。
+    /// 与 legacy 一致：若目标进程已退出（正常关闭时序），记录 stop_skip/disable_skip(target_exited) 而非误报 WARN。
     /// </summary>
     public void Dispose()
     {
@@ -360,39 +361,90 @@ internal sealed class RgssG1Client : IDisposable
         _hProcess = IntPtr.Zero;
         if (h != IntPtr.Zero)
         {
+            var exited = IsTargetExited(h);
             try
             {
                 var stopRc = _stopAddr != IntPtr.Zero ? CallExport(h, _stopAddr, IntPtr.Zero, G1StopWaitMs) : -1;
                 if (stopRc != 0)
                 {
-                    Log.Warn($"RGSS G1 停止未确认（rc={stopRc}）；继续软禁用（DLL 驻留至游戏退出）");
-                    RgssAudit.Write("g1_stop_fail", SessionId, "auto:dispose", result: "timeout_or_error",
-                        probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid,
-                        note: "rc=" + stopRc.ToString(CultureInfo.InvariantCulture), transport: RgssAudit.G1Transport);
+                    if (exited || IsTargetExited(h))
+                    {
+                        Log.Info("RGSS G1 停止跳过：目标进程已退出（探针随进程消失）");
+                        RgssAudit.Write("stop_skip", SessionId, "auto:dispose", result: "target_exited",
+                            probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid, transport: RgssAudit.G1Transport);
+                    }
+                    else
+                    {
+                        Log.Warn($"RGSS G1 停止未确认（rc={stopRc}）；继续软禁用（DLL 驻留至游戏退出）");
+                        RgssAudit.Write("g1_stop_fail", SessionId, "auto:dispose", result: "timeout_or_error",
+                            probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid,
+                            note: "rc=" + stopRc.ToString(CultureInfo.InvariantCulture), transport: RgssAudit.G1Transport);
+                    }
                 }
             }
-            catch (Exception ex) { Log.Warn("RGSS G1 停止异常：" + ex.Message); }
+            catch (Exception ex)
+            {
+                if (exited || IsTargetExited(h))
+                {
+                    Log.Info("RGSS G1 停止跳过：目标进程已退出（探针随进程消失）");
+                    RgssAudit.Write("stop_skip", SessionId, "auto:dispose", result: "target_exited",
+                        probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid, transport: RgssAudit.G1Transport);
+                }
+                else
+                {
+                    Log.Warn("RGSS G1 停止异常：" + ex.Message);
+                    RgssAudit.Write("g1_stop_fail", SessionId, "auto:dispose", result: "exception",
+                        probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid, note: ex.Message, transport: RgssAudit.G1Transport);
+                }
+            }
             try
             {
                 var disableRc = _disableAddr != IntPtr.Zero ? CallExport(h, _disableAddr, IntPtr.Zero, 2000) : -1;
                 if (disableRc == 0)
+                {
                     RgssAudit.Write("disable", SessionId, "auto:dispose", result: "ok",
                         probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid, transport: RgssAudit.G1Transport);
+                }
+                else if (exited || IsTargetExited(h))
+                {
+                    Log.Info("RGSS G1 软禁用跳过：目标进程已退出（探针随进程消失）");
+                    RgssAudit.Write("disable_skip", SessionId, "auto:dispose", result: "target_exited",
+                        probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid, transport: RgssAudit.G1Transport);
+                }
                 else
                 {
-                    Log.Warn("RGSS G1 软禁用未确认（rc=" + disableRc + "）");
+                    Log.Warn("RGSS G1 软禁用未确认（rc=" + disableRc + "）；已关闭句柄");
                     RgssAudit.Write("disable_fail", SessionId, "auto:dispose", result: "timeout_or_error",
                         probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid,
                         note: "rc=" + disableRc.ToString(CultureInfo.InvariantCulture), transport: RgssAudit.G1Transport);
                 }
             }
-            catch (Exception ex) { Log.Warn("RGSS G1 软禁用异常：" + ex.Message); }
+            catch (Exception ex)
+            {
+                if (exited || IsTargetExited(h))
+                {
+                    Log.Info("RGSS G1 软禁用跳过：目标进程已退出（探针随进程消失）");
+                    RgssAudit.Write("disable_skip", SessionId, "auto:dispose", result: "target_exited",
+                        probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid, transport: RgssAudit.G1Transport);
+                }
+                else
+                {
+                    Log.Warn("RGSS G1 软禁用异常：" + ex.Message);
+                    RgssAudit.Write("disable_fail", SessionId, "auto:dispose", result: "exception",
+                        probeVersion: RgssInjectionClient.ProbeVersion, pid: _pid, note: ex.Message, transport: RgssAudit.G1Transport);
+                }
+            }
             try { CloseHandle(h); } catch { }
         }
         try { if (_channel is not null) _channel.DisposeAsync().AsTask().GetAwaiter().GetResult(); } catch { }
         try { if (_server is not null) _server.DisposeAsync().AsTask().GetAwaiter().GetResult(); } catch { }
         _channel = null;
         _server = null;
+    }
+
+    private static bool IsTargetExited(IntPtr h)
+    {
+        try { return GetExitCodeProcess(h, out var state) && state != StillActive; } catch { return false; }
     }
 
     [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr OpenProcess(uint access, [MarshalAs(UnmanagedType.Bool)] bool inherit, int pid);
@@ -404,4 +456,5 @@ internal sealed class RgssG1Client : IDisposable
     [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr CreateRemoteThread(IntPtr h, IntPtr attrs, UIntPtr stack, IntPtr start, IntPtr param, uint flags, out uint tid);
     [DllImport("kernel32.dll", SetLastError = true)] private static extern uint WaitForSingleObject(IntPtr h, uint ms);
     [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetExitCodeThread(IntPtr h, out uint exitCode);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetExitCodeProcess(IntPtr h, out uint exitCode);
 }
