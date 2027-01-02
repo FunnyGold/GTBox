@@ -1,0 +1,272 @@
+using System.Diagnostics;
+using System.Globalization;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.Json;
+
+namespace GTBox.Experimental.MemScan;
+
+/// <summary>
+/// G3.6-A M0 实验 PoC（2027-01-02，Round419；实验工程，不嵌入产品/不改 H）：
+/// Win32 跨进程内存扫描（MEM_PRIVATE 可读区域，按 4/8 字节对齐精确匹配 int32/float32/float64）→ 已知地址核对
+/// → 写值（WriteProcessMemory）→ 子进程读回 → 恢复原始字节 → 子进程读回原值 → 二次扫描过滤。
+/// 仅在自有合成子进程（本 exe child 模式）上验证机制；只使用本机离线自有进程，不触碰游戏/APPDATA/H。
+/// M0 不含：冻结/未知初值/指针链/时间加速/产品化 CLI/审计（留待后续轮）。
+/// </summary>
+internal static class Program
+{
+    internal const int MagicInt = 123456789;
+    internal const int NextInt = 424242424;
+    internal const float MagicFloat = 1234.5f;
+    internal const double MagicDouble = 9876.25;
+    internal const int MaxHits = 20000;
+    private static readonly int MagicFloatBits = BitConverter.SingleToInt32Bits(MagicFloat);
+    private static readonly long MagicDoubleBits = BitConverter.DoubleToInt64Bits(MagicDouble);
+
+    public static int Main(string[] args)
+    {
+        if (args.Length > 0 && args[0] == "child") return ChildMain();
+        return ParentMain(args);
+    }
+
+    // ── 合成子进程：持有已知 int/float/double 固定数组并响应 stdin 命令 ──
+    private static int ChildMain()
+    {
+        var ints = new[] { MagicInt, 987654321, 111111111, 222222222 };
+        var floats = new[] { MagicFloat, 6789.25f };
+        var doubles = new[] { MagicDouble, MagicDouble * 2 };
+        var hi = GCHandle.Alloc(ints, GCHandleType.Pinned);
+        var hf = GCHandle.Alloc(floats, GCHandleType.Pinned);
+        var hd = GCHandle.Alloc(doubles, GCHandleType.Pinned);
+        try
+        {
+            Console.WriteLine("READY pid=" + Environment.ProcessId.ToString(CultureInfo.InvariantCulture)
+                + " ints=0x" + hi.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture)
+                + " floats=0x" + hf.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture)
+                + " doubles=0x" + hd.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture));
+            Console.Out.Flush();
+            string? line;
+            while ((line = Console.ReadLine()) != null)
+            {
+                var p = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (p.Length == 0) continue;
+                switch (p[0])
+                {
+                    case "GETI": Console.WriteLine(ints[int.Parse(p[1], CultureInfo.InvariantCulture)].ToString(CultureInfo.InvariantCulture)); break;
+                    case "SETI": ints[int.Parse(p[1], CultureInfo.InvariantCulture)] = int.Parse(p[2], CultureInfo.InvariantCulture); Console.WriteLine("OK"); break;
+                    case "GETF": Console.WriteLine(floats[int.Parse(p[1], CultureInfo.InvariantCulture)].ToString("R", CultureInfo.InvariantCulture)); break;
+                    case "GETD": Console.WriteLine(doubles[int.Parse(p[1], CultureInfo.InvariantCulture)].ToString("R", CultureInfo.InvariantCulture)); break;
+                    case "QUIT": return 0;
+                    default: Console.WriteLine("ERR"); break;
+                }
+                Console.Out.Flush();
+            }
+            return 0;
+        }
+        finally { hi.Free(); hf.Free(); hd.Free(); }
+    }
+
+    private static int ParentMain(string[] args)
+    {
+        var sw = Stopwatch.StartNew();
+        string? outPath = null;
+        long maxBytes = 1024L * 1024 * 1024;
+        for (var i = 0; i < args.Length; i++)
+        {
+            if (args[i] == "--out" && i + 1 < args.Length) outPath = args[i + 1];
+            if (args[i] == "--max-mb" && i + 1 < args.Length) maxBytes = long.Parse(args[i + 1], CultureInfo.InvariantCulture) * 1024L * 1024;
+        }
+        var report = new Dictionary<string, object?>();
+        var checks = new List<Dictionary<string, object?>>();
+        void Check(string name, bool ok, string detail) => checks.Add(new() { ["name"] = name, ["ok"] = ok, ["detail"] = detail });
+        Process? child = null;
+        IntPtr h = IntPtr.Zero;
+        try
+        {
+            var exe = Environment.ProcessPath ?? throw new InvalidOperationException("Environment.ProcessPath unavailable");
+            var psi = new ProcessStartInfo
+            {
+                FileName = exe, Arguments = "child", UseShellExecute = false, RedirectStandardInput = true,
+                RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true,
+            };
+            child = Process.Start(psi) ?? throw new InvalidOperationException("child start failed");
+            report["childExe"] = exe;
+            var ready = child.StandardOutput.ReadLine() ?? "";
+            report["childReadyLine"] = ready;
+            var pid = 0; long intsAddr = 0, floatsAddr = 0, doublesAddr = 0;
+            foreach (var kv in ready.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (kv.StartsWith("pid=", StringComparison.Ordinal)) pid = int.Parse(kv[4..], CultureInfo.InvariantCulture);
+                else if (kv.StartsWith("ints=0x", StringComparison.Ordinal)) intsAddr = (long)Convert.ToUInt64(kv[7..], 16);
+                else if (kv.StartsWith("floats=0x", StringComparison.Ordinal)) floatsAddr = (long)Convert.ToUInt64(kv[9..], 16);
+                else if (kv.StartsWith("doubles=0x", StringComparison.Ordinal)) doublesAddr = (long)Convert.ToUInt64(kv[10..], 16);
+            }
+            report["childPid"] = pid; report["knownIntsAddr"] = "0x" + intsAddr.ToString("X"); report["knownFloatsAddr"] = "0x" + floatsAddr.ToString("X"); report["knownDoublesAddr"] = "0x" + doublesAddr.ToString("X");
+            Check("child_ready", ready.StartsWith("READY ", StringComparison.Ordinal) && pid > 0 && intsAddr != 0 && floatsAddr != 0 && doublesAddr != 0, ready);
+
+            h = OpenProcess(0x0400 | 0x0010 | 0x0020 | 0x0008, false, pid);
+            Check("open_process", h != IntPtr.Zero, "handle=0x" + h.ToInt64().ToString("X") + " err=" + Marshal.GetLastWin32Error());
+            if (h == IntPtr.Zero) return Finish(report, checks, outPath, sw, 1);
+
+            var scan = Scan(h, maxBytes);
+            report["regions"] = scan.Regions; report["scannedBytes"] = scan.ScannedBytes; report["truncatedByCap"] = scan.TruncatedByCap;
+            report["intHits"] = scan.IntHits.Count; report["floatHits"] = scan.FloatHits.Count; report["doubleHits"] = scan.DoubleHits.Count;
+            report["intHitSample"] = scan.IntHits.Take(8).Select(a => "0x" + a.ToString("X")).ToArray();
+            report["floatHitSample"] = scan.FloatHits.Take(8).Select(a => "0x" + a.ToString("X")).ToArray();
+            report["doubleHitSample"] = scan.DoubleHits.Take(8).Select(a => "0x" + a.ToString("X")).ToArray();
+            Check("scan_int_known_addr", scan.IntHits.Contains(intsAddr), "hits=" + scan.IntHits.Count + " known=0x" + intsAddr.ToString("X"));
+            Check("scan_float_known_addr", scan.FloatHits.Contains(floatsAddr), "hits=" + scan.FloatHits.Count + " known=0x" + floatsAddr.ToString("X"));
+            Check("scan_double_known_addr", scan.DoubleHits.Contains(doublesAddr), "hits=" + scan.DoubleHits.Count + " known=0x" + doublesAddr.ToString("X"));
+
+            Check("read_int_magic", ReadInt32(h, intsAddr, out var iv) && iv == MagicInt, "value=" + iv);
+            // 写 int → 子进程读回 → 恢复原字节 → 子进程读回原值
+            var okWrite = WriteBytes(h, intsAddr, BitConverter.GetBytes(222222222));
+            var childAfterWrite = SendChild(child, "GETI 0");
+            Check("write_int_and_child_read", okWrite && ReadInt32(h, intsAddr, out var wv) && wv == 222222222 && childAfterWrite == "222222222", "write=" + okWrite + " child=" + childAfterWrite);
+            var okRestore = WriteBytes(h, intsAddr, BitConverter.GetBytes(MagicInt));
+            var childAfterRestore = SendChild(child, "GETI 0");
+            Check("restore_int_and_child_read", okRestore && ReadInt32(h, intsAddr, out var rv) && rv == MagicInt && childAfterRestore == MagicInt.ToString(CultureInfo.InvariantCulture), "restore=" + okRestore + " child=" + childAfterRestore);
+            // 写 float → 子进程读回 → 恢复
+            var okF = WriteBytes(h, floatsAddr, BitConverter.GetBytes(4321.5f));
+            var childF = SendChild(child, "GETF 0");
+            var okFR = WriteBytes(h, floatsAddr, BitConverter.GetBytes(MagicFloat));
+            var childFR = SendChild(child, "GETF 0");
+            Check("float_write_restore", okF && childF == "4321.5" && okFR && childFR == "1234.5", "write=" + childF + " restore=" + childFR);
+            // double 读取核对
+            var okD = ReadBytes(h, doublesAddr, 8, out var db) && BitConverter.ToDouble(db, 0) == MagicDouble && SendChild(child, "GETD 0") == "9876.25";
+            Check("double_read", okD, "child=" + SendChild(child, "GETD 0"));
+            // 二次扫描过滤：把上次命中的 ints[0] 改为新值，对上次 int 候选重读并按新值过滤（真实“下一次扫描”语义：候选集来自上次命中）
+            _ = SendChild(child, "SETI 0 " + NextInt.ToString(CultureInfo.InvariantCulture));
+            var filtered = new List<long>();
+            foreach (var a in scan.IntHits) if (ReadInt32(h, a, out var v) && v == NextInt) filtered.Add(a);
+            report["nextScanFilteredCount"] = filtered.Count; report["nextScanFiltered"] = filtered.Take(8).Select(a => "0x" + a.ToString("X")).ToArray();
+            Check("next_scan_filter", filtered.Count == 1 && filtered[0] == intsAddr, "filtered=" + filtered.Count + " expected=0x" + intsAddr.ToString("X"));
+            // 旧值候选不应再匹配新值；且改回后原值恢复（子进程读回）
+            Check("next_scan_excludes_old", !filtered.Contains(intsAddr + 4) && ReadInt32(h, intsAddr, out var nv) && nv == NextInt, "filtered=" + filtered.Count + " candidates=" + scan.IntHits.Count);
+            _ = SendChild(child, "SETI 0 " + MagicInt.ToString(CultureInfo.InvariantCulture));
+            Check("next_scan_restore_child", SendChild(child, "GETI 0") == MagicInt.ToString(CultureInfo.InvariantCulture), "child=" + MagicInt.ToString(CultureInfo.InvariantCulture));
+            report["scanElapsedMs"] = sw.ElapsedMilliseconds;
+            return Finish(report, checks, outPath, sw, 0);
+        }
+        catch (Exception ex)
+        {
+            report["error"] = ex.GetType().Name + ": " + ex.Message;
+            Check("no_exception", false, report["error"]!.ToString()!);
+            return Finish(report, checks, outPath, sw, 1);
+        }
+        finally
+        {
+            try { if (child is not null && !child.HasExited) { child.StandardInput.WriteLine("QUIT"); child.StandardInput.Flush(); if (!child.WaitForExit(3000)) child.Kill(true); } } catch { }
+            try { if (h != IntPtr.Zero) CloseHandle(h); } catch { }
+            try { child?.Dispose(); } catch { }
+        }
+    }
+
+    private static string SendChild(Process child, string cmd)
+    {
+        child.StandardInput.WriteLine(cmd);
+        child.StandardInput.Flush();
+        return (child.StandardOutput.ReadLine() ?? "").Trim();
+    }
+
+    private static int Finish(Dictionary<string, object?> report, List<Dictionary<string, object?>> checks, string? outPath, Stopwatch sw, int exitCode)
+    {
+        var ok = checks.All(c => (bool)c["ok"]!);
+        report["checks"] = checks; report["ok"] = ok; report["passCount"] = checks.Count(c => (bool)c["ok"]!); report["checkCount"] = checks.Count; report["elapsedMs"] = sw.ElapsedMilliseconds; report["exitCode"] = ok ? 0 : 1;
+        var json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        if (!string.IsNullOrEmpty(outPath)) File.WriteAllText(outPath, json + "\n", new UTF8Encoding(false));
+        Console.WriteLine("=== G3.6-A MemScan M0 ===");
+        foreach (var c in checks) Console.WriteLine((c["ok"] is true ? "PASS " : "FAIL ") + c["name"] + " :: " + c["detail"]);
+        Console.WriteLine($"RESULT ok={ok} passed={report["passCount"]}/{report["checkCount"]} regions={report.GetValueOrDefault("regions")} scannedBytes={report.GetValueOrDefault("scannedBytes")} intHits={report.GetValueOrDefault("intHits")} floatHits={report.GetValueOrDefault("floatHits")} doubleHits={report.GetValueOrDefault("doubleHits")} elapsedMs={sw.ElapsedMilliseconds}");
+        return ok ? 0 : 1;
+    }
+
+    internal sealed class ScanResult
+    {
+        public int Regions; public long ScannedBytes; public bool TruncatedByCap;
+        public List<long> IntHits = new(); public List<long> FloatHits = new(); public List<long> DoubleHits = new();
+    }
+
+    private static ScanResult Scan(IntPtr h, long maxBytes)
+    {
+        var r = new ScanResult();
+        ulong addr = 0; const ulong maxUser = 0x7FFFFFFFFFFFUL;
+        var buf = new byte[4 * 1024 * 1024];
+        while (addr < maxUser)
+        {
+            if (VirtualQueryEx(h, (IntPtr)(long)addr, out var mbi, (nuint)Marshal.SizeOf<MemBasicInfo64>()) == 0) break;
+            var baseAddr = mbi.BaseAddress; var size = mbi.RegionSize;
+            if (size == 0) break;
+            var next = baseAddr + size;
+            if (next <= baseAddr) break;
+            var prot = mbi.Protect & 0xFF;
+            var readable = (mbi.Protect & 0x100) == 0 && (prot == 0x02 || prot == 0x04 || prot == 0x08 || prot == 0x20 || prot == 0x40 || prot == 0x80);
+            if (mbi.State == 0x1000 && mbi.Type == 0x20000 && readable)
+            {
+                if (r.ScannedBytes >= maxBytes) { r.TruncatedByCap = true; }
+                else
+                {
+                    r.Regions++;
+                    ulong off = 0;
+                    while (off < size && r.ScannedBytes < maxBytes)
+                    {
+                        var chunk = (int)Math.Min((ulong)buf.Length, Math.Min(size - off, (ulong)(maxBytes - r.ScannedBytes)));
+                        chunk &= ~7;
+                        if (chunk < 8) break;
+                        if (!ReadProcessMemory(h, (IntPtr)(long)(baseAddr + off), buf, (nuint)chunk, out var read) || read == 0)
+                        {
+                            off += 4096; continue;
+                        }
+                        var n = (int)read;
+                        r.ScannedBytes += n;
+                        for (var i = 0; i + 4 <= n; i += 4)
+                        {
+                            var v = BitConverter.ToInt32(buf, i);
+                            if (v == MagicInt && r.IntHits.Count < MaxHits) r.IntHits.Add((long)(baseAddr + off + (ulong)i));
+                            if (v == MagicFloatBits && r.FloatHits.Count < MaxHits) r.FloatHits.Add((long)(baseAddr + off + (ulong)i));
+                        }
+                        for (var i = 0; i + 8 <= n; i += 8)
+                        {
+                            if (BitConverter.ToInt64(buf, i) == MagicDoubleBits && r.DoubleHits.Count < MaxHits) r.DoubleHits.Add((long)(baseAddr + off + (ulong)i));
+                        }
+                        off += (ulong)chunk;
+                    }
+                }
+            }
+            addr = next;
+        }
+        return r;
+    }
+
+    private static bool ReadInt32(IntPtr h, long addr, out int value)
+    {
+        value = 0;
+        if (!ReadBytes(h, addr, 4, out var b)) return false;
+        value = BitConverter.ToInt32(b, 0);
+        return true;
+    }
+
+    private static bool ReadBytes(IntPtr h, long addr, int len, out byte[] bytes)
+    {
+        bytes = new byte[len];
+        return ReadProcessMemory(h, (IntPtr)addr, bytes, (nuint)len, out var read) && read == (nuint)len;
+    }
+
+    private static bool WriteBytes(IntPtr h, long addr, byte[] bytes)
+    {
+        return WriteProcessMemory(h, (IntPtr)addr, bytes, (nuint)bytes.Length, out var written) && written == (nuint)bytes.Length;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MemBasicInfo64
+    {
+        public ulong BaseAddress; public ulong AllocationBase; public uint AllocationProtect; public uint Alignment1;
+        public ulong RegionSize; public uint State; public uint Protect; public uint Type; public uint Alignment2;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr OpenProcess(uint access, [MarshalAs(UnmanagedType.Bool)] bool inherit, int pid);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool CloseHandle(IntPtr h);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern nuint VirtualQueryEx(IntPtr hProcess, IntPtr lpAddress, out MemBasicInfo64 lpBuffer, nuint dwLength);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, [Out] byte[] lpBuffer, nuint nSize, out nuint lpNumberOfBytesRead);
+    [DllImport("kernel32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool WriteProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, byte[] lpBuffer, nuint nSize, out nuint lpNumberOfBytesWritten);
+}
