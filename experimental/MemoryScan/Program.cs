@@ -224,13 +224,47 @@ internal static class Program
                 Check("m1_freeze_covers_child_write", frozen == "777777", "child read during freeze=" + frozen);
                 Check("m1_freeze_stops", afterStop == "765432", "child read after freeze stop=" + afterStop);
             }
+            // ── M2 余项：全进程范围化未知初值（带候选/字节上限）、只读句柄写拒绝、退出后恢复失败安全 ──
+            // 1) 全进程范围化未知初值：范围 [123456000,123457000]（含 MagicInt 123456789），候选上限 5000
+            var fr = ScanRangeInts(h, 123456000, 123457000, 5000, 256L * 1024 * 1024);
+            var frKnown = fr.Candidates.Any(c => c.addr == intsAddr && c.value == MagicInt);
+            report["m2FullRangeCandidates"] = fr.Candidates.Count; report["m2FullRangeRegions"] = fr.Regions; report["m2FullRangeScannedBytes"] = fr.ScannedBytes; report["m2FullRangeTruncated"] = fr.Truncated;
+            Check("m2_full_process_unknown_range", frKnown && fr.Candidates.Count >= 1, "candidates=" + fr.Candidates.Count + " known=0x" + intsAddr.ToString("X") + " regions=" + fr.Regions + " scanned=" + fr.ScannedBytes);
+            // 2) 子进程改 ints[0] 123456789→123456790（仍在范围内），对上次候选做 changed 过滤
+            _ = SendChild(child, "SETI 0 123456790");
+            var frChanged = new List<long>();
+            foreach (var (addr, oldVal) in fr.Candidates) if (ReadInt32(h, addr, out var now2) && now2 != oldVal) frChanged.Add(addr);
+            var frChangedHas = frChanged.Contains(intsAddr);
+            _ = SendChild(child, "SETI 0 " + MagicInt.ToString(CultureInfo.InvariantCulture));
+            report["m2FullRangeChanged"] = frChanged.Count;
+            Check("m2_full_process_unknown_filter_changed", frChangedHas, "changed=" + frChanged.Count + " knownIncluded=" + frChangedHas);
+            // 3) 候选上限：宽范围 [1,2000000000] cap=1000 → 恰 1000 个且 truncated=true
+            var capped = ScanRangeInts(h, 1, 2000000000, 1000, 256L * 1024 * 1024);
+            report["m2CappedCount"] = capped.Candidates.Count; report["m2CappedTruncated"] = capped.Truncated;
+            Check("m2_full_process_candidate_cap", capped.Candidates.Count == 1000 && capped.Truncated, "candidates=" + capped.Candidates.Count + " truncated=" + capped.Truncated);
+            // 4) 字节预算：1MB 上限扫描 → scannedBytes<=1MB 且 truncated=true
+            var capScan = Scan(h, 1L * 1024 * 1024);
+            report["m2CappedScanBytes"] = capScan.ScannedBytes; report["m2CappedScanTruncated"] = capScan.TruncatedByCap;
+            Check("m2_scan_byte_budget", capScan.ScannedBytes <= 1L * 1024 * 1024 && capScan.TruncatedByCap, "scanned=" + capScan.ScannedBytes + " truncated=" + capScan.TruncatedByCap);
+            // 5) 只读句柄：读成功、写被拒（返回 false，不抛异常）
+            var hRo = OpenProcess(0x0400 | 0x0010, false, pid);
+            var roRead = hRo != IntPtr.Zero && ReadInt32(hRo, intsAddr, out var roVal) && roVal == MagicInt;
+            var roWrite = hRo != IntPtr.Zero && WriteBytes(hRo, intsAddr, BitConverter.GetBytes(1));
+            if (hRo != IntPtr.Zero) CloseHandle(hRo);
+            report["m2ReadOnlyHandle"] = "0x" + hRo.ToInt64().ToString("X"); report["m2ReadOnlyReadOk"] = roRead; report["m2ReadOnlyWriteOk"] = roWrite;
+            Check("m2_readonly_handle_write_denied", hRo != IntPtr.Zero && roRead && !roWrite, "handle=0x" + hRo.ToInt64().ToString("X") + " read=" + roRead + " write=" + roWrite);
             report["scanElapsedMs"] = sw.ElapsedMilliseconds;
-            // 5) 子进程退出后的安全失败（不崩溃/不抛异常）：强制结束子进程后读/写应返回 false
+            // 6) 子进程退出后的安全失败（不崩溃/不抛异常）：强制结束子进程后读/写应返回 false
             try { child.Kill(true); child.WaitForExit(3000); } catch { }
             var readAfterExit = ReadBytes(h, intsAddr, 4, out _);
             var writeAfterExit = WriteBytes(h, intsAddr, BitConverter.GetBytes(1));
             report["m1ReadAfterChildExit"] = readAfterExit; report["m1WriteAfterChildExit"] = writeAfterExit;
             Check("m1_safe_fail_after_child_exit", !readAfterExit && !writeAfterExit, "read=" + readAfterExit + " write=" + writeAfterExit);
+            // 7) 子进程退出后尝试用写日志恢复原始字节：全部失败、无异常
+            var restoredAfterExit = 0;
+            for (var i = journal.Count - 1; i >= 0; i--) if (WriteBytes(h, journal[i].addr, journal[i].original)) restoredAfterExit++;
+            report["m2RestoreAfterChildExit"] = restoredAfterExit;
+            Check("m2_restore_after_child_exit_fails_safely", restoredAfterExit == 0, "restored=" + restoredAfterExit + " entries=" + journal.Count);
             return Finish(report, checks, outPath, sw, 0);
         }
         catch (Exception ex)
@@ -260,7 +294,7 @@ internal static class Program
         report["checks"] = checks; report["ok"] = ok; report["passCount"] = checks.Count(c => (bool)c["ok"]!); report["checkCount"] = checks.Count; report["elapsedMs"] = sw.ElapsedMilliseconds; report["exitCode"] = ok ? 0 : 1;
         var json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
         if (!string.IsNullOrEmpty(outPath)) File.WriteAllText(outPath, json + "\n", new UTF8Encoding(false));
-        Console.WriteLine("=== G3.6-A MemScan M0 ===");
+        Console.WriteLine("=== G3.6-A MemScan M0+M1+M2 ===");
         foreach (var c in checks) Console.WriteLine((c["ok"] is true ? "PASS " : "FAIL ") + c["name"] + " :: " + c["detail"]);
         Console.WriteLine($"RESULT ok={ok} passed={report["passCount"]}/{report["checkCount"]} regions={report.GetValueOrDefault("regions")} scannedBytes={report.GetValueOrDefault("scannedBytes")} intHits={report.GetValueOrDefault("intHits")} floatHits={report.GetValueOrDefault("floatHits")} doubleHits={report.GetValueOrDefault("doubleHits")} elapsedMs={sw.ElapsedMilliseconds}");
         return ok ? 0 : 1;
@@ -270,6 +304,60 @@ internal static class Program
     {
         public int Regions; public long ScannedBytes; public bool TruncatedByCap;
         public List<long> IntHits = new(); public List<long> FloatHits = new(); public List<long> DoubleHits = new();
+    }
+
+    internal sealed class RangeScan
+    {
+        public int Regions; public long ScannedBytes; public bool Truncated; public List<(long addr, int value)> Candidates = new();
+    }
+
+    /// <summary>M2：全进程范围化未知初值候选（int32 in [minV,maxV]，MEM_PRIVATE+MEM_IMAGE 可读非 GUARD；候选/字节上限；Truncated=达到任一上限）。</summary>
+    private static RangeScan ScanRangeInts(IntPtr h, int minV, int maxV, int maxCandidates, long maxBytes)
+    {
+        var r = new RangeScan();
+        ulong addr = 0; const ulong maxUser = 0x7FFFFFFFFFFFUL;
+        var buf = new byte[4 * 1024 * 1024];
+        var stop = false;
+        while (addr < maxUser && !stop)
+        {
+            if (VirtualQueryEx(h, (IntPtr)(long)addr, out var mbi, (nuint)Marshal.SizeOf<MemBasicInfo64>()) == 0) break;
+            var baseAddr = mbi.BaseAddress; var size = mbi.RegionSize;
+            if (size == 0) break;
+            var next = baseAddr + size;
+            if (next <= baseAddr) break;
+            var prot = mbi.Protect & 0xFF;
+            var readable = (mbi.Protect & 0x100) == 0 && (prot == 0x02 || prot == 0x04 || prot == 0x08 || prot == 0x20 || prot == 0x40 || prot == 0x80);
+            if (mbi.State == 0x1000 && (mbi.Type == 0x20000 || mbi.Type == 0x1000000) && readable)
+            {
+                if (r.ScannedBytes >= maxBytes) { r.Truncated = true; stop = true; break; }
+                r.Regions++;
+                ulong off = 0;
+                while (off < size && r.ScannedBytes < maxBytes && !stop)
+                {
+                    var chunk = (int)Math.Min((ulong)buf.Length, Math.Min(size - off, (ulong)(maxBytes - r.ScannedBytes)));
+                    chunk &= ~7;
+                    if (chunk < 8) break;
+                    if (!ReadProcessMemory(h, (IntPtr)(long)(baseAddr + off), buf, (nuint)chunk, out var read) || read == 0)
+                    {
+                        off += 4096; continue;
+                    }
+                    var n = (int)read;
+                    r.ScannedBytes += n;
+                    for (var i = 0; i + 4 <= n; i += 4)
+                    {
+                        var v = BitConverter.ToInt32(buf, i);
+                        if (v >= minV && v <= maxV)
+                        {
+                            r.Candidates.Add(((long)(baseAddr + off + (ulong)i), v));
+                            if (r.Candidates.Count >= maxCandidates) { r.Truncated = true; stop = true; break; }
+                        }
+                    }
+                    off += (ulong)chunk;
+                }
+            }
+            addr = next;
+        }
+        return r;
     }
 
     private static ScanResult Scan(IntPtr h, long maxBytes)
