@@ -35,15 +35,20 @@ internal static class Program
         var ints = new[] { MagicInt, 987654321, 111111111, 222222222 };
         var floats = new[] { MagicFloat, 6789.25f };
         var doubles = new[] { MagicDouble, MagicDouble * 2 };
+        // M1：64 个 int32 的“未知初值”区域（1000,1002,...,1126），用于未知值/变化/不变/增加/减少过滤与冻结测试
+        var region = Enumerable.Range(0, 64).Select(i => 1000 + i * 2).ToArray();
         var hi = GCHandle.Alloc(ints, GCHandleType.Pinned);
         var hf = GCHandle.Alloc(floats, GCHandleType.Pinned);
         var hd = GCHandle.Alloc(doubles, GCHandleType.Pinned);
+        var hr = GCHandle.Alloc(region, GCHandleType.Pinned);
         try
         {
             Console.WriteLine("READY pid=" + Environment.ProcessId.ToString(CultureInfo.InvariantCulture)
                 + " ints=0x" + hi.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture)
                 + " floats=0x" + hf.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture)
-                + " doubles=0x" + hd.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture));
+                + " doubles=0x" + hd.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture)
+                + " region=0x" + hr.AddrOfPinnedObject().ToInt64().ToString("X", CultureInfo.InvariantCulture)
+                + " regionBytes=" + (region.Length * 4).ToString(CultureInfo.InvariantCulture));
             Console.Out.Flush();
             string? line;
             while ((line = Console.ReadLine()) != null)
@@ -56,6 +61,11 @@ internal static class Program
                     case "SETI": ints[int.Parse(p[1], CultureInfo.InvariantCulture)] = int.Parse(p[2], CultureInfo.InvariantCulture); Console.WriteLine("OK"); break;
                     case "GETF": Console.WriteLine(floats[int.Parse(p[1], CultureInfo.InvariantCulture)].ToString("R", CultureInfo.InvariantCulture)); break;
                     case "GETD": Console.WriteLine(doubles[int.Parse(p[1], CultureInfo.InvariantCulture)].ToString("R", CultureInfo.InvariantCulture)); break;
+                    case "GETR": Console.WriteLine(region[int.Parse(p[1], CultureInfo.InvariantCulture)].ToString(CultureInfo.InvariantCulture)); break;
+                    case "SETR": region[int.Parse(p[1], CultureInfo.InvariantCulture)] = int.Parse(p[2], CultureInfo.InvariantCulture); Console.WriteLine("OK"); break;
+                    case "MUTATE":
+                        region[0] += 5; region[1] -= 3; region[3] += 7; // 3 changed: [0]增 [1]减 [3]增，其余不变
+                        Console.WriteLine("OK"); break;
                     case "QUIT": return 0;
                     default: Console.WriteLine("ERR"); break;
                 }
@@ -63,7 +73,7 @@ internal static class Program
             }
             return 0;
         }
-        finally { hi.Free(); hf.Free(); hd.Free(); }
+        finally { hi.Free(); hf.Free(); hd.Free(); hr.Free(); }
     }
 
     private static int ParentMain(string[] args)
@@ -93,13 +103,15 @@ internal static class Program
             report["childExe"] = exe;
             var ready = child.StandardOutput.ReadLine() ?? "";
             report["childReadyLine"] = ready;
-            var pid = 0; long intsAddr = 0, floatsAddr = 0, doublesAddr = 0;
+            var pid = 0; long intsAddr = 0, floatsAddr = 0, doublesAddr = 0, regionAddr = 0; var regionBytes = 0;
             foreach (var kv in ready.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
                 if (kv.StartsWith("pid=", StringComparison.Ordinal)) pid = int.Parse(kv[4..], CultureInfo.InvariantCulture);
                 else if (kv.StartsWith("ints=0x", StringComparison.Ordinal)) intsAddr = (long)Convert.ToUInt64(kv[7..], 16);
                 else if (kv.StartsWith("floats=0x", StringComparison.Ordinal)) floatsAddr = (long)Convert.ToUInt64(kv[9..], 16);
                 else if (kv.StartsWith("doubles=0x", StringComparison.Ordinal)) doublesAddr = (long)Convert.ToUInt64(kv[10..], 16);
+                else if (kv.StartsWith("region=0x", StringComparison.Ordinal)) regionAddr = (long)Convert.ToUInt64(kv[9..], 16);
+                else if (kv.StartsWith("regionBytes=", StringComparison.Ordinal)) regionBytes = int.Parse(kv[12..], CultureInfo.InvariantCulture);
             }
             report["childPid"] = pid; report["knownIntsAddr"] = "0x" + intsAddr.ToString("X"); report["knownFloatsAddr"] = "0x" + floatsAddr.ToString("X"); report["knownDoublesAddr"] = "0x" + doublesAddr.ToString("X");
             Check("child_ready", ready.StartsWith("READY ", StringComparison.Ordinal) && pid > 0 && intsAddr != 0 && floatsAddr != 0 && doublesAddr != 0, ready);
@@ -145,7 +157,76 @@ internal static class Program
             Check("next_scan_excludes_old", !filtered.Contains(intsAddr + 4) && ReadInt32(h, intsAddr, out var nv) && nv == NextInt, "filtered=" + filtered.Count + " candidates=" + scan.IntHits.Count);
             _ = SendChild(child, "SETI 0 " + MagicInt.ToString(CultureInfo.InvariantCulture));
             Check("next_scan_restore_child", SendChild(child, "GETI 0") == MagicInt.ToString(CultureInfo.InvariantCulture), "child=" + MagicInt.ToString(CultureInfo.InvariantCulture));
+
+            // ── M1：未知初值快照/过滤、写日志与全部恢复、冻结/解冻、子进程退出后的安全失败 ──
+            var regionOk = regionAddr != 0 && regionBytes == 256;
+            Check("m1_region_ready", regionOk, "region=0x" + regionAddr.ToString("X") + " bytes=" + regionBytes);
+            // 1) 初始快照（未知初值）：范围内 64 个 int32 全部作为候选
+            var snap = new List<(long addr, int value)>();
+            if (regionOk && ReadBytes(h, regionAddr, regionBytes, out var rbytes))
+                for (var i = 0; i + 4 <= rbytes.Length; i += 4) snap.Add((regionAddr + i, BitConverter.ToInt32(rbytes, i)));
+            report["m1InitialCandidates"] = snap.Count;
+            Check("m1_unknown_initial_snapshot", snap.Count == 64 && snap[0].value == 1000 && snap[63].value == 1126, "candidates=" + snap.Count);
+            // 2) 子进程改 3 个值（[0]+5、[1]-3、[3]+7）→ changed / unchanged / increased / decreased
+            Check("m1_child_mutate", SendChild(child, "MUTATE") == "OK", "MUTATE");
+            var changed = new List<long>(); var unchanged = new List<long>(); var increased = new List<long>(); var decreased = new List<long>();
+            foreach (var (addr, oldVal) in snap)
+            {
+                if (!ReadInt32(h, addr, out var now)) continue;
+                if (now != oldVal) changed.Add(addr);
+                else unchanged.Add(addr);
+                if (now > oldVal) increased.Add(addr);
+                if (now < oldVal) decreased.Add(addr);
+            }
+            report["m1Changed"] = changed.Count; report["m1Unchanged"] = unchanged.Count; report["m1Increased"] = increased.Count; report["m1Decreased"] = decreased.Count;
+            Check("m1_filter_changed", changed.Count == 3 && changed.Contains(regionAddr) && changed.Contains(regionAddr + 4) && changed.Contains(regionAddr + 12), "changed=" + changed.Count);
+            Check("m1_filter_unchanged", unchanged.Count == 61 && !unchanged.Contains(regionAddr), "unchanged=" + unchanged.Count);
+            Check("m1_filter_increased", increased.Count == 2 && increased.Contains(regionAddr) && increased.Contains(regionAddr + 12), "increased=" + increased.Count);
+            Check("m1_filter_decreased", decreased.Count == 1 && decreased[0] == regionAddr + 4, "decreased=" + decreased.Count);
+            // 3) 写日志 + 全部恢复（原始字节）
+            var journal = new List<(long addr, byte[] original)>();
+            bool TrackedWrite(long addr, byte[] data)
+            {
+                if (!ReadBytes(h, addr, data.Length, out var orig)) return false;
+                journal.Add((addr, orig));
+                return WriteBytes(h, addr, data);
+            }
+            var w1 = TrackedWrite(regionAddr + 8, BitConverter.GetBytes(555555));
+            var w2 = TrackedWrite(regionAddr + 16, BitConverter.GetBytes(444444));
+            var c1 = SendChild(child, "GETR 2"); var c2 = SendChild(child, "GETR 4");
+            Check("m1_journal_write_visible", w1 && w2 && c1 == "555555" && c2 == "444444", "child[2]=" + c1 + " child[4]=" + c2);
+            var restored = 0;
+            for (var i = journal.Count - 1; i >= 0; i--) if (WriteBytes(h, journal[i].addr, journal[i].original)) restored++;
+            var c1r = SendChild(child, "GETR 2"); var c2r = SendChild(child, "GETR 4");
+            report["m1JournalEntries"] = journal.Count; report["m1Restored"] = restored;
+            Check("m1_journal_restore_all", journal.Count == 2 && restored == 2 && c1r == "1004" && c2r == "1008", "entries=" + journal.Count + " restored=" + restored + " child[2]=" + c1r + " child[4]=" + c2r);
+            // 4) 冻结/解冻：冻结线程每 50ms 写 777777；子进程改写 123456 被覆盖；停止后子进程 765432 保持
+            var freezeAddr = regionAddr + 10 * 4; // region[10] 初始 1020
+            using (var cts = new CancellationTokenSource())
+            {
+                var freezeBytes = BitConverter.GetBytes(777777);
+                var task = Task.Run(() => { while (!cts.IsCancellationRequested) { WriteProcessMemory(h, (IntPtr)freezeAddr, freezeBytes, 4, out _); Thread.Sleep(50); } });
+                Thread.Sleep(150);
+                _ = SendChild(child, "SETR 10 123456");
+                Thread.Sleep(350);
+                var frozen = SendChild(child, "GETR 10");
+                cts.Cancel();
+                try { task.Wait(2000); } catch { }
+                _ = SendChild(child, "SETR 10 765432");
+                Thread.Sleep(300);
+                var afterStop = SendChild(child, "GETR 10");
+                _ = SendChild(child, "SETR 10 1020");
+                report["m1FreezeValue"] = frozen; report["m1FreezeAfterStop"] = afterStop;
+                Check("m1_freeze_covers_child_write", frozen == "777777", "child read during freeze=" + frozen);
+                Check("m1_freeze_stops", afterStop == "765432", "child read after freeze stop=" + afterStop);
+            }
             report["scanElapsedMs"] = sw.ElapsedMilliseconds;
+            // 5) 子进程退出后的安全失败（不崩溃/不抛异常）：强制结束子进程后读/写应返回 false
+            try { child.Kill(true); child.WaitForExit(3000); } catch { }
+            var readAfterExit = ReadBytes(h, intsAddr, 4, out _);
+            var writeAfterExit = WriteBytes(h, intsAddr, BitConverter.GetBytes(1));
+            report["m1ReadAfterChildExit"] = readAfterExit; report["m1WriteAfterChildExit"] = writeAfterExit;
+            Check("m1_safe_fail_after_child_exit", !readAfterExit && !writeAfterExit, "read=" + readAfterExit + " write=" + writeAfterExit);
             return Finish(report, checks, outPath, sw, 0);
         }
         catch (Exception ex)
