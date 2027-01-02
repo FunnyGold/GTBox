@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace GTBox.Core.Memory;
 
-/// <summary>G3.6-A 产品首切片（1.89.21）：实验性内存扫描门禁（仅单机离线自有进程；禁止联机/竞技/反作弊/DRM）。</summary>
+/// <summary>G3.6-A 实验性内存扫描门禁（1.89.21 起；仅单机离线自有进程；禁止联机/竞技/反作弊/DRM）。</summary>
 public static class MemoryScanGate
 {
     public const string EnvName = "GTBOX_MEMSCAN_EXPERIMENTAL";
@@ -12,6 +12,8 @@ public static class MemoryScanGate
 }
 
 public sealed record MemoryScanCandidate(long Address, int Value);
+public sealed record MemoryScanFloatCandidate(long Address, float Value);
+public sealed record MemoryScanDoubleCandidate(long Address, double Value);
 
 public sealed class MemoryScanStats
 {
@@ -22,9 +24,9 @@ public sealed class MemoryScanStats
 }
 
 /// <summary>
-/// G3.6-A：Win32 跨进程内存扫描/读写会话（自有合成 x64/x86 机制已在 experimental/MemoryScan 验证 31/31）。
-/// 仅扫描 MEM_PRIVATE+MEM_IMAGE 可读非 GUARD 区域、4 字节对齐 int32；候选/字节上限与截断标记；默认只读句柄，写需显式 write=true + VM_WRITE/VM_OPERATION。
-/// 身份（PID+启动时间 UTC ticks+可读时的映像路径）用于写日志恢复前的归属校验，避免 PID 复用误写。
+/// G3.6-A：Win32 跨进程内存扫描/读写会话（自有合成 x64/x86 机制已在 experimental/MemoryScan 与 H CLI 验证）。
+/// 仅扫描 MEM_PRIVATE+MEM_IMAGE 可读非 GUARD 区域；int32 范围 / float32 精确位模式 / float64 精确位模式；候选/字节上限与截断标记；
+/// 默认只读句柄，写需显式 write=true + VM_WRITE/VM_OPERATION。身份（PID+启动时间 UTC ticks+可读时的映像路径）用于写日志恢复前的归属校验，避免 PID 复用误写。
 /// </summary>
 public sealed class Win32MemorySession : IDisposable
 {
@@ -70,7 +72,83 @@ public sealed class Win32MemorySession : IDisposable
     /// <summary>扫描全部合格区域中的 int32（含端点）；maxCandidates≤0 时取默认/上限；达到候选或字节预算即停并置对应 Truncated。</summary>
     public List<MemoryScanCandidate> ScanIntRange(int minValue, int maxValue, int maxCandidates, long maxBytes, MemoryScanStats stats)
     {
-        var r = new List<MemoryScanCandidate>();
+        var hits = ScanMatches(4, maxCandidates, maxBytes, stats, (buf, i) =>
+        {
+            var v = BitConverter.ToInt32(buf, i);
+            return v >= minValue && v <= maxValue ? (long?)v : null;
+        });
+        return hits.Select(h => new MemoryScanCandidate(h.Address, (int)h.Value)).ToList();
+    }
+
+    /// <summary>float32 精确位模式扫描（4 字节对齐；按 IEEE-754 位模式匹配，不受 -0/+0/NaN 的数值比较影响；调用方应传有限值）。</summary>
+    public List<MemoryScanFloatCandidate> ScanFloatExact(float value, int maxCandidates, long maxBytes, MemoryScanStats stats)
+    {
+        var bits = BitConverter.SingleToInt32Bits(value);
+        var hits = ScanMatches(4, maxCandidates, maxBytes, stats, (buf, i) => BitConverter.ToInt32(buf, i) == bits ? (long?)bits : null);
+        return hits.Select(h => new MemoryScanFloatCandidate(h.Address, BitConverter.Int32BitsToSingle((int)h.Value))).ToList();
+    }
+
+    /// <summary>float64 精确位模式扫描（8 字节对齐；按 IEEE-754 位模式匹配）。</summary>
+    public List<MemoryScanDoubleCandidate> ScanDoubleExact(double value, int maxCandidates, long maxBytes, MemoryScanStats stats)
+    {
+        var bits = BitConverter.DoubleToInt64Bits(value);
+        var hits = ScanMatches(8, maxCandidates, maxBytes, stats, (buf, i) => BitConverter.ToInt64(buf, i) == bits ? (long?)bits : null);
+        return hits.Select(h => new MemoryScanDoubleCandidate(h.Address, BitConverter.Int64BitsToDouble(h.Value))).ToList();
+    }
+
+    public bool ReadInt32(long addr, out int value)
+    {
+        value = 0;
+        if (!ReadBytes(addr, 4, out var b)) return false;
+        value = BitConverter.ToInt32(b, 0); return true;
+    }
+
+    public bool ReadFloat32(long addr, out float value)
+    {
+        value = 0;
+        if (!ReadBytes(addr, 4, out var b)) return false;
+        value = BitConverter.ToSingle(b, 0); return true;
+    }
+
+    public bool ReadDouble64(long addr, out double value)
+    {
+        value = 0;
+        if (!ReadBytes(addr, 8, out var b)) return false;
+        value = BitConverter.ToDouble(b, 0); return true;
+    }
+
+    public bool ReadBytes(long addr, int len, out byte[] bytes)
+    {
+        bytes = new byte[len];
+        if (_disposed || _h == IntPtr.Zero || addr <= 0) return false;
+        return ReadProcessMemory(_h, (IntPtr)addr, bytes, (nuint)len, out var read) && read == (nuint)len;
+    }
+
+    public bool WriteInt32(long addr, int value) => WriteBytes(addr, BitConverter.GetBytes(value));
+    public bool WriteFloat32(long addr, float value) => WriteBytes(addr, BitConverter.GetBytes(value));
+    public bool WriteDouble64(long addr, double value) => WriteBytes(addr, BitConverter.GetBytes(value));
+
+    public bool WriteBytes(long addr, byte[] bytes)
+    {
+        if (_disposed || _h == IntPtr.Zero || !CanWrite || addr <= 0) return false;
+        return WriteProcessMemory(_h, (IntPtr)addr, bytes, (nuint)bytes.Length, out var written) && written == (nuint)bytes.Length;
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        var h = _h; _h = IntPtr.Zero;
+        if (h != IntPtr.Zero) { try { CloseHandle(h); } catch { } }
+    }
+
+    /// <summary>
+    /// 共享区域枚举：遍历 MEM_PRIVATE+MEM_IMAGE 可读非 GUARD 区域，按 stride 步进交给 extract 提取匹配项（返回载荷或 null）。
+    /// 达到候选上限 → TruncatedByCandidates；字节预算耗尽 → TruncatedByBytes。
+    /// </summary>
+    private List<(long Address, long Value)> ScanMatches(int stride, int maxCandidates, long maxBytes, MemoryScanStats stats, Func<byte[], int, long?> extract)
+    {
+        var r = new List<(long Address, long Value)>();
         if (_disposed || _h == IntPtr.Zero) return r;
         maxCandidates = Math.Clamp(maxCandidates <= 0 ? 20000 : maxCandidates, 1, 1_000_000);
         maxBytes = Math.Clamp(maxBytes <= 0 ? 256L * 1024 * 1024 : maxBytes, 1L * 1024 * 1024, 2048L * 1024 * 1024);
@@ -99,12 +177,12 @@ public sealed class Win32MemorySession : IDisposable
                     if (!ReadProcessMemory(_h, (IntPtr)(long)(baseAddr + off), buf, (nuint)chunk, out var read) || read == 0) { off += 4096; continue; }
                     var n = (int)read;
                     stats.ScannedBytes += n;
-                    for (var i = 0; i + 4 <= n; i += 4)
+                    for (var i = 0; i + stride <= n; i += stride)
                     {
-                        var v = BitConverter.ToInt32(buf, i);
-                        if (v >= minValue && v <= maxValue)
+                        var v = extract(buf, i);
+                        if (v.HasValue)
                         {
-                            r.Add(new MemoryScanCandidate((long)(baseAddr + off + (ulong)i), v));
+                            r.Add(((long)(baseAddr + off + (ulong)i), v.Value));
                             if (r.Count >= maxCandidates) { stats.TruncatedByCandidates = true; stop = true; break; }
                         }
                     }
@@ -114,36 +192,6 @@ public sealed class Win32MemorySession : IDisposable
             addr = next;
         }
         return r;
-    }
-
-    public bool ReadInt32(long addr, out int value)
-    {
-        value = 0;
-        if (!ReadBytes(addr, 4, out var b)) return false;
-        value = BitConverter.ToInt32(b, 0); return true;
-    }
-
-    public bool ReadBytes(long addr, int len, out byte[] bytes)
-    {
-        bytes = new byte[len];
-        if (_disposed || _h == IntPtr.Zero || addr <= 0) return false;
-        return ReadProcessMemory(_h, (IntPtr)addr, bytes, (nuint)len, out var read) && read == (nuint)len;
-    }
-
-    public bool WriteInt32(long addr, int value) => WriteBytes(addr, BitConverter.GetBytes(value));
-
-    public bool WriteBytes(long addr, byte[] bytes)
-    {
-        if (_disposed || _h == IntPtr.Zero || !CanWrite || addr <= 0) return false;
-        return WriteProcessMemory(_h, (IntPtr)addr, bytes, (nuint)bytes.Length, out var written) && written == (nuint)bytes.Length;
-    }
-
-    public void Dispose()
-    {
-        if (_disposed) return;
-        _disposed = true;
-        var h = _h; _h = IntPtr.Zero;
-        if (h != IntPtr.Zero) { try { CloseHandle(h); } catch { } }
     }
 
     [StructLayout(LayoutKind.Sequential)]
