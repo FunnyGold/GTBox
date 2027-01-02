@@ -80,10 +80,12 @@ internal static class Program
     {
         var sw = Stopwatch.StartNew();
         string? outPath = null;
+        string? childExe = null;
         long maxBytes = 1024L * 1024 * 1024;
         for (var i = 0; i < args.Length; i++)
         {
             if (args[i] == "--out" && i + 1 < args.Length) outPath = args[i + 1];
+            if (args[i] == "--child" && i + 1 < args.Length) childExe = args[i + 1];
             if (args[i] == "--max-mb" && i + 1 < args.Length) maxBytes = long.Parse(args[i + 1], CultureInfo.InvariantCulture) * 1024L * 1024;
         }
         var report = new Dictionary<string, object?>();
@@ -94,13 +96,15 @@ internal static class Program
         try
         {
             var exe = Environment.ProcessPath ?? throw new InvalidOperationException("Environment.ProcessPath unavailable");
+            var launchExe = string.IsNullOrEmpty(childExe) ? exe : Path.GetFullPath(childExe);
+            var launchArgs = string.IsNullOrEmpty(childExe) ? "child" : "";
             var psi = new ProcessStartInfo
             {
-                FileName = exe, Arguments = "child", UseShellExecute = false, RedirectStandardInput = true,
+                FileName = launchExe, Arguments = launchArgs, UseShellExecute = false, RedirectStandardInput = true,
                 RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true,
             };
             child = Process.Start(psi) ?? throw new InvalidOperationException("child start failed");
-            report["childExe"] = exe;
+            report["childExe"] = launchExe; report["selfExe"] = exe;
             var ready = child.StandardOutput.ReadLine() ?? "";
             report["childReadyLine"] = ready;
             var pid = 0; long intsAddr = 0, floatsAddr = 0, doublesAddr = 0, regionAddr = 0; var regionBytes = 0;
@@ -282,7 +286,8 @@ internal static class Program
             if (next <= baseAddr) break;
             var prot = mbi.Protect & 0xFF;
             var readable = (mbi.Protect & 0x100) == 0 && (prot == 0x02 || prot == 0x04 || prot == 0x08 || prot == 0x20 || prot == 0x40 || prot == 0x80);
-            if (mbi.State == 0x1000 && mbi.Type == 0x20000 && readable)
+            // M2：同时扫描 MEM_PRIVATE(0x20000) 与 MEM_IMAGE(0x1000000) 的可读非 GUARD 区域（x86 静态数据位于模块数据段；x64 .NET 数组在 MEM_PRIVATE）
+            if (mbi.State == 0x1000 && (mbi.Type == 0x20000 || mbi.Type == 0x1000000) && readable)
             {
                 if (r.ScannedBytes >= maxBytes) { r.TruncatedByCap = true; }
                 else
