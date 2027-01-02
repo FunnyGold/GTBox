@@ -190,7 +190,7 @@ internal sealed class RgssInjectionClient : IDisposable
         }
     }
 
-    private static string ExtractProbeDll()
+    internal static string ExtractProbeDll()
     {
         using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("GTBoxRgssProbe32.dll")
                       ?? throw new InvalidOperationException("内嵌 RGSS 注入探针缺失");
@@ -215,9 +215,9 @@ internal sealed class RgssInjectionClient : IDisposable
         return path;
     }
 
-    private readonly record struct ModuleEntry(string Name, long Base);
+    internal readonly record struct ModuleEntry(string Name, long Base);
 
-    private static List<ModuleEntry> GetModules(IntPtr h)
+    internal static List<ModuleEntry> GetModules(IntPtr h)
     {
         var list = new List<ModuleEntry>();
         var mods = new IntPtr[2048];
@@ -233,7 +233,7 @@ internal sealed class RgssInjectionClient : IDisposable
         return list;
     }
 
-    private static uint PeExportRva(string filePath, string exportName)
+    internal static uint PeExportRva(string filePath, string exportName)
     {
         var b = File.ReadAllBytes(filePath);
         int eLfanew = BitConverter.ToInt32(b, 0x3C);

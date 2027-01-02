@@ -17,6 +17,7 @@ public static class RgssAudit
     public const long RotateBytes = 4 * 1024 * 1024;
     public const string Family = "rgss";
     public const string Transport = "remote-thread-hmac-sha256";
+    public const string G1Transport = "g1-named-pipe";
     private static readonly object Gate = new();
     private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = false };
 
@@ -24,14 +25,15 @@ public static class RgssAudit
 
     public static string BuildLine(string kind, string sessionId, string initiator, string? action = null,
         int? evalRc = null, string result = "ok", string? probeVersion = null, int? pid = null,
-        string? stateDigest = null, string? note = null)
+        string? stateDigest = null, string? note = null, string? transport = null, long? seq = null,
+        string? code = null, bool? ok = null)
     {
         var row = new Dictionary<string, object?>
         {
             ["tsUtc"] = DateTime.UtcNow.ToString("o"),
             ["schema"] = 1,
             ["family"] = Family,
-            ["transport"] = Transport,
+            ["transport"] = transport ?? Transport,
             ["sessionId"] = sessionId ?? "",
             ["kind"] = kind,
             ["initiator"] = initiator,
@@ -43,13 +45,18 @@ public static class RgssAudit
         if (pid.HasValue) row["pid"] = pid.Value;
         if (!string.IsNullOrEmpty(stateDigest)) row["stateDigest"] = stateDigest;
         if (!string.IsNullOrEmpty(note)) row["note"] = note;
+        if (seq.HasValue) row["seq"] = seq.Value;
+        if (!string.IsNullOrEmpty(code)) row["code"] = code;
+        if (ok.HasValue) row["ok"] = ok.Value;
         return JsonSerializer.Serialize(row, JsonOpts);
     }
 
     public static void Write(string kind, string sessionId, string initiator, string? action = null,
         int? evalRc = null, string result = "ok", string? probeVersion = null, int? pid = null,
-        string? stateDigest = null, string? note = null)
-        => WriteTo(AppPaths.LogsDir, kind, sessionId, initiator, action, evalRc, result, probeVersion, pid, stateDigest, note);
+        string? stateDigest = null, string? note = null, string? transport = null, long? seq = null,
+        string? code = null, bool? ok = null)
+        => WriteTo(AppPaths.LogsDir, kind, sessionId, initiator, action, evalRc, result, probeVersion, pid, stateDigest, note,
+            transport, seq, code, ok);
 
     /// <summary>
     /// 写入指定日志目录（自测用隔离目录；生产路径由 <see cref="Write"/> 固定为 AppPaths.LogsDir）。
@@ -57,11 +64,13 @@ public static class RgssAudit
     /// </summary>
     public static void WriteTo(string logsDir, string kind, string sessionId, string initiator, string? action = null,
         int? evalRc = null, string result = "ok", string? probeVersion = null, int? pid = null,
-        string? stateDigest = null, string? note = null)
+        string? stateDigest = null, string? note = null, string? transport = null, long? seq = null,
+        string? code = null, bool? ok = null)
     {
         try
         {
-            var line = BuildLine(kind, sessionId, initiator, action, evalRc, result, probeVersion, pid, stateDigest, note);
+            var line = BuildLine(kind, sessionId, initiator, action, evalRc, result, probeVersion, pid, stateDigest, note,
+                transport, seq, code, ok);
             lock (Gate)
             {
                 Directory.CreateDirectory(logsDir);

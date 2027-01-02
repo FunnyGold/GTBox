@@ -261,6 +261,7 @@ public static partial class SelfTest
             TestG1Session();
             TestRgssG1CoreModels();
             TestRgssG1OutboundPipe();
+            TestRgssG1Product();
             TestRgssProbeBuild();
             TestRgssAudit();
             TestRgssStateDigest();

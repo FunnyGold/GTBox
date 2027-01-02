@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Interop;
 using GTBox.App.Views;
 using GTBox.Core;
+using GTBox.Core.Injection;
 using GTBox.Core.Engines;
 using GTBox.Core.Models;
 using GTBox.Core.Runtime;
@@ -40,6 +41,7 @@ public partial class NativeHostWindow : Window
     private CancellationTokenSource? _startCts;
     private bool _actionBusy;
     private RgssInjectionClient? _rgssInject;
+    private RgssG1Client? _rgssG1;
     private int _rgssInjectTick;
     private bool _rgssInjectBusy;
     private bool _rgssInjectHooked;
@@ -129,6 +131,8 @@ public partial class NativeHostWindow : Window
             try { if (_loadingWindow is not null) _loadingWindow.CancelRequested -= OnLoadingCancelRequested; } catch { }
             try { _rgssInject?.Dispose(); } catch { }
             _rgssInject = null;
+            try { _rgssG1?.Dispose(); } catch { }
+            _rgssG1 = null;
             try { _overlay?.Close(); } catch { }
             try
             {
@@ -338,6 +342,58 @@ public partial class NativeHostWindow : Window
                 return;
             }
             if (brightStreak < 2) LogRgss("注入桥：亮度采集不可用，按等待超时继续注入（已记录 WARN；后续看门狗仍生效）", warn: true);
+            if (RgssG1Mode.Enabled)
+            {
+                LogRgss("注入桥：GTBOX_RGSS_G1=1（G1 灰度：仅“修改”页固定命令+状态读回；实时地图/传送不启用）");
+                var g1Result = await RgssG1Client.TryAttachAsync(session.Process, RgssG1Client.BuildStatePath(_game.Id));
+                if (g1Result.Client is not null)
+                {
+                    var g1 = g1Result.Client;
+                    var g1Handed = false;
+                    try
+                    {
+                        LogRgss($"注入桥：G1 会话已建立（session {g1.SessionId}，命名管道 g1-named-pipe，G1InitV2=0）");
+                        // 与 legacy 相同的注入后 30s 稳定性看门狗：连续 5 次近黑则中止 G1 会话并 Stop→Disable 回滚。
+                        var darkStreak = 0; var lumaWatch = -1.0; var waitSw = Stopwatch.StartNew();
+                        while (waitSw.ElapsedMilliseconds < 30000)
+                        {
+                            await Task.Delay(1000);
+                            if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || NativeEmbedSession.HasActuallyExited(session.Process, out _))
+                            {
+                                LogRgss("注入桥：等待期间宿主关闭/游戏退出，放弃 G1 会话");
+                                return;
+                            }
+                            lumaWatch = await TryRgssLumaAsync(session.GameHwnd);
+                            if (string.Equals(Environment.GetEnvironmentVariable("GTBOX_RGSS_WATCHDOG_FORCE_DARK"), "1", StringComparison.Ordinal)) lumaWatch = 0.0;
+                            if (lumaWatch >= 0 && lumaWatch < 15) darkStreak++; else if (lumaWatch >= 15) darkStreak = 0;
+                            if (darkStreak >= 5)
+                            {
+                                LogRgss($"注入桥：注入后画面连续近黑（luma={lumaWatch:F1}，streak={darkStreak}，连续5秒），中止 G1 会话并回滚（G1Stop→Disable；重启游戏可恢复；未写游戏文件）", warn: true);
+                                RgssAudit.Write("watchdog_abort", g1.SessionId, "auto:watchdog", result: "aborted",
+                                    probeVersion: RgssInjectionClient.ProbeVersion, pid: session.Process.Id, transport: RgssAudit.G1Transport);
+                                return;
+                            }
+                        }
+                        if (_hostClosed || _session is null || !ReferenceEquals(_session, session) || NativeEmbedSession.HasActuallyExited(session.Process, out _)) return;
+                        _rgssG1 = g1;
+                        g1Handed = true;
+                        LogRgss("注入桥已加载（G1 命名管道：悬浮层“修改”页按钮 + 状态读回；实时地图/传送在 G1 灰度下暂不支持；未写脚本）");
+                        return;
+                    }
+                    finally { if (!g1Handed) { try { g1.Dispose(); } catch { } } }
+                }
+                LogRgss($"注入桥：G1 未建立（{g1Result.Error}）→ {(g1Result.FallbackAllowed ? "按 D14 回退 legacy（新会话密钥）" : "按 D14 不自动回退 legacy（探针 G1 模式已锁定/结果未知）；请重启游戏并取消 GTBOX_RGSS_G1 使用默认 Stage1")}", warn: true);
+                if (g1Result.FallbackAllowed)
+                {
+                    try
+                    {
+                        RgssAudit.Write("g1_fallback", "-", "auto:attach", result: "fallback_legacy",
+                            probeVersion: RgssInjectionClient.ProbeVersion, pid: session.Process.Id, note: g1Result.Error, transport: RgssAudit.Transport);
+                    }
+                    catch { }
+                }
+                else return;
+            }
             var client = await Task.Run(() => RgssInjectionClient.TryAttachByGameWindow(session.GameHwnd, session.Process));
             if (client is null) { LogRgss("注入桥加载失败（未找到 RGSS301/目标非 WOW64/探针 HMAC 认证会话初始化失败）；仍可使用补丁路径", warn: true); return; }
             LogRgss($"注入桥：探针已附加（gameHwnd=0x{session.GameHwnd.ToInt64():X}，RGSS300/301 双库探针，HMAC-SHA256 会话 {client.SessionId}）");
@@ -432,7 +488,8 @@ public partial class NativeHostWindow : Window
                 TeleportRgssMapAsync,
                 _game.EngineId == "vxace" && RgssCheats.Supports(_game) ? ExecuteRgssModifierAsync : null,
                 _game.EngineId == "vxace" && RgssCheats.Supports(_game) ? ReadRgssModifierStateAsync : null,
-                rgssModifier: _game.EngineId == "vxace" && RgssCheats.Supports(_game));
+                rgssModifier: _game.EngineId == "vxace" && RgssCheats.Supports(_game),
+                rgssG1: RgssG1Mode.Enabled && _game.EngineId == "vxace" && RgssCheats.Supports(_game));
             _overlay.Show();
             _overlay.FollowHost();
             var created = _overlay;
@@ -463,13 +520,15 @@ public partial class NativeHostWindow : Window
         sb.AppendLine($"状态：{OverlaySummary()}");
         sb.AppendLine("最后错误：" + (_lastError.Length > 0 ? _lastError : "无"));
         var rgssPatched = RgssCheats.IsInstalled(_game);
-        var rgssInjected = _rgssInject is not null;
+        var rgssInjected = _rgssInject is not null || _rgssG1 is not null;
         var (rgssCheatCap, rgssMapCap) = RgssAdoptHonesty.OverlayCapabilities(
             _game.EngineId == "vxace", RgssCheats.Supports(_game), rgssPatched, rgssInjected, RgssRuntimeInjectionOptIn(),
-            _adoptOnly, CheatInstallButton.Visibility == Visibility.Visible);
+            _adoptOnly, CheatInstallButton.Visibility == Visibility.Visible, _rgssG1 is not null);
         sb.AppendLine($"能力：运行 ✓ · 翻译 {(_apply is not null ? "写回" : "不适用")} · 作弊 {rgssCheatCap} · 实时地图 {rgssMapCap}");
         foreach (var hint in _boundaryHints)
             sb.AppendLine("边界提示：" + hint);
+        if (_rgssG1 is not null)
+            sb.AppendLine("RGSS G1 灰度：transport=g1-named-pipe（“修改”页固定命令 + state_read；实时地图/传送暂不支持，D17）");
         sb.AppendLine($"目录：{_game.RootDir}");
         if (!string.IsNullOrWhiteSpace(InfoText.Text)) sb.AppendLine(InfoText.Text);
         return sb.ToString().TrimEnd();
@@ -492,7 +551,7 @@ public partial class NativeHostWindow : Window
     {
         if (_game.EngineId == "vxace")
         {
-            var vxAceText = RgssAdoptHonesty.OverlayCheatTextVxAce(RgssCheats.IsInstalled(_game), _rgssInject is not null, RgssRuntimeInjectionOptIn(), _adoptOnly);
+            var vxAceText = RgssAdoptHonesty.OverlayCheatTextVxAce(RgssCheats.IsInstalled(_game), _rgssInject is not null || _rgssG1 is not null, RgssRuntimeInjectionOptIn(), _adoptOnly, _rgssG1 is not null);
             if (vxAceText is not null) return vxAceText;
         }
         return string.IsNullOrWhiteSpace(CheatHintText.Text)
@@ -505,6 +564,11 @@ public partial class NativeHostWindow : Window
     {
         try
         {
+            if (_rgssG1 is not null)
+            {
+                _mapSnapshot = new RuntimeMapSnapshot { Ok = false, Error = "G1 灰度模式暂不支持实时地图/传送（需切回默认 Stage1 并重启游戏）" };
+                return;
+            }
             if (_rgssInject is not null && !_rgssInjectHooked && !_rgssInjectBusy)
             {
                 _rgssInjectBusy = true;
@@ -550,6 +614,8 @@ public partial class NativeHostWindow : Window
     private Task<(bool ok, string msg)> TeleportRgssMapAsync(int x, int y)
     {
         if (!RgssCheats.Supports(_game)) return Task.FromResult((false, "当前引擎不支持 RGSS 传送"));
+        if (_rgssG1 is not null)
+            return Task.FromResult((false, "G1 灰度模式暂不支持地图传送（需切回默认 Stage1 并重启游戏）"));
         if (_mapSnapshot is not { HasMap: true } snap) return Task.FromResult((false, "当前没有地图"));
         if (x < 0 || y < 0 || x >= snap.Width || y >= snap.Height)
             return Task.FromResult((false, "坐标超出地图范围"));
@@ -617,11 +683,43 @@ public partial class NativeHostWindow : Window
     private string RgssModifierStatePath()
         => Path.Combine(AppPaths.DataDir, "tmp", "rgss-modifier-" + _game.Id + ".json");
 
-    /// <summary>悬浮层修改器按钮：仅在注入桥已加载时经 RgssInjectionClient.Eval 执行；未注入明确失败、不回退装脚本。</summary>
+    /// <summary>悬浮层修改器按钮：G1 模式经固定命令（命名管道）执行；legacy 模式经 RgssInjectionClient.Eval 执行；未就绪明确失败、不回退装脚本。</summary>
     private async Task<(bool ok, string msg)> ExecuteRgssModifierAsync(string action)
     {
+        if (_game.EngineId != "vxace")
+            return (false, "当前引擎不支持 RGSS 修改器");
+        if (_rgssG1 is { } g1)
+        {
+            if (!g1.Ready) return (false, g1.Faulted ? "G1 会话已失败，请重开游戏（不自动回退 legacy）" : "G1 会话尚未就绪");
+            if (!RgssG1ActionMap.TryMap(action, out var g1Cmd, out var g1Args, out var g1Label))
+            {
+                var isSpeed1 = string.Equals((action ?? "").Trim(), RgssModifier.ActionSpeedPrefix + "1", StringComparison.Ordinal);
+                return (false, isSpeed1 ? "G1 灰度模式不提供“移速 1×”（请用“全部恢复默认”复位移速，或移速 2×/4×）" : "G1 模式不支持的修改器动作：" + action);
+            }
+            if (_rgssModifierBusy) return (false, "正在处理上一个修改器操作");
+            _rgssModifierBusy = true;
+            try
+            {
+                var (ok, code) = await g1.ExecuteCommandAsync(g1Cmd, g1Args);
+                if (!ok)
+                {
+                    LogRgss($"悬浮层修改器：{g1Label} G1 命令失败（{g1Cmd}{(g1Args.Length > 0 ? ":" + g1Args : "")} code={code}）", warn: true);
+                    return (false, $"G1 命令失败（{code}）");
+                }
+                LogRgss($"悬浮层修改器：{g1Label} 已执行（悬浮层按钮→G1 命名管道→{g1Cmd}{(g1Args.Length > 0 ? ":" + g1Args : "")}；未写脚本）");
+                var st = await ReadRgssModifierStateAsync();
+                if (st is null || !st.Ok) LogRgss($"悬浮层修改器：{g1Label} 已执行但状态回读不可用（{st?.Error ?? "无状态"}）", warn: true);
+                return (true, "已执行：" + g1Label);
+            }
+            catch (Exception ex)
+            {
+                LogRgss($"悬浮层修改器：{g1Label} G1 异常：{ex.Message}", warn: true);
+                return (false, "G1 命令异常：" + ex.Message);
+            }
+            finally { _rgssModifierBusy = false; }
+        }
         var inject = _rgssInject;
-        if (_game.EngineId != "vxace" || inject is null || !inject.Loaded)
+        if (inject is null || !inject.Loaded)
             return (false, "RGSS 注入桥未就绪：请以 GTBOX_RGSS_INJECT=1 运行并等待注入完成（不会回退为安装作弊脚本）");
         if (_rgssModifierBusy) return (false, "正在处理上一个修改器操作");
         if (!RgssModifier.TryBuildActionRuby(action, out var ruby, out var label))
@@ -651,12 +749,42 @@ public partial class NativeHostWindow : Window
         finally { _rgssModifierBusy = false; }
     }
 
-    /// <summary>悬浮层状态回读：经注入桥在游戏主线程执行只读 Ruby，把真实 gold/god/wall/noEncounter/speed/map 写 JSON 后由宿主读取。</summary>
+    /// <summary>悬浮层状态回读：G1 模式经 state_read 固定命令；legacy 模式经游戏主线程只读 Ruby 写 JSON 后回读；均只反映真实游戏状态。</summary>
     private async Task<RuntimeModifierState?> ReadRgssModifierStateAsync()
     {
+        if (_rgssG1 is { } g1)
+        {
+            if (_rgssModifierReading) return _rgssModifierState;
+            _rgssModifierReading = true;
+            try
+            {
+                if (g1.Faulted)
+                    return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = "G1 会话已失败（需重开游戏；不自动回退 legacy）" };
+                try
+                {
+                    var state = await g1.StateReadAsync();
+                    return _rgssModifierState = RgssG1StateDigest.ToRuntimeModifierState(state);
+                }
+                catch (RgssG1NotStartedException ex)
+                {
+                    return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false,
+                        Error = $"G1 state_read 未完成（可显式重试，未回退/未双发）：{ex.ResponseCode}" };
+                }
+                catch (Exception ex)
+                {
+                    return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = "G1 状态读取失败：" + ex.Message };
+                }
+            }
+            finally { _rgssModifierReading = false; }
+        }
         var inject = _rgssInject;
         if (_game.EngineId != "vxace" || inject is null || !inject.Loaded)
-            return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = "等待 RGSS 注入桥就绪（GTBOX_RGSS_INJECT=1）" };
+        {
+            var wait = RgssG1Mode.Enabled
+                ? "等待 RGSS G1 注入桥就绪（GTBOX_RGSS_G1=1 且 GTBOX_RGSS_INJECT=1；G1 失败时请重启并取消 G1 使用默认 Stage1）"
+                : "等待 RGSS 注入桥就绪（GTBOX_RGSS_INJECT=1）";
+            return _rgssModifierState = new RuntimeModifierState { IsRgss = true, Ok = false, Error = wait };
+        }
         if (_rgssModifierReading) return _rgssModifierState;
         _rgssModifierReading = true;
         try
@@ -2378,22 +2506,35 @@ internal static class RgssAdoptHonesty
         return "RGSS 引擎可装作弊脚本：生成 Data\\Scripts.gtbox.* 并让 Game.ini 指向它，游戏内 F8 呼出面板。";
     }
 
-    public static (string Cheat, string Map) OverlayCapabilities(bool isVxAce, bool supportsRgss, bool installed, bool injected, bool optIn, bool adoptOnly, bool cheatVisible)
+    public static (string Cheat, string Map) OverlayCapabilities(bool isVxAce, bool supportsRgss, bool installed, bool injected, bool optIn, bool adoptOnly, bool cheatVisible, bool g1 = false)
     {
         if (!supportsRgss) return ("—", "—");
         if (adoptOnly && isVxAce && !installed)
             return ("显式附加不启用RGSS运行时注入（需注入运行/装脚本）", "显式附加不启用RGSS运行时注入");
         var rgssWillInject = isVxAce && !installed && optIn && !injected;
+        if (g1)
+        {
+            var cheatG1 = injected ? "G1 命名管道 ✓（悬浮层修改器）" : rgssWillInject ? "G1 等待注入就绪" : installed ? "补丁脚本（F8）" : cheatVisible ? "脚本（需安装）" : "—";
+            var mapG1 = injected || rgssWillInject ? "G1 灰度暂不支持（D17）" : installed ? "✓ RGSS（补丁脚本）" : supportsRgss ? "需安装脚本" : "—";
+            return (cheatG1, mapG1);
+        }
         var cheat = injected ? "运行时注入 ✓（悬浮层修改器）" : rgssWillInject ? "运行时注入（等待游戏就绪）" : installed ? "补丁脚本（F8）" : cheatVisible ? "脚本（需安装）" : "—";
         var map = injected ? "✓ RGSS 运行时注入" : rgssWillInject ? "等待注入就绪" : installed ? "✓ RGSS（补丁脚本）" : supportsRgss ? "需安装脚本" : "—";
         return (cheat, map);
     }
 
     /// <summary>VX Ace 且未安装作弊脚本时的 Overlay 作弊页文案；已安装返回 null 交回原有“已安装”路径；普通自启保留原 opt-in 等待/启用文案。</summary>
-    public static string? OverlayCheatTextVxAce(bool installed, bool injected, bool optIn, bool adoptOnly)
+    public static string? OverlayCheatTextVxAce(bool installed, bool injected, bool optIn, bool adoptOnly, bool g1 = false)
     {
         if (installed) return null;
         if (adoptOnly) return AdoptOverlayCheatText;
+        if (g1)
+        {
+            if (injected)
+                return "RGSS VX Ace：已启用 G1 命名管道注入（灰度）——本悬浮层“修改”页可直接点击 金钱 +10000 / 无敌 / 穿墙 / 不遇敌 / 移速 2×/4× / 全部恢复默认（固定命令经 G1 命名管道在游戏内生效并 state_read 回读真实状态，不写脚本、无需游戏内按键）；G1 灰度下实时地图/传送暂不支持（需切回默认 Stage1 并重启游戏，D17）。\n\n游戏内 F8 修改器仅作辅助；下方“安装作弊脚本”仅作兼容备选。";
+            if (optIn)
+                return "RGSS VX Ace：已通过 GTBOX_RGSS_G1=1 + GTBOX_RGSS_INJECT=1 启用 G1 命名管道注入（灰度，正在等待稳定/初始化）；就绪后仅悬浮层“修改”页按钮与状态读回可用，实时地图/传送在 G1 灰度下暂不支持（D17）。\n\n游戏内 F8 仅作辅助；下方“安装作弊脚本”仅作兼容备选。";
+        }
         if (injected)
             return "RGSS VX Ace：已启用运行时注入——本悬浮层“修改”页可直接点击 金钱 +10000 / 无敌 / 穿墙 / 不遇敌 / 移速 / 全部恢复默认（经注入桥在游戏内生效并回读真实状态，不写脚本、无需游戏内按键）；实时地图自动显示。\n\n游戏内 F8 修改器仅作辅助；下方“安装作弊脚本”仅作兼容备选。";
         if (optIn)

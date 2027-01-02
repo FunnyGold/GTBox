@@ -49,6 +49,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
     private readonly Func<string, Task<(bool ok, string msg)>>? _modifierExecute;
     private readonly Func<Task<RuntimeModifierState?>>? _modifierState;
     private readonly bool _rgssModifier;
+    private readonly bool _rgssG1;
     private bool _lastModifierOk;
 
     private readonly Border _floatButton;
@@ -172,10 +173,10 @@ public sealed class ConstructivistHostOverlayWindow : Window
         Func<string> diagnosticsProvider, Func<string> cheatTextProvider,
         Func<RuntimeMapSnapshot?>? mapProvider = null, Func<int, int, Task<(bool ok, string msg)>>? mapTeleport = null,
         Func<string, Task<(bool ok, string msg)>>? modifierExecute = null, Func<Task<RuntimeModifierState?>>? modifierState = null,
-        bool rgssModifier = false)
+        bool rgssModifier = false, bool rgssG1 = false)
         : this(new WpfHostAnchor(host, hostArea), gameId, gameTitle, engineLabel,
             actionsProvider, stateSummary, stateDetails, logProvider, diagnosticsProvider, cheatTextProvider,
-            mapProvider, mapTeleport, modifierExecute, modifierState, rgssModifier)
+            mapProvider, mapTeleport, modifierExecute, modifierState, rgssModifier, rgssG1)
     {
     }
 
@@ -185,7 +186,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         Func<string> diagnosticsProvider, Func<string> cheatTextProvider,
         Func<RuntimeMapSnapshot?>? mapProvider = null, Func<int, int, Task<(bool ok, string msg)>>? mapTeleport = null,
         Func<string, Task<(bool ok, string msg)>>? modifierExecute = null, Func<Task<RuntimeModifierState?>>? modifierState = null,
-        bool rgssModifier = false)
+        bool rgssModifier = false, bool rgssG1 = false)
     {
         _anchor = anchor;
         _gameId = gameId;
@@ -202,6 +203,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _modifierExecute = modifierExecute;
         _modifierState = modifierState;
         _rgssModifier = rgssModifier;
+        _rgssG1 = rgssG1;
 
         Title = "GTBox 覆盖层";
         WindowStyle = WindowStyle.None;
@@ -234,7 +236,7 @@ public sealed class ConstructivistHostOverlayWindow : Window
         _mapXBox = new TextBox { Width = 48, Text = "12", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
         _mapYBox = new TextBox { Width = 48, Text = "3", Background = Card, Foreground = Ink, BorderBrush = Ink, BorderThickness = new Thickness(2), Padding = new Thickness(3, 1, 3, 1), FontFamily = MonoFont, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
         _modifierInfoText = new TextBlock { Text = "读取等级/经验/变速…", Foreground = Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 5) };
-        if (rgssModifier) _modifierInfoText.Text = "等待 RGSS 注入桥就绪…（需 GTBOX_RGSS_INJECT=1）";
+        if (rgssModifier) _modifierInfoText.Text = rgssG1 ? "等待 RGSS G1 注入桥就绪…（GTBOX_RGSS_G1=1 + GTBOX_RGSS_INJECT=1）" : "等待 RGSS 注入桥就绪…（需 GTBOX_RGSS_INJECT=1）";
         _modifierButtons = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _runActions = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
         _stateActions = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top };
@@ -1153,7 +1155,8 @@ public sealed class ConstructivistHostOverlayWindow : Window
             _modifierButtons.Children.Add(MakeModifierButton("无敌", RgssModifier.ActionToggleGod));
             _modifierButtons.Children.Add(MakeModifierButton("穿墙", RgssModifier.ActionToggleWall));
             _modifierButtons.Children.Add(MakeModifierButton("不遇敌", RgssModifier.ActionToggleNoEncounter));
-            _modifierButtons.Children.Add(MakeModifierButton("移速 1×", RgssModifier.ActionSpeedPrefix + "1"));
+            // D8：G1 灰度不暴露 1×（speed_set 白名单仅 2/4；1× 由“全部恢复默认”restore_all 复位）。
+            if (!_rgssG1) _modifierButtons.Children.Add(MakeModifierButton("移速 1×", RgssModifier.ActionSpeedPrefix + "1"));
             _modifierButtons.Children.Add(MakeModifierButton("移速 2×", RgssModifier.ActionSpeedPrefix + "2"));
             _modifierButtons.Children.Add(MakeModifierButton("移速 4×", RgssModifier.ActionSpeedPrefix + "4"));
             _modifierButtons.Children.Add(MakeModifierButton("全部恢复默认", RgssModifier.ActionRestoreAll));
@@ -1235,7 +1238,9 @@ public sealed class ConstructivistHostOverlayWindow : Window
             {
                 if (!st.InGame)
                 {
-                    _modifierInfoText.Text = "等待进入游戏（标题画面/尚未开始游戏）… 进入后可修改 金币/无敌/穿墙/不遇敌/移速";
+                    _modifierInfoText.Text = _rgssG1
+                        ? "等待进入游戏（标题画面/尚未开始游戏）… G1 灰度仅“修改”页按钮/状态读回，实时地图/传送暂不支持"
+                        : "等待进入游戏（标题画面/尚未开始游戏）… 进入后可修改 金币/无敌/穿墙/不遇敌/移速";
                     return;
                 }
                 _modifierInfoText.Text = $"金币 {st.Gold:N0} · 无敌 {(st.God ? "开" : "关")} · 穿墙 {(st.Wall ? "开" : "关")} · 不遇敌 {(st.NoEncounter ? "开" : "关")} · 移速 {st.Speed}× · 地图 {st.MapId} {st.MapName} ({st.PlayerX},{st.PlayerY}) · 已修改 {st.ModifiedCount} 项";
