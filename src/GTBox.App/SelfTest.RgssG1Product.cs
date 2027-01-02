@@ -85,6 +85,24 @@ public static partial class SelfTest
                    && !RgssG1FallbackPolicy.Allow(0);
         Check("M4-2 G1 回退策略（D14）：仅 null/-2100 允许 legacy 回退；-2103/-2104/-2106/-2110/-2111/-2112/其它一律不回退", fbOk, "allow={null,-2100}");
 
+        // 4b) Round418 验收故障注入表（仅 env 触发；只促失败/回退）
+        var faultsOk = true; var faultsDetail = new List<string>();
+        void ExpectFault(string? fault, bool handled, bool fallback, int? rc)
+        {
+            var handledActual = RgssG1Fault.TryApply(fault, out var r);
+            var ok = handledActual == handled && (!handled || (r.FallbackAllowed == fallback && r.InitRc == rc));
+            if (!ok) { faultsOk = false; faultsDetail.Add($"bad:{fault ?? "<null>"} handled={handledActual} fb={r.FallbackAllowed} rc={r.InitRc}"); }
+        }
+        ExpectFault("preinit", true, true, null);
+        ExpectFault("cfg", true, true, -2100);
+        ExpectFault("2110", true, false, -2110);
+        ExpectFault("2111", true, false, -2111);
+        ExpectFault("2112", true, false, -2112);
+        ExpectFault(null, false, false, null);
+        ExpectFault("", false, false, null);
+        ExpectFault("junk", false, false, null);
+        Check("M4-3 G1 故障注入表（Round418）：preinit/cfg(=-2100) 允许回退；2110/2111/2112 不回退；未设置/未知值不改变正常路径", faultsOk, faultsDetail.Count == 0 ? "8 cases" : string.Join(";", faultsDetail));
+
         // 5) D16 审计 sink：transport=g1-named-pipe、kind 映射、seq/code/ok/stateDigest、无状态原文/地图名/key
         var auditOk = false; var auditDetail = "";
         var dir = Path.Combine(Path.GetTempPath(), "gtbox-g1sink-" + Guid.NewGuid().ToString("N")[..8]);

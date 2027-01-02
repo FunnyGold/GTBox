@@ -69,6 +69,52 @@ internal static class RgssG1FallbackPolicy
     public static bool Allow(int? initRc) => initRc is null or ErrorCfg;
 }
 
+/// <summary>
+/// 验收/测试用 G1 故障注入（Round418）：仅当设置环境变量 GTBOX_RGSS_G1_FAULT 时生效。
+/// 取值：preinit（本地预检前失败=G1 未建立，允许回退）、cfg（模拟探针 -2100 拒绝配置，允许回退）、
+/// 2110 / 2111 / 2112（模拟探针错误码；按 D14 均不回退 legacy）。
+/// 只促使 G1 失败/回退，不增加任何能力；未设置或未知值不改变正常路径。
+/// </summary>
+internal static class RgssG1Fault
+{
+    internal static string? Read()
+    {
+        try { return Environment.GetEnvironmentVariable("GTBOX_RGSS_G1_FAULT")?.Trim().ToLowerInvariant(); }
+        catch { return null; }
+    }
+
+    internal static bool TryApply(string? fault, out RgssG1AttachResult result)
+    {
+        result = new RgssG1AttachResult();
+        if (string.IsNullOrEmpty(fault)) return false;
+        switch (fault)
+        {
+            case "preinit":
+                result = new RgssG1AttachResult { Error = "injected_fault=preinit", FallbackAllowed = true };
+                return true;
+            case "cfg":
+                result = new RgssG1AttachResult
+                {
+                    Error = "injected_fault=-2100", InitRc = RgssG1FallbackPolicy.ErrorCfg,
+                    FallbackAllowed = RgssG1FallbackPolicy.Allow(RgssG1FallbackPolicy.ErrorCfg),
+                };
+                return true;
+            case "2110":
+            case "2111":
+            case "2112":
+                var rc = -int.Parse(fault, CultureInfo.InvariantCulture);
+                result = new RgssG1AttachResult
+                {
+                    Error = "injected_fault=" + rc.ToString(CultureInfo.InvariantCulture), InitRc = rc,
+                    FallbackAllowed = RgssG1FallbackPolicy.Allow(rc),
+                };
+                return true;
+            default:
+                return false;
+        }
+    }
+}
+
 internal sealed class RgssG1AttachResult
 {
     public RgssG1Client? Client { get; init; }
@@ -160,6 +206,12 @@ internal sealed class RgssG1Client : IDisposable
     /// <summary>尝试建立产品 G1 会话；任何失败都先清理本端资源再返回（FallbackAllowed 由 D14 策略判定）。</summary>
     public static async Task<RgssG1AttachResult> TryAttachAsync(Process process, string statePath)
     {
+        // 验收故障注入（仅 GTBOX_RGSS_G1_FAULT 设置时）：只返回失败/回退策略，不加载/调用探针，不增加能力。
+        if (RgssG1Fault.TryApply(RgssG1Fault.Read(), out var injected))
+        {
+            Log.Warn("RGSS G1 故障注入生效（GTBOX_RGSS_G1_FAULT）：" + injected.Error + " fallbackAllowed=" + injected.FallbackAllowed);
+            return injected;
+        }
         var access = ProcessCreateThread | ProcessQueryInformation | ProcessVmOperation | ProcessVmRead | ProcessVmWrite;
         var h = OpenProcess(access, false, process.Id);
         if (h == IntPtr.Zero) return new RgssG1AttachResult { Error = "open_process_failed", FallbackAllowed = true };
