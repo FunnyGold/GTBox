@@ -58,6 +58,7 @@ public static class Cli
                 case "embed-compare": return EmbedCompareCommand.Run(list.Skip(1).ToArray());
                 case "clean": return CleanCommand.Run(list.Skip(1).ToArray());
                 case "procscan": return ProcScanCommand.Run(list.Skip(1).ToArray());
+                case "memscan": return MemoryScanCommand.Run(list.Skip(1).ToArray());
                 case "backup": return BackupCommand.Run(list.Skip(1).ToArray());
                 case "project": return ProjectCommand.Run(list.Skip(1).ToArray());
                 case "assess": return AssessCommand.Run(list.Skip(1).ToArray());
@@ -130,10 +131,10 @@ public static class Cli
   gtbox-cli inject-early --exe <目标.exe> --payload-dll <payload.dll> [--args <参数>] [--working-dir <目录>] [--timeout 1..120] [--json] （G1 自研早期 DLL 注入；仅单机离线自有程序）
   gtbox-cli inject-g1 --exe <目标.exe> [--args <参数>] [--working-dir <目录>] [--bootstrap-dll <路径>] [--timeout 1..120] [--wait-exit] [--bridge] [--bridge-args <参数>] [--json] （G1 会话编排：注入+HMAC握手+真实桥命令+失败回滚）
 
-全部 47 个子命令（与 Cli.cs 的 switch 实际支持一致）：
+全部 48 个子命令（与 Cli.cs 的 switch 实际支持一致）：
   主流程：extract audit translate apply restore export import info
   格式工具：rpa marshal font lz save scripts archive pck external
-         作弊与运行时：cheat godotoverlay godotscript godotnative renpyoverlay embedcalib embed-metrics embed-compare overlay xunity xunity-serve inject native-memory
+         作弊与运行时：cheat godotoverlay godotscript godotnative renpyoverlay embedcalib embed-metrics embed-compare overlay xunity xunity-serve inject native-memory memscan
   桥与诊断：bridge-selftest bridge-rules bridge-audit fontprobe fontlayout rgssfont inject-early inject-g1
   维护与库：update diag clean procscan backup project assess library serve
 
